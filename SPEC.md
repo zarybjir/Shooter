@@ -6,6 +6,11 @@ Rychlá akční střílečka pro krátké, pokaždé jiné běhy. Hráč sestupu
 ## Prostředí
 Prohlížeč s WebGL 2: počítač, Legion Go S, telefon. Three.js 0.180 uložený v `navrh/lib`, vlastní ES moduly bez sestavení. Trvalý postup, kniha a volby v localStorage (`hrobnik.meta1`), hra funguje i bez něj.
 
+## Vydávání
+- Hra běží jako web na GitHub Pages. Nahrání do `main` ji samo vystaví, zařízení si stáhne jen změněné soubory a novou verzi převezme na úvodní obrazovce, nikdy uprostřed běhu. Jednou otevřená hra jede i bez internetu.
+- Legion Go S: samostatné okno Chromu přes celou obrazovku, spouští se ze Steamu. Telefon: Přidat na plochu.
+- Postup je uložený v prohlížeči daného zařízení, mezi zařízeními se nepřenáší.
+
 ## Režimy
 - **Descent (sestup, hlavní):** tři patra kobky, na každém 12 až 14 místností v mřížce 5×4. Souboj začne vstupem, mříže se zavřou do vyčištění. Tři vyčištěné síně otevřou trůnní sál s bossem, zbytek patra je dobrovolný a posiluje. Na mapě je vidět odměna sousedních místností, takže cesta je volba.
 - **Vigil (hlídka):** původní vlny na otevřené mapě, tři patra po pěti vlnách a boss. Mezi vlnami křižovatka: tři brány se složením vlny, úkolem, ztížením a odměnou.
@@ -98,6 +103,7 @@ Prohlížeč s WebGL 2: počítač, Legion Go S, telefon. Three.js 0.180 uložen
 - 30. 12. 2026: trvalý postup přes skutky a kosti. Oba režimy a stavební kameny běhu jsou dostupné hned, povolání a další zbraně se otevírají prvními běhy. Odemyká se hlavně šířka, síla z Kostnice je malá.
 - 30. 12. 2026: rozhraní jako náhrobky a okno s rozetou, ikony z game-icons.net (CC BY 3.0, uvedeno v nastavení).
 - 30. 12. 2026: efekty počítané na grafické kartě místo kreslených obrázků. Důvod: o řád lepší vzhled a přitom při velké palbě rychlejší snímek.
+- 30. 12. 2026: aktualizace přes web a obsluhu na pozadí místo instalovaného programu. Důvod: jeden postup pro Legion i telefon, nic se nepřeinstalovává.
 
 ## Později
 - Hroby: tři druhy podle náhrobku (prostý, bohatý se strážcem, prokletý s duší), rychlejší kopání pro povolání Digger, pohřeb bosse.

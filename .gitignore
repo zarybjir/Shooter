@@ -3,3 +3,4 @@ __pycache__/
 _*.html
 _*.js
 .env
+_site/
