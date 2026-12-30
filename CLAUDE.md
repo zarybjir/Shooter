@@ -13,7 +13,7 @@
 # Pravidla
 - Zadání je v SPEC.md, při změně rozhodnutí ho uprav.
 - Nejdřív souboj: rychlost, čitelnost, dopad ran. Ozdoby až potom.
-- Texty ve hře česky, neutrální tón. Nápověda jen na úvodní obrazovce.
+- Texty ve hře anglicky, neutrální tón. Kód, komentáře a dokumentace česky. Nápověda jen na úvodní obrazovce.
 - Commit a push jen na pokyn.
 
 # Na co pozor

@@ -53,6 +53,7 @@ Prohlížeč s WebGL 2: počítač, Legion Go S, telefon. Three.js 0.180 uložen
 - 30. 12. 2026: brašna na šest duší, jinak měl každý běh na konci všechny.
 - 30. 12. 2026: postih za stání a kousání zblízka bez pořadí. Důvod: v první osobě horda na hrdinu nedosáhla a dalo se stát na místě.
 - 30. 12. 2026: první osoba jako druhý pohled stejné hry, ne náhrada. Rozhodne vyzkoušení.
+- 30. 12. 2026: texty ve hře anglicky, název ve hře Gravedigger. Popisy spojení uvádějí skutečné hodnoty z kódu.
 
 ## Později
 - Podle vyzkoušení: jeden z pohledů jako hlavní, případně mapa a nepřátelé upravení pro něj.
