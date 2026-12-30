@@ -1,6 +1,6 @@
 // Rozhraní: ukazatele za běhu, přepínání obrazovek, pauza a konec běhu. Obsah obrazovek dělá obrazovky.js, úvod menu.js, strom strom.js, mapu mapa.js.
 import{hra}from'./hra.js';import{zvuk,ruch}from'./zvuk.js';import{ZB,SP,spoje,jmZ,SPEC}from'./zbrane.js';import{potreba,REM}from'./posily.js';import{NAV}from'./vlny.js';import{ikony,zbranObr,znak,nastavPortrety}from'./ikony.js';import{OBR,cipy,rim,minc,vlast,spojeni,relik}from'./obrazovky.js';import{kresliMapu,novaMapa}from'./mapa.js';import{detail,okno}from'./strom.js';import{kouzla,body,ucit,nasad}from'./talenty.js';import{ZMENY,ZNAM}from'./zmeny.js';import{ul,uloz}from'./ulozeni.js';import{SK,zapisBeh,konecBehu}from'./skutky.js';import{menu}from'./menu.js';import{PATRA,JMENA}from'./sestup.js';
-const $=q=>document.querySelector(q),hrub=matchMedia('(pointer:coarse)').matches,cas=s=>`${s/60|0}:${String(s%60|0).padStart(2,'0')}`,zn=(e,c)=>{e.classList.remove(c);void e.offsetWidth;e.classList.add(c)},vyc=n=>Math.round(n).toLocaleString('en');
+const $=q=>document.querySelector(q),hrub=matchMedia('(pointer:coarse)').matches&&!window.aplikace,cas=s=>`${s/60|0}:${String(s%60|0).padStart(2,'0')}`,zn=(e,c)=>{e.classList.remove(c);void e.offsetWidth;e.classList.add(c)},vyc=n=>Math.round(n).toLocaleString('en');
 let A,mapa=false,kde='',posl=null;
 const zapis=(e,k,v)=>{if(e['_'+k]!==v){e['_'+k]=v;if(k=='t')e.textContent=v;else if(k=='h')e.innerHTML=v;else e.style.setProperty(k,v)}};
 // ---------- obrazovky v běhu ----------

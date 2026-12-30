@@ -1,0 +1,49 @@
+{
+  "name": "gravedigger",
+  "productName": "Gravedigger",
+  "version": "1.0.0",
+  "description": "Gravedigger",
+  "author": "zarybjir",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "zkouska": "node zkouska.js",
+    "sestav": "electron-builder --linux --win --x64"
+  },
+  "devDependencies": {
+    "electron": "45.8.3",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "cz.zarybjir.gravedigger",
+    "files": [
+      "main.js",
+      "obnova.js",
+      "preload.js",
+      "nacitani.html",
+      "ikona.png"
+    ],
+    "extraResources": [
+      {
+        "from": "../navrh",
+        "to": "hra"
+      }
+    ],
+    "electronLanguages": [
+      "en-US"
+    ],
+    "linux": {
+      "target": "AppImage",
+      "category": "Game",
+      "icon": "ikona.png",
+      "artifactName": "Gravedigger.AppImage"
+    },
+    "win": {
+      "target": "zip",
+      "icon": "ikona.png",
+      "artifactName": "Gravedigger-Windows.zip"
+    },
+    "publish": null
+  }
+}

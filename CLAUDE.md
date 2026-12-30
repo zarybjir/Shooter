@@ -1,11 +1,11 @@
 # Příkazy
 - Spuštění: `python3 -m http.server -d navrh` a otevřít v prohlížeči (moduly nejdou z file://).
 
-- Web: každé nahrání do `main` hru vystaví na https://zarybjir.github.io/Shooter/ (`.github/workflows/web.yml`). Zkouška doma: `python3 nastroje/web.py CÍL VERZE`.
+- Aplikace: `cd aplikace && npm install && npm run sestav` udělá AppImage pro SteamOS a ZIP pro Windows do `aplikace/dist`. `npm run zkouska` prověří aktualizace, `npm start` spustí okno (hraje `main` z GitHubu).
+- Hru k hráčům dostane samo nahrání do `main`. Nové vydání na GitHub Releases je potřeba jen při změně v `aplikace/`.
 
 # Soubory
-- `web/` jen pro vystavenou verzi: `sw.js` uloží hru do zařízení a stahuje nové verze, `aktualizace.js` je převezme na úvodní obrazovce, manifest a ikony. `nastroje/web.py` je přidá k `navrh/`, při vývoji a v artefaktu nejsou.
-- `legion/` instalace na Legion Go S: `instalace.sh` SteamOS, `instalace.ps1` Windows.
+- `aplikace/` program pro Legion (Electron): `main.js` okno, adresa `hra://`, spuštění a návrat z vadné verze, `obnova.js` stahování z `main` po souborech s kontrolou otisků, `preload.js` dává hře `window.aplikace`.
 - `navrh/hra.js` pravidla souboje a krok hry, `vlny.js` složení vln, křižovatka, místa zájmu a žeň, `posily.js` vlastnosti, úrovně, odměny a kram (jen pravidla).
 - Kobka: `kobka.js` rozvržení patra (čistá funkce), `sestup.js` průběh místností, mříže, odměny, schodiště, `ukoly.js` úkoly místností a vln, `zmeny.js` ztížení a znamení, `udalosti.js` události, `mapa.js` kreslení mapy.
 - `arzenal.js` vznášející se zbraně a štafeta, `umeni.js` účinky dovedností a klíčových uzlů.
@@ -34,7 +34,7 @@
 - Commit a push jen na pokyn.
 
 # Na co pozor
-- Co je v `main`, dostanou hráči samo. Do `main` jen vyzkoušenou verzi. Změna tvaru uloženého postupu musí umět načíst starý (`ulozeni.js`).
+- Co je v `main`, dostanou hráči samo při spuštění nebo do 15 minut. Aplikace bere jen složku `navrh/`. Do `main` jen vyzkoušenou verzi. Změna tvaru uloženého postupu musí umět načíst starý (`ulozeni.js`).
 - Barvy se zapisují jako na obrazovce, shader je převádí přes `li()` na světlo a `post.js` zpět (ColorManagement je vypnutý). Sytá žlutá a zelená se po zesílení přepálí, proto zlatá útoků je `#ffb222`.
 - Materiál dílu určuje `k.mat('kost')` a platí pro další části. Obrysy ani šrafury se nekreslí.
 - Díly končetin i zbraně míří po ose -Y, dopředu je +Z. Úhel je `atan2(x,z)`.
