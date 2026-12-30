@@ -1,6 +1,6 @@
 import{stupne,vybava,podzemi}from'./podzemi.js';
 // Patro: dlaždice, zdi, výzdoba, kolize a hledání cesty. Rozvržení dělá krajina.js.
-import{ambit,nadvori,okoli}from'./ambit.js';
+import{ambit,nadvori,okoli}from'./ambit.js';import{modelyHrobu,kresliHrob}from'./hlina.js';
 import{T,Kus,Dil,Kresby,U,mZeme}from'./jadro.js';import{REK}from'./stavby.js';import{ZDI,VAR,VYS}from'./zdi.js';import{REK2}from'./stavby2.js';import{podlahy,struktura,obtisky,OB}from'./malba.js';import{krajina,TEMATA}from'./krajina.js';
 const PI=Math.PI,rn=()=>Math.random(),ri=(a,b)=>a+(rn()*(b-a+1)|0),los=a=>a[rn()*a.length|0],mich=a=>{for(let i=a.length-1;i>0;i--){const j=rn()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 export const TS=2,MW=92,MH=66;const BA=new T.Color,SVIT={houba:[3.6,'#c88ad0',.6],houbaV:[5,'#7ac8b0',.8],knihy:[2,'#ffbc5a',.2],fontana:[6,'#8ab0c0',.5]};
@@ -11,9 +11,9 @@ export const SV=[
 {n:'Ossuary',key:'#ffe2cc',amb:'#3a1c5c',ink:'#070406',rim:'#3fd8ff',dal:'#0e0a0f',dal2:'#3a2c36',krev:'#7a0c10',svit:'#ff9c40',tox:['#ff8a2a','#8a2408'],stin:'#1e0a3c',svt:'#fff0e0',roz:['lavice','urna','bedna','lavice'],vyb:'svicen',deko:['vez','vez','stalag'],ob:['listy','vosk','prasklina','koberec','rozbite','vosk','listy']}];
 
 export class Svet{
- constructor(sc){this.sc=sc;this.d={};U.uDet.value=struktura();const velke=/^(lustr|zvon|delo|vozik|kolej|portal|zrcadlo|sloup|podst|kovadl|oltar|strom|stalag|zebraV|vez|hrob|jama|patnik|nahrob|krizek|vyzva|rsvice|plot|police|bedny|skala|fontana|sarkofag|socha|rakevO|klec|knihy|stromN|ker|houba)/;
+ constructor(sc,C){this.sc=sc;this.C=C;this.d={};U.uDet.value=struktura();const velke=/^(lustr|zvon|delo|vozik|kolej|portal|zrcadlo|sloup|podst|kovadl|oltar|strom|stalag|zebraV|vez|hrob|jama|patnik|nahrob|krizek|vyzva|rsvice|plot|police|bedny|skala|fontana|sarkofag|socha|rakevO|klec|knihy|stromN|ker|houba)/;
   const RK={...REK,...REK2};for(const n in RK){const k=new Kus({v:0});RK[n](k);this.d[n]=new Dil(sc,k.hotovo(),{mince:160,zk:260,hrot:90,kolej:70,patnik:4,retez:70,mriz:2,mrizK:2,plot:160,police:160,bedny:160,skala:160,nahrob:110,bedna:90,zem:90,pracka:90}[n]||44,{bezStinu:/mince|^zk$|retez|kolej|pilaK/.test(n),stavba:velke.test(n)})}
-  ambit(sc,this.d);vybava(this.d,(n,f,p)=>{const k=new Kus;f(k);this.d[n]=new Dil(sc,k.hotovo(),p,{bezStinu:1})});this.ob_=new Kresby(sc,obtisky(),420,{zem:1,barva:1,ro:1});this.obS=new Kresby(sc,this.ob_.m.material.uniforms.tA.value,40,{zem:1,barva:1,svit:1,ro:3});
+  modelyHrobu(sc,this.d,matchMedia('(pointer:coarse)').matches);ambit(sc,this.d);vybava(this.d,(n,f,p)=>{const k=new Kus;f(k);this.d[n]=new Dil(sc,k.hotovo(),p,{bezStinu:1})});this.ob_=new Kresby(sc,obtisky(),420,{zem:1,barva:1,ro:1});this.obS=new Kresby(sc,this.ob_.m.material.uniforms.tA.value,40,{zem:1,barva:1,svit:1,ro:3});
   this.data=new Uint8Array(MW*MH*4);this.mapT=new T.DataTexture(this.data,MW,MH);this.mapT.magFilter=this.mapT.minFilter=T.NearestFilter;mZeme.uniforms.uMapa.value=this.mapT;mZeme.uniforms.uMS.value.set(MW,MH);
   this.zem=new T.Mesh(stupne(T),mZeme);this.zem.frustumCulled=false;this.zem.renderOrder=0;sc.add(this.zem);this.t=new Uint8Array(MW*MH);this.tem=new Uint8Array(MW*MH);this.rm=new Int16Array(MW*MH)}
  // modely zdí se staví až s prvním vstupem do patra
@@ -85,7 +85,7 @@ export class Svet{
   for(const o of V(this.pas.deko))if(nb(o.x,o.z))this.d[o.n].dej(o.x,o.y,o.z,o.s,0,o.a);
   for(const l of V(this.pas.sv,5))if(nb(l.x,l.z,5))sv.dej(l.x,l.z,l.r,l.c,l.i*bl(l.x));
   for(const o of V(this.pas.obt,5))if(nb(o.x,o.z,5))(o.sv?this.obS:this.ob_).dej(o.x,.012,o.z,o.s,o.r,o.b,o.c,o.a*(o.b==OB.stin?1:.62),o.sv?1:0,o.p||1);
-  for(const q of this.ob)if(q.typ!='_'&&nb(q.x,q.z)){const h=q.tres>0?Math.sin(q.tres*90)*.06:0;{const hr=q.typ=='hrob';this.d[q.typ].dej(q.x+h,hr?-.09*q.kop:0,q.z,q.s,0,q.ry,h);if(hr&&!q.prazdny)sv.dej(q.x-.4,q.z+.9,3.4,'#ffb45a',.6*bl(q.x))}if(q.vyb){
+  for(const q of this.ob)if(q.typ!='_'&&nb(q.x,q.z)){const h=q.tres>0?Math.sin(q.tres*90)*.06:0;{if(q.typ=='hrob')kresliHrob(this.C,this,q,sv,bl(q.x));else this.d[q.typ].dej(q.x+h,0,q.z,q.s,0,q.ry,h)}if(q.vyb){
     const l=q.typ=='lampa',y=(l?2.16:q.typ=='svicen'?1.56:1)*q.s,b=bl(q.x);
     sv.dej(q.x,q.z,6.8,l?'#ff8b38':this.S.svit,1.32*b,y);
     if(l)spr.dej(q.x,y,q.z,1.66*q.s,0,14,'#ff832a',.19*b,1);

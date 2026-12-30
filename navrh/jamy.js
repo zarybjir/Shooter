@@ -1,6 +1,6 @@
 // Hroby a jámy: hrob jde vykopat třemi údery lopaty, zůstane po něm jáma. Do ní padají nepřátelé a dalším úderem je hrdina zasype.
 // Uvězněný nepřítel zůstává v G.foes s e.jam a zamrzlým e.sn, takže na něj nic nemíří a sám neútočí.
-import{sin,cos,atan2,hypot,PI,min,max,R,round,D}from'./pomoc.js';import{ruch}from'./zvuk.js';import{vyska}from'./podzemi.js';
+import{sin,cos,atan2,hypot,PI,min,max,R,round,D}from'./pomoc.js';import{ruch}from'./zvuk.js';import{vyska}from'./podzemi.js';import{U}from'./jadro.js';import{kresliJamu,kresliHlinu,krokHlina,hazej}from'./hlina.js';
 const MISTO=6,RJ=1.12,DUCH='#a9ecc2';
 // kolik místa nepřítel v jámě zabere
 const vaha=e=>e.mala?1:3,plno=j=>j.p.reduce((s,e)=>s+vaha(e),0);
@@ -13,15 +13,15 @@ function osad(){
   const i=x/2|0,j=z/2|0;
   for(let b=-1;b<2;b++)for(let a=-1;a<2;a++)if(S.dl(i+a,j+b)!=1)return false;
   // na schodech by obrys jámy zmizel pod stupni
-  if(vyska(z-3)!=vyska(z+3))return false;
+  if(vyska(z-3)!=vyska(z+3)||hypot(x-cx,z-cz)<9.6)return false;
   return S.dosah(x,z)&&!S.ob.some(o=>hypot(o.x-x,o.z-z)<o.r+1.9)&&!S.zar.some(o=>o.x!=null&&hypot(o.x-x,o.z-z)<3)&&!G.body.some(o=>hypot(o.x-x,o.z-z)<5)&&!l.some(o=>hypot(o[0]-x,o[1]-z)<od);
  };
  for(let n=0;n<8;n++)for(let g=0;g<160;g++){
-  const u=R()*2*PI,r=n<2?10+R()*7:16+R()*48,x=(((cx+sin(u)*r)/2|0)+.5)*2,z=(((cz+cos(u)*r*.75)/2|0)+.5)*2;
+  const u=R()*2*PI,r=n<2?11+R()*7:16+R()*48,x=(((cx+sin(u)*r)/2|0)+.5)*2,z=(((cz+cos(u)*r*.75)/2|0)+.5)*2;
   if(!jde(x,z,g<110?11:7))continue;
   l.push([x,z]);S.rek({id:0},x,z,'hrob');break;
  }
- S.ob=[...S.ob];
+ S.ob=[...S.ob];S.hrobM=S.ob.filter(o=>o.typ=='hrob');
 }
 // poslední úder otevře hrob; vrací jámu
 function otevri(o){const G=C.G,S=C.S,j={x:o.x,z:o.z,p:[],t:0,m:1};S.ob=S.ob.filter(q=>q!=o);G.jamy.push(j);return j}
@@ -54,6 +54,7 @@ function zasyp(j){
  C.zar(min(60,8*v));C.hodM(j.x,j.z,n+(v>3?2:0));
  ruch('hrob');ruch('rakev');if(v>3)ruch('tajna');C.stopni(.05+.01*v);C.otres(.5+.1*v);
  C.kour(j.x,.5,j.z,14,1.3,hlina,6);C.skvrna(j.x,j.z,1.5,'#0c0808');C.svetlo(j.x,1.2,j.z,7,DUCH,.4);
+ if(!C.sim)hazej(G,j.x,j.z,34,{v:2.4,vy:5,y:.2,s:1.3});
  for(let i=0;i<n;i++)C.fx({k:'duse',x:j.x+sin(i*2.4)*.6,z:j.z+cos(i*2.4)*.8,y:.2,t:.9,m:.9,s:p[i].s});
  // víc pohřbených najednou zvedne zem a srazí okolí, třeba do další jámy
  if(v>2){const r=2.6+.3*v;C.fx({k:'kruh',x:j.x,z:j.z,r0:.8,r1:r,t:.35,m:.35,c:DUCH});C.tlak(j.x,.5,j.z,.7);
@@ -67,7 +68,7 @@ function kraj(h,dt){if(h.sk>0)return;for(const j of C.G.jamy){const dx=h.x-j.x,d
 // dotyk: lopata si sama najde jámu s nepřáteli nebo hrob na dosah
 function cil(h){const j=C.G.jamy.find(j=>j.p.length&&D(j,h)<3.5);return j||(C.G.foes.some(e=>!e.dead&&!(e.sn>0)&&D(e,h)<2.6)?null:C.S.blizko(h.x,h.z).find(o=>o.typ=='hrob'&&!o.prazdny&&D(o,h)<3.2))}
 function krok(dw){
- const G=C.G,h=G.h;
+ const G=C.G,h=G.h;krokHlina(G,dw);
  for(const j of G.jamy){
   j.p=j.p.filter(e=>!e.dead);if(!j.p.length){j.t=0;continue}
   j.t-=dw;
@@ -78,12 +79,16 @@ function krok(dw){
   j.p=[];ruch('hrob');C.kour(j.x,.4,j.z,8,.9,hlina,6);
  }
 }
-return{osad,otevri,chytni,vylez,lopata,kraj,cil,krok}}
+// hlína od rýče letí za hrdinu a do stran
+function odhod(o){if(!C.sim)hazej(C.G,o.x,o.z,18,{v:3.2,vy:4.6,y:.3,s:.9})}
+return{odhod,osad,otevri,chytni,vylez,lopata,kraj,cil,krok}}
 // jáma s nepřáteli má zelený obrys, který se se zbývajícím časem stahuje
 export function kresliJamy(C,sv,X,t,na){
- const{G,S}=C;
+ const{G,S}=C;let n=0;
+ // podlaha se vyřízne u osmi nejbližších jam
+ for(const j of G.jamy)if(n<8&&na(j.x,j.z,4))U.uJam.value[n++].set(j.x,j.z);U.uJamN.value=n;kresliHlinu(C,S,na);
  for(const j of G.jamy)if(na(j.x,j.z,4)){
-  S.d.jama.dej(j.x,0,j.z,1.35);
+  kresliJamu(C,S,j,sv);
   if(!j.p.length)continue;
   const z=max(0,j.t/j.m),q=1.65+1.1*z,b=z<.35?.65+.35*sin(t*22):.8;
   X.kruh.dej(j.x,.09,j.z,q,1,q,0,0,0,DUCH,b);X.kruh.dej(j.x,.08,j.z,1.6,1,1.6,0,0,0,DUCH,.45);sv.dej(j.x,j.z,4.4,DUCH,.55*b);

@@ -107,6 +107,29 @@ const PORADI={bridlice:0,trava:1,dlazba:2,prkna:3,desky:4,cihly:5,jeskyne:6,pisk
 // čtyři podlahy patra jako dvě pole textur; po změně patra se přepočítají, takže v paměti jsou jen jedny
 let PO=null;export function podlahy(jm,vel=1024){if(!PO){const n=()=>{const t=new T.WebGLArrayRenderTarget(vel,vel,4,{depthBuffer:false});nast(t.texture,true,16);return t};PO={a:n(),n:n(),v:cil(vel,true,{type:T.HalfFloatType})}}jm.forEach((j,i)=>{const t=PORADI[j];kresli(VYSKY,PO.v,0,{uT:t,uZ:t+1});for(const k of[0,1]){kresli(BARVY,k?PO.n:PO.a,i,{uT:t,uZ:t+1,uV:PO.v.texture,uR:vel,uN:k})}});mat(BARVY).uniforms.uV.value=null;return{a:PO.a.texture,n:PO.n.texture}}
 export function detaily(){const t=new T.WebGLArrayRenderTarget(512,512,11,{depthBuffer:false});nast(t.texture,true,4);for(let i=0;i<11;i++)kresli(DETAIL,t,i,{uT:i,uZ:i+20});return t.texture}
+// Hlína: čtverec 0,5 m, bod má milimetr. Počítá se jednou při startu. Zrnka jsou kulovité hrudky v pěti velikostech od 7 cm po 2 mm, každé má vlastní tvar a barvu.
+const HLINA_V=S+`
+vec4 zrna(vec2 p,float P,float hust){vec2 n=floor(p),f=fract(p);vec4 b=vec4(-1.,0.,0.,0.);for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 g=vec2(x,y),c=mod(n+g,P);float q=h1(c+9.);if(q>hust)continue;vec2 r=h2(c);float R=.3+.32*h1(c+5.);vec2 d=(f-g-.5-(r-.5)*.8)*rt(q*40.);d.y*=1.+.7*h1(c+21.);float an=atan(d.y,d.x),rr=.78+.22*sin(an*2.+q*61.)+.13*sin(an*5.+q*97.)+.07*sin(an*9.+q*23.);float l=length(d)/(R*rr);if(l<1.){float z=R*min(sqrt(1.-l*l)*(.8+.5*h1(c+2.)),.62+.3*dot(d/R,r-.5)*2.)+(r.y-.5)*.24;if(z>b.x)b=vec4(z,h1(c+13.),l,R);}}return b;}
+void main(){vec2 p=u;float und=(fb(p*4.,4.)-.5)*1.1+(fb(p*11.+3.,11.)-.5)*.35,h=und,id=.5,vel=0.,l=1.;
+ for(int i=0;i<5;i++){float P=i==0?7.:i==1?17.:i==2?41.:i==3?97.:223.;float hu=i==0?.3:i==1?.5:i==2?.72:i==3?.9:1.;vec4 z=zrna(p*P+vec2(3.7,1.3)*float(i),P,hu);if(z.x>-.9){float m=500./P/30.,k=und*(i<2?.7:1.)+z.x*m;if(k>h){h=k;id=z.y;vel=float(i);l=z.z;}}}
+ // povrch větších hrud je sám zrnitý
+ vec4 j=zrna(p*260.+7.,260.,.8);h+=max(0.,j.x)*.085+(fb(p*90.,90.)-.5)*.13;
+ // vlásečnicové kořínky
+ vec2 w=p+(vec2(fb3(p*5.,5.),fb3(p*5.+4.,5.))-.5)*.35;float ko=0.;for(int i=0;i<3;i++){vec2 q=w*rt(0.);if(i==1)q=w.yx;float s=abs(vn(q*vec2(6.,9.)+float(i)*11.,99.)-.5);ko=max(ko,smoothstep(.012,.003,s)*smoothstep(.55,.72,vn(w*5.+float(i)*3.,99.)));}
+ h+=ko*.07;gl_FragColor=vec4(h*.35+.4,id,vel,ko);}`;
+const HLINA_B=S+`uniform float uR,uN;
+void main(){vec2 p=u;float e=1./uR;vec4 v=texture2D(uV,p);float h=v.x,sk=30./(.35*2.*500./uR);
+ vec2 s=vec2(texture2D(uV,p-vec2(e,0.)).x-texture2D(uV,p+vec2(e,0.)).x,texture2D(uV,p-vec2(0.,e)).x-texture2D(uV,p+vec2(0.,e)).x)*sk;
+ float o=0.;for(int i=0;i<10;i++){float a=float(i)*.628;vec2 d=vec2(cos(a),sin(a))*e;o+=max(0.,texture2D(uV,p+d*4.).x-h)*2.4+max(0.,texture2D(uV,p+d*12.).x-h)*1.2+max(0.,texture2D(uV,p+d*30.).x-h)*.6;}
+ float ao=clamp(1.-o*1.5,.06,1.),id=v.y,ve=v.z,f=fb(p*160.,160.),ro=.93;
+ vec3 c=id<.35?mix(vec3(.062,.044,.031),vec3(.115,.08,.052),id/.35):id<.8?mix(vec3(.115,.08,.052),vec3(.185,.13,.082),(id-.35)/.45):mix(vec3(.185,.13,.082),vec3(.28,.205,.135),(id-.8)*5.);
+ c*=.62+.75*f;
+ // křemínky, jíl a zuhelnatělé kousky mezi nejmenšími zrnky
+ if(ve>2.5){if(id>.955){c=vec3(.5,.45,.37)*(.75+.5*f);ro=.42;}else if(id<.04)c=vec3(.02,.018,.017);else if(id>.6&&id<.65)c=vec3(.23,.105,.055);}
+ else if(id>.9){c=vec3(.2,.19,.18)*(.7+.6*f);ro=.7;}
+ c=mix(c,vec3(.34,.25,.15)*(.8+.4*f),v.w*.85);
+ if(uN<.5)gl_FragColor=vec4(sqrt(clamp(c,0.,1.)),clamp(h,0.,1.));else{s/=sqrt(1.+dot(s,s));gl_FragColor=vec4(s*.5+.5,ro,ao);}}`;
+export function hlinaTex(vel=512){const t=new T.WebGLArrayRenderTarget(vel,vel,2,{depthBuffer:false}),v=cil(vel,true,{type:T.HalfFloatType});nast(t.texture,true,16);kresli(HLINA_V,v,0,{uZ:41});for(const k of[0,1])kresli(HLINA_B,t,k,{uZ:42,uV:v.texture,uR:vel,uN:k});mat(HLINA_B).uniforms.uV.value=null;v.dispose();return t.texture}
 export const struktura=()=>{const t=cil(512,true);kresli(SUM,t,0,{uZ:3});return t.texture};
 export const obtisky=()=>{const t=cil(2048,false);kresli(OBTISKY,t,0,{uZ:5});return t.texture};
 export const efekty=()=>{const t=cil(1024,false);kresli(EFEKTY,t,0,{uZ:8});return t.texture};

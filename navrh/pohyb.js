@@ -95,7 +95,7 @@ export function kresliNepr(e,dt,bl,sb,G){const A=an(e),k0=RK(e.k),s=e.s*ZV;dt=mi
    if(r){p.p=[.15,.07,-.49,-.46,-.27,-1.03,-.19];p.l=[-.52,.11,.44,-.69];p.h=[-.08,.09,-.24]}
    if(m){p.p=[-1.6-.28*sin(t*6+u),0,-.52,-.43];p.l=[-.84,.18,.4,-.23]}
   }
-  if(q.om)o=omracen(A,o);let y=(o.y||0)*s+(e.y||0);if(sn<1&&k0!='vdova'){const l=lezPoza(sn,A.t+seed(e));o={...o,po:{...o.po,...l.po},krok:.2,tv:220,tl:18,zb:0};if(o.zb===0)delete o.zb;y=l.y*s*(k0=='drobek'?.62:1)}else if(sn<1)y=-1.4*(1-E(sn));
+  if(q.om)o=omracen(A,o);let y=(o.y||0)*s+(e.y||0);if(sn<1&&k0!='vdova'){const l=lezPoza(sn,A.t+seed(e));o={...o,po:{...o.po,...l.po},krok:.2,tv:220,tl:18,zb:0};if(o.zb===0)delete o.zb;y=l.y*s*(k0=='drobek'?.62:1)-(e.jam?.38:0)}else if(sn<1)y=-1.4*(1-E(sn));
   const j=postava(S,MIRY[k0],A,{...o,x:e.x,y,z:e.z,a:e.a+(o.oto||0),s},dt,pu);if(k0=='rakvar'){const c=o.st||[.06,0,.4,0],z=A.sti||(A.sti=[...c]);for(let i=0;i<4;i++)z[i]+=(c[i]-z[i])*(1-exp(-dt*(q.ut?30:10)));pu('stit',kost(j.tr,z[0],z[1],z[2],z[3]-A.x[6]*.7,.08,0))}return j}
  if(e.k=='jezdec'){const y=sn<1?-2.3*(1-E(sn)):0;chuze(A,e.x,e.z,e.a,s,dt,MIRY.kun);const k=kost(null,e.x,y,e.z,0,e.a,0,s),j=kresKun(e,q,A,k,dt,put(P.kun));const B=A.jz||(A.jz=an({}));B.t+=dt;const w=A.w*sin(A.f*6.28+1)*.05,r=kost(k,0,.47+w+A.x[1],-.06+A.x[2],A.x[3]*.7,0,0),o=POZY.jezd(e,q,B);postava(P.jezd,MIRY.jezd,B,{...o,k:r,s:1},dt,put(P.jezd));return j}
  if(e.k=='varhanik'){const y=sn<1?-3*(1-E(sn)):0;A.t+=dt;const k=kost(null,e.x,y,e.z,0,0,sin(A.t*34)*.008*q.nap,s);P.varhan.telo.m4(k,...bl);sb&&sb.push([P.varhan.telo,k,'telo']);const B=A.jz||(A.jz=an({}));B.t+=dt;postava(P.hrac,MIRY.hrac,B,{...POZY.hrac(e,q,B),k:kost(k,0,.0,1.0,0,PI,0),s:1},dt,put(P.hrac));return}

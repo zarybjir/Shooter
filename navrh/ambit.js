@@ -204,6 +204,8 @@ export function okoli(S,fp,nb,cx,cz){
  for(let j=z0-r;j<=z0+r;j++)for(let i=x0-r;i<=x0+r;i++){
   const n=S.dl(i,j),v=((i*1163+j*2789+i*j*109)%997)/997,x=i*2+1,z=j*2+1;
   if(!n||!nb(x,z,3))continue;
+  // na hrobech a kolem jam tráva neroste
+  if(n==1&&S.hrobM?.some(o=>Math.abs(o.x-x)<2.4&&Math.abs(o.z-z)<3))continue;
   if(n==6&&fp&&v<.162&&!S.pilire.has(S.i(i,j))&&!S.opory.has(S.i(i,j))&&!S.schranky.has(S.i(i,j))){
    d.zvonice.dej(x,0,z,1,0,0,0,.78+v*3,1);
   }
