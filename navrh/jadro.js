@@ -113,7 +113,7 @@ const Mf=st=>LIT+`varying float vZnak;varying vec3 vN,vW,vC,vP,vL,vA;varying vec
   al*=mix(vec3(1.),kamen*kamen*3.1,m==8?.92:.62);
  }else if(m==2){
   vec3 kov=povrch(u*${st?'1.35':'3.8'},vec2(.5,0.));
-  al=al*(.43+kov*1.12)+li(kov)*.46;ro=clamp(ro+.18-.52*kov.g,.21,.76);
+  ${st?'al=al*(.43+kov*1.12)+li(kov)*.46;ro=clamp(ro+.18-.52*kov.g,.21,.76);':'al=al*(.62+kov*.72)+li(kov)*.13;ro=clamp(ro+.06-.3*kov.g,.24,.7);'}
  }else if(m==11){
   vec4 zr=texture(uHl,vec3(u/1.7*2.,0.)),zn=texture(uHl,vec3(u/1.7*2.,1.));
   al=zr.rgb*zr.rgb*.72*mix(.45,1.,zn.w);n=normalize(vN);n=normalize(n+(tx*(zn.x-.5)+ty*(zn.y-.5))*1.5);ro=1.;
@@ -132,7 +132,7 @@ const Mf=st=>LIT+`varying float vZnak;varying vec3 vN,vW,vC,vP,vL,vA;varying vec
  // Studená obloha se zrcadlí v oceli, na látce zůstane jemný lem.
  vec3 od=reflect(-v,n);
  o+=met*(.035+al)*vec3(.27,.44,.69)*(.09+smoothstep(.15,.55,od.y)*.7+1.3*pow(max(0.,dot(od,uKey)),12.));
- float nv=1.-max(dot(n,v),0.),hr=1.-smoothstep(.8,.98,nv);if(m==11)nv=0.;${st?'':'o+=al*vec3(.14,.17,.22)+li(uRimC)*pow(nv,2.2)*hr*max(dot(n,normalize(vec3(.55,.6,-.78))),0.)*2.35;if(m==5||m==3||m==10)o+=al*li(uKeyC)*pow(nv,3.)*hr*(m==10?1.1:.4)*s;'}
+ float nv=1.-max(dot(n,v),0.),hr=1.-smoothstep(.8,.98,nv);if(m==11)nv=0.;${st?'':'o+=al*vec3(.14,.17,.22)+li(uRimC)*pow(nv,2.2)*hr*max(dot(n,normalize(vec3(.55,.6,-.78))),0.)*2.35*(1.-.8*smoothstep(.5,.95,n.y));if(m==5||m==3||m==10)o+=al*li(uKeyC)*pow(nv,3.)*hr*(m==10?1.1:.4)*s;'}
  o=mix(o,li(vC)*(1.6+vA.y*2.6),vA.y);if(vT.a>0.){vec3 t=li(vT.rgb);o=mix(o,t*(.3+.5*nv),vT.a*.45)+t*pow(nv,2.2)*vT.a*2.6;}
  if(znak==3)o=li(sklo.bgr)*vec3(1.7,3.8,4.6)*(1.+.095*sin(uCas*1.72));
  if(znak==4)o+=al*vec3(.24,.18,.12);

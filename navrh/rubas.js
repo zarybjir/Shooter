@@ -1,12 +1,12 @@
 // Záhyby, kování a řemení se pečou do sítě příslušného kloubu.
 const {sin,cos,PI,abs,sqrt}=Math,T=2*PI,kov='#51433a',lem='#ae8657',rub='#302a2a',cer='#100d10',rez='#713b29';
-const linka=(k,c,f,r,n=13)=>k.h(c,Array.from({length:n+1},(_,i)=>f(i/n)),r,r*.83,.76,0,n,3);
+const linka=(k,c,f,r,n=13)=>{n=Math.max(4,Math.round(n*.6));return k.h(c,Array.from({length:n+1},(_,i)=>f(i/n)),r,r*.83,.76,0,n,3)};
 function kape(k,m,barva){
  const tvar=(u,v)=>{
   const a=.61+u*(T-1.22),h=1-v,r=.17+.045*v-.148*h**6+.014*sin(11*a+2*v)+.009*cos(16*a-v);
   return [m*(r*sin(a)+.016*h**3),m*(.346-v*(.46+.085*cos(a)+.034*sin(a*5))),m*(r*cos(a)*1.21+.047*h-.06*v-.096*h**5)]
  };
- k.mat('latka').pl(barva,tvar,46,16);
+ k.mat('latka').pl(barva,tvar,34,11);
  // Přeložený přední šev přes čelo
  const lemovani=(u,v)=>{
   const a=(u-.5)*2,t=.33*v;
@@ -32,7 +32,7 @@ function klec(k){
   const a=T*u,r=.1+.043*sin(v*2.9)-.094*(1-v)**9;
   return [sin(a)*r+.028*(1-v)**6,.356-v*(.402+.063*cos(a)),cos(a)*r*1.25+.042*v+.018*cos(8*a)*sin(PI*v)]
  };
- k.mat('kov').pl('#342b2a',f,40,16,.91);
+ k.mat('kov').pl('#342b2a',f,30,12,.91);
  for(const v of [.25,.42,.9,.98])linka(k,v==.42?lem:kov,u=>f(u,v),.009,32);
  for(let i=0;i<16;i++){
   const u=i/16,p=f(u,.31);
@@ -56,11 +56,11 @@ function zastera(k,dolni){
   const z=dolni?.351-.045*v:.243+.12*sin(v*1.7);
   return [a*w,(dolni?.14:.41)-v*(dolni?.718+.045*sin(22*u)+.024*sin(67*u):.507)+.034*a,z-.109*a*a+.012*sin(25*u+v*2)+.008*cos(37*u-3*v)]
  };
- k.znak=8;k.mat('kuze').pl('#986b4f',f,40,18);k.znak=0;
+ k.znak=8;k.mat('kuze').pl('#986b4f',f,26,12);k.znak=0;
  for(const u of [.012,.22,.955]){
   linka(k,'#3e201b',v=>f(u,v),.009);
-  for(let i=0;i<13;i++){
-   const v=(i+.3)/13,p=f(u,v);p[2]+=.01;
+  for(let i=0;i<8;i++){
+   const v=(i+.3)/8,p=f(u,v);p[2]+=.01;
    k.h('#ad8c62',[[p[0]-.013,p[1]-.006,p[2]],p,[p[0]+.013,p[1]+.006,p[2]]],.003,.003,0,0,3,3)
   }
  }
@@ -82,7 +82,7 @@ function plast(k,vel,c){
   const a=.27+u*(T-.54),r=(.15+.19*(1-(1-v)**6)+.102*v+.026*sin(14*a+v*2)+.018*cos(23*a-v))*vel;
   return [r*sin(a),vel*(.57-v*(.87-.32*cos(a)+.071*cos(a*8)+.11*sin(21*a))),r*cos(a)*.77-.22*v]
  };
- k.mat('latka').pl(c,f,84,14);
+ k.mat('latka').pl(c,f,54,9);
  for(const u of [.013,.987])linka(k,'#866143',v=>f(u,v),.006,15)
 }
 export function rubas(k,p,d){
@@ -96,9 +96,9 @@ export function rubas(k,p,d){
     linka(k.mat('kov'),kov,u=>f(u,1),.012,27)
    }
    linka(k.mat('kuze'),'#34241f',u=>[.35*sin(T*u),.366-.157*cos(T*u)+.046*sin(T*u*2),.36*cos(T*u)],.026,35);
-   for(let i=0;i<36;i++){
-    const a=i*.17453;
-    k.mat('kov').t(i%2?lem:rez,.043,.009,[.355*sin(a),.366-.157*cos(a)+.046*sin(a*2),.373*cos(a)],[0,a+i%2*1.03,0],T,.92,0,9)
+   for(let i=0;i<24;i++){
+    const a=i*.2618;
+    k.mat('kov').t(i%2?lem:rez,.043,.009,[.355*sin(a),.366-.157*cos(a)+.046*sin(a*2),.373*cos(a)],[0,a+i%2*1.03,0],T,.92,0,5)
    }
    for(let i=0;i<4;i++){
     const f=(u,v)=>{const a=(u-.5)*3.95,r=.166+.034*v-.009*i;

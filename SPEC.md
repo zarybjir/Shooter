@@ -60,6 +60,7 @@ Prohlížeč s WebGL 2: počítač, Legion Go S, telefon. Three.js 0.180 uložen
 - 30. 12. 2026: převzatá verze VII (katedrála, strom povolání, kouzla, bořitelné zdi, nové modely nepřátel).
 - 30. 12. 2026: kopání a pohřbívání jako vlastní prvek hry. Důvod: hrobník hroby skoro nepotkal, na 24 mapách byly 4.
 - 30. 12. 2026: nové modely hrobů, jam a lopaty se střídmým detailem. Důvod: zrnka hlíny počítaná v obraze by neutáhl telefon ani Legion.
+- 30. 12. 2026: podrobnější modely zbraní, monster a objektů a pohyb při kopání, rychlost beze změny. Během kopání se asi 0,2 s nedá střílet.
 - 30. 12. 2026: texty ve hře anglicky, název ve hře Gravedigger. Popisy spojení uvádějí skutečné hodnoty z kódu.
 
 ## Později

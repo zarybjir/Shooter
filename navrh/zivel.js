@@ -21,7 +21,7 @@ export function knoty(C,m){
  });
 }
 export function svicen(C,t,X,zare,sv){
- const h=C.G.h;if(C.zb().id!='svice'||!C.knoty||h.sk>0||h.sek<.32)return;
+ const h=C.G.h;if(C.zb().id!='svice'||!C.knoty||h.sk>0||h.sek<.32||h.kop)return;
  const a=h.a,fp=C.fp,b=fp?C.yaw:0,k=h.klid<.09&&h.zp>.1?1:0;
  for(const [j,p] of C.knoty.entries()){
   const {x,y,z}=p,u=.14+.032*sin(t*21+j*5);

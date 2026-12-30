@@ -1,7 +1,7 @@
 import{stupne,vybava,podzemi}from'./podzemi.js';
 // Patro: dlaždice, zdi, výzdoba, kolize a hledání cesty. Rozvržení dělá krajina.js.
 import{ambit,nadvori,okoli}from'./ambit.js';import{modelyHrobu,kresliHrob}from'./hlina.js';
-import{T,Kus,Dil,Kresby,U,mZeme}from'./jadro.js';import{REK}from'./stavby.js';import{ZDI,VAR,VYS}from'./zdi.js';import{REK2}from'./stavby2.js';import{podlahy,struktura,obtisky,OB}from'./malba.js';import{krajina,TEMATA}from'./krajina.js';
+import{T,Kus,Dil,Kresby,U,mZeme}from'./jadro.js';import{REK}from'./stavby.js';import{ZDI,VAR,VYS}from'./zdi.js';import{REK2}from'./stavby2.js';import{PRED}from'./predmety.js';import{podlahy,struktura,obtisky,OB}from'./malba.js';import{krajina,TEMATA}from'./krajina.js';
 const PI=Math.PI,rn=()=>Math.random(),ri=(a,b)=>a+(rn()*(b-a+1)|0),los=a=>a[rn()*a.length|0],mich=a=>{for(let i=a.length-1;i>0;i--){const j=rn()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 export const TS=2,MW=92,MH=66;const BA=new T.Color,SVIT={houba:[3.6,'#c88ad0',.6],houbaV:[5,'#7ac8b0',.8],knihy:[2,'#ffbc5a',.2],fontana:[6,'#8ab0c0',.5]};
 // druhy dlaždic: 0 nic, 1 podlaha, 2 chodba, 3 jezírko, 4 ostny, 5 dveře, 6 vnitřní zeď, 7 prasklá zeď, 8 propast
@@ -12,7 +12,7 @@ export const SV=[
 
 export class Svet{
  constructor(sc,C){this.sc=sc;this.C=C;this.d={};U.uDet.value=struktura();const velke=/^(lustr|zvon|delo|vozik|kolej|portal|zrcadlo|sloup|podst|kovadl|oltar|strom|stalag|zebraV|vez|hrob|jama|patnik|nahrob|krizek|vyzva|rsvice|plot|police|bedny|skala|fontana|sarkofag|socha|rakevO|klec|knihy|stromN|ker|houba)/;
-  const RK={...REK,...REK2};for(const n in RK){const k=new Kus({v:0});RK[n](k);this.d[n]=new Dil(sc,k.hotovo(),{mince:160,zk:260,hrot:90,kolej:70,patnik:4,retez:70,mriz:2,mrizK:2,plot:160,police:160,bedny:160,skala:160,nahrob:110,bedna:90,zem:90,pracka:90}[n]||44,{bezStinu:/mince|^zk$|retez|kolej|pilaK/.test(n),stavba:velke.test(n)})}
+  const RK={...REK,...REK2,...PRED};for(const n in RK){const k=new Kus({v:0});RK[n](k);this.d[n]=new Dil(sc,k.hotovo(),{mince:160,zk:260,hrot:90,kolej:70,patnik:4,retez:70,mriz:2,mrizK:2,plot:160,police:160,bedny:160,skala:160,nahrob:110,bedna:90,zem:90,pracka:90}[n]||44,{bezStinu:/mince|^zk$|retez|kolej|pilaK/.test(n),stavba:velke.test(n)})}
   modelyHrobu(sc,this.d,matchMedia('(pointer:coarse)').matches);ambit(sc,this.d);vybava(this.d,(n,f,p)=>{const k=new Kus;f(k);this.d[n]=new Dil(sc,k.hotovo(),p,{bezStinu:1})});this.ob_=new Kresby(sc,obtisky(),420,{zem:1,barva:1,ro:1});this.obS=new Kresby(sc,this.ob_.m.material.uniforms.tA.value,40,{zem:1,barva:1,svit:1,ro:3});
   this.data=new Uint8Array(MW*MH*4);this.mapT=new T.DataTexture(this.data,MW,MH);this.mapT.magFilter=this.mapT.minFilter=T.NearestFilter;mZeme.uniforms.uMapa.value=this.mapT;mZeme.uniforms.uMS.value.set(MW,MH);
   this.zem=new T.Mesh(stupne(T),mZeme);this.zem.frustumCulled=false;this.zem.renderOrder=0;sc.add(this.zem);this.t=new Uint8Array(MW*MH);this.tem=new Uint8Array(MW*MH);this.rm=new Int16Array(MW*MH)}

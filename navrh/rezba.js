@@ -74,7 +74,7 @@ export function hadry(k){
 // Prohnutá krempa má na obou stranách společný okraj.
 export function klobouk(k){
  const okraj=(u,v)=>{const a=u*2*PI,r=.066+.257*v;return [sin(a)*r*1.06, (.083*sin(a)**4-.034+.017*cos(a))*v*v+.013*sin(3*a)*v,cos(a)*r]};
- k.mat('kuze').pl('#342328',okraj,48,8);
+ k.mat('latka').pl('#3a2a28',okraj,32,5);
  k.o('#37272a',[[.114,-.01],[.119,.045],[.104,.135],[.116,.18],[.097,.21],[.07,.21],[0,.184]],[0,0,0],[-.12,0,.03],[1,1,1.12],0,0,20);
  k.mat('latka').c(vin,.117,.123,.051,[0,.047,-.004],[-.12,0,0],0,0,24);
  k.mat('kov');oblouk(k,'#bf8845',t=>okraj(t,1),.005,48);

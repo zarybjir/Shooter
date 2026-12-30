@@ -8,11 +8,14 @@
 - `podzemi.js` výška terénu (`vyska`), schodiště a výbava katedrály, `katedrala.js` její modely, `ambit.js` brány a okolí nádvoří.
 - `talenty.js` data a pravidla stromu povolání, `strom.js` jeho obrazovka, `magie.js` 18 kouzel a jejich kreslení. `zivel.js` oheň a stopy střel, `vystrel.js` záblesk u ústí.
 - `jamy.js` hroby, jámy jako past a pohřbívání lopatou (pravidla), `hlina.js` modely hrobů a jam, náhrobky a odletující hroudy.
+- `kopani.js` pózy kopání a zasypávání (tělo i první osoba), časy zásahu jsou v `CASY` a řídí se jimi i pravidla v jamy.js.
+- `zbrojnice.js` modely většiny zbraní, `predmety.js` předměty a objekty (přepisují stejnojmenné ze stavby.js), `zrudy.js` modely a doplňky monster.
 - `rezba.js`, `rubas.js`, `des.js` doplňky postav přidávané do dílů kloubů. `atlas.js` textury jako data URI (1,9 MB, nečíst celé).
 - `kostra.js` pružiny kloubů, chůze s oporou nohou, dosah rukou, pád těla. `pohyb.js` pózy a pohyb všech postav, hrdina (`hrdina`), ruce v první osobě (`rukyFP`), smrt (`umri`).
 - `malba.js` podlahy, povrchy, obtisky a efekty počítané na grafické kartě při načtení patra.
 - `jadro.js` materiály, stíny, světelná mapa a hromadné kreslení, `post.js` zastínění koutů, záře a filmové ladění barev, `obraz.js` kreslení snímku a kamera shora, `oci.js` pohled z první osoby, `ikony.js` obrázky zbraní a značky, `vstup.js` ovládání, `zvuk.js` hudba a ruchy.
 - `nastroje/bot.js` zkušební hráč. `const b=BOT(A,{re:.4,lid:1})`, pak `A.krok(1/90,b.krok())`, obrazovky mezi vlnami řeší sám. Volby jsou popsané v záhlaví souboru. `A.sim=true` vypne částice.
+- `nastroje/modely.html` prohlížeč modelů. Server spusť z kořene repozitáře, pak v konzoli `arch(['z:revo','n:kat','h:brok','o:truhla'],{w:400,h:400,sl:4})`. Vrací i počty trojúhelníků.
 
 # Pravidla
 - Zadání je v SPEC.md, při změně rozhodnutí ho uprav.
@@ -41,6 +44,8 @@
 - Nepřítel v jámě zůstává v `G.foes` s `e.jam` a zamrzlým `e.sn` > 0, proto ho všechno ostatní přeskočí. Jáma není v `S.ob`, je v `G.jamy`. Po `S.rek` za běhu přiřaď `S.ob=[...S.ob]`, jinak zůstane stará mřížka.
 - Jáma je skutečná díra: podlaha a kresby na zemi se v obrysu `vJame` (jadro.js) nekreslí. Obrys musí sedět s `obrys` v hlina.js.
 - Modely drž střídmé, hra má běžet na telefonu a Legionu. Po změně vzhledu porovnej čas snímku s předchozí verzí, víc než o desetinu pomalejší nemá být. Stíny a posuny zrnek v shaderu ho u jámy zvedly 2,5krát.
+- Úder lopatou u hrobu nebo jámy spustí `h.kop` (jamy.js, `zacni`). Efekt nastane až při zabodnutí, úskok ho zruší, výstřel ho utne. S nepřítelem na dosah zůstane obyčejným švihem.
+- Počty dílů: zbraň do 7 tisíc trojúhelníků, těžší nepřítel do 20, horda do 7, mince a bodce do 350 (jsou jich desítky naráz).
 - Názvy tříd v HTML: `.v` je celoobrazovková vrstva, `.o` obrys písma, nepoužívat pro nic jiného.
 - Vzdálenost, na kterou nepřítel zasáhne, musí být větší než odstup od kamery v první osobě (nepratele.js, `C.fp`), jinak horda neškodí.
 - Po změně souboje přeměř botem `re` 0,5 s s `lid:1` shora i s `fp:1`, `neuhyba` a všechny čtyři styly, a taky hrdinu, který jen stojí.

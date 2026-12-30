@@ -1,6 +1,6 @@
 // Hroby a jámy: hrob jde vykopat třemi údery lopaty, zůstane po něm jáma. Do ní padají nepřátelé a dalším úderem je hrdina zasype.
 // Uvězněný nepřítel zůstává v G.foes s e.jam a zamrzlým e.sn, takže na něj nic nemíří a sám neútočí.
-import{sin,cos,atan2,hypot,PI,min,max,R,round,D}from'./pomoc.js';import{ruch}from'./zvuk.js';import{vyska}from'./podzemi.js';import{U}from'./jadro.js';import{kresliJamu,kresliHlinu,krokHlina,hazej}from'./hlina.js';
+import{sin,cos,atan2,hypot,PI,min,max,R,round,D,uh}from'./pomoc.js';import{ruch}from'./zvuk.js';import{CASY}from'./kopani.js';import{vyska}from'./podzemi.js';import{U}from'./jadro.js';import{kresliJamu,kresliHlinu,krokHlina,hazej}from'./hlina.js';
 const MISTO=6,RJ=1.12,DUCH='#a9ecc2';
 // kolik místa nepřítel v jámě zabere
 const vaha=e=>e.mala?1:3,plno=j=>j.p.reduce((s,e)=>s+vaha(e),0);
@@ -50,7 +50,7 @@ function zasyp(j){
  const G=C.G,S=C.S,p=j.p.filter(e=>!e.dead),n=p.length,v=plno(j);if(!n)return;
  j.pryc=1;G.jamy=G.jamy.filter(q=>q!=j);
  for(const e of p){e.jam=null;e.sn=0;C.smrt(e,0,{pad:1,hrob:1,past:1})}
- S.rek({id:0},j.x,j.z,'hrob',{prazdny:1});S.ob=[...S.ob];G.h.sh.add(S.ob.at(-1));G.pohr=(G.pohr||0)+n;
+ S.rek({id:0},j.x,j.z,'hrob',{prazdny:1});S.ob=[...S.ob];G.pohr=(G.pohr||0)+n;
  C.zar(min(60,8*v));C.hodM(j.x,j.z,n+(v>3?2:0));
  ruch('hrob');ruch('rakev');if(v>3)ruch('tajna');C.stopni(.05+.01*v);C.otres(.5+.1*v);
  C.kour(j.x,.5,j.z,14,1.3,hlina,6);C.skvrna(j.x,j.z,1.5,'#0c0808');C.svetlo(j.x,1.2,j.z,7,DUCH,.4);
@@ -61,8 +61,24 @@ function zasyp(j){
   for(const e of[...G.foes])if(!e.dead&&!(e.sn>0)&&D(e,j)<r+e.r)C.zran(e,1.6*v*(1+.15*G.vi),atan2(e.x-j.x,e.z-j.z),13,{past:1})}
  C.ui.vzal(`Buried ${n}`,v>3);
 }
-// lopata: vrací true, když úder patřil jámě
-function lopata(h,uv,ds){for(const j of[...C.G.jamy])if(j.p.length&&!h.sh.has(j)&&uv(j,D(j,h)-RJ,ds)){h.sh.add(j);zasyp(j)}}
+// Úder lopatou se u jámy s nepřáteli změní v zasypání, u hrobu v kopnutí. Když je na dosah nepřítel, zůstane úderem.
+function zacni(h){
+ const G=C.G,ds=2.5*(1+.28*(G.up.lopata||0)),uv=(o,d,q=ds)=>d<q&&(d<.9||Math.abs(uh(atan2(o.x-h.x,o.z-h.z)-h.a))<1.2),q=h.ss||1;
+ const j=G.jamy.find(j=>j.p.length&&uv(j,D(j,h)-RJ));if(j){j.t=max(j.t,.4);return{typ:2,o:j,t:0,q}}
+ if(G.foes.some(e=>!e.dead&&!(e.sn>0)&&uv(e,D(e,h)-e.r,2)))return null;
+ const o=C.S.blizko(h.x,h.z).filter(o=>o.typ=='hrob'&&o.kop<3&&uv(o,D(o,h)-o.r)).sort((a,b)=>D(a,h)-D(b,h))[0];return o?{typ:1,o,t:0,q}:null;
+}
+const dohod=(h,k)=>{k.b=1;if(k.typ==1){odhod(k.o,h,k.q);ruch('hod')}else{ruch('udus');C.otres(.35);C.kour(k.o.x,.3,k.o.z,7,.9,hlina,5)}};
+// průběh pohybu: zabodnutí, odhoz, konec; úskok ho zruší
+function kopKrok(h,dt){
+ const k=h.kop;if(!k)return;if(h.sk>0){h.kop=null;return}const c=CASY[k.typ];k.t+=dt;
+ if(k.t<c.b&&!C.fp)h.a=atan2(k.o.x-h.x,k.o.z-h.z);
+ if(!k.a&&k.t>=c.a){k.a=1;if(k.typ==2)zasyp(k.o);else if(C.S.ob.includes(k.o))C.kopej(k.o)}
+ if(!k.b&&k.t>=c.b)dohod(h,k);
+ if(k.t>=c.k)h.kop=null;
+}
+// výstřel pohyb utne, rozdělaná hlína odletí hned
+function kopUtni(h){const k=h.kop;if(k&&k.a&&!k.b)dohod(h,k);h.kop=null}
 // hrdina jámu obchází, úskokem ji přeskočí
 function kraj(h,dt){if(h.sk>0)return;for(const j of C.G.jamy){const dx=h.x-j.x,dz=h.z-j.z,d=hypot(dx,dz)||.01,l=RJ+.3;if(d<l){const s=min(l-d,dt*14);const u=h.vx*dz-h.vz*dx>0?1:-1,k=max(0,-(h.vx*dx+h.vz*dz)/d)*.6*dt*u;h.x+=dx/d*s+dz/d*k;h.z+=dz/d*s-dx/d*k}}}
 // dotyk: lopata si sama najde jámu s nepřáteli nebo hrob na dosah
@@ -80,8 +96,8 @@ function krok(dw){
  }
 }
 // hlína od rýče letí za hrdinu a do stran
-function odhod(o){if(!C.sim)hazej(C.G,o.x,o.z,18,{v:3.2,vy:4.6,y:.3,s:.9})}
-return{odhod,osad,otevri,chytni,vylez,lopata,kraj,cil,krok}}
+function odhod(o,h,q){if(C.sim)return;const a=atan2(o.x-h.x,o.z-h.z);hazej(C.G,h.x+sin(a)*.9+cos(a)*.5*q,h.z+cos(a)*.9-sin(a)*.5*q,18,{v:3.6,vy:3.4,y:1.1,s:.3,a:a+1.45*q,ro:.9})}
+return{zacni,kopKrok,kopUtni,osad,otevri,chytni,vylez,kraj,cil,krok}}
 // jáma s nepřáteli má zelený obrys, který se se zbývajícím časem stahuje
 export function kresliJamy(C,sv,X,t,na){
  const{G,S}=C;let n=0;

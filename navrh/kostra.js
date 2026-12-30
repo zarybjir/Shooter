@@ -8,7 +8,7 @@ export const NK=42;
 const KL={pan:0,n:3,t:6,h:9,p:12,l:19,np:26,nl:29,lat:32,c:34,kyv:35,z:36};
 // míry kostry: ky polovina kyčlí, s1 stehno, s2 holeň, ko výška kotníku, tr pás, ry a rm rameno, a1 paže, a2 předloktí, kr krk, L délka dvojkroku, sw pohup do stran, zd výška zdvihu, ram švih rukou, kul kulhání
 export const MIRY={};
-export const an=e=>e.an||(e.an={x:new Float32Array(NK),v:new Float32Array(NK),f:Math.random(),w:0,vx:0,vz:0,ax:0,az:0,px:null,pz:0,t:Math.random()*9,n:0});
+export const an=e=>e.an||(e.an={x:new Float32Array(NK),v:new Float32Array(NK),f:Math.random(),L:.7,w:0,vx:0,vz:0,ax:0,az:0,px:null,pz:0,t:Math.random()*9,n:0});
 const CIL=new Float32Array(NK);
 // dopružení k cíli; tv tuhost, tl útlum. Prudký útok má tuhost 700 a víc, únava kolem 50
 export function pruz(A,po,dt,tv=130,tl=15,zakl){CIL.fill(0);if(zakl)for(const k in zakl){const q=KL[k],a=zakl[k];if(a.length)for(let i=0;i<a.length;i++)CIL[q+i]=a[i];else CIL[q]=a}for(const k in po){const q=KL[k];if(q===undefined)continue;const a=po[k];if(a.length)for(let i=0;i<a.length;i++)CIL[q+i]=a[i];else CIL[q]=a}
