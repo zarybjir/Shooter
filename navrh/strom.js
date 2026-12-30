@@ -6,13 +6,13 @@ export function strom(G,M){
   const aktivni=t.aktivni==b;
   function uzel(j,n,p){
    const k=b*4+j,ma=t.uzly.includes(k),volny=prvni?!j:lze(G,k),vybran=!j&&aktivni;
-   const stav=vybran?'◆  E · Aktivní':ma?j?'✓ Naučeno':'Přepnout na E':volny?prvni?'Vybrat':'Naučit za 1 bod':j==3&&!t.uzly.includes(k-1)||j==3&&!t.uzly.includes(k-2)?'Oba talenty':j&&!t.uzly.includes(b*4)?'Vyžaduje kouzlo':'Chybí bod';
+   const stav=vybran?'◆  E · Active':ma?j?'✓ Learned':'Switch to E':volny?prvni?'Choose':'Learn for 1 point':j==3&&!t.uzly.includes(k-1)||j==3&&!t.uzly.includes(k-2)?'Needs both talents':j&&!t.uzly.includes(b*4)?'Needs the spell':'No points';
    return '<button data-a="uc:'+k+'" class="uz u'+j+(ma?' ma':'')+(vybran?' vybrany':'')+'" '+(vybran||j&&ma||!ma&&!volny?'disabled':'')+'><em>'+stav+'</em><b>'+n+'</b><small>'+p+'</small></button>';
   }
   const pas=(j,[n,s,q])=>uzel(j,n,ST[s][0]+' +'+q+ST[s][1]);
-  return '<section style="--bar:'+v.c+'">'+uzel(0,v.n+' · '+(v.cd-(t.uzly.includes(b*4+3)?2:0))+' s',v.p)+'<div class="rozv">'+pas(1,v.a)+pas(2,v.b)+'</div>'+uzel(3,'Mistrovství',v.m+' · obnova −2 s')+'</section>';
+  return '<section style="--bar:'+v.c+'">'+uzel(0,v.n+' · '+(v.cd-(t.uzly.includes(b*4+3)?2:0))+' s',v.p)+'<div class="rozv">'+pas(1,v.a)+pas(2,v.b)+'</div>'+uzel(3,'Mastery',v.m+' · cooldown −2 s')+'</section>';
  }).join('');
  const z=stromy[rem][t.aktivni],nazev=REM[rem][0];
- return ['<h2>'+nazev+'</h2>', '<div class="tal"><p>'+(prvni?'Vyber první kouzlo zdarma.':'Volné body · '+body(G)+' ·')+' Každé dvě úrovně získáš bod až do úrovně 16. Pasivní talenty platí i po přepnutí kouzla.</p><div class="vetve">'+vetve+'</div></div>',
- '<div class="da paticka">'+(prvni?'<button data-a="navrat" class="s">Zpět</button>':'')+'<span><small>Aktivní kouzlo · E</small><b style="color:'+z.c+'">'+z.n+'</b></span><button class="f0" data-a="'+(prvni?'vyraz':'navrat')+'">'+(prvni?'Vyrazit':'Do krámu')+'</button></div>'];
+ return ['<h2>'+nazev+'</h2>', '<div class="tal"><p>'+(prvni?'Choose your first spell for free.':'Free points · '+body(G)+' ·')+' Every two levels give one point, up to level 16. Passive talents stay active after you switch spells.</p><div class="vetve">'+vetve+'</div></div>',
+ '<div class="da paticka">'+(prvni?'<button data-a="navrat" class="s">Back</button>':'')+'<span><small>Active spell · E</small><b style="color:'+z.c+'">'+z.n+'</b></span><button class="f0" data-a="'+(prvni?'vyraz':'navrat')+'">'+(prvni?'Set out':'Back to shop')+'</button></div>'];
 }

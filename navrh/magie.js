@@ -22,7 +22,7 @@ export function magie(C,I,dt,mraz){
  const r=({otres:M?8.1:5.4,led:7.5,puls:8,dluh:9,mor:10})[id]||16;
  const blizko=cil.filter(e=>d(e)<r);
  if(!blizko.length&&(!I.mag||['hrob','blesk','zaval','ohen','mor','dluh','zlato'].includes(id))){
-  if(I.mag)C.ui.vzal('Žádný cíl v dosahu');return;
+  if(I.mag)C.ui.vzal('No target in range');return;
  }
  const sila=1+G.vi*.15,{x,z,a}=h;
  const znak=(x,z,r,m=.75,i=0)=>C.fx({k:'runa',x,z,r,c,i,t:m,m});

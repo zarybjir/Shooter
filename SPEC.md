@@ -7,7 +7,7 @@ Rychlá akční střílečka pro krátké, pokaždé jiné běhy. Hráč přež�
 Prohlížeč s WebGL 2: počítač, Legion Go S, telefon. Three.js 0.180 uložený v `navrh/lib`, vlastní ES moduly bez sestavení. Rekord a poslední volby v localStorage, hra funguje i bez něj.
 
 ## Průběh běhu
-- Začátek: řemeslo (6), obtížnost (klidná, běžná, krutá), pohled a jedna ze tří zbraní.
+- Začátek: povolání (6), obtížnost (klidná, běžná, krutá), pohled, jedna ze čtyř zbraní (svícen je vždy v nabídce) a jedno ze tří kouzel povolání.
 - Tři patra, v každém pět vln po 28 až 56 vteřinách a boss (Řezník, Vdova, Kat). Celý běh s nákupy asi 20 minut. Po výhře jde kopat hlouběji.
 - Patro je jedna velká krajina ze čtyř druhů čtvrtí s vlastní podlahou, světlem, zdmi a zařízením.
 - Vlna: horda (drobek, krysa, netopýr, nafouklý, hořící lebka) a mezi ní těžší nepřátelé (16 druhů), od třetí vlny strážce s aurou. Kdo zůstane daleko, přijde odjinud.
@@ -23,6 +23,7 @@ Prohlížeč s WebGL 2: počítač, Legion Go S, telefon. Three.js 0.180 uložen
 - Žeň: série zabití zrychluje hrdinu, na konci dá mince.
 
 ## Růst
+- Strom povolání: 3 větve, v každé kouzlo, dva pasivní talenty a mistrovství (kratší obnova o 2 s a silnější účinek). Bod za každé dvě úrovně do úrovně 16, utrácí se v kramu. Aktivní je jedno kouzlo, přepnutí je zdarma, pasivní talenty platí dál.
 - 16 vlastností, posily ve čtyřech vzácnostech. Zelené krystaly jsou zkušenosti, mince platí v kramu.
 - 18 zbraní, dvě v ruce. Každá zbraň dá duši. Stejná zbraň se spojí do vyšší úrovně, jiná vymění tu v ruce, roztavená nechá jen duši.
 - Brašna unese šest druhů duší do stupně 4, další druh vytlačí nejslabší. Dvojice a trojice duší tvoří 42 spojení.
@@ -33,6 +34,7 @@ Prohlížeč s WebGL 2: počítač, Legion Go S, telefon. Three.js 0.180 uložen
 - První osoba je zkušební.
 
 ## Vzhled
+- Na severu mapy vede schodiště do katedrály. Střed lodi je volný pro budoucí velké bossy. Vnitřní zdi a čtyři zlaté schránky jdou rozbít, nosné pilíře a okraj mapy ne.
 - Ponurá gotika, realistické materiály a světlo: opotřebený kámen, kost, rezavé železo, látka, svíčky a měsíc. Tlumené barvy, sytá je jen červená a zlatá u útoků.
 - Hřbitov s hrobkami a mlhou, katakomby s kostmi ve zdech, kostnice s vitrážemi.
 - Každý druh nepřítele má vlastní chůzi, nápřah, zásah a smrt. Hrdina má krok s oporou nohou, úkroky, zpětný ráz, přebíjení, lopatu, kotoul a látku kabátu.
@@ -41,6 +43,7 @@ Prohlížeč s WebGL 2: počítač, Legion Go S, telefon. Three.js 0.180 uložen
 ## Hotovo znamená
 - [x] Běh jde dohrát od výběru zbraně po Kata (robot, stovky běhů).
 - [x] Obrazovky jdou projít klávesnicí, myší, ovladačem i dotykem.
+- [ ] Přeměřit po verzi VII. Čísla níž platí pro starší verzi bez kouzel.
 - [x] Robot s lidskou chybou a reakcí 0,5 s vyhraje na běžnou obtížnost 5 z 12 běhů shora a 7 ze 14 z první osoby, na klidnou 10 ze 14. Přesný robot, který neuhýbá, 1 z 12.
 - [x] Skládání duší se vyplatí víc než jedna vylepšovaná zbraň (6 z 10 proti 2 z 10 výher).
 - [ ] Plynulost na Legion Go S a na telefonu. Vyzkouší uživatel.
@@ -53,6 +56,7 @@ Prohlížeč s WebGL 2: počítač, Legion Go S, telefon. Three.js 0.180 uložen
 - 30. 12. 2026: brašna na šest duší, jinak měl každý běh na konci všechny.
 - 30. 12. 2026: postih za stání a kousání zblízka bez pořadí. Důvod: v první osobě horda na hrdinu nedosáhla a dalo se stát na místě.
 - 30. 12. 2026: první osoba jako druhý pohled stejné hry, ne náhrada. Rozhodne vyzkoušení.
+- 30. 12. 2026: převzatá verze VII (katedrála, strom povolání, kouzla, bořitelné zdi, nové modely nepřátel).
 - 30. 12. 2026: texty ve hře anglicky, název ve hře Gravedigger. Popisy spojení uvádějí skutečné hodnoty z kódu.
 
 ## Později

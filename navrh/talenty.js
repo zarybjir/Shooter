@@ -2,29 +2,29 @@
 const v=(id,n,c,cd,p,a,b,m)=>({id,n,c,cd,p,a,b,m});
 export const stromy={
  hrobnik:[
- v('hrob','Umíráček','#a9ecc2',12,'Vysaj život až ze čtyř cílů. Každý vrátí 1 zdraví.',['Pevná ruka','sila',10],['Hrobová hlína','zivot',5],'Dvojnásobné léčení'),
- v('rubas','Rubáš','#88baff',14,'Získej na 2 s nezranitelnost a smaž okolní střely.',['Železný lem','pancir',4],['Věčný klid','regen',3],'Ochrana trvá 3 s'),
- v('exhum','Exhumace','#ffbf70',10,'Tři výbuchy v řadě před hrobníkem.',['Hluboký výkop','lopata',32],['Střelný prach','vybuch',18],'Pět výbuchů v řadě')],
+ v('hrob','Death knell','#a9ecc2',12,'Drains up to four targets. Each restores 1 health.',['Steady hand','sila',10],['Grave soil','zivot',5],'Double healing'),
+ v('rubas','Shroud','#88baff',14,'Invulnerable for 2 s and clears nearby shots.',['Iron hem','pancir',4],['Eternal rest','regen',3],'Protection lasts 3 s'),
+ v('exhum','Exhumation','#ffbf70',10,'Three explosions in a line ahead of you.',['Deep dig','lopata',32],['Gunpowder','vybuch',18],'Five explosions in a line')],
  kopac:[
- v('otres','Zemětřesení','#ff9952',9,'Rozbij okolní zdivo a odhoď nepřátele.',['Těžké ostří','lopata',40],['Železné boty','pancir',3],'O polovinu větší dosah'),
- v('kov','Železná kůže','#e2c294',16,'Získej štít na dva zásahy.',['Nýtování','pancir',5],['Žulové srdce','zivot',6],'Štít na tři zásahy'),
- v('zaval','Zával','#ffda7e',12,'Sraž kameny na tři nejbližší cíle.',['Prachárna','vybuch',22],['Rozmach','dosah',16],'Zasáhne až pět cílů')],
+ v('otres','Earthquake','#ff9952',9,'Breaks nearby walls and knocks enemies back.',['Heavy blade','lopata',40],['Iron boots','pancir',3],'50% larger radius'),
+ v('kov','Iron skin','#e2c294',16,'Shield that absorbs two hits.',['Riveting','pancir',5],['Granite heart','zivot',6],'Shield absorbs three hits'),
+ v('zaval','Cave-in','#ffda7e',12,'Drops rocks on the three nearest targets.',['Powder store','vybuch',22],['Wide swing','dosah',16],'Hits up to five targets')],
  posel:[
- v('cas','Ukradený čas','#6eeaff',11,'Zpomal okolní svět na 2 s.',['Lehký krok','pohyb',9],['Spěch','tempo',13],'Zpomalení trvá 3 s'),
- v('stih','Neomylnost','#ff9282',12,'Po dobu 2 s střílej kritické zásahy.',['Ostrý zrak','krit',7],['Dlouhá cesta','dosah',19],'Kritické zásahy po 3 s'),
- v('vitr','Zadní vítr','#9defbf',10,'Obnov úskoky, přebij a na 3 s zrychli palbu.',['Druhý dech','regen',3],['Běžec','pohyb',10],'Zrychlení trvá 5 s')],
+ v('cas','Stolen time','#6eeaff',11,'Slows the world around you for 2 s.',['Light step','pohyb',9],['Haste','tempo',13],'Slowdown lasts 3 s'),
+ v('stih','Unerring','#ff9282',12,'All shots are critical for 2 s.',['Sharp eye','krit',7],['Long road','dosah',19],'Critical shots for 3 s'),
+ v('vitr','Following wind','#9defbf',10,'Restores dodges, reloads and speeds up fire for 3 s.',['Second wind','regen',3],['Runner','pohyb',10],'Faster fire lasts 5 s')],
  zvonik:[
- v('blesk','Bouřný zvon','#bb9dff',9,'Svolej blesky na pět nejbližších cílů.',['Hromosvod','zivly',25],['Rytmus','tempo',11],'Blesky na osm cílů'),
- v('rez','Rezonance','#ffd961',14,'Doplň 30 žáru před bonusy a odraz blízké střely.',['Rozžhavený kov','zar',24],['Ozvěna','vybuch',18],'Doplň 50 žáru před bonusy'),
- v('puls','Trojí úder','#ff8a4c',12,'Tři tlakové vlny postupně odhodí dav.',['Těžký zvon','sila',12],['Zvučina','dosah',16],'Přidej dvě vlny')],
+ v('blesk','Storm bell','#bb9dff',9,'Calls lightning on the five nearest targets.',['Lightning rod','zivly',25],['Rhythm','tempo',11],'Lightning on eight targets'),
+ v('rez','Resonance','#ffd961',14,'Adds 30 heat before bonuses and deflects nearby shots.',['Glowing metal','zar',24],['Echo','vybuch',18],'Adds 50 heat before bonuses'),
+ v('puls','Triple strike','#ff8a4c',12,'Three pressure waves knock the crowd back.',['Heavy bell','sila',12],['Resounding','dosah',16],'Two more waves')],
  vdovec:[
- v('led','Zimní smutek','#79deff',10,'Zmraz okolní běžné nepřátele a rozpusť střely.',['Ledové žíly','zivly',24],['Otužilost','pancir',4],'Zdvojnásob dobu mrazu'),
- v('ohen','Pohřební hranice','#ff844a',11,'Tři ohnivé údery na nepřátele.',['Popel','vybuch',22],['Žár hranice','zar',19],'Pět ohnivých úderů'),
- v('mor','Černý závoj','#cbff6a',10,'Nakaz viditelné nepřátele v okolí morem.',['Jedovatý hrot','zivly',27],['Krevní pouto','kradez',2],'Dvojnásobná dávka moru')],
+ v('led','Winter mourning','#79deff',10,'Freezes nearby regular enemies and dissolves shots.',['Ice veins','zivly',24],['Hardiness','pancir',4],'Doubles freeze duration'),
+ v('ohen','Funeral pyre','#ff844a',11,'Three fire strikes on enemies.',['Ashes','vybuch',22],['Pyre heat','zar',19],'Five fire strikes'),
+ v('mor','Black veil','#cbff6a',10,'Infects visible enemies nearby with plague.',['Poison tip','zivly',27],['Blood bond','kradez',2],'Double plague dose')],
  kramar:[
- v('zlato','Zlatý déšť','#ffcc54',10,'Zasáhni až pět cílů a přitáhni všechny mince.',['Zlatokopec','sklizen',6],['Šťastná ruka','stesti',13],'Každý zásah má o 60 % větší sílu'),
- v('dluh','Krvavý dluh','#fa7e83',12,'Za každých 10 mincí přidej 1 k síle úderu na okolní cíle, nejvýš 8. Mince zůstanou.',['Vymáhání','sila',13],['Dlouhé prsty','magnet',38],'Limit bonusu stoupne na 16'),
- v('sklad','Černý trh','#97ebce',14,'Přebij všechny zbraně a střílej 2 s bez spotřeby munice.',['Zásoby','tempo',12],['Pojistka','zivot',5],'Munice zdarma po 3 s')]
+ v('zlato','Golden rain','#ffcc54',10,'Hits up to five targets and pulls in all coins.',['Gold digger','sklizen',6],['Lucky hand','stesti',13],'Each hit is 60% stronger'),
+ v('dluh','Blood debt','#fa7e83',12,'Hits nearby targets. Every 10 coins held add 1 power, up to 8. Coins are kept.',['Collection','sila',13],['Long fingers','magnet',38],'Bonus limit rises to 16'),
+ v('sklad','Black market','#97ebce',14,'Reloads all weapons and firing uses no ammo for 2 s.',['Supplies','tempo',12],['Insurance','zivot',5],'Free ammo for 3 s')]
 };
 export function zaloz(G,i=0){G.tal={aktivni:i,uzly:[i*4]};G.h.mag=0}
 export function body(G){return Math.max(0,Math.min(9,1+Math.floor(G.lv/2))-G.tal.uzly.length)}

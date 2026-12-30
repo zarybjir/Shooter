@@ -5,6 +5,9 @@
 - `navrh/hra.js` pravidla souboje a krok hry, `vlny.js` složení vln, nasazování, místa zájmu a žeň, `posily.js` vlastnosti, úrovně, truhly a kram (jen pravidla), `rozhrani.js` ukazatele a obrazovky.
 - `nepratele.js` chování, `kulky.js` nepřátelské střely, `pasti.js` zařízení, `specialy.js` speciální útoky, `relikvie.js` bonusy a jejich háčky, `zbrane.js` data zbraní, duší a spojení.
 - `krajina.js` čtvrtě, celky a rozmístění mapy, `svet.js` dlaždice, kolize a hledání cesty. `zdi.js` gotické zdi podle pater, `stavby.js`, `stavby2.js` ostatní modely prostředí, `postavy.js` díly hrdiny, zbraní a nepřátel, `postavy2.js` horda.
+- `podzemi.js` výška terénu (`vyska`), schodiště a výbava katedrály, `katedrala.js` její modely, `ambit.js` brány a okolí nádvoří.
+- `talenty.js` data a pravidla stromu povolání, `strom.js` jeho obrazovka, `magie.js` 18 kouzel a jejich kreslení. `zivel.js` oheň a stopy střel, `vystrel.js` záblesk u ústí.
+- `rezba.js`, `rubas.js`, `des.js` doplňky postav přidávané do dílů kloubů. `atlas.js` textury jako data URI (1,9 MB, nečíst celé).
 - `kostra.js` pružiny kloubů, chůze s oporou nohou, dosah rukou, pád těla. `pohyb.js` pózy a pohyb všech postav, hrdina (`hrdina`), ruce v první osobě (`rukyFP`), smrt (`umri`).
 - `malba.js` podlahy, povrchy, obtisky a efekty počítané na grafické kartě při načtení patra.
 - `jadro.js` materiály, stíny, světelná mapa a hromadné kreslení, `post.js` zastínění koutů, záře a filmové ladění barev, `obraz.js` kreslení snímku a kamera shora, `oci.js` pohled z první osoby, `ikony.js` obrázky zbraní a značky, `vstup.js` ovládání, `zvuk.js` hudba a ruchy.
@@ -31,6 +34,9 @@
 - Poškození od zařízení a relikvií volat s `{past:1}`, jinak ho sníží pancíř.
 - Překážky hledej přes `S.blizko(x,z)`, ne procházením `S.ob`, jsou jich stovky.
 - Kreslení musí fungovat v obou pohledech: co je mimo záběr rozhoduje `C.na`, svislé plochy natoč podle `C.fp`.
+- Mapa není rovná: na sever od `stred` klesá schodištěm. Výšku přičítá samo kreslení (`dej`, `usek`, `m4`), pravidla počítají jen s `x`, `z`. Promítání myši a kamera ji berou z `vyska(z)`.
+- Zdi jdou zbourat (`bourat` v hra.js), kromě `S.pilire` a `S.opory`. Po změně dlaždice musí sedět `S.t`, `S.rm`, `S.data` i `S.pas`.
+- Kouzlo na dotyku a ovladači se sesílá samo, na klávesnici klávesou E (`I.mag`). Bot kouzla sám nesesílá a body do stromu nedává, nastav `I.mag=1` po `b.krok()`.
 - Názvy tříd v HTML: `.v` je celoobrazovková vrstva, `.o` obrys písma, nepoužívat pro nic jiného.
 - Vzdálenost, na kterou nepřítel zasáhne, musí být větší než odstup od kamery v první osobě (nepratele.js, `C.fp`), jinak horda neškodí.
 - Po změně souboje přeměř botem `re` 0,5 s s `lid:1` shora i s `fp:1`, `neuhyba` a všechny čtyři styly, a taky hrdinu, který jen stojí.
