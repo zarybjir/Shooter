@@ -56,7 +56,9 @@ const vybuch=C.vybuch=(x,z,r0,d,o={})=>{if(hl>5)return;hl++;if(!o.puk){const v=1
 const rozbij=C.rozbij=(o,d)=>{if(o.hp>1e6||o.pryc)return;o.hp-=d;o.tres=.12;if(o.hp>0){jiskry(o.x,1,o.z,4,'#d0d0cc',9);return}trosky(C,o.x,o.z);o.pryc=1;S.ob=S.ob.filter(q=>q!=o);if(o.vyb)vybuch(o.x,o.z,2.9,6*sila(),{zly:1});else{ruch('kosti');kour(o.x,.5,o.z,6,.9,['#8a8680','#c9b48a','#6a6660'][S.pt%3],5);jiskry(o.x,.8,o.z,12,'#f4e7c8',13);skvrna(o.x,o.z,.9,'#0c0808');if(G.boj&&R()<(o.typ=='urna'?.6:.12))hodM(o.x,o.z,1+(R()*3|0))}};
 C.dopad=(x,z,m)=>{G.vlny.push({x,z,r:.6,v:8,m,h:0,u:4});ruch('vybuch');otres(.7);kour(x,.2,z,8,.7,'#b8b0a4',7);for(const o of[...S.ob])if(hypot(o.x-x,o.z-z)<2)rozbij(o,9)};
 // ---------- zásahy ----------
-const zran=C.zran=(e,d,a,k=0,o={})=>{if(e.dead||e.sn>0||e.nehm>0)return false;if(e.st=='odd')d*=1.4;if(e.stit>0){e.stit-=d;e.bl=.05;ruch('cink');jiskry(e.x,1.3,e.z,4,'#ffb222',12,a,.8);if(e.stit<=0)G.fx.push({k:'kruh',x:e.x,z:e.z,r0:.8,r1:2.2,t:.2,m:.2,c:'#ffb222'});return true}if(e.zm>0)d*=1.4;if(e.k=='rakvar'&&!o.past&&!['saje','odd','omr'].includes(e.st)&&abs(uh(a-e.a-PI))<.95){d*=.1;ruch('cink');jiskry(e.x+sin(e.a)*.9,1.3,e.z+cos(e.a)*.9,3,'#c4d0e4',10,e.a,.8)}if(e.arm&&!o.past)d*=1-e.arm;if(G.mer)G.mer(e,d,o);e.hp-=d;e.bl=.07;const v=e.boss?.1:e.k=='lihen'?0:e.k=='reznik'||e.elit?.35:e.k=='plivac'?0:e.mala?1.15:1;e.kx+=sin(a)*k*v;e.kz+=cos(a)*k*v;if(k>5)e.naraz=.25;jiskry(e.x,1.2+e.y*.4,e.z,min(6,2+d*.8|0),S.S.krev,15,a,.7);if(d>1&&R()<.4)skvrna(e.x+sin(a)*(.5+R()),e.z+cos(a)*(.5+R()),.25+min(.5,d*.08));if(e.hp<=0)smrt(e,a,o);else if(!(G.zvT>G.t)){G.zvT=G.t+.035;ruch('zasah')}return true};
+const zran=C.zran=(e,d,a,k=0,o={})=>{if(e.dead||e.sn>0||e.nehm>0)return false;if(e.st=='odd')d*=1.4;if(e.stit>0){e.stit-=d;e.bl=.05;ruch('cink');jiskry(e.x,1.3,e.z,4,'#ffb222',12,a,.8);if(e.stit<=0)G.fx.push({k:'kruh',x:e.x,z:e.z,r0:.8,r1:2.2,t:.2,m:.2,c:'#ffb222'});return true}if(e.zm>0)d*=1.4;if(e.k=='rakvar'&&!o.past&&!['saje','odd','omr'].includes(e.st)&&abs(uh(a-e.a-PI))<.95){d*=.1;ruch('cink');jiskry(e.x+sin(e.a)*.9,1.3,e.z+cos(e.a)*.9,3,'#c4d0e4',10,e.a,.8)}if(e.k=='zvonik'&&!o.past&&!['odd','omr'].includes(e.st)){d*=.55;if(!(G.znT>G.t)){G.znT=G.t+.06;ruch('cink')}jiskry(e.x+sin(a+PI)*.6,1.3,e.z+cos(a+PI)*.6,2,'#ffd9a0',10,a+PI,.8);
+  // lopatou do zvonu: rozezní se, omráčí svého nosiče i všechny kolem
+  if(o.lop&&!(e.zn>G.t)){e.zn=G.t+6;e.kyv=1.4;e.st='omr';e.t=1.5;ruch('zvonek');otres(.6,a);G.fx.push({k:'kruh',x:e.x,z:e.z,r0:.8,r1:6.5,t:.35,m:.35,c:'#cfe6ff'});for(const f of G.foes)if(f!=e&&!f.dead&&!f.boss&&!f.jam&&!(f.sn>0)&&!f.klam&&['jde','nap','odd'].includes(f.st)&&!['lihen','lebka','varhanik'].includes(f.k)&&D(f,e)<6.5){f.st='omr';f.t=1.1}}}if(e.arm&&!o.past)d*=1-e.arm;if(G.mer)G.mer(e,d,o);e.hp-=d;e.bl=.07;const v=e.boss?.1:e.k=='lihen'?0:e.k=='reznik'||e.elit?.35:e.k=='plivac'?0:e.mala?1.15:1;e.kx+=sin(a)*k*v;e.kz+=cos(a)*k*v;if(k>5)e.naraz=.25;jiskry(e.x,1.2+e.y*.4,e.z,min(6,2+d*.8|0),S.S.krev,15,a,.7);if(d>1&&R()<.4)skvrna(e.x+sin(a)*(.5+R()),e.z+cos(a)*(.5+R()),.25+min(.5,d*.08));if(e.hp<=0)smrt(e,a,o);else if(!(G.zvT>G.t)){G.zvT=G.t+.035;ruch('zasah')}return true};
 // stavy, které zbraň nechává na cíli
 function stavy(e,s,pc){const dl=1+.35*(G.up.jed||0);if(s.e_ohen){e.oh=max(e.oh||0,min(3+3*s.e_ohen,(e.oh||0)+pc*s.e_ohen));e.oht=2.6*dl;e.ohS=max(e.ohS||1,(s.ur||1)*(s.zv||1))}if(s.e_mor){e.mo=max(e.mo||0,min(4+4*s.e_mor,(e.mo||0)+pc*s.e_mor*.7*dl));e.ohS=max(e.ohS||1,(s.ur||1)*(s.zv||1))}if(s.e_mraz)mraz(e,pc*s.e_mraz*.18*(s.zv||1),dl)}
 function mraz(e,v,dl=1){e.mr=(e.mr||0)+v*(e.boss?.3:e.elit?.5:1);e.mrt=2.4*dl;if(e.mr>=1){if(e.boss){e.mr=.9;return}e.mr=.1;e.zm=1.0*dl;const zs=zb().s;if(zs.sp.para&&e.oh>0){const q=e.oh;e.oh=0;vybuch(e.x,e.z,2.1,(2+q*.5)*zs.ur)}if(e.st!='omr'){e.st='jde';e.t=.5;e.y=e.k=='lebka'?1.1:e.k=='netopyr'?1.4:0}ruch('led')}}
@@ -68,7 +70,7 @@ function lebky(w,s){const h=G.h;for(let i=0;i<(s.sp.hejno?2:1);i++){const a=h.a+
 // násobek poškození ze spojení, účinky po zásahu
 const nasS=(e,s)=>s?(s.sp.kartac&&D(e,G.h)<4.6?1.5:1)*(s.sp.hnev&&G.h.hp*2<=G.h.mhp?1.6:1):1,kritS=s=>2.2*(s?.sp.snajpr?1.4:1);
 function poZasahu(e,s,w,kr,zm,b){if(!s)return;if(kr){if(s.sp.kreh&&zm){e.zm=0;for(let i=0;i<5;i++)strep(e,i/5*6.283+R(),1.6*s.ur,'led')}if(s.sp.popravci&&!e.dead&&!e.boss&&e.hp<e.max*.25)zran(e,1e5,0,0,{past:1,krit:1,sp:s.sp});if(s.sp.kulomet&&w)w.nab=min(s.nab,w.nab+1)}if(b){if(s.sp.rampouch&&b.hit.size>1&&!e.dead)mraz(e,.35);if(s.sp.lovec&&e.dead&&!b.zp){b.pr++;b.t=max(b.t,.5)}}}
-const smrt=C.smrt=(e,a,o={})=>{if(e.dead)return;e.dead=1;G.zab++;
+const smrt=C.smrt=(e,a,o={})=>{if(e.dead)return;e.dead=1;if(e.klam){kour(e.x,1,e.z,8,.8,['#dff0ff','#7fa8e0'],4);ruch('duh');return}G.zab++;
  if(!C.sim&&!o.pad&&Number.isFinite(a)&&!['duch','vdova','bvdo'].includes(e.k)){
   const kost=['kostra','strel','drobek','lebka','pes'].includes(e.k);
   C.fx({k:'trist',x:e.x,y:(e.k=='krysa'?.35:e.mala?.72:1.04)*e.s,z:e.z,a,kost,t:.44,m:.44,n:e.mala?5:11})
@@ -111,7 +113,7 @@ function hrac(dt,I){const h=G.h,w=zb(),ml=hypot(I.mx,I.mz),mx=ml>1?I.mx/ml:I.mx,
  if(h.bk>0&&(h.sn>0||!G.boj)&&h.sk<=.02){h.bk=0;if(G.boj)h.sn--;h.sc=0;const pf=G.zlC<=0&&hrozba();h.sk=USK;h.sa=ml>.2?atan2(mx,mz):h.a;h.sek=9;ruch('uskok');kour(h.x,.2,h.z,4,.4,'#b8b0a4',4);Q.uskok();if(G.up.stin&&G.boj)G.stiny.push({x:h.x,z:h.z,t:.45});if(pf)zlomek()}
  const dl=S.dl(h.x/TS|0,h.z/TS|0);
  if(h.sk>0){h.sk-=dt;const vu=26*(.55+.9*max(0,h.sk)/USK);h.vx=sin(h.sa)*vu;h.vz=cos(h.sa)*vu;h.nez=max(h.nez,.07);C.fx({k:'duch',x:h.x,z:h.z,t:.16,m:.16,c:'#a8c4ff',a:h.sa});Q.behemUskoku();if(h.sk<=0){h.sk=0;h.vx*=.28;h.vz*=.28}}
- else{const v=7.9*(G.up.olovo?.88:1)*(1+st('pohyb')/100)*(1+.025*(G.zen||0))*(h.kop&&h.kop.t<.42?.3:h.sek<.1?.55:1)*(dl==3||G.site.some(q=>D(q,h)<q.r)?.48:1),k=1-exp(-(ml>.1?20:26)*dt);h.vx+=(mx*v-h.vx)*k;h.vz+=(mz*v-h.vz)*k;
+ else{const v=7.9*(G.up.olovo?.88:1)*(1+st('pohyb')/100)*(1+.025*(G.zen||0))*(h.kop&&h.kop.t<.42?.3:h.sek<.1?.55:1)*(1-.13*min(3,G.drz||0))*(dl==3||G.site.some(q=>D(q,h)<q.r)?.48:1),k=1-exp(-(ml>.1?20:26)*dt);h.vx+=(mx*v-h.vx)*k;h.vz+=(mz*v-h.vz)*k;
   if(dl==3&&S.pt%3>0){h.baz+=dt;if(R()<dt*20)kour(h.x,.2,h.z,1,.35,S.S.tox[0],1);if(h.baz>.9){h.baz=0;rana(h.x-h.vx,h.z-h.vz,2)}}else h.baz=max(0,h.baz-dt*2)}
  h.run+=(min(1,hypot(h.vx,h.vz)/7)-h.run)*min(1,dt*16);h.f+=dt*15*h.run;h.x+=h.vx*dt;h.z+=h.vz*dt;S.srazka(h,.38);J.kraj(h,dt);
  // propast: spadne ten, kdo nad ní skončí bez úskoku
@@ -123,7 +125,7 @@ function lopata(h){const ds=2.5*(1+.28*(G.up.lopata||0)),si=2.6*(1+.5*(G.up.lopa
  for(const e of[...G.foes]){if(h.sh.has(e)||e.sn>0||e.nehm>0)continue;const d=D(e,h)-e.r;if(!uv(e,d,ds))continue;h.sh.add(e);const a=atan2(e.x-h.x,e.z-h.z);
   if(e.k=='lebka'){G.foes=G.foes.filter(q=>q!=e);const c=cil(h.a,1.2,e),b=c?atan2(c.x-e.x,c.z-e.z):h.a;G.moje.push({typ:'lebka',x:e.x,z:e.z,y:1.1,vx:sin(b)*28,vz:cos(b)*28,d:4*sila(),r:.55,t:.8,m:.8,k:10,pr:0,od:0,nav:0,ret:0,bum:1.8,hit:new Map});G.zab++;V.zenPlus();ruch('cink');stop(.05);otres(.35,b);G.fx.push({k:'hvez',x:e.x,z:e.z,y:1.2,r:1.7,t:.1,m:.1,c:'#ffe9a0',a:R()});continue}
   if(e.st=='omr'){const v=e.boss||e.elit;stop(.1);otres(.9,a);G.fx.push({k:'hvez',x:e.x,z:e.z,y:1.4,r:3,t:.16,m:.16,c:'#fff',a:R()});svetlo(e.x,1.5,e.z,7,'#ff5a4a',.2);ruch('parir');zran(e,16*sila(),a,20,{past:1});Q.poprava();if(e.boss)e.t=min(e.t,.35);continue}
-  if(zran(e,si,a,13)){stop(.035);otres(.3,a)}}
+  if(zran(e,si,a,13,{lop:1})){stop(.035);otres(.3,a)}}
  for(const k of G.kul){if(k.t<=0||!uv(k,D(k,h)-k.r,ds+.35))continue;if(k.typ=='oko'){k.t=0;jiskry(k.x,1.2,k.z,8,'#ff5a5a',12);continue}if(!k.zl)continue;k.t=0;C.odrazMoje(k,1);if(k.sekera||k.typ=='lebka')k.od&&(k.od.bezZ=0);G.odr++;C.zar(9);h.scd=min(h.scd,.2);komb(1);stop(.045);otres(.25,h.a)}
  PA.lopata(h,uv,ds+.35,h.sh);
  for(const a of [-.36,0,.36])for(let q=.45;q<=ds+.25;q+=.35){
@@ -162,6 +164,7 @@ function krok(dt,I){const h=G.h;if(I.skok)h.bk=.13;if(I.sek)h.bs=.13;G.neg-=dt;G
    else if(l.typ=='trh'){l.t=l.m=.38;kour(l.x,.3,l.z,4,.55,['#ff8a1a','#5a4686','#ffd24a'],5);jiskry(l.x,.4,l.z,5,'#ff7a1a',15);za()}
    else if(l.typ=='jed'){l.t=l.m=2.2;ruch('kosti');kour(l.x,.3,l.z,9,1,['#b6ff2e','#5fae1f'],4)}
    else if(l.typ=='pliv'){ruch('flas2');K.rozpad({x:l.x,z:l.z,f:R()*2,od:null},6,'plivanec',7.4,{t:2});kour(l.x,.5,l.z,7,.7,['#b44bff','#6a1ca8'],5);za()}
+   else if(l.typ=='sipy'){l.t=l.m=.6;ruch('jehla');kour(l.x,.2,l.z,3,.4,'#8a8478',3);za()}
    else if(l.typ=='kous'){za(4)}
    else if(l.typ=='ruce'){kour(l.x,.3,l.z,8,.7,['#4a3c2e','#2a221a'],6);ruch('kosti');l.t=l.m=.45;za(3)}
    else if(l.typ=='puk'){za(4);l.t=0;vybuch(l.x,l.z,l.r,9*mira('hp',G.vi),{zly:1,puk:1})}

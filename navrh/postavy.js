@@ -1,7 +1,7 @@
 import{stinLebky,des}from'./des.js';
 import{opasek,sukne,holen,zbroj,manzeta,hadry,klobouk,plast}from'./rezba.js';
 // Postavy: modely po dílech. Počátky dílů jsou v kloubech, končetiny míří po ose -Y, dopředu je +Z. Pohyb řeší kostra.js a pohyb.js.
-import{Kus,Dil}from'./jadro.js';import{MIRY}from'./kostra.js';import{D2,POC2}from'./postavy2.js';import{ZBR}from'./zbrojnice.js';import{ZR,zruda}from'./zrudy.js';
+import{Kus,Dil}from'./jadro.js';import{MIRY}from'./kostra.js';import{D2,POC2}from'./postavy2.js';import{ZBR}from'./zbrojnice.js';import{ZR,zruda}from'./zrudy.js';import{NX,nasadNove}from'./nemrtvi.js';
 const PI=Math.PI,{sin,cos,abs}=Math,KO='#e6dac0',KS='#c0ac86',CE='#0a090b',RU='#7c1420',RT='#5a1018',ZL='#b08a3c',OC='#a4a8ae',ZE='#3a3b41',DR='#5a3a24';
 let sem=11;const R=()=>(sem=(sem*16807)%2147483647)/2147483647,j=v=>(R()-.5)*v;
 // ---------- stavební prvky ----------
@@ -49,7 +49,7 @@ export const pruhL=(k,c,o)=>{const n=o.n||6,m=o.m||6,tr=Array.from({length:n+1},
 const rukav=(k,c,l,r0,r1,o={})=>vl(k,c,[[0,-.075],[r0*.75,-.06],[r0*1.06,-.01],[r0,l*.25],[(r0+r1)/2,l*.6],[r1,l],[r1*.7,l+.015]],[1,1,o.z||.95],0,0,o.d||12);
 const noha=(k,c,l,r0,r1,o={})=>vl(k,c,[[0,-.05],[r0*.8,-.035],[r0,.03],[r0*(o.sval||1),l*.3],[(r0+r1)/2,l*.62],[r1,l-.02],[r1*1.02,l+.02],[0,l+.045]],[1,1,1],[0,0,0],0,o.d||12);
 const bota=(k,c,v=1,o={})=>{k.mat('kuze');k.b(c,[0,-.015*v,-.02*v],[.05*v,.055*v,.06*v],0,0,0,4);k.b(c,[0,-.035*v,.07*v],[.047*v,.036*v,.105*v],[.08,0,0],0,0,4);k.e('#1a1512',[[-.032,-.085],[.032,-.085],[.038,-.03],[.032,.02],[.046,.09],[.036,.155],[0,.178],[-.036,.155],[-.046,.09],[-.032,.02],[-.038,-.03]].map(([x,z])=>[x*v,z*v]),.016*v,[0,-.052*v,0],[PI/2,0,0]);k.q('#1a1512',[0,-.071*v,-.05*v],[.033*v,.009*v,.032*v]);k.h('#4a3626',[[-.045*v,.0,.0],[-.03*v,.022*v,.045*v],[0,.026*v,.055*v],[.03*v,.022*v,.045*v],[.045*v,.0,.0]],.0075*v,.0075*v,0,0,7,4);if(o.k)k.mat('kov').b(OC,[0,-.042*v,.155*v],[.042*v,.026*v,.035*v],0,.8,0,3)};
-export const D={};
+export const D={};export{kst,predl,prsty,pest,chod,kos,panev,vl,rukav,noha,bota};
 MIRY.lid={ky:.105,s1:.46,s2:.45,ko:.08,tr:.15,ry:.37,rm:.2,rz:-.01,a1:.3,a2:.27,kr:.47,L:1.5,sw:.025,sy:.05};
 const miry=(n,o)=>MIRY[n]={...MIRY.lid,...o};
 // ---------- hrdina: hrobník v dlouhém kabátě a klobouku ----------
@@ -248,12 +248,7 @@ D.lebka={telo(k){lebka(k,1.75,'#ff8a2a',KO,[0,-.2,0]);for(const s of[-1,1])k.h('
 
 export let P={};
 // kolik kusů dílu smí být naráz na obrazovce, včetně ležících těl
-const POC={hrob:4,kostra:34,strel:24,doktor:14,reznik:10,vdova:12,kat:4,pes:30,lebka:50,mnich:12,plivac:12,mimik:8,zvonik:14,duch:14,jezd:8,kun:8,pavouk:16,varhan:6,hrac:6,rakvar:12},NAS={ste:2,hol:2,bot:2,ram:2,pre:2,ruk:2,cip:7,cip2:7,car:5,clan:4,lal:5,jaz:3,ocas:2},HU={kostra:.85,strel:.85,pes:.85,lebka:.8,hrob:1.15};
+const POC={hrob:4,kostra:34,strel:24,doktor:14,reznik:10,vdova:12,kat:4,pes:30,lebka:50,mnich:12,plivac:12,mimik:8,zvonik:14,duch:14,jezd:8,kun:8,pavouk:16,varhan:6,hrac:6,rakvar:12},NAS={ste:2,hol:2,bot:2,ram:2,pre:2,ruk:2,cip:7,cip2:7,car:5,clan:4,lal:5,jaz:3,ocas:2,lamp:1},HU={kostra:.85,strel:.85,pes:.85,lebka:.8,hrob:1.15};
 import{rubas}from"./rubas.js";
-export function priprav(sc){Object.assign(D,D2);for(const p in ZR)Object.assign(D[p],ZR[p]);for(const p in D){P[p]={};const n=POC[p]||0,ct=/^(pes|kun)$/.test(p)?2:p=='pavouk'?4:1;for(const d in D[p]){const k=new Kus({hu:POC2[p]?(p=='drobek'&&d!='hlava'?.66:.85):HU[p]||.95});D[p][d](k);des(k,p,d);zruda(k,p,d);
- if((p=='kostra'||p=='drobek'||p=='strel')&&(d=='hlava'||d=='cel')){
-  const m=p=='drobek'?.68:.82;
-  for(const [a] of k.s)for(let i=0;i<a.length;i+=3){a[i]*=m;a[i+1]*=m+.06;a[i+2]*=m}
- }
- rubas(k,p,d);P[p][d]=new Dil(sc,k.hotovo(),POC2[p]?POC2[p][d]:Math.ceil(n*(NAS[d]||1)*(/ste|hol/.test(d)?ct:1)*1.5)+6)}}}
+export function priprav(sc){Object.assign(D,D2);for(const p in ZR)Object.assign(D[p],ZR[p]);const nove=nasadNove();for(const p in D){P[p]={};const n=POC[p]||0,ct=/^(pes|kun)$/.test(p)?2:p=='pavouk'?4:1;for(const d in D[p]){const k=new Kus({hu:POC2[p]?.85:HU[p]||.95});D[p][d](k);if(!nove.has(p+'.'+d)){des(k,p,d);zruda(k,p,d);rubas(k,p,d)}NX[p]?.[d]?.(k);P[p][d]=new Dil(sc,k.hotovo(),POC2[p]?POC2[p][d]:Math.ceil(n*(NAS[d]||1)*(/ste|hol/.test(d)?ct:1)*1.5)+6)}}}
 export const vsechny=f=>{for(const p in P)for(const d in P[p])f(P[p][d])};

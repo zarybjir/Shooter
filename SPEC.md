@@ -60,6 +60,16 @@ Prohlížeč s WebGL 2: počítač, Legion Go S, telefon. Three.js 0.180 uložen
 - 30. 12. 2026: převzatá verze VII (katedrála, strom povolání, kouzla, bořitelné zdi, nové modely nepřátel).
 - 30. 12. 2026: kopání a pohřbívání jako vlastní prvek hry. Důvod: hrobník hroby skoro nepotkal, na 24 mapách byly 4.
 - 30. 12. 2026: nové modely hrobů, jam a lopaty se střídmým detailem. Důvod: zrnka hlíny počítaná v obraze by neutáhl telefon ani Legion.
+- 30. 12. 2026: přepracovaní nepřátelé, aby se nedali zaměnit (vypadali komicky a všichni jako postava v plášti). Styly boje:
+  - Duelist (šermíř): krouží, uskočí před střelou a odpoví výpadem, umí klamný nápřah. Když mine, je odkrytý.
+  - Huntsman (lovec): zlatý šíp jde odrazit, déšť šípů míří na směr útěku.
+  - Plague doctor: očkuje ostatní (rychlejší, hojí se) a vyvolává plazivce.
+  - Penitent (kajícník): hvězda z pěti čar, otáčivý paprsek, štít pro ostatní.
+  - Bell bearer (zvoník): zvon tlumí střely, lopatou do zvonu omráčí všechny kolem.
+  - Wraith (přízrak): objeví se i s dvojníky, předzvěst má jen pravý.
+  - Widow (vdova): klikatý steh, jehly, prsteny s mezerou.
+  - Crawler (plazivec): pověsí se na hrdinu a zpomalí ho, setřese ho úskok.
+  - Headless rider (jezdec): mezi nájezdy hází vlastní lebku, jde odrazit.
 - 30. 12. 2026: podrobnější modely zbraní, monster a objektů a pohyb při kopání, rychlost beze změny. Během kopání se asi 0,2 s nedá střílet.
 - 30. 12. 2026: texty ve hře anglicky, název ve hře Gravedigger. Popisy spojení uvádějí skutečné hodnoty z kódu.
 
