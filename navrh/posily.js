@@ -1,14 +1,15 @@
+import{zaloz}from'./talenty.js';
 // Růst hrdiny: řemesla, vlastnosti a posily za úroveň, truhly a kram mezi vlnami. Obrazovky kreslí rozhrani.js, tady jsou jen pravidla.
 import{R,floor,round,min,max,los,mich,vaha}from'./pomoc.js';import{ruch}from'./zvuk.js';import{ZB,EF,SP,MAXE,nova,duseZ,pridej,spoje}from'./zbrane.js';import{RE}from'./relikvie.js';
 // vlastnost: [název, jednotka, přírůstek podle vzácnosti I–IV, výklad, znak]
 export const ST={
-zivot:['Health','',[3,5,8,13],'Maximum health','srdce'],regen:['Regeneration','',[2,3,4,6],'Health per fifteen seconds','kapka'],kradez:['Life steal','%',[1,2,3,4],'Chance to heal on hit','zub'],pancir:['Armor','',[1,2,3,5],'Reduces damage taken','stit'],
-sila:['Damage','%',[6,10,15,24],'All weapons and souls','mec'],tempo:['Fire rate','%',[6,10,15,24],'Faster shots and reloads','naboj'],krit:['Critical hit','%',[4,6,10,16],'Chance of 2.2× damage','oko'],dosah:['Range','%',[10,16,24,36],'Shots fly farther','sip'],
-vybuch:['Explosions','%',[12,20,30,48],'Explosion damage and size','bomba'],zivly:['Elements','%',[12,20,30,48],'Fire, lightning, frost and plague','plamen'],lopata:['Shovel','%',[18,30,45,70],'Strikes and deflected shots','lopata'],zar:['Heat','%',[12,20,30,48],'Special charges faster','hvezda'],
-pohyb:['Move speed','%',[3,5,8,12],'','bota'],stesti:['Luck','',[8,14,22,34],'Rarer upgrades, more health drops','jetel'],sklizen:['Income','',[4,7,11,17],'Coins after each wave','mince'],magnet:['Pickup range','%',[25,40,60,90],'Coins fly in from farther away','magnet']};
+zivot:['Zdraví','',[3,5,8,13],'Nejvyšší zdraví','srdce'],regen:['Hojení','',[2,3,4,6],'Zdraví za patnáct vteřin','kapka'],kradez:['Krádež života',' %',[1,2,3,4],'Šance na zdraví při zásahu','zub'],pancir:['Pancíř','',[1,2,3,5],'Snižuje zranění','stit'],
+sila:['Poškození',' %',[6,10,15,24],'Všechny zbraně a duše','mec'],tempo:['Rychlost palby',' %',[6,10,15,24],'Kratší prodleva i přebíjení','naboj'],krit:['Kritický zásah',' %',[4,6,10,16],'Šance na 2,2násobek','oko'],dosah:['Dosah',' %',[10,16,24,36],'Střely letí dál','sip'],
+vybuch:['Výbuchy',' %',[12,20,30,48],'Síla i velikost výbuchů','bomba'],zivly:['Živly',' %',[12,20,30,48],'Oheň, blesk, mráz a mor','plamen'],lopata:['Lopata',' %',[18,30,45,70],'Údery a odražené střely','lopata'],zar:['Žár',' %',[12,20,30,48],'Rychleji nabitý speciál','hvezda'],
+pohyb:['Rychlost chůze',' %',[3,5,8,12],'','bota'],stesti:['Štěstí','',[8,14,22,34],'Vzácnější posily, víc zdraví na zemi','jetel'],sklizen:['Sklizeň','',[4,7,11,17],'Mince po každé vlně','mince'],magnet:['Přitažlivost',' %',[25,40,60,90],'Mince přiletí z větší dálky','magnet']};
 export const VZ=['','I','II','III','IV'];
-export const REM={hrobnik:['Gravedigger','Balanced start','+5 health, +3 income',{zivot:5,sklizen:3}],kopac:['Digger','Shovel as the main weapon','+90% shovel, +2 armor, −15% fire rate',{lopata:90,pancir:2,tempo:-15}],posel:['Messenger','Fast but fragile','+14% move speed, +10% fire rate, −6 health',{pohyb:14,tempo:10,zivot:-6}],zvonik:['Bell ringer','Relies on specials','+70% heat, +20% explosions, −10% damage',{zar:70,vybuch:20,sila:-10}],vdovec:['Widower','Two random souls at the start','Two souls, +15% elements, −5 health',{zivly:15,zivot:-5},2],kramar:['Peddler','Invests in the future','+12 income, −15% prices, −15% damage',{sklizen:12,sila:-15},0,.85]};
-export const OBT={klidna:['Calm',{hp:.85,dm:.85,n:.95}],bezna:['Normal',{hp:1,dm:1,n:1}],kruta:['Brutal',{hp:1.3,dm:1.35,n:1.15}]};
+export const REM={hrobnik:['Hrobník','Vyrovnaný začátek','+5 zdraví, +3 sklizeň',{zivot:5,sklizen:3}],kopac:['Kopáč','Lopata jako hlavní zbraň','+90 % lopata, +2 pancíř, −15 % rychlost palby',{lopata:90,pancir:2,tempo:-15}],posel:['Posel','Rychlý, ale křehký','+14 % chůze, +10 % rychlost palby, −6 zdraví',{pohyb:14,tempo:10,zivot:-6}],zvonik:['Zvoník','Žije ze speciálů','+70 % žár, +20 % výbuchy, −10 % poškození',{zar:70,vybuch:20,sila:-10}],vdovec:['Vdovec','Dvě náhodné duše hned','Dvě duše, +15 % živly, −5 zdraví',{zivly:15,zivot:-5},2],kramar:['Kramář','Investuje do budoucna','+12 sklizeň, ceny −15 %, −15 % poškození',{sklizen:12,sila:-15},0,.85]};
+export const OBT={klidna:['Klidná',{hp:.85,dm:.85,n:.95}],bezna:['Běžná',{hp:1,dm:1,n:1}],kruta:['Krutá',{hp:1.3,dm:1.35,n:1.15}]};
 export const BRAS=6,potreba=l=>round(9+6*l+.95*l*l);
 export function posily(C){
 const st=C.stat=k=>C.G.st[k]||0,zd=()=>C.G.vi;
@@ -41,7 +42,7 @@ function kovat(i){const G=C.G,w=G.h.zbr[i],c=cenaK(w);if(w.ur>=maxU()||G.mince<c
 function prodat(i){const G=C.G,h=G.h;if(h.zbr.length<2)return;const w=h.zbr[i];G.mince+=prodej({typ:'zbran',w});h.zbr.splice(i,1);h.iz=0;C.prepocti(true);ruch('mince');C.ui.mezi(G)}
 function vyber(i){C.G.h.iz=i;C.ui.zbrane(C.G);C.ui.mezi(C.G)}
 // začátek běhu: řemeslo, obtížnost a jedna ze tří zbraní
-function start(rem='hrobnik',obt='bezna'){const G=C.G;G.stav='mezi';G.mz={krok:'start',rem,obt,zbr:mich(Object.keys(ZB)).slice(0,3)};C.ui.mezi(G)}
-function zacni(id){const G=C.G,M=G.mz,r=REM[M.rem];G.rem=M.rem;G.obt=M.obt;G.ob=OBT[M.obt][1];G.h.zbr=[nova(id)];G.h.iz=0;for(const k in r[3])G.st[k]=(G.st[k]||0)+r[3][k];if(r[4])for(const k of mich(Object.keys(EF).filter(q=>q!=ZB[id].e)).slice(0,r[4]))G.duse[k]=1;C.prepocti(true);G.h.hp=G.h.mhp;ruch('vezmi');G.mz=null;C.patro(0)}
+function start(rem='hrobnik',obt='bezna'){const G=C.G;G.stav='mezi';G.mz={krok:'start',rem,obt,zbr:['svice',...mich(Object.keys(ZB).filter(x=>x!='svice')).slice(0,3)]};C.ui.mezi(G)}
+function zacni(id){const G=C.G,M=G.mz,r=REM[M.rem];G.rem=M.rem;if(!G.tal)zaloz(G);G.obt=M.obt;G.ob=OBT[M.obt][1];G.h.zbr=[nova(id)];G.h.iz=0;for(const k in r[3])G.st[k]=(G.st[k]||0)+r[3][k];if(r[4])for(const k of mich(Object.keys(EF).filter(q=>q!=ZB[id].e)).slice(0,r[4]))G.duse[k]=1;C.prepocti(true);G.h.hp=G.h.mhp;ruch('vezmi');G.mz=null;C.patro(0)}
 function hotovo(){const G=C.G;G.drz=(G.mz.zb||[]).filter(o=>o&&o.drz);G.mz=null;C.dalsiVlna()}
 return{start,zacni,otevri,dalsi,prehod,posila,truhla,koupit,drz,kovat,prodat,vyber,hotovo,cenaP,cenaK,maxU,prodej,kam,vytlaci,vezmi,zbran,relikvie,pridejS}}
