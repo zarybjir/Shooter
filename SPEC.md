@@ -1,0 +1,59 @@
+# Hrobník
+
+## Účel
+Rychlá akční střílečka pro krátké, pokaždé jiné běhy. Hráč přežívá vlny nemrtvých na otevřené mapě, mezi vlnami se posiluje a skládá zbraně, duše a relikvie. Závisí na uhýbání, míření a na tom, co z nabídky poskládá.
+
+## Prostředí
+Prohlížeč s WebGL 2: počítač, Legion Go S, telefon. Three.js 0.180 uložený v `navrh/lib`, vlastní ES moduly bez sestavení. Rekord a poslední volby v localStorage, hra funguje i bez něj.
+
+## Průběh běhu
+- Začátek: řemeslo (6), obtížnost (klidná, běžná, krutá), pohled a jedna ze tří zbraní.
+- Tři patra, v každém pět vln po 28 až 56 vteřinách a boss (Řezník, Vdova, Kat). Celý běh s nákupy asi 20 minut. Po výhře jde kopat hlouběji.
+- Patro je jedna velká krajina ze čtyř druhů čtvrtí s vlastní podlahou, světlem, zdmi a zařízením.
+- Vlna: horda (drobek, krysa, netopýr, nafouklý, hořící lebka) a mezi ní těžší nepřátelé (16 druhů), od třetí vlny strážce s aurou. Kdo zůstane daleko, přijde odjinud.
+- Místa zájmu, stačí stát v kruhu: truhla, oltář krve (posila za zdraví), hrobka strážce, rituální kruh, studna. Líhně vypouštějí krysy a netopýry, dokud je hráč nezničí.
+- Po vlně: otevření truhel, výběr posily za každou úroveň, kram.
+
+## Pravidla souboje
+- Červenému útoku jde jen uhnout, zlatý jde odrazit lopatou. Každý útok má předzvěst, dotek sám nezraňuje.
+- Úskok je celou dobu nezranitelný. Těsné uhýbání nabíjí speciální útok, úskok na poslední chvíli zpomalí čas.
+- Najednou smí zdálky útočit jen omezený počet nepřátel, s pořadím vlny roste. Kdo je u hrdiny déle než půl vteřiny, kousne i mimo pořadí.
+- Stání na místě se trestá: po 2,6 s sahají ze země ruce, s předzvěstí a stále častěji. Kdo jen stojí, do 15 vteřin zemře.
+- Nic běžného neumírá na jednu ránu: horda snese v průměru 4 až 6 zásahů, těžší nepřítel 7 a víc.
+- Žeň: série zabití zrychluje hrdinu, na konci dá mince.
+
+## Růst
+- 16 vlastností, posily ve čtyřech vzácnostech. Zelené krystaly jsou zkušenosti, mince platí v kramu.
+- 18 zbraní, dvě v ruce. Každá zbraň dá duši. Stejná zbraň se spojí do vyšší úrovně, jiná vymění tu v ruce, roztavená nechá jen duši.
+- Brašna unese šest druhů duší do stupně 4, další druh vytlačí nejslabší. Dvojice a trojice duší tvoří 42 spojení.
+- 53 relikvií, z toho 5 prokletých.
+
+## Pohled
+- Shora (výchozí) a z první osoby, přepíná tlačítko pod mapou, klávesa V, Y na ovladači a volba v pauze i na začátku. Pravidla jsou stejná. V první osobě smí ze zad útočit jen dva nepřátelé naráz, zranění je o 15 % nižší a směr hrozeb ukazují oblouky kolem zaměřovače.
+- První osoba je zkušební.
+
+## Vzhled
+- Ponurá gotika, realistické materiály a světlo: opotřebený kámen, kost, rezavé železo, látka, svíčky a měsíc. Tlumené barvy, sytá je jen červená a zlatá u útoků.
+- Hřbitov s hrobkami a mlhou, katakomby s kostmi ve zdech, kostnice s vitrážemi.
+- Každý druh nepřítele má vlastní chůzi, nápřah, zásah a smrt. Hrdina má krok s oporou nohou, úkroky, zpětný ráz, přebíjení, lopatu, kotoul a látku kabátu.
+- Když je obraz pomalý, sám postupně ubere rozlišení a jemné efekty.
+
+## Hotovo znamená
+- [x] Běh jde dohrát od výběru zbraně po Kata (robot, stovky běhů).
+- [x] Obrazovky jdou projít klávesnicí, myší, ovladačem i dotykem.
+- [x] Robot s lidskou chybou a reakcí 0,5 s vyhraje na běžnou obtížnost 5 z 12 běhů shora a 7 ze 14 z první osoby, na klidnou 10 ze 14. Přesný robot, který neuhýbá, 1 z 12.
+- [x] Skládání duší se vyplatí víc než jedna vylepšovaná zbraň (6 z 10 proti 2 z 10 výher).
+- [ ] Plynulost na Legion Go S a na telefonu. Vyzkouší uživatel.
+
+## Rozhodnutí
+- 29. 12. 2026: koncept Hrobník, komiksový inkoust, rychlý souboj.
+- 30. 12. 2026: místo komiksového inkoustu realistická ponurá gotika a nové animace postav. Pravidla souboje beze změny.
+- 30. 12. 2026: místo místností otevřená mapa, vlny a levelování mezi nimi. Důvod: hra má smysl ve velkém počtu nepřátel, v místnostech nevynikla.
+- 30. 12. 2026: zdraví je číslo, ne životy, kvůli hordě a drobnému zranění.
+- 30. 12. 2026: brašna na šest duší, jinak měl každý běh na konci všechny.
+- 30. 12. 2026: postih za stání a kousání zblízka bez pořadí. Důvod: v první osobě horda na hrdinu nedosáhla a dalo se stát na místě.
+- 30. 12. 2026: první osoba jako druhý pohled stejné hry, ne náhrada. Rozhodne vyzkoušení.
+
+## Později
+- Podle vyzkoušení: jeden z pohledů jako hlavní, případně mapa a nepřátelé upravení pro něj.
+- Odemykání řemesel a zbraní mezi běhy, další patra.

@@ -1,0 +1,47 @@
+// Kostra a pohyb: pružinové pózy, krok s nohama opřenýma o zem, ruce dosahující na zbraň, dozvuk zásahu a pád těla.
+// Póza je pole úhlů a posunů, ke které se postava dopruží. Proto má každý pohyb rozběh, překmit i dojezd a nic neskáče.
+import{T,kost,matice}from'./jadro.js';
+const{sin,cos,abs,min,max,PI,sqrt,atan2,hypot,exp}=Math,V=()=>new T.Vector3,cl=(x,a,b)=>x<a?a:x>b?b:x,hl=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
+// kanály pózy: pánev posun 0–2 a sklon 3–5, trup 6–8, hlava 9–11, pravá ruka 12–18 (rameno, loket, zápěstí), levá 19–25, pravá noha 26–28, levá 29–31,
+// 32–33 látka, 34 čelist, 35 závaží, 36–41 zbraň v obou rukou (poloha a sklon)
+export const NK=42;
+const KL={pan:0,n:3,t:6,h:9,p:12,l:19,np:26,nl:29,lat:32,c:34,kyv:35,z:36};
+// míry kostry: ky polovina kyčlí, s1 stehno, s2 holeň, ko výška kotníku, tr pás, ry a rm rameno, a1 paže, a2 předloktí, kr krk, L délka dvojkroku, sw pohup do stran, zd výška zdvihu, ram švih rukou, kul kulhání
+export const MIRY={};
+export const an=e=>e.an||(e.an={x:new Float32Array(NK),v:new Float32Array(NK),f:Math.random(),w:0,vx:0,vz:0,ax:0,az:0,px:null,pz:0,t:Math.random()*9,n:0});
+const CIL=new Float32Array(NK);
+// dopružení k cíli; tv tuhost, tl útlum. Prudký útok má tuhost 700 a víc, únava kolem 50
+export function pruz(A,po,dt,tv=130,tl=15,zakl){CIL.fill(0);if(zakl)for(const k in zakl){const q=KL[k],a=zakl[k];if(a.length)for(let i=0;i<a.length;i++)CIL[q+i]=a[i];else CIL[q]=a}for(const k in po){const q=KL[k];if(q===undefined)continue;const a=po[k];if(a.length)for(let i=0;i<a.length;i++)CIL[q+i]=a[i];else CIL[q]=a}
+ if(!A.n){A.n=1;A.x.set(CIL);return}if(dt<=0)return;const n=Math.ceil(dt*130),d=dt/n,x=A.x,v=A.v;for(let j=0;j<n;j++)for(let i=0;i<NK;i++){const la=i==32||i==33||i==35,K=la?55:tv,B=la?5.5:tl;v[i]+=((CIL[i]-x[i])*K-v[i]*B)*d;x[i]+=v[i]*d}}
+// rychlost v soustavě postavy a fáze kroku podle skutečně uražené dráhy
+export function chuze(A,x,z,a,s,dt,R){if(A.px===null||hypot(x-A.px,z-A.pz)>3){A.px=x;A.pz=z;A.vx=A.vz=0}if(dt<=0)return;const vx=(x-A.px)/dt/s,vz=(z-A.pz)/dt/s,S=sin(a),C=cos(a),lx=vx*C-vz*S,lz=vx*S+vz*C,k=1-exp(-dt*16);A.ax=mix(A.ax,(lx-A.vx)*k/dt,.2);A.az=mix(A.az,(lz-A.vz)*k/dt,.2);A.vx+=(lx-A.vx)*k;A.vz+=(lz-A.vz)*k;A.px=x;A.pz=z;A.t+=dt;const v=hypot(A.vx,A.vz);A.w+=(hl(.15,1.1,v)-A.w)*(1-exp(-dt*12));A.L=R.L*(.62+.2*min(v,7));A.f=(A.f+v*dt/A.L)%1}
+const a0=V(),u=V(),p=V(),e=V(),b0=V(),X=V(),Y=V(),Z=V(),r0=V(),M=new T.Matrix4,H=[null,null];
+const osa=(r,o,d,ref)=>{Y.copy(d).normalize().negate();Z.copy(ref).addScaledVector(Y,-ref.dot(Y)).normalize();X.crossVectors(Y,Z);M.makeBasis(X,Y,Z).setPosition(o);return matice().multiplyMatrices(r,M)};
+// dvě kosti od A k B; pól je směr kolena nebo lokte, zn = kam míří přední strana vůči pólu
+export function ik(r,ax,ay,az,bx,by,bz,l1,l2,px,py,pz,zn){a0.set(ax,ay,az);u.set(bx-ax,by-ay,bz-az);let d=u.length();const m=(l1+l2)*.997;if(d<.04){u.set(0,-.04,0);d=.04}u.divideScalar(d);if(d>m)d=m;const q=(l1*l1-l2*l2+d*d)/(2*d),h=sqrt(max(0,l1*l1-q*q));p.set(px,py,pz);p.addScaledVector(u,-p.dot(u));if(p.lengthSq()<1e-6)p.set(0,0,1);p.normalize();e.copy(a0).addScaledVector(u,q).addScaledVector(p,h);b0.copy(a0).addScaledVector(u,d);r0.copy(p).multiplyScalar(zn);H[0]=osa(r,a0,Y.copy(e).sub(a0).clone(),r0);H[1]=osa(r,e,Y.copy(b0).sub(e).clone(),r0);return H}
+const F=[0,0,0,0];
+// poloha chodidla: opora jede proti pohybu přesně rychlostí těla, švih se vrací obloukem
+function chodidlo(A,R,q,v,dx,dz){let f=A.f+(q>0?0:.5+(R.kul||0)*.09);f-=Math.floor(f);const S=cl(.64-.042*v,.35,.64),kr=q>0&&R.kul?1-R.kul*.45:1,L=A.L*S*kr;let l,y=0,n=0;if(f<S){const t=f/S;l=(.5-t)*L;n=t<.18?-.38*(1-t/.18):t>.6?.85*((t-.6)/.4)**1.7*min(1,v*.4):0}else{const t=(f-S)/(1-S),c=t*t*(3-2*t);l=(-.5+c)*L;y=sin(PI*t)*(R.zd??.1)*(.7+.2*v)*kr;n=mix(.95*min(1,v*.4),-.4,hl(.05,.9,t))}const w=A.w;F[0]=dx*l*w;F[1]=y*w;F[2]=dz*l*w;F[3]=n*w*(abs(dz)*.75+.25);return F}
+const Lp=new T.Matrix4,ky=V();
+// celá postava. S díly, R míry, o: x,y,z,a,s, po cílová póza, tv,tl pružina, krok 0–1 váha kroku, k hotová kořenová matice, ruce 'fk' nebo 'zb'
+export function postava(S,R,A,o,dt,put){const s=o.s||1;if(!o.k)chuze(A,o.x,o.z,o.a,s,dt,R);pruz(A,o.po||{},dt,o.tv,o.tl,o.zakl);const x=A.x,k=o.k||kost(null,o.x,o.y||0,o.z,0,o.a,0,s),v=hypot(A.vx,A.vz),dx=v>.05?A.vx/v:0,dz=v>.05?A.vz/v:1,w=A.w*(o.krok??1),f=A.f*2*PI,S0=cl(.64-.042*v,.35,.64),cf=cos(f),beh=hl(2.4,4.6,v),kul=R.kul||0;
+
+ const st=cos(2*(f-PI*S0)),hop=(.016+.011*min(v,5))*(R.hop??1)*w,vy=R.ko+R.s1+R.s2-.03-(.03+.012*min(v,5))*w+st*hop*(1-2*beh)-kul*.07*max(0,cos(f-PI*S0))*w,sw=(R.sw??.025)*w*cos(f-PI*S0),di=sin(A.t*(R.dech||1.9));
+ Lp.copy(kost(null,x[0]+sw,vy+x[1],x[2],x[3]+w*(dz*min(v,6)*.022),x[4]-.15*cf*w*dz*(R.kv??1),x[5]-dx*min(v,6)*.014*w+sw*.7*(R.kol??1)));const pan=matice().multiplyMatrices(k,Lp);put('pan',pan);if(S.suk)put('suk',kost(pan,0,R.sy||0,0,x[32]-x[3]*.7,0,x[33]-x[5]));
+ // nohy
+ if(S.ste&&!o.bezNoh)for(const q of[1,-1]){const c=chodidlo(A,R,q,v,dx,dz),i=q>0?29:26,kk=o.krok??1,fx=q*(R.st??R.ky*1.15)+c[0]*kk+x[i],fy=R.ko+c[1]*kk+x[i+1],fz=c[2]*kk+x[i+2]+q*(R.roz??.03),n=c[3]*kk+(o.spic||0);ky.set(q*R.ky,0,0).applyMatrix4(Lp);const zv=n>0?R.ko*.0+.11*sin(n):0,h=ik(k,ky.x,ky.y,ky.z,fx,fy+zv,fz-(n>0?.02:0),R.s1,R.s2,q*.18+sin(x[4])*.6,.0,1,1);put('ste',h[0]);put('hol',h[1]);if(S.bot)put('bot',kost(k,fx,fy+zv,fz,n,x[4]*.5+q*.12,0))}
+ // trup a hlava: hlava drží směr, i když se tělo naklání
+ const tr=kost(pan,0,R.tr,0,x[6]+di*.012,x[7]+.24*cf*w*dz*(R.kv??1),x[8]-sw*.9);put('trup',tr);if(S.cape)put('cape',kost(tr,0,R.cy||.4,R.cz||-.08,x[32]*1.1+.06-x[6]*.8,0,x[33]*.8));
+ const nk=x[3]+x[6],hx=x[9]-nk*(o.kloub??.55)+st*hop*1.4,hm=kost(tr,0,R.kr,R.kz||0,hx,x[10]-(x[7]+x[4])*.75-.09*cf*w,x[11]-x[8]*.5);if(!o.bezHlavy){put('hlava',hm);if(S.cel)put('cel',kost(hm,0,R.cey??.055,R.cez??.0,x[34],0,0));if(S.klob&&!o.bezKlob)put('klob',kost(hm,0,R.kly||.2,R.klz||0,x[32]*-.12,0,x[33]*.12));if(S.vlas)put('vlas',kost(hm,0,.14,-.06,x[32]*1.2-hx*.6,0,x[33]))}
+ let hP,hL,zb=null;const vR=(q,i,sk)=>{const r=kost(tr,q*R.rm,R.ry+di*.006,R.rz||0,x[i]+sk,x[i+1],x[i+2]),l=kost(r,0,-R.a1,0,x[i+3]-abs(sk)*.35,0,0);put('ram',r);put('pre',l);const h=kost(l,0,-R.a2,0,x[i+4],x[i+5],x[i+6]);if(S.ruk)put('ruk',h);return h},svih=(R.ram??.55)*(.35+.13*min(v,5))*cf*w*dz;
+ if(o.zb){zb=kost(tr,x[36],x[37],x[38],x[39],x[40],x[41]);if(o.zp)zb.multiply(o.zp);const E=zb.elements;Lp.copy(tr).invert();const uch=(d,q,vo)=>{if(vo)ky.set(vo[0],vo[1],vo[2]);else{ky.set(E[12]-E[4]*d,E[13]-E[5]*d,E[14]-E[6]*d).applyMatrix4(Lp)}const h=ik(tr,q*R.rm,R.ry,R.rz||0,ky.x,ky.y,ky.z,R.a1,R.a2,q*(o.lok??.55),-1,-.35,-1);put('ram',h[0]);put('pre',h[1]);const m=vo?kost(h[1],0,-R.a2,0,0,0,0):matice().copy(zb);if(!vo){m.elements[12]=E[12]-E[4]*d;m.elements[13]=E[13]-E[5]*d;m.elements[14]=E[14]-E[6]*d}if(S.ruk)put('ruk',m);return m};hP=uch(o.uP??0,-1,o.vP);hL=o.lFK?vR(1,19,svih):uch(o.uL??.42,1,o.vL);if(S.zbr&&!o.bezZbrane)put('zbr',zb)}
+ else{hP=vR(-1,12,-svih);hL=vR(1,19,svih);if(S.zbr&&!o.bezZbrane){const h=o.zbrL?hL:hP;if(o.svis!=null){const m=kost(k,0,0,0,o.svis+x[35],0,o.svisB||0);m.elements[12]=h.elements[12];m.elements[13]=h.elements[13];m.elements[14]=h.elements[14];put('zbr',m)}else put('zbr',h)}}
+ return{k,pan,tr,hP,hL,hl:hm,zb}}
+// zásah: trhnutí trupu, hlavy a paží ve směru rány (u = úhel vůči postavě, q síla)
+export function trhni(A,uh,q){const v=A.v,S=sin(uh),C=cos(uh),r=()=>Math.random()-.5;v[6]+=C*q*5;v[8]-=S*q*5;v[7]+=r()*q*7;v[9]-=C*q*6;v[11]+=S*q*5+r()*q*3;v[2]+=C*q*.6;v[0]+=S*q*.6;v[12]+=C*q*5+r()*q*4;v[19]+=C*q*5+r()*q*4;v[14]-=q*3;v[21]+=q*3;v[1]-=q*.35;v[32]-=C*q*4;v[33]+=S*q*3}
+// ---------- pád: tělo se převrátí přes chodidla ve směru rány, dopadne, zhoupne se a zůstane ležet ----------
+export function padTelo(q,dt){if(dt>0){q.t+=dt;const n=Math.ceil(dt*120),d=dt/n;for(let i=0;i<n;i++){if(q.u<PI/2){q.w+=(9.5*sin(max(.12,q.u))+(q.t<.12?q.sil*9:0))*d*1.15;q.u+=q.w*d;if(q.u>=PI/2){q.u=PI/2-.001;if(q.w>1.1){q.w*=-.17;q.dop=(q.dop||0)+1}else{q.w=0;q.u=PI/2;q.lez=1}}}}const f=exp(-dt*(q.lez?9:3.2));q.vx*=f;q.vz*=f}const l=sin(q.u);return l}
+export const korenPadu=(q,s,tl)=>{const l=sin(q.u),k=kost(null,q.x,(q.y||0)+l*tl*s-(q.pot||0),q.z,0,q.d,0,s),r=kost(k,0,0,0,q.u,0,0);return kost(r,0,0,0,0,q.a-q.d,0)};
+// postup vylézání z hrobu 0–1: nejdřív ruce, potom trup opřený o okraj, nakonec nohy
+export function lezPoza(p,t){const w=sin(t*13),q=sin(t*9+1);return p<.42?{y:-1.02+p*.35,po:{h:[-.6,q*.3,0],p:[-2.95+w*.2,0,.12,-.25-q*.2],l:[-2.95-w*.2,0,-.12,-.25+q*.2],t:[0,w*.1,0],c:.4}}:p<.8?{y:mix(-.87,-.4,(p-.42)/.38),po:{pan:[0,0,-.12],n:[.35,0,0],t:[.55,w*.12,0],h:[-.5,q*.25,0],p:[-1.15,0,-.5,-.5],l:[-1.15,0,.5,-.5],np:[0,.3,.1],c:.3}}:{y:mix(-.4,0,(p-.8)/.2),po:{pan:[0,-.22,0],n:[.3,0,0],t:[.5,0,0],h:[-.4,0,0],p:[-.6,0,-.3,-.6],l:[-.6,0,.3,-.6],np:[0,.1,.25]}}}
+export{cl,hl,mix};
