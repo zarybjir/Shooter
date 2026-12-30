@@ -20,6 +20,27 @@ dvoj:{n:'Twin',p:'Fires forward and backward',e:'zpet',kad:.13,nab:18,pre:.75,ks
 harp:{n:'Harpoon',p:'Pulls targets toward you',e:'hak',kad:.5,nab:4,pre:.7,ks:1,roz:0,v:52,d:3.7,t:.45,r:.34,k:0,pr:2,vl:{hak:2},ot:.3,typ:'harp'},
 flas:{n:'Plague flask',p:'Poison cloud that spreads',e:'mor',kad:.55,nab:4,pre:.9,ks:1,roz:.03,v:20,d:1.15,t:.75,r:.36,k:0,mrak:2.1,vl:{mor:2},ot:.2,typ:'flaska'},
 kosa:{n:'Blood scythe',p:'Wide arc at close range',e:'upir',kad:.4,nab:5,pre:.6,ks:1,roz:0,v:27,d:4.2,t:.15,r:1.6,k:9,pr:99,ot:.35,typ:'kosa'}};
+// proměny: zbraň aspoň IV. úrovně a duše s druhého stupně dají novou zbraň se stejným základem. z = změněné hodnoty, poškození navíc o čtvrtinu
+export const EVO={
+brok:{n:'Widowmaker',p:'Twelve pellets, each piercing two targets',s:'prur',z:{ks:12,roz:.62,pr:2,nab:6,ot:.65}},
+revo:{n:'Devil’s Six',p:'Every round ricochets to four more targets',s:'odr',z:{od:4,krit:.35,kad:.17}},
+samo:{n:'Hellspitter',p:'Incendiary stream with a double magazine',s:'ohen',z:{nab:72,kad:.055,vl:{ohen:2},d:1.15}},
+kuse:{n:'Ballista Choir',p:'Fan of five bolts through the whole crowd',s:'broky',z:{ks:5,roz:.34,pr:9,d:4.6}},
+kadi:{n:'Black Censer',p:'Larger blast that leaves a plague cloud',s:'mor',z:{bum:3.1,mrak:2.4,vl:{mor:2},d:6}},
+puska:{n:'Judgement',p:'The shot calls lightning on everyone it hits',s:'blesk',z:{vl:{blesk:5},d:12.5,kad:.72}},
+svice:{n:'Dragon’s Breath',p:'Long, wide cone of fire',s:'vel',z:{t:.54,r:.76,d:.62,vl:{ohen:3}}},
+hromn:{n:'Tempest',p:'Two bolts, each jumping between eight targets',s:'nav',z:{ks:2,skok:7}},
+zebro:{n:'Ribcage',p:'Four ribs fan out and return',s:'broky',z:{ks:4,roz:1.3,nab:6,d:3.4}},
+roj:{n:'Plague Queen',p:'Twin swarms that infect',s:'mor',z:{ks:2,roz:1.2,vl:{mor:2},nab:30}},
+pila:{n:'Reaper’s Disc',p:'Two huge blades with nine bounces',s:'navrat',z:{ks:2,roz:.3,od:9,r:.8,t:3.2}},
+pist:{n:'Thunder Organ',p:'Enormous wave charged with lightning',s:'blesk',z:{r:1.45,vl:{blesk:3},kad:.42}},
+lebk:{n:'Burning Legion',p:'Three flaming skulls at once',s:'ohen',z:{ks:3,roz:.7,vl:{ohen:2},d:3.4}},
+slzy:{n:'Glacier',p:'Seven shards that pierce and freeze',s:'prur',z:{ks:7,roz:.6,pr:2}},
+dvoj:{n:'Quartet',p:'Fires in four directions',s:'kad',z:{vl:{zpet:3},kad:.11,nab:26}},
+harp:{n:'Leviathan',p:'The hook explodes and drags the crowd in',s:'vyb',z:{bum:2.1,vl:{hak:4},d:5.4}},
+flas:{n:'Pandemic',p:'Three flasks with larger clouds',s:'vyb',z:{ks:3,roz:.7,mrak:2.8}},
+kosa:{n:'Harvest Moon',p:'Vast arc that flies back',s:'sila',z:{r:2.2,t:.2,ret:1,d:5}}};
+export const EVU=4,EVD=2,jmZ=w=>w.evo?EVO[w.id].n:ZB[w.id].n,poZ=w=>w.evo?EVO[w.id].p:ZB[w.id].p,jdeEvo=(w,D)=>!w.evo&&w.ur>=EVU&&(D[EVO[w.id].s]||0)>=EVD;
 // spojení: vzniknou, jakmile má hrdina všechny uvedené duše, a platí pro každou jeho zbraň
 export const SP={
 hmor:[['ohen','mor'],'Burning plague','Infected enemies explode on death'],boure:[['mraz','blesk'],'Ice storm','Lightning freezes'],peklo:[['ohen','vyb'],'Inferno','Explosions leave fire'],trist:[['odr','broky'],'Splinter shot','Shots split when they bounce'],bumer:[['navrat','vyb'],'Boomerang','Shots explode when they turn back'],zen:[['krit','upir'],'Blood harvest','Critical kills heal more'],hejno:[['lebka','nav'],'Flock','Skulls fly in pairs'],kul:[['prur','sila'],'Stake','Each pierce adds damage'],triska:[['mraz','vyb'],'Ice burst','Explosions freeze'],pretiz:[['kad','blesk'],'Overload','Rapid fire throws lightning'],kleste:[['hak','zpet'],'Pincers','Rear shots pull enemies in'],obr:[['vel','lebka'],'Giant skull','Skull explosions are twice as large'],
@@ -35,8 +56,8 @@ export const pridej=(kam,co)=>{for(const k in co)kam[k]=Math.min(MAXE,(kam[k]||0
 export const soucet=(duse,zbr)=>zbr.reduce((o,w)=>pridej(o,duseZ(w)),{...duse});
 export const spoje=D=>Object.keys(SP).filter(k=>SP[k][0].every(q=>D[q]>0));
 // st = vlastnosti z posil (procenta), up = relikvie, D = duše
-export function spocti(w,up={},D={},st={}){const b=ZB[w.id],q=k=>(D[k]||0)+(b.vl?.[k]||0),v=k=>(st[k]||0)/100,s=w.s={...b},u=UR(w.ur),op=up.opile?1:0,vic=b.ks>2,te=max(.35,1+v('tempo'));s.sp={};for(const k of spoje(D))s.sp[k]=1;s.ur=u*max(.3,1+v('sila'));s.zv=1+v('zivly');s.ks=b.ks+(vic?2:1)*q('broky')+(op?2:0);s.roz=b.roz+(vic?.05:.11)*q('broky')+op*.3;s.kad=b.kad/(1+.11*q('kad'))/te;s.nab=Math.ceil(b.nab*(1+.12*q('kad')+.35*(up.sklad||0)));s.pre=b.pre/(1+.1*q('kad'))/te;
- s.d=b.d*s.ur*(1+.17*q('sila'))*(1+.06*(q('prur')+q('odr')+q('vel')))*(vic?1:(1+.5*q('broky'))/(1+q('broky')))*(up.sklen?1.7:1);s.v=b.v*(1+.06*q('sila'));s.t=b.t*(1+.07*q('sila'))*(s.sp.bludny?1.4:1)*max(.5,1+v('dosah'));s.pr=(b.pr||0)+q('prur');s.od=(b.od||0)+q('odr')*(b.od?2:1)+(s.sp.bludny?1:0);s.nav=(b.nav||0)+2.2*q('nav');s.ret=(b.ret||0)+(q('navrat')>0?1:0)+(q('navrat')>2?1:0);s.r=b.r*(1+.18*q('vel'));s.k=b.k*(1+.35*q('vel'));s.krit=(b.krit||.05)+.09*q('krit')+v('krit');s.skok=b.skok||0;s.pc=b.pc||1;for(const k of['ohen','mraz','mor','blesk','vyb','lebka','zpet','hak','upir','vel'])s['e_'+k]=q(k);
+export function spocti(w,up={},D={},st={}){const b=w.evo?{...ZB[w.id],...EVO[w.id].z}:ZB[w.id],q=k=>(D[k]||0)+(b.vl?.[k]||0),v=k=>(st[k]||0)/100,s=w.s={...b},u=UR(w.ur),op=up.opile?1:0,vic=b.ks>2,te=max(.35,1+v('tempo'));s.sp={};for(const k of spoje(D))s.sp[k]=1;s.ur=u*max(.3,1+v('sila'));s.zv=1+v('zivly');s.ks=b.ks+(vic?2:1)*q('broky')+(op?2:0);s.roz=b.roz+(vic?.05:.11)*q('broky')+op*.3;s.kad=b.kad/(1+.11*q('kad'))/te;s.nab=Math.ceil(b.nab*(1+.12*q('kad')+.35*(up.sklad||0)));s.pre=b.pre/(1+.1*q('kad'))/te;
+ s.d=b.d*s.ur*(1+.17*q('sila'))*(1+.06*(q('prur')+q('odr')+q('vel')))*(vic?1:(1+.5*q('broky'))/(1+q('broky')))*(up.sklen?1.7:1)*(w.evo?1.25:1);s.v=b.v*(1+.06*q('sila'));s.t=b.t*(1+.07*q('sila'))*(s.sp.bludny?1.4:1)*max(.5,1+v('dosah'));s.pr=(b.pr||0)+q('prur');s.od=(b.od||0)+q('odr')*(b.od?2:1)+(s.sp.bludny?1:0);s.nav=(b.nav||0)+2.2*q('nav');s.ret=(b.ret||0)+(q('navrat')>0?1:0)+(q('navrat')>2?1:0);s.r=b.r*(1+.18*q('vel'));s.k=b.k*(1+.35*q('vel'));s.krit=(b.krit||.05)+.09*q('krit')+v('krit');s.skok=b.skok||0;s.pc=b.pc||1;for(const k of['ohen','mraz','mor','blesk','vyb','lebka','zpet','hak','upir','vel'])s['e_'+k]=q(k);
  const p=[['ohen','#ff8a1a'],['mraz','#9fe8ff'],['mor','#a8ff2e'],['blesk','#8fb8ff'],['vyb','#ff5a1a'],['krit','#ff4a5a']].filter(([k])=>q(k)).sort((a,c)=>q(c[0])-q(a[0]));s.bar=p[0]?.[1]||'#bfe6ff';s.bar2=p[1]?.[1]||s.bar;s.dos=b.typ=='blesk'?(8.5+1.2*q('nav'))*max(.6,1+v('dosah')):s.v*s.t+(b.typ=='kosa'?1.2:.3);return s}
 export const nova=(id,ur=1,ef={})=>({id,ur,ef:{...ef},nab:99,pre:0});
 // přepočet papírové síly na naměřenou (horda i jeden cíl), jen pro karty v kramu

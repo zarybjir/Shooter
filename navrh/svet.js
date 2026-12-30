@@ -1,4 +1,4 @@
-import{stupne,vybava,podzemi}from'./podzemi.js';
+import{stupne,vybava,podzemi,srovnej}from'./podzemi.js';import{kobka}from'./kobka.js';
 // Patro: dlaždice, zdi, výzdoba, kolize a hledání cesty. Rozvržení dělá krajina.js.
 import{ambit,nadvori,okoli}from'./ambit.js';import{modelyHrobu,kresliHrob}from'./hlina.js';
 import{T,Kus,Dil,Kresby,U,mZeme}from'./jadro.js';import{REK}from'./stavby.js';import{ZDI,VAR,VYS}from'./zdi.js';import{REK2}from'./stavby2.js';import{PRED}from'./predmety.js';import{podlahy,struktura,obtisky,OB}from'./malba.js';import{krajina,TEMATA}from'./krajina.js';
@@ -12,7 +12,7 @@ export const SV=[
 
 export class Svet{
  constructor(sc,C){this.sc=sc;this.C=C;this.d={};U.uDet.value=struktura();const velke=/^(lustr|zvon|delo|vozik|kolej|portal|zrcadlo|sloup|podst|kovadl|oltar|strom|stalag|zebraV|vez|hrob|jama|patnik|nahrob|krizek|vyzva|rsvice|plot|police|bedny|skala|fontana|sarkofag|socha|rakevO|klec|knihy|stromN|ker|houba)/;
-  const RK={...REK,...REK2,...PRED};for(const n in RK){const k=new Kus({v:0});RK[n](k);this.d[n]=new Dil(sc,k.hotovo(),{mince:160,zk:260,hrot:90,kolej:70,patnik:4,retez:70,mriz:2,mrizK:2,plot:160,police:160,bedny:160,skala:160,nahrob:110,bedna:90,zem:90,pracka:90}[n]||44,{bezStinu:/mince|^zk$|retez|kolej|pilaK/.test(n),stavba:velke.test(n)})}
+  const RK={...REK,...REK2,...PRED};for(const n in RK){const k=new Kus({v:0});RK[n](k);this.d[n]=new Dil(sc,k.hotovo(),{mince:160,zk:260,hrot:90,kolej:70,patnik:4,retez:70,mriz:26,mrizK:8,trhl:6,kramar:2,schody:2,lucerna:2,plot:160,police:160,bedny:160,skala:160,nahrob:110,bedna:90,zem:90,pracka:90}[n]||44,{bezStinu:/mince|^zk$|retez|kolej|pilaK/.test(n),stavba:velke.test(n)})}
   modelyHrobu(sc,this.d,matchMedia('(pointer:coarse)').matches);ambit(sc,this.d);vybava(this.d,(n,f,p)=>{const k=new Kus;f(k);this.d[n]=new Dil(sc,k.hotovo(),p,{bezStinu:1})});this.ob_=new Kresby(sc,obtisky(),420,{zem:1,barva:1,ro:1});this.obS=new Kresby(sc,this.ob_.m.material.uniforms.tA.value,40,{zem:1,barva:1,svit:1,ro:3});
   this.data=new Uint8Array(MW*MH*4);this.mapT=new T.DataTexture(this.data,MW,MH);this.mapT.magFilter=this.mapT.minFilter=T.NearestFilter;mZeme.uniforms.uMapa.value=this.mapT;mZeme.uniforms.uMS.value.set(MW,MH);
   this.zem=new T.Mesh(stupne(T),mZeme);this.zem.frustumCulled=false;this.zem.renderOrder=0;sc.add(this.zem);this.t=new Uint8Array(MW*MH);this.tem=new Uint8Array(MW*MH);this.rm=new Int16Array(MW*MH)}
@@ -21,21 +21,21 @@ export class Svet{
  i(x,y){return y*MW+x}
  dl(x,y){return x<0||y<0||x>=MW||y>=MH?0:this.t[y*MW+x]}
  // je bod ve zdi nebo v zavřených dveřích?
- pev(wx,wz){const x=Math.floor(wx/TS),y=Math.floor(wz/TS);if(x<0||y<0||x>=MW||y>=MH)return true;const q=this.t[y*MW+x];if(q==0||q==6||q==7)return true;return false}
+ pev(wx,wz){const x=Math.floor(wx/TS),y=Math.floor(wz/TS);if(x<0||y<0||x>=MW||y>=MH)return true;const q=this.t[y*MW+x];return q==0||q==5||q==6||q==7}
  mist(wx,wz){const x=Math.floor(wx/TS),y=Math.floor(wz/TS);return x<0||y<0||x>=MW||y>=MH?-1:this.rm[y*MW+x]}
- generuj(patro){const S=this.S=SV[patro%3],P=patro%3;this.pt=patro;this.skody=new Map;this.bourano=new Set;this.dv=[];this.ob=[];this.hroty=[];this.zar=[];this.tajne=[];this.rm.fill(-1);this.K=krajina(this,MW,MH,patro);const t=this.t;for(let k=0;k<MW*MH;k++)if(t[k]&&t[k]!=6)this.rm[k]=0;Object.assign(this.m[0],{cx:this.K.cx,cz:this.K.cz});
+ generuj(patro,rez='vlny'){const kb=this.kb=rez=='kobka';srovnej(kb);this.zem.scale.y=kb?0:1;this.zem.updateMatrixWorld();this.vid=kb?new Uint8Array(MW*MH):null;this.brany=[];this.trh=[];const S=this.S=SV[patro%3],P=patro%3;this.pt=patro;this.skody=new Map;this.bourano=new Set;this.dv=[];this.ob=[];this.hroty=[];this.zar=[];this.tajne=[];this.rm.fill(-1);this.K=(kb?kobka:krajina)(this,MW,MH,patro);const t=this.t;if(!kb)for(let k=0;k<MW*MH;k++)if(t[k]&&t[k]!=6)this.rm[k]=0;Object.assign(this.m[0],{cx:this.K.cx,cz:this.K.cz});
   // rekvizity nesmí stát ve zdi, v jezírku ani na zařízení
   this.ob=this.ob.filter(o=>!(!o.zar&&this.pevT(o.x,o.z))&&!this.ob.some(p=>p!=o&&p.zar&&!o.zar&&Math.hypot(p.x-o.x,p.z-o.z)<p.r+o.r+.7)&&!this.zar.some(p=>(p.typ=='vozik'||p.typ=='pila')&&!o.zar&&Math.abs((p.z??0)-o.z)<1.5&&o.x>p.a0-1.5&&o.x<p.a1+1.5));
   for(let y=0;y<MH;y++)for(let x=0;x<MW;x++)if(t[this.i(x,y)]==4)this.hroty.push({x:(x+.5)*TS,z:(y+.5)*TS,m:0,f:((x*.31+y*.17)%1)*2.9,v:0});
-  this.postav(P);this.zdi=[];this.zdiF=[];this.deko=[];this.obt=[];this.sv=[];this.TT=TEMATA[P];const f=(x,y)=>{const v=this.dl(x,y);return v&&v!=6};
-  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const k=this.i(x,y),q=t[k],X=(x+.5)*TS,Z=(y+.5)*TS;if(q&&q!=6||this.pilire.has(k)||this.opory.has(k)||this.schranky.has(k))continue;const j=f(x,y+1),s=f(x,y-1),fa=(v,sy)=>{for(const[a,b,ry]of[[0,1,0],[1,0,PI/2],[0,-1,PI],[-1,0,-PI/2]])if(f(x+a,y+b))this.zdiF.push({x:X,z:Z,n:'S'+(v+(a?1:b<0?2:0))%4,b:0,a:ry,c:this.TT[this.tem[k]].zdi,sy,F:1})},bo=f(x+1,y)||f(x-1,y),ro=f(x+1,y+1)||f(x-1,y+1)||f(x+1,y-1)||f(x-1,y-1),h=(x*7+y*13+patro*5)%97,Te=this.TT[this.tem[k]],c=Te.zdi;
+  this.postav(P);this.zdi=[];this.zdiF=[];this.deko=[];this.obt=[];this.sv=[];this.TT=TEMATA[P];const f=(x,y)=>{const v=this.dl(x,y);return v&&v!=6&&v!=7};
+  for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const k=this.i(x,y),q=t[k],X=(x+.5)*TS,Z=(y+.5)*TS;if(q==7)for(const[a,b,ry]of[[0,1,0],[1,0,PI/2],[0,-1,PI],[-1,0,-PI/2]])if(f(x+a,y+b))this.trh.push({x:X,z:Z,a:ry,i:k});if(q&&q!=6&&q!=7||this.pilire.has(k)||this.opory.has(k)||this.schranky.has(k))continue;const j=f(x,y+1),s=f(x,y-1),fa=(v,sy)=>{for(const[a,b,ry]of[[0,1,0],[1,0,PI/2],[0,-1,PI],[-1,0,-PI/2]])if(f(x+a,y+b))this.zdiF.push({x:X,z:Z,n:'S'+(v+(a?1:b<0?2:0))%4,b:0,a:ry,c:this.TT[this.tem[k]].zdi,sy,F:1})},bo=f(x+1,y)||f(x-1,y),ro=f(x+1,y+1)||f(x-1,y+1)||f(x+1,y-1)||f(x-1,y-1),h=(x*7+y*13+patro*5)%97,Te=this.TT[this.tem[k]],c=Te.zdi;
    if(q==6){if(Te.vz){this.zdi.push({x:X,z:Z,n:Te.vz,b:1,a:(h%4)*PI/2,c:[1,1,1],i:k});if(Te.vz=='skala'&&h%5==0)this.sv.push({x:X,z:Z+1.4,r:4.4,c:Te.svit,i:.55});if(Te.vz=='police'&&h%4==0)this.sv.push({x:X,z:Z+1.5,r:3.4,c:Te.svit,i:.45});continue}
     const so=[[1,0],[-1,0],[0,1],[0,-1]].filter(([a,b])=>this.dl(x+a,y+b)==6).length;if(!so){let v=(h*3+x)%3;if(P==2&&v==2)v=0;this.zdi.push({x:X,z:Z,n:'sl'+v,i:k,c});if(v==1||P==1&&v==2)this.sv.push({x:X,z:Z+1.2,r:3.8,c:Te.svit,i:.55});continue}
     fa((x*3+y)%4,.86);const v=j?[0,1,0,2,3,0,2,1][(x*3+y*5+patro)%8]:h%5==0?1:0;this.zdi.push({x:X,z:Z,n:(j?'S':'B')+v,i:k,c,ni:1});if(j)this.svS(P,v,X,Z,Te,.8);continue}
    if(!(j||s||bo||ro)){let na=0;for(let b=2;b<5&&!na;b++)for(let a=-1;a<2;a++)if(f(x+a,y+b))na=1;let st=0;for(let b=1;b<4;b++)if(f(x,y-b)||f(x-1,y-b)||f(x+1,y-b))st=1;if(na&&!st){this.zdi.push({x:X,z:Z,n:'T'+(h%5==0?1:h%7==0?2:0),i:-1,c});if(h%4==0)this.deko.push({x:X,z:Z,y:VYS[P]-.3,n:S.deko[h%S.deko.length],s:1.0+(h%9)*.06,a:(h%11)*.08-.4})}continue}
    fa([0,1,0,2,3,0,2,1][(x*3+y*5+patro)%8],1.16);const tp=j?'S':s&&!bo?'N':bo||ro&&!f(x-1,y-1)&&!f(x+1,y-1)?'B':'N',v=tp=='S'?[0,1,0,2,3,0,2,1][(x*3+y*5+patro)%8]:h%5==0?1:0;this.zdi.push({x:X,z:Z,n:tp+v,i:k,c});if(tp=='S'){this.svS(P,v,X,Z,Te,1);if(P==2&&v==0)this.obt.push({x:X+.5,z:Z+3.4,s:1.7,r:-.12,b:OB.okno,c:'#ffffff',a:.34,sv:1,p:.75})}}
   this.vyzdob(P);const u=mZeme.uniforms,pl=podlahy(this.TT.map(T=>T.zem));u.uPa.value=pl.a;u.uPn.value=pl.n;u.uDal.value.set(S.dal);u.uDal2.value.set(S.dal2);u.uTox.value.set(S.tox[0]);u.uTox2.value.set(S.tox[1]);U.uInk.value.set(S.ink);this.nal=null;this.nalada(this.K.cx,this.K.cz,1);
-  for(let k=0;k<MW*MH;k++){this.data[k*4]=t[k];this.data[k*4+1]=255;this.data[k*4+2]=this.tem[k]*60;this.data[k*4+3]=255}this.mapT.needsUpdate=true;this.radky()}
+  for(let k=0;k<MW*MH;k++){this.data[k*4]=t[k];this.data[k*4+1]=kb?0:255;this.data[k*4+2]=this.tem[k]*60;this.data[k*4+3]=255}this.mapT.needsUpdate=true;this.radky()}
  // stěny s vlastním světlem
  svS(P,v,X,Z,Te,k){const L=[[[1,'#ffb04a',.75,3.8],[2,'#ff9a2a',.85,4.8]],[[1,'#ffc04a',.7,3.8],[3,'#c0c850',.7,4]],[[0,'#90a0c8',.45,4],[2,'#ffb04a',.85,4.4]]][P].find(l=>l[0]==v);if(L)this.sv.push({x:X,z:Z+1.9,r:L[3],c:v==3||P==2&&v==0?L[1]:Te.svit,i:L[2]*k})}
  // rozdělení do pásů, ať se při kreslení neprochází celá mapa
@@ -56,7 +56,7 @@ export class Svet{
  // zařízení místnosti: pevná mají i překážku v this.ob
  zariz(r,typ,x,z,o={}){const v={typ,m:r.id,x,z,t:0,cd:0,p:0,...o},pev={zvon:.95,ohniste:.5,delo:.62,zrcadlo:.5,sloupP:.62,paka:.42,rsvice:.4,vyzva:.66}[typ];if(pev){v.ob={m:r.id,x,z,typ:'_',r:pev,hp:1e9,ry:0,s:1,zar:v};this.ob.push(v.ob)}if(typ=='portal'){const b={typ,m:r.id,x:o.b[0],z:o.b[1],t:0,cd:0};b.par=v;v.par=b;this.zar.push(b)}if(typ=='lustr'){v.y=6.6;v.st=0}if(typ=='sloupP')v.hp=2;if(typ=='delo')v.nab=3;if(typ=='vozik'){v.v=0;v.x=v.a0+(v.a1-v.a0)*v.p}if(typ=='pila'){v.sm=v.p?-1:1;v.x=v.a0+(v.a1-v.a0)*v.p}this.zar.push(v);return v}
  pevT(x,z){const q=this.t[this.i(Math.floor(x/TS),Math.floor(z/TS))];return q!=1}
- plna(x,y,j){if(x<0||y<0||x>=MW||y>=MH)return true;const q=this.t[y*MW+x];if(q==0||q==6||q==7||j&&q==8)return true;return false}
+ plna(x,y,j){if(x<0||y<0||x>=MW||y>=MH)return true;const q=this.t[y*MW+x];return q==0||q==5||q==6||q==7||!!j&&q==8}
  // kruh proti zdem a překážkám: vrací 1 u zdi, překážku, nebo 0
  srazka(o,q,bezOb,jam){let n=0;const x0=Math.floor((o.x-q)/TS),x1=Math.floor((o.x+q)/TS),y0=Math.floor((o.z-q)/TS),y1=Math.floor((o.z+q)/TS);for(let f=0;f<2;f++)for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(!this.plna(x,y,jam))continue;const a=x*TS,b=y*TS,ix=o.x>a&&o.x<a+TS,iz=o.z>b&&o.z<b+TS;if(f==0&&!ix&&!iz)continue;if(ix&&iz){const v=[[o.x-a,-1,0],[a+TS-o.x,1,0],[o.z-b,0,-1],[b+TS-o.z,0,1]].filter(c=>!this.plna(x+c[1],y+c[2],jam)).sort((c,d)=>c[0]-d[0])[0]||[0,0,0];if(v[1])o.x=v[1]<0?a-q:a+TS+q;if(v[2])o.z=v[2]<0?b-q:b+TS+q;n=1;continue}const nx=Math.max(a,Math.min(a+TS,o.x)),nz=Math.max(b,Math.min(b+TS,o.z)),dx=o.x-nx,dz=o.z-nz,d=Math.hypot(dx,dz);if(d<q&&d>1e-5){o.x=nx+dx/d*q;o.z=nz+dz/d*q;n=1}}
   if(!bezOb)for(const p of this.blizko(o.x,o.z)){const dx=o.x-p.x,dz=o.z-p.z,l=p.r+q;if(dx>l||dx<-l||dz>l||dz<-l)continue;const d=Math.hypot(dx,dz);if(d<l&&d>.001){o.x=p.x+dx/d*l;o.z=p.z+dz/d*l;n=p}}return n}
@@ -68,11 +68,11 @@ export class Svet{
  // dojde sem hrdina po souši? (podle posledního pole vzdáleností)
  dosah(x,z){return!this._p||this._p[this.i(x/TS|0,z/TS|0)]>=0}
  spad(P,wx,wz){const x=Math.floor(wx/TS),y=Math.floor(wz/TS);let b=null,q=P[this.i(x,y)];if(q<0)q=1e4;for(const[c,d]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]]){if(x+c<0||y+d<0||x+c>=MW||y+d>=MH)continue;const v=P[this.i(x+c,y+d)];if(v<0||v>=q)continue;if(c&&d&&(P[this.i(x+c,y)]<0||P[this.i(x,y+d)]<0))continue;q=v;b=[(x+c+.5)*TS,(y+d+.5)*TS]}return b}
- trhlina(){return null}
+ cas(){return U.uCas.value}
  krok(dt){U.uCas.value+=dt}
  // sv = světelná mapa, F = spraje pro plameny
- kresli(cx,cz,hw,hh,sv,spr,naF){this.zem.position.set(cx,0,0);const t=U.uCas.value,p=this.pt%3,nb=naF||((x,z,o=3)=>Math.abs(x-cx)<hw+o&&z>cz-hh-7-o&&z<cz+hh+o+1),bl=x=>.86+.14*Math.sin(t*11+x*3)*Math.sin(t*7.3+x),V=(a,o=3)=>this.vPasu(a,cz,hh+o+1,hh+7+o);
-  podzemi(this,naF,nb,sv,cx);nadvori(this,naF,nb,sv,t,spr);okoli(this,naF,nb,cx,cz);
+ kresli(cx,cz,hw,hh,sv,spr,naF){this.zem.position.set(cx,0,0);const t=U.uCas.value,p=this.pt%3,nb0=naF||((x,z,o=3)=>Math.abs(x-cx)<hw+o&&z>cz-hh-7-o&&z<cz+hh+o+1),vi=this.vid,nb=vi?(x,z,o)=>nb0(x,z,o)&&vi[(z/TS|0)*MW+(x/TS|0)]:nb0,bl=x=>.86+.14*Math.sin(t*11+x*3)*Math.sin(t*7.3+x),V=(a,o=3)=>this.vPasu(a,cz,hh+o+1,hh+7+o);
+  if(this.kb)this.kobkaK(nb,sv,t,naF);else{podzemi(this,naF,nb,sv,cx);nadvori(this,naF,nb,sv,t,spr)}okoli(this,naF,nb,cx,cz);
   for(const k of this.schranky)if(this.t[k]==6){
    const x=k%MW*2+1,z=(k/MW|0)*2+1;
    if(nb(x,z)){this.d.trezor.dej(x,0,z,1);sv.dej(x,z,3.8,'#ffb54f',.68)}
@@ -83,7 +83,7 @@ export class Svet{
   }
   for(const z of V(naF?this.pas.zdiF:this.pas.zdi))if(nb(z.x,z.z)&&!this.bourano.has(this.i(z.x/2|0,z.z/2|0))){if(z.F&&(z.x+z.z)%4==0)this.d.sut.dej(z.x+Math.sin(z.a)*1.03,0,z.z+Math.cos(z.a)*1.03,1,0,z.a);if(z.F)this.d['z'+p+z.n].dejB(z.x,0,z.z,1,z.a,z.sy,z.c);else if(z.b)this.d[z.n].dejB(z.x,0,z.z,1,z.a,1,z.c);else this.d['z'+p+z.n].dejB(z.x,0,z.z,1,0,z.ni?.72:1,z.c)}
   for(const o of V(this.pas.deko))if(nb(o.x,o.z))this.d[o.n].dej(o.x,o.y,o.z,o.s,0,o.a);
-  for(const l of V(this.pas.sv,5))if(nb(l.x,l.z,5))sv.dej(l.x,l.z,l.r,l.c,l.i*bl(l.x));
+  for(const l of V(this.pas.sv,5))if(nb(l.x,l.z,5))sv.dej(l.x,l.z,l.r,l.c,l.i*bl(l.x)*this.rozsvit(l.x,l.z));
   for(const o of V(this.pas.obt,5))if(nb(o.x,o.z,5))(o.sv?this.obS:this.ob_).dej(o.x,.012,o.z,o.s,o.r,o.b,o.c,o.a*(o.b==OB.stin?1:.62),o.sv?1:0,o.p||1);
   for(const q of this.ob)if(q.typ!='_'&&nb(q.x,q.z)){const h=q.tres>0?Math.sin(q.tres*90)*.06:0;{if(q.typ=='hrob')kresliHrob(this.C,this,q,sv,bl(q.x));else this.d[q.typ].dej(q.x+h,0,q.z,q.s,0,q.ry,h)}if(q.vyb){
     const l=q.typ=='lampa',y=(l?2.16:q.typ=='svicen'?1.56:1)*q.s,b=bl(q.x);
@@ -91,6 +91,12 @@ export class Svet{
     if(l)spr.dej(q.x,y,q.z,1.66*q.s,0,14,'#ff832a',.19*b,1);
    }else if(SVIT[q.typ])sv.dej(q.x,q.z+.3,SVIT[q.typ][0],SVIT[q.typ][1],SVIT[q.typ][2]*bl(q.x))}
   for(const h of this.hroty)if(h.v>.02&&nb(h.x,h.z))this.d.hrot.dej(h.x,(h.v-1)*1.0,h.z,1)}
+ // světla v čerstvě odkryté místnosti se rozhoří postupně od vchodu
+ rozsvit(x,z){const o=this.odk;if(!o)return 1;const k=(U.uCas.value-o.t)*13-Math.hypot(x-o.x,z-o.z);return this.mist(x,z)!=o.m&&this.mist(x,z-2)!=o.m?1:Math.max(0,Math.min(1,k*.3+.2))}
+ // odkrytí místnosti nebo chodby: podlaha jen její, zdi i s okolím
+ odkryj(kl,x0,y0,x1,y1){for(const k of kl){this.vid[k]=1;this.data[k*4+1]=255}for(let y=Math.max(0,y0-4);y<=Math.min(MH-1,y1+2);y++)for(let x=Math.max(0,x0-2);x<=Math.min(MW-1,x1+2);x++){const k=this.i(x,y),q=this.t[k];if(!q||q==6||q==7)this.vid[k]=1}this.mapT.needsUpdate=true}
+ // mříže a prasklé zdi
+ kobkaK(nb,sv,t){for(const g of this.brany){const c=g.zav||g.zam?1:0;g.y+=(c-g.y)*.16;if(g.y>.02&&nb(g.x,g.z,4))(g.zam?this.d.mrizK:this.d.mriz).dej(g.x,(g.y-1)*2.5,g.z,1,0,g.ry)}for(const q of this.trh)if(!this.bourano.has(q.i)&&nb(q.x,q.z)){this.d.trhl.dej(q.x,0,q.z,1,0,q.a);sv.dej(q.x+Math.sin(q.a)*1.6,q.z+Math.cos(q.a)*1.6,2.6,'#ffb060',.3+.1*Math.sin(t*3))}}
  plam(spr,x,y,z,v,f,c='#ff8a2a'){const t=U.uCas.value;for(let i=0;i<2;i++){const u=(t*1.9+f*.37+i*.5)%1;spr.dej(x+Math.sin(f+t*5+i)*.04,y+u*v*.55,z+.02*i,v*(1.15-u*.7),Math.sin(t*9+f+i*2)*.12,2+((t*9+f+i|0)&1),u<.35?'#ffc060':c,.75*(1-u*u),1,.8)}spr.dej(x,y-v*.12,z+.03,v*.5,Math.sin(t*13+f)*.15,3-((t*11+f|0)&1),'#ffe0a8',.6,1,.7)}
  konec(){for(const n in this.d)this.d[n].konec();this.ob_.konec();this.obS.konec()}
 }

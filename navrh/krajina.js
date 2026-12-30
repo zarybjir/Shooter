@@ -16,7 +16,7 @@ export const TEMATA=[[
  {n:'Hall of mirrors',cast:'prach',pap:'#a0b0cc',zem:'zrcadlo',key:'#b0bccc',amb:'#343c4c',rim:'#c0c8d0',stin:'#0c111c',svit:'#b8cce0',zdi:[.72,.8,1.02],roz:['urna','svicen','socha','urna'],ob:['prasklina','rozbite','rozbite'],cel:{zrcadla:5,portaly:3,sloupy:3,lustry:3,propast:2,fontana:1}},
  {n:'Execution ground',cast:'zhav',pap:'',zem:'krvava',key:'#c8a898',amb:'#40302f',rim:'#c88a60',stin:'#180a08',svit:'#ff8a3c',zdi:[1.02,.72,.68],roz:['klec','bedna','klec','sud0'],ob:['prasklina','rozbite','hlina','kosti'],cel:{pily:5,ostny:4,klece:4,propast:3,trat:2,delo:2,barikada:2}}]];
 // celky: w,h rozsah v dlaždicích, f kreslí do výřezu m
-const CELKY={
+export const CELKY={
  sloupy:{w:[6,11],h:[4,8],f(m){for(let y=0;y<m.h;y+=3)for(let x=0;x<m.w;x+=m.w>8?4:3)m.zed(x,y);if(m.w>5&&rn()<.6)m.zar('lustr',.5,.5)}},
  lustry:{w:[7,11],h:[3,5],f(m){m.zar('lustr',.2,.5);m.zar('lustr',.8,.5);if(m.w>8)m.zar('lustr',.5,.5);for(const x of[0,m.w-1])m.rek(x,0,m.S.S.vyb)}},
  propast:{w:[4,9],h:[2,4],f(m){const g=m.w>5?ri(2,m.w-4):-9;for(let y=0;y<m.h;y++)for(let x=0;x<m.w;x++)if(x!=g&&x!=g+1&&!((x==0||x==m.w-1)&&(y==0||y==m.h-1)&&m.h>2))m.dl(x,y,8)}},
@@ -51,6 +51,8 @@ const CELKY={
 const sum=()=>{const p=Array.from({length:4},()=>[rn()*9,rn()*9,.1+rn()*.16,.1+rn()*.16]);return(x,y)=>p.reduce((a,[b,c,d,e])=>a+Math.sin(x*d+b+y*.05)*Math.cos(y*e+c-x*.04),0)/4};
 // Vyplní S.t (dlaždice) a S.tem (téma dlaždice). Vrací střed (náměstí) a místa zájmu.
 import {zaklady} from './ambit.js';
+// výřez pro kreslení celku: souřadnice v dlaždicích od levého horního rohu, wx a wz podílem 0–1
+export const vyrez=(S,m,a,b,T,pt,r)=>Object.assign(m,{w:a,h:b,S,T,wx:f=>(m.x+f*a)*TS,wz:f=>(m.y+f*b)*TS,dl(x,y,q){const j=S.i(m.x+Math.round(x),m.y+Math.round(y));if(S.t[j]!=1)return;pt.push(j);S.t[j]=q},zed(x,y){m.dl(x,y,6)},rek(x,y,typ,o){S.rek(r,(m.x+x+.5)*TS+(o?0:rn()*.6-.3),(m.y+y+.5)*TS+(o?0:rn()*.6-.3),typ,o)},zar(typ,x,z,o){S.zariz(r,typ,m.wx(x),m.wz(z),o)},obt(n,x,z,s,ro=0){S.ob_t.push([n,m.wx(x),m.wz(z),s,ro])}});
 export function krajina(S,MW,MH,patro){
  const t=S.t.fill(0),tem=S.tem.fill(0),P=patro%3,TT=TEMATA[P],i=(x,y)=>y*MW+x,n1=sum(),n2=sum(),n3=sum(),X0=MW/2,Y0=MH/2,A=MW/2-4,B=MH/2-4;
  for(let y=3;y<MH-3;y++)for(let x=3;x<MW-3;x++){const d=Math.abs((x-X0)/A)**3.2+Math.abs((y-Y0)/B)**3.2;if(d<.94+n1(x,y)*.34)t[i(x,y)]=1}
@@ -87,7 +89,7 @@ export function krajina(S,MW,MH,patro){
  S.ob_t=[];const pocS=se.map(()=>({})),plS=se.map(()=>0),cil=se.map((_,k)=>{let n=0;for(let q=0;q<MW*MH;q++)if(vol[q]&&cv[q]==k)n++;return n*(.5+rn()*.12)});
  for(let kolo=0;kolo<60;kolo++)for(let k=0;k<se.length;k++){if(plS[k]>=cil[k])continue;const T=TT[se[k].k],poc=pocS[k],kl=Object.keys(T.cel),v=q=>T.cel[q]*(poc[q]?.5**poc[q]:1);let z=rn()*kl.reduce((a,q)=>a+v(q),0),n=kl[0];for(const q of kl)if((z-=v(q))<0){n=q;break}const C=CELKY[n];if(C.jen&&(poc[n]||0)>=C.jen)continue;
   const a=ri(...C.w),b=ri(...C.h);let m=null;for(let g=0;g<30&&!m;g++){const x=Math.round(se[k].x+(rn()-.5)*MW/gx*1.7),y=Math.round(se[k].y+(rn()-.5)*MH/gy*1.7);if(x<4||y<4||x+a>MW-4||y+b>MH-4)continue;let ok=1;for(let q=0;q<b&&ok;q++)for(let p=0;p<a;p++){const j=i(x+p,y+q);if(!vol[j]||cv[j]!=k){ok=0;break}}if(ok)m={x,y}}if(!m)continue;
-  const po=S.ob.length,pz=S.zar.length,pt=[];Object.assign(m,{w:a,h:b,S,T,wx:f=>(m.x+f*a)*TS,wz:f=>(m.y+f*b)*TS,dl(x,y,q){const j=i(m.x+Math.round(x),m.y+Math.round(y));if(t[j]!=1)return;pt.push(j);t[j]=q},zed(x,y){m.dl(x,y,6)},rek(x,y,typ,o){S.rek(r,(m.x+x+.5)*TS+(o?0:rn()*.6-.3),(m.y+y+.5)*TS+(o?0:rn()*.6-.3),typ,o)},zar(typ,x,z,o){S.zariz(r,typ,m.wx(x),m.wz(z),o)},obt(n,x,z,s,ro=0){S.ob_t.push([n,m.wx(x),m.wz(z),s,ro])}});C.f(m);
+  vyrez(S,m,a,b,T,[],r);C.f(m);
   if(m.portal)(S.port||(S.port=[])).push([m.wx(.5),m.wz(.5)]);poc[n]=(poc[n]||0)+1;plS[k]+=(a+1)*(b+1);for(let q=-1;q<=b;q++)for(let p=-1;p<=a;p++)vol[i(m.x+p,m.y+q)]=0}
  doplnit();const pq=mich(S.port||[]);S.port=null;while(pq.length>1){const a=pq.pop(),b=pq.pop();S.zariz(r,'portal',a[0],a[1],{b})}
  // drobnosti: okraje a volné plochy

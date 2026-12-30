@@ -1,18 +1,19 @@
-import{stromy,body,lze}from'./talenty.js';
-import{REM,ST}from'./posily.js';
-export function strom(G,M){
- const prvni=M.zpet=='start',rem=prvni?M.rem:G.rem,t=G.tal;
- const vetve=stromy[rem].map((v,b)=>{
-  const aktivni=t.aktivni==b;
-  function uzel(j,n,p){
-   const k=b*4+j,ma=t.uzly.includes(k),volny=prvni?!j:lze(G,k),vybran=!j&&aktivni;
-   const stav=vybran?'◆  E · Active':ma?j?'✓ Learned':'Switch to E':volny?prvni?'Choose':'Learn for 1 point':j==3&&!t.uzly.includes(k-1)||j==3&&!t.uzly.includes(k-2)?'Needs both talents':j&&!t.uzly.includes(b*4)?'Needs the spell':'No points';
-   return '<button data-a="uc:'+k+'" class="uz u'+j+(ma?' ma':'')+(vybran?' vybrany':'')+'" '+(vybran||j&&ma||!ma&&!volny?'disabled':'')+'><em>'+stav+'</em><b>'+n+'</b><small>'+p+'</small></button>';
-  }
-  const pas=(j,[n,s,q])=>uzel(j,n,ST[s][0]+' +'+q+ST[s][1]);
-  return '<section style="--bar:'+v.c+'">'+uzel(0,v.n+' · '+(v.cd-(t.uzly.includes(b*4+3)?2:0))+' s',v.p)+'<div class="rozv">'+pas(1,v.a)+pas(2,v.b)+'</div>'+uzel(3,'Mastery',v.m+' · cooldown −2 s')+'</section>';
- }).join('');
- const z=stromy[rem][t.aktivni],nazev=REM[rem][0];
- return ['<h2>'+nazev+'</h2>', '<div class="tal"><p>'+(prvni?'Choose your first spell for free.':'Free points · '+body(G)+' ·')+' Every two levels give one point, up to level 16. Passive talents stay active after you switch spells.</p><div class="vetve">'+vetve+'</div></div>',
- '<div class="da paticka">'+(prvni?'<button data-a="navrat" class="s">Back</button>':'')+'<span><small>Active spell · E</small><b style="color:'+z.c+'">'+z.n+'</b></span><button class="f0" data-a="'+(prvni?'vyraz':'navrat')+'">'+(prvni?'Set out':'Back to shop')+'</button></div>'];
-}
+// Strom povolání jako rozeta gotického okna: každá větev je třetina kruhu, uzel je sklíčko, naučené se rozsvítí.
+import{stromy,NV,STUP,st,body,proc,uzel,kouzla,vetev}from'./talenty.js';import{REM,ST}from'./posily.js';import{znak}from'./ikony.js';import{IK}from'./ikony_data.js';
+const RAD=Math.PI/180,bod=(r,a)=>[(Math.cos(a*RAD)*r).toFixed(1),(Math.sin(a*RAD)*r).toFixed(1)];
+// výseč mezikruží; hrot = vnější okraj vytažený do lomeného oblouku
+const sklo=(r0,r1,a0,a1,hrot=0)=>{const v=a1-a0>180?1:0,[x0,y0]=bod(r0,a0),[x1,y1]=bod(r1,a0),[x2,y2]=bod(r1,a1),[x3,y3]=bod(r0,a1),m=(a0+a1)/2;return`M${x0} ${y0}L${x1} ${y1}${hrot?`Q${bod(r1+hrot*.72,(a0*2+m)/3)} ${bod(r1+hrot,m)}Q${bod(r1+hrot*.72,(a1*2+m)/3)} ${x2} ${y2}`:`A${r1} ${r1} 0 ${v} 1 ${x2} ${y2}`}L${x3} ${y3}A${r0} ${r0} 0 ${v} 0 ${x0} ${y0}Z`};
+// tvar uzlu j: [r0, r1, od, do, hrot, velikost ikony]
+const TV=[[84,186,-60,60,0,74],[186,268,-60,0,0,50],[186,268,0,60,0,50],[268,346,-60,0,0,50],[268,346,0,60,0,50],[346,424,-60,-20,16,46],[346,424,20,60,16,46],[346,424,-20,20,0,50],[424,500,-17,17,24,54]];
+export const osaV=b=>-90+b*120;
+export function okno(G,rem,vyb){const t=stromy[rem];let s='';
+ for(let b=0;b<3;b++){const o=osaV(b);for(let j=0;j<NV;j++){const k=b*NV+j,[r0,r1,a0,a1,h,v]=TV[j],u=st(G,k),pr=proc(G,k),U=uzel(rem,k,ST),ik=j?U.ik:'k_'+t[b].id,m=(a0+a1)/2+o,r=(r0+r1)/2+(j==0?2:h*.3),[x,y]=bod(r,m),stp=j==1||j==2,vyl=(j==3||j==4)&&st(G,b*NV+7-j);
+  s+=`<g class="sk${u?' ma':''}${!pr?' jde':''}${vyl?' vyl':''}${j==8?' klc':''}${k==vyb?' vy':''}" style="--b:${t[b].c}" role="button" tabindex="0" data-a="uz:${k}" aria-label="${U.n}${u?', learned':''}"><path class="p" d="${sklo(r0,r1,a0+o,a1+o,h)}" ${u?`style="fill:url(#g${b})"`:''}/><g transform="translate(${x-v/2} ${y-v/2-(stp?7:0)}) scale(${v/512})"><path class="i" fill-rule="evenodd" d="${IK[ik]||IK.hvezda}"/></g>${stp?[0,1,2].map(i=>`<circle class="st_${i<u?' ma':''}" cx="${+x+(i-1)*14}" cy="${+y+31}" r="4.600"/>`).join(''):''}</g>`}}
+ // kamenná kružba: vnější prsten, pruty a střed se znakem povolání
+ const kr=(r,w,c)=>`<circle r="${r}" fill="none" stroke="${c}" stroke-width="${w}"/>`,pr=[-30,90,210].map(a=>`<path d="M${bod(84,a)}L${bod(470,a)}" stroke="#0a0705" stroke-width="16"/><path d="M${bod(84,a)}L${bod(470,a)}" stroke="#6b5638" stroke-width="5"/>`).join('');
+ return`<svg viewBox="-540 -540 1080 1080" role="group" aria-label="Skill tree"><defs>${t.map((v,b)=>`<radialGradient id="g${b}" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="540"><stop offset=".1" stop-color="color-mix(in srgb,${v.c} 55%,#fff)"/><stop offset="1" stop-color="color-mix(in srgb,${v.c} 88%,#2a0c06)"/></radialGradient>`).join('')}<radialGradient id="gz"><stop offset=".62" stop-color="#ffb04a" stop-opacity=".16"/><stop offset="1" stop-color="#ffb04a" stop-opacity="0"/></radialGradient></defs><circle r="538" fill="url(#gz)"/><circle r="432" fill="#0a0705"/>${s}<g style="pointer-events:none">${pr}${kr(80,10,'#0a0705')}${kr(80,4,'#8a6a34')}<circle r="74" fill="#17110e"/><g transform="translate(-41 -41) scale(.16)"><path d="${IK['r_'+rem]}" fill="#e9dcc0"/></g></g></svg>`}
+// popis vybraného uzlu a nasazená kouzla
+export function detail(G,rem,k){const V=stromy[rem][k/NV|0],b=k/NV|0,j=k%NV,U=uzel(rem,k,ST),u=st(G,k),pr=proc(G,k),kz=G.tal.kouzla,je=kz.includes(b);
+ return`<div class="deska" style="--b:${V.c}"><h3>${U.n}</h3><div class="typ">${U.typ}, ${V.n} branch${U.m>1?`, rank ${u} of ${U.m}`:''}</div><p>${U.p}</p>${j==0?`<p class="st">${U.d}${st(G,b*NV+7)?', 2 s shorter with mastery':''}</p>`:''}<div class="bt">${pr=='Learned'?j==0?kz.length>1&&!je?`<button data-a="nas:${b}:0">Equip on E</button><button data-a="nas:${b}:1">Equip on R</button>`:`<button disabled>${je?'Equipped on '+'ER'[kz.indexOf(b)]:'Learned'}</button>`:'<button disabled>Learned</button>':`<button class="hl" data-a="nauc:${k}" ${pr?'disabled':''}>${pr||'Learn'}<small>${pr?'':'1 point'}</small></button>`}</div></div>
+ <div class="deska"><div class="tit">Spells in use</div><div class="kzl">${kouzla(G).map((q,i)=>`<div style="--b:${q.c}"><kbd>${'ER'[i]}</kbd>${znak('k_'+q.id)}<b>${q.n}<small>${vetev(G,q.b)} ${vetev(G,q.b)==1?"point":"points"} in this branch</small></b></div>`).join('')}${kz.length<2?'<div class="st" style="display:block">A second learned spell goes on R.</div>':''}</div></div>`}
+export function strom(G,M){const rem=G.rem;M.uz??=0;return[`<div><h2>${REM[rem][0]}</h2><p>Every level gives a point. Branches open as you spend points in them. Only one keystone can be taken per run.</p></div>`,`<div class="roz"><div class="okno">${okno(G,rem,M.uz)}</div><div class="det">${detail(G,rem,M.uz)}</div></div>`,`<div class="pat"><span class="bod">${body(G)} ${body(G)==1?'point':'points'}</span><button class="hl" data-a="navrat">Back</button></div>`]}

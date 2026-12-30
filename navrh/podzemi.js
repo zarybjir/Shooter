@@ -2,7 +2,10 @@ import{chram}from'./katedrala.js';
 // Jedna souvislá mapa. Souřadnice z rostou k jižní terase.
 const {abs,sign,min,max,floor,cos,sin,PI}=Math;
 export const stred=66;
+// kobka je rovná, schodiště má jen otevřená mapa
+let rovne=false;export const srovnej=v=>rovne=v;
 export function vyska(z,plynule=false){
+ if(rovne)return 0;
  const d=z-stred,n=min(16,max(0,(abs(d)-10)*2));
  return sign(d)*.2*(plynule?n:Math.min(16,floor(n+.5)));
 }

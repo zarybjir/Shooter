@@ -2,16 +2,18 @@ import{T,Plocha}from'./jadro.js';
 import{vyska}from'./podzemi.js';
 const {sin,cos,min,max,hypot}=Math;
 export function ohen(sc){
- const plocha=new Plocha(sc,new T.PlaneGeometry(1,1),290,{ro:7.7,svit:1,jas:1.04,f:`
- vec2 p=vU;float t=uCas*5.+vT.g*23.;
- float y=p.y;
- float x=(p.x-.5)*2.+.16*y*sin(y*8.-t*1.7)+.19*y*sin(5.*y+t*.9);
- float vlna=.12*sin(16.*x+8.*y-t*1.4)+.065*sin(29.*x-9.*y+t)+.06*cos(x*44.+y*18.-t*4.);
- float m=(1.-y)*(.79+.17*sin(y*12.-t))+vlna*y-abs(x);
- float o=smoothstep(.0,.19,m)*smoothstep(.0,.25,y)*(1.-smoothstep(.75,1.,y));
- float jadro=smoothstep(.1,.53,m);
- vec3 c=mix(vT.rgb*vec3(1.,.51,.3),vec3(1.,.69,.13),jadro);
- gl_FragColor=vec4(c,vT.a*o);`});
+ const plocha=new Plocha(sc,new T.PlaneGeometry(1,1),620,{ro:7.5,svit:1,jas:.78,h:`float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}`,f:`
+ // jazyky ohně: dvě vrstvy šumu běží vzhůru a okusují obrys, barva jde od bílého jádra k tmavému lemu
+ vec2 p=vU;float t=uCas,y=p.y,q=(p.x-.5)*2.,s=vS_;
+ float a=n(vec2(q*1.5+s,y*2.1-t*2.7)),b=n(vec2(q*3.6-s*1.7,y*4.4-t*4.6)),c=n(vec2(q*8.+s,y*8.5-t*7.4));
+ float m=a*.55+b*.3+c*.15;q+=(a-.5)*.95*y+(b-.5)*.34*y;
+ float w=mix(.82,.05,pow(y,.7))*smoothstep(-.02,.16,y)*(.82+.36*n(vec2(s,t*3.1)));
+ float f=1.-abs(q)/max(w,.02)+(m-.52)*1.9*(.25+y);f*=smoothstep(1.,.62,y+(.5-m)*.5);
+ float o=smoothstep(.0,.42,f),z=clamp(f*.95-y*.38,0.,1.);
+ vec3 S=vT.rgb/max(.001,max(vT.r,max(vT.g,vT.b)));
+ vec3 k=S*S*vec3(1.,.8,.7)*.8+S*smoothstep(.18,.6,z)*1.5+(S+(1.-S)*vec3(.9,.72,.4))*smoothstep(.45,.95,z)*2.6;
+ k+=mix(vec3(.1,.22,.6),S,.6)*smoothstep(.2,.02,y)*.35;
+ gl_FragColor=vec4(k,vT.a*o*smoothstep(0.,.05,y));`});
  return plocha;
 }
 export function knoty(C,m){
@@ -31,25 +33,22 @@ export function svicen(C,t,X,zare,sv){
   const q=C.G.moje.findLast(o=>o.typ=='plamen'&&o.odpal);
   if(!q||hypot(q.x-x,q.z-z)>3.4)continue;
   const f=(j-1)*.063;
-  X.usk.usek(x,y,z,q.x+cos(a)*f,q.y,q.z-sin(a)*f,.088,'#ff8b20',.46);
-  X.jisk.usek(x,y,z,q.x,q.y,q.z,.026,'#fff5b4',.84);
+  C.ef.st.usek(q.x+cos(a)*f,q.y,q.z-sin(a)*f,x,y,z,fp?.05:.12,'#ff9a30',.55);
  }
  sv.dej(h.x,h.z,3.8,'#ff8624',.29);
 }
+// proud ohně: každá střela za sebou nechává valící se obláčky plamene, které stárnou samy
 export function proud(C,b,p,t,X,zare,sv){
- const a=Math.atan2(b.vx,b.vz),s=b.s,x=b.x,z=b.z,y=b.y+.32*p,fp=C.fp;
- const c=s.e_mor>s.e_ohen?'#aaff43':s.e_mraz>s.e_ohen?'#86eaff':p<.35?'#ff9b27':'#ff5216';
- const q=(.32+p*1.26)*min(1,b.r/.5),u=min(1,(1-p)*5),f=b.n*1.9+t*13;
- for(let j=0;j<3;j++){
-  const w=(j-1)*q*.33,l=.36*j;
-  const X1=x+cos(a)*w-sin(a)*l,Z1=z-sin(a)*w-cos(a)*l;
-  X.plamen.dej(X1,y+q*(.12+.09*sin(f+j)),Z1,q*1.24,q*(1.55+.25*cos(f+j)),1,fp?0:-.87,fp?C.yaw:0,.24*sin(f+j),c,.54*u);
-  const Y=y+q*(.46+.33*sin(f+j*2.6));
-  X.jisk.usek(X1,Y,Z1,X1+sin(a)*.14,Y+.12,Z1+cos(a)*.14,.023,'#ffce54',u);
- }
- X.usk.usek(x,y,z,x-sin(a)*min(.93,p*6),y-.03,z-cos(a)*min(.93,p*6),.21+q*.17,c,.36*u);
- zare.dej(x,y,z,q*1.4,f,14,c,.21*u,1);
- sv.dej(x,z,3.8,c,.26*u);
+ const s=b.s,{x,z}=b,y=b.y+.25*p,fp=C.fp,v=hypot(b.vx,b.vz)||1,ef=C.ef;
+ const c=s.e_mor>s.e_ohen?'#9adf3a':s.e_mraz>s.e_ohen?'#7fd8ff':'#ff8420';
+ const q=(.3+p*1.05)*min(1.15,b.r/.5);
+ if(!(b.pe>p)){b.pe=p+.13;const k=fp?.42:.8;
+  ef.p(1,x,y,z,b.vx*.38,.5+p*1.4,b.vz*.38,.26+.16*p,q*.5,q*(fp?1.05:1.15),c,k,0,2.2,.1,0,0,(b.n-1)*3);
+  if(p>.35&&b.n==1)ef.p(0,x,y+.3,z,b.vx*.2,1.2,b.vz*.2,.7,q*.4,q*1.1,'#3e3835',fp?.14:.24,0,1.6,.2,.05,0,1,.6);
+  if(b.n!=0)ef.p(2,x,y,z,b.vx*.7+(cos(t*31+x)*3),1.5+p*2,b.vz*.7+sin(t*37+z)*3,.3,fp?.018:.032,.01,c,1,7,1.5,0,0,.036);
+  if(b.n==2)ef.ch.dej(0,x,y+.4,z,q*1.3,.9,t*3)}
+ if(p<.3)X.plamen.dej(x-b.vx/v*.1,y+q*.1,z-b.vz/v*.1,q*.8,q*1.5,1,fp?0:-.87,fp?C.yaw:0,.2*sin(t*13+b.n),c,(fp?.28:.5)*(1-p*3.3));
+ sv.dej(x,z,3.8,c,.3*min(1,(1-p)*4));
 }
 const paleta={sip:'#77e9db',harp:'#ffc568',lebka:'#90ff77',moucha:'#c6ec3a',led:'#6ddcff',koule:'#da82ff',pila:'#ff7a29',zebro:'#ffdfb5',flaska:'#aaff27',paprsek:'#a3ecff',kosa:'#ff2554',vlna:'#c494ff'};
 export function ocas(b,p,t,X,zare){

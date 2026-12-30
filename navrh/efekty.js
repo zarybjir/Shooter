@@ -1,0 +1,111 @@
+// Skladby efektů z částic, kresby na zemi, blesky a stopy střel. Nic odtud nemění pravidla, v C.sim se nic nevypouští.
+import{T,U,LIT}from'./jadro.js';import{Castice,Chveni,D}from'./castice.js';import{vyska}from'./podzemi.js';
+const{sin,cos,min,max,hypot,PI,random:R,ceil}=Math,K=new T.Color;
+const SUM=`float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}float fb(vec2 p){return .55*n(p)+.29*n(p*2.1+3.)+.16*n(p*4.3+7.);}`;
+const ctverec=()=>{const g=new T.InstancedBufferGeometry;g.setAttribute('position',new T.BufferAttribute(new Float32Array([-1,-1,0,1,-1,0,1,1,0,-1,1,0]),3));g.setIndex([0,1,2,0,2,3]);return g};
+class Davka{constructor(sc,n,at,ro,vs,fs){this.n=n;this.i=0;const g=ctverec();this.a=at.map(k=>{const b=new T.InstancedBufferAttribute(new Float32Array(n*4),4);b.setUsage(T.DynamicDrawUsage);g.setAttribute(k,b);return b});this.m=new T.Mesh(g,new T.ShaderMaterial({uniforms:U,vertexShader:vs,fragmentShader:fs,transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor}));this.m.frustumCulled=false;this.m.renderOrder=ro;this.m.visible=false;sc.add(this.m)}
+ konec(){this.m.geometry.instanceCount=this.i;this.m.visible=this.i>0;if(this.i)for(const b of this.a){b.clearUpdateRanges();b.addUpdateRange(0,this.i*4);b.needsUpdate=true}this.i=0}}
+const LI='vec3 lin(vec3 c){return c*c*(c*.31+.69);}';
+// ---------- na zemi ----------
+export const Z={vlna:0,spalenina:1,runa:2,mraz:3,paprsky:4,jed:5};
+class NaZemi extends Davka{constructor(sc,n){super(sc,n,['iP','iR','iC'],2.8,`attribute vec4 iP,iR,iC;varying vec2 q;varying vec4 r,c;varying vec3 vW;void main(){q=position.xy;r=iR;c=iC;float a=iR.w,s=sin(a),k=cos(a);vec2 o=q*iP.w;vW=vec3(iP.x+o.x,iP.y,iP.z-o.y);q=mat2(k,s,-s,k)*q;gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.);}`,
+ LIT+SUM+`varying vec2 q;varying vec4 r,c;varying vec3 vW;
+ float car(float x,float w){return exp(-x*x/(w*w));}
+ void main(){if(uJamN>0&&vJame(vW.xz))discard;float ty=r.x,p=r.y,l=length(q),an=atan(q.y,q.x),f=r.z,A=0.;if(l>1.)discard;vec3 o=vec3(0.),b=li(c.rgb);
+ if(ty<.5){float k=1.-pow(1.-p,2.6),w=fb(vec2(an*3.+f,l*3.-p*2.))-.5,d=l-k*.9-w*.06;float h=car(d,.018+.03*p)*1.5+smoothstep(-.42-.1*p,0.,d)*step(d,0.)*(.25+.6*fb(vec2(an*9.+f,l*7.-p*7.)))*.55;o=mix(b,vec3(1.),.35*car(d,.02))*h*(1.-p)*(1.-p)*2.6*c.a;A=.0;}
+ else if(ty<1.5){float w=fb(q*3.+f)-.5,e=smoothstep(.95,.35,l+w*.75);A=e*.8*(1.-smoothstep(.75,1.,p))*c.a;vec2 z=q*5.+f+vec2(fb(q*6.+f),fb(q*6.+f+9.))*1.3;float g=abs(n(z)-.5)*2.,t=smoothstep(.16,.0,g)*smoothstep(.85,.15,l+w*.5),x=max(0.,1.-p*2.4);o=b*t*x*x*(3.2+1.2*sin(uCas*7.+f*9.+l*9.))+b*smoothstep(.55,.0,l+w)*max(0.,1.-p*5.)*1.6;o+=vec3(.008,.007,.007)*A;}
+ else if(ty<2.5){float e=1.-pow(1.-min(1.,p*3.2),3.),x=(1.-smoothstep(.62,1.,p))*c.a,k=an/6.2832+.5,t=uCas*.35;float g=car(l-.95,.012)+car(l-.86,.007)+car(l-.6,.008)+.5*car(l-.3,.007);
+  // písmena v prstenci: náhodné tahy v mřížce 3×5
+  float m=22.,kk=fract(k+t*.12)*m,ci=floor(kk);vec2 u=vec2(fract(kk)*5.-1.,(l-.64)/.18*7.-1.);if(u.x>0.&&u.x<3.&&u.y>0.&&u.y<5.){vec2 j=floor(u),w=abs(fract(u)-.5);float a=h(j+vec2(ci*7.+floor(f),2.)),z=j.x==1.?.62:.42;g+=step(z,a)*smoothstep(.5,.3,max(w.x,w.y))*1.1;}
+  // dvě hvězdice proti sobě
+  for(int i=0;i<2;i++){float s=i==0?1.:-1.,N=i==0?7.:5.,R=i==0?.6:.3,z=an*s+t*(i==0?1.3:-2.);float a=6.2832/N,w=mod(z,a)-a*.5,d1=1e3;vec2 v=l*vec2(cos(w),sin(w));for(int k2=0;k2<2;k2++){float y=(k2==0?1.:-1.)*a*.5;vec2 nn=vec2(cos(y),sin(y));d1=min(d1,abs(dot(v,nn)-R*cos(a)));}g+=car(d1,.007)*step(l,R)*.9;}
+  float od=smoothstep(e*1.02,e*.98,fract(k+.25)),v=smoothstep(e,e-.15,l);g*=mix(od,1.,step(.999,e))*v;float zr=.22*smoothstep(1.,.2,l)*fb(q*4.+t*3.+f)*e;o=(mix(b,vec3(1.),.35*g)*g*2.4+b*zr*1.2)*x;A=0.;}
+ else if(ty<3.5){float R=min(1.,p*3.4),w=fb(q*4.+f),z=0.;for(int i=0;i<3;i++){float N=6.+float(i)*5.,a=an/6.2832*N+f*float(i+1)+(fb(vec2(l*7.,f+float(i)))-.5)*1.1;z=max(z,smoothstep(.16,.0,abs(fract(a)-.5)*(.3+l*1.6))*(1.-.2*float(i)));}z=max(z,smoothstep(.12,.02,abs(n(q*11.+f)-.5))*.55);float e=smoothstep(R,R-.3,l+w*.45),x=1.-smoothstep(.6,1.,p);A=e*(.34+.45*z)*x*c.a;vec3 al=vec3(.5,.68,.78);o=al*(li(uAmb)*1.8+li(uKeyC)*.6+sv(vW.xz)*.8)*A+b*z*e*x*.55*c.a+b*car(l+w*.45-R+.05,.05)*(1.-R)*2.*c.a;}
+ else if(ty<4.5){float w=0.;for(int i=0;i<2;i++){float N=17.+float(i)*22.,a=an/6.2832*N+f*float(i+3),k=h(vec2(floor(a),f+float(i)));w+=smoothstep(.5,0.,abs(fract(a)-.5))*step(.3,k)*smoothstep(k,k*.3,l)*smoothstep(.0,.25,l);}o=b*w*(1.-p)*(1.-p)*2.4*c.a;}
+ else{float w=fb(q*2.6+vec2(uCas*.12,f)),e=smoothstep(1.,.7,l+(w-.5)*.5);vec2 g=q*6.+f,z=floor(g),u=fract(g)-.5;float a=h(z),t=fract(a*7.+uCas*(.35+a*.6)),d=length(u-(vec2(a,fract(a*17.))-.5)*.5),bu=step(.5,a)*(smoothstep(.05,0.,abs(d-.26*t))*(1.-t)+.6*smoothstep(.22*t,0.,d)*(1.-t));float x=c.a;A=e*.62*x;o=b*b*(li(uAmb)*2.+sv(vW.xz)*.6+.05)*A*.8+b*(.03+w*w*w*.75+bu*.85+car(l+(w-.5)*.5-.8,.05)*.5)*e*x*.8;}
+ gl_FragColor=vec4(min(o,vec3(12.)),A);}`)}
+ dej(ty,x,z,r,p,c,a=1,f=0,ro=0){if(this.i>=this.n)return;const i=this.i++;K.set(c);this.a[0].setXYZW(i,x,.035+vyska(z)+ty*.002,z,r);this.a[1].setXYZW(i,ty,p,f,ro);this.a[2].setXYZW(i,K.r,K.g,K.b,a)}}
+// ---------- plocha natažená mezi dvěma body a natočená ke kameře ----------
+const VU=`attribute vec4 iA,iB,iC;varying vec2 q;varying vec4 c;varying vec3 e;`+LI+`void main(){vec3 a=(viewMatrix*vec4(iA.xyz,1.)).xyz,b=(viewMatrix*vec4(iB.xyz,1.)).xyz,d=b-a;float L=length(d);d/=max(L,1e-4);vec3 m=mix(a,b,position.y*.5+.5),s=cross(d,normalize(m));s/=max(length(s),1e-4);float w=iA.w;m+=s*position.x*w+d*position.y*w*KR;q=vec2(position.x,position.y*.5+.5);c=vec4(lin(iC.rgb),iC.a);e=vec3(L,iB.w,w);gl_Position=projectionMatrix*vec4(m,1.);c.a*=smoothstep(.35,2.4,-m.z);}`;
+// stopa: f<1 zář po celé délce, f>=1 střela s hlavou u bodu B a mizejícím koncem u A
+class Stuha extends Davka{constructor(sc,n){super(sc,n,['iA','iB','iC'],7.4,VU.replace('KR','.35'),SUM+`uniform float uCas;varying vec2 q;varying vec4 c;varying vec3 e;void main(){float x=abs(q.x),y=q.y,s=fract(e.y)*37.,w=1.-x;vec3 o;
+ if(e.y<1.){float z=n(vec2(y*e.x*2.2-uCas*7.,q.x*1.6+s)),k=smoothstep(0.,.12,y)*smoothstep(1.,.88,y);float a=w*w*(.55+.9*z*z),j=smoothstep(.42,0.,x);o=(c.rgb*a*1.5+mix(c.rgb,vec3(1.),.6)*j*j*1.3)*k;}
+ else{float t=y*y,z=fb(vec2(y*e.x*3.-uCas*3.,q.x*2.+s)),W=mix(.12,1.,smoothstep(0.,.92,y))*smoothstep(1.02,.9,y),d=x/max(W,.01),g=max(0.,1.-d);float j=smoothstep(.45,0.,d);o=c.rgb*g*g*t*(.6+1.1*z)*2.+mix(c.rgb,vec3(1.),.72)*j*j*t*3.4;}
+ gl_FragColor=vec4(min(o*c.a,vec3(12.)),0.);}`)}
+ usek(ax,ay,az,bx,by,bz,r,c,a=1,f=0){if(this.i>=this.n)return;const i=this.i++;K.set(c);this.a[0].setXYZW(i,ax,ay+vyska(az),az,r);this.a[1].setXYZW(i,bx,by+vyska(bz),bz,f+(i%31)/32);this.a[2].setXYZW(i,K.r,K.g,K.b,a)}}
+// blesk: tři vlákna, větve a zář počítané v jedné ploše
+class Blesk extends Davka{constructor(sc,n){super(sc,n,['iA','iB','iC'],7.5,VU.replace('KR','0.'),SUM+`varying vec2 q;varying vec4 c;varying vec3 e;
+ float dr(float y,float s){float o=0.,a=.5,f=1.6;for(int i=0;i<5;i++){o+=(n(vec2(y*f*e.x*.42+s*7.3,s*3.1+float(i)*9.))-.5)*a;f*=2.15;a*=.5;}return o;}
+ void main(){float y=q.y,s=e.y,o=0.,j=0.,ob=pow(clamp(sin(3.14159*y),0.,1.),.45);
+ float z0=dr(y,s)*ob*1.15;{float d=abs(q.x-z0);float g=fwidth(q.x-z0)+.004;j+=smoothstep(2.6,.3,d/g);o+=.02/(d+.02);}
+ for(int i=1;i<3;i++){float z=dr(y,s+float(i)*3.7)*ob*1.25,d=abs(q.x-z),g=fwidth(q.x-z)+.004;o+=.006/(d+.02);j+=.3*smoothstep(1.8,.2,d/g);}
+ for(int i=0;i<4;i++){float k=h(vec2(s,float(i)*3.+1.)),y0=.12+.7*k,l=.1+.22*h(vec2(s+5.,float(i))),u=(y-y0)/l;if(u<0.||u>1.)continue;float sm=h(vec2(s+9.,float(i)))<.5?-1.:1.,zz=dr(y0,s)*pow(sin(3.14159*y0),.45)*1.15+sm*u*(.35+.5*k)+dr(y,s+20.+float(i))*.35*u,d=abs(q.x-zz),g=fwidth(q.x)+.006;j+=.5*(1.-u)*smoothstep(2.2,.2,d/g);o+=.007*(1.-u)/(d+.02);}
+ float k=smoothstep(1.,.55,abs(q.x));gl_FragColor=vec4(min((c.rgb*o*1.5+mix(c.rgb,vec3(1.),.8)*j*5.)*k*c.a,vec3(14.)),0.);}`)}
+ dej(ax,ay,az,bx,by,bz,w,c,a,s){if(this.i>=this.n)return;const i=this.i++;K.set(c);this.a[0].setXYZW(i,ax,ay+vyska(az),az,w);this.a[1].setXYZW(i,bx,by+vyska(bz),bz,s);this.a[2].setXYZW(i,K.r,K.g,K.b,a)}}
+// ---------- skladby ----------
+export function efekty(C,sc,r,hrub){
+const cs=new Castice(sc,r,hrub?2200:4800),ch=new Chveni(hrub?24:48),zem=new NaZemi(sc,hrub?60:120),bl=new Blesk(sc,60),st=new Stuha(sc,1300);
+let kv=hrub?.55:1;const N=x=>{const v=x*kv;return v<1?(R()<v?1:0):ceil(v)},p=cs.dej.bind(cs);
+// kresby na zemi, které samy dožijí
+let na=[];const kresba=(ty,x,z,r,m,c,a=1,zp=0)=>{if(C.sim)return;if(na.length>90)na.shift();na.push({ty,x,z,r,m,t:-zp,c,a,f:R()*40|0,ro:R()*6.283})};
+const F1=()=>C.fp;
+// c = barva žáru
+function vybuch(x,z,r0,c='#ff8a2a',o={}){if(C.sim)return;const q=min(r0,5),led=o.led,y=.75,f=F1(),sl=f?.7:1;
+ p(D.zar,x,y+.3,z,0,0,0,.09,q*.9*sl,q*1.35*sl,led?'#a8dcff':'#ffb060',f?.35:.5);
+ kresba(Z.vlna,x,z,q*1.5,.42,led?'#9fdcff':'#ffc890',.8);kresba(Z.paprsky,x,z,q*1.7,.3,led?'#bfeaff':'#ffb070',.55);
+ if(led){kresba(Z.mraz,x,z,q*1.35,3.4,'#8fd8ff',.95);
+  for(let i=N(16+q*8);i--;){const a=R()*6.283,v=4+R()*9;p(D.led,x,y,z,sin(a)*v,3+R()*8,cos(a)*v,.6+R()*.6,.1+R()*.2,.08,'#bfe8ff',.95,24,1.2,0,0,0,(R()-.5)*16)}
+  for(let i=N(5+q*2);i--;){const a=R()*6.283,v=1+R()*2.5;p(D.kour,x+sin(a)*q*.3,.4+R()*.5,z+cos(a)*q*.3,sin(a)*v,.5+R(),cos(a)*v,.9+R()*.7,q*.3,q*.75,'#cfe8f4',.36,0,2,.2,R()*.08,0,(R()-.5)*1.2)}
+  for(let i=N(10+q*4);i--;){const a=R()*6.283,l=R()*q;p(D.uhlik,x+sin(a)*l,.3+R(),z+cos(a)*l,0,.6+R()*1.4,0,.8+R()*.9,.05,.03,'#cff2ff',1,0,.5,.4)}return}
+ // ohnivé koule: jedna velká a několik menších kolem, každá se rozhoří o chvíli později
+ p(D.ohen,x,y+q*.12,z,0,1.6,0,.55+q*.05,q*.55,q*1.15,c,1,0,2,0,0,0,(R()-.5)*1.5);
+ for(let i=N(3+q*1.6);i--;){const a=R()*6.283,l=q*(.25+R()*.4);p(D.ohen,x+sin(a)*l,.35+R()*q*.4,z+cos(a)*l,sin(a)*2.4,1+R()*2,cos(a)*2.4,.34+R()*.3,q*.22,q*(.45+R()*.3),c,.95,0,2.4,0,.02+R()*.12,0,(R()-.5)*3)}
+ // kouř: nahoru a do stran, nejdřív ještě žhne
+ for(let i=N(4+q*1.7);i--;){const a=R()*6.283,v=.6+R()*1.8;p(D.kour,x+sin(a)*q*.3,.7+R()*q*.35,z+cos(a)*q*.3,sin(a)*v,1.6+R()*2.2,cos(a)*v,1+R()*.8,q*.3,q*(.75+R()*.45),'#4a4440',f?.34:.5,0,1.3,.35,.1+R()*.16,0,(R()-.5)*1.4,.75)}
+ // prach po zemi
+ for(let i=N(7+q*2);i--;){const a=i*2.4+R(),v=q*(2.4+R()*1.6);p(D.kour,x+sin(a)*q*.35,.22,z+cos(a)*q*.35,sin(a)*v,.25,cos(a)*v,.5+R()*.45,q*.14,q*.42,'#8a7a68',.3,0,3.2,.1,0,0,(R()-.5)*2)}
+ for(let i=N(14+q*9);i--;){const a=R()*6.283,v=5+R()*(9+q*2);p(D.jiskra,x,y,z,sin(a)*v,2+R()*9,cos(a)*v,.4+R()*.7,.045,.016,'#ffb050',1,22,.9,0,0,.036)}
+ for(let i=N(6+q*3);i--;){const a=R()*6.283,v=1+R()*3;p(D.uhlik,x+sin(a)*q*.4,.6+R(),z+cos(a)*q*.4,sin(a)*v,1.5+R()*2.6,cos(a)*v,1+R()*1.4,.055,.03,'#ff9a40',1,-.6,1.5,.7,R()*.2)}
+ for(let i=N(5+q*2);i--;){const a=R()*6.283,v=3+R()*6;p(D.ulomek,x,.5,z,sin(a)*v,4+R()*6,cos(a)*v,.8+R()*.8,.05+R()*.07,.05,'#6a6058',1,24,.8,0,0,0,(R()-.5)*22,.9)}
+ kresba(Z.spalenina,x,z,q*.95,5.5,c,.9);horko.push({ty:1,x,y,z,r:q*1.15,t:0,m:.32,s:.8},{ty:0,x,y:y+.6,z,r:q*.9,t:-.05,m:1.1,s:1.1})}
+// jiskry a krev: v = rychlost, a = směr, ro = rozptyl
+let zT=0;function jiskry(x,y,z,n,c,v=14,a=null,ro=PI){if(C.sim)return;const krev=c==C.S.S?.krev,f=F1();n=min(n,40);
+ // hvězdice zásahu nejvýš jedna za chvilku, aby se u dávky neslévaly
+ const hv=cs.t-zT>.035||cs.t<zT;if(hv)zT=cs.t;
+ if(krev){for(let i=N(n*1.5+1);i--;){const b=a==null?R()*6.283:a+(R()-.5)*2*ro,q=v*(.2+R()*.6);p(D.kapka,x,y+(R()-.5)*.5,z,sin(b)*q,1+R()*v*.32,cos(b)*q,.6+R()*.7,.028+R()*.04,.035,'#7a0c12',1,26,1.1,0,0,.03)}
+  if(n>2)for(let i=N(1.4);i--;){const b=a??R()*6.283;p(D.kour,x,y,z,sin(b)*v*.16,.5,cos(b)*v*.16,.4+R()*.2,.14,.55,'#5a0a0e',.32,1,3,0,0,0,R()*2)}
+  if(hv)p(D.zasah,x-sin(a??0)*.25,y+.1,z-cos(a??0)*.25,0,0,0,.09,f?.12:.32,f?.24:.6,'#ffc9a0',.4);return}
+ for(let i=N(n*.95+1);i--;){const b=a==null?R()*6.283:a+(R()-.5)*2*ro,q=v*(.35+R()*.8);p(D.jiskra,x,y,z,sin(b)*q,.5+R()*v*.5,cos(b)*q,.24+R()*.42,.032+R()*.014,.012,c,1,24,1.4,0,0,.036)}
+ if(n>=4&&hv)p(D.zasah,x,y,z,0,0,0,.13,min(1.2,.25+n*.03)*(f?.3:1),min(1.9,.45+n*.045)*(f?.3:1),c,.6);
+ if(n>=8)for(let i=N(n*.22);i--;)p(D.uhlik,x+(R()-.5)*.4,y,z+(R()-.5)*.4,(R()-.5)*3,1+R()*2,(R()-.5)*3,.7+R()*.8,.045,.025,c,1,-.3,1.4,.5)}
+const sytost=new Map,sviti=c=>{let v=sytost.get(c);if(v==null){K.set(c);v=max(K.r,K.g,K.b)>.92&&max(K.r,K.g,K.b)-min(K.r,K.g,K.b)>.4?1:0;sytost.set(c,v)}return v};
+function kour(x,y,z,n,s,c,v=3){if(C.sim)return;const f=F1();for(let i=n>1?N(n*.55):N(.8);i--;){const b=Array.isArray(c)?c[R()*c.length|0]:c,a=R()*6.283,q=R()*v,w=s*(.55+R()*.5);
+  if(sviti(b))p(D.ohen,x+cos(a)*s*.35,y+R()*s*.3,z+sin(a)*s*.35,cos(a)*q,.4+R()*v*.45,sin(a)*q,.24+R()*.22,w*.6,w*1.35,b,.9,0,3,0,0,0,(R()-.5)*3);
+  else p(D.kour,x+cos(a)*s*.4,y+R()*s*.35,z+sin(a)*s*.4,cos(a)*q,.3+R()*v*.4,sin(a)*q,.55+R()*.55,w*.7,w*1.9,b,f?.3:.42,0,2.6,.15,0,0,(R()-.5)*2)}}
+// záblesk u ústí: hvězdice, jazyky plamene, kouř a jiskry dopředu
+function usti(u,a,r0,c,elev=0){if(C.sim)return;const f=F1(),k=r0*(f?.26:1),dx=sin(a),dz=cos(a),{x,y,z}=u;
+ p(D.zar,x+dx*.12*k,y,z+dz*.12*k,0,0,0,.075,k*.8,k*1.15,c,f?.55:.9);
+ for(let i=0;i<3;i++)p(D.ohen,x+dx*k*(.15+i*.28),y+elev*k*i*.3,z+dz*k*(.15+i*.28),dx*4.5,elev*4,dz*4.5,.12+.03*i,k*(.34-.07*i),k*(.52-.12*i),c,f?.6:.9,0,3,0,0,0,(R()-.5)*8);
+ for(let i=N(f?2:3);i--;)p(D.kour,x+dx*k*.4,y,z+dz*k*.4,dx*(2+R()*2)+(R()-.5),.5+R()*.8,dz*(2+R()*2)+(R()-.5),.5+R()*.5,k*.16,k*.62,'#8a8480',f?.16:.3,-.4,3,.12,.02*i,0,(R()-.5)*2);
+ for(let i=N(3+r0*4);i--;){const b=a+(R()-.5)*.9,v=7+R()*11;p(D.jiskra,x,y,z,sin(b)*v,R()*3.4-1+elev*8,cos(b)*v,.12+R()*.2,.015,.008,c,1,14,1.5,0,0,.03)}}
+// rozpad nepřítele: žhavé vločky a duše stoupají z těla
+function popel(x,y,z,s,c,n){if(C.sim)return;for(let i=N(n);i--;){const a=R()*6.283,l=R()*.55*s;p(D.uhlik,x+sin(a)*l,y+R()*.8*s,z+cos(a)*l,sin(a)*.5,.7+R()*1.5,cos(a)*.5,.8+R()*1.1,.05+R()*.03,.02,c,1,-.25,.9,.55,R()*.25)}if(R()<n*.12)p(D.kour,x,y+.3,z,0,.7,0,.9+R()*.5,.3*s,.8*s,'#3a3634',.3,0,1,.25,0,0,(R()-.5),.35)}
+function duse(x,y,z,s,c='#9fd8ff'){if(C.sim)return;for(let i=0;i<3;i++)p(D.duch,x+(R()-.5)*.25,y+i*.2,z+(R()-.5)*.25,(R()-.5)*.6,1.7+i*.7,(R()-.5)*.6,1+R()*.5,.16*s,.24*s,c,.7,0,.5,.3,i*.08,.3);for(let i=N(5);i--;)p(D.uhlik,x+(R()-.5)*.6,y+R()*.4,z+(R()-.5)*.6,(R()-.5)*.6,1.4+R()*1.6,(R()-.5)*.6,.9+R()*.7,.055,.02,c,1,0,.5,.6)}
+// plamen, který občas vypustí uhlík; sila 0..1 podle velikosti
+const oh=(x,y,z,v,dt,c='#ff9a40')=>{if(C.sim||R()>dt*(1.2+v*2.4)*kv)return;p(D.uhlik,x+(R()-.5)*v*.5,y+v*.5,z+(R()-.5)*v*.5,(R()-.5)*.6,1+R()*1.4,(R()-.5)*.6,1+R()*1.3,.035+R()*.02,.015,c,1,-.35,.6,.7)};
+// prachový prstenec za tlakovou vlnou, blesk do země
+function vlnaPrach(x,z,r,m,c){if(C.sim)return;for(let i=N(12+r*2);i--;){const a=R()*6.283,v=r*(1.5+R()*.8);p(D.kour,x+sin(a)*.7,.2,z+cos(a)*.7,sin(a)*v,.3,cos(a)*v,.5+R()*.4,.3,.95,'#9a8f80',.22,0,2.2,.1,0,0,(R()-.5)*2)}for(let i=N(r);i--;){const a=R()*6.283,v=r*(1.8+R());p(D.jiskra,x,.3,z,sin(a)*v,1+R()*3,cos(a)*v,.35+R()*.3,.022,.01,c,1,14,1.8,0,0,.035)}horko.push({ty:1,x,y:.6,z,r:r*1.05,t:0,m:m*1.1,s:.9})}
+// runa: po obvodu stoupají jiskřičky a tenké prameny světla
+function runa(x,z,r,c,i,m){if(C.sim)return;for(let k=N(10+r*4);k--;){const a=R()*6.283,l=r*(.85+R()*.2);p(D.uhlik,x+sin(a)*l,.1,z+cos(a)*l,-sin(a)*.4,1.4+R()*2.4,-cos(a)*.4,.6+R()*.8,.06,.02,c,1,0,.8,.4,R()*m*.5)}for(let k=N(4+r);k--;){const a=k*6.283/N(4+r)+R()*.4,l=r*.9;p(D.duch,x+sin(a)*l,.15,z+cos(a)*l,-sin(a)*.6,2+R(),-cos(a)*.6,.7+R()*.4,.09,.13,c,.8,0,.5,.2,R()*.15,.42)}if(i==1)for(let k=N(14+r*3);k--;){const a=R()*6.283,l=r*(.3+R()*.7);p(D.led,x+sin(a)*l,.15,z+cos(a)*l,sin(a)*2,3+R()*4,cos(a)*2,.7+R()*.5,.1+R()*.16,.05,'#c8ecff',.9,14,1,0,R()*.12,0,(R()-.5)*10)}}
+// padající ohnivá koule
+function meteor(x,y,z,c){if(C.sim)return;p(D.ohen,x,y,z,(R()-.5),2,(R()-.5),.22,.55,.8,c,1,0,1,0,0,0,R()*6);p(D.kour,x,y+.7,z,(R()-.5),1,(R()-.5),.7,.4,1.1,'#4a4440',.35,0,1,.3,0,0,1,.7);p(D.jiskra,x,y,z,(R()-.5)*6,4,(R()-.5)*6,.4,.04,.01,c,1,16,1,0,0,.04);horko.push({ty:0,x,y:y+.5,z,r:1.1,t:0,m:.25,s:1})}
+function hrom(x,z,c){if(C.sim)return;p(D.zar,x,.5,z,0,0,0,.16,1.1,1.7,c,.9);kresba(Z.vlna,x,z,2.4,.34,c,.8);kresba(Z.spalenina,x,z,1.15,4,c,.8);jiskry(x,.3,z,16,c,13);for(let i=N(4);i--;)p(D.kour,x+(R()-.5)*.6,.3,z+(R()-.5)*.6,(R()-.5),1+R(),(R()-.5),.9+R()*.6,.25,.9,'#5a5c66',.35,0,1.2,.3,.05,0,1)}
+// jedovaté výpary a námraza kolem zmrzlého
+function vypar(x,z,r,dt,y=.2){if(C.sim||R()>dt*(3+r*5)*kv)return;const a=R()*6.283,l=Math.sqrt(R())*r*.85;p(D.kour,x+sin(a)*l,y,z+cos(a)*l,(R()-.5)*.5,.5+R()*.5,(R()-.5)*.5,1+R()*.8,.35+r*.12,.8+r*.3,R()<.5?'#5a9a50':'#84b048',.2,0,.4,.3,0,0,(R()-.5));if(R()<.6)p(D.uhlik,x+sin(a)*l,y+.1,z+cos(a)*l,0,.8+R()*.9,0,.8+R()*.6,.05,.02,'#c8ff6a',.8,0,.3,.4)}
+function jinovatka(x,y,z,s,dt){if(C.sim||R()>dt*7*kv)return;const a=R()*6.283;p(D.uhlik,x+sin(a)*.5*s,y+R()*.7*s,z+cos(a)*.5*s,0,-.5,0,.7+R()*.5,.05,.02,'#cff0ff',.9,0,.4,.3);if(R()<.4)p(D.kour,x+sin(a)*.3,y*.4,z+cos(a)*.3,sin(a)*.4,-.1,cos(a)*.4,1,.3,.8,'#cfe4f0',.2,0,1,.1)}
+// líná mlha u země, osvětlují ji lampy
+let mt=0;function mlha(dt,cx,cz,w,h,c,sila=1){if(C.sim||(mt-=dt)>0)return;mt=(hrub?.5:.26)/sila;const x=cx+(R()-.5)*w,z=cz+(R()-.5)*h;if(C.S.pev(x,z))return;const v=(R()-.5)*.5;p(D.kour,x,.5+R()*.3,z,.25+v,.03,v,7+R()*4,1.5+R(),3+R()*1.4,c,.1+R()*.06,0,0,.5,0,0,(R()-.5)*.12)}
+let horko=[];
+function kresli(dt){for(const k of horko){k.t+=dt;if(k.t>=0&&k.t<k.m){const u=k.t/k.m;k.ty?ch.dej(1,k.x,k.y,k.z,k.r*(1-(1-u)**2.4)*1.35+.2,k.s*(1-u)):ch.dej(0,k.x,k.y+u*.9,k.z,k.r*(.7+u*.6),k.s*(1-u),k.x)}}horko=horko.filter(k=>k.t<k.m);for(const k of na)k.t+=dt;na=na.filter(k=>k.t<k.m);for(const k of na)if(k.t>=0&&(!C.na||C.na(k.x,k.z,k.r)))zem.dej(k.ty,k.x,k.z,k.r,k.t/k.m,k.c,k.a,k.f,k.ro)}
+return C.ef={cs,ch,zem,bl,st,p,N,kresba,vybuch,jiskry,kour,usti,popel,duse,vlnaPrach,hrom,runa,meteor,mlha,vypar,jinovatka,ohynek:oh,kresli,uber(){kv*=.65},vymaz(){cs.vymaz();na=[];horko=[]},konec(){cs.konec();zem.konec();bl.konec();st.konec();ch.konec()},get kv(){return kv}}}
+export{D};

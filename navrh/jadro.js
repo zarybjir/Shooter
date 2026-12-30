@@ -66,7 +66,8 @@ export const LIT=`precision highp sampler2DShadow;uniform sampler2D uSv,uDet,uHm
  uniform sampler2DArray uD,uHl;uniform vec2 uJam[8];uniform int uJamN;uniform sampler2DShadow uSt;
  // Otevřená jáma: podlaha a kresby na ní se v jejím obrysu nekreslí. Stejný obrys počítá hlina.js.
  bool vJame(vec2 p){for(int i=0;i<uJamN;i++){vec2 q=(p-uJam[i])/vec2(.92,1.4);q*=q;if(dot(q,q)<1.)return true;}return false;}uniform mat4 uStM;uniform vec4 uSvR,uMl;uniform vec3 uKey,uKeyC,uAmb,uInk,uRimC;uniform float uPx,uCas,uStP;
- vec3 sv(vec2 p){return texture2D(uSv,(p-uSvR.xy)/uSvR.zw+.5).rgb;}
+ // nad kolenem se světlo zploští, aby stěna těsně u několika lamp nevypálila do bíla
+ vec3 sv(vec2 p){vec3 c=texture2D(uSv,(p-uSvR.xy)/uSvR.zw+.5).rgb;float m=max(c.r,max(c.g,c.b))-1.9;return m>0.?c*(1.9+m/(1.+m*.55))/(m+1.9):c;}
  vec3 li(vec3 c){return c*c*(c*.31+.69);}
  float sum(vec2 p){return fract(52.98*fract(dot(p,vec2(.0671,.00584))));}
  float stin(vec3 w,vec3 n){vec4 q=uStM*vec4(w+n*.05,1.);vec3 s=q.xyz*.5+.5;vec2 k=abs(q.xy);if(max(k.x,k.y)>.985||s.z>1.)return 1.;float a=sum(gl_FragCoord.xy)*6.283,r=uStP*1.7,o=0.;for(int i=0;i<5;i++){float b=a+float(i)*2.4,l=r*sqrt((float(i)+.5)/5.)*1.7;o+=texture(uSt,vec3(s.xy+vec2(cos(b),sin(b))*l,s.z-.0011));}return mix(o/5.,1.,smoothstep(.85,.985,max(k.x,k.y)));}
@@ -80,7 +81,7 @@ export const LIT=`precision highp sampler2DShadow;uniform sampler2D uSv,uDet,uHm
   return .13+1.25*smoothstep(.33,.67,a);
  }
  // světlo svíček a střel: směr se odhadne ze sklonu světelné mapy
- vec3 lampy(vec3 al,float met,float ro,vec3 w,vec3 n,vec3 v,float vy){vec2 p=w.xz+n.xz*.35;vec4 lm=texture2D(uSv,(p-uSvR.xy)/uSvR.zw+.5);vec3 a=lm.rgb;const vec3 k=vec3(.35,.5,.15);const float e=.9;vec2 g=vec2(dot(sv(p+vec2(e,0.))-sv(p-vec2(e,0.)),k),dot(sv(p+vec2(0.,e))-sv(p-vec2(0.,e)),k));float m=dot(a,k)+1e-4;float dy=clamp(lm.a/m,.05,6.)-w.y;
+ vec3 lampy(vec3 al,float met,float ro,vec3 w,vec3 n,vec3 v,float vy){vec2 p=w.xz+n.xz*.35;vec4 lm=texture2D(uSv,(p-uSvR.xy)/uSvR.zw+.5);vec3 a=sv(p);const vec3 k=vec3(.35,.5,.15);const float e=.9;vec2 g=vec2(dot(sv(p+vec2(e,0.))-sv(p-vec2(e,0.)),k),dot(sv(p+vec2(0.,e))-sv(p-vec2(0.,e)),k));float m=dot(lm.rgb,k)+1e-4;float dy=clamp(lm.a/m,.05,6.)-w.y;
  vec3 l=normalize(vec3(g.x/m*1.35,dy*vy+(dy<0.?-.045:.045),g.y/m*1.35));
  float utlum=1./(1.+.45*pow(max(0.,-dy),2.));{float x=max(max(a.r,a.g),a.b),y=x/(1.+x*.24);y/=pow(1.+pow(y/1.9,4.),.25);a*=y/max(x,1e-4);}vec3 c=(a*a*2.15+a*.42)*utlum;return brdf(al,met,ro,n,v,l,c*1.65)+al*(1.-met*.7)*c*.18;}
  vec3 okoli(vec3 al,float met,float ro,vec3 n,vec3 v){vec3 s=li(uAmb)*vec3(.69,.94,1.35),z=s*vec3(.5,.42,.4);vec3 a=mix(z,s,n.y*.5+.5);float f=1.-max(dot(n,v),0.);f=pow(f,4.)*(1.-ro*.75)*(1.-smoothstep(.82,1.,f)*.8);return a*(al*(1.-met)+mix(vec3(.04),al,met)*(1.1-ro)+f*.6);}
@@ -88,7 +89,8 @@ export const LIT=`precision highp sampler2DShadow;uniform sampler2D uSv,uDet,uHm
  float f=1.-exp(-d*(.008+.031*smoothstep(.28,.7,ml)*exp(-max(0.,w.y)*.86))-d*d*.0009);
  return mix(o,uMl.rgb*vec3(.64,.94,1.04),f*uMl.a);}`;
 const Mv=`attribute vec4 ae;varying float vZnak;attribute vec4 iT;attribute vec4 color;varying vec3 vN,vW,vC,vP,vL;varying vec3 vA;varying vec4 vT;void main(){vec4 w=modelMatrix*instanceMatrix*vec4(position,1.);vN=mat3(instanceMatrix)*normal.xyz;vZnak=ae.w*255.;vL=normal.xyz;vP=position;vW=w.xyz;vC=color.rgb;vA=vec3(ae.xy,ae.z*255./16.);vT=iT;gl_Position=projectionMatrix*viewMatrix*w;}`;
-const Mf=st=>LIT+`varying float vZnak;varying vec3 vN,vW,vC,vP,vL,vA;varying vec4 vT;void main(){vec3 n=normalize(vN),v=normalize(cameraPosition-vW);if(!gl_FrontFacing)n=-n;vec3 al=li(vC);${st?'if(vT.a<0.)al*=vT.rgb;':''}int m=int(vA.z+.5);
+const ROZPAD=`float rh(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}float rn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(rh(i),rh(i+vec3(1,0,0)),f.x),mix(rh(i+vec3(0,1,0)),rh(i+vec3(1,1,0)),f.x),f.y),mix(mix(rh(i+vec3(0,0,1)),rh(i+vec3(1,0,1)),f.x),mix(rh(i+vec3(0,1,1)),rh(i+1.),f.x),f.y),f.z);}`;
+const Mf=st=>LIT+(st?'':ROZPAD)+`varying float vZnak;varying vec3 vN,vW,vC,vP,vL,vA;varying vec4 vT;void main(){vec3 n=normalize(vN),v=normalize(cameraPosition-vW);if(!gl_FrontFacing)n=-n;vec3 al=li(vC);${st?'if(vT.a<0.)al*=vT.rgb;':'float rz=9.;if(vT.a<0.){rz=rn(vP*7.)*.62+rn(vP*19.)*.38+vT.a*1.12+.06;if(rz<0.)discard;al*=smoothstep(.0,.3,rz);}'}int m=int(vA.z+.5);
  // jemný povrch z pole detailů: u postav drží na dílu, u staveb na světě
  vec3 ${st?'q=vW,g=abs(n)':'q=vP,g=abs(normalize(vL))'};float me=m==0?.62:m==4?.8:m==3?2.6:m==1?1.5:m==10?2.2:m==5?2.8:m>7?.5:1.7;vec2 u=g.y>g.x&&g.y>g.z?q.xz:g.x>g.z?q.zy:q.xy;vec4 d=texture(uD,vec3(u*me,float(m)));vec2 dn=(d.xy-.5)*(m==0?2.6:m==3?1.1:m==1?1.5:m==2?.8:m==10?1.8:m>7?3.2:1.7);
  vec3 tx=normalize(abs(n.y)>.9?cross(n,vec3(0.,0.,1.)):cross(vec3(0.,1.,0.),n)),ty=cross(n,tx);n=normalize(n+tx*dn.x+ty*dn.y);
@@ -133,7 +135,7 @@ const Mf=st=>LIT+`varying float vZnak;varying vec3 vN,vW,vC,vP,vL,vA;varying vec
  vec3 od=reflect(-v,n);
  o+=met*(.035+al)*vec3(.27,.44,.69)*(.09+smoothstep(.15,.55,od.y)*.7+1.3*pow(max(0.,dot(od,uKey)),12.));
  float nv=1.-max(dot(n,v),0.),hr=1.-smoothstep(.8,.98,nv);if(m==11)nv=0.;${st?'':'o+=al*vec3(.14,.17,.22)+li(uRimC)*pow(nv,2.2)*hr*max(dot(n,normalize(vec3(.55,.6,-.78))),0.)*2.35*(1.-.8*smoothstep(.5,.95,n.y));if(m==5||m==3||m==10)o+=al*li(uKeyC)*pow(nv,3.)*hr*(m==10?1.1:.4)*s;'}
- o=mix(o,li(vC)*(1.6+vA.y*2.6),vA.y);if(vT.a>0.){vec3 t=li(vT.rgb);o=mix(o,t*(.3+.5*nv),vT.a*.45)+t*pow(nv,2.2)*vT.a*2.6;}
+ o=mix(o,li(vC)*(1.6+vA.y*2.6),vA.y);if(vT.a>0.){vec3 t=li(vT.rgb);o=mix(o,t*(.3+.5*nv),vT.a*.45)+t*pow(nv,2.2)*vT.a*2.6;}${st?'':'if(rz<.2){float q=1.-rz/.2;o+=li(vT.rgb)*q*q*3.2+vec3(1.)*pow(q,6.)*2.5;}'}
  if(znak==3)o=li(sklo.bgr)*vec3(1.7,3.8,4.6)*(1.+.095*sin(uCas*1.72));
  if(znak==4)o+=al*vec3(.24,.18,.12);
  if(znak==2)o+=al*vec3(.025,.038,.052);gl_FragColor=vec4(dalka(o,vW),1.);}`;
@@ -235,7 +237,7 @@ export class Dil{ // jeden druh dílu, libovolně mnoho kusů
  dejB(x,y,z,s,ry,sy,c){M.compose(W.set(x,y,z),Q.setFromEuler(E.set(0,ry,0,'YXZ')),X.set(s,sy,s));this.m4(M,c[0],c[1],c[2],-1)}
  konec(){const v=this.i>0,q=this.m[0];q.count=this.i;q.visible=v;if(v){const a=q.instanceMatrix;a.clearUpdateRanges();a.addUpdateRange(0,this.i*16);a.needsUpdate=true;this.it.clearUpdateRanges();this.it.addUpdateRange(0,this.i*4);this.it.needsUpdate=true}this.i=0}}
 export class Plocha{ // jednobarevné efekty: záblesky, stopy, značky. Barvy převádí na světlo, f může tvar rozostřit
- constructor(sc,g,n,o={}){this.n=n;this.i=0;const m=this.mt=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,blending:o.svit?T.AdditiveBlending:T.NormalBlending,depthTest:!o.vzdy,uniforms:{uCas:U.uCas},vertexShader:`attribute vec4 iT;varying vec4 vT;varying vec2 vU;varying vec3 vP;varying float vN;void main(){vT=iT;vT.rgb=iT.rgb*iT.rgb*(iT.rgb*.31+.69);vU=uv;vP=position;gl_Position=viewMatrix*modelMatrix*instanceMatrix*vec4(position,1.);vN=length(gl_Position.xyz);gl_Position=projectionMatrix*gl_Position;}`,fragmentShader:`uniform float uCas;varying vec4 vT;varying vec2 vU;varying vec3 vP;varying float vN;void main(){${o.f||'gl_FragColor=vT;'}gl_FragColor.rgb*=${(o.jas||1.4).toFixed(2)};gl_FragColor.a*=smoothstep(.3,2.2,vN);}`});
+ constructor(sc,g,n,o={}){this.n=n;this.i=0;const m=this.mt=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,blending:o.svit?T.AdditiveBlending:T.NormalBlending,depthTest:!o.vzdy,uniforms:{uCas:U.uCas},vertexShader:`attribute vec4 iT;varying vec4 vT;varying vec2 vU;varying vec3 vP;varying float vN,vS_;void main(){vS_=fract(instanceMatrix[3].x*.37+instanceMatrix[3].z*.23)*40.;vT=iT;vT.rgb=iT.rgb*iT.rgb*(iT.rgb*.31+.69);vU=uv;vP=position;gl_Position=viewMatrix*modelMatrix*instanceMatrix*vec4(position,1.);vN=length(gl_Position.xyz);gl_Position=projectionMatrix*gl_Position;}`,fragmentShader:`uniform float uCas;varying vec4 vT;varying vec2 vU;varying vec3 vP;varying float vN,vS_;${o.h||''}void main(){${o.f||'gl_FragColor=vT;'}gl_FragColor.rgb*=${(o.jas||1.4).toFixed(2)};gl_FragColor.a*=smoothstep(.3,2.2,vN);}`});
   this.it=new T.InstancedBufferAttribute(new Float32Array(n*4),4);this.it.setUsage(T.DynamicDrawUsage);g.setAttribute('iT',this.it);this.m=new T.InstancedMesh(g,m,n);this.m.frustumCulled=false;this.m.renderOrder=o.ro||6;this.m.visible=false;sc.add(this.m)}
  dej(x,y,z,sx,sy,sz,rx,ry,rz,c,a=1){if(this.i>=this.n)return;M.compose(W.set(x,y+vyska(z),z),Q.setFromEuler(E.set(rx,ry,rz,'YXZ')),X.set(sx,sy,sz));this.m.setMatrixAt(this.i,M);K.set(c);this.it.setXYZW(this.i++,K.r,K.g,K.b,a)}
  usek(ax,ay,az,bx,by,bz,r,c,a=1){if(this.i>=this.n)return;ay+=vyska(az);by+=vyska(bz);W.set(bx-ax,by-ay,bz-az);const l=W.length();if(l<.001)return;Q.setFromUnitVectors(B,W.divideScalar(l));M.compose(W.set((ax+bx)/2,(ay+by)/2,(az+bz)/2),Q,X.set(r,l,r));this.m.setMatrixAt(this.i,M);K.set(c);this.it.setXYZW(this.i++,K.r,K.g,K.b,a)}

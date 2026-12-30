@@ -199,7 +199,7 @@ function koruna(k){
 }
 export function okoli(S,fp,nb,cx,cz){
  const d=S.d;
- if(nb(S.K.cx,S.K.cz,8))d.venec.dej(S.K.cx,0,S.K.cz);
+ if(!S.kb&&nb(S.K.cx,S.K.cz,8))d.venec.dej(S.K.cx,0,S.K.cz);
  const x0=Math.floor(cx/2),z0=Math.floor(cz/2),r=fp?16:12;
  for(let j=z0-r;j<=z0+r;j++)for(let i=x0-r;i<=x0+r;i++){
   const n=S.dl(i,j),v=((i*1163+j*2789+i*j*109)%997)/997,x=i*2+1,z=j*2+1;
@@ -209,10 +209,10 @@ export function okoli(S,fp,nb,cx,cz){
   if(n==6&&fp&&v<.162&&!S.pilire.has(S.i(i,j))&&!S.opory.has(S.i(i,j))&&!S.schranky.has(S.i(i,j))){
    d.zvonice.dej(x,0,z,1,0,0,0,.78+v*3,1);
   }
-  if(n!=1||Math.hypot(x-93,z-31)<11)continue;
+  if(n!=1||!S.kb&&Math.hypot(x-93,z-31)<11)continue;
   const a=Math.hypot(x-S.K.cx,z-S.K.cz);
-  if(a<6.45)continue;
-  if(a<8.7&&v<.65||v<.064||v<.27&&S.pt%3==0&&S.tem[S.i(i,j)]==1)
+  if(!S.kb&&a<6.45)continue;
+  if(!S.kb&&a<8.7&&v<.65||v<.064||v<.27&&S.pt%3==0&&S.tem[S.i(i,j)]==1)
    d.housti.dej(x,0,z,.54+v,0,i+j,0,fp?1:.64,.84);
  }
 }

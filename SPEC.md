@@ -1,18 +1,24 @@
 # Hrobník
 
 ## Účel
-Rychlá akční střílečka pro krátké, pokaždé jiné běhy. Hráč přežívá vlny nemrtvých na otevřené mapě, mezi vlnami se posiluje a skládá zbraně, duše a relikvie. Závisí na uhýbání, míření a na tom, co z nabídky poskládá.
+Rychlá akční střílečka pro krátké, pokaždé jiné běhy. Hráč sestupuje kobkou místnost po místnosti (nebo přežívá vlny), skládá zbraně, duše, relikvie a dovednosti a mezi běhy odemyká další obsah. Závisí na uhýbání, míření a na tom, co z nabídky poskládá.
 
 ## Prostředí
-Prohlížeč s WebGL 2: počítač, Legion Go S, telefon. Three.js 0.180 uložený v `navrh/lib`, vlastní ES moduly bez sestavení. Rekord a poslední volby v localStorage, hra funguje i bez něj.
+Prohlížeč s WebGL 2: počítač, Legion Go S, telefon. Three.js 0.180 uložený v `navrh/lib`, vlastní ES moduly bez sestavení. Trvalý postup, kniha a volby v localStorage (`hrobnik.meta1`), hra funguje i bez něj.
+
+## Režimy
+- **Descent (sestup, hlavní):** tři patra kobky, na každém 12 až 14 místností v mřížce 5×4. Souboj začne vstupem, mříže se zavřou do vyčištění. Tři vyčištěné síně otevřou trůnní sál s bossem, zbytek patra je dobrovolný a posiluje. Na mapě je vidět odměna sousedních místností, takže cesta je volba.
+- **Vigil (hlídka):** původní vlny na otevřené mapě, tři patra po pěti vlnách a boss. Mezi vlnami křižovatka: tři brány se složením vlny, úkolem, ztížením a odměnou.
+- **Daily dig (denní běh):** stejný sestup, zbraně, znamení a povolání pro všechny v daný den, počítá se skóre.
+- Zbraně, strom, duše, relikvie, skutky a kaple jsou pro oba režimy společné.
 
 ## Průběh běhu
-- Začátek: povolání (6), obtížnost (klidná, běžná, krutá), pohled, jedna ze čtyř zbraní (svícen je vždy v nabídce) a jedno ze tří kouzel povolání.
-- Tři patra, v každém pět vln po 28 až 56 vteřinách a boss (Řezník, Vdova, Kat). Celý běh s nákupy asi 20 minut. Po výhře jde kopat hlouběji.
-- Patro je jedna velká krajina ze čtyř druhů čtvrtí s vlastní podlahou, světlem, zdmi a zařízením.
-- Vlna: horda (drobek, krysa, netopýr, nafouklý, hořící lebka) a mezi ní těžší nepřátelé (16 druhů), od třetí vlny strážce s aurou. Kdo zůstane daleko, přijde odjinud.
-- Místa zájmu, stačí stát v kruhu: truhla, oltář krve (posila za zdraví), hrobka strážce, rituální kruh, studna. Líhně vypouštějí krysy a netopýry, dokud je hráč nezničí.
-- Po vlně: otevření truhel, výběr posily za každou úroveň, kram.
+- Začátek: režim, povolání (7), obtížnost (klidná, běžná, krutá), znamení, dvě zbraně z pěti.
+- Místnosti: souboj, úkol, strážce (nese klíč), zamčená pokladna, kramář, událost, oltář krve nebo studna, tajná komora za popraskanou zdí, trůnní sál.
+- Úkoly: vyčistit, přežít, ulovit označené, držet obřadní kruh, vykopat označené hroby.
+- Ztížení místnosti nebo brány (9) dávají lepší odměnu. Událostí s volbou je 13.
+- Nepřátelé jsou v obou režimech stejní: horda a mezi ní těžší druhy, strážci s aurou. V kobce jich útočí najednou víc, protože je místnost omezená.
+- Po patře schodiště, po výhře jde sestoupit hlouběji.
 
 ## Pravidla souboje
 - Červenému útoku jde jen uhnout, zlatý jde odrazit lopatou. Každý útok má předzvěst, dotek sám nezraňuje.
@@ -23,12 +29,24 @@ Prohlížeč s WebGL 2: počítač, Legion Go S, telefon. Three.js 0.180 uložen
 - Lopata kope hroby (8 na patro, tři údery): mince, zdraví, truhla nebo nepřátelé. Zůstane jáma. Horda do ní padá sama, těžší nepřítel jen po odhození nebo omráčení, bossové, strážci a létající nikdy. Vejde se 6 malých nebo 2 těžší. Do 4 až 6 vteřin vylezou, dalším úderem je hrdina pohřbí: žár, mince a od 3 naráz rázová vlna. Zasypaný hrob jde vykopat znovu, už bez kořisti. První hrob běhu vždy ukáže obojí.
 - Žeň: série zabití zrychluje hrdinu, na konci dá mince.
 
-## Růst
-- Strom povolání: 3 větve, v každé kouzlo, dva pasivní talenty a mistrovství (kratší obnova o 2 s a silnější účinek). Bod za každé dvě úrovně do úrovně 16, utrácí se v kramu. Aktivní je jedno kouzlo, přepnutí je zdarma, pasivní talenty platí dál.
-- 16 vlastností, posily ve čtyřech vzácnostech. Zelené krystaly jsou zkušenosti, mince platí v kramu.
-- 18 zbraní, dvě v ruce. Každá zbraň dá duši. Stejná zbraň se spojí do vyšší úrovně, jiná vymění tu v ruce, roztavená nechá jen duši.
+## Arzenál
+- Hrdina nese tři zbraně (až pět). Jedna je v ruce, ostatní se vznášejí vedle něj a střílejí samy asi třetinovou silou, kterou zvyšuje vlastnost Haunting.
+- Štafeta: přepnutí z prázdné nebo přebíjené zbraně dá na 1,8 s rychlejší a silnější palbu. Střídat se vyplatí víc než přebíjet.
+- 18 zbraní, každá má proměnu: zbraň úrovně IV a příslušná duše stupně 2, u kramáře za mince. Proměna mění chování, ne jen čísla.
+- Stejná zbraň se spojí do vyšší úrovně, jiná vymění nejslabší, roztavená nechá jen duši.
+
+## Růst v běhu
+- Strom povolání jako rozeta: 3 větve po 9 uzlech (kouzlo, dvě vlastnosti po třech stupních, dvě výlučné podoby kouzla, dvě dovednosti, mistrovství, klíčový uzel). Bod za každou úroveň, dva na začátku, další z odměn. Klíčový uzel jen jeden za běh a mění pravidla.
+- Dvě kouzla zároveň (E a R), z libovolných větví.
+- 17 vlastností, posily ve čtyřech vzácnostech. Zelené krystaly jsou zkušenosti, mince platí u kramáře.
 - Brašna unese šest druhů duší do stupně 4, další druh vytlačí nejslabší. Dvojice a trojice duší tvoří 42 spojení.
 - 53 relikvií, z toho 5 prokletých.
+
+## Postup mezi běhy
+- Skutky (56) odemykají povolání, zbraně, relikvie a znamení. Konec běhu ukáže splněné a nejbližší.
+- Kosti z každého běhu se utrácejí v Kostnici (12 trvalých vylepšení). Mají pomáhat, ne nahradit hru.
+- Znamení (12): dobrovolná ztížení běhu za víc kostí a vyšší skóre.
+- Kniha: objevené zbraně, proměny, relikvie, spojení a nepřátelé.
 
 ## Pohled
 - Shora (výchozí) a z první osoby, přepíná tlačítko pod mapou, klávesa V, Y na ovladači a volba v pauze i na začátku. Pravidla jsou stejná. V první osobě smí ze zad útočit jen dva nepřátelé naráz, zranění je o 15 % nižší a směr hrozeb ukazují oblouky kolem zaměřovače.
@@ -39,14 +57,16 @@ Prohlížeč s WebGL 2: počítač, Legion Go S, telefon. Three.js 0.180 uložen
 - Ponurá gotika, realistické materiály a světlo: opotřebený kámen, kost, rezavé železo, látka, svíčky a měsíc. Tlumené barvy, sytá je jen červená a zlatá u útoků.
 - Hřbitov s hrobkami a mlhou, katakomby s kostmi ve zdech, kostnice s vitrážemi.
 - Každý druh nepřítele má vlastní chůzi, nápřah, zásah a smrt. Hrdina má krok s oporou nohou, úkroky, zpětný ráz, přebíjení, lopatu, kotoul a látku kabátu.
+- Efekty mají objem a světlo: výbuch se valí, dýmá a nechá žhavé praskliny, oheň chvěje vzduchem, blesk se větví, kouzla kreslí runy, zabití nepřátelé se rozpadnou na popel, led nebo jed podle toho, co je zabilo. Hrdina a předzvěsti útoků musí zůstat vždy čitelné.
 - Když je obraz pomalý, sám postupně ubere rozlišení a jemné efekty.
 
 ## Hotovo znamená
-- [x] Běh jde dohrát od výběru zbraně po Kata (robot, stovky běhů).
+- [x] Běh jde dohrát od výběru zbraně po posledního bosse v obou režimech (robot).
 - [x] Obrazovky jdou projít klávesnicí, myší, ovladačem i dotykem.
-- [ ] Přeměřit po verzi VII. Čísla níž platí pro starší verzi bez kouzel.
-- [x] Robot s lidskou chybou a reakcí 0,5 s vyhraje na běžnou obtížnost 5 z 12 běhů shora a 7 ze 14 z první osoby, na klidnou 10 ze 14. Přesný robot, který neuhýbá, 1 z 12.
-- [x] Skládání duší se vyplatí víc než jedna vylepšovaná zbraň (6 z 10 proti 2 z 10 výher).
+- [x] Robot s lidskou chybou a reakcí 0,5 s na běžnou obtížnost: sestup jako Hrobník 8 z 11 shora a 8 z 12 z první osoby, Zvoník 12 z 22, Vdovec 14 z 23, Médium 8 z 15. Bez uhýbání 2 ze 4. Hlídka před posledním přitvrzením 5 z 9.
+- [ ] Doměřit Posla (7 z 13) a Kramáře (3 ze 17 před úpravou) po závěrečných změnách.
+- [x] Více zbraní naráz se vyplatí víc než jedna vylepšovaná (12 z 16 proti 8 z 15 výher).
+- [x] Snímek není pomalejší než v minulé verzi: shora 1186 proti 1239 ms, při výbuších 1376 proti 1661 ms, z první osoby 2215 proti 2165 ms (softwarové kreslení).
 - [ ] Plynulost na Legion Go S a na telefonu. Vyzkouší uživatel.
 
 ## Rozhodnutí
@@ -72,8 +92,14 @@ Prohlížeč s WebGL 2: počítač, Legion Go S, telefon. Three.js 0.180 uložen
   - Headless rider (jezdec): mezi nájezdy hází vlastní lebku, jde odrazit.
 - 30. 12. 2026: podrobnější modely zbraní, monster a objektů a pohyb při kopání, rychlost beze změny. Během kopání se asi 0,2 s nedá střílet.
 - 30. 12. 2026: texty ve hře anglicky, název ve hře Gravedigger. Popisy spojení uvádějí skutečné hodnoty z kódu.
+- 30. 12. 2026: hlavní režim je kobka po místnostech, vlny zůstávají jako druhý. Důvod: vlny nenutily hrát znovu, chyběla volba cesty a objevování. Starší výhrada, že v místnostech horda nevynikne, řeší větší síně a víc útočníků naráz.
+- 30. 12. 2026: všechny zbraně střílejí najednou, místo jedné hlavní. Důvod: jedna zbraň byla po pár minutách nuda.
+- 30. 12. 2026: dvě kouzla a klíčové uzly, které mění pravidla. Bod za každou úroveň, aby strom něco znamenal i v krátkém běhu.
+- 30. 12. 2026: trvalý postup přes skutky a kosti. Oba režimy a stavební kameny běhu jsou dostupné hned, povolání a další zbraně se otevírají prvními běhy. Odemyká se hlavně šířka, síla z Kostnice je malá.
+- 30. 12. 2026: rozhraní jako náhrobky a okno s rozetou, ikony z game-icons.net (CC BY 3.0, uvedeno v nastavení).
+- 30. 12. 2026: efekty počítané na grafické kartě místo kreslených obrázků. Důvod: o řád lepší vzhled a přitom při velké palbě rychlejší snímek.
 
 ## Později
 - Hroby: tři druhy podle náhrobku (prostý, bohatý se strážcem, prokletý s duší), rychlejší kopání pro povolání Digger, pohřeb bosse.
 - Podle vyzkoušení: jeden z pohledů jako hlavní, případně mapa a nepřátelé upravení pro něj.
-- Odemykání řemesel a zbraní mezi běhy, další patra.
+- Další patra a vlastní bossové pro kobku.
