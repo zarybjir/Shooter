@@ -85,7 +85,7 @@ export class Svet{
   for(const o of V(this.pas.deko))if(nb(o.x,o.z))this.d[o.n].dej(o.x,o.y,o.z,o.s,0,o.a);
   for(const l of V(this.pas.sv,5))if(nb(l.x,l.z,5))sv.dej(l.x,l.z,l.r,l.c,l.i*bl(l.x));
   for(const o of V(this.pas.obt,5))if(nb(o.x,o.z,5))(o.sv?this.obS:this.ob_).dej(o.x,.012,o.z,o.s,o.r,o.b,o.c,o.a*(o.b==OB.stin?1:.62),o.sv?1:0,o.p||1);
-  for(const q of this.ob)if(q.typ!='_'&&nb(q.x,q.z)){const h=q.tres>0?Math.sin(q.tres*90)*.06:0;this.d[q.typ=='hrob'&&q.kop>=3?'jama':q.typ].dej(q.x+h,0,q.z,q.s,0,q.ry,h);if(q.vyb){
+  for(const q of this.ob)if(q.typ!='_'&&nb(q.x,q.z)){const h=q.tres>0?Math.sin(q.tres*90)*.06:0;{const hr=q.typ=='hrob';this.d[q.typ].dej(q.x+h,hr?-.09*q.kop:0,q.z,q.s,0,q.ry,h);if(hr&&!q.prazdny)sv.dej(q.x-.4,q.z+.9,3.4,'#ffb45a',.6*bl(q.x))}if(q.vyb){
     const l=q.typ=='lampa',y=(l?2.16:q.typ=='svicen'?1.56:1)*q.s,b=bl(q.x);
     sv.dej(q.x,q.z,6.8,l?'#ff8b38':this.S.svit,1.32*b,y);
     if(l)spr.dej(q.x,y,q.z,1.66*q.s,0,14,'#ff832a',.19*b,1);

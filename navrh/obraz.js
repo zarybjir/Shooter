@@ -1,6 +1,6 @@
 import{ohen,svicen,proud,ocas}from'./zivel.js';
 import{usti,vyboj,stopa}from'./vystrel.js';
-import{kresliMagii}from'./magie.js';
+import{kresliMagii}from'./magie.js';import{kresliJamy}from'./jamy.js';
 import{vyska}from'./podzemi.js';
 // Obraz: kamera, efekty a kreslení celého stavu hry. Nic zde nemění pravidla.
 import{T,U,Kus,Dil,Plocha,Svetla,Stiny,Kresby,novySnimek,kost}from'./jadro.js';import{Post}from'./post.js';import{nastavMalbu,detaily,efekty,EFX,OB}from'./malba.js';import{P,priprav,vsechny}from'./postavy.js';import{mira,kresliNepr,kresliTela,kreslKost,kost3,umri,hrdina,an,ZV}from'./pohyb.js';import{Svet}from'./svet.js';import{MISTA,MOC}from'./vlny.js';import{oci}from'./oci.js';import{ZB}from'./zbrane.js';import{abs,sin,cos,atan2,hypot,PI,min,max,R,exp,cl,los}from'./pomoc.js';
@@ -36,6 +36,7 @@ function nepritel(e,G,t,dt){e.sber=null;const tl=S.dl(e.x/2|0,e.z/2|0)==8?0:1,c0
  let bl=e.bl>0?(e.boss?[1,.95,.88,.16]:[1,.95,.88,.42]):e.zm>0?[.6,.85,1,.62]:e.nehm>0&&e.k!='kat'&&e.k!='duch'?[.75,.9,1,.5]:e.mr>.25?[.5,.75,1,.35*e.mr]:e.mo>2?[.5,.75,.2,.22]:[0,0,0,0];if((nap||e.st=='utok'||e.st=='beh')&&!(e.bl>0)&&!(e.zm>0)){K2.set(kon?'#fff0e0':cr);bl=[K2.r,K2.g,K2.b,kon?.34:.1+.14*nap]}
  if(e.k=='duch'){const vi=e.st=='jde';if(vi)bl=[.3,.42,.6,.4];const q=vi?.28:1;zare.dej(e.x,1.4,e.z,2.1*q,0,14,'#8fb8d0',.22*q,1);sv.dej(e.x,e.z,4,'#8fb8d0',.5*q)}
  if(!(e.sn>0)&&e.hT>0){e.hT-=dt;S.d.zem.dej(e.hX,-.05-.22*(1-min(1,e.hT)),e.hZ,e.hS)}
+ if(e.jam){kresliNepr(e,dt,[0,0,0,0],null,G);return}
  if(e.sn>0){const p=1-e.sn/e.sn0,q=(1.6-p*.8)*e.s*.9;if(e.k!='netopyr'){e.hT=1.6;e.hX=e.x;e.hZ=e.z;e.hS=(.6+p*.45)*e.s*(hor?.62:.9);S.d.zem.dej(e.x,-.05+.05*p,e.z,e.hS)}X.kruh.dej(e.x,.04,e.z,q,1,q,0,0,0,'#ff3a2a',.75);kresliNepr(e,dt,[0,0,0,0],null,G);return}
  const sb=e.sber=[];kresliNepr(e,dt,bl,sb,G);
  if(hor){if(tl)S.ob_.dej(e.x,.014,e.z,(e.k=='lihen'?1.9:.62)*e.s,0,14,'#ffffff',.6,1);if(e.zm>0)F.kra.dej(e.x,0,e.z,e.s*.85,0,e.f,0);if(nap){const c=kon?'#ffffff':'#ff3a2a';if(e.ut=='puk'){X.disk.dej(e.x,.045,e.z,2.4*nap,1,2.4*nap,0,0,0,c,.4);X.kruh.dej(e.x,.05,e.z,2.4,1,2.4,0,0,0,'#ff3a2a',.9)}else if(e.ut=='nalet')X.pas.dej(e.x+sin(e.a)*3.4,.045,e.z+cos(e.a)*3.4,.5*nap+.08,1,6.8,0,e.a,0,c,.45);else{const q=.55+.9*(e.t/e.nt);X.kruh.dej(e.x,.06,e.z,q,1,q,0,0,0,c,1)}}
@@ -83,7 +84,7 @@ function vzduch(t){const W=po.hw*2+8,H=po.hh*2+12,k=S.T.cast;for(let i=0;i<VZD.l
   else{const bl=.35+.65*max(0,sin(t*(1+d*2)+i*2)),pr=k=='prach';zare.dej(x,y,z,k=='zhav'?.1+d*.08:pr?.09+d*.05:.16,0,14,pr?S.T.pap:S.T.rim,bl*(pr?.5:.45),1);if(!pr&&i%4==0)sv.dej(x,z,1.6,S.T.svit,bl*.25)}}
  for(const q of S.papr)if(C.na(q.x,q.z,5)){const m=.8+.2*sin(t*.5+q.f);C.fp?X.papr.dej(q.x,0,q.z,q.w,12,1,0,C.yaw+PI,.25,q.c,.055*m):X.papr.dej(q.x,0,q.z,q.w,12,1,-.42,0,.32,q.c,.15*m);sv.dej(q.x,q.z,q.w*1.15,q.c,.21*m,3.8)}
  for(let i=0;i<9;i++){const[a,b,c,d]=VZD[i],x=cx-W/2+(((a*W+t*.5*(d+.3)-cx)%W)+W)%W,z=cz-H/2+(((b*H+t*.12-cz)%H)+H)%H;mlh.dej(x,.05,z,6+c*4,i,14,S.T.rim,.015,1,1.7)}}
-C.kresli=dt=>{const G=C.G;if(!G)return;mira(C.fp?1.12:1.32);novySnimek();const h=G.h,t=G.t,c0=C.cas0,FA=C.pasti;const F1=C.fp;if(C.skok){C.skok=0;cx=h.x;cz=h.z}if(F1){cx=h.x+sin(C.yaw)*17;cz=h.z+cos(C.yaw)*17}C.cx=cx;const na=C.na=F1?oc.na(h):(x,z,q=3)=>abs(x-cx)<po.hw+q&&z>cz-po.hh-q&&z<cz+po.hh+q;S.nalada(h.x,h.z,1-exp(-dt*1.6));F1?sv.stred(cx,cz,60,60):sv.stred(cx,cz,po.hw*2+16,po.hh*2+20);F1?S.kresli(cx,cz,30,30,sv,spr,na):S.kresli(cx,cz,po.hw+2,po.hh+3,sv,spr);FA.kresli(sv,spr,na,zare);kresliMagii(C,sv,X,zare,F,c0,na);vzduch(c0);
+C.kresli=dt=>{const G=C.G;if(!G)return;mira(C.fp?1.12:1.32);novySnimek();const h=G.h,t=G.t,c0=C.cas0,FA=C.pasti;const F1=C.fp;if(C.skok){C.skok=0;cx=h.x;cz=h.z}if(F1){cx=h.x+sin(C.yaw)*17;cz=h.z+cos(C.yaw)*17}C.cx=cx;const na=C.na=F1?oc.na(h):(x,z,q=3)=>abs(x-cx)<po.hw+q&&z>cz-po.hh-q&&z<cz+po.hh+q;S.nalada(h.x,h.z,1-exp(-dt*1.6));F1?sv.stred(cx,cz,60,60):sv.stred(cx,cz,po.hw*2+16,po.hh*2+20);F1?S.kresli(cx,cz,30,30,sv,spr,na):S.kresli(cx,cz,po.hw+2,po.hh+3,sv,spr);FA.kresli(sv,spr,na,zare);kresliMagii(C,sv,X,zare,F,c0,na);kresliJamy(C,sv,X,c0,na);vzduch(c0);
  sv.dej(h.x,h.z,6.5,h.krit>0?'#9fe8ff':'#ffb878',h.zbes>0?.8:.39);for(const s of G.svet)sv.dej(s.x,s.z,s.r*1.1,s.c,.8*s.t/s.m);
  for(const s of G.skv)if(na(s[0],s[1]))krv.dej(s[0],s[5],s[1],s[2]*1.15,s[3],4+(s[3]*7|0)%2,s[4]=='#0c0808'?s[4]:'#500a10',.62,0);
  // hrdina

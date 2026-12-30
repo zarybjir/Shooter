@@ -1,21 +1,21 @@
 
-import{magie,trosky}from'./magie.js';
+import{magie,trosky}from'./magie.js';import{jamy}from'./jamy.js';
 // Hrobník: pravidla souboje a krok hry. Vlny a místa zájmu jsou ve vlny.js, úrovně a kram v posily.js. Vstup je ve vstup.js, obraz v obraz.js, chování nepřátel v nepratele.js.
 import{T,U}from'./jadro.js';import{Svet,SV,TS,MW,MH}from'./svet.js';import{zvuk,ruch}from'./zvuk.js';import{ZB,EF,SP,SPEC,UR,MAXE,nova,spocti,duseZ,pridej,soucet,spoje}from'./zbrane.js';import{RE,relikvie}from'./relikvie.js';import{nepratele,E}from'./nepratele.js';import{kulky}from'./kulky.js';import{pasti}from'./pasti.js';import{specialy}from'./specialy.js';import{obraz}from'./obraz.js';import{vstup}from'./vstup.js';import{vlny,NAV}from'./vlny.js';import{posily,OBT,potreba}from'./posily.js';import{mira,abs,sin,cos,atan2,hypot,PI,min,max,R,exp,floor,round,cl,uh,los,D,mich}from'./pomoc.js';
 export{ZB,RE,EF,SP,SPEC};
 
 export function hra(cv,ui){
 const C={cv,ui,G:null,S:null,cas0:0,bezi:false,sim:false};let G=null;
-obraz(C);const S=C.S,sc=C.sc;const N=nepratele(C);Object.assign(C,N);const Q=C.Q=relikvie(C),PA=C.pasti=pasti(C),SA=specialy(C),K=C.kul=kulky(C),V=C.vln=vlny(C),O=C.obch=posily(C);C.fx=f=>{if(!C.sim||f.k=='lesk')G.fx.push(f)};C.tlak=(x,y,z,v)=>{if(C.sim)return;G.tlak.push({x,y,z,r:0,s:v*.02})};
+obraz(C);const S=C.S,sc=C.sc;const N=nepratele(C);Object.assign(C,N);const Q=C.Q=relikvie(C),PA=C.pasti=pasti(C),SA=specialy(C),K=C.kul=kulky(C),V=C.vln=vlny(C),O=C.obch=posily(C),J=C.jam=jamy(C);C.fx=f=>{if(!C.sim||f.k=='lesk')G.fx.push(f)};C.tlak=(x,y,z,v)=>{if(C.sim)return;G.tlak.push({x,y,z,r:0,s:v*.02})};
 const USK=.21,smax=()=>2+(G.up.uskok||0),zarM=C.zarM=()=>100*(1+(G.up.nadoba||0)),st=k=>(G.st[k]||0),sila=()=>mira('lop',G.vi)*(1+st('lopata')/100),zmax=()=>2+(G.up.pouzd||0),zb=()=>G.h.zbr[G.h.iz];
 C.smax=smax;C.RE=RE;C.zmax=zmax;C.zb=zb;
-function novy(rem,obt){C.G=G={t:0,cas:0,stav:'mezi',patro:0,vi:0,vp:0,rozpis:V.rozpis(),ob:OBT.bezna[1],st:{},lv:0,urov:0,xp:0,truhly:[],boj:null,up:{},mince:0,stop:0,zl:0,zlC:0,neg:0,ot:0,ox:0,oz:0,zoom:1,komb:0,kombT:0,zen:0,max:0,zab:0,odr:0,zlm:0,tav:0,k:0,upir:0,pytel:[],pytR:[],zar:0,otr:0,sp:0,casy:[],klon:null,vir:null,hav:null,rel:[],duse:{},D:{},tlak:[],pap:[],pruhy:[],zle:[],site:[],foes:[],kul:[],moje:[],mraky:[],vlny:[],lah:[],body:[],minc:[],veci:[],ohne:[],fx:[],sut:[],kosti:[],tela:[],skv:[],jis:[],kou:[],stiny:[],nabk:[],svet:[],posk:{},
+function novy(rem,obt){C.G=G={t:0,cas:0,stav:'mezi',patro:0,vi:0,vp:0,rozpis:V.rozpis(),ob:OBT.bezna[1],st:{},lv:0,urov:0,xp:0,truhly:[],boj:null,up:{},mince:0,stop:0,zl:0,zlC:0,neg:0,ot:0,ox:0,oz:0,zoom:1,komb:0,kombT:0,zen:0,max:0,zab:0,odr:0,zlm:0,tav:0,k:0,upir:0,pytel:[],pytR:[],zar:0,otr:0,sp:0,casy:[],klon:null,vir:null,hav:null,rel:[],duse:{},D:{},tlak:[],pap:[],pruhy:[],zle:[],site:[],foes:[],kul:[],moje:[],mraky:[],vlny:[],lah:[],body:[],minc:[],veci:[],ohne:[],fx:[],sut:[],jamy:[],pohr:0,kopano:0,kosti:[],tela:[],skv:[],jis:[],kou:[],stiny:[],nabk:[],svet:[],posk:{},
  h:{x:0,z:0,y:0,vx:0,vz:0,a:0,hp:22,mhp:22,inv:0,sk:0,sa:0,sn:2,sc:0,sek:9,ska:0,ss:1,scd:0,sh:new Set,zbr:[nova('brok')],iz:0,kad:0,klid:0,run:0,f:0,zp:0,bs:0,bk:0,krit:0,mrt:0,baz:0,bz:0,nez:0,prep:0,usk:new Set}};prepocti(true);if(!S.S)S.generuj(0);O.start(rem,obt)}
 function prepocti(plno){const h=G.h;G.D=soucet(G.duse,h.zbr);h.mhp=max(6,round((22+st('zivot'))*(G.up.sklen?.5:1)));h.hp=min(h.hp,h.mhp);for(const w of h.zbr){spocti(w,G.up,G.D,G.st);if(plno){w.nab=w.s.nab;w.pre=0}w.nab=min(w.nab,w.s.nab)}ui.zbrane(G)}
 // ---------- patro a vlny ----------
 // okno kolem hrdiny: v něm nepřátelé hledají místa a kreslí dlouhé útoky
 C.obdel=()=>{const h=G.h;return{x0:max(4,h.x-17),x1:min(MW*TS-4,h.x+17),z0:max(4,h.z-12),z1:min(MH*TS-4,h.z+12)}};
-function patro(n){Object.assign(G,{stop:0,foes:[],kul:[],moje:[],mraky:[],kosti:[],tela:[],skv:[],jis:[],kou:[],fx:[],vlny:[],ohne:[],stiny:[],nabk:[],svet:[],lah:[],pap:[],pruhy:[],zle:[],site:[],tlak:[],casy:[],klon:null,vir:null,andel:G.up.andel||0,minc:[],veci:[],patro:n,boj:null,boss:null,sala:null,vp:0});S.generuj(n);G.sut=[];const h=G.h;h.x=S.K.cx;h.z=S.K.cz+1.6;h.y=0;h.vx=h.vz=0;h.a=PI;C.yaw=PI;h.bx=h.x;h.bz2=h.z;S.pole(h.x,h.z,1);V.osad();C.skok=1;prepocti(true);ui.patro(G,SV[n%3].n);V.zacni()}
+function patro(n){Object.assign(G,{stop:0,foes:[],kul:[],moje:[],mraky:[],kosti:[],tela:[],skv:[],jis:[],kou:[],fx:[],vlny:[],ohne:[],stiny:[],nabk:[],svet:[],lah:[],pap:[],pruhy:[],zle:[],site:[],tlak:[],casy:[],klon:null,vir:null,andel:G.up.andel||0,minc:[],veci:[],patro:n,boj:null,boss:null,sala:null,vp:0});S.generuj(n);G.sut=[];const h=G.h;h.x=S.K.cx;h.z=S.K.cz+1.6;h.y=0;h.vx=h.vz=0;h.a=PI;C.yaw=PI;h.bx=h.x;h.bz2=h.z;S.pole(h.x,h.z,1);V.osad();J.osad();C.skok=1;prepocti(true);ui.patro(G,SV[n%3].n);V.zacni()}
 C.patro=patro;
 // po obrazovce mezi vlnami: další vlna, nebo další patro
 C.dalsiVlna=()=>{if(G.vp>NAV){patro(G.patro+1);return}if(G.vlHot)V.zacni();else patro(0)};
@@ -75,7 +75,7 @@ const smrt=C.smrt=(e,a,o={})=>{if(e.dead)return;e.dead=1;G.zab++;
  }
  const h=G.h,v=e.boss;if(G.boj&&!v&&e.k!='lihen')V.zenPlus();if(G.boj)C.zar(e.mala?.8:2.2);if(!(G.kvT>G.t)){G.kvT=G.t+.03;ruch(o.pad?'pad':'kosti')}stop(v?.35:e.k=='reznik'||e.elit?.06:o.tik||e.mala?0:.014);otres(v?1.6:e.elit?.8:e.mala?.12:.25,a);skvrna(e.x,e.z,.8*e.s);skvrna(e.x+sin(a)*1.4,e.z+cos(a)*1.4,.6*e.s);jiskry(e.x,1.2,e.z,e.mala?7:14,S.S.krev,19,a,.9);
  if(!C.sim&&!o.pad)C.umri(e,a,o);
- if(e.k=='lebka'){kour(e.x,1,e.z,4,.6,['#ffb52e','#ff5a1a'],4);svetlo(e.x,1,e.z,3,'#ff9a2e',.12);}else if(!e.mala)C.fx({k:'duse',x:e.x,z:e.z,y:e.y||0,t:.8,m:.8,s:e.s});if(G.boj){const c=E[e.k].c;if(e.k=='lihen'){hodM(e.x,e.z,round(8+G.vi*1.4));ui.vzal('Nest destroyed')}else if(e.elit){hodM(e.x,e.z,round(6+G.vi*.8));if(e.straz){G.truhly.push(1);ui.vzal('The guardian fell and left a chest',true)}}else if(!v)V.korist(e,c);V.padne(e)}if(e.k=='nafouk')G.lah.push({typ:'puk',x:e.x,z:e.z,t:.42,m:.42,r:2.5});if(e.afx=='led')for(let i=0;i<10;i++)K.nova('jehla',e,i/10*6.283,5,{cek:.5,v2:19,t:3,od:null});
+ if(e.k=='lebka'){kour(e.x,1,e.z,4,.6,['#ffb52e','#ff5a1a'],4);svetlo(e.x,1,e.z,3,'#ff9a2e',.12);}else if(!e.mala)C.fx({k:'duse',x:e.x,z:e.z,y:e.y||0,t:.8,m:.8,s:e.s});if(G.boj){const c=E[e.k].c;if(e.k=='lihen'){hodM(e.x,e.z,round(8+G.vi*1.4));ui.vzal('Nest destroyed')}else if(e.elit){hodM(e.x,e.z,round(6+G.vi*.8));if(e.straz){G.truhly.push(1);ui.vzal('The guardian fell and left a chest',true)}}else if(!v)V.korist(e,c);V.padne(e)}if(e.k=='nafouk'&&!o.hrob)G.lah.push({typ:'puk',x:e.x,z:e.z,t:.42,m:.42,r:2.5});if(e.afx=='led')for(let i=0;i<10;i++)K.nova('jehla',e,i/10*6.283,5,{cek:.5,v2:19,t:3,od:null});
  if(e.zm>0){ruch('led');for(let i=0;i<6;i++){const b=i/6*6.283+R();strep(e,b,1.6*sila(),'led')}}Q.zabiti(e,a,o);
  const w0=zb();if(e.mo>1){if(G.mraky.length<26)G.mraky.push({x:e.x,z:e.z,r:1.7,t:1.3,m:1.3,mo:e.mo*.35});if(w0.s.sp.hmor&&e.oh>0)vybuch(e.x,e.z,2,(1.5+e.mo*.35)*w0.s.ur)}
  {const s=w0.s;if(e.mo>1){if(s.sp.pijav)G.upir+=.05;if(s.sp.nakaza)for(let i=0;i<2;i++){const b=R()*6.283;G.moje.push({typ:'moucha',x:e.x,z:e.z,y:1.2,vx:sin(b)*11,vz:cos(b)*11,d:1.6*s.ur,r:.26,t:2.6,m:2.6,k:1,pr:0,od:0,nav:7,ret:0,hit:new Map([[e,9]])})}}if(s.sp.nekro&&R()<.3)G.moje.push({typ:'lebka',w:null,s,x:e.x,z:e.z,y:1.2,vx:sin(a)*9,vz:cos(a)*9,d:(1.7+.55*s.e_lebka)*s.ur,r:.45,t:2.4,m:2.4,k:4,pr:0,od:0,nav:8,ret:0,bum:1.6,nes:s.sp.plan?1:0,mrak:0,hit:new Map([[e,9]])});if(s.e_upir)G.upir+=.03*s.e_upir*(e.mala?.7:1.6)*(o.krit&&s.sp.zen?2.5:1);while(G.upir>=1){G.upir--;lec(1,1)}}
@@ -113,7 +113,7 @@ function hrac(dt,I){const h=G.h,w=zb(),ml=hypot(I.mx,I.mz),mx=ml>1?I.mx/ml:I.mx,
  if(h.sk>0){h.sk-=dt;const vu=26*(.55+.9*max(0,h.sk)/USK);h.vx=sin(h.sa)*vu;h.vz=cos(h.sa)*vu;h.nez=max(h.nez,.07);C.fx({k:'duch',x:h.x,z:h.z,t:.16,m:.16,c:'#a8c4ff',a:h.sa});Q.behemUskoku();if(h.sk<=0){h.sk=0;h.vx*=.28;h.vz*=.28}}
  else{const v=7.9*(G.up.olovo?.88:1)*(1+st('pohyb')/100)*(1+.025*(G.zen||0))*(h.sek<.1?.55:1)*(dl==3||G.site.some(q=>D(q,h)<q.r)?.48:1),k=1-exp(-(ml>.1?20:26)*dt);h.vx+=(mx*v-h.vx)*k;h.vz+=(mz*v-h.vz)*k;
   if(dl==3&&S.pt%3>0){h.baz+=dt;if(R()<dt*20)kour(h.x,.2,h.z,1,.35,S.S.tox[0],1);if(h.baz>.9){h.baz=0;rana(h.x-h.vx,h.z-h.vz,2)}}else h.baz=max(0,h.baz-dt*2)}
- h.run+=(min(1,hypot(h.vx,h.vz)/7)-h.run)*min(1,dt*16);h.f+=dt*15*h.run;h.x+=h.vx*dt;h.z+=h.vz*dt;S.srazka(h,.38);
+ h.run+=(min(1,hypot(h.vx,h.vz)/7)-h.run)*min(1,dt*16);h.f+=dt*15*h.run;h.x+=h.vx*dt;h.z+=h.vz*dt;S.srazka(h,.38);J.kraj(h,dt);
  // propast: spadne ten, kdo nad ní skončí bez úskoku
  if(S.dl(h.x/TS|0,h.z/TS|0)==8){if(h.sk<=0&&!(h.zen>0)&&(h.nadP=(h.nadP||0)+dt)>.07){h.nadP=0;kour(h.x,.2,h.z,8,.7,'#4a3c2e',4);h.x=h.bx;h.z=h.bz2;h.vx=h.vz=0;h.nez=0;ruch('pad');if(G.boj)rana(h.x,h.z,4);h.inv=max(h.inv,1)}}else{h.nadP=0;if(h.sk<=0){h.bx=h.x;h.bz2=h.z}}
  if(h.bs>0&&h.scd<=0&&h.sk<=.05){h.bs=0;sekni()}
@@ -125,14 +125,16 @@ function lopata(h){const ds=2.5*(1+.28*(G.up.lopata||0)),si=2.6*(1+.5*(G.up.lopa
   if(e.st=='omr'){const v=e.boss||e.elit;stop(.1);otres(.9,a);G.fx.push({k:'hvez',x:e.x,z:e.z,y:1.4,r:3,t:.16,m:.16,c:'#fff',a:R()});svetlo(e.x,1.5,e.z,7,'#ff5a4a',.2);ruch('parir');zran(e,16*sila(),a,20,{past:1});Q.poprava();if(e.boss)e.t=min(e.t,.35);continue}
   if(zran(e,si,a,13)){stop(.035);otres(.3,a)}}
  for(const k of G.kul){if(k.t<=0||!uv(k,D(k,h)-k.r,ds+.35))continue;if(k.typ=='oko'){k.t=0;jiskry(k.x,1.2,k.z,8,'#ff5a5a',12);continue}if(!k.zl)continue;k.t=0;C.odrazMoje(k,1);if(k.sekera||k.typ=='lebka')k.od&&(k.od.bezZ=0);G.odr++;C.zar(9);h.scd=min(h.scd,.2);komb(1);stop(.045);otres(.25,h.a)}
- PA.lopata(h,uv,ds+.35,h.sh);
+ PA.lopata(h,uv,ds+.35,h.sh);J.lopata(h,uv,ds);
  for(const a of [-.36,0,.36])for(let q=.45;q<=ds+.25;q+=.35){
   const x=h.x+sin(h.ska+a)*q,z=h.z+cos(h.ska+a)*q;
   if(S.pev(x,z)){bourat(x,z,6*sila(),h.sh);break}
  }
  for(const o of[...S.ob])if(!h.sh.has(o)&&uv(o,D(o,h)-o.r,ds)){h.sh.add(o);if(o.typ=='hrob'){if(o.kop<3)kopej(o);continue}if(o.vyb){S.ob=S.ob.filter(q=>q!=o);G.moje.push({typ:'sud',x:o.x,z:o.z,y:.8,vx:sin(h.a)*20,vz:cos(h.a)*20,d:4,r:.6,t:.6,m:.6,k:8,pr:0,od:0,nav:0,ret:0,bum:2.7,zly:1,hit:new Map});ruch('cink')}else if(!o.zar)rozbij(o,3)}}
 C.odrazMoje=(k,lop)=>{const h=G.h,c=k.od&&!k.od.dead?k.od:C.cilOd(k.x,k.z,16)||cil(h.a,.9),b=c?atan2(c.x-k.x,c.z-k.z):h.a,n=lop&&G.up.trojzub?3:1;for(let i=0;i<n;i++){const q=b+(i-(n-1)/2)*.22;G.moje.push({typ:'odr',x:k.x,z:k.z,y:1.2,vx:sin(q)*34,vz:cos(q)*34,d:(k.vel?7:4)*sila()*(1+.6*(G.up.odraz||0)),r:.42,t:.9,m:.9,k:9,pr:1,od:0,nav:0,ret:0,hit:new Map})}ruch('cink');C.fx({k:'hvez',x:k.x,z:k.z,y:1.2,r:1.5,t:.09,m:.09,c:'#ffe14a',a:R()});jiskry(k.x,1.2,k.z,9,'#ffe9a0',20,b,.8)};
-function kopej(o){o.kop++;ruch('hrob');otres(.35);kour(o.x,.4,o.z,8,.8,['#4a3c2e','#3a3028'],6);jiskry(o.x,.6,o.z,8,'#7a68b0',12);if(o.kop<3)return;const r=G.up.vrtak?.2+R()*.5:R();if(r<.5)hodM(o.x,o.z,round(5+G.vi*.8));else if(r<.62)G.veci.push({typ:'moc',k:'srdce',x:o.x+1.2,z:o.z,y:.45,f:0,t:16});else if(r<.72){G.truhly.push(1);ui.vzal('There was a chest in the grave')}else for(let i=0;i<4;i++)N.nepr('drobek',o.x+R()*3-1.5,o.z+R()*3-1.5,.4+i*.1);ruch('rakev')}
+function kopej(o){o.kop++;ruch('hrob');otres(.35);kour(o.x,.4,o.z,8,.8,['#4a3c2e','#3a3028'],6);jiskry(o.x,.6,o.z,8,'#7a68b0',12);if(o.kop<3)return;const j=J.otevri(o);G.h.sh.add(j);ruch('rakev');if(o.prazdny)return;
+ // první hrob běhu vždy vydá mince i nepřátele, ať je jasné, k čemu jáma je
+ if(!G.kopano++){hodM(o.x,o.z,5);J.vylez(j,3);return}const r=G.up.vrtak?.2+R()*.5:R();if(r<.5)hodM(o.x,o.z,round(5+G.vi*.8));else if(r<.62)G.veci.push({typ:'moc',k:'srdce',x:o.x+1.2,z:o.z,y:.45,f:0,t:16});else if(r<.72){G.truhly.push(1);ui.vzal('There was a chest in the grave')}else J.vylez(j,4)}
 // ---------- moje střely ----------
 function mojeS(dt){const h=G.h;for(const b of G.moje){b.t-=dt;const s=b.s,v=hypot(b.vx,b.vz)||1;if(s?.rust)b.r=s.r*(1+(s.rust-1)*(1-b.t/b.m));
  if(b.zp){if(s?.sp.kometa&&(b.ko=(b.ko||0)-dt)<0){b.ko=.07;G.ohne.push({x:b.x,z:b.z,t:1.1,d:2+s.e_ohen})}const a=atan2(h.x-b.x,h.z-b.z),q=max(24,s.v);b.vx+=(sin(a)*q-b.vx)*min(1,dt*9);b.vz+=(cos(a)*q-b.vz)*min(1,dt*9);if(D(b,h)<.9){b.t=0;b.ret=0;b.bum=0;if(b.typ=='zebro'&&b.w){b.w.nab=min(b.w.s.nab,b.w.nab+1);b.w.pre=0}continue}}
@@ -150,7 +152,7 @@ function krok(dt,I){const h=G.h;if(I.skok)h.bk=.13;if(I.sek)h.bs=.13;G.neg-=dt;G
  const zl=G.zl>0;G.zl-=dt;G.zlC-=dt;const mrt=G.stav=='smrt',dw=dt*(zl?.16:mrt?.25:1),dh=dt*(zl?.62:mrt?.25:1);G.t+=dw;S.krok(dt);
  if(G.stav=='hra'){G.cas+=dt;magie(C,I,dw,mraz)}
  if(G.stav=='hra'||G.stav=='vitez')hrac(dh,I);if(mrt){h.mrt+=dt;h.x+=h.vx*dh;h.z+=h.vz*dh;h.vx*=.94;h.vz*=.94;S.srazka(h,.4);if(h.mrt>.95&&!G.hot){G.hot=1;ui.konec(G)}}
- if(G.stav!='propad')N.nepratele(dw);mojeS(dh);K.krok(dw);PA.krok(dw,dh);SA.krok(dh,dw);Q.krok(dh,dw);for(const q of G.tlak)q.r+=dt*1.15;if(G.tlak.length)G.tlak=G.tlak.filter(q=>q.r<.75);
+ if(G.stav!='propad')N.nepratele(dw);mojeS(dh);K.krok(dw);PA.krok(dw,dh);J.krok(dw);SA.krok(dh,dw);Q.krok(dh,dw);for(const q of G.tlak)q.r+=dt*1.15;if(G.tlak.length)G.tlak=G.tlak.filter(q=>q.r<.75);
  for(const w of G.vlny){w.r+=w.v*dw;if(w.r>0&&abs(D(w,h)-w.r)<.38&&!(w.mez!=null&&abs(uh(atan2(h.x-w.x,h.z-w.z)-w.mez))<w.ms+.06)){if(h.sk>0){if(!w.ot){w.ot=1;C.otreni(w)}}else if(!w.h&&!(h.nez>0)&&S.vidi(w.x,w.z,h.x,h.z)&&rana(w.x,w.z,w.u||3))w.h=1}}G.vlny=G.vlny.filter(w=>w.r<w.m);
  for(const o of G.ohne){o.t-=dw;for(const e of G.foes)if(!(e.sn>0)&&!e.dead&&D(o,e)<e.r+.6){e.oh=max(e.oh||0,min(10,o.d*.8));e.ohS=max(e.ohS||1,G.h.zbr[G.h.iz].s.ur*.7);e.oht=max(e.oht||0,.8)}}G.ohne=G.ohne.filter(o=>o.t>0);if(G.ohne.length>90)G.ohne.splice(0,G.ohne.length-90);
  for(const m of G.mraky){m.t-=dw;m.tk=(m.tk||0)-dw;if(m.tk<=0){m.tk=.3;for(const e of G.foes)if(!e.dead&&!(e.sn>0)&&D(m,e)<m.r+e.r){e.mo=min(16,(e.mo||0)+m.mo);if(m.s){zran(e,m.d*.45,0,0);if(!e.dead)stavy(e,{...m.s,e_mor:0},.25)}}}}G.mraky=G.mraky.filter(m=>m.t>0);

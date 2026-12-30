@@ -7,6 +7,7 @@
 - `krajina.js` čtvrtě, celky a rozmístění mapy, `svet.js` dlaždice, kolize a hledání cesty. `zdi.js` gotické zdi podle pater, `stavby.js`, `stavby2.js` ostatní modely prostředí, `postavy.js` díly hrdiny, zbraní a nepřátel, `postavy2.js` horda.
 - `podzemi.js` výška terénu (`vyska`), schodiště a výbava katedrály, `katedrala.js` její modely, `ambit.js` brány a okolí nádvoří.
 - `talenty.js` data a pravidla stromu povolání, `strom.js` jeho obrazovka, `magie.js` 18 kouzel a jejich kreslení. `zivel.js` oheň a stopy střel, `vystrel.js` záblesk u ústí.
+- `jamy.js` hroby, jámy jako past a pohřbívání lopatou.
 - `rezba.js`, `rubas.js`, `des.js` doplňky postav přidávané do dílů kloubů. `atlas.js` textury jako data URI (1,9 MB, nečíst celé).
 - `kostra.js` pružiny kloubů, chůze s oporou nohou, dosah rukou, pád těla. `pohyb.js` pózy a pohyb všech postav, hrdina (`hrdina`), ruce v první osobě (`rukyFP`), smrt (`umri`).
 - `malba.js` podlahy, povrchy, obtisky a efekty počítané na grafické kartě při načtení patra.
@@ -36,7 +37,8 @@
 - Kreslení musí fungovat v obou pohledech: co je mimo záběr rozhoduje `C.na`, svislé plochy natoč podle `C.fp`.
 - Mapa není rovná: na sever od `stred` klesá schodištěm. Výšku přičítá samo kreslení (`dej`, `usek`, `m4`), pravidla počítají jen s `x`, `z`. Promítání myši a kamera ji berou z `vyska(z)`.
 - Zdi jdou zbourat (`bourat` v hra.js), kromě `S.pilire` a `S.opory`. Po změně dlaždice musí sedět `S.t`, `S.rm`, `S.data` i `S.pas`.
-- Kouzlo na dotyku a ovladači se sesílá samo, na klávesnici klávesou E (`I.mag`). Bot kouzla sám nesesílá a body do stromu nedává, nastav `I.mag=1` po `b.krok()`.
+- Kouzlo na dotyku a ovladači se sesílá samo, na klávesnici klávesou E (`I.mag`). Bot kouzla sesílá a kope (vypne `kouzla:false`, `kope:false`), body do stromu nedává.
+- Nepřítel v jámě zůstává v `G.foes` s `e.jam` a zamrzlým `e.sn` > 0, proto ho všechno ostatní přeskočí. Jáma není v `S.ob`, je v `G.jamy`. Po `S.rek` za běhu přiřaď `S.ob=[...S.ob]`, jinak zůstane stará mřížka.
 - Názvy tříd v HTML: `.v` je celoobrazovková vrstva, `.o` obrys písma, nepoužívat pro nic jiného.
 - Vzdálenost, na kterou nepřítel zasáhne, musí být větší než odstup od kamery v první osobě (nepratele.js, `C.fp`), jinak horda neškodí.
 - Po změně souboje přeměř botem `re` 0,5 s s `lid:1` shora i s `fp:1`, `neuhyba` a všechny čtyři styly, a taky hrdinu, který jen stojí.
