@@ -58,7 +58,12 @@ uniform sampler2DArray uTe;uniform vec4 uTi,uBp[2];uniform vec3 uBc[2];uniform f
    al=li(pigment)*1.24;
    vec2 hrbol=texture(uNormaly,vU).rg*2.-1.;
    n=normalize(n+(tx*hrbol.x+ty*hrbol.y)*iq*.63);
+   #ifdef OBR
+   vec2 pov=texture(uPovrch,vU).gb;
+   ro=clamp(pov.x,.32,.94);met=.86*pov.y;
+   #else
    ro=.71;
+   #endif
    #else
    if(m<7){vec4 a=texture(uTe,vec3(vU,float(m*2))),b=texture(uTe,vec3(vU,float(m*2+1)));h=a.a;al*=a.rgb*a.rgb*4.;vec2 k=(b.xy-.5)*(m==2?1.1:m==1?1.7:2.1);n=normalize(n-(tx*k.x+ty*k.y)*iq);ro=b.z;ao*=mix(1.,b.w,.85);if(m==5){met=.9*(1.-smoothstep(.55,.8,ro));al=mix(al,a.rgb*a.rgb*1.6,.35);}}
    else if(m==9){vec4 a=texture(uHl,vec3(vU,0.)),b=texture(uHl,vec3(vU,1.));al=a.rgb*a.rgb*.62;n=normalize(n-(tx*(b.x-.5)+ty*(b.y-.5))*iq*2.2);ro=1.;ao*=b.w;}
@@ -85,6 +90,17 @@ uniform sampler2DArray uTe;uniform vec4 uTi,uBp[2];uniform vec3 uBc[2];uniform f
   if(met>.1){vec3 od=reflect(-v,n);o+=met*(.035+al)*vec3(.33,.42,.55)*(.09+smoothstep(.1,.6,od.y)*.8+1.4*pow(max(0.,dot(od,uKey)),14.))*ao;}
   o+=li(uRimC)*pow(nv,2.6)*max(dot(n,normalize(vec3(.55,.6,-.78))),0.)*(m==10?.44:1.7)*ao*(met>.1?1.:.7);
   o=mix(o,li(vC)*(1.6+vM.y*2.6),vM.y);if(uTi.a>0.){vec3 t=li(uTi.rgb);o=mix(o,t*(.3+.5*nv),uTi.a*.45)+t*pow(nv,2.2)*uTi.a*2.6;}
+  #ifdef OBR
+  // Žár pod popraskaným povrchem. Barva útoku má přednost.
+  float sila=uFaze*(1.-smoothstep(.0,.28,uTi.a));
+  if(sila>0.||uPrach>0.){
+   float z=lom(vKlid);
+   float prasklina=1.-smoothstep(.005,.031,abs(z-.52));
+   float maska=smoothstep(.35,.76,smog(vKlid*4.7));
+   o+=uZar*sila*(prasklina+.085)*maska;
+   o+=uZar*(1.-smoothstep(.0,.072,z-uPrach))*step(.001,uPrach);
+  }
+  #endif
   // jednotlivé jiskřící body z hran se ořežou
   float jm=max(o.r,max(o.g,o.b));o*=min(1.,2.6/max(jm,1e-4));if(!(jm<1e4))o=vec3(0.);gl_FragColor=vec4(dalka(o,vW),.35);}`;
 const HL='void main(){gl_FragColor=vec4(1.);}',mt=(vs,fs,un,o={})=>new T.ShaderMaterial({uniforms:un,vertexShader:vs,fragmentShader:fs,side:T.DoubleSide,...o}),UN={...U,...UT};
@@ -164,16 +180,33 @@ export function obriTela(te){
  const modely={brez:'reznik',bvdo:'vdova',kat:'kat'},sady=new Map;
  async function priprav(k){
   const O=klid(MIRY[modely[k]]);
-  const [{rozbal},{default:sit},{default:barva},{default:relief}]=await Promise.all([
-   import('./sit.js'),import('./'+k+'Sit.js'),import('./'+k+'Barva.js'),import('./'+k+'Normaly.js')]);
-  const {g,albedo,normaly}=await rozbal(O,sit,barva,relief);
+  const [{rozbal,mapa},{default:sit},{default:barva},{default:relief},{default:kov}]=await Promise.all([
+   import('./sit.js'),import('./'+k+'Sit.js'),import('./'+k+'Barva.js'),import('./'+k+'Normaly.js'),import('./'+k+'Povrch.js')]);
+  const [{g,albedo,normaly},povrch]=await Promise.all([rozbal(O,sit,barva,relief),mapa(kov)]);
   const K=O.map(()=>new T.Matrix4),ti=new T.Vector4;
   const u={...UN,uK:{value:K},uO:{value:O.map(o=>V(...o))},uTi:{value:ti},uVy:{value:0},
     uBarva:{value:albedo},uNormaly:{value:normaly}};
-  // Společné drolení těla i stínu při dohořívání mrtvoly.
-  u.uPrach={value:0};
-  const prach=src=>'uniform float uPrach;\n'+src.replace('void main(){','void main(){if(uPrach>0. && fract(dot(floor(gl_FragCoord.xy),vec2(.75488,.56984)))<uPrach)discard;');
-  const telo=new T.Mesh(g,mt(VS(1),'#define NOVY_KABAT\n'+prach(FS),u)),stin=new T.Mesh(g,mt(VS(1),prach(HL),u));
+  // Rozpad je v souřadnicích klidové pózy, drží na kůži i ve stínové mapě.
+  u.uPovrch={value:povrch};u.uPrach={value:0};u.uFaze={value:0};
+  u.uZar={value:new T.Color({brez:'#ff4b23',kat:'#ffae53',bvdo:'#6bdfff'}[k])};
+  const vs='centroid varying vec3 vKlid;\n'+VS(1).replace('vW=p;', 'vW=p;vKlid=position+uO[a];');
+  const prach=src=>`
+centroid varying vec3 vKlid;
+uniform float uPrach,uFaze;
+uniform vec3 uZar;
+uniform sampler2D uPovrch;
+float zrno3(vec3 p){
+ p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);
+}
+float smog(vec3 p){
+ vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
+ vec3 a=vec3(1,0,0),b=a.yxz,c=a.yzx;
+ return mix(mix(mix(zrno3(i),zrno3(i+a),f.x),mix(zrno3(i+b),zrno3(i+b+a),f.x),f.y),
+ mix(mix(zrno3(i+c),zrno3(i+c+a),f.x),mix(zrno3(i+b+c),zrno3(i+1.),f.x),f.y),f.z);
+}
+float lom(vec3 p){return .67*smog(p*9.)+.24*smog(p*23.)+.09*smog(p*58.);}
+`+src.replace('void main(){','void main(){if(uPrach>0. && lom(vKlid)<uPrach)discard;');
+  const telo=new T.Mesh(g,mt(vs,'#define NOVY_KABAT\n#define OBR\n'+prach(FS),u)),stin=new T.Mesh(g,mt(vs,prach(HL),u));
   for(const a of [telo,stin])a.visible=a.frustumCulled=false;
   te.sc.add(telo);te.stin.add(stin);
   sady.set(k,{telo,stin,K,u,ti});
@@ -195,7 +228,7 @@ export function obriTela(te){
    const a=sady.get(k);
    if(!a||a.telo.visible)return;
    a.telo.visible=a.stin.visible=te.obrVid=true;
-   a.u.uPrach.value=prach;
+   a.u.uPrach.value=prach;a.u.uFaze.value=e.f2?1:0;
    a.u.uVy.value=vyska(e.z);a.ti.set(...bl);
    const poradi={ram:0,pre:0,ruk:0,ste:0,hol:0,bot:0};
    return (d,m)=>{

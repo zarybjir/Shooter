@@ -1,5 +1,5 @@
 import {T} from './jadro.js';
-function mapa(data){
+export function mapa(data){
  return new Promise((ok,chyba)=>{
   const t=new T.TextureLoader().load('data:image/webp;base64,'+data,ok,undefined,chyba);
   t.flipY=false;t.anisotropy=4
