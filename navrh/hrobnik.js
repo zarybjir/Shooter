@@ -1,7 +1,9 @@
+import{odstin}from'./patina.js';
+export const portret=new URLSearchParams(globalThis.location?.search).get('model')!=='classic';
 // Hrobník: vlastní model hrdiny podle předlohy v dokumentace/hrobnik_predloha.jpg. Kožený kabát s krátkým pláštěm, bandalír s kolíky a náboji, stříbrný kříž,
 // šedý plnovous, klobouk, lopata na zádech a havran na rameni. Díly přepisují D.hrob, zbraně zůstávají v zbrojnice.js. Počátky jsou v kloubech, končetiny míří po -Y, dopředu je +Z.
 const{sin,cos,PI,abs,min,max,exp,floor}=Math;let sem=77;const R=()=>(sem=(sem*16807)%2147483647)/2147483647,j=v=>(R()-.5)*v,cl=(x,a,b)=>x<a?a:x>b?b:x,hl=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)};
-const KAB='#4c3626',KAT='#2a1e16',KAL='#5c432f',PLA='#4c3626',KUZ='#54391f',KUT='#2c1f16',KUS='#7a4f30',RUD='#59544b',RUT='#454139',VES='#51483a',KAH='#403830',KLO='#4d3d2f',RUK='#5e4730',MOS='#a88150',STR='#b4b8c0',PLE='#a5826a',PLT='#836452',VOS='#857e73',VOT='#544e46',VOL='#38322d',OBV='#8f866f',HLI='#4d3b2c',LAN='#a89268';
+const KAB='#4c3626',KAT='#2a1e16',KAL='#5c432f',PLA='#4c3626',KUZ='#54391f',KUT='#2c1f16',KUS='#7a4f30',RUD=portret?'#862f29':'#59544b',RUT=portret?'#591e1c':'#454139',VES='#51483a',KAH='#403830',KLO='#4d3d2f',RUK='#5e4730',MOS='#a88150',STR='#b4b8c0',PLE='#a5826a',PLT='#836452',VOS='#857e73',VOT='#544e46',VOL='#38322d',OBV='#8f866f',HLI='#4d3b2c',LAN='#a89268';
 // hodnota z tabulky [y, …] mezi řádky
 const tab=(T,y)=>{let i=0;while(i<T.length-2&&y>T[i+1][0])i++;const a=T[i],b=T[i+1],t=cl((y-a[0])/(b[0]-a[0]),0,1),q=t*t*(3-2*t);return a.map((x,k)=>x+(b[k]-x)*q)};
 // ostré záhyby látky: hřebeny a měkká údolí, řasí se od stažených míst
@@ -42,6 +44,7 @@ const VY=[[-.014,-.002],[.004,.031],[.0286,.0665],[.0594,.0895],[.070,.0985],[.0
 function tvar(u,v,out){const w0=2*u-1,a=Math.sign(w0)*abs(w0)**1.5*PI,y=-.014+.264*v,q=tab([[-.014,.03,.052,.034],[.004,.054,.078,.056],[.03,.0665,.086,.073],[.06,.0725,.0855,.086],[.09,.0755,.086,.094],[.12,.0775,.0865,.0985],[.15,.0785,.0875,.101],[.185,.078,.086,.1],[.215,.067,.074,.089],[.238,.045,.05,.06],[.25,.004,.012,.012]],y),[,w,p,z]=q,s=sin(a),c=cos(a),x=s*w,ax=abs(x),sg=Math.sign(x)||1;
  let zz=c>0?c**.8*p:c*z,ry=0;if(c>-.05){const X1=x,Y1=y;{const x=X1/SX,ax=abs(x),y=wy(Y1),k=hl(-.05,.3,c),e=y-.0025*sg*hl(.01,.05,ax),nx=x-.0022*hl(.135,.1,y);let d=0;
   // kost: obočí sražené ke kořeni nosu, očnice, lícní kosti, plné tváře, čelist
+  if(portret)d+=.0032*G2(ax-.044,e-.088,.021,.029)-.003*G2(ax-.034,e-.16,.026,.008);
   d+=.0155*G2(ax-.03,e-.1565-.1*(ax-.03),.024,.0085)+.006*G2(x,e-.158,.016,.012);d-=.013*G2(ax-.0315,e-.1355,.0195,.0135)+.004*G2(ax-.017,e-.139,.008,.009);d+=.0065*G2(ax-.05,e-.108,.02,.0145);d+=.003*G2(ax-.047,e-.074,.019,.025);d+=.0085*G2(ax-.046,e-.016,.022,.018);d-=.0025*G2(ax-.066,e-.165,.016,.02);
   // nos: hřbet s hrbem, špička, křídla
   d+=.0165*G2(nx,y-.134,.0085,.018)+.0185*G2(nx-.0006,y-.117,.0102,.0125)+.0255*G2(nx,y-.0985,.0135,.0125)+.0085*G2(abs(nx)-.0135,y-.0935,.0062,.0065);d-=.006*G2(abs(nx)-.0215,y-.0935,.004,.008);d-=.0075*G2(nx,y-.0862,.013,.0032);
@@ -56,7 +59,7 @@ function tvar(u,v,out){const w0=2*u-1,a=Math.sign(w0)*abs(w0)**1.5*PI,y=-.014+.2
   d+=.00085*nah(x*1.0,y)+.0011*sm3(x,y,zz);zz+=d*k}}
  if(out){out[0]=ry;out[1]=c}return[x*(1+.02*sm3(x+.1,y,zz)),y,zz-.002]}
 // odstín pleti po bodech: zarudlý nos a líce, tmavé očnice, strniště, špína v rýhách, stařecké skvrny
-const mix3=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t),O2=[0,0],plet=(u,v,p)=>{tvar(u,v,O2);const x=p[0]/SX,y=wy(p[1]),ax=abs(x);let c=[.71,.535,.43];c=mix3(c,[.72,.40,.33],.62*G2(x,y-.1,.017,.02)+.42*G2(ax-.047,y-.103,.02,.017)+.35*G2(ax-.08,y-.12,.02,.03));c=mix3(c,[.36,.25,.225],.34*G2(ax-.031,y-.137,.0195,.0135)+.35*G2(ax-.031,y-.118,.016,.006));c=mix3(c,[.33,.285,.25],.55*hl(.1,.06,y)*hl(.0,.03,ax+hl(.08,.05,y)*.03));c=mix3(c,[.50,.30,.26],.7*G2(x,y-.0665,.02,.0085));const sk=hl(.35,.75,nah(x*.55+.3,y*.5)*.5+.5);c=mix3(c,[.42,.29,.2],sk*.14);c=mix3(c,[.27,.18,.14],O2[0]*.6);c=mix3(c,[.27,.21,.16],.35*hl(.55,.85,nah(x*.24+2,y*.22+1)*.5+.5));const sp=hl(.15,.75,nah(x*.17+5,y*.2+.4)*.5+.5)*hl(-.02,.03,abs(x-.03)-.012+abs(y-.1)*.3);c=mix3(c,[.24,.18,.135],sp*.42);return c};plet.bod=1;
+const mix3=(a,b,t)=>a.map((x,i)=>x+(b[i]-x)*t),O2=[0,0],plet=(u,v,p)=>{tvar(u,v,O2);const x=p[0]/SX,y=wy(p[1]),ax=abs(x);let c=[.71,.535,.43];c=mix3(c,[.72,.40,.33],.62*G2(x,y-.1,.017,.02)+.42*G2(ax-.047,y-.103,.02,.017)+.35*G2(ax-.08,y-.12,.02,.03));c=mix3(c,[.36,.25,.225],.34*G2(ax-.031,y-.137,.0195,.0135)+.35*G2(ax-.031,y-.118,.016,.006));c=mix3(c,[.33,.285,.25],.55*hl(.1,.06,y)*hl(.0,.03,ax+hl(.08,.05,y)*.03));c=mix3(c,[.50,.30,.26],.7*G2(x,y-.0665,.02,.0085));const sk=hl(.35,.75,nah(x*.55+.3,y*.5)*.5+.5);c=mix3(c,[.42,.29,.2],sk*.14);c=mix3(c,[.27,.18,.14],O2[0]*.6);c=mix3(c,[.27,.21,.16],.35*hl(.55,.85,nah(x*.24+2,y*.22+1)*.5+.5));const sp=hl(.15,.75,nah(x*.17+5,y*.2+.4)*.5+.5)*hl(-.02,.03,abs(x-.03)-.012+abs(y-.1)*.3);c=mix3(c,[.24,.18,.135],sp*.42);return portret?odstin(...p,c):c};plet.bod=1;
 // bod tváře nad místem x, y (obrácené tvar)
 const naTvari=(x,y)=>{const w=tab(SIR,y)[1],a=Math.asin(cl(x/w,-.98,.98));return[.5+.5*Math.sign(a)*(abs(a)/PI)**(1/1.5),(y+.014)/.264]};
 // Oko: koule zapuštěná v očnici, víčka jsou jedna plocha s tváří. u jde kolem štěrbiny, v od okraje víčka ven; horní víčko kryje vršek duhovky.
@@ -78,10 +81,10 @@ function vousy(k){
  k.pl('#1d1815',(u,v)=>{const a=1.3+u*3.68,q=.084+.012*v;return[sin(a)*q,.2-.16*v,cos(a)*q*1.04-.002]},20,5);for(let r=0;r<2;r++)for(let i=0;i<20;i++){const a=1.3+i/19*3.68+j(.05),l=.16+.035*r+j(.06),q=.0885+.006*r;k.h(i%7==0?'#7d7266':i%3?VOT:VOS,[[sin(a)*q*.96,.205,cos(a)*q*1.02],[sin(a+j(.06))*q*1.07,.12,cos(a)*q*1.1],[sin(a+j(.12))*q*1.04,.2-l,cos(a)*q*1.02-.006+j(.01)]],.0125,.0028,0,0,4,4)}}
 // jednotlivé vlasy: vyrůstají z tváře, padají dolů a stáčejí se do pramenů
 // Každý vlas je stužka. Plnovous roste od kotlet pod lícní kostí přes čelist, uprostřed je nejsvětlejší a je kudrnatý; vlasy jsou stažené za uši.
-function chlupy(k){const hi=k.hu>.8,hu=hi?k.hu*1.6:k.hu*.62,w=hi?.00112:.0038,n=hi?6:4,BB=['#cec9bd','#aba79d','#87837c','#56514c'],bv=t=>{const q=R()+abs(t)*.42;return q<.3?BB[0]:q<.62?BB[1]:q<.95?BB[2]:BB[3]};
+function chlupy(k){const hi=k.hu>.8,hu=hi?k.hu*1.6:k.hu*.62,w=hi&&portret?.00084:hi?.00112:.0038,n=hi?6:4,BB=['#cec9bd','#aba79d','#87837c','#56514c'],bv=t=>{const q=R()+abs(t)*.42;return q<.3?BB[0]:q<.62?BB[1]:q<.95?BB[2]:BB[3]};
  // podklad, aby mezi prameny neprosvítala kůže
  k.pl('#655e55',(u,v)=>{const t=2*u-1,at=abs(t),a=t*1.42,y0=.013+.062*at**1.7,l=.064+.087*(1-at)**.7,[tu,tv]=naTvari(sin(a)*.066,y0),p=tvar(tu,tv);return[p[0]*(1-.42*v*v)+Math.sign(t)*.004*sin(v*PI),y0-l*v,p[2]-.002+.012*sin(v*PI)*(1-at*.6)+.011*v*v]},24,9);
- const N=Math.round(2000*hu);for(let i=0;i<N;i++){const t=(R()-.5)*2,at=abs(t),y0=-.012+(.026+.066*at**1.7)*R()**.75,x0=sin(t*1.42)*tab(SIR,cl(y0,-.014,.2))[1]*.985;if(at<.42&&y0>.019)continue;const[tu,tv]=naTvari(x0,y0),p=tvar(tu,tv),nx=sin(t*1.42),nz=cos(t*1.42),l=(.049+.103*(1-at)**.7)*(.62+.57*R()),f=R()*6.28,kr=.0052+.005*R(),q=(y,o,b)=>[p[0]*(1-b)+nx*o+kr*sin(f+y*95),p[1]-y,p[2]+nz*o+kr*cos(f+y*95)*.7];k.vl(bv(t),[[p[0],p[1],p[2]-.001],q(l*.14,.009,0),q(l*.42,.0125,.08),q(l*.72,.009,.24),q(l,.018,.29)],w*(.8+R()*.6),w*.3,n)}
+ const N=Math.round((hi&&portret?2540:2000)*hu);for(let i=0;i<N;i++){const t=(R()-.5)*2,at=abs(t),y0=-.012+(.026+.066*at**1.7)*R()**.75,x0=sin(t*1.42)*tab(SIR,cl(y0,-.014,.2))[1]*.985;if(at<.42&&y0>.019)continue;const[tu,tv]=naTvari(x0,y0),p=tvar(tu,tv),nx=sin(t*1.42),nz=cos(t*1.42),l=(.049+.103*(1-at)**.7)*(.62+.57*R()),f=R()*6.28,kr=.0052+.005*R(),q=(y,o,b)=>[p[0]*(1-b)+nx*o+kr*sin(f+y*95),p[1]-y,p[2]+nz*o+kr*cos(f+y*95)*.7];k.vl(bv(t),[[p[0],p[1],p[2]-.001],q(l*.14,.009,0),q(l*.42,.0125,.08),q(l*.72,.009,.24),q(l,.018,.29)],w*(.8+R()*.6),w*.3,n)}
  // vousy na kotletách: krátké a řidší
  for(let i=0;i<Math.round(420*hu);i++){const s=R()<.5?-1:1,y=.04+.062*R(),x=s*(.0715+.004*R()),[tu,tv]=naTvari(x,y),p=tvar(tu,tv);k.vl(R()<.5?BB[2]:BB[3],[[p[0],p[1],p[2]+j(.022)-.006],[p[0]+s*.005,p[1]-.008,p[2]+j(.006)],[p[0]+s*.005+j(.004),p[1]-.02,p[2]+j(.012)]],w,w*.35,3)}
  // knír: od nosu do stran, ret zůstává vidět
@@ -95,7 +98,8 @@ function chlupy(k){const hi=k.hu>.8,hu=hi?k.hu*1.6:k.hu*.62,w=hi?.00112:.0038,n=
  // spánky: prameny sčesané přes horní okraj ucha
  for(let i=0;i<Math.round(260*hu);i++){const s=R()<.5?-1:1,y=.128+.075*R(),a=1.12+.3*R();const q=(t,o)=>{const p=hv(a+t*1.05,y-.03*t*t-.012*t,o+.002);return[s*p[0],p[1],p[2]]};k.vl(R()<.35?VB[3]:vb(),[q(0,-.002),q(.35,.004),q(.7,.006),q(1,.005)],w*1.1,w*.4,n)}}
 function hlava(k){k.mat('kuze');k.znak=9;k.c(PLT,.046,.056,.13,[0,-.01,-.012],[.12,0,0],0,0,14);for(const s of[-1,1])k.h(PLT,[[s*.044,.05,-.03],[s*.03,.0,.012],[s*.012,-.045,.04]],.009,.007,0,0,6,6);
- k.pl(k.vl?plet:PLE,(u,v)=>tvar(u,v),k.vl?84:58,k.vl?84:44);oci_(k);k.znak=9;k.mat('kuze');
+ const hustota=k.vl&&portret&&k.hu>.7?156:84;
+ k.pl(k.vl?plet:PLE,(u,v)=>tvar(u,v),k.vl?hustota:58,k.vl?hustota:44);oci_(k);k.znak=9;k.mat('kuze');
  for(const s of[-1,1]){// ucho: boltec, vnitřní val, lalůček; vysoké jako vzdálenost od obočí ke špičce nosu
   const uc=(a,q,h)=>{const y=.088+(sin(a)>0?.0335:.031)*sin(a)*q,z=-.012+(.0205-.004*hl(0,-1,sin(a)))*cos(a)*q-.10*(y-.088);return[s*(.0775+h+.05*max(0,-(z+.004))),y,z]};
   k.pl(PLT,(u,v)=>uc(u*2*PI*-s,1-v*.98,.004-.009*hl(.12,.6,v)+.0035*exp(-(((v-.42)/.1)**2))*max(0,cos(u*2*PI*-s+2.6))),30,9);k.h('#a5735c',Array.from({length:17},(_,i)=>uc(-2.0+4.9*i/16+.55,1,.0045)),.0047,.0036,0,0,22,6);k.h('#94624e',Array.from({length:9},(_,i)=>uc(.1+3.0*i/8+.2,.62,.0035)),.0034,.002,0,0,12,5);k.b('#9c6a55',uc(-1.7,.86,.002),[.0042,.0085,.0072],[0,0,s*.1],0,0,5);k.b('#4a2c22',uc(.6+PI*.0,.12,-.0012),[.003,.0085,.006],0,0,0,4);k.b('#1a0f0b',[s*.0082-.002,.0612,.1035],[.0042,.0022,.0045],0,0,0,3)}

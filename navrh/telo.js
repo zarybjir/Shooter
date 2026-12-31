@@ -1,6 +1,6 @@
 // Tělo hrobníka: jedna souvislá síť ohýbaná kostrou, povrchy z teloTex (nitě, póry, vlákna) a látka kabátu, pláště a šátku počítaná po bodech.
 // Tvary dílů bere z hrobnik.js, matice kostí dostává od hrdina() v pohyb.js. Lehká síť je do hry, hustá do úvodu.
-import{T,U,LIT}from'./jadro.js';import{vyska}from'./podzemi.js';import{teloTex}from'./malba.js';import{MIRY}from'./kostra.js';import{TELO_D,RUKAVY}from'./hrobnik.js';import{D as DILY}from'./postavy.js';
+import{T,U,LIT}from'./jadro.js';import{vyska}from'./podzemi.js';import{teloTex}from'./malba.js';import{MIRY}from'./kostra.js';import{TELO_D,RUKAVY,portret}from'./hrobnik.js';import{D as DILY}from'./postavy.js';
 const{sin,cos,PI,abs,min,max,hypot,sqrt,exp,floor,ceil,round}=Math,cl=(x,a,b)=>x<a?a:x>b?b:x,hl=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 const KB={pan:0,trup:1,hlava:2,klob:3,ramP:4,preP:5,rukP:6,ramL:7,preL:8,rukL:9,steL:10,holL:11,botL:12,steP:13,holP:14,botP:15,lamp:16,lopata:17,hav:18,havH:19,havP:20,havL:21,rukQ:22},NB=23;
 // povrchy: 0 vlna, 1 kůže, 2 pleť, 3 plátno, 4 plst, 5 kov, 6 dřevo, 7 vlasy, 8 vosk, 9 hlína
@@ -63,8 +63,8 @@ export const FS=LIT+`uniform sampler2DArray uTe;uniform vec4 uTi,uBp[2];uniform 
   if(m==0||m==4||m==3)o+=(al*1.5+.004)*pow(nv,3.)*(li(uKeyC)*s*.5+li(uAmb)*1.4+sv(vW.xz)*.25)*ao;// chmýří proti světlu
   if(m==2)o+=al*vec3(.34,.09,.05)*(kc*max(0.,dot(n,uKey)+.4)*.3+sv(vW.xz)*.18)*ao;
   // Studené světlo od podlahy pod krempou, měkký odlesk na vlasech.
-  if(m==2)o+=al*vec3(.11,.141,.174)*ao*(.58+.42*max(dot(n,v),0.));
-  if(vl)o+=al*vec3(.085,.116,.15)*ao;
+  if(m==2)o+=al*vec3(.207,.211,.242)*ao*(.58+.42*max(dot(n,v),0.));
+  if(vl)o+=al*vec3(.132,.157,.194)*ao;
   if(vl){vec3 t=normalize(vN),L=normalize(uKey+v);float q=dot(t,L);o+=(al*.6+.02)*pow(sqrt(max(0.,1.-q*q)),38.)*kc*.7*ao;}
   if(met>.1){vec3 od=reflect(-v,n);o+=met*(.035+al)*vec3(.33,.42,.55)*(.09+smoothstep(.1,.6,od.y)*.8+1.4*pow(max(0.,dot(od,uKey)),14.))*ao;}
   o+=li(uRimC)*pow(nv,2.6)*max(dot(n,normalize(vec3(.55,.6,-.78))),0.)*1.7*ao*(met>.1?1.:.7);
@@ -120,7 +120,7 @@ export class Telo{constructor(sc,hrub){this.sc=sc;UT.uTe.value=teloTex(hrub?256:
   this.pla=new Latka(hrub?24:32,hrub?7:9,(u,v)=>{const a=.62+u*5.043,k=sin(a)<0?.88:1,r=.1+.2*v**.8;return[sin(a)*r*1.3,.49-(.03*v+.235*v*v*k),cos(a)*r*.92-.012]},{it,tl:.95,tu:.2,pr:1,un:.9,vr:.045});
   this.sat=new Latka(4,hrub?9:13,(u,v)=>[(u-.5)*(.075+.05*v)-.03,-.07-.34*v,-.12-.04*v],{it:4,tl:.975,tu:.05,un:.62});
   this.k={};this.t=0}
- sada(hu){const k=hu+'';if(this.sady[k])return this.sady[k];const g=sestav(hu),L=[],pl=(l,o)=>L.push(new Plat(l,o,min(1.25,.62+hu*.42)));pl(this.suk,{c:'#4c3626',c2:'#241a13',u0:0,u1:1,hu:1.9,hv:1.9,su:1.9,sv:.86,trh:.12,spin:.95,tl:.009,d:1});pl(this.pla,{c:'#513a29',c2:'#241a13',u0:0,u1:1,hu:2,hv:1.7,su:2.0,sv:.36,trh:.1,spin:.35,tl:.01,d:1});pl(this.sat,{c:'#5a554c',c2:'#3f3b34',u0:0,u1:1,hu:2.2,hv:1.6,su:.12,sv:.36,trh:.18,d:3,spin:.4,tl:.004});
+ sada(hu){const k=hu+'';if(this.sady[k])return this.sady[k];const g=sestav(hu),L=[],pl=(l,o)=>L.push(new Plat(l,o,min(1.25,.62+hu*.42)));pl(this.suk,{c:'#4c3626',c2:'#241a13',u0:0,u1:1,hu:1.9,hv:1.9,su:1.9,sv:.86,trh:.12,spin:.95,tl:.009,d:1});pl(this.pla,{c:'#513a29',c2:'#241a13',u0:0,u1:1,hu:2,hv:1.7,su:2.0,sv:.36,trh:.1,spin:.35,tl:.01,d:1});pl(this.sat,{c:portret?'#782d26':'#5a554c',c2:portret?'#391912':'#3f3b34',u0:0,u1:1,hu:2.2,hv:1.6,su:.12,sv:.36,trh:.18,d:3,spin:.4,tl:.004});
   const me=(g,a,b)=>{const m=new T.Mesh(g,a),sg=g.userData.bez?new T.BufferGeometry:g,n=new T.Mesh(sg,b);if(sg!=g){for(const k in g.attributes)sg.setAttribute(k,g.attributes[k]);sg.setIndex(g.index);sg.setDrawRange(0,g.userData.bez);sg.boundingSphere=g.boundingSphere}m.frustumCulled=n.frustumCulled=false;m.renderOrder=1;m.visible=false;this.sc.add(m);this.stin.add(n);return[m,n]};return this.sady[k]={L,M:[me(g,this.mat[0],this.mat[2]),...L.map(l=>me(l.g,this.mat[1],this.mat[3]))],tr:(g.index.count+L.reduce((a,l)=>a+l.g.index.count,0))/3}}
  // ---- snímek ----
  zacni(){this.k={ram:0,pre:0,ruk:0,ste:0,hol:0,bot:0};this.ma=0;for(const i of[KB.lamp,KB.lopata,KB.hav,KB.havH,KB.havP,KB.havL])UT.uK.value[i].makeScale(0,0,0)}

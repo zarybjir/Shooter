@@ -136,6 +136,8 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - 31. 12. 2026: okrajové zdi kobky jsou tenké a za nimi není hmota. Pod zemí nejsou okna. Nadzemní místa (hřbitov, ves) mají kolem sebe krajinu s cestami a lampami, vitráže má jen kaple a světlo z nich se počítá od nejbližší lampy.
 - 31. 12. 2026: Hrobník má plnější šedý vous, vyšší krempu, ovázané rukavice a upravený úchop dvojky. Mlha respektuje schody, světlo bran se mění při otevření a podle lokace.
 
+- Hrobník má v detailním pohledu hustší síť obličeje, barvu pleti podle portrétu a jemnější vous. Pro původní podobu přidej do adresy `?model=classic`.
+
 ## Později
 - Hroby: tři druhy podle náhrobku (prostý, bohatý se strážcem, prokletý s duší), rychlejší kopání pro povolání Digger, pohřeb bosse.
 - Podle vyzkoušení: jeden z pohledů jako hlavní, případně mapa a nepřátelé upravení pro něj.
