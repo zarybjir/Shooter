@@ -117,7 +117,15 @@ export class Svet{
  // odkrytí místnosti nebo chodby: podlaha jen její, zdi i s okolím
  odkryj(kl,x0,y0,x1,y1){for(const k of kl){this.vid[k]=1;this.data[k*4+1]=255}for(let y=Math.max(0,y0-4);y<=Math.min(MH-1,y1+2);y++)for(let x=Math.max(0,x0-2);x<=Math.min(MW-1,x1+2);x++){const k=this.i(x,y),q=this.t[k];if(!q||q==6||q==7)this.vid[k]=1}this.venku.odkryj(this,x0,y0,x1,y1,MW,MH);this.mapT.needsUpdate=true}
  // mříže a prasklé zdi
- kobkaK(nb,sv,t){for(const g of this.brany){const c=g.zav||g.zam?1:0;g.y+=(c-g.y)*.16;if(g.y>.02&&nb(g.x,g.z,4))(g.zam?this.d.mrizK:this.d.mriz).dej(g.x,(g.y-1)*2.5,g.z,1,0,g.ry)}for(const q of this.trh)if(!this.bourano.has(q.i)&&nb(q.x,q.z)){this.d.trhl.dej(q.x,0,q.z,1,0,q.a);sv.dej(q.x+Math.sin(q.a)*1.6,q.z+Math.cos(q.a)*1.6,2.6,'#ffb060',.3+.1*Math.sin(t*3))}}
+ kobkaK(nb,sv,t){for(const g of this.brany){
+  // Dvojice odrazů po stranách vstupu. U zavřených vrat zůstane jen studená záře.
+  if(nb(g.x,g.z,6)){
+   const a=Math.cos(g.ry)*1.55,b=Math.sin(g.ry)*1.55;
+   const chlad=['#83adf2','#69c7b5','#b3acdd','#61bace','#b2badf','#eca46c','#aacbff'][this.P]||'#98bbcf';
+   sv.dej(g.x-a,g.z+b,5.1,chlad,.59,2.1);
+   if(!g.zam&&!g.zav)sv.dej(g.x+a,g.z-b,3.8,'#ffc079',.55+.035*Math.sin(t*4+g.x),1.18)
+  }
+ const c=g.zav||g.zam?1:0;g.y+=(c-g.y)*.16;if(g.y>.02&&nb(g.x,g.z,4))(g.zam?this.d.mrizK:this.d.mriz).dej(g.x,(g.y-1)*2.5,g.z,1,0,g.ry)}for(const q of this.trh)if(!this.bourano.has(q.i)&&nb(q.x,q.z)){this.d.trhl.dej(q.x,0,q.z,1,0,q.a);sv.dej(q.x+Math.sin(q.a)*1.6,q.z+Math.cos(q.a)*1.6,2.6,'#ffb060',.3+.1*Math.sin(t*3))}}
  plam(spr,x,y,z,v,f,c='#ff8a2a'){const t=U.uCas.value;for(let i=0;i<2;i++){const u=(t*1.9+f*.37+i*.5)%1;spr.dej(x+Math.sin(f+t*5+i)*.04,y+u*v*.55,z+.02*i,v*(1.15-u*.7),Math.sin(t*9+f+i*2)*.12,2+((t*9+f+i|0)&1),u<.35?'#ffc060':c,.75*(1-u*u),1,.8)}spr.dej(x,y-v*.12,z+.03,v*.5,Math.sin(t*13+f)*.15,3-((t*11+f|0)&1),'#ffe0a8',.6,1,.7)}
  konec(){for(const n in this.d)this.d[n].konec();this.ob_.konec();this.obS.konec()}
 }

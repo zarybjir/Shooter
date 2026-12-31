@@ -148,3 +148,64 @@ button.ak,button.ak :is(b,small,.zn,i,h3){color:var(--i0)!important}button.ak sm
 .nadp .vet{font:500 clamp(18px,1.9vw,25px)/1.25 var(--pis);color:var(--k);margin:2px 0 6px}
 /* výběr se odehrává na dně hrobu, nad okrajem je vidět hrobník a nebe */
 #uv.dno{background:radial-gradient(80% 70% at 50% 12%,color-mix(in srgb,var(--i0) 38%,transparent),color-mix(in srgb,var(--i0) 88%,transparent) 85%)}@media(max-height:480px){#u .rada .zn{display:none}#u .rada{gap:0 20px;flex-wrap:nowrap}#u .rada button{white-space:nowrap}}
+
+/* Kované obruby, leptaný kov a zaschlá krev. Všechna měřítka ovládá původní rozvržení. */
+:root{
+ --kovani:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-90%20-90%20180%20180%22%3E%0A%3Cdefs%3E%3ClinearGradient%20id%3D%22m%22%20x2%3D%22.28%22%20y2%3D%221%22%3E%3Cstop%20stop-color%3D%22%23f8de97%22/%3E%3Cstop%20offset%3D%22.18%22%20stop-color%3D%22%2367503c%22/%3E%3Cstop%20offset%3D%22.36%22%20stop-color%3D%22%23b39164%22/%3E%3Cstop%20offset%3D%22.55%22%20stop-color%3D%22%23392822%22/%3E%3Cstop%20offset%3D%22.86%22%20stop-color%3D%22%2390724f%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%2337281f%22/%3E%3C/linearGradient%3E%0A%3Cg%20id%3D%22thorn%22%20stroke%3D%22%231b100b%22%20stroke-width%3D%221.25%22%20fill%3D%22url%28%23m%29%22%3E%0A%3Cpath%20d%3D%22M-25%20-75Q-11%20-73%20-7%20-80L-5%20-76L0%20-90L5%20-76L7%20-80Q11%20-73%2025%20-75L10%20-69L0%20-57L-10%20-69Z%22/%3E%0A%3Cpath%20d%3D%22M0%20-84L5%20-72L0%20-63L-5%20-72Z%22%20fill%3D%22%23281813%22/%3E%3Cpath%20d%3D%22M0%20-79L2%20-72L0%20-68L-2%20-72Z%22%20stroke%3D%22none%22%20fill%3D%22%23dcaf76%22/%3E%3C/g%3E%0A%3Cg%20id%3D%22pin%22%3E%3Ccircle%20cy%3D%22-73%22%20r%3D%223%22%20fill%3D%22%23161313%22/%3E%3Ccircle%20cy%3D%22-73.4%22%20r%3D%221.8%22%20fill%3D%22url%28%23m%29%22/%3E%3C/g%3E%3C/defs%3E%0A%3Cg%20fill%3D%22none%22%3E%3Ccircle%20r%3D%2273%22%20stroke%3D%22%23130f0a%22%20stroke-width%3D%2212%22/%3E%3Ccircle%20r%3D%2273%22%20stroke%3D%22url%28%23m%29%22%20stroke-width%3D%229%22/%3E%3Ccircle%20r%3D%2273%22%20stroke%3D%22%23211910%22%20stroke-width%3D%225%22/%3E%3Ccircle%20r%3D%2273%22%20stroke%3D%22%23a47c51%22%20stroke-width%3D%222.5%22%20stroke-dasharray%3D%221%203%22/%3E%3Ccircle%20r%3D%2268%22%20stroke%3D%22%239e845c%22%20stroke-width%3D%22.9%22/%3E%3C/g%3E%3Cuse%20href%3D%22%23thorn%22%20transform%3D%22rotate%280.0%29%22/%3E%3Cuse%20href%3D%22%23pin%22%20transform%3D%22rotate%2822.5%29%22/%3E%3Cuse%20href%3D%22%23pin%22%20transform%3D%22rotate%2845.0%29%22/%3E%3Cuse%20href%3D%22%23pin%22%20transform%3D%22rotate%2867.5%29%22/%3E%3Cuse%20href%3D%22%23thorn%22%20transform%3D%22rotate%2890.0%29%22/%3E%3Cuse%20href%3D%22%23pin%22%20transform%3D%22rotate%28112.5%29%22/%3E%3Cuse%20href%3D%22%23pin%22%20transform%3D%22rotate%28135.0%29%22/%3E%3Cuse%20href%3D%22%23pin%22%20transform%3D%22rotate%28157.5%29%22/%3E%3Cuse%20href%3D%22%23thorn%22%20transform%3D%22rotate%28180.0%29%22/%3E%3Cuse%20href%3D%22%23pin%22%20transform%3D%22rotate%28202.5%29%22/%3E%3Cuse%20href%3D%22%23pin%22%20transform%3D%22rotate%28225.0%29%22/%3E%3Cuse%20href%3D%22%23pin%22%20transform%3D%22rotate%28247.5%29%22/%3E%3Cuse%20href%3D%22%23thorn%22%20transform%3D%22rotate%28270.0%29%22/%3E%3Cuse%20href%3D%22%23pin%22%20transform%3D%22rotate%28292.5%29%22/%3E%3Cuse%20href%3D%22%23pin%22%20transform%3D%22rotate%28315.0%29%22/%3E%3Cuse%20href%3D%22%23pin%22%20transform%3D%22rotate%28337.5%29%22/%3E%3C/svg%3E");
+ --kost:#e6d6b7;--mosaz:#bb9560;--popel:#bba993;
+ --ra:#806347;--p1:color-mix(in srgb,#171411 80%,var(--i1));--p2:#100e0d;
+ --kuze:linear-gradient(112deg,#30211a99,transparent 36%,#05060996),var(--ryhy),var(--zrno);
+ --ryhy:repeating-linear-gradient(121deg,transparent 0 17px,#efd9a609 18px,transparent 19px 73px,#17090044 74px,transparent 75px 136px);
+ --zrno:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='170'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.37 .64' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='.28'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h170v170H0z'/%3E%3C/svg%3E");
+}
+#u{background:linear-gradient(90deg,#090808f2,#120b0ac4 22%,transparent 61%),linear-gradient(0deg,#060506fa,transparent 38%)}
+#u h1,.zah h2,#e h2{
+ color:var(--kost);background:var(--zrno),repeating-linear-gradient(113deg,transparent 0 35px,#4a221e70 36px,transparent 37px 83px),linear-gradient(#fff4d8 8%,#ddceaf 48%,#ac9476 75%,#7f3020);
+ background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;
+ filter:drop-shadow(0 3px 1px #130503) drop-shadow(0 4px 12px #000);letter-spacing:.012em;
+}
+#u .hak{color:#d8cab5}
+#u .pr{
+ color:#ffebcd;text-shadow:0 2px 3px #210400;
+ background:var(--ryhy),var(--zrno),linear-gradient(103deg,#3d0c0a,#8e2317 39%,#440e0b 89%,#20090a);
+ box-shadow:inset 0 2px #c59d67,inset 0 -2px #92623f,inset 0 0 20px #160403;
+ clip-path:polygon(0 4%,24% 0,26% 3%,78% 1%,100% 0,95% 26%,97% 29%,91% 52%,100% 100%,69% 97%,66% 100%,9% 98%,0 100%,2% 55%);
+}
+#u .pr::before{content:"";position:absolute;inset:10% auto 10% 5%;width:2px;background:linear-gradient(transparent,#f4c985,transparent)}
+#u .pr small{color:#f4d0a6}
+#u .pr:hover,#u .pr:focus-visible{filter:brightness(1.24) drop-shadow(0 0 12px #9f210b88)}
+#u .rada{border-block:1px solid #a477444a;background:linear-gradient(90deg,#090606a8,transparent)}
+#u :is(.rada,.pata) button .zn{color:var(--mosaz)}
+#u .rada button{color:var(--kost)}
+#m,#uv.dno{background-image:var(--zrno),radial-gradient(ellipse at 50% 2%,#4920178a,transparent 60%),linear-gradient(#090809a3,#090708ed)}
+#m{background-color:#0e0b0bc7}
+.deska,.nah::before,.pat,#ses{background-image:var(--kuze);box-shadow:inset 0 0 23px #060403a8,inset 0 1px #c09f752b,0 6px 15px #0009}
+.deska{border-color:#806348}
+.nah::before{border-top:none;box-shadow:inset 0 -12px 20px #0504039c}
+.zah,.pat{border-color:#93735080}
+.zah{border-bottom:1px solid #7256367a}
+#uv button:not(.ak,.hl,:disabled),#m button:not(.ak,.hl,:disabled,.nah),#e button:not(.ak,.hl,:disabled){background-image:var(--kuze);border-color:#836449;color:var(--kost)}
+:is(#uv,#m,#e) button.hl:not(:disabled),:is(#uv,#m) button.ak{background:var(--zrno),linear-gradient(110deg,#a58459,#ead5ab 40%,#bc9160);border-color:#f6d29b;color:#1a110b;box-shadow:inset 0 0 0 2px #473622,inset 0 0 0 3px #bd975d,0 3px 7px #000a}
+:is(#uv,#m) button:hover:not(:disabled){border-color:#edd0a0}
+#hud{--k:var(--kost);--k2:#ccbaa0;--z:var(--mosaz)}
+#r{background:var(--kuze),#090807d9;border:1px solid #907351;box-shadow:inset 0 0 0 2px #100c09,inset 0 0 0 3px #80644666,0 3px 11px #000b}
+#xp s{background:linear-gradient(#ebc887,#a47536 44%,#4a2813)}
+#xp b{background:linear-gradient(125deg,#f8eaca,#aa8050);color:#160e0a}
+#vn{color:#ebd9b8;letter-spacing:.05em}
+#cs{color:var(--kost)}
+#st::before{content:"";position:absolute;inset:-9px 0 auto;height:78px;background:radial-gradient(ellipse at top,#080609e6,transparent 69%);z-index:-1}
+#hp{--q:#b72017;--q2:#310507}
+#vy:not(.ma){--q:#438dac;--q2:#081f30}
+#hud .orb{box-shadow:0 0 0 3px #0f0906,0 0 0 6px #645039,0 3px 18px 7px #000a}
+#hud .orb::before{inset:-13%;mask:none;-webkit-mask:none;background:var(--kovani) center/contain no-repeat;filter:drop-shadow(0 2px 2px #050403)}
+.orb u{background:var(--zrno),radial-gradient(ellipse at 38% 0%,var(--q),var(--q2) 85%)}
+.orb::after{background:var(--ryhy),radial-gradient(ellipse 42% 23% at 37% 14%,#fff5cd50,transparent),radial-gradient(circle,#0000 40%,#090605dc 76%);box-shadow:inset 0 0 8px #000}
+.orb b{color:#fff3d8;text-shadow:0 2px 3px #140604,0 0 8px #050404}
+#wp button:not(.vo),#zr,#kz .kz{background:var(--kuze),radial-gradient(#382b22,#0e0b09);border-color:#a88b62;box-shadow:0 0 0 2px #100b08,inset 0 0 0 2px #584433,0 2px 6px #000b}
+#wp button.a{border-color:#f0cc91}
+#wp u{color:#fff2d6;background:#180f0c;border-color:#ad875b}
+#b div{position:relative;background:#0d0706;border-color:#b69364;box-shadow:0 0 0 2px #0b0806,0 0 0 3px #624730,0 5px 8px #0009}
+#b s{background:var(--zrno),linear-gradient(#eb7a47,#a31b0c 40%,#470406)}
+#b div::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.6%,#290901 49.6% 50.4%,transparent 50.4%),repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#1603028a calc(10% - 1px) 10%)}
+#b b{color:#ffe7c0}
+@media (forced-colors:active){#u h1,.zah h2,#e h2{-webkit-text-fill-color:currentColor}}
