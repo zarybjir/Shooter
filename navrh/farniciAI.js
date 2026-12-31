@@ -4,7 +4,7 @@ export const EF2={
  rybar:{hp:24,r:.5,v:3,c:5,s:1.2,u:3,n:'Angler'},plavec:{hp:20,r:.5,v:3.5,c:3.4,s:1.15,u:3,n:'Swimmer'},solna:{hp:40,r:.5,v:8,c:4.5,s:1.15,u:4,n:'Salt wife'},havir:{hp:26,r:.5,v:3.5,c:4.4,s:1.2,u:3,n:'Canary miner'},topic:{hp:40,r:.65,v:2.9,c:5.5,s:1.3,u:4,n:'Stoker'},odlitek:{hp:24,r:.55,v:5.5,c:4.6,s:1.2,u:4,n:'Casting'},
  predek:{hp:95,r:.5,v:6,c:0,s:1.18,u:4,n:'Previous gravedigger'},
  potap:{hp:560,r:1.2,v:2.7,s:1.9,boss:1,u:5,arm:.12,n:'Diver'},zenich:{hp:310,r:.7,v:4.6,s:1.5,boss:1,u:4,n:'Groom'},nevesta:{hp:310,r:.7,v:4.6,s:1.5,boss:1,u:4,n:'Bride'},mernik:{hp:600,r:.9,v:3.6,s:1.75,boss:1,u:4,n:'Surveyor'},loutk:{hp:640,r:1.25,v:6,s:1.9,boss:1,u:5,n:'Puppeteer'},loutl:{hp:640,r:1.25,v:6,s:1.9,boss:1,u:5,n:'Left hand'},marg:{hp:820,r:1.5,v:2.3,s:1.8,boss:1,u:5,arm:.2,n:'Bell'},sbor:{hp:800,r:1.9,v:3.4,s:1.1,boss:1,u:4,n:'Congregation'},
- prvni:{hp:2300,r:.6,v:6.4,s:1.25,boss:1,u:6,arm:.1,n:'First gravedigger'}};
+ prvni:{hp:2300,r:.6,v:6.4,s:1.25,boss:1,u:6,arm:.1,n:'Death'}};
 export const DAL2=['rybar'];
 export function farniciAI(C,F){const{nepr,toc,jdi,vol,nap,odd,lah,pruh,pap,kul,zmiz,okraj,faze,misto,trhliny}=F,B_=()=>C.obdel(),sila=()=>mira('hp',C.G.vi);
 // ---------- nebezpečné úsečky a kruhy: řetěz, stuha, tah ruky, zástup lidí. AI je obnovuje každý krok ----------
@@ -147,7 +147,7 @@ sbor(e,dt,d,a,c){const G=C.G,h=G.h,f2=e.hp<e.max*.5,o=mist();if(f2&&!e.f2)faze(e
  if(e.st=='prsten'){e.vk+=dt;const n=e.vk<.95;if(!n){e.pr=max(1.1,e.pr-(f2?2.9:2.4)*dt);e.mz+=e.sm*.32*dt}else{e.cx+=(h.x-e.cx)*min(1,dt*3);e.cz+=(h.z-e.cz)*min(1,dt*3)}e.x+=(e.cx-e.x)*min(1,dt*5);e.z+=(e.cz-e.z)*min(1,dt*5);cara(e,1,{typ:'kruh',x:e.cx,z:e.cz,r:e.pr,mez:e.mz,ms:min(1.2,2/e.pr),w:.5,u:4,nab:n?1:0});if(e.t<=0||e.pr<=1.15){if(f2&&e.i++<1){nap(e,.5,0,false,'prsten')}else{e.sm*=-1;odd(e,1)}}return}
  if(e.st=='kriz'){e.vk+=dt;e.va+=e.sm*(e.vk<1?.2:f2?1.05:.8)*dt;jdi(e,a,1.2);const l=8.5;for(let i=0;i<2;i++){const b=e.va+i*PI/2;cara(e,1+i,{typ:'lide',ax:e.x-sin(b)*l,az:e.z-cos(b)*l,bx:e.x+sin(b)*l,bz:e.z+cos(b)*l,w:.45,u:4,nab:e.vk<1?1:0})}if(e.t<=0){e.sm*=-1;odd(e,1)}return}
  if(e.st=='zpev'){if((e.vk-=dt)<=0){e.vk=f2?.95:1.1;const s=e.strana,vo=s<2,L=vo?o.z1-o.z0:o.x1-o.x0,g=(e.mz=cl(e.mz+(R()-.5)*.6,.14,.86))*L;for(let q=.8;q<L;q+=1.35){if(abs(q-g)<2.1)continue;const x=vo?(s?o.x1-.6:o.x0+.6):o.x0+q,z=vo?o.z0+q:s==2?o.z0+.6:o.z1-.6;if(!C.S.pev(x,z))kul('nota',{x,z,s:0},vo?(s?-PI/2:PI/2):s==2?0:PI,7,{t:5,od:e})}ruch('varhany')}if(e.t<=0)odd(e,.9)}},
-// První hrobník: totéž řemeslo, tatáž zbraň. Ve tmě mu pomáhají stíny ostatních. Dokončit to jde jen lopatou.
+// Smrt: má tvář i zbraň toho, kdo si pro ni přišel. Ve tmě mu pomáhají stíny ostatních. Dokončit to jde jen lopatou.
 prvni(e,dt,d,a,c){const G=C.G,h=G.h,o=mist(),f2=e.hp<e.max*.62;if(f2&&!e.f2){faze(e);G.noc=1;ruch('umir');C.ui.vzal('Night falls',true)}
  if(e.st!='kleci'&&e.hp<e.max*.1){e.st='kleci';e.t=1e9;e.dav=0;e.kx=e.kz=0;G.stin=null;G.kul=[];G.pruhy=[];G.lah=[];G.vlny=[];G.cary=[];for(const f of G.foes)if(f!=e)f.dead=1;zmiz(e,[G.mb?.x??e.x,G.mb?.z??e.z],['#ffffff','#b8c4d4']);e.vk=0}
  if(e.st=='kleci'){e.nehm=.1;e.wx=e.wz=0;e.vk+=dt;if(G.konecV!=null)C.smrt(e,0,{pohreb:1});else if(e.vk>2.4)C.obch.otevriKonec();return}

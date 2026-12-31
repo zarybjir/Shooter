@@ -56,17 +56,17 @@ kniha:{n:'The Chained Book',ik:'kniha',m:'knihy',t:'The pages turn on their own 
  ['Break the chain','+10% crit chance, enemies of the next fight are faster',0,(H,G)=>{H.stat('krit',10);G.pristi='krev';return 'It flaps away between the shelves.'}]]}};
 // vzácná setkání (vz): zhruba jedno za deset setkání, v jednom běhu nejvýš jedno
 Object.assign(UD,{
-hostina:{vz:1,n:'The Long Table',ik:'hostina',m:'hostina',t:'A dinner is laid for twelve. Everyone you have buried is seated and eating politely, each with one finger held out so as not to pull. One chair is empty. Your name is on the card.',vol:[
+hostina:{vz:1,n:'The Long Table',ik:'hostina',m:'hostina',t:'A dinner is laid for twelve. Everyone you have buried is seated and eating politely. One chair is empty. Your name is on the card.',vol:[
  ['Sit down','A trophy that belongs to one of them. The next fight is worse for it',0,(H,G)=>{G.pristi='lov';const l=Object.values(TROFEJ).filter(k=>!G.up[k]);if(!l.length)return 'Nobody passes you anything.';const k=los(l);H.dejRel(k);return `Somebody passes you ${RE[k][0]} instead of the salt.`}],
  ['Ask who is paying','+60 coins',0,H=>{H.mince(60);return 'They all look at you. Then they start a collection.'}],
  ['Take a plate to go','Restores all health, +8 health',0,(H,G)=>{H.stat('zivot',8);H.lec(G.h.mhp);return 'Nobody minds. There has always been too much food.'}]]},
-telefon:{vz:1,n:'The Telephone',ik:'telefon',m:'telefon',t:'A telephone on a small table, far below the ground. The wire is not a wire. It is string. It rings.',vol:[
- ['Answer','+4 talent points',0,(H,G)=>{G.bodN=(G.bodN||0)+4;return 'Breathing. Then, very close: “Is this the other end?”'}],
- ['Let it ring','+30 luck, +20% haunting',0,H=>{H.stat('stesti',30);H.stat('duch',20);return 'It stops after 412 rings. You counted. You wish you had not.'}],
+telefon:{vz:1,n:'The Telephone',ik:'telefon',m:'telefon',t:'A telephone on a small table, far below the ground. The wire goes straight down. It rings.',vol:[
+ ['Answer','+4 talent points',0,(H,G)=>{G.bodN=(G.bodN||0)+4;return 'Breathing. Then, very close: “Are you coming?”'}],
+ ['Let it ring','+30 luck, +20% haunting',0,H=>{H.stat('stesti',30);H.stat('duch',20);return 'It stops. Then every phone above you starts.'}],
  ['Call your own number','A rare relic, lose a quarter of your health',G=>G.h.hp>G.h.mhp*.4,(H,G)=>{H.zran(round(G.h.mhp*.25));return `It is answered at once. Your own voice tells you where ${H.relikvie(2)} is hidden, and asks you to hurry.`}]]},
-pes_:{vz:1,n:'The Dog',ik:'pes_',m:'pesak',t:'A dog lies on a grave with a piece of string in its teeth. It is not dead, and it is not leaving. It looks at you as if you were late.',vol:[
+pes_:{vz:1,n:'The Dog',ik:'pes_',m:'pesak',t:'A dog lies on a grave and will not leave. It has been waiting for someone to come back. Everyone else already has.',vol:[
  ['Sit with it','Restores all health, +5 regeneration',0,(H,G)=>{H.stat('regen',5);H.lec(G.h.mhp);return 'You sit for a while. It is warm. That is unusual down here.'}],
- ['Follow it','The whole floor and its secrets appear on the map, +25 coins',G=>G.rez=='kobka',H=>{H.mapa();H.mince(25);return 'It walks the parish the way it always did and stops at every door.'}],
+ ['Follow it','The whole floor and its secrets appear on the map, +25 coins',G=>G.rez=='kobka',H=>{H.mapa();H.mince(25);return 'It knows every door down here.'}],
  ['Dig where it lies','A weapon soul and 40 coins. The dog will not forgive you',0,H=>{const d=H.duse();H.mince(40);H.stat('stesti',-10);return `Under the dog: a box, 40 coins and the soul of ${d}. It watches you count.`}]]},
 divadlo:{vz:1,n:'The Small Theatre',ik:'divadlo',m:'divadlo',t:'A puppet stage no bigger than a coffin. The puppet on it has your hat, your coat and your spade. It has just finished digging.',vol:[
  ['Applaud','+25% damage, +25% fire rate, −8 health',G=>G.h.mhp>16,H=>{H.stat('sila',25);H.stat('tempo',25);H.stat('zivot',-8);return 'It bows. You feel your own back bend.'}],
@@ -77,7 +77,7 @@ snih_:{vz:1,n:'Snow',ik:'snih_',m:'kopecS_',t:'It is snowing in one corner of th
  ['Leave a coin','−10 coins. A guardian angel for this floor',G=>G.mince>=10,(H,G)=>{G.mince-=10;G.andel=(G.andel||0)+1;return 'The coin sinks without a sound.'}],
  ['Lie down','+20 health, the next fight is freezing',0,(H,G)=>{H.stat('zivot',20);G.pristi='mraz';return 'It is exactly your size. You get up again.'}]]}});
 // konec na poli: volba, která rozhodne, kdo zůstane dole
-UD.konec_={skr:1,n:'The Other End',ik:'r_hrobnik',m:'hrob',t:'He is smaller than you expected. The string is wound round his finger, four times, tight. He has been pulling it for a very long time. He does not ask who you are. He asks what took you so long.',vol:[
- ['Help him out','He is heavier than he looks',0,(H,G)=>{G.konecV=0;return 'You take his hand. It is warm. That is the first thing tonight that surprises you.'}],
- ['Cut the string','It is only a string',0,(H,G)=>{G.konecV=1;return 'He watches the spade, not you. He nods, as if that were a fair price for 412 strings.'}]]};
+UD.konec_={skr:1,n:'Death',ik:'r_hrobnik',m:'hrob',t:'It has your face, and the string is tied to its hand. “Let me up,” it says. “They are all waiting for me.”',vol:[
+ ['Let Death out','People will die again. The dead will rest',0,(H,G)=>{G.konecV=0;return 'You take its hand. All over the world, the dead stop walking.'}],
+ ['Cut the string','Nobody will ever die. Nobody will ever rest',0,(H,G)=>{G.konecV=1;return '“Then it is your world,” it says. You fill in the grave.'}]]};
 export const dalsiUd=G=>{if(!G.udV&&R()<.04){G.udV=1;return los(Object.keys(UD).filter(k=>UD[k].vz))}if(!G.udP?.length)G.udP=mich(Object.keys(UD).filter(k=>!UD[k].vz&&!UD[k].skr));return G.udP.pop()};

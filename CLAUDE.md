@@ -12,7 +12,7 @@
 - `ulozeni.js` localStorage, `skutky.js` skutky, Kostnice, odemykání, skóre a denní běh.
 - `ukazka.js` živá ukázka zbraně na kartě (2D plátno), základní útok počítá ze skutečných hodnot, sekundární je nákres po stupních.
 - UI: `rozhrani.js` ukazatele, propojení a konec běhu, `obrazovky.js` obrazovky uvnitř běhu, `menu.js` úvod a jeho obrazovky, `strom.js` rozeta, `ui.css` vzhled, `ikony_data.js` cesty ikon (349 kB, nečíst celé).
-- `farnost.js` příběh: kusy farnosti, osoby (bossové), jména strážců, stránky matriky. `svice.js` žebříček 20 svic na povolání, `hrob.js` vlastní hrob z minulého běhu.
+- `farnost.js` příběh: kusy farnosti, bossové, jména strážců, sedm stránek příběhu (`PRIBEH`) a dva konce (`KONCE`). `svice.js` žebříček 20 svic na povolání, `hrob.js` vlastní hrob z minulého běhu.
 - `prostredi.js` čtyři nová prostředí (nálada, témata, stěny, rekvizity) a modely vzácných setkání, `zivly.js` příliv, sůl a odpich bronzu.
 - `farniciAI.js` šest nových nepřátel a sedm bossů (pravidla), `farnici.js` jejich modely, míry a postoje, `farniciObraz.js` kresby kolem nich (vlasce, stuhy, řetězy, stíny, provázek).
 - `nepratele.js` chování, `kulky.js` nepřátelské střely, `pasti.js` zařízení, `specialy.js` sekundární útoky zbraní, `rukopis.js` ústí, stopa a dopad každé zbraně, `relikvie.js` bonusy a jejich háčky, `zbrane.js` data zbraní, duší a spojení.
@@ -48,7 +48,7 @@
 - Kus farnosti určuje `G.kde` a `S.P` (0 až 2 staré, 3 ves, 4 sůl, 5 huť, 6 pole), hloubku `G.patro%3`. Boss patra je `G.bossK`, vyvolává ho `C.vyvolej`. Boss `novo` jsou dvě těla (`e.druh`), `loutk` dvě ruce (`e.leva`, `e.tel`).
 - Barvy místa: `ink4` ve SV jsou čtyři barvy, do kterých `post.js` rozloží jas prostředí. Rozhraní je přebírá do `--i0` až `--i3`. Postavy (`post:1` v Dil) zapisují průhlednost .5 a vystoupí v papírové a černé, značky z `Plocha` ji sčítají nad 1 a barvu si nechají. Novou značku útoku proto kresli přes `X`, jinak ztratí červenou.
 - Trvalé nebezpečné úsečky a kruhy (řetěz, stuha, zástup) dávej do `G.cary` přes `cara()`, kreslí je farniciObraz.js a zná je i bot.
-- Příběh drží na provázku a zvonku: každý boss má nějakou šňůru. Nové texty piš věcně, krátce a konkrétně, bez vysvětlování.
+- Příběh: Smrt je zaživa pohřbená, proto nikdo nezůstane mrtvý, a provázek vede k jejímu hrobu. Texty musí jít převyprávět nahlas: krátké věty, žádná data, částky ani životopisy. Stránky ukládá `ul.mat` jako `p0` až `p6`, `konec0`, `konec1`.
 - Zlatá (`zl`) = jde odrazit, červená = jen uskočit. Předzvěst zadávej přes `nap`, `lah`, `pruh` a `pap`, ty čas samy prodlouží (`ZP`). Útočit smí jen ten, komu to dovolí `c.zb`, `c.da` nebo u hordy `c.hz`.
 - Síla roste s pořadím vlny `G.vi`, křivky jsou v pomoc.js (`rust`, `mira`). Počty nepřátel drží `strop` a `nasad` ve vlny.js.
 - `G.boj` je pravdivé jen během vlny nebo souboje v místnosti, `G.mz` jen na obrazovkách (pravidla tehdy stojí). `G.rez` je `kobka` nebo `vlny`, pořadí síly `G.vi` je společné (v kobce patro*6 + vyčištěné síně).

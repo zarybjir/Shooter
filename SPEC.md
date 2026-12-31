@@ -18,11 +18,13 @@ Prohlížeč s WebGL 2: počítač, Legion Go S, telefon. Three.js 0.180 uložen
 - Zbraně, strom, duše, relikvie, skutky a kaple jsou pro oba režimy společné.
 
 ## Příběh
-Za dvě libry navíc vedl z rakve provázek ke zvonku na hrobě, kdyby se pohřbený probudil. Hrobník jich prodal 412 a na žádný zvonek nic nepřivázal. Všichni, kdo se probudili, tahali a nikdo nepřišel. Dnes v noci jeden zvonek zvoní.
-- Provázek leží na zemi a vede od vchodu k bossovi každého patra. Když někdo dole zatáhne, proběhne jím cuknutí a ozve se zvonek, s hloubkou hlasitěji.
-- Každý boss je konkrétní člověk z farnosti a do nějaké šňůry je zapletený (stuha, hadice, oprátka, drátky, pásmo, lano zvonu).
-- Příběh se skládá ze stránek (23): tři na každé povolání (první boss, výhra, tři zhasnuté svíce) a dva konce. Po výhrách se třemi povoláními vedou z posledního patra i druhé schody na pole pod sněhem. Tam je hrob číslo 1, jediný s připojeným zvonkem, a volba, která rozhodne o konci.
-- Texty jsou věcné, krátké a konkrétní.
+Lidé zaživa pohřbili Smrt a na její hrob přivázali zvonek. Od té doby nikdo nezůstane mrtvý a mrtvých je stokrát víc než živých. Dnes v noci zvonek zvoní. Hrdina jde po provázku dolů a rozhodne, jestli Smrt pustí ven.
+- Příběh se musí dát převyprávět třemi větami. Žádná data, částky ani životopisy.
+- Provázek leží na zemi a vede od vchodu k bossovi každého patra. S hloubkou se zvonek ozývá hlasitěji.
+- Bossové jsou mrtví, kteří se nechtějí vrátit do hrobu. Každý má jméno podle role a jednu větu.
+- Sedm stránek po řadě, každý běh s poraženým bossem odkryje další, a dva konce (`farnost.js`). Po výhrách se třemi povoláními vedou z posledního patra i druhé schody na pole pod sněhem, kde je hrob Smrti. Smrt má tvář i zbraň hrdiny.
+- Konce: pustit Smrt (lidé budou zase umírat, mrtví dojdou klidu) nebo přestřihnout provázek (nikdo už nezemře, ale svět připadne mrtvým).
+- Prohra zapadá do příběhu: nikdo nezůstane mrtvý, ani hrdina.
 
 ## Průběh běhu
 - Začátek: režim, povolání (7), stupeň svic, dvě zbraně z pěti.
@@ -122,6 +124,7 @@ Za dvě libry navíc vedl z rakve provázek ke zvonku na hrobě, kdyby se pohřb
 - 31. 12. 2026: každá zbraň má sekundární útok s vlastním nabitím a vlastní úrovní (nahradil speciální útok se společným žárem). Nabíjí se po dobu, kdy zbraň zasahuje, létající zbraně o polovinu pomaleji. Základní i sekundární útok se vylepšují zvlášť, stupně II až V sekundárního a III a V základního něco konkrétně mění. Vylepšení je u kramáře a vždy jako jedna ze čtyř posil za úroveň. Důvod: výběr zbraní působil nevýrazně a speciální útok nebyl vidět.
 - 31. 12. 2026: každá zbraň má vlastní barvu, ústí, stopu a dopad, závěr obrazu barvu efektů nepřelívá do barev místa. Karta zbraně ukazuje oba útoky živě.
 - Ověřeno botem: obtížnost zůstává přibližně jako dřív, 126 až 148 zabití za minutu proti 122 až 150 (výhry 4 ze 6 shora, 2 ze 3 z první osoby, 4 z 8 se svícemi 4 a 10, vzorek je malý). Proti davu dá sekundární útok obvykle 0,3 až 0,9 síly základního, nejvýš 1,65 (dvojník na stupni V), snímek trvá stejně dlouho.
+- 31. 12. 2026: příběh o pohřbené Smrti místo příběhu o 412 zvoncích bez provázku. Důvod: podle uživatele byl kostrbatý a příliš detailní, má jít snadno vyprávět, být nadpřirozený a záležet na něm má osud lidstva.
 
 ## Později
 - Hroby: tři druhy podle náhrobku (prostý, bohatý se strážcem, prokletý s duší), rychlejší kopání pro povolání Digger, pohřeb bosse.

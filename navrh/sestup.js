@@ -1,5 +1,5 @@
 // Sestup kobkou: vstup do místností, mříže, souboje v nich, odměny, klíče, tajné místnosti a cesta dolů. Rozvržení patra dělá kobka.js.
-import{mira,sin,cos,atan2,hypot,PI,min,max,R,floor,round,los,D,mich,vaha}from'./pomoc.js';import{ruch,zvuk}from'./zvuk.js';import{E}from'./nepratele.js';import{VLNY}from'./vlny.js';import{BOJ}from'./kobka.js';import{ODM}from'./posily.js';import{ZMENY,slozMn}from'./zmeny.js';import{UKOL}from'./ukoly.js';import{kap,maKus,zapisMat,poleOtevreno}from'./skutky.js';import{BOSSI,kusy}from'./farnost.js';import{dalsiUd,UD}from'./udalosti.js';import{PATRA,KUSY,OSOBY,ZVONI,osoba}from'./farnost.js';
+import{mira,sin,cos,atan2,hypot,PI,min,max,R,floor,round,los,D,mich,vaha}from'./pomoc.js';import{ruch,zvuk}from'./zvuk.js';import{E}from'./nepratele.js';import{VLNY}from'./vlny.js';import{BOJ}from'./kobka.js';import{ODM}from'./posily.js';import{ZMENY,slozMn}from'./zmeny.js';import{UKOL}from'./ukoly.js';import{kap,maKus,dalsiStrana,poleOtevreno}from'./skutky.js';import{BOSSI,kusy}from'./farnost.js';import{dalsiUd,UD}from'./udalosti.js';import{PATRA,KUSY,OSOBY,ZVONI,osoba}from'./farnost.js';
 const TS=2,PECETI=3;
 export const JMENA={start:'Entrance',poklad:'Treasury',kram:'Peddler',udalost:'Encounter',oltar:'Blood altar',studna:'Well',tajna:'Hidden chamber',boss:'The last room',straz:'Guardian',ukol:'Trial',boj:'Hall'};
 export function sestup(C){
@@ -44,7 +44,7 @@ function zacniBoj(m){const G=C.G,S=C.S,h=G.h;m.stav='boj';G.mb=m;for(const g of 
  if(G.zmena)C.ui.vzal(ZMENY[G.zmena].n+': '+ZMENY[G.zmena].p,true);else if(m.uk)C.ui.vzal(UKOL[m.uk][0],true);C.Q.boj();C.ui.hud(G)}
 function strazce(m){const G=C.G,k=vaha(m.tm.t),q=misto(m,7),e=C.nepr(k,q[0],q[1],1.1,{elit:1,straz:1});e.hp=e.max*=1.3;zapisOs(e);return e}
 // strážce má jméno, řemeslo a zápis v matrice
-const zapisOs=e=>{const o=e.os=osoba();C.G.casy.push({t:1.6,f:()=>C.ui.epitaf?.(`${o.n}, ${o.z}`,`${o.r}–${o.u}. ${o.k}`)})};
+const zapisOs=e=>{const o=e.os=osoba();C.G.casy.push({t:1.6,f:()=>C.ui.epitaf?.(o.n,o.k)})};
 function nasad(m,dw){if(C.G.bossK=='prvni'&&C.G.V.boss)return;const G=C.G,b=m.b,vi=G.vi;b.t-=dw;if(b.t>0)return;const zive=G.foes.filter(e=>e.k!='lihen'&&!e.klam).length,U=G.ukol,stale=U&&U.typ!='vycisti';if(zive>=b.cap){b.t=.3;return}
  const horda=G.V.boss?{drobek:3,netopyr:1,krysa:1}:G.V.h;
  // první vlna hned, další až když se síň vyprázdní; úkoly mají přísun stálý
@@ -57,7 +57,7 @@ function nasad(m,dw){if(C.G.bossK=='prvni'&&C.G.V.boss)return;const G=C.G,b=m.b,
 function hotovoBoj(m){const G=C.G,S=C.S;m.stav='hotovo';G.boj.kon=1;G.konV=.9;for(const e of G.foes)if(!e.dead&&e.k!='lihen'){C.kour(e.x,.4,e.z,3,.6,['#3a3028','#1e1a18'],4);if(!C.sim)C.umri(e,R()*6.283,{});e.dead=1}G.foes=G.foes.filter(e=>!e.dead);G.kul=[];G.vlny=[];G.cary=[];G.lah=[];G.pap=[];G.pruhy=[];G.zle=[];G.site=[];for(const c of G.minc)c.sber=1;ruch('mriz');
  for(const g of S.brany)if(g.m==m&&!g.zam){g.zav=0;zav(g,0)}zvuk.klid=true;zvuk.tempo=1;G.mistC=(G.mistC||0)+1;C.fx({k:'kruh',x:G.h.x,z:G.h.z,r0:1,r1:12,t:.5,m:.5,c:'#ffe9b8'});C.vln.zenKonec();C.Q.konec(!G.boj.zas);C.lec(round(G.h.mhp*(m.typ=='boss'?.5:.12*G.mn.klid)));
  const u=[m.x,m.z],klid=(x,z)=>{for(const o of[...S.ob])if(o.typ!='hrob'&&o.hp<1e6&&hypot(o.x-x,o.z-z)<1.6)C.rozbij(o,99)},b=(typ,o={})=>{const q={typ,x:u[0],z:u[1],p:0,m,...o};let g=0;while((C.S.blizko(q.x,q.z).some(p=>hypot(p.x-q.x,p.z-q.z)<p.r+.9)||C.S.dl(q.x/2|0,q.z/2|0)!=1)&&g++<30){const p=misto(m,0,null,1);[q.x,q.z]=p||[m.x,m.z]}klid(q.x,q.z);G.body.push(q);return q};
- if(m.typ=='boss'){G.boss=null;C.ui.boss(G,null);G.bossu=(G.bossu||0)+1;if(!G.den&&!G.zkus)zapisMat(G,G.rem+0);G.vi=G.patro*6+6;if(G.kde==6){G.konecP=1;G.dalsi=1;G.stav='vitez';G.vit=3;zvuk.hraje=false;for(const o of G.mist)o.zn=1;G.ukol=null;C.ui.hud(G);return}b('odmena',{odm:'trofej',k:G.bossK,x:u[0]});const kam=schody(G);kam.forEach((k,i)=>b('sestup',{kam:k,x:u[0]+(i-(kam.length-1)/2)*7,z:u[1]-3.5}));C.ui.nadpis('Defeated');for(const o of G.mist)o.zn=1}
+ if(m.typ=='boss'){G.boss=null;C.ui.boss(G,null);G.bossu=(G.bossu||0)+1;if(!G.den&&!G.zkus)dalsiStrana(G);G.vi=G.patro*6+6;if(G.kde==6){G.konecP=1;G.dalsi=1;G.stav='vitez';G.vit=3;zvuk.hraje=false;for(const o of G.mist)o.zn=1;G.ukol=null;C.ui.hud(G);return}b('odmena',{odm:'trofej',k:G.bossK,x:u[0]});const kam=schody(G);kam.forEach((k,i)=>b('sestup',{kam:k,x:u[0]+(i-(kam.length-1)/2)*7,z:u[1]-3.5}));C.ui.nadpis('Defeated');for(const o of G.mist)o.zn=1}
  else{b('odmena',{odm:m.odm});if(m.klic)b('odmena',{odm:'klic',x:u[0]+2.6});if(G.zmena=='lov'||G.up.mapa&&m.typ=='straz')b('truhla',{x:u[0]-2.6});G.vyc++;G.vi=min(G.vi+1,G.patro*6+5);C.ui.nadpis('Cleared');if(G.vyc==PECETI)C.ui.vzal('The last room is open',true)}
  G.ukol=null;C.ui.mapaK?.();C.ui.hud(G)}
 // co se stane, když hrdina dokončí stání v kruhu
@@ -83,5 +83,5 @@ function krok(dw){const G=C.G,h=G.h,S=C.S;if(G.snura&&(G.snT-=dw)<=0){G.snT=G.bo
  if(G.boj&&!G.boj.kon){const M=G.mb;nasad(M,dw);let hot;if(G.V.boss)hot=!G.boss||G.boss.dead;else if(G.ukol?.typ=='vycisti'){const zb=G.foes.filter(e=>!e.klam&&e.k!='lihen').length,b=M.b,sp=b.H<=0&&b.T<3;G.ukol.p=max(0,min(1,1-(max(0,b.H)+zb)/max(8,(27+11*G.vi))));G.ukol.zb=zb;hot=(b.H<=.5)&&b.kolo>1&&!zb}else hot=C.uk.krok(dw);if(hot)hotovoBoj(M)}
  else if(G.boj?.kon&&(G.konV-=dw)<=0){G.boj=null;G.zmena=null;slozMn(G);C.beh?.();if(G.zlC)G.zl=0;C.obch.fronta()}
  else if(!G.boj&&!G.mz&&(G.urov>0||G.truhly.length||G.fronta?.length)&&!(G.minc.some(c=>c.sber))&&(G.fr=(G.fr||0)+dw)>.45){G.fr=0;C.obch.fronta()}}
-const kamJde=b=>{const G=C.G,k=b.kam;C.ui.epitaf?.(k<0?'Out':KUSY[k][0],k<0?'Leave it ringing.':KUSY[k][1])};
+const kamJde=b=>{const G=C.G,k=b.kam;C.ui.epitaf?.(k<0?'Out':KUSY[k][0],k<0?'Morning is close.':KUSY[k][1])};
 return{osad,krok,kruh,kamJde,schody,tajna,mapa,dolu,misto,vstup,PECETI}}

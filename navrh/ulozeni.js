@@ -1,9 +1,10 @@
 // Trvalý postup mezi běhy: počitadla, objevené věci, skutky, kosti a kaple. Uloženo v localStorage, bez něj hra běží dál, jen si nic nepamatuje.
 const KL='hrobnik.meta1',ZAKL=()=>({kosti:0,celkem:0,st:{},vid:{z:{},e:{},r:{},s:{},n:{},u:{},k:{}},sk:{},pom:{},vyh:{},den:{},vol:{rem:'hrobnik',obt:'bezna',fp:0,rez:'kobka',znam:[],hlas:1},nove:[],sv:{},mat:{},hrob:null,posB:{},v:2});
-// starší uložení: výhry se přepočtou na zhasnuté svíce a zápisy v matrice
-const prevod=u=>{u.v=2;u.sv=u.sv||{};u.mat=u.mat||{};for(const r in u.vyh){u.sv[r]=Math.min(8,1+Math.max(0,...Object.values(u.vyh[r]).map(x=>x||0)));u.mat[r+0]=u.mat[r+1]=1;if(u.sv[r]>2)u.mat[r+2]=1}u.vol.znam=[];if(u.vol.obt=='kruta')u.vol.obt='bezna'};
+// starší uložení: výhry se přepočtou na zhasnuté svíce a stránky příběhu
+const prevod=u=>{u.v=2;u.sv=u.sv||{};u.mat=u.mat||{};for(const r in u.vyh){u.sv[r]=Math.min(8,1+Math.max(0,...Object.values(u.vyh[r]).map(x=>x||0)));u.mat[r+0]=1}u.vol.znam=[];if(u.vol.obt=='kruta')u.vol.obt='bezna'};
 export let ul=ZAKL();
-try{const o=JSON.parse(localStorage.getItem(KL)||'null');if(o)ul={...ul,...o,st:o.st||{},vid:{...ul.vid,...o.vid},vol:{...ul.vol,...o.vol}};if(o&&!(o.v>1))prevod(ul);if(o);else{const s=JSON.parse(localStorage.getItem('hrobnik.vol')||'{}');for(const k of['obt','fp'])if(s[k]!=null)ul.vol[k]=s[k]}}catch{}
+try{const o=JSON.parse(localStorage.getItem(KL)||'null');if(o)ul={...ul,...o,st:o.st||{},vid:{...ul.vid,...o.vid},vol:{...ul.vol,...o.vol}};if(o&&!(o.v>1))prevod(ul);// příběh měl dřív stránky podle povolání, teď je jeden po řadě: počet nalezených zůstane
+{const st=Object.keys(ul.mat).filter(k=>!/^(p\d|konec\d)$/.test(k));if(st.length){ul.mat={...ul.mat};for(const k of st)delete ul.mat[k];for(let i=0;i<Math.min(7,st.length);i++)ul.mat['p'+i]=1}}if(o);else{const s=JSON.parse(localStorage.getItem('hrobnik.vol')||'{}');for(const k of['obt','fp'])if(s[k]!=null)ul.vol[k]=s[k]}}catch{}
 let zapis=true;export const jenPamet=()=>{zapis=false;ul=ZAKL()};
 export const uloz=()=>{if(!zapis)return;try{localStorage.setItem(KL,JSON.stringify(ul))}catch{}};
 export const pric=(k,n=1)=>{ul.st[k]=(ul.st[k]||0)+n},nejv=(k,n)=>{if(n>(ul.st[k]||0))ul.st[k]=n},videl=(sk,id,n=1)=>{const o=ul.vid[sk],b=!o[id];o[id]=(o[id]||0)+n;return b};
