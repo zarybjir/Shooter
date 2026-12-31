@@ -1,5 +1,5 @@
 // Události: krátká setkání s volbou. vol = [popis, důsledek, podmínka(G) nebo 0, akce(H,G)], akce vrací větu, která se ukáže jako výsledek. H jsou pomocné funkce z posily.js.
-import{R,los,mich,min,max,round}from'./pomoc.js';import{RE,TROFEJ}from'./relikvie.js';import{EF,ZB,jmZ}from'./zbrane.js';
+import{R,los,mich,min,max,round}from'./pomoc.js';import{RE,TROFEJ}from'./relikvie.js';import{EF,ZB,jmZ}from'./zbrane.js';import{tretiJde}from'./hlasyVyber.js';
 const jm=k=>EF[k][0].replace('+','');
 export const UD={
 prevoz:{n:'The Ferryman',ik:'prevoz',m:'socha',t:'A ferryman waits beside a dry riverbed and holds out an open hand.',vol:[
@@ -79,5 +79,7 @@ snih_:{vz:1,n:'Snow',ik:'snih_',m:'kopecS_',t:'It is snowing in one corner of th
 // konec na poli: volba, která rozhodne, kdo zůstane dole
 UD.konec_={skr:1,n:'Death',ik:'r_hrobnik',m:'hrob',t:'It has your face, and the string is tied to its hand. “Let me up,” it says. “They could not hold me without you.”',vol:[
  ['Let Death out','People will die again. The dead will rest',0,(H,G)=>{G.konecV=0;return 'You take its hand. All over the world, the dead stop walking.'}],
- ['Cut the string','Nobody will ever die. Nobody will ever rest',0,(H,G)=>{G.konecV=1;return '“Then it is your world,” it says. You fill in the grave.'}]]};
+ ['Cut the string','Nobody will ever die. Nobody will ever rest',0,(H,G)=>{G.konecV=1;return '“Then it is your world,” it says. You fill in the grave.'}],
+ // skrytý konec: jen pro toho, kdo viděl oba a pohřbil každého bosse
+ ['Take its place','It has had your face long enough',()=>tretiJde(),(H,G)=>{G.konecV=2;return '“You are never late,” it says, and it gives you the list. It is very long. Your own street is at the top.'}]].filter(v=>v[0]!='Take its place'||tretiJde())};
 export const dalsiUd=G=>{if(!G.udV&&R()<.04){G.udV=1;return los(Object.keys(UD).filter(k=>UD[k].vz))}if(!G.udP?.length)G.udP=mich(Object.keys(UD).filter(k=>!UD[k].vz&&!UD[k].skr));return G.udP.pop()};
