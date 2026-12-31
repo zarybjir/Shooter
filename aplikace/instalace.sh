@@ -79,7 +79,7 @@ chmod +x "$ZASTUPCE"
 if [ -d "$PLOCHA" ]; then cp "$ZASTUPCE" "$PLOCHA/"; chmod +x "$PLOCHA/gravedigger.desktop"; fi
 
 if [ -e "$STEAM" ]; then echo "Ve Steamu už hra je."
-elif command -v steamos-add-to-steam >/dev/null && steamos-add-to-steam "$ZASTUPCE" >/dev/null 2>&1; then touch "$STEAM"; echo "Hra je přidaná do knihovny Steamu."
+elif command -v steamos-add-to-steam >/dev/null && steamos-add-to-steam "$ZASTUPCE" </dev/null >/dev/null 2>&1; then touch "$STEAM"; echo "Hra je přidaná do knihovny Steamu."
 else echo "Do Steamu ji přidáš ručně: Steam > Hry > Přidat hru mimo službu Steam > Gravedigger."; fi
 
 rekni "Hotovo. Hru najdeš na ploše a v nabídce Hry."
