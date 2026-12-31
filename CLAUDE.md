@@ -2,6 +2,7 @@
 - Spuštění: `python3 -m http.server -d navrh` a otevřít v prohlížeči (moduly nejdou z file://).
 
 - Aplikace: `cd aplikace && npm install && npm run sestav` udělá AppImage pro SteamOS a ZIP pro Windows do `aplikace/dist`. `npm run zkouska` prověří aktualizace, `npm start` spustí okno (hraje `main` z GitHubu).
+- `aplikace/instalace.sh` nainstaluje hru na SteamOS bez vydání na GitHub Releases: složí ji z `main` a oficiálního Electronu. Při změně verze Electronu v package.json uprav i `VERZE` a `SOUCET`.
 - Hru k hráčům dostane samo nahrání do `main`. Nové vydání na GitHub Releases je potřeba jen při změně v `aplikace/`.
 
 # Soubory
