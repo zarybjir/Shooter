@@ -1,6 +1,6 @@
 // Půdorysy velkých síní: každá má jméno, tvar podlahy a jednu velkou věc, která změní celou místnost. Jen data a rozmístění, pravidla jsou v mechanismy.js.
 // tvar(u,v) dostane polohu 0 až 1 a vrátí nepravdu tam, kde podlaha není. f(M) rozmístí obsah, M je výřez celé místnosti (krajina.js, vyrez).
-const {PI,abs,round,min,max,random}=Math,rohy=k=>(u,v)=>min(u,1-u)*1.25+min(v,1-v)>k;
+const {PI,abs,round,min,max}=Math,random=()=>Math.random(),rohy=k=>(u,v)=>min(u,1-u)*1.25+min(v,1-v)>k;
 // zeď z dlaždic w×h se středem v poloze u, v
 const blok=(M,u,v,w,h)=>{const x=round(u*M.w-w/2),y=round(v*M.h-h/2);for(let b=0;b<h;b++)for(let a=0;a<w;a++)M.zed(x+a,y+b)};
 const svetla=(M,l)=>{for(const[u,v]of l)M.rek(round(u*(M.w-1)),round(v*(M.h-1)),M.S.S.vyb)};

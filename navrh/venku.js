@@ -1,7 +1,7 @@
 // Krajina kolem nadzemních místností (hřbitov, zatopená ves): cesty mezi budovami, lampy podél nich, stromy, kříže a ploty.
 // Barevné světlo na podlaze se počítá paprskem od nejbližší lampy přes tvar okna a jeho sklíčka. Pod zemí se nic z toho nekreslí.
 import{T,U}from'./jadro.js';
-const {abs,min,max,sin,hypot,PI,round,random}=Math,TS=2,DX=46,DZ=44;// cesty leží na hranicích buněk kobky (kobka.js, BW a BH), stejné míry má mZeme v jadro.js
+const {abs,min,max,sin,hypot,PI,round}=Math,random=()=>Math.random(),TS=2,DX=46,DZ=44;// cesty leží na hranicích buněk kobky (kobka.js, BW a BH), stejné míry má mZeme v jadro.js
 export const NADZEMI=[0,3];
 const CO={0:['strom','nahrob','krizek','ker','strom','nahrob','ker'],3:['strom','plotek','bedna','strom','plotek']};
 const NO=24;

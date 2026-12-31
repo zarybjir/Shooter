@@ -54,6 +54,8 @@ function mezi(){const G=A.G,O=A.obch;let n=0;talenty();while(G.mz&&n++<260){cons
  if(M.krok=='odmena'){let b=-1,q=-1;M.l.forEach((x,i)=>{const v=x.typ=='relikv'?(VH[x.k]??1)+Math.random()*.4:x.typ=='zbran'?(jakZ(x.w)=='vzit'?1+x.w.ur*.4:.6)+Math.random()*.3:x.typ=='duse'?1+(G.D[x.k]?0:.4)+Math.random()*.5+(G.h.zbr.some(w=>!w.evo&&A.EVO[w.id].s==x.k)?.8:0):cenaS(x,G);if(v>q){q=v;b=i}});if(q<0)O.nechat();else if(M.l[b].typ=='zbran'&&jakZ(M.l[b].w)=='tav')O.odmenaTav(b);else O.odmena(b);continue}
  if(M.krok=='udalost'){if(M.vysl){O.udHotovo();continue}const l=A.UD[M.u].vol.map((_,i)=>i).filter(i=>O.jdeUd(G,A.UD[M.u].vol[i]));O.udalost(l[Math.random()*l.length|0]);talenty();continue}
  if(M.krok=='cesta'){const v=c=>(c.odm=='zivot'?G.h.hp/G.h.mhp<.6?3:.6:{zbran:1.4,relikvie:1.6,duse:1.3,posila:1.5,bod:1.2,mince:1}[c.odm])-(c.zm?.35:0)-(c.uk?.1:0)+Math.random()*.5;A.vln.cesta(M.l.map((c,i)=>[v(c),i]).sort((a,b)=>b[0]-a[0])[0][1]);continue}
+ // hlubiny: kletbu bere podle odhadu, které mu nejmíň vadí
+ if(M.krok=='kletba'){const V={hloub:1,krev:3,sklo:3,pudr:2,nahe:2,kul:2,ticho:1.5,desatek:1.5,treme:2,rustm:1.6,dvojice:1.6};A.hlub.vyber(M.l.map((o,i)=>[(V[o.k]||1)+Math.random()*.8,i]).sort((a,b)=>a[0]-b[0])[0][1]);continue}
  if(M.krok=='posila'){let b=0,q=-1;M.pos.forEach((p,i)=>{const v=cenaS(p,G);if(v>q){q=v;b=i}});O.posila(b);talenty();continue}
  // kram: proměny, pak to nejužitečnější, na co jsou mince
  {const i=G.h.zbr.findIndex(w=>A.jdeEvo(w,G.D)&&G.mince>=O.cenaK(w));if(i>=0){O.promena(i);continue}}

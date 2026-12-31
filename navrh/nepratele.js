@@ -9,7 +9,7 @@ export const E={drobek:{hp:6,r:.4,v:4.2,c:1,s:1.05,u:2,mala:1,n:'Crawler'},krysa
 for(const k in E)if(!E[k].boss)E[k].c*=TEMPO.cena;
 export const AFX={ohen:'#ff7a1a',led:'#7fd8ff',oko:'#ff3a6a',stit:'#ffb222'};
 // společné tempo: násobek předzvěstí, kolik těžších nepřátel smí útočit naráz, rozestup jejich útoků a kolik členů hordy smí kousat naráz (podle pořadí vlny)
-const ZP=TEMPO.predzvest,NARAZ=(v,k)=>k?3+floor(v/3.2):3+floor(v/3.4),ROZ=(v,k)=>max(.24,(k?.62:.66)-.025*v),HORDA=(v,k)=>k?4+floor(v*.6):4+floor(v*.6);
+const ZP=TEMPO.predzvest,V_=v=>min(v,24),NARAZ=(v,k)=>k?3+floor(V_(v)/3.2):3+floor(V_(v)/3.4),ROZ=(v,k)=>max(.24,(k?.62:.66)-.025*v),HORDA=(v,k)=>4+floor(V_(v)*.6);
 const DAL=['strel','doktor','vdova','plivac','mnich','zvonik','varhanik',...DAL2];
 
 export function nepratele(C){let K=null;const kul=(...a)=>(K||(K=C.kul)).nova(...a);

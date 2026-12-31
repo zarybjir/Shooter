@@ -1,5 +1,5 @@
 // Události: krátká setkání s volbou. vol = [popis, důsledek, podmínka(G) nebo 0, akce(H,G)], akce vrací větu, která se ukáže jako výsledek. H jsou pomocné funkce z posily.js.
-import{R,los,mich,min,max,round}from'./pomoc.js';import{RE,TROFEJ}from'./relikvie.js';import{EF,ZB,jmZ}from'./zbrane.js';
+import{R,los,mich,min,max,round}from'./pomoc.js';import{RE,TROFEJ}from'./relikvie.js';import{EF,ZB,jmZ}from'./zbrane.js';import{UD2,nasledky}from'./udalosti2.js';
 const jm=k=>EF[k][0].replace('+','');
 export const UD={
 prevoz:{n:'The Ferryman',ik:'prevoz',m:'socha',t:'A ferryman waits beside a dry riverbed and holds out an open hand.',vol:[
@@ -80,4 +80,9 @@ snih_:{vz:1,n:'Snow',ik:'snih_',m:'kopecS_',t:'It is snowing in one corner of th
 UD.konec_={skr:1,n:'Death',ik:'r_hrobnik',m:'hrob',t:'It has your face, and the string is tied to its hand. “Let me up,” it says. “They could not hold me without you.”',vol:[
  ['Let Death out','People will die again. The dead will rest',0,(H,G)=>{G.konecV=0;return 'You take its hand. All over the world, the dead stop walking.'}],
  ['Cut the string','Nobody will ever die. Nobody will ever rest',0,(H,G)=>{G.konecV=1;return '“Then it is your world,” it says. You fill in the grave.'}]]};
-export const dalsiUd=G=>{if(!G.udV&&R()<.04){G.udV=1;return los(Object.keys(UD).filter(k=>UD[k].vz))}if(!G.udP?.length)G.udP=mich(Object.keys(UD).filter(k=>!UD[k].vz&&!UD[k].skr));return G.udP.pop()};
+Object.assign(UD,UD2);export{nasledky};
+// pokračování z minulých běhů má přednost (nejvýš jedno na patro), pak vzácné, pak běžná bez opakování
+export const dalsiUd=G=>{const jde=k=>!UD[k].kdy||UD[k].kdy(G),p=Object.keys(UD).filter(k=>UD[k].ret&&jde(k)&&!(G.udB||(G.udB=[])).includes(k)).sort((a,b)=>UD[b].ret-UD[a].ret);
+ if(p.length&&(UD[p[0]].ret>1||R()<.6)){const k=UD[p[0]].ret>1?p[0]:los(p);G.udB.push(k);return k}
+ if(!G.udV&&(G.udPul||R()<.04)){G.udV=1;return los(Object.keys(UD).filter(k=>UD[k].vz))}
+ for(let g=0;g<60;g++){if(!G.udP?.length)G.udP=mich(Object.keys(UD).filter(k=>!UD[k].vz&&!UD[k].skr&&!UD[k].ret));const k=G.udP.pop();if(jde(k))return k}return 'prevoz'};
