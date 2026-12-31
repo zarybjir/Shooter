@@ -10,7 +10,8 @@ export async function rozbal(O,sit,barva,relief){
  const raw=atob(sit),buf=new ArrayBuffer(raw.length),bytes=new Uint8Array(buf);
  for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);
  const [n,pocet]=new Uint32Array(buf,0,2);
- if(8+16*n+2*pocet!==raw.length||n>65535)throw Error('Model: poškozená síť');
+ const konec=8+16*n+2*pocet,ctyri=raw.length===konec+4*n;
+ if((!ctyri&&konec!==raw.length)||n>65535)throw Error('Model: poškozená síť');
  const p=new Int16Array(buf,8,n*3),uv=new Uint16Array(buf,8+6*n,2*n);
  const normal=new Int8Array(buf,8+10*n,3*n),k=new Uint8Array(buf,8+13*n,3*n);
  const xyz=new Float32Array(3*n),m=new Uint8Array(4*n),b=new Uint8Array(4*n),c=new Uint8Array(3*n).fill(255);
@@ -23,5 +24,7 @@ export async function rozbal(O,sit,barva,relief){
  for(const [name,data,size,norm] of [['position',xyz,3],['normal',normal,3,true],['uv',uv,2,true],['color',c,3,true],['aK',b,4],['aM',m,4]])
   g.setAttribute(name,new T.BufferAttribute(data,size,!!norm));
  g.setIndex(new T.BufferAttribute(new Uint16Array(buf,8+16*n,pocet),1));
+ // U obrů následují za indexy dva další klouby a jejich váhy.
+ if(ctyri)g.setAttribute('aDalsi',new T.BufferAttribute(new Uint8Array(buf,konec,4*n),4));
  return {g,albedo,normaly}
 }

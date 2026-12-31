@@ -189,7 +189,27 @@ export function obriTela(te){
   // Rozpad je v souřadnicích klidové pózy, drží na kůži i ve stínové mapě.
   u.uPovrch={value:povrch};u.uPrach={value:0};u.uFaze={value:0};
   u.uZar={value:new T.Color({brez:'#ff4b23',kat:'#ffae53',bvdo:'#6bdfff'}[k])};
-  const vs='centroid varying vec3 vKlid;\n'+VS(1).replace('vW=p;', 'vW=p;vKlid=position+uO[a];');
+  // Při pokrčení kolen potřebuje látka současně pánev, stehno i bérec.
+  // Stejná deformace slouží pro osvětlené tělo i pro jeho stín.
+  const vs=KOST+`
+attribute vec4 aDalsi;
+attribute vec3 color;
+centroid varying vec3 vN,vW,vC,vKlid;
+centroid varying vec2 vU;
+centroid varying vec4 vM;
+void main(){
+ int a=int(aK.x+.5),b=int(aK.y+.5),c=int(aDalsi.x+.5),d=int(aDalsi.y+.5);
+ vec3 w=vec3(aK.z,aDalsi.zw)/255.;
+ float wa=1.-w.x-w.y-w.z;
+ vKlid=position+uO[a];
+ vec3 p=(uK[a]*vec4(position,1.)).xyz*wa
+       +(uK[b]*vec4(vKlid-uO[b],1.)).xyz*w.x
+       +(uK[c]*vec4(vKlid-uO[c],1.)).xyz*w.y
+       +(uK[d]*vec4(vKlid-uO[d],1.)).xyz*w.z;
+ vN=(wa*mat3(uK[a])+w.x*mat3(uK[b])+w.y*mat3(uK[c])+w.z*mat3(uK[d]))*normal;
+ p.y+=uVy;vW=p;vU=uv;vC=color;vM=vec4(aM.x,aM.yzw/255.);
+ gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
+}`;
   const prach=src=>`
 centroid varying vec3 vKlid;
 uniform float uPrach,uFaze;
