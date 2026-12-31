@@ -153,6 +153,18 @@ hrobnik:['You went as yourself. That is the coat that I know best. I should. I a
 
 // čísla a okolnosti běhu: [kdo, podmínka, text], x je stav z hlasyVyber.js
 export const OKOLNOSTI=[
+// zakázky z nástěnky
+['nell',x=>x.N.zak&&x.zakH,x=>`You did the one on the board. ${x.N.zak}.\n- It is done.\nWho pays you for these? Nobody pays you. You only like crossing things off.`],
+['nell',x=>x.N.zak&&!x.zakH,x=>`The board still says ${x.N.zak}.\n- I know what it says.\nI am only reading. It is a good view from here.`],
+['prevoz',x=>x.N.zak&&x.zakH,x=>`${x.N.zak}. I saw them take the paper down. The nail is still there. I like the nail.`],
+['kovar',x=>x.N.zak&&!x.zakH,x=>`The girl read the board to me. ${x.N.zak}. It sounds like something that I would have refused.`],
+['smrt',x=>x.N.zak&&x.zakH,x=>`${x.N.zak}. You kept your word to a piece of paper. I have known kings who could not do that.`],
+// hloubka pod koncem
+['nell',x=>x.hl>=1,'You went further down than there is.\n- There was a bit more.\nThere is always a bit more, with you.'],
+['nell',x=>x.hl>=5,'I could not hear the bell at all, you were so deep. I did not like that. Do not tell anyone that I said so.'],
+['smrt',x=>x.hl>=3,'It was very quiet when you were down there. I held my end of the string anyway. I knew that you could not feel it.'],
+['kovar',x=>x.hl>=1,'This has frost on it from the inside. Where did you take it? No. Do not say. It might hear.'],
+['svickarka',x=>x.hl>=2,'You smell of nothing at all. I have never smelled that before. Come here, stand by the candles until you smell of something.'],
 ['nell',x=>x.mince<20&&x.min>6,'You came back with nothing in your pockets. Not even a hole. You used to have a hole.'],
 ['nell',x=>x.pohrB>=60,'I stopped counting at sixty. The whole hill has gone down by a step. We are going to have a view.'],
 ['nell',x=>x.zabito>500,'I could hear it from here. It went on for the whole of chapter nine.\n- There were a great many of them.\nThere are a great many commas in chapter nine.'],

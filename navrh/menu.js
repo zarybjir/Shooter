@@ -55,4 +55,4 @@ const AK={dvur(){naDvur()},zkus(id){window.A.dv.ui.vezmi(id)},konec(){window.apl
 for(const q of['#u','#uv'])$(q).addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b||b.disabled)return;zvuk.start();const[a,...p]=b.dataset.u.split(':');if(!AK[a])ruch('vym');if(AK[a])AK[a](...p);
  // z úvodu do výběru sjede kamera do hrobu
  else if(a=='beh'&&q=='#u'&&window.A?.uv){$('#u').classList.add('dolu');window.A.uv.dolu(()=>otevri('beh'))}else otevri(a)});
-return{uvod,otevri,spustHned:()=>AK.spust(),cileH,odm,ikSk,obrSk,cil,zpet(){if(kde){AK.zpet();return true}return false},get kde(){return kde}}}
+return{uvod,otevri,ma:k=>!!OBR[k],spustHned:()=>AK.spust(),cileH,odm,ikSk,obrSk,cil,zpet(){if(kde){AK.zpet();return true}return false},get kde(){return kde}}}
