@@ -3,8 +3,10 @@ import{T}from'./jadro.js';import{P}from'./postavy.js';import{ZB}from'./zbrane.js
 import{IK}from'./ikony_data.js';import{kresliNepr}from'./pohyb.js';import{E}from'./nepratele.js';import{novySnimek}from'./jadro.js';
 let TV=null;
 // značka jako SVG; neznámý klíč dostane svíčku
-export const znak=(k,c='currentColor')=>`<svg class="zn" viewBox="0 0 512 512" aria-hidden="true"><path fill="${c}" fill-rule="evenodd" d="${IK[k]||IK.hvezda}"/></svg>`;
-const CE={};export const cesta=k=>CE[k]||(CE[k]=new Path2D(IK[k]||IK.hvezda));
+// nové věci si půjčují hotové znaky
+const AL={r_hak:'v_hak',r_prsteny:'r_vdovec',r_kapuce:'obesenec',r_kotva:'r_olovo',r_svatba:'r_krev',r_retizek:'mapa',r_nitky:'a_ryc',r_puklina:'kl_zvon',r_zapis:'jmeno',r_sul:'r_popel',r_forma:'p_kruh',r_hodinky:'hodiny',svice:'svickar',matrika:'jmeno',hostina:'andel',telefon:'zvuk',pes_:'r_strazna',divadlo:'hrac',snih_:'z_mraz'};
+export const znak=(k,c='currentColor')=>`<svg class="zn" viewBox="0 0 512 512" aria-hidden="true"><path fill="${c}" fill-rule="evenodd" d="${IK[k]||IK[AL[k]]||IK.hvezda}"/></svg>`;
+const CE={};export const cesta=k=>CE[k]||(CE[k]=new Path2D(IK[k]||IK[AL[k]]||IK.hvezda));
 const O={};export const zbranObr=id=>O[id]||'';
 // jednorázově po startu: každá zbraň jako průhledný obrázek
 export function ikony(C){if(O.brok)return;const r=C.r,N=224,rt=new T.WebGLRenderTarget(N,N,{depthBuffer:true}),sc=new T.Scene,ca=new T.OrthographicCamera(-1,1,1,-1,.1,20),bu=new Uint8Array(N*N*4),cv=document.createElement('canvas'),x=cv.getContext('2d');cv.width=cv.height=N;ca.position.set(0,0,8);

@@ -1,7 +1,7 @@
 // Nepřátelé, kteří se poznají podle obrysu shora: šermíř, lovec, morový doktor, kajícník, zvoník, přízrak, vdova, plazivec, bezhlavý jezdec, řezník, kat.
 // NV nahrazuje díly z postavy.js (cele = celou postavu, z = díly převzaté beze změny), NX přidává k hotovému dílu. Na nové díly se nepoužijí ozdoby z des.js, zrudy.js a rubas.js.
 // Pravidlo návrhu: jeden výrazný tvar, který jiný nepřítel nemá, jedna poznávací barva, malá hlava a dlouhé končetiny.
-import{MIRY}from'./kostra.js';
+import{MIRY}from'./kostra.js';import{FNV,miryF}from'./farnici.js';
 import{lebka,celist,latka,pruhL,kst,predl,prsty,pest,chod,kos,panev,vl,rukav,noha,bota,D}from'./postavy.js';
 const{sin,cos,PI,abs,max,min,sqrt}=Math,T=2*PI,SV=[-1,1],KO='#e6dac0',KS='#c0ac86',CE='#0a090b',OC='#a4a8ae',ZE='#4a4b52',BR='#9a7440';
 const kruh=(n,f)=>{for(let i=0;i<n;i++)f(i*T/n,i)},svic=(k,x,y,z,h,r)=>{k.mat('kost').c('#e6dac0',r*.9,r,h,[x,y+h/2,z],0,0,.06,6);k.b('#ffc27a',[x,y+h+r*1.8,z],[r*.8,r*2.1,r*.8],0,0,1,3)};
@@ -131,4 +131,4 @@ export const NX={
  kat:{trup(k){k.mat('kuze');k.pl('#33201c',(u,v)=>{const a=(u-.5)*5.6,r=.18+.2*v**.7;return[sin(a)*r*1.2,.53-.2*v+.015*sin(a*7),-cos(a)*r*.8]},24,4);k.mat('kov');for(let i=-3;i<4;i++){const a=i*.36,x=sin(a),y=cos(a),l=.86-.03*i*i,b=.4;k.h('#6a6c76',[[x*.12,b+y*.12,-.24],[x*.34,b+y*.34,-.26]],.018,.018,.85,0,2,4);k.q(BR,[x*.35,b+y*.35,-.26],[.075,.016,.018],[0,0,-a],.9);k.e('#c4c9d2',[[-.034,0],[.034,0],[.03,l-.42],[.0,l-.34],[-.03,l-.42]],.014,[x*.36,b+y*.36,-.267],[0,0,-a],1,.95)}}}
 };
 // nasazení na D před stavbou dílů; vrací, které díly jsou nové (bez dalších ozdob)
-export function nasadNove(){nastavMiry();const N=new Set;for(const p in NV){const{cele,z=[],...d}=NV[p];if(cele){const s=D[p]||{};D[p]={};for(const q of z)D[p][q]=s[q]}Object.assign(D[p],d);for(const q in d)N.add(p+'.'+q)}return N}
+export function nasadNove(){nastavMiry();miryF();Object.assign(NV,FNV);const N=new Set;for(const p in NV){const{cele,z=[],...d}=NV[p];if(cele){const s=D[p]||{};D[p]={};for(const q of z)D[p][q]=s[q]}Object.assign(D[p],d);for(const q in d)N.add(p+'.'+q)}return N}

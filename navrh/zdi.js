@@ -2,17 +2,17 @@
 import{Kus,T}from'./jadro.js';import{leb,lebO,svicka,kostD,brectan,trs,hrotP}from'./stavby.js';
 const PI=Math.PI,KO='#e8dcc0',KS='#c9b48a',CE='#0c0b0d',MO='#b9822c',ZE='#3c3d44',DR='#5a3a24',RU='#7c1420';let sem=3;const R=()=>(sem=(sem*16807)%2147483647)/2147483647,los=a=>a[R()*a.length|0],j=v=>(R()-.5)*v;
 // lišta: profil [z,y] tažený podél stěny
-const lis=(k,c,p,o={})=>{const f=[],a=o.a??-1,b=o.b??1;for(let i=0;i<p.length-1;i++){const[z,y]=p[i],[w,v]=p[i+1];f.push(a,y,z,b,y,z,b,v,w,a,y,z,b,v,w,a,v,w)}return k.add(new Float32Array(f),c,[0,0,0],[0,o.r||0,0],1,o.k,o.z)};
+export const lis=(k,c,p,o={})=>{const f=[],a=o.a??-1,b=o.b??1;for(let i=0;i<p.length-1;i++){const[z,y]=p[i],[w,v]=p[i+1];f.push(a,y,z,b,y,z,b,v,w,a,y,z,b,v,w,a,v,w)}return k.add(new Float32Array(f),c,[0,0,0],[0,o.r||0,0],1,o.k,o.z)};
 // lomený oblouk: body otvoru šířky 2w od y0 s patkou v y1
 export const lom=(w,y0,y1,n=7,x=0)=>{const p=[[x-w,y0],[x+w,y0]],r=2*w*1.02;for(let i=0;i<=n;i++){const a=i/n*1.0297;p.push([x+w-r+r*Math.cos(a),y1+r*Math.sin(a)])}for(let i=n-1;i>=0;i--){const a=i/n*1.0297;p.push([x-w+r-r*Math.cos(a),y1+r*Math.sin(a)])}return p};
 const tvar=(b,H=[])=>{const s=new T.Shape(b.map(p=>new T.Vector2(...p)));for(const h of H)s.holes.push(new T.Path(h.map(p=>new T.Vector2(...p))));return s},vyt=(k,c,b,H,z,d,o={})=>k.add(new T.ExtrudeGeometry(tvar(b,H),{depth:d,bevelEnabled:!!o.zk,bevelThickness:o.zk||0,bevelSize:o.zk||0,bevelSegments:1}),c,[o.x||0,o.y||0,z],o.r,1,o.k,o.z);
 // tělo zdi, volitelně se skutečnými výklenky
-const telo=(k,c,H,otv)=>{k.mat('zdivo');if(!otv){k.kv(c,[0,H/2,0],[1,H/2,1]);return}k.kv(c,[0,H/2,-.16],[1,H/2,.84]);vyt(k,c,[[-1,0],[1,0],[1,H],[-1,H]],otv,.66,.34)};
-const ram=(k,c,w,y0,y1,t=.1,z=.98,d=.12)=>{const v=lom(w,y0,y1),n=lom(w+t,y0,y1);k.mat('kamen');vyt(k,c,n,[v],z,d,{zk:.02})};
-const sokl=(k,c,h=.3,v=.1)=>{k.mat('kamen');lis(k,c,[[1+v,0],[1+v,h-.1],[1+v*.4,h],[.96,h+.02]])};
-const rimsa=(k,c,H,v=.14)=>{k.mat('kamen');lis(k,c,[[.98,H-.22],[1+v*.4,H-.16],[1+v*.5,H-.08],[1+v,H-.02],[1+v,H+.08],[1.0,H+.15],[.7,H+.19]]);k.mat('zdivo');lis(k,c,[[.7,H+.19],[-1,H+.2]])};
+export const telo=(k,c,H,otv)=>{k.mat('zdivo');if(!otv){k.kv(c,[0,H/2,0],[1,H/2,1]);return}k.kv(c,[0,H/2,-.16],[1,H/2,.84]);vyt(k,c,[[-1,0],[1,0],[1,H],[-1,H]],otv,.66,.34)};
+export const ram=(k,c,w,y0,y1,t=.1,z=.98,d=.12)=>{const v=lom(w,y0,y1),n=lom(w+t,y0,y1);k.mat('kamen');vyt(k,c,n,[v],z,d,{zk:.02})};
+export const sokl=(k,c,h=.3,v=.1)=>{k.mat('kamen');lis(k,c,[[1+v,0],[1+v,h-.1],[1+v*.4,h],[.96,h+.02]])};
+export const rimsa=(k,c,H,v=.14)=>{k.mat('kamen');lis(k,c,[[.98,H-.22],[1+v*.4,H-.16],[1+v*.5,H-.08],[1+v,H-.02],[1+v,H+.08],[1.0,H+.15],[.7,H+.19]]);k.mat('zdivo');lis(k,c,[[.7,H+.19],[-1,H+.2]])};
 // opěrák se skoseným vrškem
-const operak=(k,c,x,H,w=.2,v=.3)=>{k.mat('zdivo');k.add(new T.ExtrudeGeometry(tvar([[.9,0],[1+v,0],[1+v,H*.38],[1+v*.62,H*.5],[1+v*.62,H*.76],[1.0,H*.93],[.9,H*.93]]),{depth:2*w,bevelEnabled:false}).rotateY(-PI/2),c,[x+w,0,0]);k.mat('kamen');k.q(c,[x,.1,1.0+v*.5],[w+.05,.1,v*.5+.07])};
+export const operak=(k,c,x,H,w=.2,v=.3)=>{k.mat('zdivo');k.add(new T.ExtrudeGeometry(tvar([[.9,0],[1+v,0],[1+v,H*.38],[1+v*.62,H*.5],[1+v*.62,H*.76],[1.0,H*.93],[.9,H*.93]]),{depth:2*w,bevelEnabled:false}).rotateY(-PI/2),c,[x+w,0,0]);k.mat('kamen');k.q(c,[x,.1,1.0+v*.5],[w+.05,.1,v*.5+.07])};
 const kosti=(k,x0,x1,y,z,n,r=.045)=>{for(let i=0;i<n;i++){const X=x0+(x1-x0)*(i+.5)/n;k.mat('kost');k.b(KO,[X+j(.02),y+j(.02),z],[r*1.15,r*1.1,r*1.4],0,0,0,1)}};
 const mreze=(k,H)=>{for(const x of[-.8,-.4,0,.4,.8])hrotP(k,x,H,.92,.42);k.mat('kov').q('#2a2a30',[0,H+.3,.92],[1,.014,.014],0,.8)};
 export const VAR={S:4,B:2,N:2,T:3,sl:3},VYS=[2.5,2.65,3.05];

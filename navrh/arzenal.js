@@ -5,7 +5,7 @@ export function arzenal(C){
 const um=k=>C.G.um[k]||0,letaji=()=>C.G.h.zbr.filter((_,i)=>i!=C.G.h.iz),
 // podíl síly létající zbraně
 sila=()=>DUCH*(1+C.stat('duch')/100)*(um('kl_sbo')?1.8:1)*(um('kl_zbr')?1.2:1);
-function krok(dt){const G=C.G,h=G.h,l=letaji(),n=l.length;if(!n)return;h.dT=(h.dT||0)+dt;const ryc=(1+.25*um('a_ryc'))*(h.seance>0?3:1)*(h.dRy>0?2:1);h.seance=max(0,(h.seance||0)-dt);h.dRy=max(0,(h.dRy||0)-dt);
+function krok(dt){const G=C.G,h=G.h,l=letaji(),n=l.length;if(!n)return;h.dT=(h.dT||0)+dt;const ryc=(1+.25*um('a_ryc'))*(h.seance>0?3:1)*(h.dRy>0?2:1)*(G.up.nitky?2.2:1);h.seance=max(0,(h.seance||0)-dt);h.dRy=max(0,(h.dRy||0)-dt);
  l.forEach((w,i)=>{const s=w.s;if(w.dx==null||hypot(w.dx-h.x,w.dz-h.z)>14){w.dx=h.x;w.dz=h.z;w.da=h.a;w.dk=.3+i*.12;w.dc=null;w.dt=0}
   w.dk-=dt;w.dt-=dt;w.dzp=(w.dzp||0)*exp(-12*dt);
   const bl=s.dos<5.4;if(w.dt<=0||w.dc?.dead){w.dt=.14+R()*.08;let c=null,q=bl?6.6:min(13,s.dos+2.5);if(G.boj||G.rez=='kobka')for(const e of G.foes){if(e.dead||e.sn>0||e.nehm>0||e.klam)continue;const d=D(e,h)-e.r+(e.k=='lihen'?4:0);if(d<q&&C.S.vidi(h.x,h.z,e.x,e.z)){q=d;c=e}}w.dc=c}

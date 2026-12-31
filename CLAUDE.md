@@ -11,6 +11,9 @@
 - `arzenal.js` vznášející se zbraně a štafeta, `umeni.js` účinky dovedností a klíčových uzlů.
 - `ulozeni.js` localStorage, `skutky.js` skutky, Kostnice, odemykání, skóre a denní běh.
 - UI: `rozhrani.js` ukazatele, propojení a konec běhu, `obrazovky.js` obrazovky uvnitř běhu, `menu.js` úvod a jeho obrazovky, `strom.js` rozeta, `ui.css` vzhled, `ikony_data.js` cesty ikon (349 kB, nečíst celé).
+- `farnost.js` příběh: kusy farnosti, osoby (bossové), jména strážců, stránky matriky. `svice.js` žebříček 20 svic na povolání, `hrob.js` vlastní hrob z minulého běhu.
+- `prostredi.js` čtyři nová prostředí (nálada, témata, stěny, rekvizity) a modely vzácných setkání, `zivly.js` příliv, sůl a odpich bronzu.
+- `farniciAI.js` šest nových nepřátel a sedm bossů (pravidla), `farnici.js` jejich modely, míry a postoje, `farniciObraz.js` kresby kolem nich (vlasce, stuhy, řetězy, stíny, provázek).
 - `nepratele.js` chování, `kulky.js` nepřátelské střely, `pasti.js` zařízení, `specialy.js` speciální útoky, `relikvie.js` bonusy a jejich háčky, `zbrane.js` data zbraní, duší a spojení.
 - `krajina.js` čtvrtě, celky a rozmístění mapy, `svet.js` dlaždice, kolize a hledání cesty. `zdi.js` gotické zdi podle pater, `stavby.js`, `stavby2.js` ostatní modely prostředí, `postavy.js` díly hrdiny, zbraní a nepřátel, `postavy2.js` horda.
 - `podzemi.js` výška terénu (`vyska`), schodiště a výbava katedrály, `katedrala.js` její modely, `ambit.js` brány a okolí nádvoří.
@@ -41,13 +44,18 @@
 - Póza je 42 čísel (`KL` v kostra.js), kloub k ní dojíždí pružinou. Nový nepřítel potřebuje díly v postavy.js, rozměry v `MIRY` a pózu v `POZY`. Skok do pózy se dělá nárazem do `A.v`, ne nastavením `A.x`.
 - Animace nesmí měnit pravidla: čte stav nepřítele (`st`, `ut`, `t`, `nt`), nic do něj nezapisuje. V `A.sim` se nekreslí.
 - Postavy jsou shora o třetinu větší než mapa (`ZV`), dosahy útoků na tom nezávisí.
+- Kus farnosti určuje `G.kde` a `S.P` (0 až 2 staré, 3 ves, 4 sůl, 5 huť, 6 pole), hloubku `G.patro%3`. Boss patra je `G.bossK`, vyvolává ho `C.vyvolej`. Boss `novo` jsou dvě těla (`e.druh`), `loutk` dvě ruce (`e.leva`, `e.tel`).
+- Barvy místa: `ink4` ve SV jsou čtyři barvy, do kterých `post.js` rozloží jas prostředí. Rozhraní je přebírá do `--i0` až `--i3`. Postavy (`post:1` v Dil) zapisují průhlednost .5 a vystoupí v papírové a černé, značky z `Plocha` ji sčítají nad 1 a barvu si nechají. Novou značku útoku proto kresli přes `X`, jinak ztratí červenou.
+- Trvalé nebezpečné úsečky a kruhy (řetěz, stuha, zástup) dávej do `G.cary` přes `cara()`, kreslí je farniciObraz.js a zná je i bot.
+- Příběh drží na provázku a zvonku: každý boss má nějakou šňůru. Nové texty piš věcně, krátce a konkrétně, bez vysvětlování.
 - Zlatá (`zl`) = jde odrazit, červená = jen uskočit. Předzvěst zadávej přes `nap`, `lah`, `pruh` a `pap`, ty čas samy prodlouží (`ZP`). Útočit smí jen ten, komu to dovolí `c.zb`, `c.da` nebo u hordy `c.hz`.
 - Síla roste s pořadím vlny `G.vi`, křivky jsou v pomoc.js (`rust`, `mira`). Počty nepřátel drží `strop` a `nasad` ve vlny.js.
 - `G.boj` je pravdivé jen během vlny nebo souboje v místnosti, `G.mz` jen na obrazovkách (pravidla tehdy stojí). `G.rez` je `kobka` nebo `vlny`, pořadí síly `G.vi` je společné (v kobce patro*6 + vyčištěné síně).
 - Souboj patří místnosti `G.mb`, hrdina stojí v `G.m`. Dlaždice 5 je zavřená mříž, 7 popraskaná zeď, viditelnost je v `S.vid` a `data[1]` mapy.
 - Násobky ze ztížení a znamení se skládají do `G.mn` (`slozMn`), nic jiného je nenásobí.
 - Strom: uzel je `větev*9+j`, účinky dovedností jsou háčky `C.U` v umeni.js, klíčový uzel jen jeden za běh.
-- Nové zbraně, relikvie a povolání musí mít záznam ve skutky.js, jinak jsou odemčené hned.
+- Nové zbraně, relikvie a povolání musí mít záznam ve skutky.js, jinak jsou odemčené hned. Relikvie je v běhu jen jednou, sílu běžných násobí `SI`, trofeje bossů jsou v `TROFEJ`.
+- Běh má mít kolem deseti relikvií a deseti úrovní. Novou odměnu nedávej další obrazovkou, truhla se otevírá hned (`truhlaHned`).
 - Zkoušky v prohlížeči: `window.ZKUS=1` před načtením zastaví živou úvodní scénu, `window.hotovo` hlásí načtení.
 - Barvy karet jsou z proměnné `--b`. V `ui.css` drž tři rozvržení: počítač, výška do 480 px (telefon na šířku) a na výšku.
 - Po změně duší, zbraní, vlastností nebo relikvií zavolej `prepocti`. Účinky spojení se ptají na `s.sp.klic`, síla účinků na `s.ur` a `s.zv`.

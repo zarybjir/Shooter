@@ -53,8 +53,8 @@ const sum=()=>{const p=Array.from({length:4},()=>[rn()*9,rn()*9,.1+rn()*.16,.1+r
 import {zaklady} from './ambit.js';
 // výřez pro kreslení celku: souřadnice v dlaždicích od levého horního rohu, wx a wz podílem 0–1
 export const vyrez=(S,m,a,b,T,pt,r)=>Object.assign(m,{w:a,h:b,S,T,wx:f=>(m.x+f*a)*TS,wz:f=>(m.y+f*b)*TS,dl(x,y,q){const j=S.i(m.x+Math.round(x),m.y+Math.round(y));if(S.t[j]!=1)return;pt.push(j);S.t[j]=q},zed(x,y){m.dl(x,y,6)},rek(x,y,typ,o){S.rek(r,(m.x+x+.5)*TS+(o?0:rn()*.6-.3),(m.y+y+.5)*TS+(o?0:rn()*.6-.3),typ,o)},zar(typ,x,z,o){S.zariz(r,typ,m.wx(x),m.wz(z),o)},obt(n,x,z,s,ro=0){S.ob_t.push([n,m.wx(x),m.wz(z),s,ro])}});
-export function krajina(S,MW,MH,patro){
- const t=S.t.fill(0),tem=S.tem.fill(0),P=patro%3,TT=TEMATA[P],i=(x,y)=>y*MW+x,n1=sum(),n2=sum(),n3=sum(),X0=MW/2,Y0=MH/2,A=MW/2-4,B=MH/2-4;
+export function krajina(S,MW,MH,patro,kde){
+ const t=S.t.fill(0),tem=S.tem.fill(0),P=kde,TT=TEMATA[P],i=(x,y)=>y*MW+x,n1=sum(),n2=sum(),n3=sum(),X0=MW/2,Y0=MH/2,A=MW/2-4,B=MH/2-4;
  for(let y=3;y<MH-3;y++)for(let x=3;x<MW-3;x++){const d=Math.abs((x-X0)/A)**3.2+Math.abs((y-Y0)/B)**3.2;if(d<.94+n1(x,y)*.34)t[i(x,y)]=1}
  // čtvrtě: rozházená mřížka semínek, sousedé mají různá témata
  const se=[],gx=4,gy=3;for(let y=0;y<gy;y++)for(let x=0;x<gx;x++){const z=[0,1,2,3].filter(q=>!se.some(s=>Math.abs(s.g-x)+Math.abs(s.h-y)<2&&s.k==q)),c=z.length?z:[0,1,2,3],m=Math.min(...c.map(q=>se.filter(s=>s.k==q).length));se.push({g:x,h:y,x:(x+.5+(rn()-.5)*.6)*MW/gx,y:(y+.5+(rn()-.5)*.6)*MH/gy,k:los(c.filter(q=>se.filter(s=>s.k==q).length<=m+1))})}

@@ -1,6 +1,6 @@
 // Mapa v rohu a v pauze. Kobka: místnosti s ikonou toho, co v nich je; neprozkoumané jen obrysem. Vlny: celá krajina s místy zájmu.
 import{MISTA}from'./vlny.js';import{ODM}from'./posily.js';import{cesta}from'./ikony.js';
-const BZ={bridlice:'#4c535c',trava:'#404c36',dlazba:'#6c665f',prkna:'#5c4838',desky:'#4c554a',cihly:'#3f484e',jeskyne:'#4a4448',piskovec:'#7a6749',mramor:'#706661',parkety:'#684c32',zrcadlo:'#303a4c',krvava:'#5c3b38'};let pod=null,podS=null;
+const BZ={bridlice:'#4c535c',trava:'#404c36',dlazba:'#6c665f',prkna:'#5c4838',desky:'#4c554a',cihly:'#3f484e',jeskyne:'#4a4448',piskovec:'#7a6749',mramor:'#706661',parkety:'#684c32',zrcadlo:'#303a4c',krvava:'#5c3b38',dlazbaV:'#3f5250',bahno:'#4c5644',sul:'#a08a88',plechy:'#4a4642',snih:'#c8d4e4'};let pod=null,podS=null;
 export const novaMapa=()=>podS=null;
 const ikona=(x,k,X,Y,v,c)=>{x.save();x.translate(X-v/2,Y-v/2);x.scale(v/512,v/512);x.lineWidth=60;x.strokeStyle='#0a0807';x.lineJoin='round';x.stroke(cesta(k));x.fillStyle=c;x.fill(cesta(k),'evenodd');x.restore()};
 // barvy druhů místností
@@ -13,6 +13,7 @@ function kobka(A,cv,velka){const G=A.G,x=cv.getContext('2d'),W=cv.width,H=cv.hei
   else if(m.typ=='straz'||m.typ=='ukol'||m.typ=='boss'){if(m.stav!='hotovo')ikona(x,D[0],cx,cy,vel,D[1])}
   else if(m.typ=='start'){if(!tu)ikona(x,D[0],cx,cy,vel*.7,'#8a7a60')}
   else{const zb=G.body.some(q=>q.m==m);ikona(x,D[0],cx,cy,vel*.9,zb||m.typ=='kram'?D[1]:'#6a5d49')}
+  if(m.vlastni&&m.stav!='hotovo'||m.vlastni&&A.S.ob.some(o=>o.vlastni))ikona(x,'ukol_hrob',a+w-s*2.2,b+s*2.2,s*4.6,'#ffffff');
   if(m.typ=='poklad'&&A.S.brany.some(g=>g.m==m&&g.zam))ikona(x,'zamek',a+w-s*2,b+s*2,s*4.4,'#ffdf9a')}
  if(G.boj)for(const e of G.foes)if(!(e.sn>0)&&!e.klam){x.fillStyle=e.boss||e.elit||e.cil?'#ff9a4a':'#ff5a4a';const q=(e.boss||e.elit||e.cil?1.1:.55)*s;x.fillRect(X(e.x/2)-q,Y(e.z/2)-q,q*2,q*2)}
  if(G.m)for(const o of A.S.ob)if(o.typ=='hrob'&&!o.prazdny&&A.S.mist(o.x,o.z)>=0&&G.mist[A.S.mist(o.x,o.z)].vid)ikona(x,'ukol_hrob',X(o.x/2),Y(o.z/2),s*(velka?2.6:3.4),'#d8cbb0');

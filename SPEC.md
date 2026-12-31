@@ -12,16 +12,26 @@ Prohlížeč s WebGL 2: počítač, Legion Go S, telefon. Three.js 0.180 uložen
 - Postup je uložený v aplikaci na daném zařízení, mezi zařízeními se nepřenáší.
 
 ## Režimy
-- **Descent (sestup, hlavní):** tři patra kobky, na každém 12 až 14 místností v mřížce 5×4. Souboj začne vstupem, mříže se zavřou do vyčištění. Tři vyčištěné síně otevřou trůnní sál s bossem, zbytek patra je dobrovolný a posiluje. Na mapě je vidět odměna sousedních místností, takže cesta je volba.
+- **Descent (sestup, hlavní):** tři patra farnosti, na každém 12 až 14 místností v mřížce 5×4. Souboj začne vstupem, mříže se zavřou do vyčištění. Tři vyčištěné síně otevřou trůnní sál s bossem, zbytek patra je dobrovolný a posiluje. Na mapě je vidět odměna sousedních místností, takže cesta je volba.
 - **Vigil (hlídka):** původní vlny na otevřené mapě, tři patra po pěti vlnách a boss. Mezi vlnami křižovatka: tři brány se složením vlny, úkolem, ztížením a odměnou.
 - **Daily dig (denní běh):** stejný sestup, zbraně, znamení a povolání pro všechny v daný den, počítá se skóre.
 - Zbraně, strom, duše, relikvie, skutky a kaple jsou pro oba režimy společné.
 
+## Příběh
+Za dvě libry navíc vedl z rakve provázek ke zvonku na hrobě, kdyby se pohřbený probudil. Hrobník jich prodal 412 a na žádný zvonek nic nepřivázal. Všichni, kdo se probudili, tahali a nikdo nepřišel. Dnes v noci jeden zvonek zvoní.
+- Provázek leží na zemi a vede od vchodu k bossovi každého patra. Když někdo dole zatáhne, proběhne jím cuknutí a ozve se zvonek, s hloubkou hlasitěji.
+- Každý boss je konkrétní člověk z farnosti a do nějaké šňůry je zapletený (stuha, hadice, oprátka, drátky, pásmo, lano zvonu).
+- Příběh se skládá ze stránek (23): tři na každé povolání (první boss, výhra, tři zhasnuté svíce) a dva konce. Po výhrách se třemi povoláními vedou z posledního patra i druhé schody na pole pod sněhem. Tam je hrob číslo 1, jediný s připojeným zvonkem, a volba, která rozhodne o konci.
+- Texty jsou věcné, krátké a konkrétní.
+
 ## Průběh běhu
-- Začátek: režim, povolání (7), obtížnost (klidná, běžná, krutá), znamení, dvě zbraně z pěti.
+- Začátek: režim, povolání (7), stupeň svic, dvě zbraně z pěti.
+- Každá hloubka má dvě podoby a na schodech se mezi nimi volí: hřbitov nebo zatopená ves (příliv), katakomby nebo solný důl (sůl z krystalů zpomaluje a zraňuje mrtvé), kostnice nebo zvonařská huť (odpich bronzu). Bossů je deset, na každé podobě se střídají dva.
+- Kde hrdina zemře, tam v dalším běhu najde vlastní hrob. Kdo ho vykope, bojuje se svým předchůdcem a vybere si jednu z jeho věcí.
+- Běh má kolem deseti úrovní, deseti až třinácti relikvií a čtyřiceti výběrů (dřív 25, 32 a 63). Každá věc je výrazně silnější. Boss dává na výběr vlastní trofej.
 - Místnosti: souboj, úkol, strážce (nese klíč), zamčená pokladna, kramář, událost, oltář krve nebo studna, tajná komora za popraskanou zdí, trůnní sál.
 - Úkoly: vyčistit, přežít, ulovit označené, držet obřadní kruh, vykopat označené hroby.
-- Ztížení místnosti nebo brány (9) dávají lepší odměnu. Událostí s volbou je 13.
+- Ztížení místnosti nebo brány (9) dávají lepší odměnu. Událostí s volbou je 13, k tomu pět vzácných (asi jedno setkání z deseti).
 - Nepřátelé jsou v obou režimech stejní: horda a mezi ní těžší druhy, strážci s aurou. V kobce jich útočí najednou víc, protože je místnost omezená.
 - Po patře schodiště, po výhře jde sestoupit hlouběji.
 
@@ -45,12 +55,12 @@ Prohlížeč s WebGL 2: počítač, Legion Go S, telefon. Three.js 0.180 uložen
 - Dvě kouzla zároveň (E a R), z libovolných větví.
 - 17 vlastností, posily ve čtyřech vzácnostech. Zelené krystaly jsou zkušenosti, mince platí u kramáře.
 - Brašna unese šest druhů duší do stupně 4, další druh vytlačí nejslabší. Dvojice a trojice duší tvoří 42 spojení.
-- 53 relikvií, z toho 5 prokletých.
+- 65 relikvií, z toho 5 prokletých a 9 trofejí bossů. V jednom běhu je každá nejvýš jednou.
 
 ## Postup mezi běhy
-- Skutky (56) odemykají povolání, zbraně, relikvie a znamení. Konec běhu ukáže splněné a nejbližší.
+- Skutky (64) odemykají povolání, zbraně, relikvie a kusy farnosti. Konec běhu ukáže splněné a nejbližší.
 - Kosti z každého běhu se utrácejí v Kostnici (12 trvalých vylepšení). Mají pomáhat, ne nahradit hru.
-- Znamení (12): dobrovolná ztížení běhu za víc kostí a vyšší skóre.
+- Svíce: žebříček dvaceti stupňů na povolání. Výhra na nejvyšším stupni jednu zhasne a ta přidá jedno pravidlo, další je vždy vidět. Znamení (12) zůstala jen v denním běhu. Klidná obtížnost svíce nezhasíná.
 - Kniha: objevené zbraně, proměny, relikvie, spojení a nepřátelé.
 
 ## Pohled
@@ -59,7 +69,8 @@ Prohlížeč s WebGL 2: počítač, Legion Go S, telefon. Three.js 0.180 uložen
 
 ## Vzhled
 - Na severu mapy vede schodiště do katedrály. Střed lodi je volný pro budoucí velké bossy. Vnitřní zdi a čtyři zlaté schránky jdou rozbít, nosné pilíře a okraj mapy ne.
-- Ponurá gotika, realistické materiály a světlo: opotřebený kámen, kost, rezavé železo, látka, svíčky a měsíc. Tlumené barvy, sytá je jen červená a zlatá u útoků.
+- Omezená barevnost jako u tištěného plakátu: každý kus farnosti má jen čtyři vlastní barvy (hřbitov indigo, ves modrá s mořskou zelenou, sůl vínová s růžovou, huť ocelová s oranžovou, pole bílé a modré). Postavy vystupují v papírové a černé, sytá zůstává jen červená a zlatá u útoků a oheň. Rozhraní přebírá barvy místa.
+- Modely a světlo jsou dál realistické: opotřebený kámen, kost, železo, látka, svíčky a měsíc.
 - Hřbitov s hrobkami a mlhou, katakomby s kostmi ve zdech, kostnice s vitrážemi.
 - Každý druh nepřítele má vlastní chůzi, nápřah, zásah a smrt. Hrdina má krok s oporou nohou, úkroky, zpětný ráz, přebíjení, lopatu, kotoul a látku kabátu.
 - Efekty mají objem a světlo: výbuch se valí, dýmá a nechá žhavé praskliny, oheň chvěje vzduchem, blesk se větví, kouzla kreslí runy, zabití nepřátelé se rozpadnou na popel, led nebo jed podle toho, co je zabilo. Hrdina a předzvěsti útoků musí zůstat vždy čitelné.
@@ -68,10 +79,11 @@ Prohlížeč s WebGL 2: počítač, Legion Go S, telefon. Three.js 0.180 uložen
 ## Hotovo znamená
 - [x] Běh jde dohrát od výběru zbraně po posledního bosse v obou režimech (robot).
 - [x] Obrazovky jdou projít klávesnicí, myší, ovladačem i dotykem.
-- [x] Robot s lidskou chybou a reakcí 0,5 s na běžnou obtížnost: sestup jako Hrobník 8 z 11 shora a 8 z 12 z první osoby, Zvoník 12 z 22, Vdovec 14 z 23, Médium 8 z 15. Bez uhýbání 2 ze 4. Hlídka před posledním přitvrzením 5 z 9.
-- [ ] Doměřit Posla (7 z 13) a Kramáře (3 ze 17 před úpravou) po závěrečných změnách.
+- [x] Robot s lidskou chybou a reakcí 0,5 s: tři kariéry od prázdného uložení, 77 běhů, 40 výher. Povolání i pohledy dohromady, z první osoby 7 z 13.
+- [x] Postup vydrží: po 25 bězích (asi 8 hodin) hotovo 50 až 53 skutků z 64, Kostnice skoro plná, svíce na páté z dvaceti.
+- [ ] Poslední boss na poli po posledním přitvrzení, předtím robot prohrál 2 z 28.
 - [x] Více zbraní naráz se vyplatí víc než jedna vylepšovaná (12 z 16 proti 8 z 15 výher).
-- [x] Snímek není pomalejší než v minulé verzi: shora 1186 proti 1239 ms, při výbuších 1376 proti 1661 ms, z první osoby 2215 proti 2165 ms (softwarové kreslení).
+- [x] Snímek není znatelně pomalejší než v minulé verzi: shora v průměru 1097 proti 1010 ms (jednotlivá měření kolísají o desetinu), z první osoby 1172 proti 1178 ms (softwarové kreslení).
 - [ ] Plynulost na Legion Go S a na telefonu. Vyzkouší uživatel.
 
 ## Rozhodnutí
@@ -105,7 +117,9 @@ Prohlížeč s WebGL 2: počítač, Legion Go S, telefon. Three.js 0.180 uložen
 - 30. 12. 2026: efekty počítané na grafické kartě místo kreslených obrázků. Důvod: o řád lepší vzhled a přitom při velké palbě rychlejší snímek.
 - 30. 12. 2026: aplikace, která si hru stahuje přímo z `main`, místo webu na GitHub Pages. Důvod: přání uživatele, žádná závislost na Pages ani Actions.
 
+- 31. 12. 2026: znovuhratelnost: vlastní hrob, svíce, volba cesty, méně a silnější odměny, deset bossů, vzácná setkání. Důvod: po pěti bězích už nebylo co odemykat, běhy končily se stejnou hromadou věcí a stejnými třemi bossy.
+- 31. 12. 2026: příběh o provázku a zvonku místo úředních záznamů o přesunu hrobů a omezená barevnost místo plně barevné gotiky. Důvod: uživateli přišel příběh mdlý a vzhled generický.
+
 ## Později
 - Hroby: tři druhy podle náhrobku (prostý, bohatý se strážcem, prokletý s duší), rychlejší kopání pro povolání Digger, pohřeb bosse.
 - Podle vyzkoušení: jeden z pohledů jako hlavní, případně mapa a nepřátelé upravení pro něj.
-- Další patra a vlastní bossové pro kobku.

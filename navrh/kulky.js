@@ -8,18 +8,20 @@ bublina:new Dil(sc,g1(k=>{k.mat('sklo');k.r('#a01c1c',0,1,0,0,.38,3,.16);for(let
 oko:new Dil(sc,g1(k=>{k.mat('sklo');k.b('#d8c4b4',0,1,0,0,.1,9);k.b('#a01418',[0,0,.7],[.5,.5,.36],0,0,.75,7);k.b(CE,[0,0,.94],[.22,.28,.16],0,0,0,6);k.mat('kuze');for(let i=0;i<8;i++){const a=i*.785;k.h('#8a1a1a',[[Math.cos(a)*.5,Math.sin(a)*.5,.72],[Math.cos(a+.2)*.97,Math.sin(a+.2)*.97,.1],[Math.cos(a)*.6,Math.sin(a)*.6,-.86]],.04,.05,0,.15,6,4)}for(let i=0;i<3;i++)k.h('#6a1414',[[i*.1-.1,0,-.9],[i*.16-.16,.25*(i-1),-1.4],[i*.1-.1,-.1,-1.9]],.11,.02,0,.1,6,5)}),40),
 nota:new Dil(sc,g1(k=>{k.mat('kov');const o=(r,z,w,h,c,jas,m)=>k.pl(c,(u,v)=>{const a=(u-.5)*2*m,q=Math.sqrt(Math.max(0,1-(2*u-1)**2)),b=v*6.2832;return[Math.sin(a)*(r+w*q*Math.cos(b)),h*q*Math.sin(b),Math.cos(a)*(r+w*q*Math.cos(b))-r+z]},16,6,0,jas);o(.55,.32,.1,.13,'#ff6a24',1,1.05);o(.42,.02,.055,.08,'#c8401a',.8,.95);o(.3,-.22,.035,.05,'#8a2c14',.6,.85)}),100),
 plivanec:new Dil(sc,g1(k=>{k.mat('sklo');k.r('#7a2a4a',0,1,0,0,.32,2,.3);for(let i=0;i<8;i++){const a=i*.785;k.b(i%2?'#d0486a':'#6a2a5a',[Math.cos(a)*.72,Math.sin(a*2)*.4,Math.sin(a)*.72],[.34,.3,.34],0,0,i%2?.75:.3,3)}}),60),
+ptak:new Dil(sc,g1(k=>{k.mat('srst');k.b('#f0d85a',[0,0,0],[.1,.1,.17],0,0,.25,6);k.b('#f0d85a',[0,.07,.15],[.075,.075,.08],0,0,.25,5);k.c('#e08a3a',0,.025,.07,[0,.06,.25],[PI/2,0,0],0,0,4);k.b('#1a1510',[.05,.09,.19],.012,0,0,0,2);k.b('#1a1510',[-.05,.09,.19],.012,0,0,0,2);k.pl('#c8a83a',(u,v)=>[(u-.5)*.1*(1+v),.02,-.15-.18*v],3,2)}),14),ptakK:new Dil(sc,g1(k=>{k.mat('srst').pl('#e8cc50',(u,v)=>[.05+.34*u,.03*Math.sin(u*3),.1-.24*v*(1-.45*u)-.05*u],5,3)}),28),
+srdce:new Dil(sc,g1(k=>{k.mat('kov');k.h('#8c9096',[[0,0,-.9],[0,0,-.2],[0,0,.3]],.06,.1,.9,0,5,7);k.b('#a4a8ae',[0,0,.55],[.3,.3,.34],0,.9,.1,8);k.t('#6a6c74',.11,.035,[0,0,-1],[0,PI/2,0],6.283,.8,0,12)}),6),
 mince:new Dil(sc,g1(k=>{k.mat('kov');k.c('#c08a2a',.34,.34,.08,0,[PI/2,0,0],.9,.3,16);k.t('#e8b84a',.3,.035,[0,0,.04],0,6.283,.9,.5,16);k.t('#e8b84a',.3,.035,[0,0,-.04],0,6.283,.9,.5,16)}),80)};
 // druh: [poloměr, barva světla]
-const DR={kapka:[.31,'#ff3a24'],kost:[.32,'#ff6a3a'],jehla:[.27,'#e04048'],vlnovka:[.36,'#ff4a40'],bublina:[.62,'#ff4a40'],oko:[.42,'#ff3a3a'],nota:[.32,'#ff6a2a'],plivanec:[.4,'#e0486a'],mince:[.32,'#ffac18'],sip:[.3,'#ffac18'],sekac:[.5,'#ffac18'],sekera:[.95,'#ffac18'],plamen:[.42,'#ff7a1a'],lebka:[.45,'#ffac18']};
+const DR={kapka:[.31,'#ff3a24'],kost:[.32,'#ff6a3a'],jehla:[.27,'#e04048'],vlnovka:[.36,'#ff4a40'],bublina:[.62,'#ff4a40'],oko:[.42,'#ff3a3a'],nota:[.32,'#ff6a2a'],plivanec:[.4,'#e0486a'],mince:[.32,'#ffac18'],sip:[.3,'#ffac18'],sekac:[.5,'#ffac18'],sekera:[.95,'#ffac18'],plamen:[.42,'#ff7a1a'],lebka:[.45,'#ffac18'],ptak:[.34,'#ffac18'],srdce:[.75,'#ffac18']};
 // všechny střely letí pomaleji, než je psáno u útoku; poměry mezi druhy zůstávají
 const RY=.66,nova=(typ,e,a,v0,o={},v=v0*RY)=>{if(o.v2)o={...o,v2:o.v2*.72,cek:o.cek*1.25};if(o.vr)o={...o,vr:o.vr*1.35};const k={typ,x:e.x+sin(a)*.7*(e.s||1),z:e.z+cos(a)*.7*(e.s||1),vx:sin(a)*v,vz:cos(a)*v,r:DR[typ][0],t:4.5,od:e,f:R()*6,st:0,...o};C.G.kul.push(k);return k};
 const rozpad=(k,n,typ,v,o={})=>{for(let i=0;i<n;i++)nova(typ,{x:k.x-sin(i/n*6.283)*.5,z:k.z-cos(i/n*6.283)*.5,s:.1},i/n*6.283+k.f,v,{od:k.od,t:2.6,...o})};
-function krok(dw){const G=C.G,h=G.h,S=C.S,ry=1+.008*min(16,G.vi)+(G.up.kyvadlo?.2:0);dw*=ry;for(const k of G.kul){k.t-=dw;k.st+=dw;const v=hypot(k.vx,k.vz)||.01;
+function krok(dw){const G=C.G,h=G.h,S=C.S,ry=(G.mn.ry-1)*.5+1+.008*min(16,G.vi)+(G.up.kyvadlo?.2:0);dw*=ry;for(const k of G.kul){k.t-=dw;k.st+=dw;const v=hypot(k.vx,k.vz)||.01;
   if(k.typ=='kost'&&k.w){const a=atan2(k.vx,k.vz)+k.w*dw;k.vx=sin(a)*v;k.vz=cos(a)*v}
   else if(k.typ=='jehla'&&k.cek>0){k.cek-=dw;k.vx*=exp(-6*dw);k.vz*=exp(-6*dw);if(k.cek>.12)k.a=atan2(h.x-k.x,h.z-k.z);if(k.cek<=0){k.vx=sin(k.a)*k.v2;k.vz=cos(k.a)*k.v2;ruch('jehla')}}
   else if(k.typ=='vlnovka'){const a=k.a0??(k.a0=atan2(k.vx,k.vz)),q=cos(k.st*3.6+(k.fz||0))*(k.am||5)*.72;k.x+=cos(a)*q*dw;k.z-=sin(a)*q*dw}
   else if(k.typ=='bublina'){k.vx*=exp(-.7*dw);k.vz*=exp(-.7*dw);if(k.t<=0){rozpad(k,6,'kapka',8.5);ruch('flas2');C.kour(k.x,1,k.z,5,.6,['#c04848','#6a1018'],4)}}
-  else if(k.typ=='oko'){const a=atan2(k.vx,k.vz),b=a+cl(uh(atan2(h.x-k.x,h.z-k.z)-a),-1.2*dw,1.2*dw);k.vx=sin(b)*v;k.vz=cos(b)*v}
+  else if(k.typ=='oko'||k.typ=='ptak'){const q=k.typ=='ptak'?2.1:1.2,a=atan2(k.vx,k.vz),b=a+cl(uh(atan2(h.x-k.x,h.z-k.z)-a),-q*dw,q*dw);k.vx=sin(b)*v;k.vz=cos(b)*v}
   else if(k.typ=='plamen'){k.r=.42*(1+k.st*.8);k.vx*=exp(-1.2*dw);k.vz*=exp(-1.2*dw)}
   if(k.vr!=null){k.vr-=dw;if(k.vr<0||S.pev(k.x+k.vx*.03,k.z+k.vz*.03))k.zp=1;if(k.zp){const e=k.od;if(!e||e.dead){k.t=0;continue}const a=atan2(e.x-k.x,e.z-k.z),w=k.sekera?15:12;k.vx+=(sin(a)*w-k.vx)*min(1,dw*7);k.vz+=(cos(a)*w-k.vz)*min(1,dw*7);if(D(k,e)<1.1){k.t=0;if(k.sekera||k.typ=='lebka')e.bezZ=0}}}
   const px=k.x,pz=k.z;k.x+=k.vx*dw;k.z+=k.vz*dw;C.pasti.cizi(k);if(k.t<=0)continue;
@@ -40,5 +42,6 @@ function kresli(sv,spr,na){const G=C.G,t=C.cas0,F=C.F,S=C.S;for(const k of G.kul
   else if(k.typ=='plamen')C.ohen(k.x,.9,k.z,k.r*1.8,sin(t*20+k.f)*.3,t*14+k.f|0,'#ff6a1a',min(1,k.t*3));
   else if(k.typ=='lebka'){C.P.lebka.telo.dej(k.x,1.2,k.z,1.1,t*15,a,0);C.X.kruh.dej(k.x,.06,k.z,.8,1,.8,0,0,0,'#ffb222',.9)}
   else if(k.typ=='sekac')F.sekac.dej(k.x,1.1,k.z,1.4,0,t*24,0);else if(k.typ=='sekera')F.sekera.dej(k.x,1.3,k.z,1.3,0,t*20,0);else if(k.typ=='sip')F.sip.dej(k.x,1.2,k.z,1.3,0,a,0);
+  if(k.typ=='ptak'){const y=1.35+.12*sin(t*9+k.f),u=sin(t*34+k.f)*.8;M.ptak.dej(k.x,y,k.z,1.3*ma,0,a,0);M.ptakK.dej(k.x,y+.05,k.z,1.3*ma,0,a,u);M.ptakK.dej(k.x,y+.05,k.z,1.3*ma,0,a+PI,u)}else if(k.typ=='srdce')M.srdce.dej(k.x,.9,k.z,1.25*ma,0,a+t*7,0);
   if(zl&&k.typ!='mince'){const q=k.r*(k.typ=='sekac'||k.typ=='sekera'?1.9:2.1)+sin(t*18)*.04;C.X.kruh.dej(k.x,.06,k.z,q,1,q,0,0,0,'#ffb222',.85)}}for(const k in M)M[k]?.konec()}
 return{nova,rozpad,krok,kresli,DR,M}}

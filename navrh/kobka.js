@@ -5,6 +5,8 @@ const rn=()=>Math.random(),ri=(a,b)=>a+(rn()*(b-a+1)|0),los=a=>a[rn()*a.length|0
 const BX=5,BY=4,BW=18,BH=16,SM=[[1,0],[-1,0],[0,1],[0,-1]];
 // rozměry v dlaždicích podle druhu místnosti: [šířka od, do, výška od, do]
 const ROZ={start:[10,11,8,9],boj:[12,14,10,11],straz:[13,14,10,11],ukol:[13,14,10,11],poklad:[7,8,6,7],kram:[9,10,7,8],udalost:[8,9,7,8],oltar:[7,8,7,8],studna:[7,8,7,8],tajna:[6,7,5,6],boss:[25,27,11,11]};
+// pole na konci: jedna cesta nahoru a jeden hrob
+function pole(){const s={id:0,bx:2,by:2,sir:1,typ:'start',dv:[],dal:0},b={id:1,bx:2,by:1,sir:2,typ:'boss',dv:[],dal:1},h={id:0,a:s,b,ax:2,ay:2,bx:2,by:1};s.dv.push(h);b.dv.push(h);return{M:[s,b],H:[h]}}
 export const BOJ=['boj','straz','ukol','boss'];
 // rozvržení: roste ze startu, boss je daleko, slepé konce dostanou zvláštní místnosti
 function osnova(n){
@@ -35,12 +37,12 @@ function osnova(n){
   if(taj.length){const[m,ax,ay,bx,by]=los(taj),t=pridej(bx,by);t.typ='tajna';spoj(m,t,ax,ay,bx,by).tajna=1}
   for(const m of M)m.dal=d.get(m)??9;return{M,H}}
  return null}
-export function kobka(S,MW,MH,patro){
- const t=S.t.fill(0),tem=S.tem.fill(0),rm=S.rm.fill(-1),P=patro%3,TT=TEMATA[P],i=(x,y)=>y*MW+x;S.pilire=new Set;S.opory=new Set;S.schranky=new Set;S.ob_t=[];S.port=null;S.m=[{id:0,x0:0,y0:0,x1:MW-1,y1:MH-1,typ:'boj'}];
- let O=null;while(!O)O=osnova(10+Math.min(2,patro));const{M,H}=O;let tm=mich([0,1,2,3]);
+export function kobka(S,MW,MH,patro,kde){
+ const t=S.t.fill(0),tem=S.tem.fill(0),rm=S.rm.fill(-1),P=kde,TT=TEMATA[P],i=(x,y)=>y*MW+x;S.pilire=new Set;S.opory=new Set;S.schranky=new Set;S.ob_t=[];S.port=null;S.m=[{id:0,x0:0,y0:0,x1:MW-1,y1:MH-1,typ:'boj'}];
+ let O=kde==6?pole():null;while(!O)O=osnova(10+Math.min(2,patro));const{M,H}=O;let tm=mich([0,1,2,3]);
  for(const m of M){
   const[a,b,c,d]=ROZ[m.typ],w=m.sir>1&&m.typ!='boss'?ri(24,29):ri(a,b),h=m.sir>1&&m.typ!='boss'?11:ri(c,d),X=1+BW*m.bx+(BW*m.sir-w)/2,Y=1+BH*m.by+(BH-h)/2,vx=Math.max(0,(BW*m.sir-w)/2-2),vy=Math.max(0,(BH-h)/2-2);
-  m.x0=Math.round(X+(rn()-.5)*2*Math.min(1.4,vx));m.y0=Math.round(Y+(rn()-.5)*2*Math.min(1.2,vy))+(h>9?1:0);m.x1=m.x0+w-1;m.y1=m.y0+h-1;m.w=w;m.h=h;if(!tm.length)tm=mich([0,1,2,3]);m.tem=tm.pop();
+  m.x0=Math.round(X+(rn()-.5)*2*Math.min(1.4,vx));m.y0=Math.round(Y+(rn()-.5)*2*Math.min(1.2,vy))+(h>9?1:0);m.x1=m.x0+w-1;m.y1=m.y0+h-1;m.w=w;m.h=h;if(!tm.length)tm=mich([0,1,2,3]);m.tem=kde==6?1:tm.pop();
   m.x=(m.x0+w/2)*TS;m.z=(m.y0+h/2)*TS;
   // tvar: obdélník, zkosené rohy, výklenky, nebo hrubý ovál u jeskyní
   const T=TT[m.tem],tv=T.vz=='skala'?3:m.typ=='boss'?1:ri(0,2),c0=tv==1?2:tv==2?1:0;

@@ -1,4 +1,4 @@
-import{pozaKopani,pozaOci,naLzici}from'./kopani.js';import{vyska}from'./podzemi.js';import{NPOZY}from'./pozy.js';
+import{pozaKopani,pozaOci,naLzici}from'./kopani.js';import{vyska}from'./podzemi.js';import{FPOZY,FZVL,trojnozka}from'./farnici.js';import{NPOZY}from'./pozy.js';
 // Pohyb: jak se která postava drží, chodí, napřahuje, bije, schytává rány, vylézá z hrobu a padá. Nic zde nemění pravidla.
 // Každý druh má funkci v POZY, která podle stavu e.st vrátí cílovou pózu. K té se kostra dopruží (kostra.js).
 import{kost,matice,T}from'./jadro.js';import{P}from'./postavy.js';import{MIRY,NK,an,pruz,chuze,postava,ik,trhni,padTelo,korenPadu,lezPoza,cl,hl,mix}from'./kostra.js';
@@ -23,9 +23,9 @@ rakvar(e,q,A){const t=A.t;if(e.st=='saje')return{krok:.2,tv:180,st:[.0,.08,.5,-.
  if(q.odd||q.om)return{tv:55,tl:9,krok:.5,st:[.22,-.25,.42,.35],po:{pan:[0,-.12,0],n:[.22],t:[.38+.05*sin(t*5),.15,.05],l:[-.8,-.1,.3,-.5],p:[-.2,0,-.35,-.4],h:[.25]}};
  return{st:[.06,.0,.4,-.04],po:{pan:[0,-.06,0],n:[.1],t:[.12,.12,0],l:[-1.15,-.2,.2,-.85],p:[-.3,-.55,-.42,-1.0,-1.0],h:[-.05,.08*sin(t*.7),0]}}},
 hrac(e,q,A){const t=A.t,r=q.nap?14:6;return{krok:0,po:{pan:[0,-.42,0],n:[.12],t:[.18+.08*sin(t*r*.5),.15*sin(t*r*.35),0],p:[-1.0+.2*sin(t*r),.15*sin(t*r*.6),-.1,-.55],l:[-1.0+.2*sin(t*r+2),.15*sin(t*r*.5+1),.1,-.55],h:[.1+.2*sin(t*r*.5),0,.1*sin(t*r*.3)],np:[0,.08,.2],nl:[0,.08,.2],c:q.nap?.6:.1}}}};
-Object.assign(POZY,NPOZY);
+Object.assign(POZY,NPOZY,FPOZY);
 const omracen=(A,o)=>{const t=A.t;return{...o,krok:.4,tv:45,tl:8,po:{...o.po,pan:[.03*sin(t*4),-.12,0],n:[.12,0,.06*sin(t*4)],t:[.3+.1*sin(t*3.1),.12*sin(t*2.3),.14*sin(t*4)],h:[.35,.35*sin(t*3.3),.35*sin(t*4)],p:[-.05+.1*sin(t*3),0,-.18,-.2],l:[-.05+.1*sin(t*3+1),0,.18,-.2],c:.35,...(o.zb?{z:[-.05,-.05,.22,-.35,.5,0]}:{})}}};
-const LID=new Set(['kostra','strel','doktor','reznik','vdova','kat','mnich','zvonik','rakvar']),RK=k=>k=='brez'?'reznik':k=='bvdo'?'vdova':k;
+const LID=new Set(['kostra','strel','doktor','reznik','vdova','kat','mnich','zvonik','rakvar','rybar','plavec','solna','havir','topic','odlitek','potap','zenich','nevesta','mernik']),RK=k=>k=='brez'?'reznik':k=='bvdo'?'vdova':k=='loutk'||k=='loutl'?'ruka':k;
 const q0={};
 // ---------- zvířata a zvláštní tvary ----------
 // čtyřnohý běh: R rozměry, fz fáze nohou [LP, PP, LZ, PZ]
@@ -51,7 +51,7 @@ const kresPlaz=(e,q,A,k,dt,put,mrt)=>{const t=A.t,s=seed(e),R0=MIRY.drobek;let p
  else if(q.nap){const n=E(q.nap*1.5);kr=.2;po={pan:[0,-.12*n+.01*sin(t*60)*q.nap,-.14*n],n:[-.16*n],h:[-.5*n,0,0],c:.9*n}}else if(q.ut||e.st=='drz'){const u=e.st=='drz',w=u?.05*sin(t*26+s):0;kr=0;tv=650;tl=32;po={pan:[0,.1,0],n:[u?-1.0:-.3],h:[u?.45+w*3:-.35,w*2,0],c:u?.5+w*8:1.05};leg=[[.05,.5,.42],[-.05,.45,.4],[.12,.12,-.3],[-.12,.1,-.32]]}
  else if(q.odd||q.om){tv=60;tl=9;po={pan:[0,-.14,0],h:[.45,.3*sin(t*6),0],c:.5}}else po={h:[-.22+.05*sin(t*5+s),.25*sin(t*2.1+s),.3*sin(t*1.7+s)],c:.2+.25*max(0,sin(t*8+s))};
  pruz(A,po,dt,tv,tl);const x=A.x,j=ctyrnoh(P.drobek,R0,A,k,{krok:kr},put,leg),h=kost(j.h,0,.07,.27,x[9]-x[3]-x[6]*.5,x[10],x[11]);put('hlava',h);put('cel',kost(h,0,-.015,.02,x[34],0,0))};
-const ZVL={drobek:kresPlaz,pes:kresPes,krysa:kresKrysa,netopyr:kresNetopyr,lebka:kresLebka,plivac:kresPlivac,mimik:kresMimik,duch:kresDuch,pavouk:kresPavouk,nafouk:kresNafouk,lihen:kresLihen};
+const ZVL={drobek:kresPlaz,pes:kresPes,krysa:kresKrysa,netopyr:kresNetopyr,lebka:kresLebka,plivac:kresPlivac,mimik:kresMimik,duch:kresDuch,pavouk:kresPavouk,nafouk:kresNafouk,lihen:kresLihen,...FZVL};
 // ---------- kreslení živého nepřítele ----------
 const stavQ=e=>({nap:e.st=='nap'?max(.001,1-max(0,e.t)/e.nt):0,ut:e.st=='utok',odd:e.st=='odd',om:e.st=='omr'});
 export function kresliNepr(e,dt,bl,sb,G){const A=an(e),k0=RK(e.k),s=e.s*ZV;dt=min(.05,dt);if(e.zm>0)dt=0;else if(e.mr>0)dt*=1-min(.6,e.mr*.5);
@@ -74,10 +74,10 @@ export function kresliNepr(e,dt,bl,sb,G){const A=an(e),k0=RK(e.k),s=e.s*ZV;dt=mi
    if(m){p.p=[-1.6-.28*sin(t*6+u),0,-.52,-.43];p.l=[-.84,.18,.4,-.23]}
   }
   if(q.om)o=omracen(A,o);let y=(o.y||0)*s+(e.y||0);if(sn<1&&k0!='vdova'){const l=lezPoza(sn,A.t+seed(e));o={...o,po:{...o.po,...l.po},krok:.2,tv:220,tl:18,zb:0};if(o.zb===0)delete o.zb;y=l.y*s*(k0=='drobek'?.62:1)-(e.jam?.38:0)}else if(sn<1)y=-1.4*(1-E(sn));
-  const j=postava(S,MIRY[k0],A,{...o,x:e.x,y,z:e.z,a:e.a+(o.oto||0),s},dt,pu);if(k0=='rakvar'){const c=o.st||[.06,0,.4,0],z=A.sti||(A.sti=[...c]);for(let i=0;i<4;i++)z[i]+=(c[i]-z[i])*(1-exp(-dt*(q.ut?30:10)));pu('stit',kost(j.tr,z[0],z[1],z[2],z[3]-A.x[6]*.7,.08,0))}return j}
+  const j=postava(S,MIRY[k0],A,{...o,x:e.x,y,z:e.z,a:e.a+(o.oto||0),s},dt,pu);if(k0=='mernik')trojnozka(e,A,j.k,j.pan,dt,pu,s);if(k0=='rakvar'){const c=o.st||[.06,0,.4,0],z=A.sti||(A.sti=[...c]);for(let i=0;i<4;i++)z[i]+=(c[i]-z[i])*(1-exp(-dt*(q.ut?30:10)));pu('stit',kost(j.tr,z[0],z[1],z[2],z[3]-A.x[6]*.7,.08,0))}return j}
  if(e.k=='jezdec'){const y=sn<1?-2.3*(1-E(sn)):0;chuze(A,e.x,e.z,e.a,s,dt,MIRY.kun);const k=kost(null,e.x,y,e.z,0,e.a,0,s),j=kresKun(e,q,A,k,dt,put(P.kun));const B=A.jz||(A.jz=an({}));B.t+=dt;const w=A.w*sin(A.f*6.28+1)*.05,r=kost(k,0,.47+w+A.x[1],-.06+A.x[2],A.x[3]*.7,0,0),o=POZY.jezd(e,q,B);B.vyst=A.vyst;const pj=put(P.jezd),jz=postava(P.jezd,MIRY.jezd,B,{...o,k:r,s:1},dt,pj);if(!(e.bezL>G?.t)){const m=kost(k,0,0,0,.15*sin(A.t*3),0,.1*sin(A.t*2.3)),H=jz.hL.elements;for(let i=12;i<15;i++)m.elements[i]=H[i];pj('lamp',m)}return j}
  if(e.k=='varhanik'){const y=sn<1?-3*(1-E(sn)):0;A.t+=dt;const k=kost(null,e.x,y,e.z,0,0,sin(A.t*34)*.008*q.nap,s);P.varhan.telo.m4(k,...bl);sb&&sb.push([P.varhan.telo,k,'telo']);const B=A.jz||(A.jz=an({}));B.t+=dt;postava(P.hrac,MIRY.hrac,B,{...POZY.hrac(e,q,B),k:kost(k,0,.0,1.0,0,PI,0),s:1},dt,put(P.hrac));return}
- const f=ZVL[e.k];if(!f)return;const R0=MIRY[e.k]||{L:.7};const px=A.px,pz=A.pz;chuze(A,e.x,e.z,e.a,s,dt,{L:R0.L||.7});if(dt>0){const z=1-exp(-dt*14);A.wvx=(A.wvx||0)+((px==null?0:(e.x-px)/dt)-(A.wvx||0))*z;A.wvz=(A.wvz||0)+((pz==null?0:(e.z-pz)/dt)-(A.wvz||0))*z}A.wvx=A.wvx||0;A.wvz=A.wvz||0;let y=e.y||0;if(sn<1)y=e.k=='netopyr'?y+3.4*(1-E(sn)):e.k=='lebka'?y-1.4*(1-E(sn)):-(e.k=='krysa'?.5:1.6)*(1-E(sn));f(e,q,A,kost(null,e.x,y,e.z,sn<1&&e.k!='netopyr'?-.5*(1-sn):0,e.a,0,s),dt,put(P[e.k]))}
+ const f=ZVL[e.k];if(!f)return;const R0=MIRY[e.k]||{L:.7};const px=A.px,pz=A.pz;chuze(A,e.x,e.z,e.a,s,dt,{L:R0.L||.7});if(dt>0){const z=1-exp(-dt*14);A.wvx=(A.wvx||0)+((px==null?0:(e.x-px)/dt)-(A.wvx||0))*z;A.wvz=(A.wvz||0)+((pz==null?0:(e.z-pz)/dt)-(A.wvz||0))*z}A.wvx=A.wvx||0;A.wvz=A.wvz||0;let y=e.y||0;if(sn<1)y=e.k=='netopyr'?y+3.4*(1-E(sn)):e.k=='lebka'?y-1.4*(1-E(sn)):-(e.k=='krysa'?.5:1.6)*(1-E(sn));f(e,q,A,kost(null,e.x,y,e.z,sn<1&&e.k!='netopyr'?-.5*(1-sn):0,e.a,0,s),dt,put(P[k0]))}
 // ---------- smrt ----------
 // kostlivci se rozsypou na kosti (G.kosti), ostatní tělo padá, leží a po chvíli se propadne do země
 const TELO=new Set(['doktor','reznik','mnich','kat','zvonik','rakvar','strel','kostra','drobek','vdova','brez','bvdo','pes','krysa','netopyr','pavouk','plivac']);

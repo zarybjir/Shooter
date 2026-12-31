@@ -24,7 +24,8 @@ ruce:{n:'Hungry ground',p:'Hands reach out sooner when you stand still. Half aga
 sklo:{n:'Thin veil',p:'Everyone deals 40% more damage.',m:{dm:1.4,sil:1.4}},
 mraz:{n:'Deep frost',p:'Enemies are 15% slower. Dodges return half as fast.',m:{v:.85,usk:.5}},
 hody:{n:'Funeral feast',p:'Enemies have 25% more health and drop far more hearts.',m:{hp:1.25,srd:4}}};
-const NAS=['hp','dm','v','n','mince','xp','lec','zar','sil','boss','kouz','usk','srd'],SOU=['straz','sn'];
+import{SVICE}from'./svice.js';
+const NAS=['hp','dm','v','n','mince','xp','lec','zar','sil','boss','kouz','usk','srd','klid','cena','ry'],SOU=['straz','sn','vyb'];
 // výsledné násobky pro běžící souboj
-export function slozMn(G){const o={};for(const k of NAS)o[k]=1;for(const k of SOU)o[k]=0;const dej=m=>{for(const k in m)if(NAS.includes(k))o[k]*=m[k];else if(SOU.includes(k))o[k]+=m[k];else o[k]=k=='bras'?Math.min(o[k]||9,m[k]):m[k]};for(const k of G.znam||[])if(ZNAM[k])dej(ZNAM[k][3]);if(G.zmena&&ZMENY[G.zmena])dej(ZMENY[G.zmena].m);return G.mn=o}
+export function slozMn(G){const o={};for(const k of NAS)o[k]=1;for(const k of SOU)o[k]=0;const dej=m=>{for(const k in m)if(NAS.includes(k))o[k]*=m[k];else if(SOU.includes(k))o[k]+=m[k];else o[k]=k=='bras'?Math.min(o[k]||9,m[k]):m[k]};for(let i=0;i<(G.svic||0);i++)dej(SVICE[i][1]);for(const k of G.znam||[])if(ZNAM[k])dej(ZNAM[k][3]);if(G.zmena&&ZMENY[G.zmena])dej(ZMENY[G.zmena].m);return G.mn=o}
 export const vahaZ=l=>l.reduce((s,k)=>s+(ZNAM[k]?.[2]||0),0);
