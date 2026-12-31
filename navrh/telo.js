@@ -74,6 +74,10 @@ uniform sampler2DArray uTe;uniform vec4 uTi,uBp[2];uniform vec3 uBc[2];uniform f
   }
   if(met<.1)ro=max(ro,.46);
   vec3 ns=normalize(vN);if(vl)ns=n;float s=stin(vW,ns)*mix(.55,1.,ao);vec3 kc=li(uKeyC)*vec3(.89,1.35,1.9)*s*mesic(vW);
+  #ifdef NOVY_KABAT
+  // světlo zezadu by na látce dalo zrcadlový odlesk a rukáv přepálilo do bíla
+  kc*=mix(.08,1.,smoothstep(-.75,.15,dot(v,uKey)));
+  #endif
   vec3 o=okoli(al,met,ro,n,v)*ao*1.15+brdf(al,met,ro,n,v,uKey,kc)+lampy(al,met,ro,vW,n,v,.45)*mix(.35,1.,ao);
   for(int i=0;i<2;i++)if(uBp[i].w>0.){vec3 d=uBp[i].xyz-vW;float l=length(d);o+=brdf(al,met,ro,n,v,d/l,li(uBc[i])*mix(.3,1.,ao)/(1.+l*l/(uBp[i].w*uBp[i].w)));if(m==2)o+=al*li(uBc[i])*vec3(.3,.1,.055)*max(0.,dot(n,d/l)+.35)*.35/(1.+l*l/(uBp[i].w*uBp[i].w));}
   float nv=1.-max(dot(n,v),0.);
@@ -88,7 +92,7 @@ uniform sampler2DArray uTe;uniform vec4 uTi,uBp[2];uniform vec3 uBc[2];uniform f
   if(vl)o+=al*vec3(.132,.157,.194)*ao;
   if(vl){vec3 t=normalize(vN),L=normalize(uKey+v);float q=dot(t,L);o+=(al*.6+.02)*pow(sqrt(max(0.,1.-q*q)),38.)*kc*.7*ao;}
   if(met>.1){vec3 od=reflect(-v,n);o+=met*(.035+al)*vec3(.33,.42,.55)*(.09+smoothstep(.1,.6,od.y)*.8+1.4*pow(max(0.,dot(od,uKey)),14.))*ao;}
-  o+=li(uRimC)*pow(nv,2.6)*max(dot(n,normalize(vec3(.55,.6,-.78))),0.)*(m==10?.44:1.7)*ao*(met>.1?1.:.7);
+  o+=li(uRimC)*pow(nv,2.6)*max(dot(n,normalize(vec3(.55,.6,-.78))),0.)*(m==10?.17:1.7)*ao*(met>.1?1.:.7);
   o=mix(o,li(vC)*(1.6+vM.y*2.6),vM.y);if(uTi.a>0.){vec3 t=li(uTi.rgb);o=mix(o,t*(.3+.5*nv),uTi.a*.45)+t*pow(nv,2.2)*uTi.a*2.6;}
   #ifdef OBR
   // Žár pod popraskaným povrchem. Barva útoku má přednost.

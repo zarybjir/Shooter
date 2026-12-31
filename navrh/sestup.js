@@ -1,6 +1,6 @@
 import{povys}from'./obri.js';
 // Sestup kobkou: vstup do místností, mříže, souboje v nich, odměny, klíče, tajné místnosti a cesta dolů. Rozvržení patra dělá kobka.js.
-import{mira,sin,cos,atan2,hypot,PI,min,max,R,floor,round,los,D,mich,vaha}from'./pomoc.js';import{ruch,zvuk}from'./zvuk.js';import{E}from'./nepratele.js';import{VLNY}from'./vlny.js';import{BOJ}from'./kobka.js';import{ODM}from'./posily.js';import{ZMENY,slozMn}from'./zmeny.js';import{UKOL}from'./ukoly.js';import{SINE}from'./sine.js';import{kap,maKus,dalsiStrana,poleOtevreno}from'./skutky.js';import{BOSSI,kusy}from'./farnost.js';import{dalsiUd,UD}from'./udalosti.js';import{PATRA,KUSY,OSOBY,ZVONI,osoba}from'./farnost.js';
+import{TEMPO,mira,sin,cos,atan2,hypot,PI,min,max,R,floor,round,los,D,mich,vaha}from'./pomoc.js';import{ruch,zvuk}from'./zvuk.js';import{E}from'./nepratele.js';import{VLNY}from'./vlny.js';import{BOJ}from'./kobka.js';import{ODM}from'./posily.js';import{ZMENY,slozMn}from'./zmeny.js';import{UKOL}from'./ukoly.js';import{SINE}from'./sine.js';import{kap,maKus,dalsiStrana,poleOtevreno}from'./skutky.js';import{BOSSI,kusy}from'./farnost.js';import{dalsiUd,UD}from'./udalosti.js';import{PATRA,KUSY,OSOBY,ZVONI,osoba}from'./farnost.js';
 const TS=2,PECETI=3;
 export const JMENA={start:'Entrance',poklad:'Treasury',kram:'Peddler',udalost:'Encounter',oltar:'Blood altar',studna:'Well',tajna:'Hidden chamber',boss:'The last room',straz:'Guardian',ukol:'Trial',boj:'Hall'};
 export function sestup(C){
@@ -40,7 +40,7 @@ function vstup(m){const G=C.G,h=G.h,S=C.S;G.m=m;if(m.stav=='boj')return;if(!m.vi
 function zacniBoj(m){const G=C.G,S=C.S,h=G.h;m.stav='boj';G.mb=m;for(const g of S.brany)if(g.m==m){g.zav=1;zav(g,1)}S.pole(h.x,h.z,1);ruch('mriz');C.otres(.4);
  G.zmena=G.pristi||m.zm||null;G.pristi=null;const mn=slozMn(G),vi=G.vi,boss=m.typ=='boss';G.V={n:m.n,boss,h:m.tm.h,tt:m.tm.t,t:0,ko:0,d:30};G.boj={zas:0};G.stav='hra';G.konV=0;zvuk.klid=false;zvuk.hraje=true;zvuk.tempo=1+min(.14,vi*.008);
  for(const w of h.zbr){w.nab=w.s.nab;w.pre=0}C.vy.vrat(999);h.inv=max(h.inv,.7);G.body=G.body.filter(b=>b.m!=m||b.typ!='odmena');
- const sir=m.sir>1?1.8:1.4;m.b={H:boss?1e9:(27+11*vi+.1*vi*vi)*mn.n*sir*G.ob.n,T:boss?0:(5+3.7*vi)*sir*G.ob.n,cap:min(62,round((20+2.7*vi)*mn.n*G.ob.n)),t:.5,kolo:0,hot:0};
+ const sir=m.sir>1?1.8:1.4;m.b={H:boss?1e9:(27+11*vi+.1*vi*vi)*mn.n*sir*G.ob.n,T:boss?0:(5+3.7*vi)*sir*G.ob.n,cap:min(42,round(TEMPO.strop*(20+2.7*vi)*mn.n*G.ob.n)),t:.5,kolo:0,hot:0};
  if(boss){const q=misto(m,9);G.boss=povys(C.vyvolej(G.bossK,q[0],q[1],1.4),m);if(mn.zur)G.boss.hp=G.boss.max*.499;m.b.cap=round(m.b.cap*.34);ruch('boss');zvuk.tempo=1.08;C.ui.boss(G,...OSOBY[G.bossK]);G.ukol=null}
  else{const typ=m.uk||'vycisti';C.uk.zacni(typ,{misto:(od,o)=>misto(m,od,o||h),t:m.tm.t},{d:typ=='obrad'?13+min(6,vi*.4):typ=='preziti'?22+min(14,vi):0});C.ui.nadpis(m.si?SINE[m.si].n:m.n);if(m.si&&!(G.siV||(G.siV={}))[m.si]){G.siV[m.si]=1;G.casy.push({t:1.4,f:()=>C.ui.vzal(SINE[m.si].p)})}if(m.typ=='straz'||mn.straz)for(let i=0;i<(m.typ=='straz'?1:0)+mn.straz*(m.typ=='straz'||G.zmena=='lov'?1:0);i++)strazce(m)}
  if(G.zmena)C.ui.vzal(ZMENY[G.zmena].n+': '+ZMENY[G.zmena].p,true);else if(m.uk)C.ui.vzal(UKOL[m.uk][0],true);C.Q.boj();C.ui.hud(G)}

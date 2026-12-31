@@ -132,7 +132,8 @@ ${st?'':` }else if(znak==9){// pleť: hladká, jen jemné skvrny, bez rýh kůž
  }
  // Vrstva sazí a rzi drží na povrchu při chůzi i otočení.
  if(vA.y<.01&&znak!=3&&m!=7&&m!=11){
-  float duk=texture2D(uDet,u*vec2(.91,.25)+d.xy*.06).r;
+  // jedno čtení textury na bod, druhé stálo na Legionu znatelný čas
+  float duk=texture2D(uDet,u*vec2(1.12,.16)+d.xy*.04).r;
   float jama=smoothstep(.35,.68,duk*.64+(1.-d.z)*.36);
   if(m==2){
    float rez=smoothstep(.44,.8,jama)*smoothstep(.24,.57,d.w);
@@ -140,7 +141,7 @@ ${st?'':` }else if(znak==9){// pleť: hladká, jen jemné skvrny, bez rýh kůž
    al=mix(al,al*vec3(.69,.24,.085)+vec3(.038,.009,.002),rez*.83);
   }
   ${st?`if(m==0||m==8||m==4||m==9){
-   float struzky=texture2D(uDet,u*vec2(1.34,.09)+d.xy*.018).r;
+   float struzky=duk;
    float umouneni=smoothstep(.36,.78,struzky*.58+jama*.42);
    al*=1.08-.42*umouneni;
    al*=mix(vec3(1.),vec3(.77,.71,.62),jama*.48);
@@ -170,9 +171,9 @@ ${st?'':` }else if(znak==9){// pleť: hladká, jen jemné skvrny, bez rýh kůž
 // postavy zapisují do průhlednosti .5, závěr obrazu je podle toho ladí jinak než prostředí
 export const mTvar=new T.ShaderMaterial({uniforms:U,vertexShader:Mv,fragmentShader:Mf(0),side:T.DoubleSide}),mPostava=new T.ShaderMaterial({uniforms:U,vertexShader:Mv,fragmentShader:Mf(0).replace('vec4(dalka(o,vW),1.)','vec4(dalka(o,vW),.5)'),side:T.DoubleSide}),mStavba=new T.ShaderMaterial({uniforms:U,vertexShader:Mv,fragmentShader:Mf(1),side:T.DoubleSide}),
 // horní patro zdí: tak vysoko žádný stín nesahá, jeho počítání se vynechá
-mVrch=new T.ShaderMaterial({uniforms:U,vertexShader:Mv,fragmentShader:Mf(1).replace('float s=stin(vW,normalize(vN));','float s=.85;').replace('lampy(al,met,ro,vW,','lampy(al,met,ro,vW*vec3(1.,.62,1.),'),side:T.DoubleSide}),
+mVrch=new T.ShaderMaterial({uniforms:U,vertexShader:Mv,fragmentShader:Mf(1).replace('if(vA.y<.01&&znak!=3&&m!=7&&m!=11){','if(false){').replace('float s=stin(vW,normalize(vN));','float s=.85;').replace('lampy(al,met,ro,vW,','lampy(al,met,ro,vW*vec3(1.,.62,1.),'),side:T.DoubleSide}),
 // strop: světlo lamp na něj dosáhne, měsíc ne
-mStrop=new T.ShaderMaterial({uniforms:U,vertexShader:Mv,fragmentShader:Mf(1).replace('float s=stin(vW,normalize(vN));','float s=0.;').replace('lampy(al,met,ro,vW,','lampy(al,met,ro,vec3(vW.x,2.3,vW.z),'),side:T.DoubleSide}),
+mStrop=new T.ShaderMaterial({uniforms:U,vertexShader:Mv,fragmentShader:Mf(1).replace('if(vA.y<.01&&znak!=3&&m!=7&&m!=11){','if(false){').replace('float s=stin(vW,normalize(vN));','float s=0.;').replace('lampy(al,met,ro,vW,','lampy(al,met,ro,vec3(vW.x,2.3,vW.z),'),side:T.DoubleSide}),
  mHloubka=new T.ShaderMaterial({vertexShader:'void main(){gl_Position=projectionMatrix*viewMatrix*instanceMatrix*vec4(position,1.);}',fragmentShader:'void main(){gl_FragColor=vec4(1.);}',side:T.DoubleSide,colorWrite:false});
 // Hlína: jeden průmět zrnité textury podle sklonu plochy, žádné další výpočty na bod. Barva vrcholu tónuje, ae = vlhkost, kámen, zastínění.
 export const mHlina=new T.ShaderMaterial({uniforms:U,vertexShader:`attribute vec4 ae,iT,color;varying vec3 vN,vW,vC,vP,vL;varying vec4 vA;void main(){vec4 w=modelMatrix*instanceMatrix*vec4(position,1.);vN=mat3(instanceMatrix)*normal;vL=normal;vP=position*length(instanceMatrix[0].xyz);vW=w.xyz;vC=color.rgb;vA=ae;gl_Position=projectionMatrix*viewMatrix*w;}`,

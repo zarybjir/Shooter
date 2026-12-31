@@ -1,18 +1,19 @@
 import{hranice,soud}from'./obri.js';
 // Nepřátelé: každý má vlastní střely (kulky.js), rytmus a speciální útok. Zlaté útoky (zl) jde odrazit lopatou, červené jen uskočit.
-import{mira,abs,sin,cos,atan2,hypot,PI,min,max,R,exp,floor,cl,uh,los,D}from'./pomoc.js';import{ruch}from'./zvuk.js';import{EF2,DAL2,farniciAI}from'./farniciAI.js';
+import{TEMPO,mira,abs,sin,cos,atan2,hypot,PI,min,max,R,exp,floor,cl,uh,los,D}from'./pomoc.js';import{ruch}from'./zvuk.js';import{EF2,DAL2,farniciAI}from'./farniciAI.js';
 // hp výdrž v první vlně, r poloměr, v rychlost, c cena ve vlně, s velikost, u síla útoku, arm pancíř (podíl odečtený z každého zásahu), mala = horda
 export const E={drobek:{hp:6,r:.4,v:4.2,c:1,s:1.05,u:2,mala:1,n:'Crawler'},krysa:{hp:4,r:.38,v:6.3,c:.8,s:1.12,u:1.5,mala:1,n:'Rat'},netopyr:{hp:3.6,r:.4,v:5,c:.9,s:1.12,u:2,mala:1,n:'Bat'},nafouk:{hp:9,r:.55,v:2.5,c:1.7,s:1,u:4,mala:1,n:'Bloater'},
  kostra:{hp:13,r:.45,v:5,c:2.4,s:1.1,u:3,n:'Duelist'},strel:{hp:11,r:.45,v:3.5,c:3,s:1.1,u:3,n:'Huntsman'},pes:{hp:10,r:.5,v:6.8,c:2.4,s:1.2,u:3,n:'Hound'},lebka:{hp:3,r:.42,v:4.4,c:.9,s:1,u:3,n:'Burning skull'},doktor:{hp:22,r:.5,v:2.6,c:5,s:1.15,u:3,n:'Plague doctor'},vdova:{hp:26,r:.5,v:3.2,c:5.5,s:1.15,u:3,n:'Widow'},reznik:{hp:75,r:.8,v:3,c:9,s:1.5,arm:.18,u:5,n:'Butcher'},mnich:{hp:22,r:.5,v:3.2,c:5,s:1.15,u:3,n:'Penitent'},plivac:{hp:26,r:.65,v:0,c:4.5,s:1.1,u:3,n:'Spitter'},mimik:{hp:80,r:.7,v:4,c:8,s:1.2,u:4,n:'Mimic'},
  zvonik:{hp:23,r:.55,v:3,c:5,s:1.2,u:3,n:'Bell bearer'},duch:{hp:18,r:.5,v:4.4,c:4.5,s:1.15,u:4,n:'Wraith'},jezdec:{hp:64,r:.85,v:4.4,c:8.5,s:1.15,arm:.18,u:5,n:'Headless rider'},pavouk:{hp:26,r:.8,v:4,c:4.5,s:.95,u:3,n:'Spider'},varhanik:{hp:66,r:1.1,v:0,c:8,s:1.05,u:3,n:'Organist'},rakvar:{hp:58,r:.75,v:2.7,c:8,s:1.3,arm:.18,u:4,n:'Coffin bearer'},lihen:{hp:70,r:1.0,v:0,c:0,s:1,u:0,n:'Nest'},
  brez:{hp:490,r:1.2,v:3.6,s:2.2,boss:1,u:5,n:'Butcher',arm:.1},bvdo:{hp:600,r:1,v:3.5,s:1.95,boss:1,u:4,n:'Widow'},kat:{hp:760,r:1,v:4.3,s:1.95,boss:1,u:5,n:'Executioner',arm:.12},...EF2};
+for(const k in E)if(!E[k].boss)E[k].c*=TEMPO.cena;
 export const AFX={ohen:'#ff7a1a',led:'#7fd8ff',oko:'#ff3a6a',stit:'#ffb222'};
 // společné tempo: násobek předzvěstí, kolik těžších nepřátel smí útočit naráz, rozestup jejich útoků a kolik členů hordy smí kousat naráz (podle pořadí vlny)
-const ZP=1.45,NARAZ=(v,k)=>k?3+floor(v/3.2):3+floor(v/3.4),ROZ=(v,k)=>max(.24,(k?.62:.66)-.025*v),HORDA=(v,k)=>k?4+floor(v*.6):4+floor(v*.6);
+const ZP=TEMPO.predzvest,NARAZ=(v,k)=>k?3+floor(v/3.2):3+floor(v/3.4),ROZ=(v,k)=>max(.24,(k?.62:.66)-.025*v),HORDA=(v,k)=>k?4+floor(v*.6):4+floor(v*.6);
 const DAL=['strel','doktor','vdova','plivac','mnich','zvonik','varhanik',...DAL2];
 
 export function nepratele(C){let K=null;const kul=(...a)=>(K||(K=C.kul)).nova(...a);
-const nepr=(k,x,z,sn=.5,o={})=>{const q=E[k],G=C.G,hp=q.hp*mira(q.boss?'boss':'hp',G.vi)*(o.elit?3.2:1)*G.ob.hp*(q.boss?G.mn.boss:G.mn.hp)*(G.rez=='kobka'?1.12+.016*G.vi:1.06+.03*G.vi),e={k,x,z,r:q.r*(o.elit?1.2:1),hp,max:hp,u:q.u,mala:q.mala,arm:min(.4,(q.arm||0)*(1+G.patro*.35)),v:q.v*(.9+R()*.2)*(o.elit?1.12:1)*(1+G.vi*(q.mala?.015:q.boss?0:.008))*G.mn.v,s:q.s*(o.elit?1.28:1),boss:q.boss,sn,sn0:sn,st:'jde',t:.15+R()*.6,a:atan2(G.h.x-x,G.h.z-z),kx:0,kz:0,vx:0,vz:0,wx:0,wz:0,f:R()*9,bl:0,sm:R()<.5?-1:1,n:R()*3|0,run:0,y:0,vz_:0,...o};if(o.elit&&!e.afx)e.afx=los(Object.keys(AFX));if(k=='lebka')e.y=1.1;if(k=='netopyr')e.y=1.5;G.foes.push(e);return e};
+const nepr=(k,x,z,sn=.5,o={})=>{const q=E[k],G=C.G,hp=q.hp*(q.boss?1:TEMPO.hp)*mira(q.boss?'boss':'hp',G.vi)*(o.elit?3.2:1)*G.ob.hp*(q.boss?G.mn.boss:G.mn.hp)*(G.rez=='kobka'?1.12+.016*G.vi:1.06+.03*G.vi),e={k,x,z,r:q.r*(o.elit?1.2:1),hp,max:hp,u:q.u,mala:q.mala,arm:min(.4,(q.arm||0)*(1+G.patro*.35)),v:q.v*(q.boss?.92:TEMPO.nepr)*(.9+R()*.2)*(o.elit?1.12:1)*(1+G.vi*(q.mala?.015:q.boss?0:.008))*G.mn.v,s:q.s*(o.elit?1.28:1),boss:q.boss,sn,sn0:sn,st:'jde',t:.15+R()*.6,a:atan2(G.h.x-x,G.h.z-z),kx:0,kz:0,vx:0,vz:0,wx:0,wz:0,f:R()*9,bl:0,sm:R()<.5?-1:1,n:R()*3|0,run:0,y:0,vz_:0,...o};if(o.elit&&!e.afx)e.afx=los(Object.keys(AFX));if(k=='lebka')e.y=1.1;if(k=='netopyr')e.y=1.5;G.foes.push(e);return e};
 // volné místo v okolí hrdiny (nejblíž od, nejdál do)
 function misto(od=4.8,dod=12){const G=C.G,S=C.S;for(let i=0;i<50;i++){const a=R()*6.283,l=od+R()*(dod-od),x=G.h.x+sin(a)*l,z=G.h.z+cos(a)*l*.8;if(S.dl(x/2|0,z/2|0)==1&&(S.dosah(x,z))&&!S.blizko(x,z).some(o=>hypot(o.x-x,o.z-z)<o.r+.8))return[x,z]}return[G.h.x+2,G.h.z]}
 // ---------- společné kroky chování ----------

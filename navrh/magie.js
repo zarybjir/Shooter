@@ -17,7 +17,7 @@ export function magie(C,I,dt,mraz){
  if(G.sut.length&&G.sut[0].t>14)G.sut=G.sut.filter(o=>o.t<14);
  for(let i=0;i<3;i++)h.mg[i]=max(0,(h.mg[i]||0)-dt);
  if(!G.boj||G.boj.kon)return;
- kouzla(G).forEach((V,i)=>{const chci=i?I.mag2:I.mag;if(h.mg[V.b]>0||!(chci||C.dotyk||C.pad))return;
+ kouzla(G).forEach((V,i)=>{const chci=i?I.mag2:I.mag;if(h.mg[V.b]>0||!(chci||C.dotyk))return;
   if(G.mn.tich){if(chci)C.ui.vzal('Spells are silenced');return}
   if(sesli(C,V,chci,mraz,1)){h.mg[V.b]=max(3,(V.cd-(st(G,V.b*NV+7)?2:0)-(varianta(G,V.b)?.[1]=='ryc'?4:0))*G.mn.kouz);(h.mgM||(h.mgM=[]))[V.b]=h.mg[V.b]}})
 }

@@ -12,6 +12,7 @@
 - Kobka: `kobka.js` rozvržení patra (čistá funkce), `sestup.js` průběh místností, mříže, odměny, schodiště, `ukoly.js` úkoly místností a vln, `zmeny.js` ztížení a znamení, `udalosti.js` události, `mapa.js` kreslení mapy.
 - Síně: `sine.js` půdorysy velkých síní (jméno, nápověda, tvar, rozmístění) a jejich výběr podle místa, `mechanismy.js` pravidla a modely velkých mechanismů, `mrtvi.js` ležící mrtví a pohřbívání lopatou. `venku.js` krajina kolem nadzemních místností, pouliční lampy a světlo okny.
 - `vrch.js` horní patro zdí, oblouky nad dveřmi, klenby (`strop`) a pravidlo, kdy se zeď shora zasune (`vyskaV`). `vydrz.js` výdrž: ceny akcí (`CENA`), co ji vrací (`VRAT`), slevy povolání.
+- Skenované modely z Meshy: `sit.js` rozbalí síť, `sitHrobnika.js`, `barvaHrobnika.js`, `normalyHrobnika.js` a `kabat.js` jsou hrobník, `brez*`, `bvdo*`, `kat*` (`Sit`, `Barva`, `Normaly`, `Povrch`) obři. Jsou to data v base64 (dohromady 9 MB, nečíst celé), načítají se až při potřebě a při chybě zůstane původní model (`?model=classic`, `?boss=classic`). `obri.js` pravidla obřích bossů (Řezník, Vdova, Kat): míry, pečeť ve vlnách, plošné útoky. `patina.js` barva tváře.
 - `arzenal.js` vznášející se zbraně a štafeta, `umeni.js` účinky dovedností a klíčových uzlů.
 - `ulozeni.js` localStorage, `skutky.js` skutky, Kostnice, odemykání, skóre a denní běh.
 - `ukazka.js` živá ukázka zbraně na kartě (2D plátno), základní útok počítá ze skutečných hodnot, sekundární je nákres po stupních.
@@ -88,6 +89,10 @@
 - Mapa není rovná: na sever od `stred` klesá schodištěm. Výšku přičítá samo kreslení (`dej`, `usek`, `m4`), pravidla počítají jen s `x`, `z`. Promítání myši a kamera ji berou z `vyska(z)`.
 - Zdi jdou zbourat (`bourat` v hra.js), kromě `S.pilire` a `S.opory`. Po změně dlaždice musí sedět `S.t`, `S.rm`, `S.data` i `S.pas`.
 - Kouzla se na dotyku sesílají sama, na klávesnici klávesami E a R (`I.mag`, `I.mag2`), na ovladači X. Bot kouzla sesílá, kope a učí se dovednosti (vypne `kouzla:false`, `kope:false`, `talent:false`).
+- Tempo boje je celé v `TEMPO` (pomoc.js): rychlosti, odolnost, počet nepřátel, předzvěst a postoj. Cena nepřítele `E[k].c` je jím vynásobená, proto se počty i odměny drží v poměru samy. Postoj (`h.pevne`) platí, když hrdina v souboji stojí.
+- Popisky kláves a tlačítek ovladače jsou jen v `ZN` (vstup.js), v rozhraní je vypisuj přes `klb` nebo `zkr`, ne napevno. Obrazovky mají lištu tlačítek `#pn`.
+- Síň bosse je z první osoby vyšší (`VB` ve svet.js), jinak by strop obrům usekl hlavu.
+- V klidovém držení musí být zbraň před tělem a levý loket do strany (`O.lokL`, `O.lokZ` v pohyb.js), jinak předloktí zmizí v kabátu.
 - Nová akce v souboji, která má stát výdrž: `C.vy.smi(k)` a po ní `C.vy.utrat(k)`, doplnění jen přes `C.vy.vrat(n)`. `h.sn` je jen dopočítaný počet úskoků pro robota, nezapisuj do něj.
 - Označené místo ke kopání je `hrob` s `plo:1` (dá se přes něj chodit i střílet), hotový hrob má `prazdny`, vlastní hrob `vlastni`.
 - Obloha se kreslí až po zdech a podlaze (`renderOrder` 1.5), jinak by se počítala i pod nimi. Horní patro zdí a strop nevrhají stín.

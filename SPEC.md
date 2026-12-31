@@ -45,6 +45,8 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - Nic běžného neumírá na jednu ránu: horda snese v průměru 4 až 6 zásahů, těžší nepřítel 7 a víc.
 - Kopání má jedno pořadí: místo označené bílým křížem, provazem a lucernou se vykope třemi údery (mince, zdraví, truhla nebo nepřátelé), zůstane jáma jako past a jedním úderem se zasype. Tím vznikne hotový hrob s náhrobkem, který už otevřít nejde. Horda do jámy padá sama, těžší nepřítel jen po odhození nebo omráčení, bossové, strážci a létající nikdy. Vejde se 6 malých nebo 2 těžší, do 4 až 6 vteřin vylezou. Pohřbení dá žár, mince a výdrž, od 3 naráz rázovou vlnu. Vlastní hrob z minulého běhu má náhrobek od začátku.
 - Výdrž: úskok, lopata a sekundární útok berou v souboji z jedné zásoby (26, 15, 30 ze 100), střelba a kopání jsou zadarmo. Po půl vteřině klidu se vrací. Kdo ji vybere do dna, čeká, než se z třetiny doplní. Odražený útok, úskok na poslední chvíli a pohřbení část vrátí. Zdraví a výdrž ukazují orby v dolních rozích, z první osoby malé a průhledné s obloučky u zaměřovače.
+- Tempo: méně, ale odolnějších nepřátel, pomalejší pohyb hrdiny i hordy a delší předzvěst. Kdo v souboji půl vteřiny stojí, zaujme postoj: rány o čtvrtinu silnější a rychlejší návrat výdrže, první krok ho zruší.
+- Ovladač: střelba RT, sekundární útok LT, úskok RB nebo A, lopata LB, kouzla X a B, další zbraň Y nebo pravá páčka, strom křížek nahoru, pohled levá páčka, mapa ☰. Všechno potřebné v boji jde bez sundání palce z pravé páčky. Popisky se přepnou podle toho, čím se hraje. Kouzla se sama sesílají jen na dotyku.
 - Zdi jsou vysoké 6 až 7,5 jednotky s oblouky a branami. Shora se zeď mezi kamerou a hrdinou zasune. Podzemní patra kobky mají z první osoby klenbu.
 - Žeň: série zabití zrychluje hrdinu, na konci dá mince.
 
@@ -145,3 +147,5 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 ## Později
 - Hroby: tři druhy podle náhrobku (prostý, bohatý se strážcem, prokletý s duší), rychlejší kopání pro povolání Digger, pohřeb bosse.
 - Podle vyzkoušení: jeden z pohledů jako hlavní, případně mapa a nepřátelé upravení pro něj.
+- 31. 12. 2026: pomalejší tempo a postoj. Důvod: souboj byl hlavně o utíkání. Robot, který jen stojí a střílí, vydržel 150 vteřin vlny v 8 z 12 pokusů, teď v 10 z 11, délka běhu zůstala.
+- 31. 12. 2026: ovladač s novým rozložením a vlastními popisky, protože rozhraní ukazovalo klávesy i při hře na Legionu.

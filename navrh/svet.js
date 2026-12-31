@@ -3,7 +3,7 @@ import{stupne,vybava,podzemi,srovnej}from'./podzemi.js';import{kobka}from'./kobk
 import{ambit,nadvori,okoli}from'./ambit.js';import{modelyHrobu,kresliHrob}from'./hlina.js';
 import{T,Kus,Dil,Kresby,U,mZeme}from'./jadro.js';import{Venku}from'./venku.js';import{REK}from'./stavby.js';import{ZDI,VAR,VYS}from'./zdi.js';import{vrchy,VYV,STROP,strop,druh,vyskaV,vnitr}from'./vrch.js';import{REK2}from'./stavby2.js';import{PRED}from'./predmety.js';import{podlahy,struktura,obtisky,OB}from'./malba.js';import{krajina,TEMATA,CELKY}from'./krajina.js';import{REKV,SV2,TEMATA2,ZDI2,VYS2,REK3,REKP,REKHP,CELKY2}from'./prostredi.js';
 const PI=Math.PI,rn=()=>Math.random(),ri=(a,b)=>a+(rn()*(b-a+1)|0),los=a=>a[rn()*a.length|0],mich=a=>{for(let i=a.length-1;i>0;i--){const j=rn()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-export const TS=2,MW=92,MH=66;const BA=new T.Color,SVIT={houba:[3.6,'#c88ad0',.6],houbaV:[5,'#7ac8b0',.8],knihy:[2,'#ffbc5a',.2],fontana:[6,'#8ab0c0',.5],krystalV:[3.6,'#ffc0b8',.42],krystal:[2,'#ffc8c0',.2],forma:[2.4,'#ff9a50',.25]};
+export const TS=2,MW=92,MH=66;const VB=1.75;const BA=new T.Color,SVIT={houba:[3.6,'#c88ad0',.6],houbaV:[5,'#7ac8b0',.8],knihy:[2,'#ffbc5a',.2],fontana:[6,'#8ab0c0',.5],krystalV:[3.6,'#ffc0b8',.42],krystal:[2,'#ffc8c0',.2],forma:[2.4,'#ff9a50',.25]};
 // druhy dlaždic: 0 nic, 1 podlaha, 2 chodba, 3 jezírko, 4 ostny, 5 dveře, 6 vnitřní zeď, 7 prasklá zeď, 8 propast
 export const SV=[
 {n:'Cemetery',ink4:['#0b0a18','#2a2a52','#8a7f9c','#f6e6c4'],key:'#d0d0cc',amb:'#30357c',ink:'#06080c',rim:'#ff4f6a',dal:'#10151f',dal2:'#39445a',krev:'#7a0c10',svit:'#ff9a3c',tox:['#6a8a9a','#2a4450'],stin:'#1a1650',svt:'#fff3e2',roz:['nahrob','krizek','urna','nahrob'],vyb:'lampa',deko:['strom','nahrob','krizek','strom','nahrob'],ob:['mech','listi','hlina','prasklina','louze','listi','rozbite']},
@@ -49,11 +49,13 @@ export class Svet{
    fa([0,1,0,2,3,0,2,1][(x*3+y*5+patro)%8],1.16);const tp=j?'S':s&&!bo?'N':bo||ro&&!f(x-1,y-1)&&!f(x+1,y-1)?'B':'N',v=tp=='S'?[0,1,0,2,3,0,2,1][(x*3+y*5+patro)%8]:h%5==0?1:0;this.zdi.push({x:X,z:Z,n:tp+v,i:k,c});if(tp=='S'){this.svS(P,v,X,Z,Te,1);if(P==2&&v==0)this.obt.push({x:X+.5,z:Z+3.4,s:1.7,r:-.12,b:OB.okno,c:'#ffffff',a:.34,sv:1,p:.75})}}
   if(ma)for(const g of this.brany){const vo=g.h.osa=='x',L=g.m==g.h.L;this.vrch.push({x:g.x,z:g.z,a:vo?(L?-PI/2:PI/2):L?PI:0,n:'hD',c:this.TT[this.tem[g.k[0]]].zdi,v:1})}
   // klenba nad podzemní kobkou, kus na 3×3 dlaždice s patkami na pilířích
-  this.str=[];if(kb&&STROP[P])for(let y=-1;y<MH/3;y++)for(let x=-1;x<MW/3;x++){const k=[];for(let b=0;b<4;b++)for(let a=0;a<4;a++){const X=x*3+a,Y=y*3+b;if(this.dl(X,Y))k.push(this.i(X,Y))}if(k.length)this.str.push({x:x*6+4,z:y*6+4,k,c:this.TT[this.tem[k[0]]].zdi})}
+  this.str=[];this.mb=kb&&P!=6?this.K.mist?.find(m=>m.typ=='boss')?.id:null;if(kb&&STROP[P])for(let y=-1;y<MH/3;y++)for(let x=-1;x<MW/3;x++){const k=[];for(let b=0;b<4;b++)for(let a=0;a<4;a++){const X=x*3+a,Y=y*3+b;if(this.dl(X,Y))k.push(this.i(X,Y))}if(k.length)this.str.push({x:x*6+4,z:y*6+4,k,c:this.TT[this.tem[k[0]]].zdi})}
   this.vyzdob(P);const u=mZeme.uniforms,pl=podlahy(this.TT.map(T=>T.zem));u.uPa.value=pl.a;u.uPn.value=pl.n;u.uDal.value.set(S.dal);u.uDal2.value.set(S.dal2);u.uTox.value.set(S.tox[0]);u.uTox2.value.set(S.tox[1]);U.uInk.value.set(S.ink);this.nal=null;this.nalada(this.K.cx,this.K.cz,1);
   for(let k=0;k<MW*MH;k++){this.data[k*4]=t[k];this.data[k*4+1]=kb?0:255;this.data[k*4+2]=this.tem[k]*60;this.data[k*4+3]=255}this.mapT.needsUpdate=true;this.radky()}
  // stěny s vlastním světlem
  svS(P,v,X,Z,Te,k){const L=[[[1,'#ffb04a',.75,3.8],[2,'#ff9a2a',.85,4.8]],[[1,'#ffc04a',.7,3.8],[3,'#c0c850',.7,4]],[[0,'#90a0c8',.45,4],[2,'#ffb04a',.85,4.4]],[[0,'#7fd0c0',.5,3.6],[2,'#9ac8a0',.5,4]],[[1,'#ffd0a0',.8,4]],[[1,'#ff7a28',1.05,4.8]],[]][P].find(l=>l[0]==v);if(L)this.sv.push({x:X,z:Z+1.9,r:L[3],c:v==3||P==2&&v==0?L[1]:Te.svit,i:L[2]*k})}
+ // síň bosse je z první osoby vyšší, aby se pod strop vešli obři
+ vysoka(q){return this.mb!=null&&(q.mb??(q.mb=[[0,0],[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]].some(([a,b])=>this.mist(q.x+a*TS,q.z+b*TS)==this.mb)?1:0))}
  // rozdělení do pásů, ať se při kreslení neprochází celá mapa
  radky(){const po=a=>{const r=Array.from({length:Math.ceil(MH*TS/8)+1},()=>[]);for(const o of a)r[Math.max(0,o.z/8|0)].push(o);return r};this.pas={zdi:po(this.zdi),vrch:po(this.vrch),zdiF:po([...this.zdiF,...this.zdi.filter(z=>z.b||z.n[0]=='s')]),deko:po(this.deko),sv:po(this.sv),obt:po(this.obt)};this.obZ=1}
  *vPasu(a,cz,d,n){for(let y=Math.max(0,(cz-n)/8|0);y<=Math.min(a.length-1,(cz+d)/8|0);y++)yield*a[y]}
@@ -100,8 +102,8 @@ export class Svet{
   // z první osoby nejdřív blízké zdi, zakryté části vzdálených se pak nepočítají
   const bliz=a=>{if(!naF)return a;const h=this.C.G.h,l=[];for(const q of a)if(nb(q.x,q.z)){q.bl=(q.x-h.x)**2+(q.z-h.z)**2;l.push(q)}return l.sort((a,b)=>a.bl-b.bl)};
   for(const z of bliz(V(naF?this.pas.zdiF:this.pas.zdi)))if(nb(z.x,z.z)&&!this.bourano.has(this.i(z.x/2|0,z.z/2|0))){if(z.F&&(z.x+z.z)%4==0)this.d.sut.dej(z.x+Math.sin(z.a)*1.03,0,z.z+Math.cos(z.a)*1.03,1,0,z.a);if(z.F)this.d['z'+p+z.n].dejB(z.x,0,z.z,1,z.a,z.sy,z.c);else if(z.b)this.d[z.n].dejB(z.x,0,z.z,1,z.a,1,z.c);else{let s=1;if(z.ni){const[q,H]=vnitr(p,z.n,z.x,z.z,this.C.G.h);s=q;this.d['z'+p+'hT']?.dejB(z.x,H,z.z,1,((z.x*7+z.z*3)%4)*PI/2,1,z.c)}this.d['z'+p+z.n].dejB(z.x,0,z.z,1,z.a||0,s,z.c)}}
-  {const h=this.C.G.h;for(const q of bliz(V(this.pas.vrch)))if(nb(q.x,q.z)){const v=naF?1:q.n=='hR'?vyskaV({...q,a:Math.cos(q.a+PI/4)>0?0:PI},h):vyskaV(q,h);if(v>.02)this.d['z'+p+q.n].dejB(q.x,0,q.z,1,q.a,v,q.c)}}
-  if(naF)for(const q of this.str)if(nb0(q.x,q.z,5)&&q.k.some(k=>vi[k]))this.d['strop'+p].dejB(q.x,0,q.z,1,0,1,q.c);
+  {const h=this.C.G.h;for(const q of bliz(V(this.pas.vrch)))if(nb(q.x,q.z)){const v=naF?this.vysoka(q)?VB:1:q.n=='hR'?vyskaV({...q,a:Math.cos(q.a+PI/4)>0?0:PI},h):vyskaV(q,h);if(v>.02)this.d['z'+p+q.n].dejB(q.x,0,q.z,1,q.a,v,q.c)}}
+  if(naF)for(const q of this.str)if(nb0(q.x,q.z,5)&&q.k.some(k=>vi[k]))this.d['strop'+p].dejB(q.x,q.k.some(k=>this.rm[k]==this.mb)?VYV[p]*(VB-1):0,q.z,1,0,1,q.c);
   this.venku.kresli(this,naF,nb0,sv,spr,t,p);
   for(const o of V(this.pas.deko))if(nb(o.x,o.z))this.d[o.n].dej(o.x,o.y,o.z,o.s,0,o.a);
   for(const l of V(this.pas.sv,5))if(nb(l.x,l.z,5))sv.dej(l.x,l.z,l.r,l.c,l.i*bl(l.x)*this.rozsvit(l.x,l.z));
@@ -125,7 +127,7 @@ export class Svet{
    sv.dej(g.x-a,g.z+b,5.1,chlad,.59,2.1);
    if(!g.zam&&!g.zav)sv.dej(g.x+a,g.z-b,3.8,'#ffc079',.55+.035*Math.sin(t*4+g.x),1.18)
   }
- const c=g.zav||g.zam?1:0;g.y+=(c-g.y)*.16;if(g.y>.02&&nb(g.x,g.z,4))(g.zam?this.d.mrizK:this.d.mriz).dej(g.x,(g.y-1)*2.5,g.z,1,0,g.ry)}for(const q of this.trh)if(!this.bourano.has(q.i)&&nb(q.x,q.z)){this.d.trhl.dej(q.x,0,q.z,1,0,q.a);sv.dej(q.x+Math.sin(q.a)*1.6,q.z+Math.cos(q.a)*1.6,2.6,'#ffb060',.3+.1*Math.sin(t*3))}}
+ const c=g.zav||g.zam?1:0;g.y+=(c-g.y)*.16;if(g.y>.02&&nb(g.x,g.z,4)){const v=this.C.fp&&g.m.typ=='boss'?VB:1;(g.zam?this.d.mrizK:this.d.mriz).dej(g.x,(g.y-1)*2.5*v,g.z,1,0,g.ry,0,v,1)}}for(const q of this.trh)if(!this.bourano.has(q.i)&&nb(q.x,q.z)){this.d.trhl.dej(q.x,0,q.z,1,0,q.a);sv.dej(q.x+Math.sin(q.a)*1.6,q.z+Math.cos(q.a)*1.6,2.6,'#ffb060',.3+.1*Math.sin(t*3))}}
  plam(spr,x,y,z,v,f,c='#ff8a2a'){const t=U.uCas.value;for(let i=0;i<2;i++){const u=(t*1.9+f*.37+i*.5)%1;spr.dej(x+Math.sin(f+t*5+i)*.04,y+u*v*.55,z+.02*i,v*(1.15-u*.7),Math.sin(t*9+f+i*2)*.12,2+((t*9+f+i|0)&1),u<.35?'#ffc060':c,.75*(1-u*u),1,.8)}spr.dej(x,y-v*.12,z+.03,v*.5,Math.sin(t*13+f)*.15,3-((t*11+f|0)&1),'#ffe0a8',.6,1,.7)}
  konec(){for(const n in this.d)this.d[n].konec();this.ob_.konec();this.obS.konec()}
 }

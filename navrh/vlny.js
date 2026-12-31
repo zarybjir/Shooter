@@ -1,6 +1,6 @@
 import{nastup}from'./obri.js';
 // Vlny: složení, nasazování nepřátel, místa zájmu na mapě, dočasná posílení a žeň (série zabití).
-import{mira,abs,sin,cos,atan2,hypot,PI,min,max,R,floor,round,cl,los,D,mich,vaha}from'./pomoc.js';import{ruch,zvuk}from'./zvuk.js';import{E}from'./nepratele.js';import{ZMENY,slozMn}from'./zmeny.js';import{UKOL}from'./ukoly.js';import{ODM}from'./posily.js';import{OSOBY}from'./farnost.js';
+import{TEMPO,mira,abs,sin,cos,atan2,hypot,PI,min,max,R,floor,round,cl,los,D,mich,vaha}from'./pomoc.js';import{ruch,zvuk}from'./zvuk.js';import{E}from'./nepratele.js';import{ZMENY,slozMn}from'./zmeny.js';import{UKOL}from'./ukoly.js';import{ODM}from'./posily.js';import{OSOBY}from'./farnost.js';
 // h = horda (váhy slabých druhů), t = těžší nepřátelé; první v seznamu patra jde vždy první
 export const VLNY=[[
 {n:'Fresh graves',h:{drobek:1},t:{kostra:1}},{n:'The pack',h:{krysa:2,drobek:1},t:{pes:3,kostra:1}},{n:'Archery',h:{drobek:3,netopyr:1},t:{strel:3,kostra:1}},{n:'Belfry',h:{netopyr:3,drobek:1},t:{zvonik:2,strel:1}},{n:'Bloaters',h:{nafouk:2,drobek:3},t:{kostra:2,pes:1}},{n:'Cobwebs',h:{krysa:2,drobek:2},t:{pavouk:2,kostra:1}},{n:'Slaughterhouse',h:{drobek:3,nafouk:1},t:{reznik:1,kostra:2}}],[
@@ -16,7 +16,7 @@ export const MISTA={truhla:['Chest',1.1,2.3,'#d8a848'],oltar:['Blood altar',2,2.
 export const MOC={zbesil:['Frenzy','#ffd24a'],bomba:['Explosion','#ff7a1a'],led:['Frost','#9fe8ff'],magnet:['Magnet','#a88ac0'],stit:['Shield','#ffe9b8'],srdce:['Health','#ff3a5a']};
 export const ZEN=[12,30,60,110,180];
 export function vlny(C){
-const strop=C.strop=()=>min(80,round((26+2.9*C.G.vi)*C.G.ob.n*min(1.35,C.G.mn.n))),delka=v=>min(56,28+v*2.6);
+const strop=C.strop=()=>min(54,round(TEMPO.strop*(26+2.9*C.G.vi)*C.G.ob.n*min(1.35,C.G.mn.n))),delka=v=>min(56,28+v*2.6);
 // složení pater se losuje při startu běhu
 function rozpis(){return VLNY.map(l=>[l[0],...mich(l.slice(1)).slice(0,NAV-1)])}
 const popis=()=>{const G=C.G,b=G.vp>=NAV;if(b)return{n:OSOBY[G.bossK][0],boss:1,k:[G.bossK]};const c=G.cesta,q=c?.tm||G.rozpis[G.kde][G.vp];return{...q,uk:c?.uk,zm:c?.zm,odm:c?.odm,k:Object.keys({...q.h,...q.t})}};

@@ -210,6 +210,10 @@ button.ak,button.ak :is(b,small,.zn,i,h3){color:var(--i0)!important}button.ak sm
 #b b{color:#ffe7c0}
 @media (forced-colors:active){#u h1,.zah h2,#e h2{-webkit-text-fill-color:currentColor}}
 
+/* ovladač: popisky jsou oblá tlačítka, v obrazovkách je dole lišta */
+kbd.pd{border-radius:99px;min-width:28px!important;padding:3px 7px 4px!important;background:#201813;border-color:#c9a873;color:#ffeccb}
+#pn{position:fixed;z-index:30;right:max(18px,env(safe-area-inset-right));bottom:12px;display:flex;align-items:center;gap:7px;font:700 16px/1 var(--pis);color:var(--k);text-shadow:0 0 4px #000,0 1px 3px #000;pointer-events:none}#pn:empty{display:none}#pn b{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 7px;margin-left:9px;border-radius:99px;border:1px solid #c9a873;background:#201813;color:#ffeccb;font:800 15px/1 var(--pis);text-shadow:none}
+.pad .pat{padding-right:300px}
 /* Nad hlavami obrů ponechat prostor pro korunu, kápi i nápřah. */
 #hud:not(.dot):not(.dot *) #b{top:6px;width:min(42vw,540px)}
 #hud:not(.dot):not(.dot *) #b b{font-size:clamp(18px,3.3vh,26px)}
