@@ -37,7 +37,7 @@ Za dvě libry navíc vedl z rakve provázek ke zvonku na hrobě, kdyby se pohřb
 
 ## Pravidla souboje
 - Červenému útoku jde jen uhnout, zlatý jde odrazit lopatou. Každý útok má předzvěst, dotek sám nezraňuje.
-- Úskok je celou dobu nezranitelný. Těsné uhýbání nabíjí speciální útok, úskok na poslední chvíli zpomalí čas.
+- Úskok je celou dobu nezranitelný. Těsné uhýbání nabíjí sekundární útok zbraně v ruce, úskok na poslední chvíli zpomalí čas.
 - Najednou smí zdálky útočit jen omezený počet nepřátel, s pořadím vlny roste. Kdo je u hrdiny déle než půl vteřiny, kousne i mimo pořadí.
 - Stání na místě se trestá: po 2,6 s sahají ze země ruce, s předzvěstí a stále častěji. Kdo jen stojí, do 15 vteřin zemře.
 - Nic běžného neumírá na jednu ránu: horda snese v průměru 4 až 6 zásahů, těžší nepřítel 7 a víc.
@@ -119,6 +119,9 @@ Za dvě libry navíc vedl z rakve provázek ke zvonku na hrobě, kdyby se pohřb
 
 - 31. 12. 2026: znovuhratelnost: vlastní hrob, svíce, volba cesty, méně a silnější odměny, deset bossů, vzácná setkání. Důvod: po pěti bězích už nebylo co odemykat, běhy končily se stejnou hromadou věcí a stejnými třemi bossy.
 - 31. 12. 2026: příběh o provázku a zvonku místo úředních záznamů o přesunu hrobů a omezená barevnost místo plně barevné gotiky. Důvod: uživateli přišel příběh mdlý a vzhled generický.
+- 31. 12. 2026: každá zbraň má sekundární útok s vlastním nabitím a vlastní úrovní (nahradil speciální útok se společným žárem). Nabíjí se po dobu, kdy zbraň zasahuje, létající zbraně o polovinu pomaleji. Základní i sekundární útok se vylepšují zvlášť, stupně II až V sekundárního a III a V základního něco konkrétně mění. Vylepšení je u kramáře a vždy jako jedna ze čtyř posil za úroveň. Důvod: výběr zbraní působil nevýrazně a speciální útok nebyl vidět.
+- 31. 12. 2026: každá zbraň má vlastní barvu, ústí, stopu a dopad, závěr obrazu barvu efektů nepřelívá do barev místa. Karta zbraně ukazuje oba útoky živě.
+- Ověřeno botem: obtížnost zůstává přibližně jako dřív, 126 až 148 zabití za minutu proti 122 až 150 (výhry 4 ze 6 shora, 2 ze 3 z první osoby, 4 z 8 se svícemi 4 a 10, vzorek je malý). Proti davu dá sekundární útok obvykle 0,3 až 0,9 síly základního, nejvýš 1,65 (dvojník na stupni V), snímek trvá stejně dlouho.
 
 ## Později
 - Hroby: tři druhy podle náhrobku (prostý, bohatý se strážcem, prokletý s duší), rychlejší kopání pro povolání Digger, pohřeb bosse.

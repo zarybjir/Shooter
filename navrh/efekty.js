@@ -3,7 +3,7 @@ import{T,U,LIT}from'./jadro.js';import{Castice,Chveni,D}from'./castice.js';impor
 const{sin,cos,min,max,hypot,PI,random:R,ceil}=Math,K=new T.Color;
 const SUM=`float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}float fb(vec2 p){return .55*n(p)+.29*n(p*2.1+3.)+.16*n(p*4.3+7.);}`;
 const ctverec=()=>{const g=new T.InstancedBufferGeometry;g.setAttribute('position',new T.BufferAttribute(new Float32Array([-1,-1,0,1,-1,0,1,1,0,-1,1,0]),3));g.setIndex([0,1,2,0,2,3]);return g};
-class Davka{constructor(sc,n,at,ro,vs,fs){this.n=n;this.i=0;const g=ctverec();this.a=at.map(k=>{const b=new T.InstancedBufferAttribute(new Float32Array(n*4),4);b.setUsage(T.DynamicDrawUsage);g.setAttribute(k,b);return b});this.m=new T.Mesh(g,new T.ShaderMaterial({uniforms:U,vertexShader:vs,fragmentShader:fs,transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor}));this.m.frustumCulled=false;this.m.renderOrder=ro;this.m.visible=false;sc.add(this.m)}
+class Davka{constructor(sc,n,at,ro,vs,fs){this.n=n;this.i=0;const g=ctverec();this.a=at.map(k=>{const b=new T.InstancedBufferAttribute(new Float32Array(n*4),4);b.setUsage(T.DynamicDrawUsage);g.setAttribute(k,b);return b});this.m=new T.Mesh(g,new T.ShaderMaterial({uniforms:U,vertexShader:vs,fragmentShader:fs,transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,blendSrcAlpha:T.OneFactor,blendDstAlpha:T.OneFactor}));this.m.frustumCulled=false;this.m.renderOrder=ro;this.m.visible=false;sc.add(this.m)}
  konec(){this.m.geometry.instanceCount=this.i;this.m.visible=this.i>0;if(this.i)for(const b of this.a){b.clearUpdateRanges();b.addUpdateRange(0,this.i*4);b.needsUpdate=true}this.i=0}}
 const LI='vec3 lin(vec3 c){return c*c*(c*.31+.69);}';
 // ---------- na zemi ----------
@@ -23,7 +23,7 @@ class NaZemi extends Davka{constructor(sc,n){super(sc,n,['iP','iR','iC'],2.8,`at
  else if(ty<3.5){float R=min(1.,p*3.4),w=fb(q*4.+f),z=0.;for(int i=0;i<3;i++){float N=6.+float(i)*5.,a=an/6.2832*N+f*float(i+1)+(fb(vec2(l*7.,f+float(i)))-.5)*1.1;z=max(z,smoothstep(.16,.0,abs(fract(a)-.5)*(.3+l*1.6))*(1.-.2*float(i)));}z=max(z,smoothstep(.12,.02,abs(n(q*11.+f)-.5))*.55);float e=smoothstep(R,R-.3,l+w*.45),x=1.-smoothstep(.6,1.,p);A=e*(.34+.45*z)*x*c.a;vec3 al=vec3(.5,.68,.78);o=al*(li(uAmb)*1.8+li(uKeyC)*.6+sv(vW.xz)*.8)*A+b*z*e*x*.55*c.a+b*car(l+w*.45-R+.05,.05)*(1.-R)*2.*c.a;}
  else if(ty<4.5){float w=0.;for(int i=0;i<2;i++){float N=17.+float(i)*22.,a=an/6.2832*N+f*float(i+3),k=h(vec2(floor(a),f+float(i)));w+=smoothstep(.5,0.,abs(fract(a)-.5))*step(.3,k)*smoothstep(k,k*.3,l)*smoothstep(.0,.25,l);}o=b*w*(1.-p)*(1.-p)*2.4*c.a;}
  else{float w=fb(q*2.6+vec2(uCas*.12,f)),e=smoothstep(1.,.7,l+(w-.5)*.5);vec2 g=q*6.+f,z=floor(g),u=fract(g)-.5;float a=h(z),t=fract(a*7.+uCas*(.35+a*.6)),d=length(u-(vec2(a,fract(a*17.))-.5)*.5),bu=step(.5,a)*(smoothstep(.05,0.,abs(d-.26*t))*(1.-t)+.6*smoothstep(.22*t,0.,d)*(1.-t));float x=c.a;A=e*.62*x;o=b*b*(li(uAmb)*2.+sv(vW.xz)*.6+.05)*A*.8+b*(.03+w*w*w*.75+bu*.85+car(l+(w-.5)*.5-.8,.05)*.5)*e*x*.8;}
- gl_FragColor=vec4(min(o,vec3(12.)),A);}`)}
+ if(A<.02)A=min(.5,max(o.r,max(o.g,o.b))*.45);gl_FragColor=vec4(min(o,vec3(12.)),A);}`)}
  dej(ty,x,z,r,p,c,a=1,f=0,ro=0){if(this.i>=this.n)return;const i=this.i++;K.set(c);this.a[0].setXYZW(i,x,.035+vyska(z)+ty*.002,z,r);this.a[1].setXYZW(i,ty,p,f,ro);this.a[2].setXYZW(i,K.r,K.g,K.b,a)}}
 // ---------- plocha natažená mezi dvěma body a natočená ke kameře ----------
 const VU=`attribute vec4 iA,iB,iC;varying vec2 q;varying vec4 c;varying vec3 e;`+LI+`void main(){vec3 a=(viewMatrix*vec4(iA.xyz,1.)).xyz,b=(viewMatrix*vec4(iB.xyz,1.)).xyz,d=b-a;float L=length(d);d/=max(L,1e-4);vec3 m=mix(a,b,position.y*.5+.5),s=cross(d,normalize(m));s/=max(length(s),1e-4);float w=iA.w;m+=s*position.x*w+d*position.y*w*KR;q=vec2(position.x,position.y*.5+.5);c=vec4(lin(iC.rgb),iC.a);e=vec3(L,iB.w,w);gl_Position=projectionMatrix*vec4(m,1.);c.a*=smoothstep(.35,2.4,-m.z);}`;
@@ -31,7 +31,7 @@ const VU=`attribute vec4 iA,iB,iC;varying vec2 q;varying vec4 c;varying vec3 e;`
 class Stuha extends Davka{constructor(sc,n){super(sc,n,['iA','iB','iC'],7.4,VU.replace('KR','.35'),SUM+`uniform float uCas;varying vec2 q;varying vec4 c;varying vec3 e;void main(){float x=abs(q.x),y=q.y,s=fract(e.y)*37.,w=1.-x;vec3 o;
  if(e.y<1.){float z=n(vec2(y*e.x*2.2-uCas*7.,q.x*1.6+s)),k=smoothstep(0.,.12,y)*smoothstep(1.,.88,y);float a=w*w*(.55+.9*z*z),j=smoothstep(.42,0.,x);o=(c.rgb*a*1.5+mix(c.rgb,vec3(1.),.6)*j*j*1.3)*k;}
  else{float t=y*y,z=fb(vec2(y*e.x*3.-uCas*3.,q.x*2.+s)),W=mix(.12,1.,smoothstep(0.,.92,y))*smoothstep(1.02,.9,y),d=x/max(W,.01),g=max(0.,1.-d);float j=smoothstep(.45,0.,d);o=c.rgb*g*g*t*(.6+1.1*z)*2.+mix(c.rgb,vec3(1.),.72)*j*j*t*3.4;}
- gl_FragColor=vec4(min(o*c.a,vec3(12.)),0.);}`)}
+ o*=c.a;gl_FragColor=vec4(min(o,vec3(12.)),min(.6,max(o.r,max(o.g,o.b))*.5));}`)}
  usek(ax,ay,az,bx,by,bz,r,c,a=1,f=0){if(this.i>=this.n)return;const i=this.i++;K.set(c);this.a[0].setXYZW(i,ax,ay+vyska(az),az,r);this.a[1].setXYZW(i,bx,by+vyska(bz),bz,f+(i%31)/32);this.a[2].setXYZW(i,K.r,K.g,K.b,a)}}
 // blesk: tři vlákna, větve a zář počítané v jedné ploše
 class Blesk extends Davka{constructor(sc,n){super(sc,n,['iA','iB','iC'],7.5,VU.replace('KR','0.'),SUM+`varying vec2 q;varying vec4 c;varying vec3 e;
@@ -40,7 +40,7 @@ class Blesk extends Davka{constructor(sc,n){super(sc,n,['iA','iB','iC'],7.5,VU.r
  float z0=dr(y,s)*ob*1.15;{float d=abs(q.x-z0);float g=fwidth(q.x-z0)+.004;j+=smoothstep(2.6,.3,d/g);o+=.02/(d+.02);}
  for(int i=1;i<3;i++){float z=dr(y,s+float(i)*3.7)*ob*1.25,d=abs(q.x-z),g=fwidth(q.x-z)+.004;o+=.006/(d+.02);j+=.3*smoothstep(1.8,.2,d/g);}
  for(int i=0;i<4;i++){float k=h(vec2(s,float(i)*3.+1.)),y0=.12+.7*k,l=.1+.22*h(vec2(s+5.,float(i))),u=(y-y0)/l;if(u<0.||u>1.)continue;float sm=h(vec2(s+9.,float(i)))<.5?-1.:1.,zz=dr(y0,s)*pow(sin(3.14159*y0),.45)*1.15+sm*u*(.35+.5*k)+dr(y,s+20.+float(i))*.35*u,d=abs(q.x-zz),g=fwidth(q.x)+.006;j+=.5*(1.-u)*smoothstep(2.2,.2,d/g);o+=.007*(1.-u)/(d+.02);}
- float k=smoothstep(1.,.55,abs(q.x));gl_FragColor=vec4(min((c.rgb*o*1.5+mix(c.rgb,vec3(1.),.8)*j*5.)*k*c.a,vec3(14.)),0.);}`)}
+ float k=smoothstep(1.,.55,abs(q.x));gl_FragColor=vec4(min((c.rgb*o*1.5+mix(c.rgb,vec3(1.),.3)*j*3.2)*k*c.a,vec3(14.)),min(.6,(o*.5+j)*k*c.a));}`)}
  dej(ax,ay,az,bx,by,bz,w,c,a,s){if(this.i>=this.n)return;const i=this.i++;K.set(c);this.a[0].setXYZW(i,ax,ay+vyska(az),az,w);this.a[1].setXYZW(i,bx,by+vyska(bz),bz,s);this.a[2].setXYZW(i,K.r,K.g,K.b,a)}}
 // ---------- skladby ----------
 export function efekty(C,sc,r,hrub){
@@ -51,8 +51,8 @@ let na=[];const kresba=(ty,x,z,r,m,c,a=1,zp=0)=>{if(C.sim)return;if(na.length>90
 const F1=()=>C.fp;
 // c = barva žáru
 function vybuch(x,z,r0,c='#ff8a2a',o={}){if(C.sim)return;const q=min(r0,5),led=o.led,y=.75,f=F1(),sl=f?.7:1;
- p(D.zar,x,y+.3,z,0,0,0,.09,q*.9*sl,q*1.35*sl,led?'#a8dcff':'#ffb060',f?.35:.5);
- kresba(Z.vlna,x,z,q*1.5,.42,led?'#9fdcff':'#ffc890',.8);kresba(Z.paprsky,x,z,q*1.7,.3,led?'#bfeaff':'#ffb070',.55);
+ p(D.zar,x,y+.3,z,0,0,0,.09,q*.9*sl,q*1.35*sl,led?'#a8dcff':o.c||'#ffb060',f?.35:.5);
+ kresba(Z.vlna,x,z,q*1.5,.42,led?'#9fdcff':o.c||'#ffc890',.8);kresba(Z.paprsky,x,z,q*1.7,.3,led?'#bfeaff':o.c||'#ffb070',.55);
  if(led){kresba(Z.mraz,x,z,q*1.35,3.4,'#8fd8ff',.95);
   for(let i=N(16+q*8);i--;){const a=R()*6.283,v=4+R()*9;p(D.led,x,y,z,sin(a)*v,3+R()*8,cos(a)*v,.6+R()*.6,.1+R()*.2,.08,'#bfe8ff',.95,24,1.2,0,0,0,(R()-.5)*16)}
   for(let i=N(5+q*2);i--;){const a=R()*6.283,v=1+R()*2.5;p(D.kour,x+sin(a)*q*.3,.4+R()*.5,z+cos(a)*q*.3,sin(a)*v,.5+R(),cos(a)*v,.9+R()*.7,q*.3,q*.75,'#cfe8f4',.36,0,2,.2,R()*.08,0,(R()-.5)*1.2)}

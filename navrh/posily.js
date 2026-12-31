@@ -5,10 +5,10 @@ import{R,floor,round,min,max,los,mich,vaha}from'./pomoc.js';import{ruch}from'./z
 export const ST={
 zivot:['Health','',[7,11,17,27],'Maximum health','srdce'],regen:['Regeneration','',[4,6,9,13],'Health per fifteen seconds','kapka'],kradez:['Life steal','%',[2,3,5,7],'Chance to heal on hit','zub'],pancir:['Armor','',[2,4,6,10],'Reduces damage taken','stit'],
 sila:['Damage','%',[14,22,34,52],'All weapons and souls','mec'],tempo:['Fire rate','%',[14,22,34,52],'Faster shots and reloads','naboj'],krit:['Critical hit','%',[9,14,22,34],'Chance of 2.2× damage','oko'],dosah:['Range','%',[22,34,50,75],'Shots fly farther','sip'],
-vybuch:['Explosions','%',[28,44,66,100],'Explosion damage and size','bomba'],zivly:['Elements','%',[28,44,66,100],'Fire, lightning, frost and plague','plamen'],lopata:['Shovel','%',[40,65,100,150],'Strikes and deflected shots','lopata'],zar:['Heat','%',[28,44,66,100],'Special charges faster','hvezda'],duch:['Haunting','%',[28,44,66,100],'Damage of floating weapons','duch'],
+vybuch:['Explosions','%',[28,44,66,100],'Explosion damage and size','bomba'],zivly:['Elements','%',[28,44,66,100],'Fire, lightning, frost and plague','plamen'],lopata:['Shovel','%',[40,65,100,150],'Strikes and deflected shots','lopata'],zar:['Charge','%',[28,44,66,100],'Secondary attacks charge faster','hvezda'],duch:['Haunting','%',[28,44,66,100],'Damage of floating weapons','duch'],
 pohyb:['Move speed','%',[6,9,14,20],'','bota'],stesti:['Luck','',[18,30,46,70],'Rarer upgrades, more health drops','jetel'],sklizen:['Income','',[8,14,22,34],'Coins after each wave','mince'],magnet:['Pickup range','%',[50,80,120,180],'Coins fly in from farther away','magnet']};
 export const VZ=['','I','II','III','IV'];
-export const REM={hrobnik:['Gravedigger','Balanced start','+5 health, +3 income',{zivot:5,sklizen:3}],kopac:['Digger','Shovel as the main weapon','+75% shovel, +1 armor, −15% fire rate',{lopata:75,pancir:1,tempo:-15}],posel:['Messenger','Fast on foot and on the trigger','+14% move speed, +15% fire rate, +3 health, +2% life steal',{pohyb:14,tempo:15,zivot:3,kradez:2}],zvonik:['Bell ringer','Relies on specials','+70% heat, +20% explosions, −10% damage',{zar:70,vybuch:20,sila:-10}],vdovec:['Widower','Two random souls at the start','Two souls, +15% elements, −5 health',{zivly:15,zivot:-5},2],kramar:['Peddler','Invests in the future','+12 income, −15% prices, +3 health, −15% shovel',{sklizen:12,zivot:3,lopata:-15},0,.85],medium:['Medium','Lets the weapons do the work','+45% haunting, fourth weapon slot, −15% damage',{duch:45,sila:-15}]};
+export const REM={hrobnik:['Gravedigger','Balanced start','+5 health, +3 income',{zivot:5,sklizen:3}],kopac:['Digger','Shovel as the main weapon','+75% shovel, +1 armor, −15% fire rate',{lopata:75,pancir:1,tempo:-15}],posel:['Messenger','Fast on foot and on the trigger','+14% move speed, +15% fire rate, +3 health, +2% life steal',{pohyb:14,tempo:15,zivot:3,kradez:2}],zvonik:['Bell ringer','Relies on secondary attacks','+70% charge, +20% explosions, −10% damage',{zar:70,vybuch:20,sila:-10}],vdovec:['Widower','Two random souls at the start','Two souls, +15% elements, −5 health',{zivly:15,zivot:-5},2],kramar:['Peddler','Invests in the future','+12 income, −15% prices, +3 health, −15% shovel',{sklizen:12,zivot:3,lopata:-15},0,.85],medium:['Medium','Lets the weapons do the work','+45% haunting, fourth weapon slot, −15% damage',{duch:45,sila:-15}]};
 export const OBT={klidna:['Calm',{hp:.85,dm:.9,n:.9}],bezna:['Normal',{hp:1.1,dm:1.35,n:1}],kruta:['Brutal',{hp:1.5,dm:1.85,n:1.2}]};
 // odměny za místnost nebo vlnu: [název, výklad, znak, barva]
 export const ODM={zbran:['Weapon','Choose a weapon','o_zbran','#c8bca0'],relikvie:['Relic','Choose a relic','o_relikvie','#cfa552'],duse:['Soul','Choose a soul','o_duse','#9fd8ff'],posila:['Blessing','A stronger upgrade','o_posila','#a080bc'],bod:['Insight','3 talent points','o_bod','#a9ecc2'],mince:['Coins','A heap of coins','mince','#e0b050'],zivot:['Rest','Restores health, +3 maximum','srdce','#d8685c'],klic:['Key','Opens the treasure room','klic','#cfa552'],trofej:['Trophy','Something it was buried with','o_relikvie','#ffd28a'],dedictvi:['Inheritance','One thing from your own grave','o_relikvie','#cfe0ff']};
@@ -17,14 +17,16 @@ export function posily(C){
 const st=C.stat=k=>C.G.st[k]||0,zd=()=>C.G.vi;
 // vzácnost posily: roste s vlnou a štěstím, každá pátá úroveň má jistotu
 function vzac(jis=1){const m=1+st('stesti')/100,v=zd(),q=R()*100;return max(jis,q<min(9,max(0,v-6)*.9)*m?4:q<min(28,max(0,v-1)*2.4)*m?3:q<min(58,14+v*4)*m?2:1)}
-function losPosil(){const G=C.G,l=G.lv-G.urov+1,j=l%10==0?3:l%5==0?2:1,k=mich(Object.keys(ST)),bl=k.filter(q=>['zivot','regen','kradez','pancir'].includes(q)),o=[bl[0],...k.filter(q=>q!=bl[0]).slice(0,3)];return mich(o).map(k=>{const v=vzac(j);return{k,v,n:ST[k][2][v-1]}})}
-const sleva=()=>C.G.mn.cena*(C.G.up.sleva?.6:1)*(REM[C.G.rem]?.[5]||1),cenaR=k=>round([0,52,80,58][RE[k][2]]*(1+.13*zd())*sleva()),cenaZ=w=>round((19+13*(w.ur-1)+8*(Object.keys(w.ef).length))*(1+.06*zd())*sleva());
+function losPosil(bezZ){const G=C.G,l=G.lv-G.urov+1,j=l%10==0?3:l%5==0?2:1,k=mich(Object.keys(ST)),bl=k.filter(q=>['zivot','regen','kradez','pancir'].includes(q)),o=[bl[0],...k.filter(q=>q!=bl[0]).slice(0,3)];const z=bezZ?null:losStupen();if(z)o.pop();const l2=mich(o).map(k=>{const v=vzac(j);return{k,v,n:ST[k][2][v-1]}});if(z)l2.unshift(z);return l2}
+// úroveň zbraně mezi posilami: náhodně základní, nebo sekundární útok jedné z nesených zbraní
+const losStupen=()=>{const h=C.G.h,l=[];h.zbr.forEach((w,i)=>{for(const d of['ur','u2'])if(w[d]<maxU())l.push({k:'zb',i,d,v:2})});return los(l)},zvedni=(w,d)=>{w[d]++;C.G.kov=(C.G.kov||0)+1;C.prepocti(true);w.zar=max(w.zar,60)};
+const sleva=()=>C.G.mn.cena*(C.G.up.sleva?.6:1)*(REM[C.G.rem]?.[5]||1),cenaR=k=>round([0,52,80,58][RE[k][2]]*(1+.13*zd())*sleva()),cenaZ=w=>round((19+13*(w.ur-1)+8*(Object.keys(w.ef).length)+8*(w.u2-1))*(1+.06*zd())*sleva());
 const prodej=o=>max(1,round((o.typ=='zbran'?cenaZ(o.w):cenaR(o.k))*.4));
 // zbraň: co třetí doplňuje rozdělané spojení duší
 function zbran(plus=0){const G=C.G,m=1+st('stesti')/100;if(!G.pytel.length)G.pytel=mich(Object.keys(ZB).filter(maZb));let id;if(R()<.34){const c=Object.keys(ZB).filter(maZb).filter(z=>{const e=ZB[z].e;return!G.D[e]&&Object.values(SP).some(s=>s[0].includes(e)&&s[0].every(q=>q==e||G.D[q]>0))});if(c.length)id=los(c)}
  // rozdělaná proměna: občas přijde zbraň, která dá chybějící duši
  if(!id&&R()<.16){const w=los(G.h.zbr.filter(w=>!w.evo));const z=w&&Object.keys(ZB).find(q=>ZB[q].e==EVO[w.id].s);if(z&&maZb(z)&&(G.D[EVO[w.id].s]||0)<2)id=z}
- if(!id&&R()<.13)id=los(G.h.zbr).id;id=id||G.pytel.pop();const u=1+floor((zd()+R()*2.4)/3.1)+plus+(R()<.1*m),w=nova(id,u);if(zd()>2&&R()<.07+.02*zd())w.ef[los(Object.keys(EF).filter(q=>q!=ZB[id].e))]=1;return w}
+ if(!id&&R()<.13)id=los(G.h.zbr).id;id=id||G.pytel.pop();const u=1+floor((zd()+R()*2.4)/3.1)+plus+(R()<.1*m),w=nova(id,u,{},max(1,round(u-R()*1.3)));if(zd()>2&&R()<.07+.02*zd())w.ef[los(Object.keys(EF).filter(q=>q!=ZB[id].e))]=1;return w}
 function relikvie(){const G=C.G;if(!G.pytR.length)G.pytR=mich(Object.keys(RE).filter(maRe).filter(k=>!RE[k][3]&&!G.up[k]&&!(RE[k][2]==3&&R()<.5)));const k=G.pytR.pop();return k&&G.up[k]?relikvie():k||'zivot'}
 const zbozi=(z=R()<.5)=>{if(z){const w=zbran();return{typ:'zbran',w,cena:cenaZ(w)}}const k=relikvie();return{typ:'relikv',k,cena:cenaR(k)}};
 // ---------- průchod obrazovkami ----------
@@ -52,7 +54,7 @@ function vyber(typ,vz=0,co){if(typ=='dedictvi')return C.hrob.vyber(co.d);if(typ=
  if(typ=='zbran')bez(()=>({typ,w:zbran(vz)}),q=>q.w.id);
  else if(typ=='relikvie')bez(()=>{const k=relikvie();return vz&&RE[k][2]<2&&R()<.7?null:{typ:'relikv',k}},q=>q.k);
  else if(typ=='duse')bez(()=>({typ,k:los(Object.keys(EF).filter(k=>(G.D[k]||0)<MAXE)),n:1+(R()<.12+.03*zd())}),q=>q.k);
- else if(typ=='posila')return losPosil().map(p=>{const v=min(4,p.v+1);return{typ,k:p.k,v,n:ST[p.k][2][v-1]}});
+ else if(typ=='posila')return losPosil(1).map(p=>{const v=min(4,p.v+1);return{typ,k:p.k,v,n:ST[p.k][2][v-1]}});
  return o}
 function odmena(i){const G=C.G,o=G.mz.l[i];if(!o)return;if(o.typ=='duse'){dejDusi(o.k,o.n);ruch('tav')}else if(o.typ=='posila'){pridejS(o.k,o.n);ruch('vezmi')}else vezmi(o);dalsi()}
 function odmenaTav(i){const o=C.G.mz.l[i];if(o?.typ=='zbran'){vezmi(o,'tav');dalsi()}}
@@ -69,14 +71,14 @@ const H={stat:(k,n)=>pridejS(k,n),lec:n=>{const h=C.G.h;h.hp=min(h.mhp,h.hp+roun
  ztratRel(v){const G=C.G,k=los(G.rel.filter(q=>!v||RE[q][2]==v));G.rel.splice(G.rel.indexOf(k),1);if((G.up[k]-=SI[k]||1)<=0)delete G.up[k];C.prepocti();return k},
  ztratZbr(){const G=C.G,h=G.h,w=slabaZ();h.zbr=h.zbr.filter(q=>q!=w);h.iz=min(h.iz,h.zbr.length-1);C.prepocti(true);return w},
  ztratDuse(){const G=C.G,k=Object.keys(G.duse).sort((a,b)=>G.duse[a]-G.duse[b])[0];delete G.duse[k];return k},
- promen(){const G=C.G,h=G.h,s=h.zbr[h.iz],w=nova(los(Object.keys(ZB).filter(q=>maZb(q)&&!h.zbr.some(z=>z.id==q))),s.ur+1);h.zbr[h.iz]=w;videl('z',w.id);C.prepocti(true);return w},
- nahS(){const p=los(losPosil());pridejS(p.k,p.n);return `${ST[p.k][0].toLowerCase()} +${p.n}${ST[p.k][1]}`},mapa(t){C.kob?.mapa(t)}};
+ promen(){const G=C.G,h=G.h,s=h.zbr[h.iz],w=nova(los(Object.keys(ZB).filter(q=>maZb(q)&&!h.zbr.some(z=>z.id==q))),s.ur+1,{},s.u2+1);h.zbr[h.iz]=w;videl('z',w.id);C.prepocti(true);return w},
+ nahS(){const p=los(losPosil(1));pridejS(p.k,p.n);return `${ST[p.k][0].toLowerCase()} +${p.n}${ST[p.k][1]}`},mapa(t){C.kob?.mapa(t)}};
 const jde=(G,v)=>!v[2]||v[2](G);
 function udalost(i){const G=C.G,M=G.mz,v=UD[M.u].vol[i];if(M.vysl||!jde(G,v))return;ruch('tajna');M.vysl=v[3](H,G);if(M.u!='konec_'){G.udal=(G.udal||0)+1;videl('u',M.u)}if(M.b)M.b.pryc=1;C.prepocti();C.ui.mezi(G)}
 function udHotovo(){const G=C.G;if(G.mz.kob)zpet();else{G.mz.krok='';dalsi()}}
-const cenaP=()=>C.G.mz.zdarma>0?0:round((2+zd()*.55)*(1+C.G.mz.pre*.75)),cenaK=w=>round((16+13*w.ur)*(1+.05*zd())*sleva()),maxU=()=>2+floor((zd()+1)/2.6);
+const cenaP=()=>C.G.mz.zdarma>0?0:round((2+zd()*.55)*(1+C.G.mz.pre*.75)),cenaK=(w,d='ur')=>round((d=='ur'?16+13*w.ur:12+11*w.u2)*(1+.05*zd())*sleva()),maxU=()=>2+floor((zd()+1)/2.6);
 function prehod(){const G=C.G,M=G.mz,c=cenaP();if(G.mince<c){ruch('prazdno');return}G.mince-=c;if(c)M.pre++;else M.zdarma--;ruch('vym');if(M.krok=='posila')M.pos=losPosil();else if(M.krok=='odmena')M.l=vyber(M.odm,M.co?.v||0,M.co);else{M.zb=M.zb.map(o=>o&&o.drz?o:zbozi());if(M.b)M.b.zb=M.zb}C.ui.mezi(G)}
-function posila(i){const G=C.G,p=G.mz.pos[i];pridejS(p.k,p.n);G.urov--;ruch('vezmi');dalsi()}
+function posila(i){const G=C.G,p=G.mz.pos[i];if(p.k=='zb')zvedni(G.h.zbr[p.i],p.d);else pridejS(p.k,p.n);G.urov--;ruch('vezmi');dalsi()}
 function pridejS(k,n){const G=C.G,h=G.h;G.st[k]=(G.st[k]||0)+n;C.prepocti();if(k=='zivot'){if(n>0)h.hp+=n;h.hp=min(h.hp,h.mhp)}}
 // vzít zbraň: do volného místa, stejná se spojí (vyšší úroveň a duše), jinak se zbraň v ruce roztaví
 const slabaZ=()=>{const h=C.G.h;return h.zbr.filter((_,i)=>i!=h.iz).sort((a,b)=>!!a.evo-!!b.evo||a.ur-b.ur)[0]||h.zbr[h.iz]};
@@ -85,14 +87,14 @@ const bras=()=>min(BRAS,C.G.mn?.bras||9);
 // brašna unese šest druhů duší; nový druh vytlačí nejslabší (nejnižší stupeň, nejmíň spojení)
 const vytlaci=q=>{const G=C.G,D=G.duse,n=Object.keys(duseZ(q)).filter(k=>!D[k]),m=Object.keys(D).length+n.length-bras();if(m<=0)return[];return Object.keys(D).map(k=>[k,D[k]*10+spoje(G.D).filter(s=>SP[s][0].includes(k)).length]).sort((a,b)=>a[1]-b[1]).slice(0,m).map(a=>a[0])};
 function pust(q){const G=C.G;for(const k of vytlaci(q))delete G.duse[k];pridej(G.duse,duseZ(q));if(G.up.zlab){const l=Object.keys(EF).filter(e=>G.D[e]>0&&(G.duse[e]||0)<MAXE);if(l.length)pridej(G.duse,{[los(l)]:G.up.zlab})}G.tav++}
-function vezmi(o,jak){const G=C.G,h=G.h,pred=spoje(G.D);if(o.typ=='relikv'){videl('r',o.k);G.up[o.k]=(G.up[o.k]||0)+(SI[o.k]||1);G.rel.push(o.k);C.Q.vzato(o.k);C.prepocti();ruch('vezmi')}else if(jak=='tav'){pust(o.w);ruch('tav')}else{videl('z',o.w.id);const[k,i]=kam(o.w);if(k=='spoj'){const w=h.zbr[i];w.ur=max(w.ur,o.w.ur)+1;pust(o.w);ruch('tav')}else if(k=='volno'){h.zbr.push(o.w);ruch('vezmi')}else{pust(h.zbr[i]);h.zbr[i]=o.w;ruch('vezmi')}}C.prepocti(true);const n=spoje(G.D).filter(k=>!pred.includes(k));if(G.mz)G.mz.nove=n;return n}
+function vezmi(o,jak){const G=C.G,h=G.h,pred=spoje(G.D);if(o.typ=='relikv'){videl('r',o.k);G.up[o.k]=(G.up[o.k]||0)+(SI[o.k]||1);G.rel.push(o.k);C.Q.vzato(o.k);C.prepocti();ruch('vezmi')}else if(jak=='tav'){pust(o.w);ruch('tav')}else{videl('z',o.w.id);const[k,i]=kam(o.w);if(k=='spoj'){const w=h.zbr[i];w.ur=max(w.ur,o.w.ur)+1;w.u2=max(w.u2,o.w.u2)+1;pust(o.w);ruch('tav')}else if(k=='volno'){h.zbr.push(o.w);ruch('vezmi')}else{pust(h.zbr[i]);h.zbr[i]=o.w;ruch('vezmi')}}C.prepocti(true);const n=spoje(G.D).filter(k=>!pred.includes(k));if(G.mz)G.mz.nove=n;return n}
 function truhla(jak){const G=C.G,o=G.mz.truh;if(!o)return;if(jak=='prodat'){G.mince+=prodej(o);ruch('mince')}else vezmi(o,jak);G.mz.truh=null;dalsi()}
 // klíčový uzel Blood money: chybějící mince jde doplatit zdravím
 const dost=c=>C.G.mince>=c||!!C.G.um.kl_dlu&&C.G.h.hp>Math.ceil((c-C.G.mince)/4);
 function plat(c){const G=C.G;if(!dost(c)){ruch('prazdno');C.ui.chybi(c-G.mince);return false}if(G.mince<c){G.h.hp-=Math.ceil((c-G.mince)/4);G.mince=0}else G.mince-=c;return true}
 function koupit(i,jak){const G=C.G,o=G.mz.zb[i];if(!o)return;if(!plat(o.cena))return;G.mz.zb[i]=null;vezmi(o,jak);C.ui.mezi(G)}
 function drz(i){const o=C.G.mz.zb[i];ruch('paka');if(o)o.drz=!o.drz;C.ui.mezi(C.G)}
-function kovat(i){const G=C.G,w=G.h.zbr[i],c=cenaK(w);if(w.ur>=maxU()){ruch('prazdno');return}if(!plat(c))return;w.ur++;C.prepocti(true);ruch('tav');C.ui.mezi(G)}
+function kovat(i,d='ur'){const G=C.G,w=G.h.zbr[i],c=cenaK(w,d);if(w[d]>=maxU()){ruch('prazdno');return}if(!plat(c))return;zvedni(w,d);ruch('tav');C.ui.mezi(G)}
 // proměna zbraně: splněná úroveň i duše, platí se jako kování
 function promena(i){const G=C.G,w=G.h.zbr[i];if(!jdeEvo(w,G.D)||!plat(cenaK(w)))return;w.evo=1;G.evoN=(G.evoN||0)+1;videl('e',w.id);C.prepocti(true);ruch('tajna');ruch('tav');G.mz.promena=i;C.ui.mezi(G)}
 function prodat(i){const G=C.G,h=G.h;if(h.zbr.length<2)return;const w=h.zbr[i];G.mince+=prodej({typ:'zbran',w});h.zbr.splice(i,1);h.iz=min(h.iz>i?h.iz-1:h.iz,h.zbr.length-1);C.prepocti(true);ruch('mince');C.ui.mezi(G)}

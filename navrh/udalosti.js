@@ -19,7 +19,7 @@ obesenec:{n:'The Hanged Man',ik:'obesenec',m:'stromN',t:'He turns slowly on the 
  ['“Strike sooner”','+12% fire rate, −5% move speed',0,H=>{H.stat('tempo',12);H.stat('pohyb',-5);return 'Your fingers move before you think.'}],
  ['Cut him down','+1 talent point',0,(H,G)=>{G.bodN=(G.bodN||0)+1;return 'He thanks you and walks into the wall.'}]]},
 kovar:{n:'The Blind Smith',ik:'kovar',m:'kovadl',t:'He weighs your weapon in his palms and names its faults without looking.',vol:[
- ['Let him sharpen it','30 coins: the weapon in hand gains a level',G=>G.mince>=30,(H,G)=>{G.mince-=30;const w=G.h.zbr[G.h.iz];w.ur++;H.prepocti();return `${jmZ(w)} comes back brighter.`}],
+ ['Let him sharpen it','30 coins: the primary attack of the weapon in hand gains a level',G=>G.mince>=30,(H,G)=>{G.mince-=30;const w=G.h.zbr[G.h.iz];w.ur++;H.prepocti();return `${jmZ(w)} comes back brighter.`}],
  ['Let him melt it','The weapon in hand becomes a random one, one level higher',0,(H,G)=>{const w=H.promen();return `He hands you a ${ZB[w.id].n.toLowerCase()}, still hot.`}],
  ['Work the bellows','+20 explosion damage',0,H=>{H.stat('vybuch',20);return 'The heat stays in your lungs.'}]]},
 jmeno:{n:'The Nameless Grave',ik:'jmeno',m:'nahrob',t:'The stone is blank and the soil is fresh. A chisel lies on top.',vol:[
@@ -28,7 +28,7 @@ jmeno:{n:'The Nameless Grave',ik:'jmeno',m:'nahrob',t:'The stone is blank and th
  ['Say a prayer','Restores 40% health',0,(H,G)=>{H.lec(round(G.h.mhp*.4));return 'The silence answers kindly.'}]]},
 sbor:{n:'The Choir of Skulls',ik:'sbor',m:'hromada',t:'Forty skulls on forty shelves draw breath at the same time.',vol:[
  ['Sing with them','Spells are 20% stronger for the rest of the run',0,(H,G)=>{G.kouzS=(G.kouzS||1)*1.2;return 'You learn the second voice.'}],
- ['Conduct','+30% heat',0,H=>{H.stat('zar',30);return 'They follow your hand exactly.'}],
+ ['Conduct','+30% charge speed',0,H=>{H.stat('zar',30);return 'They follow your hand exactly.'}],
  ['Take one from the shelf','+16% haunting',0,H=>{H.stat('duch',16);return 'It hums whenever your weapons move.'}]]},
 zrcadlo:{n:'The Dust Mirror',ik:'zrcadlo',m:'zrcadlo',t:'Your reflection arrives a moment late and holds things you do not.',vol:[
  ['Take what it holds','Copy one of your relics',G=>G.rel.some(k=>RE[k][2]==1),(H,G)=>{const k=los(G.rel.filter(k=>RE[k][2]==1));H.dejRel(k);return `Now there are two: ${RE[k][0]}.`}],
@@ -71,7 +71,7 @@ pes_:{vz:1,n:'The Dog',ik:'pes_',m:'pesak',t:'A dog lies on a grave with a piece
 divadlo:{vz:1,n:'The Small Theatre',ik:'divadlo',m:'divadlo',t:'A puppet stage no bigger than a coffin. The puppet on it has your hat, your coat and your spade. It has just finished digging.',vol:[
  ['Applaud','+25% damage, +25% fire rate, −8 health',G=>G.h.mhp>16,H=>{H.stat('sila',25);H.stat('tempo',25);H.stat('zivot',-8);return 'It bows. You feel your own back bend.'}],
  ['Look behind the stage','A trophy of the puppeteer',G=>!G.up.nitky,H=>{H.dejRel('nitky');return 'Nobody is there. The strings go straight up into the dark.'}],
- ['Cut one string','The weapon in hand gains two levels',0,(H,G)=>{G.h.zbr[G.h.iz].ur+=2;H.prepocti();return 'Its right arm drops. Yours feels lighter.'}]]},
+ ['Cut one string','Both attacks of the weapon in hand gain a level',0,(H,G)=>{G.h.zbr[G.h.iz].ur++;G.h.zbr[G.h.iz].u2++;H.prepocti();return 'Its right arm drops. Yours feels lighter.'}]]},
 snih_:{vz:1,n:'Snow',ik:'snih_',m:'kopecS_',t:'It is snowing in one corner of the room. There is no hole in the ceiling. Under the snow is a mound the size of a person, and no stone.',vol:[
  ['Clear the snow','+3 talent points, +20% spell strength',0,(H,G)=>{G.bodN=(G.bodN||0)+3;G.kouzS=(G.kouzS||1)*1.2;return 'The ground beneath is soft. Somebody dug here first, and dug properly.'}],
  ['Leave a coin','−10 coins. A guardian angel for this floor',G=>G.mince>=10,(H,G)=>{G.mince-=10;G.andel=(G.andel||0)+1;return 'The coin sinks without a sound.'}],

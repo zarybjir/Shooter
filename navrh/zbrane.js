@@ -1,25 +1,25 @@
 // Zbraně, duše a spojení. Zbraň je vyměnitelný základ, duše každé získané zbraně zůstává hrdinovi a platí pro všechno, čím střílí.
 export const EF={broky:['+shots','#ffd23f'],krit:['crit','#ff4a5a'],kad:['rapid fire','#ffe9a0'],prur:['pierce','#e6edff'],vyb:['blast','#ff8a1a'],sila:['power','#ff2a3a'],ohen:['fire','#ff6a1a'],blesk:['lightning','#7fd8ff'],navrat:['return','#f4e7c8'],nav:['homing','#ffb52e'],odr:['bounce','#c4d0e4'],vel:['size','#ffc928'],lebka:['skulls','#f4e7c8'],mraz:['frost','#bff0ff'],zpet:['rear fire','#ff7ac0'],hak:['pull','#c9a24a'],mor:['plague','#a8ff2e'],upir:['vampire','#ff3a5a']};
-// n název, p popis, e efekt duše, kad perioda, nab zásobník, pre přebití, ks střel, roz rozptyl, v rychlost, d poškození, t dolet v s, r poloměr, k odhoz, pc váha efektů na zásah
+// n název, c vlastní odstín, p popis, e efekt duše, kad perioda, nab zásobník, pre přebití, ks střel, roz rozptyl, v rychlost, d poškození, t dolet v s, r poloměr, k odhoz, pc váha efektů na zásah
 export const ZB={
-brok:{n:'Shotgun',p:'Seven pellets at close range',e:'broky',kad:.38,nab:5,pre:.75,ks:7,roz:.46,v:36,d:.95,t:.27,r:.24,k:3,pc:.35,ot:.5},
-revo:{n:'Revolver',p:'Accurate shots, frequent crits',e:'krit',kad:.2,nab:7,pre:.65,ks:1,roz:.02,v:50,d:2.7,t:.6,r:.24,k:6,krit:.25,ot:.32},
-samo:{n:'Submachine gun',p:'Long, fast burst',e:'kad',kad:.068,nab:34,pre:.9,ks:1,roz:.16,v:42,d:1,t:.5,r:.22,k:1.5,pc:.3,ot:.12},
-kuse:{n:'Crossbow',p:'Bolt pierces a whole line',e:'prur',kad:.46,nab:5,pre:.7,ks:1,roz:0,v:56,d:6,t:.7,r:.28,k:9,pr:4,ot:.38,typ:'sip'},
-kadi:{n:'Censer',p:'Explosive ball',e:'vyb',kad:.52,nab:4,pre:.95,ks:1,roz:.03,v:23,d:4.9,t:.85,r:.38,k:0,bum:2.3,ot:.45,typ:'koule'},
-puska:{n:'Bone rifle',p:'One massive shot',e:'sila',kad:.85,nab:3,pre:.9,ks:1,roz:0,v:95,d:10.2,t:.35,r:.34,k:14,pr:9,ot:.8,typ:'paprsek'},
-svice:{n:'Candelabra',p:'Stream of flames',e:'ohen',kad:.045,nab:60,pre:1,ks:1,roz:.36,v:17,d:.42,t:.36,r:.5,k:.4,pr:9,pc:.28,vl:{ohen:1},ot:.05,typ:'plamen'},
-hromn:{n:'Storm candle',p:'Lightning jumps between targets',e:'blesk',kad:.24,nab:12,pre:.8,ks:1,roz:0,v:0,d:2,t:0,r:0,k:2,pc:.8,skok:3,ot:.2,typ:'blesk'},
-zebro:{n:'Rib',p:'Flies out and back',e:'navrat',kad:.42,nab:4,pre:.55,ks:1,roz:.05,v:27,d:4.3,t:.36,r:.55,k:5,pr:99,ret:1,ot:.2,typ:'zebro'},
-roj:{n:'Hive',p:'Flies find their own targets',e:'nav',kad:.11,nab:22,pre:.9,ks:1,roz:.9,v:16,d:1.42,t:1.7,r:.24,k:.6,nav:9,pc:.4,ot:.08,typ:'moucha'},
-pila:{n:'Saw',p:'Blade bounces off walls',e:'odr',kad:.6,nab:3,pre:.85,ks:1,roz:0,v:24,d:3.7,t:2.2,r:.55,k:2,pr:99,od:4,opak:.22,pc:.7,ot:.3,typ:'pila'},
-pist:{n:'Organ pipe',p:'Wide wave knocks everyone back',e:'vel',kad:.5,nab:5,pre:.8,ks:1,roz:0,v:22,d:3.4,t:.5,r:1.0,k:15,pr:99,rust:2.6,ot:.35,typ:'vlna'},
-lebk:{n:'Skull launcher',p:'Skulls chase a target and explode',e:'lebka',kad:.48,nab:5,pre:.85,ks:1,roz:.2,v:19,d:4.6,t:1.6,r:.45,k:4,nav:4.5,bum:1.7,ot:.35,typ:'lebka'},
-slzy:{n:'Widow’s tears',p:'Three ice shards that freeze',e:'mraz',kad:.26,nab:8,pre:.75,ks:3,roz:.26,v:38,d:1.42,t:.5,r:.24,k:2,pc:.6,vl:{mraz:1},ot:.2,typ:'led'},
-dvoj:{n:'Twin',p:'Fires forward and backward',e:'zpet',kad:.13,nab:18,pre:.75,ks:1,roz:.06,v:44,d:1.9,t:.5,r:.23,k:3,pc:.6,vl:{zpet:1},ot:.16},
-harp:{n:'Harpoon',p:'Pulls targets toward you',e:'hak',kad:.5,nab:4,pre:.7,ks:1,roz:0,v:52,d:3.7,t:.45,r:.34,k:0,pr:2,vl:{hak:2},ot:.3,typ:'harp'},
-flas:{n:'Plague flask',p:'Poison cloud that spreads',e:'mor',kad:.55,nab:4,pre:.9,ks:1,roz:.03,v:20,d:1.15,t:.75,r:.36,k:0,mrak:2.1,vl:{mor:2},ot:.2,typ:'flaska'},
-kosa:{n:'Blood scythe',p:'Wide arc at close range',e:'upir',kad:.4,nab:5,pre:.6,ks:1,roz:0,v:27,d:4.2,t:.15,r:1.6,k:9,pr:99,ot:.35,typ:'kosa'}};
+brok:{n:'Shotgun',c:'#ffb48a',p:'Seven pellets at close range',e:'broky',kad:.38,nab:5,pre:.75,ks:7,roz:.46,v:36,d:.95,t:.27,r:.24,k:3,pc:.35,ot:.5},
+revo:{n:'Revolver',c:'#e4d4ff',p:'Accurate shots, frequent crits',e:'krit',kad:.2,nab:7,pre:.65,ks:1,roz:.02,v:50,d:2.7,t:.6,r:.24,k:6,krit:.25,ot:.32},
+samo:{n:'Submachine gun',c:'#5affc0',p:'Long, fast burst',e:'kad',kad:.068,nab:34,pre:.9,ks:1,roz:.16,v:42,d:1,t:.5,r:.22,k:1.5,pc:.3,ot:.12},
+kuse:{n:'Crossbow',c:'#36d6c8',p:'Bolt pierces a whole line',e:'prur',kad:.46,nab:5,pre:.7,ks:1,roz:0,v:56,d:6,t:.7,r:.28,k:9,pr:4,ot:.38,typ:'sip'},
+kadi:{n:'Censer',c:'#cf6aff',p:'Explosive ball',e:'vyb',kad:.52,nab:4,pre:.95,ks:1,roz:.03,v:23,d:4.9,t:.85,r:.38,k:0,bum:2.3,ot:.45,typ:'koule'},
+puska:{n:'Bone rifle',c:'#8fe6ff',p:'One massive shot',e:'sila',kad:.85,nab:3,pre:.9,ks:1,roz:0,v:95,d:10.2,t:.35,r:.34,k:14,pr:9,ot:.8,typ:'paprsek'},
+svice:{n:'Candelabra',c:'#ff8a1a',p:'Stream of flames',e:'ohen',kad:.045,nab:60,pre:1,ks:1,roz:.36,v:17,d:.42,t:.36,r:.5,k:.4,pr:9,pc:.28,vl:{ohen:1},ot:.05,typ:'plamen'},
+hromn:{n:'Storm candle',c:'#5f86ff',p:'Lightning jumps between targets',e:'blesk',kad:.24,nab:12,pre:.8,ks:1,roz:0,v:0,d:2,t:0,r:0,k:2,pc:.8,skok:3,ot:.2,typ:'blesk'},
+zebro:{n:'Rib',c:'#ffe8c4',p:'Flies out and back',e:'navrat',kad:.42,nab:4,pre:.55,ks:1,roz:.05,v:27,d:4.3,t:.36,r:.55,k:5,pr:99,ret:1,ot:.2,typ:'zebro'},
+roj:{n:'Hive',c:'#c6ec3a',p:'Flies find their own targets',e:'nav',kad:.11,nab:22,pre:.9,ks:1,roz:.9,v:16,d:1.42,t:1.7,r:.24,k:.6,nav:9,pc:.4,ot:.08,typ:'moucha'},
+pila:{n:'Saw',c:'#8fb0ff',p:'Blade bounces off walls',e:'odr',kad:.6,nab:3,pre:.85,ks:1,roz:0,v:24,d:3.7,t:2.2,r:.55,k:2,pr:99,od:4,opak:.22,pc:.7,ot:.3,typ:'pila'},
+pist:{n:'Organ pipe',c:'#a884ff',p:'Wide wave knocks everyone back',e:'vel',kad:.5,nab:5,pre:.8,ks:1,roz:0,v:22,d:3.4,t:.5,r:1.0,k:15,pr:99,rust:2.6,ot:.35,typ:'vlna'},
+lebk:{n:'Skull launcher',c:'#62ff86',p:'Skulls chase a target and explode',e:'lebka',kad:.48,nab:5,pre:.85,ks:1,roz:.2,v:19,d:4.6,t:1.6,r:.45,k:4,nav:4.5,bum:1.7,ot:.35,typ:'lebka'},
+slzy:{n:'Widow’s tears',c:'#5cdcff',p:'Three ice shards that freeze',e:'mraz',kad:.26,nab:8,pre:.75,ks:3,roz:.26,v:38,d:1.42,t:.5,r:.24,k:2,pc:.6,vl:{mraz:1},ot:.2,typ:'led'},
+dvoj:{n:'Twin',c:'#ff86d0',p:'Fires forward and backward',e:'zpet',kad:.13,nab:18,pre:.75,ks:1,roz:.06,v:44,d:1.9,t:.5,r:.23,k:3,pc:.6,vl:{zpet:1},ot:.16},
+harp:{n:'Harpoon',c:'#3fa0ff',p:'Pulls targets toward you',e:'hak',kad:.5,nab:4,pre:.7,ks:1,roz:0,v:52,d:3.7,t:.45,r:.34,k:0,pr:2,vl:{hak:2},ot:.3,typ:'harp'},
+flas:{n:'Plague flask',c:'#a2ff22',p:'Poison cloud that spreads',e:'mor',kad:.55,nab:4,pre:.9,ks:1,roz:.03,v:20,d:1.15,t:.75,r:.36,k:0,mrak:2.1,vl:{mor:2},ot:.2,typ:'flaska'},
+kosa:{n:'Blood scythe',c:'#ff52e0',p:'Wide arc at close range',e:'upir',kad:.4,nab:5,pre:.6,ks:1,roz:0,v:27,d:4.2,t:.15,r:1.6,k:9,pr:99,ot:.35,typ:'kosa'}};
 // proměny: zbraň aspoň IV. úrovně a duše s druhého stupně dají novou zbraň se stejným základem. z = změněné hodnoty, poškození navíc o čtvrtinu
 export const EVO={
 brok:{n:'Widowmaker',p:'Twelve pellets, each piercing two targets',s:'prur',z:{ks:12,roz:.62,pr:2,nab:6,ot:.65}},
@@ -56,11 +56,57 @@ export const pridej=(kam,co)=>{for(const k in co)kam[k]=Math.min(MAXE,(kam[k]||0
 export const soucet=(duse,zbr)=>zbr.reduce((o,w)=>pridej(o,duseZ(w)),{...duse});
 export const spoje=D=>Object.keys(SP).filter(k=>SP[k][0].every(q=>D[q]>0));
 // st = vlastnosti z posil (procenta), up = relikvie, D = duše
-export function spocti(w,up={},D={},st={}){const b=w.evo?{...ZB[w.id],...EVO[w.id].z}:ZB[w.id],q=k=>(D[k]||0)+(b.vl?.[k]||0),v=k=>(st[k]||0)/100,s=w.s={...b},u=UR(w.ur),op=up.opile?1:0,vic=b.ks>2,te=max(.35,1+v('tempo'));s.sp={};for(const k of spoje(D))s.sp[k]=1;s.ur=u*max(.3,1+v('sila'));s.zv=1+v('zivly');s.ks=b.ks+(vic?2:1)*q('broky')+(op?2:0);s.roz=b.roz+(vic?.05:.11)*q('broky')+op*.3;s.kad=b.kad/(1+.11*q('kad'))/te;s.nab=Math.ceil(b.nab*(1+.12*q('kad')+.35*(up.sklad||0)));s.pre=b.pre/(1+.1*q('kad'))/te;
+export function spocti(w,up={},D={},st={}){const b=zakl(w),q=k=>(D[k]||0)+(b.vl?.[k]||0),v=k=>(st[k]||0)/100,s=w.s={...b},u=UR(w.ur),op=up.opile?1:0,vic=b.ks>2,te=max(.35,1+v('tempo'));s.sp={};for(const k of spoje(D))s.sp[k]=1;s.ur=u*max(.3,1+v('sila'));s.zv=1+v('zivly');s.ks=b.ks+(vic?2:1)*q('broky')+(op?2:0);s.roz=b.roz+(vic?.05:.11)*q('broky')+op*.3;s.kad=b.kad/(1+.11*q('kad'))/te;s.nab=Math.ceil(b.nab*(1+.12*q('kad')+.35*(up.sklad||0)));s.pre=b.pre/(1+.1*q('kad'))/te;
  s.d=b.d*s.ur*(1+.17*q('sila'))*(1+.06*(q('prur')+q('odr')+q('vel')))*(vic?1:(1+.5*q('broky'))/(1+q('broky')))*(up.sklen?1.7:1)*(w.evo?1.25:1);s.v=b.v*(1+.06*q('sila'));s.t=b.t*(1+.07*q('sila'))*(s.sp.bludny?1.4:1)*max(.5,1+v('dosah'));s.pr=(b.pr||0)+q('prur');s.od=(b.od||0)+q('odr')*(b.od?2:1)+(s.sp.bludny?1:0);s.nav=(b.nav||0)+2.2*q('nav');s.ret=(b.ret||0)+(q('navrat')>0?1:0)+(q('navrat')>2?1:0);s.r=b.r*(1+.18*q('vel'));s.k=b.k*(1+.35*q('vel'));s.krit=(b.krit||.05)+.09*q('krit')+v('krit');s.skok=b.skok||0;s.pc=b.pc||1;for(const k of['ohen','mraz','mor','blesk','vyb','lebka','zpet','hak','upir','vel'])s['e_'+k]=q(k);
- const p=[['ohen','#ff8a1a'],['mraz','#9fe8ff'],['mor','#a8ff2e'],['blesk','#8fb8ff'],['vyb','#ff5a1a'],['krit','#ff4a5a']].filter(([k])=>q(k)).sort((a,c)=>q(c[0])-q(a[0]));s.bar=p[0]?.[1]||'#bfe6ff';s.bar2=p[1]?.[1]||s.bar;s.dos=b.typ=='blesk'?(8.5+1.2*q('nav'))*max(.6,1+v('dosah')):s.v*s.t+(b.typ=='kosa'?1.2:.3);return s}
-export const nova=(id,ur=1,ef={})=>({id,ur,ef:{...ef},nab:99,pre:0});
+ const p=[['ohen','#ff8a1a'],['mraz','#9fe8ff'],['mor','#a8ff2e'],['blesk','#8fb8ff'],['vyb','#ff5a1a'],['krit','#ff4a5a']].filter(([k])=>q(k)).sort((a,c)=>q(c[0])-q(a[0]));s.bar=b.c;s.bar2=p[0]?.[1]||(w.id=='dvoj'?'#7ec8ff':b.c);s.dos=b.typ=='blesk'?(8.5+1.2*q('nav'))*max(.6,1+v('dosah')):s.v*s.t+(b.typ=='kosa'?1.2:.3);s.jed=(SEK[w.id].dva<=w.u2?2:1)+(up.nadoba||0);return s}
+// ur úroveň základního útoku, u2 sekundárního, zar jeho nabití (100 = jedno)
+export const nova=(id,ur=1,ef={},u2=1)=>({id,ur,u2,zar:0,ef:{...ef},nab:99,pre:0});
 // přepočet papírové síly na naměřenou (horda i jeden cíl), jen pro karty v kramu
 export const VK={puska:1.4,harp:2.6,flas:9.5,brok:.85,kuse:1.3,zebro:1.7,kosa:1.6,revo:1.05,samo:1,hromn:1.85,svice:1.75,pist:2.1,kadi:1.65,lebk:1.5,dvoj:1.05,slzy:.95,roj:1.15,pila:.8};
-// speciální útoky, nabíjí je uhýbání
-export const SPEC={brok:['Salvo','Three waves of pellets in all directions'],revo:['High noon','Time slows, six guaranteed hits'],samo:['Hailstorm','Two seconds without reloading'],kuse:['Gate','Nine bolts side by side'],kadi:['Air raid','Line of explosions ahead of you'],puska:['Cannon shot','Beam through the whole horde'],svice:['Ring of fire','Flames spread around you'],hromn:['Storm','Twelve lightning strikes on targets'],zebro:['Cage','Ribs circle you and block shots'],roj:['Queen','Releases the whole hive'],pila:['Buzzsaws','Three giant blades'],pist:['Conductor','Clears shots and stuns'],lebk:['Giant','Large skull with a large explosion'],slzy:['Ice age','Freezes everything nearby'],dvoj:['Double','Fires alongside you for six seconds'],harp:['Vortex','Pulls everyone to one spot'],flas:['Epidemic','Infects everyone nearby'],kosa:['Reaping','Three lunges through enemies']};
+// ---------- stupně základního útoku ----------
+// Každá úroveň zvedne poškození, třetí a pátá přidají ještě něco navíc. Klíč s hvězdičkou násobí, ostatní se přičítají, vl jsou vrozené duše.
+export const PR={
+brok:[['Two more pellets',{ks:2}],['Pellets pierce one target',{pr:1}]],
+revo:[['Two more rounds, +10% crit chance',{nab:2,krit:.1}],['Bullets ricochet to another enemy',{od:1}]],
+samo:[['Magazine half again as large',{'*nab':1.5}],['Bullets pierce one target',{pr:1}]],
+kuse:[['Fires two bolts',{ks:1,roz:.1,'*d':.65}],['Fires and reloads 30% faster',{'*kad':.77,'*pre':.7}]],
+kadi:[['Blast 25% wider',{'*bum':1.25}],['Throws two balls',{ks:1,roz:.34,'*d':.65}]],
+puska:[['One more round, wider shot',{nab:1,'*r':1.5}],['Fires and reloads 30% faster',{'*kad':.77,'*pre':.7}]],
+svice:[['Flames reach 30% farther',{'*t':1.3}],['Wider flames that burn hotter',{'*r':1.3,vl:{ohen:1}}]],
+hromn:[['Jumps to two more targets',{skok:2}],['Two bolts at once',{ks:1}]],
+zebro:[['Throws two ribs',{ks:1,roz:.4,'*d':.7}],['Comes back twice',{ret:1}]],
+roj:[['A third more flies',{'*nab':1.33,'*kad':.77}],['Flies sting twice',{pr:1}]],
+pila:[['Three more bounces',{od:3}],['Throws two blades',{ks:1,roz:.34,'*d':.7}]],
+pist:[['Wave 30% wider',{'*r':1.3}],['Plays 30% faster, pushes harder',{'*kad':.77,'*k':1.5}]],
+lebk:[['Explosion 30% larger',{'*bum':1.3}],['Launches two skulls',{ks:1,roz:.5,'*d':.65}]],
+slzy:[['Two more shards',{ks:2,roz:.1}],['Shards pierce one target',{pr:1}]],
+dvoj:[['Magazine half again as large',{'*nab':1.5}],['Fires to one side as well',{vl:{zpet:1}}]],
+harp:[['Pierces two more targets',{pr:2}],['Fires and reloads 30% faster',{'*kad':.77,'*pre':.7}]],
+flas:[['Cloud 25% larger',{'*mrak':1.25}],['Throws two flasks',{ks:1,roz:.42,'*d':.7}]],
+kosa:[['Arc 20% wider',{'*r':1.2}],['The arc flies back',{ret:1}]]};
+export const PRU=[3,5];
+// základ zbraně po stupních; proměněná zbraň střílí víc kusů už sama, proto jí stupeň poškození nesníží
+const zakl=w=>{const b=w.evo?{...ZB[w.id],...EVO[w.id].z}:{...ZB[w.id]};PRU.forEach((u,i)=>{if(w.ur<u)return;const z=PR[w.id][i][1];for(const k in z)if(k=='vl'){b.vl={...b.vl};for(const q in z.vl)b.vl[q]=(b.vl[q]||0)+z.vl[q]}else if(k[0]=='*'){const q=k.slice(1);b[q]=(b[q]||0)*(q=='d'&&w.evo?1:z[k]);if(q=='nab')b.nab=Math.round(b.nab)}else b[k]=(b[k]||0)+z[k]});return b};
+// ---------- sekundární útok ----------
+// n název, p popis, t vteřiny zásahů na jedno nabití, l stupně II až V, dva = od kterého stupně drží dvě nabití
+export const SEK={
+brok:{n:'Salvo',p:'Two rings of pellets all around',t:8,l:['A third ring','Pellets pierce two more targets','Holds two charges','The last ring explodes'],dva:4},
+revo:{n:'High noon',p:'Time slows for four aimed shots',t:10,l:['Six shots','Each kill returns 15% charge','Shots bounce to another enemy','Ten shots']},
+samo:{n:'Tripod',p:'Plants a gun that fires for 5 s',t:10,l:['Stands for 8 s','Its bullets pierce','Holds two charges','Explodes when it runs dry'],dva:4},
+kuse:{n:'Gate',p:'Seven bolts side by side',t:8,l:['A second volley follows','Bolts pin enemies for 1.5 s','Eleven bolts','Holds two charges'],dva:5},
+kadi:{n:'Procession',p:'Five explosions in a line',t:9,l:['Seven explosions','Leaves burning ground','Explosions 30% wider','Three lines in a fan']},
+puska:{n:'Last word',p:'A beam through everything in line',t:12,l:['Beam twice as wide','Reloads every weapon','Lightning jumps from the enemies it hits','A second beam follows']},
+svice:{n:'Ring of fire',p:'Flames spread out around you',t:9,l:['Spreads a third farther','Burns twice as long','Grants a shield against one hit','A second ring follows']},
+hromn:{n:'Storm',p:'Eight lightning strikes on targets',t:10,l:['Twelve strikes','Strikes stun for 1 s','Eighteen strikes','Each strike jumps to three more']},
+zebro:{n:'Cage',p:'Ribs circle you and block shots, 4 s',t:12,l:['Lasts 6 s','Twelve ribs','The ribs fly outward at the end','Each blocked shot returns 3% charge']},
+roj:{n:'Queen',p:'Releases 18 homing flies',t:8,l:['Twenty-eight flies','Flies carry plague','Holds two charges','Flies sting three targets'],dva:4},
+pila:{n:'Buzzsaws',p:'Two giant bouncing blades',t:9,l:['Three blades','Blades last half again as long','Blades drag enemies along','Five blades']},
+pist:{n:'Conductor',p:'Clears shots and stuns everyone nearby',t:10,l:['Stuns 1 s longer','Restores one dodge','Holds two charges','A second, stronger chord follows'],dva:4},
+lebk:{n:'Giant',p:'A large skull with a large explosion',t:10,l:['Explosion 30% larger','Bursts into four small skulls','Holds two charges','Two giants'],dva:4},
+slzy:{n:'Ice age',p:'Freezes everyone, clears shots',t:12,l:['Reaches 40% farther','Frozen 1 s longer','Throws shards in every direction','A second wave follows']},
+dvoj:{n:'Double',p:'A twin fires beside you for 5 s',t:12,l:['Stays for 8 s','The twin fires 40% faster','Its bullets pierce','Explodes when it leaves']},
+harp:{n:'Vortex',p:'Pulls everyone in and explodes',t:10,l:['Explosion 30% larger','Pulls from twice as far','Holds two charges','Survivors are stunned for 2 s'],dva:4},
+flas:{n:'Epidemic',p:'Infects everyone, leaves four clouds',t:10,l:['Seven clouds','Clouds last twice as long','Holds two charges','Double plague dose'],dva:4},
+kosa:{n:'Reaping',p:'Two untouchable lunges',t:8,l:['Three lunges','Kills on the way heal 1','Holds two charges','Five lunges'],dva:4}};
+// co přinese další úroveň: k = 'ur' základní útok, 'u2' sekundární
+export const stupen=(w,k,u=w[k]+1)=>k=='ur'?(PRU.includes(u)?PR[w.id][PRU.indexOf(u)][0]:'')||'':SEK[w.id].l[u-2]||'';

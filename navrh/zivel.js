@@ -50,9 +50,9 @@ export function proud(C,b,p,t,X,zare,sv){
  if(p<.3)X.plamen.dej(x-b.vx/v*.1,y+q*.1,z-b.vz/v*.1,q*.8,q*1.5,1,fp?0:-.87,fp?C.yaw:0,.2*sin(t*13+b.n),c,(fp?.28:.5)*(1-p*3.3));
  sv.dej(x,z,3.8,c,.3*min(1,(1-p)*4));
 }
-const paleta={sip:'#77e9db',harp:'#ffc568',lebka:'#90ff77',moucha:'#c6ec3a',led:'#6ddcff',koule:'#da82ff',pila:'#ff7a29',zebro:'#ffdfb5',flaska:'#aaff27',paprsek:'#a3ecff',kosa:'#ff2554',vlna:'#c494ff'};
+const tvar=new Set(['sip','harp','lebka','moucha','led','koule','pila','zebro','flaska','paprsek','kosa','vlna']);
 export function ocas(b,p,t,X,zare){
- const c=paleta[b.typ];if(!c||!b.w)return;
+ if(!tvar.has(b.typ)||!b.w)return;const c=b.s.bar;
  const v=hypot(b.vx,b.vz)||1,a=b.vx/v,d=b.vz/v,y=b.typ=='flaska'?b.y+sin(p*Math.PI)*1.2:b.typ=='pila'?.7:b.y;
  const l=min(v*max(0,b.m-b.t),b.typ=='paprsek'?4.7:1.56);
  if(b.typ=='kosa'||b.typ=='vlna'){

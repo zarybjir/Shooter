@@ -19,7 +19,7 @@ krev:{n:'Blood moon',p:'Enemies are 20% faster. 60% more experience.',m:{v:1.2,x
 mlha:{n:'Dense fog',p:'Darkness closes in. Twice as many coins.',m:{mlha:1,mince:2}},
 dav:{n:'Swarm',p:'60% more enemies with 30% less health.',m:{n:1.6,hp:.7}},
 lov:{n:'Hunted',p:'A guardian joins the fight and leaves a chest.',m:{straz:1}},
-tich:{n:'Silence',p:'Spells are silenced. Heat builds twice as fast.',m:{tich:1,zar:2}},
+tich:{n:'Silence',p:'Spells are silenced. Secondary attacks charge twice as fast.',m:{tich:1,zar:2}},
 ruce:{n:'Hungry ground',p:'Hands reach out sooner when you stand still. Half again as much experience.',m:{ruce:1,xp:1.5}},
 sklo:{n:'Thin veil',p:'Everyone deals 40% more damage.',m:{dm:1.4,sil:1.4}},
 mraz:{n:'Deep frost',p:'Enemies are 15% slower. Dodges return half as fast.',m:{v:.85,usk:.5}},

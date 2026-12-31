@@ -10,11 +10,12 @@
 - Kobka: `kobka.js` rozvržení patra (čistá funkce), `sestup.js` průběh místností, mříže, odměny, schodiště, `ukoly.js` úkoly místností a vln, `zmeny.js` ztížení a znamení, `udalosti.js` události, `mapa.js` kreslení mapy.
 - `arzenal.js` vznášející se zbraně a štafeta, `umeni.js` účinky dovedností a klíčových uzlů.
 - `ulozeni.js` localStorage, `skutky.js` skutky, Kostnice, odemykání, skóre a denní běh.
+- `ukazka.js` živá ukázka zbraně na kartě (2D plátno), základní útok počítá ze skutečných hodnot, sekundární je nákres po stupních.
 - UI: `rozhrani.js` ukazatele, propojení a konec běhu, `obrazovky.js` obrazovky uvnitř běhu, `menu.js` úvod a jeho obrazovky, `strom.js` rozeta, `ui.css` vzhled, `ikony_data.js` cesty ikon (349 kB, nečíst celé).
 - `farnost.js` příběh: kusy farnosti, osoby (bossové), jména strážců, stránky matriky. `svice.js` žebříček 20 svic na povolání, `hrob.js` vlastní hrob z minulého běhu.
 - `prostredi.js` čtyři nová prostředí (nálada, témata, stěny, rekvizity) a modely vzácných setkání, `zivly.js` příliv, sůl a odpich bronzu.
 - `farniciAI.js` šest nových nepřátel a sedm bossů (pravidla), `farnici.js` jejich modely, míry a postoje, `farniciObraz.js` kresby kolem nich (vlasce, stuhy, řetězy, stíny, provázek).
-- `nepratele.js` chování, `kulky.js` nepřátelské střely, `pasti.js` zařízení, `specialy.js` speciální útoky, `relikvie.js` bonusy a jejich háčky, `zbrane.js` data zbraní, duší a spojení.
+- `nepratele.js` chování, `kulky.js` nepřátelské střely, `pasti.js` zařízení, `specialy.js` sekundární útoky zbraní, `rukopis.js` ústí, stopa a dopad každé zbraně, `relikvie.js` bonusy a jejich háčky, `zbrane.js` data zbraní, duší a spojení.
 - `krajina.js` čtvrtě, celky a rozmístění mapy, `svet.js` dlaždice, kolize a hledání cesty. `zdi.js` gotické zdi podle pater, `stavby.js`, `stavby2.js` ostatní modely prostředí, `postavy.js` díly hrdiny, zbraní a nepřátel, `postavy2.js` horda.
 - `podzemi.js` výška terénu (`vyska`), schodiště a výbava katedrály, `katedrala.js` její modely, `ambit.js` brány a okolí nádvoří.
 - `talenty.js` data a pravidla stromu povolání, `magie.js` 18 kouzel a jejich kreslení. `zivel.js` plameny a proud ohně, `vystrel.js` ústí zbraní a stopy střel.
@@ -63,6 +64,8 @@
 - Efekty v `G.fx` se vypouštějí jednou (`f.ef`), blesky a vlny se kreslí po celou dobu. Pozice částic je ve světě, výšku terénu přičítá `dej`.
 - Efekty kolem hrdiny shora samy zprůhlední (`uHr` v castice.js) a ohnivé částice mají strop jasu, jinak se při velké palbě sečtou do bíla.
 - `iT.a` pod nulou u postav znamená rozpad (0 až -1) a `iT.rgb` barvu hrany, u staveb násobek barvy.
+- Zbraň: `w.ur` úroveň základního útoku, `w.u2` sekundárního, `w.zar` nabití (100 = jedno). Stupně jsou v `PR` a `SEK` (zbrane.js), sekundární útok čte svůj stupeň jako `L`. Při změně stupně uprav i `ukazka.js`. Nabíjí se přes `C.zar(n,w)` a `nabijej`, střela sekundárního útoku má `ne:1`, aby nenabíjela sama sebe.
+- Barva zbraně je `ZB[id].c` a jde do `s.bar`. Svítící částice, stuhy a kresby přičítají průhlednost nad 1, podle toho `post.js` pozná efekt a nechá mu odstín.
 - Vlastní střely a efekty nesmí být červené ani zlaté, to jsou barvy útoků. V první osobě hlídej jas efektů blízko kamery.
 - Poškození od zařízení a relikvií volat s `{past:1}`, jinak ho sníží pancíř.
 - Překážky hledej přes `S.blizko(x,z)`, ne procházením `S.ob`, jsou jich stovky.
