@@ -109,7 +109,7 @@ class Plat{constructor(l,o,hu){this.l=l;const nu=this.nu=max(8,round(l.nu*o.hu*h
  kresli(s){const{l,nu,nv,b,n,o}=this,W=nv+1,P=this.po.array,N=this.no.array;for(let i=0;i<=nu;i++)for(let q=0;q<=nv;q++){l.bod(o.u0+(o.u1-o.u0)*i/nu,(o.v0||0)+((o.v1??1)-(o.v0||0))*q/nv*this.tr[i],B3);b.set(B3,(i*W+q)*3)}
   for(let i=0;i<=nu;i++)for(let q=0;q<=nv;q++){const a=(max(0,i-1)*W+q)*3,c=(min(nu,i+1)*W+q)*3,d=(i*W+max(0,q-1))*3,e=(i*W+min(nv,q+1))*3,ux=b[c]-b[a],uy=b[c+1]-b[a+1],uz=b[c+2]-b[a+2],vx=b[e]-b[d],vy=b[e+1]-b[d+1],vz=b[e+2]-b[d+2];let x=vy*uz-vz*uy,y=vz*ux-vx*uz,z=vx*uy-vy*ux;const L=hypot(x,y,z)||1;x/=L;y/=L;z/=L;const k=(i*W+q)*3,m=n*3+k,f=(o.od||0)*s,t=(o.tl||.007)*s*(i==0||i==nu||q==nv?0:1);P[k]=b[k]+x*f;P[k+1]=b[k+1]+y*f;P[k+2]=b[k+2]+z*f;P[m]=b[k]+x*(f-t);P[m+1]=b[k+1]+y*(f-t);P[m+2]=b[k+2]+z*(f-t);N[k]=x;N[k+1]=y;N[k+2]=z;N[m]=-x;N[m+1]=-y;N[m+2]=-z}this.po.needsUpdate=this.no.needsUpdate=true}}
 // ---------- sestavení ----------
-function klid(){const R=MIRY.hrob,y=R.ko+R.s1+R.s2,t=y+R.tr,O=[];const s=(k,...p)=>O[KB[k]]=p;s('pan',0,y,0);s('trup',0,t,0);s('hlava',0,t+R.kr,R.kz||0);s('klob',0,t+R.kr+(R.kly||.2),(R.klz||0));for(const[k,q]of[['P',-1],['L',1]]){s('ram'+k,q*R.rm,t+R.ry,R.rz||0);s('pre'+k,q*R.rm,t+R.ry-R.a1,R.rz||0);s('ruk'+k,q*R.rm,t+R.ry-R.a1-R.a2,R.rz||0);s('ste'+k,q*R.ky,y,0);s('hol'+k,q*R.ky,y-R.s1,0);s('bot'+k,q*R.ky,y-R.s1-R.s2,0)}s('lamp',9,0,9);s('lopata',-9,0,9);s('hav',9,0,-9);s('havH',9,2,-9);s('havP',-9,2,-9);s('havL',-9,4,-9);O[KB.rukQ]=O[KB.rukP].slice();O[KB.rukQ][1]-=9;return O}
+function klid(R=MIRY.hrob){const y=R.ko+R.s1+R.s2,t=y+R.tr,O=[];const s=(k,...p)=>O[KB[k]]=p;s('pan',0,y,0);s('trup',0,t,0);s('hlava',0,t+R.kr,R.kz||0);s('klob',0,t+R.kr+(R.kly||.2),(R.klz||0));for(const[k,q]of[['P',-1],['L',1]]){s('ram'+k,q*R.rm,t+R.ry,R.rz||0);s('pre'+k,q*R.rm,t+R.ry-R.a1,R.rz||0);s('ruk'+k,q*R.rm,t+R.ry-R.a1-R.a2,R.rz||0);s('ste'+k,q*R.ky,y,0);s('hol'+k,q*R.ky,y-R.s1,0);s('bot'+k,q*R.ky,y-R.s1-R.s2,0)}s('lamp',9,0,9);s('lopata',-9,0,9);s('hav',9,0,-9);s('havH',9,2,-9);s('havP',-9,2,-9);s('havL',-9,4,-9);O[KB.rukQ]=O[KB.rukP].slice();O[KB.rukQ][1]-=9;return O}
 function sestav(hu,vybava=false){const O=klid(),k=new Sit(hu),R=MIRY.hrob,dil=(n,b,f,sp)=>{k.vaz=typeof b=='function'?b:()=>[KB[b],KB[b],0];k.spin=sp||null;k.lt='vlna';k.znak=0;k.mt='latka';f(k)},H=TELO_D;
  if(!vybava){dil('trup',(x,y)=>[KB.trup,KB.pan,.75*hl(.06,-.14,y)],H.trup,(x,y,z)=>.18*hl(.1,-.1,y));dil('pan','pan',H.pan,()=>.22);dil('hlava','hlava',H.hlava);dil('klob','klob',H.klob,(x,y,z)=>.3*hl(.2,.32,hypot(x,z)));}
  for(const[q,s]of[['P',-1],['L',1]]){k.zrc=s;
@@ -155,6 +155,56 @@ export class Telo{constructor(sc,hrub){this.sc=sc;UT.uTe.value=teloTex(hrub?256:
   for(const q of['L','P']){cap('ste'+q,'hol'+q,.108);cap('hol'+q,'bot'+q,.094)}cap('pan','trup',.13,.045,0,.045,.1);cap('pan','trup',.13,-.045,0,-.045,.1);const no=te.slice();te.length=0;cap('trup','trup',.185,.05,.02,.06,.29,-.012);cap('trup','trup',.185,-.05,.02,-.06,.29,-.012);cap('trup','trup',.115,.0,.36,.0,.42);for(const q of['L','P']){cap('ram'+q,'pre'+q,.112,0,0,0,0);cap('pre'+q,'ruk'+q,.104)}const tr=te.slice();cap('trup','trup',.21,0,.2,0,.36,-.03);
   {const H=UT.uHr.value,A=K[KB.trup].elements,t=(v,x,y,z,r)=>v.set(A[12]+A[0]*x+A[4]*y+A[8]*z,A[13]+A[1]*x+A[5]*y+A[9]*z,A[14]+A[2]*x+A[6]*y+A[10]*z,r*s);t(H[0],-.05,.0,-.01,.215);t(H[1],-.05,.2,-.03,0);t(H[2],.05,.0,-.01,.215);t(H[3],.05,.2,-.03,0);t(H[4],0,.24,-.02,.125);t(H[5],0,.34,-.03,0)}
   if(!this.kabat){this.suk.zem=this.pla.zem=this.sat.zem=.03;this.suk.krok(dt,K[KB.pan],no,s);this.pla.krok(dt,K[KB.trup+0],tr,s);this.sat.krok(dt,K[KB.hlava],te,s);for(const l of S.L)l.kresli(s)}for(const[m]of S.M)m.visible=true;for(const k in this.sady)for(const[,n]of this.sady[k].M)n.visible=this.sady[k]==S;this.zap=1}
- stiny(r,c){if(this.zap)r.render(this.stin,c)}
+ stiny(r,c){if(this.zap||this.obrVid)r.render(this.stin,c)}
  svetla(i,x,y,z,r,c,s=1){UT.uBp.value[i].set(x,y,z,s>0?r:0);UT.uBc.value[i].set(c).multiplyScalar(s)}
+}
+
+// Každý obr má vlastní matice, aby jeho póza nepřepsala hrdinu ani jeho stín.
+export function obriTela(te){
+ const modely={brez:'reznik',bvdo:'vdova',kat:'kat'},sady=new Map;
+ async function priprav(k){
+  const O=klid(MIRY[modely[k]]);
+  const [{rozbal},{default:sit},{default:barva},{default:relief}]=await Promise.all([
+   import('./sit.js'),import('./'+k+'Sit.js'),import('./'+k+'Barva.js'),import('./'+k+'Normaly.js')]);
+  const {g,albedo,normaly}=await rozbal(O,sit,barva,relief);
+  const K=O.map(()=>new T.Matrix4),ti=new T.Vector4;
+  const u={...UN,uK:{value:K},uO:{value:O.map(o=>V(...o))},uTi:{value:ti},uVy:{value:0},
+    uBarva:{value:albedo},uNormaly:{value:normaly}};
+  // Společné drolení těla i stínu při dohořívání mrtvoly.
+  u.uPrach={value:0};
+  const prach=src=>'uniform float uPrach;\n'+src.replace('void main(){','void main(){if(uPrach>0. && fract(dot(floor(gl_FragCoord.xy),vec2(.75488,.56984)))<uPrach)discard;');
+  const telo=new T.Mesh(g,mt(VS(1),'#define NOVY_KABAT\n'+prach(FS),u)),stin=new T.Mesh(g,mt(VS(1),prach(HL),u));
+  for(const a of [telo,stin])a.visible=a.frustumCulled=false;
+  te.sc.add(telo);te.stin.add(stin);
+  sady.set(k,{telo,stin,K,u,ti});
+ }
+ return {
+  reset(){
+   te.obrVid=false;
+   for(const a of sady.values())if(a)a.telo.visible=a.stin.visible=false
+  },
+  nacti(k){
+   if(!Object.hasOwn(modely,k)||typeof document==='undefined'||!document.createElementNS||new URLSearchParams(location.search).get('boss')==='classic')return;
+   if(!sady.has(k)){
+    sady.set(k,null);
+    priprav(k).catch(err=>console.warn('Původní model obra',k,err))
+   }
+  },
+  poza(e,bl,prach=0){
+   const k=e.k;this.nacti(k);
+   const a=sady.get(k);
+   if(!a||a.telo.visible)return;
+   a.telo.visible=a.stin.visible=te.obrVid=true;
+   a.u.uPrach.value=prach;
+   a.u.uVy.value=vyska(e.z);a.ti.set(...bl);
+   const poradi={ram:0,pre:0,ruk:0,ste:0,hol:0,bot:0};
+   return (d,m)=>{
+    if(d.startsWith('zbr'))return false;
+    let j=d;
+    if(d in poradi)j+=(/^(ram|pre|ruk)$/.test(d)?'PL':'LP')[poradi[d]++];
+    if(KB[j]!=null)a.K[KB[j]].copy(m);
+    return true
+   }
+  }
+ }
 }

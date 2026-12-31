@@ -1,3 +1,4 @@
+import {obriTela} from './telo.js';
 import{pecet}from'./obri.js';
 import{ohen,svicen,proud,ocas}from'./zivel.js';
 import{usti,vyboj}from'./vystrel.js';import{rukopis}from'./rukopis.js';import{Telo}from'./telo.js';import{uvodni}from'./uvodni.js';
@@ -24,7 +25,7 @@ const X={plamen:ohen(sc),skvr:new Plocha(sc,tv(17,(q=>i=>{const a=i/17*6.283,l=.
 X.stop=new Plocha(sc,new T.BoxGeometry(1,1,1),1300,{svit:1,ro:7.4,f:'float t=vP.z+.5;gl_FragColor=vec4(mix(vT.rgb,vec3(1.,.95,.85),t*t*.7)*(1.+2.5*t*t),vT.a*t*t);'});
 const PF='float m=1.-2.*min(abs(vP.x),abs(vP.Q));m*=m;gl_FragColor=vec4(mix(vT.rgb,vec3(1.,.96,.9),m*m*.6)*(1.+m*2.),vT.a*m*(.8+.2*sin(vP.L*60.+uCas*40.)));';X.pab=new Plocha(sc,new T.BoxGeometry(1,1,1),260,{svit:1,ro:7.4,f:PF.replace('Q','y').replace('L','z')});X.usk=new Plocha(sc,new T.BoxGeometry(1,1,1),420,{svit:1,ro:7.4,f:PF.replace('Q','z').replace('L','y')});
 // stopy a paprsky kreslí efekty.js, volání zůstává stejné
-const TE=C.telo=new Telo(sc,hrub),ef=vytvorEf(C,sc,r,hrub);C.ruk=rukopis(C);X.usk={usek:(ax,ay,az,bx,by,bz,r,c,a)=>ef.st.usek(ax,ay,az,bx,by,bz,r*1.15,c,a),konec(){}};post.chv=ef.ch;
+const TE=C.telo=new Telo(sc,hrub),velci=C.velci=obriTela(TE),ef=vytvorEf(C,sc,r,hrub);C.ruk=rukopis(C);X.usk={usek:(ax,ay,az,bx,by,bz,r,c,a)=>ef.st.usek(ax,ay,az,bx,by,bz,r*1.15,c,a),konec(){}};post.chv=ef.ch;
 // živý plamen: stejné volání pro svíčky, ohně i duše
 let kdt=.016,cen0=0;S.plam=(spr,x,y,z,v,f,c='#ff8a2a')=>{const u=v*(.94+.12*sin(U.uCas.value*9+f*3));X.plamen.dej(x,y+v*.5,z,v*1.25,u*2,1,C.fp||uvod?0:-.62,C.fp||uvod?C.yaw:0,0,c,1);if(v>.3)ef.ohynek(x,y,z,v,kdt,c);if(v>.42&&cen0++%2==0)ef.ch.dej(0,x,y+v*1.3,z,v*1.1,.7,f,1.5)};C.ohen=(x,y,z,v,uh,f,c,a=1)=>{X.plamen.dej(x,y+v*.35,z,v*1.3,v*2,1,C.fp?0:-.62,C.fp?C.yaw:0,uh,c,a);ef.ohynek(x,y,z,v,kdt,c)};
 X.papr=new Plocha(sc,new T.PlaneGeometry(1,1).translate(0,.5,0),14,{svit:1,ro:7.5,f:'float u=abs(vU.x-.5)*2.;float a=smoothstep(1.,.25,u)*smoothstep(1.,.35,vU.y)*smoothstep(0.,.08,vU.y)*(.7+.3*sin(vU.x*17.+uCas*.3)*sin(vU.x*41.-uCas*.2));gl_FragColor=vec4(vT.rgb,vT.a*a*.7);'});
@@ -45,9 +46,9 @@ function nepritel(e,G,t,dt){e.sber=null;const tl=S.dl(e.x/2|0,e.z/2|0)==8?0:1,c0
  if(!(e.bl>0)&&!(e.zm>0)){const q=FO.teplo(e,t);if(q)bl=q}
  if(e.k=='duch'){const vi=e.st=='jde';if(vi)bl=[.3,.42,.6,.4];const q=vi?.28:1;zare.dej(e.x,1.4,e.z,2.1*q,0,14,'#8fb8d0',.22*q,1);sv.dej(e.x,e.z,4,'#8fb8d0',.5*q)}
  if(!(e.sn>0)&&e.hT>0){e.hT-=dt;S.d.zem.dej(e.hX,-.05-.22*(1-min(1,e.hT)),e.hZ,e.hS)}
- if(e.jam){kresliNepr(e,dt,[0,0,0,0],null,G);return}
- if(e.sn>0){const p=1-e.sn/e.sn0,q=(1.6-p*.8)*e.s*.9;if(e.k!='netopyr'){e.hT=1.6;e.hX=e.x;e.hZ=e.z;e.hS=(.6+p*.45)*e.s*(hor?.62:.9);S.d.zem.dej(e.x,-.05+.05*p,e.z,e.hS)}X.kruh.dej(e.x,.04,e.z,q,1,q,0,0,0,'#ff3a2a',.75);kresliNepr(e,dt,[0,0,0,0],null,G);return}
- const sb=e.sber=[];kresliNepr(e,dt,bl,sb,G);FO.kresli(e,nap,kon,cr,t,dt);
+ if(e.jam){kresliNepr(e,dt,[0,0,0,0],null,G,e.obr&&velci.poza(e,[0,0,0,0]));return}
+ if(e.sn>0){const p=1-e.sn/e.sn0,q=(1.6-p*.8)*e.s*.9;if(e.k!='netopyr'){e.hT=1.6;e.hX=e.x;e.hZ=e.z;e.hS=(.6+p*.45)*e.s*(hor?.62:.9);S.d.zem.dej(e.x,-.05+.05*p,e.z,e.hS)}X.kruh.dej(e.x,.04,e.z,q,1,q,0,0,0,'#ff3a2a',.75);kresliNepr(e,dt,[0,0,0,0],null,G,e.obr&&velci.poza(e,[0,0,0,0]));return}
+ const sb=e.sber=[];kresliNepr(e,dt,bl,sb,G,e.obr&&velci.poza(e,bl));FO.kresli(e,nap,kon,cr,t,dt);
  if(!C.sim&&(e.oh>.5||e.mo>1.5||e.mr>.3||e.zm>0)){const s=e.s*(hor?.7:1),f=e.f||e.x;if(e.oh>.5){const n=hor?1:2;for(let i=0;i<n;i++)S.plam(zare,e.x+sin(f*3+i*2.6+c0)*.24*s,(e.y||0)+(.45+.55*i)*s,e.z+cos(f*5+i*2.6)*.18*s,.55*s*min(1,.5+e.oh*.12),f+i*3);if(!hor||(f*7|0)%2)sv.dej(e.x,e.z,2.8,'#ff8a30',.45)}if(e.mo>1.5)ef.vypar(e.x,e.z,.45*s,dt,1.1*s);if(e.mr>.3||e.zm>0)ef.jinovatka(e.x,(e.y||0)+.8*s,e.z,s,dt)}
  if(hor){if(tl)S.ob_.dej(e.x,.014,e.z,(e.k=='lihen'?1.9:.62)*e.s,0,14,'#ffffff',.6,1);if(e.zm>0)F.kra.dej(e.x,0,e.z,e.s*.85,0,e.f,0);if(nap){const c=kon?'#ffffff':'#ff3a2a';if(e.ut=='puk'){X.disk.dej(e.x,.045,e.z,2.4*nap,1,2.4*nap,0,0,0,c,.4);X.kruh.dej(e.x,.05,e.z,2.4,1,2.4,0,0,0,'#ff3a2a',.9)}else if(e.ut=='nalet')X.pas.dej(e.x+sin(e.a)*3.4,.045,e.z+cos(e.a)*3.4,.5*nap+.08,1,6.8,0,e.a,0,c,.45);else{const q=.55+.9*(e.t/e.nt);X.kruh.dej(e.x,.06,e.z,q,1,q,0,0,0,c,1)}}
   if(e.k=='lihen'){sv.dej(e.x,e.z,6,'#d04a30',.9);if(e.hp<e.max)zdr(e,1.5)}else if(e.k=='nafouk')sv.dej(e.x,e.z,2.6,'#c08a3a',.35);return}
@@ -97,7 +98,7 @@ function vzduch(t){const W=po.hw*2+8,H=po.hh*2+12,k=S.T.cast;for(let i=0;i<VZD.l
 const konecDavek=(dt,h,z)=>{S.konec();vsechny(d=>d.konec());for(const k in F)F[k].konec();for(const k in X)X[k].konec();ef.cs.u.uHr.value.set(h.x,1.1+vyska(h.z),h.z,z?0:1);ef.kresli(dt);ef.konec();for(const k of[spr,zare,krv,zemE,mlh])k.konec()};
 const UV=C.uv=uvodni({C,sc,cam,post,sv,X,ef,zare,stn,r,hrub,klid,konec:dt=>konecDavek(dt,{x:0,z:0},1)});
 C.uvodni=v=>{uvod=v;oc.zapni(v);oc.nebe.visible=false;C.fp=false;UV.zapni(v)};
-C.kresli=dt=>{const G=C.G;if(!G)return;U.uPrizemi.value=!uvod&&G.rez=='vlny'?1:0;mira(C.fp||uvod?1.12:1.32);novySnimek();kdt=dt;cen0=0;if(uvod){UV.snimek(dt);return}const h=G.h,t=G.t,c0=C.cas0,FA=C.pasti;const F1=C.fp||uvod,obr=G.boss?.obr&&!G.boss.dead?G.boss:null;
+C.kresli=dt=>{velci.reset();const G=C.G;if(!G)return;if(!uvod&&G.bossK)velci.nacti(G.bossK);U.uPrizemi.value=!uvod&&G.rez=='vlny'?1:0;mira(C.fp||uvod?1.12:1.32);novySnimek();kdt=dt;cen0=0;if(uvod){UV.snimek(dt);return}const h=G.h,t=G.t,c0=C.cas0,FA=C.pasti;const F1=C.fp||uvod,obr=G.boss?.obr&&!G.boss.dead?G.boss:null;
  const sir=po.hw*(obr?1.77:1),vys=po.hh*(obr?1.77:1);
  if(C.skok){C.skok=0;cx=h.x;cz=h.z}if(F1){cx=h.x+sin(C.yaw)*17;cz=h.z+cos(C.yaw)*17}C.cx=cx;const na=C.na=uvod?(x,z,q=3)=>hypot(x-h.x,z-h.z)<54+q:F1?oc.na(h):(x,z,q=3)=>abs(x-cx)<sir+q&&z>cz-vys-q&&z<cz+vys+q;S.nalada(h.x,h.z,1-exp(-dt*1.6));if(G.boj&&G.mn.krev){U.uKeyC.value.lerp(K2.set('#ff6a4a'),.35);U.uAmb.value.lerp(K2.set('#5a1c1c'),.35)}F1?sv.stred(cx,cz,60,60):sv.stred(cx,cz,sir*2+16,vys*2+20);F1?S.kresli(cx,cz,30,30,sv,spr,na):S.kresli(cx,cz,sir+2,vys+3,sv,spr);FA.kresli(sv,spr,na,zare);C.me.kresli(sv,X,na,zare,c0);C.mr.kresli(sv,X,na,c0);kresliMagii(C,sv,X,zare,F,c0,na);kresliJamy(C,sv,X,c0,na);C.ziv.kresli(cx,cz,sv,X,zare,na);vzduch(c0);
  sv.dej(h.x,h.z,6.5,h.krit>0?'#9fe8ff':'#ffb878',h.zbes>0?.8:.39);for(const s of G.svet)sv.dej(s.x,s.z,s.r*1.1,s.c,.8*s.t/s.m);
