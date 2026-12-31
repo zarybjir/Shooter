@@ -8,6 +8,7 @@
 - `aplikace/` program pro Legion (Electron): `main.js` okno, adresa `hra://`, spuštění a návrat z vadné verze, `obnova.js` stahování z `main` po souborech s kontrolou otisků, `preload.js` dává hře `window.aplikace`.
 - `navrh/hra.js` pravidla souboje a krok hry, `vlny.js` složení vln, křižovatka, místa zájmu a žeň, `posily.js` vlastnosti, úrovně, odměny a kram (jen pravidla).
 - Kobka: `kobka.js` rozvržení patra (čistá funkce), `sestup.js` průběh místností, mříže, odměny, schodiště, `ukoly.js` úkoly místností a vln, `zmeny.js` ztížení a znamení, `udalosti.js` události, `mapa.js` kreslení mapy.
+- Síně: `sine.js` půdorysy velkých síní (jméno, nápověda, tvar, rozmístění) a jejich výběr podle místa, `mechanismy.js` pravidla a modely velkých mechanismů, `mrtvi.js` ležící mrtví a pohřbívání lopatou. `venku.js` krajina kolem nadzemních místností, pouliční lampy a světlo okny.
 - `arzenal.js` vznášející se zbraně a štafeta, `umeni.js` účinky dovedností a klíčových uzlů.
 - `ulozeni.js` localStorage, `skutky.js` skutky, Kostnice, odemykání, skóre a denní běh.
 - `ukazka.js` živá ukázka zbraně na kartě (2D plátno), základní útok počítá ze skutečných hodnot, sekundární je nákres po stupních.
@@ -74,6 +75,9 @@
 - Hrobník: rysy tváře jsou zapsané ve vlastní míře, na skutečnou výšku je převádí `wy` a `SX` (oči v polovině hlavy). Víčka, vrásky i nos jsou posun jedné plochy, nepřidávej na tvář samostatné tvary. Zapisuje průhlednost .35.
 - Ruka drží zbraň přes `uchop` (kostra.js): nejdřív se posadí ruka na zbraň, paže se dopočítá k zápěstí. Úchop zbraně je `uch` v `DRZ` (pohyb.js). Levá ruka je zrcadlo pravé (`zrcadli`). Mimo boj drží hrdina zbraň napříč tělem (`A.kl`).
 - Hustotu hrdiny určuje `hu`: hra .42, telefon .36 (do 60 tisíc trojúhelníků), úvod .95. Prohlížeč modelů: `telo({hu:.95,uh:.4,d:4,bez:'brok,klob'})`, `bez` skryje díly.
+- Nová síň: záznam v `SINE` a ve výběru `VL` nebo `OB`. Střed místnosti musí zůstat průchozí, `vod:1` znamená díry v podlaze (nedostane ji zkouška). Mechanismus nesmí zranit hrdinu a zabíjí s `{past:1}`, takže mrtvý už nevstane.
+- Buňky kobky jsou 23×22 dlaždic (`BW`, `BH`), na jejich hranicích vedou venku cesty. Stejné míry (46×44 jednotek) má `venku.js` a shader podlahy v jadro.js.
+- Okrajové zdi kobky kreslí tenké modely s příponou `t` (`tenka` ve svet.js), vyrábějí se z tlustých. Okna jen nad zemí a jen tam, kde venku svítí lampa.
 - Vlastní střely a efekty nesmí být červené ani zlaté, to jsou barvy útoků. V první osobě hlídej jas efektů blízko kamery.
 - Poškození od zařízení a relikvií volat s `{past:1}`, jinak ho sníží pancíř.
 - Překážky hledej přes `S.blizko(x,z)`, ne procházením `S.ob`, jsou jich stovky.

@@ -64,7 +64,7 @@ function zasyp(j){
 // Úder lopatou se u jámy s nepřáteli změní v zasypání, u hrobu v kopnutí. Když je na dosah nepřítel, zůstane úderem.
 function zacni(h){
  const G=C.G,ds=2.5*(1+.28*(G.up.lopata||0)),uv=(o,d,q=ds)=>d<q&&(d<.9||Math.abs(uh(atan2(o.x-h.x,o.z-h.z)-h.a))<1.2),q=h.ss||1;
- const j=G.jamy.find(j=>j.p.length&&uv(j,D(j,h)-RJ));if(j){j.t=max(j.t,.4);return{typ:2,o:j,t:0,q}}
+ if(C.mr.nablizku(h))return null;const j=G.jamy.find(j=>j.p.length&&uv(j,D(j,h)-RJ));if(j){j.t=max(j.t,.4);return{typ:2,o:j,t:0,q}}
  if(G.foes.some(e=>!e.dead&&!(e.sn>0)&&uv(e,D(e,h)-e.r,2)))return null;
  const o=C.S.blizko(h.x,h.z).filter(o=>o.typ=='hrob'&&o.kop<3&&uv(o,D(o,h)-o.r)).sort((a,b)=>D(a,h)-D(b,h))[0];return o?{typ:1,o,t:0,q}:null;
 }

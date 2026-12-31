@@ -43,7 +43,7 @@ function krok(dw,dh){const G=C.G,h=G.h,S=C.S;for(const v of S.zar){if(!tady(v))c
   else if(v.typ=='rsvice'&&v.hori>0&&!v.hot)v.hori-=dw}
  if(S.zar.some(v=>v.pryc))S.zar=S.zar.filter(v=>!v.pryc)}
 // ---------- obraz ----------
-function kresli(sv,spr,na,za){const S=C.S,d=S.d,G=C.G,t=C.cas0;for(const v of S.zar){if(v.x==null)continue;const koL=v.typ=='vozik'||v.typ=='pila';if(!na(koL?C.cx:v.x,v.z,6))continue;const tr=v.tr>0?sin(t*90)*.07:0;
+function kresli(sv,spr,na,za){const S=C.S,d=S.d,G=C.G,t=C.cas0;for(const v of S.zar){if(v.x==null||S.vid&&!S.vid[S.i((v.typ=='vozik'||v.typ=='pila'?(v.a0+v.a1)/2:v.x)/2|0,v.z/2|0)])continue;const koL=v.typ=='vozik'||v.typ=='pila';if(!na(koL?C.cx:v.x,v.z,6))continue;const tr=v.tr>0?sin(t*90)*.07:0;
   if(v.typ=='lustr'){if(v.st<2){const y=v.y-2.6,k=sin(t*1.3+v.x)*.05+tr;d.lustr.dej(v.x+k,y+.6,v.z,.78,k,t*.05,k);for(let i=0;i<3;i++)d.retez.dej(v.x+k*(1-i*.3),y+1.6+i*1.75,v.z,1);C.obt(v.x,v.z,1.9,14,'#ffffff',.55);if(G.boj||!v.st)C.X.kruh.dej(v.x,.03,v.z,2.1,1,2.1,0,0,0,'#ffc24a',v.st?.9:.08);sv.dej(v.x,v.z,6.2,'#ffb04a',.85+sin(t*9+v.x)*.05)}else d.lustr.dej(v.x,.3,v.z,1,.35,v.x,.22)}
   else if(v.typ=='zvon'){d.zvon.dej(v.x,0,v.z,1);d.zvonT.dej(v.x,2.42,v.z,1,sin(t*9)*(v.kyv||0)*.7,0,0);if(v.cd<=0)C.X.kruh.dej(v.x,.04,v.z,1.35+sin(t*3)*.05,1,1.35+sin(t*3)*.05,0,0,0,'#ffb222',.55)}
   else if(v.typ=='ohniste'){d.ohniste.dej(v.x,0,v.z,1);if(!(v.cd>0)){S.plam(za,v.x,1.45,v.z,.62,v.x);S.plam(za,v.x+.15,1.35,v.z+.1,.42,v.x+2);sv.dej(v.x,v.z,7,'#ff8a2a',1.25+sin(t*13+v.x)*.08)}}

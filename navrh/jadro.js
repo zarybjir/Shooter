@@ -158,8 +158,8 @@ export class Stiny{constructor(n=2048,dal){this.n=n;this.dal=dal;const d=new T.D
  // cx,cz střed, r poloměr pokryté oblasti
  kresli(r,sc,cx,cz,R){const c=this.cam,k=U.uKey.value,px=2*R/this.n;cx=Math.round(cx/px)*px;cz=Math.round(cz/px)*px;c.left=c.bottom=-R;c.right=c.top=R;c.position.set(cx+k.x*45,k.y*45,cz+k.z*45);c.lookAt(cx,0,cz);c.updateMatrixWorld();c.updateProjectionMatrix();U.uStM.value.multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse);const t=r.getRenderTarget(),st=U.uSt.value;U.uSt.value=null;sc.overrideMaterial=mHloubka;r.setRenderTarget(this.rt);r.clear();r.render(sc,c);sc.overrideMaterial=null;this.dal?.(r,c);U.uSt.value=st;r.setRenderTarget(t)}}
 // Země: jedna plocha pod kamerou, tvar patra čte z datové textury (r = druh dlaždice, b = téma). Povrchy jsou ve dvou polích textur.
-export const mZeme=new T.ShaderMaterial({uniforms:{...U,uStred:{value:new T.Vector2},uPa:{value:null},uPn:{value:null},uMapa:{value:null},uMS:{value:new T.Vector2(1,1)},uDal:{value:new T.Color},uDal2:{value:new T.Color},uTox:{value:new T.Color},uTox2:{value:new T.Color},uTma:{value:0}},vertexShader:`varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
- fragmentShader:LIT+`uniform sampler2DArray uPa,uPn;uniform sampler2D uMapa;uniform vec2 uMS,uStred;uniform vec3 uDal,uDal2,uTox,uTox2;uniform float uTma;varying vec3 vW;
+export const mZeme=new T.ShaderMaterial({uniforms:{...U,uStred:{value:new T.Vector2},uPa:{value:null},uPn:{value:null},uMapa:{value:null},uMS:{value:new T.Vector2(1,1)},uDal:{value:new T.Color},uDal2:{value:new T.Color},uTox:{value:new T.Color},uTox2:{value:new T.Color},uTma:{value:0},uVen:{value:0}},vertexShader:`varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+ fragmentShader:LIT+`uniform sampler2DArray uPa,uPn;uniform sampler2D uMapa;uniform vec2 uMS,uStred;uniform vec3 uDal,uDal2,uTox,uTox2;uniform float uTma,uVen;varying vec3 vW;
  vec2 dl(vec2 t){if(t.x<0.||t.y<0.||t.x>=uMS.x||t.y>=uMS.y)return vec2(0.);vec4 m=texture2D(uMapa,(t+.5)/uMS);return vec2(floor(m.r*255.+.5),m.g);}
  float pev(float a){return a<.5||a>5.5&&a<7.5?1.:0.;}
  float te(vec2 p){vec2 t=clamp(floor(p/2.),vec2(0.),uMS-1.);return floor(texture2D(uMapa,(t+.5)/uMS).b*4.25+.5);}
@@ -177,10 +177,13 @@ export const mZeme=new T.ShaderMaterial({uniforms:{...U,uStred:{value:new T.Vect
   float hrot=abs(abs(r-5.82)+abs(sin(a*24.))*.27-.25);
   return min(kruh,min(kvet,min(oko,min(list,hrot))));
  }
- void hl(){vec2 p=vW.xz,t=floor(p/2.),f=fract(p/2.)*2.;vec2 m=dl(t);if(pev(m.x)>.5||m.y<.01){gl_FragColor=vec4(mlha(p)*.6,1.);return;}
+ void hl(){vec2 p=vW.xz,t=floor(p/2.),f=fract(p/2.)*2.;vec2 m=dl(t);bool ven=uVen>.5&&m.x<.5;if(!ven&&pev(m.x)>.5||m.y<.01){vec3 tm=mlha(p)*.6;
+  // neobjevená budova má zvenku břidlicovou střechu
+  if(uVen>.5&&m.x>.5&&m.x<6.5){vec2 q=vec2(p.x*1.3,p.y*1.9);float r=floor(q.y);q.x+=mod(r,2.)*.5+.2*fract(sin(r*7.3)*91.);float id=fract(sin(dot(vec2(floor(q.x),r),vec2(12.98,78.23)))*43758.5),l=smoothstep(.0,.16,fract(q.y))*smoothstep(0.,.07,abs(fract(q.x)-.5)*-1.+.5);vec3 al=vec3(.075,.082,.105)*(.45+.6*id)*(.25+.75*l);vec3 n=normalize(vec3((id-.5)*.3,1.,-.35));tm=okoli(al,0.,.8,n,normalize(cameraPosition-vW))+al*li(uKeyC)*vec3(.71,1.24,2.03)*mesic(vW)*.42+al*sv(p)*.5;}
+  gl_FragColor=vec4(tm,1.);return;}
  vec3 v=normalize(cameraPosition-vW);vec4 s=vec4(dl(t+vec2(-1,0)).x,dl(t+vec2(1,0)).x,dl(t+vec2(0,-1)).x,dl(t+vec2(0,1)).x);vec4 r=vec4(f.x,2.-f.x,f.y,2.-f.y);
  float la=0.;if(m.x>7.5){vec2 kr=vec2(1.5);if(abs(s.x-8.)>.5)kr.x=min(kr.x,r.x);if(abs(s.y-8.)>.5)kr.x=min(kr.x,r.y);if(abs(s.z-8.)>.5)kr.y=min(kr.y,r.z);if(abs(s.w-8.)>.5)kr.y=min(kr.y,r.w);float e=1.5-length(1.5-kr),nz=(texture(uD,vec3(p*.42,0.)).w-.5)*.55+(texture2D(uDet,p*.21).r-.5)*.7;la=e+nz+.1;
-  if(la>.22){float hv=abs(s.z-8.)>.5?f.y:abs(dl(t+vec2(0,-2)).x-8.)>.5?f.y+2.:9.,de8=clamp((hv-.25)/3.1,0.,1.);vec3 dn=vec3(.0012,.0016,.0024)+li(uDal2)*.10*smoothstep(.35,.8,texture2D(uDet,p*.03+uCas*.008).r*.6+texture2D(uDet,p*.09-uCas*.013).r*.4);if(hv<8.){vec2 q=vec2(p.x,(hv+nz)*1.1);vec4 z1=texture(uD,vec3(q*.55,0.)),z2=texture(uD,vec3(q*.5+.3,8.));vec3 nn=normalize(vec3((z1.x-.5)*2.6+(z2.x-.5)*1.2,.35,1.+(z1.y-.5)*1.5));vec3 ka=vec3(.13,.125,.12)*(.35+z1.z*1.3)*(.6+.7*z2.z);vec3 o=okoli(ka,0.,.9,nn,v)+brdf(ka,0.,.85,nn,v,uKey,li(uKeyC)*.7)+lampy(ka,0.,.8,vW,nn,v,.4);dn=mix(o*.8,dn,smoothstep(.0,1.,pow(de8,.55)));}gl_FragColor=vec4(dn*smoothstep(.22,.5,la)+dn*.35,1.);return;}}
+  if(la>.22){float hv=abs(s.z-8.)>.5?f.y:abs(dl(t+vec2(0,-2)).x-8.)>.5?f.y+2.:9.,de8=clamp((hv-.25)/3.1,0.,1.);vec3 dn=vec3(.0012,.0016,.0024)+(li(uDal2)*.05+vec3(.0015,.003,.005))*smoothstep(.3,.85,texture2D(uDet,p*.03+uCas*.008).r*.6+texture2D(uDet,p*.09-uCas*.013).r*.4);if(hv<8.){vec2 q=vec2(p.x,(hv+nz)*1.1);vec4 z1=texture(uD,vec3(q*.55,0.)),z2=texture(uD,vec3(q*.5+.3,8.));vec3 nn=normalize(vec3((z1.x-.5)*2.6+(z2.x-.5)*1.2,.35,1.+(z1.y-.5)*1.5));vec3 ka=vec3(.13,.125,.12)*(.35+z1.z*1.3)*(.6+.7*z2.z);vec3 o=okoli(ka,0.,.9,nn,v)+brdf(ka,0.,.85,nn,v,uKey,li(uKeyC)*.7)+lampy(ka,0.,.8,vW,nn,v,.4);vec2 ci=vec2(p.x*.95,(hv+nz*.4)*1.5);ci.x+=mod(floor(ci.y),2.)*.5;vec2 cf=abs(fract(ci)-.5);float sp=smoothstep(.5,.42,cf.y)*smoothstep(.5,.46,cf.x),ci2=fract(sin(dot(floor(ci),vec2(12.98,78.23)))*43758.5);dn=mix((o*1.8+ka*.12)*(.25+.9*sp)*(.7+.6*ci2),dn,smoothstep(.04,.82,de8));}else dn=mix(vec3(.030,.028,.026)*(.6+nz),dn,smoothstep(.22,.62,la));gl_FragColor=vec4(dn*smoothstep(.22,.34,la)+dn*.35,1.);return;}}
  // Posun vzorku podle úhlu pohledu vytváří hloubku spár bez posunu značek útoků.
  vec4 a,nr;pov(p,a,nr);
  vec2 ods=v.xz*.066/max(.24,v.y);
@@ -218,9 +221,11 @@ export const mZeme=new T.ShaderMaterial({uniforms:{...U,uStred:{value:new T.Vect
  ro=min(1.,ro+min(.4,length(fwidth(n))*1.1));float st=stin(vW,vec3(0.,1.,0.));
  if(m.x>2.5&&m.x<3.5){vec2 kr=vec2(1.4);if(abs(s.x-3.)>.5)kr.x=min(kr.x,r.x);if(abs(s.y-3.)>.5)kr.x=min(kr.x,r.y);if(abs(s.z-3.)>.5)kr.y=min(kr.y,r.z);if(abs(s.w-3.)>.5)kr.y=min(kr.y,r.w);float b=1.4-length(1.4-kr)+(mk-.5)*.9+(texture2D(uDet,p*.35).a-.5)*.4;if(b>.2){vec2 w1=texture2D(uDet,p*.11+vec2(uCas*.021,uCas*.013)).rg-.5,w2=texture2D(uDet,p*.27-vec2(uCas*.03,uCas*.022)).rg-.5;n=normalize(vec3((w1.x+w2.x)*.5,1.,(w1.y+w2.y)*.5));float hl=smoothstep(.2,1.1,b);al=mix(al*.35,li(uTox2)*.1,hl);ro=.09;vec3 o=okoli(al,0.,ro,n,v)*1.6+brdf(al,0.,ro,n,v,uKey,li(uKeyC)*1.7*st)+lampy(al,0.,ro,vW,n,v,.4)+li(uTox)*hl*smoothstep(.5,.8,texture2D(uDet,p*.15+uCas*.02).r)*.16;gl_FragColor=vec4(o,1.);return;}al*=mix(.3,1.,smoothstep(.2,-.5,b));ro=mix(.2,ro,smoothstep(.2,-.4,b));ao*=mix(.6,1.,smoothstep(.2,-.3,b));}
  if(m.x>3.5&&m.x<4.5){vec2 g=fract(p*1.5)-.5;float l=length(g);al=mix(al,vec3(.055,.055,.062),.85);ro=.42;ao*=smoothstep(.13,.2,l);al*=mix(.1,1.,smoothstep(.15,.2,l));if(l<.27&&l>.17)n=normalize(vec3(-g.x*2.,1.,-g.y*2.));}
- float d=9.;if(pev(s.x)>.5)d=min(d,r.x);if(pev(s.y)>.5)d=min(d,r.y);if(pev(s.z)>.5)d=min(d,r.z*.8);if(pev(s.w)>.5)d=min(d,r.w*1.1);if(m.x>7.5){al*=mix(1.05,.35,smoothstep(-.35,.22,la));ao*=smoothstep(.3,.0,la);
+ float d=9.;if(!ven){if(pev(s.x)>.5)d=min(d,r.x);if(pev(s.y)>.5)d=min(d,r.y);if(pev(s.z)>.5)d=min(d,r.z*.8);if(pev(s.w)>.5)d=min(d,r.w*1.1);}else{// venku: vyšlapaná cesta mezi budovami, míry má i venku.js
+  vec2 ce=abs(mod(p+vec2(23.,22.),vec2(46.,44.))-vec2(23.,22.));float cx=min(ce.x,ce.y)+(mk-.5)*1.8+(de.z-.5)*.5,cs=smoothstep(1.9,1.2,cx);al=mix(al,vec3(.20,.165,.12)*(.35+de.z*.9),cs*.85);ro=mix(ro,.9,cs);}
+ if(m.x>7.5){al*=mix(1.05,.35,smoothstep(-.35,.22,la));ao*=smoothstep(.3,.0,la);
   // vyštípaný světlý okraj propasti
-  float ok=smoothstep(-.2,.02,la)*(1.-smoothstep(.12,.21,la));al=mix(al,vec3(.34,.33,.30)*(.5+de.z),ok*.8);ao=mix(ao,1.,ok);}
+  float ok=smoothstep(-.2,.02,la)*(1.-smoothstep(.12,.21,la));al=mix(al,vec3(.5,.48,.43)*(.5+de.z),ok*.9);ao=mix(ao,1.,ok);}
  ao*=mix(.32,1.,smoothstep(.0,1.25,d));if(d<1.)ro=mix(ro,.9,.5);
  float luna=mesic(vW);
  al*=vec3(.72,.79,.87)*(.69+.55*de.z);
@@ -232,6 +237,7 @@ export const mZeme=new T.ShaderMaterial({uniforms:{...U,uStred:{value:new T.Vect
  // Světlo prosakující přes rytinu rozety.
  float pruh=sin(rad*2.15-uCas*.64+mk*3.);
  o+=kov*vec3(.026,.26,.31)*smoothstep(.2,.99,pruh)*smoothstep(1.75,4.8,rad);
+ if(ven){vec2 g=p/2.-.5,i=floor(g),q=fract(g);float vi=mix(mix(dl(i).y,dl(i+vec2(1,0)).y,q.x),mix(dl(i+vec2(0,1)).y,dl(i+1.).y,q.x),q.y);o=mix(mlha(p)*.6,o,smoothstep(.02,.55,vi));}
  gl_FragColor=vec4(o,1.);}
  void main(){if(uJamN>0&&vJame(vW.xz))discard;hl();gl_FragColor.rgb=dalka(gl_FragColor.rgb,vW);}`});
 // ---------- hromadné kreslení ----------

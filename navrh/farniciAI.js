@@ -3,7 +3,7 @@ import{mira,abs,sin,cos,atan2,hypot,PI,min,max,R,exp,floor,cl,uh,los,D}from'./po
 export const EF2={
  rybar:{hp:24,r:.5,v:3,c:5,s:1.2,u:3,n:'Angler'},plavec:{hp:20,r:.5,v:3.5,c:3.4,s:1.15,u:3,n:'Swimmer'},solna:{hp:40,r:.5,v:8,c:4.5,s:1.15,u:4,n:'Salt wife'},havir:{hp:26,r:.5,v:3.5,c:4.4,s:1.2,u:3,n:'Canary miner'},topic:{hp:40,r:.65,v:2.9,c:5.5,s:1.3,u:4,n:'Stoker'},odlitek:{hp:24,r:.55,v:5.5,c:4.6,s:1.2,u:4,n:'Casting'},
  predek:{hp:95,r:.5,v:6,c:0,s:1.18,u:4,n:'Previous gravedigger'},
- potap:{hp:560,r:1.2,v:2.7,s:1.9,boss:1,u:5,arm:.12,n:'Diver'},zenich:{hp:310,r:.7,v:4.6,s:1.5,boss:1,u:4,n:'Groom'},nevesta:{hp:310,r:.7,v:4.6,s:1.5,boss:1,u:4,n:'Bride'},mernik:{hp:600,r:.9,v:3.6,s:1.75,boss:1,u:4,n:'Surveyor'},loutk:{hp:640,r:1.25,v:6,s:1.9,boss:1,u:5,n:'Puppeteer'},loutl:{hp:640,r:1.25,v:6,s:1.9,boss:1,u:5,n:'Left hand'},marg:{hp:820,r:1.5,v:2.3,s:1.8,boss:1,u:5,arm:.2,n:'Bell'},sbor:{hp:800,r:1.9,v:3.4,s:1.1,boss:1,u:4,n:'Congregation'},
+ potap:{hp:560,r:1.2,v:2.7,s:1.9,boss:1,u:5,arm:.12,n:'Diver'},zenich:{hp:310,r:.7,v:4.6,s:1.5,boss:1,u:4,n:'Groom'},nevesta:{hp:310,r:.7,v:4.6,s:1.5,boss:1,u:4,n:'Bride'},mernik:{hp:600,r:.9,v:3.6,s:1.75,boss:1,u:4,n:'Surveyor'},loutk:{hp:640,r:1.25,v:6,s:1.9,boss:1,u:5,n:'Puppeteer'},loutl:{hp:640,r:1.25,v:6,s:1.9,boss:1,u:5,n:'Left hand'},marg:{hp:540,r:1.5,v:2.3,s:1.8,boss:1,u:5,arm:.2,n:'Bell'},sbor:{hp:800,r:1.9,v:3.4,s:1.1,boss:1,u:4,n:'Congregation'},
  novic:{hp:18,r:.5,v:3.6,c:3.4,s:1.15,u:3,n:'Novice'},vazac:{hp:30,r:.5,v:3.7,c:5,s:1.2,u:3,n:'Binder'},svicnik:{hp:30,r:.55,v:2.4,c:5.4,s:1.2,u:3,n:'Candle bearer'},
  opat:{hp:760,r:1.1,v:3.2,s:1.75,boss:1,u:5,n:'Elder'},
  prvni:{hp:2000,r:.6,v:6.4,s:1.25,boss:1,u:6,arm:.1,n:'Death'}};

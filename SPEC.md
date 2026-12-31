@@ -12,7 +12,7 @@ Prohlížeč s WebGL 2: počítač, Legion Go S, telefon. Three.js 0.180 uložen
 - Postup je uložený v aplikaci na daném zařízení, mezi zařízeními se nepřenáší.
 
 ## Režimy
-- **Descent (sestup, hlavní):** tři patra farnosti, na každém 12 až 14 místností v mřížce 5×4. Souboj začne vstupem, mříže se zavřou do vyčištění. Tři vyčištěné síně otevřou trůnní sál s bossem, zbytek patra je dobrovolný a posiluje. Na mapě je vidět odměna sousedních místností, takže cesta je volba.
+- **Descent (sestup, hlavní):** tři patra farnosti, na každém kolem deseti místností v mřížce 4×3. Síně jsou velké (kolem 1100 m² volné plochy) a každá má vlastní půdorys, jméno a jednu velkou věc, která změní celou místnost (`sine.js`). Souboj začne vstupem, mříže se zavřou do vyčištění. Tři vyčištěné síně otevřou trůnní sál s bossem, zbytek patra je dobrovolný a posiluje. Na mapě je vidět odměna sousedních místností, takže cesta je volba.
 - **Vigil (hlídka):** původní vlny na otevřené mapě, tři patra po pěti vlnách a boss. Mezi vlnami křižovatka: tři brány se složením vlny, úkolem, ztížením a odměnou.
 - **Daily dig (denní běh):** stejný sestup, zbraně, znamení a povolání pro všechny v daný den, počítá se skóre.
 - Zbraně, strom, duše, relikvie, skutky a kaple jsou pro oba režimy společné.
@@ -131,6 +131,9 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - 31. 12. 2026: boss ve vlnách, který hrdinu ztratí na víc než 23 jednotek, vystoupí ze země poblíž. Důvod: na otevřené mapě se souboj vlekl i několik minut.
 - 31. 12. 2026: konec omezené barevnosti (rozklad obrazu do čtyř barev místa), mapy mají zase přirozené barvy a světlo, podlahy jsou matnější. Důvod: rozklad roztrhal odlesky na ostré skvrny a obraz byl nečitelný.
 - 31. 12. 2026: kamera drží hrdinu u středu a u kraje mapy neuhýbá. Propast při chůzi drží jako zábradlí, spadne se do ní jen úskokem. Předměty hrdina obejde sám. Důvod: hrdina se zasekával a skákal po obrazovce.
+- 31. 12. 2026: nikdo nezůstane mrtvý, dokud ho nepohřbíš. Těžší nepřítel po smrti leží, po osmi vteřinách vstane s polovinou sil, jeden úder lopatou ho pohřbí a nechá po něm náhrobek jako kryt. Koho zabije místnost, ten nevstane. Důvod: hra působila genericky, tohle je její vlastní nápad a vychází z příběhu.
+- 31. 12. 2026: velké síně s vlastním půdorysem místo obdélníků s náhodnými předměty: regály, které se kácejí jako domino, stavidlo, hráz, zvon na řetězu, solné pilíře držící strop, licí pánev, hřbitov s otevřenými hroby, propast s mosty a dělostřelecká síň. Důvod: místnosti byly malé, podobné si a prostředí v souboji nic neznamenalo.
+- 31. 12. 2026: okrajové zdi kobky jsou tenké a za nimi není hmota. Pod zemí nejsou okna. Nadzemní místa (hřbitov, ves) mají kolem sebe krajinu s cestami a lampami, vitráže má jen kaple a světlo z nich se počítá od nejbližší lampy.
 
 ## Později
 - Hroby: tři druhy podle náhrobku (prostý, bohatý se strážcem, prokletý s duší), rychlejší kopání pro povolání Digger, pohřeb bosse.

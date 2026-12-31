@@ -10,7 +10,7 @@ export const SVICE=[
 ['The dead hit 15% harder.',{dm:1.15}],
 ['Every fight is dark.',{mlha:1}],
 ['Bosses start enraged.',{zur:1}],
-['One in eight of the fallen gets up again.',{vstan:.125}],
+['The fallen get up sooner.',{vstan:.125}],
 ['15% more of the dead.',{n:1.15}],
 ['The satchel holds four kinds of souls.',{bras:4}],
 ['Rewards offer one choice fewer.',{vyb:-1}],
