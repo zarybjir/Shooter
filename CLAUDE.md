@@ -11,6 +11,7 @@
 - `arzenal.js` vznášející se zbraně a štafeta, `umeni.js` účinky dovedností a klíčových uzlů.
 - `ulozeni.js` localStorage, `skutky.js` skutky, Kostnice, odemykání, skóre a denní běh.
 - `ukazka.js` živá ukázka zbraně na kartě (2D plátno), základní útok počítá ze skutečných hodnot, sekundární je nákres po stupních.
+- `uvodni.js` úvodní scéna (hrobník nad hrobem Smrti, kult, zvonek) a sjezd kamery do hrobu. Je to vlastní snímek mimo mapu, `C.kresli` ho volá místo hry, když je zapnutý úvod. Hrdina dostane pózu přes `o.poza` v `hrdina()`.
 - UI: `rozhrani.js` ukazatele, propojení a konec běhu, `obrazovky.js` obrazovky uvnitř běhu, `menu.js` úvod a jeho obrazovky, `strom.js` rozeta, `ui.css` vzhled, `ikony_data.js` cesty ikon (349 kB, nečíst celé).
 - `farnost.js` příběh: kusy farnosti, bossové, jména strážců, sedm stránek příběhu (`PRIBEH`) a dva konce (`KONCE`). `svice.js` žebříček 20 svic na povolání, `hrob.js` vlastní hrob z minulého běhu.
 - `prostredi.js` čtyři nová prostředí (nálada, témata, stěny, rekvizity) a modely vzácných setkání, `zivly.js` příliv, sůl a odpich bronzu.
