@@ -92,7 +92,7 @@
 - Tempo boje je celé v `TEMPO` (pomoc.js): rychlosti, odolnost, počet nepřátel, předzvěst a postoj. Cena nepřítele `E[k].c` je jím vynásobená, proto se počty i odměny drží v poměru samy. Postoj (`h.pevne`) platí, když hrdina v souboji stojí.
 - Popisky kláves a tlačítek ovladače jsou jen v `ZN` (vstup.js), v rozhraní je vypisuj přes `klb` nebo `zkr`, ne napevno. Obrazovky mají lištu tlačítek `#pn`.
 - Síň bosse je z první osoby vyšší (`VB` ve svet.js), jinak by strop obrům usekl hlavu.
-- V klidovém držení musí být zbraň před tělem a levý loket do strany (`O.lokL`, `O.lokZ` v pohyb.js), jinak předloktí zmizí v kabátu.
+- Držení zbraně hrdinou (pohyb.js): předloktí musí na dlaň rovně navazovat, ohyb zápěstí do 30°. Dlaň míří po své +Z, předloktí po -Y. Hodnoty jsou v `RUCE_BOJ` a `RUCE_KLID`, místa úchopu `uP` (krk pažby) a `uL` (předpažbí) jsou v klidu stejná jako v boji. Po změně změř úhel mezi `pre` a `ruk` u všech zbraní a prohlédni ruce zblízka z boku.
 - Nová akce v souboji, která má stát výdrž: `C.vy.smi(k)` a po ní `C.vy.utrat(k)`, doplnění jen přes `C.vy.vrat(n)`. `h.sn` je jen dopočítaný počet úskoků pro robota, nezapisuj do něj.
 - Označené místo ke kopání je `hrob` s `plo:1` (dá se přes něj chodit i střílet), hotový hrob má `prazdny`, vlastní hrob `vlastni`.
 - Obloha se kreslí až po zdech a podlaze (`renderOrder` 1.5), jinak by se počítala i pod nimi. Horní patro zdí a strop nevrhají stín.

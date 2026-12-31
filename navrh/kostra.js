@@ -56,7 +56,7 @@ export function postava(S,R,A,o,dt,put){const s=o.s||1;if(!o.k&&!o.krokHotov)chu
     pos.sub(U.w).multiplyScalar(o.pust);
     U.w.add(pos);m.elements[12]+=pos.x;m.elements[13]+=pos.y;m.elements[14]+=pos.z
    }
-   ky.copy(U.w).applyMatrix4(Lp);const h=ik(tr,q*R.rm,R.ry,R.rz||0,ky.x,ky.y,ky.z,R.a1,R.a2,q*(q<0?c.lokP??1.1:o.lokL??c.lokL??.5),-1,q<0?-.5:o.lokZ??-.25,-1);put('ram',h[0]);put('pre',h[1]);if(S.ruk)put('ruk',m);return m}
+   ky.copy(U.w).applyMatrix4(Lp);const h=ik(tr,q*R.rm,R.ry,R.rz||0,ky.x,ky.y,ky.z,R.a1,R.a2,q*(q<0?c.lokP??1.1:c.lokL??.5),q<0?c.lokPy??-1:-1,q<0?c.lokPz??-.5:c.lokLz??-.25,-1);put('ram',h[0]);put('pre',h[1]);if(S.ruk)put('ruk',m);return m}
   if(vo)ky.set(vo[0],vo[1],vo[2]);else{ky.set(E[12]-E[4]*d,E[13]-E[5]*d,E[14]-E[6]*d).applyMatrix4(Lp)}const h=ik(tr,q*R.rm,R.ry,R.rz||0,ky.x,ky.y,ky.z,R.a1,R.a2,q*(o.lok??.55),-1,-.35,-1);put('ram',h[0]);put('pre',h[1]);const m=vo?(R===MIRY.hrob?volna(h[1],R.a2,q,-.25):kost(h[1],0,-R.a2,0,-.9,q*1.2,0)):matice().copy(zb);if(!vo){m.elements[12]=E[12]-E[4]*d;m.elements[13]=E[13]-E[5]*d;m.elements[14]=E[14]-E[6]*d}if(S.ruk)put('ruk',m);return m};hP=uch(o.uP??0,-1,o.vP);hL=o.lFK?vR(1,19,svih):uch(o.uL??.42,1,o.vL);if(S.zbr&&!o.bezZbrane)put('zbr',zb)}
  else{hP=vR(-1,12,-svih);hL=vR(1,19,svih);if(S.zbr&&!o.bezZbrane){const h=o.zbrL?hL:hP;if(o.svis!=null){const m=kost(k,0,0,0,o.svis+x[35],0,o.svisB||0);m.elements[12]=h.elements[12];m.elements[13]=h.elements[13];m.elements[14]=h.elements[14];put('zbr',m)}else put('zbr',h)}}
  return{k,pan,tr,hP,hL,hl:hm,zb}}
