@@ -151,7 +151,7 @@ void main(){vec2 p=u;int t=int(uT+.5);float h=.5,id=.5,A=0.,B=0.,f=fb(p*48.,48.)
   float P=52.;vec2 w=(vec2(vn(p*13.,13.),vn(p*13.+4.,13.))-.5)*.35,q=p*P+w,i=mod(floor(q),P),e=fract(q);float k=mod(i.x+i.y,4.);bool os=k<2.;vec2 n=os?nit(e.x,q.y,1.5,h1(vec2(i.x,3.))):nit(e.y,q.x,1.5,h1(vec2(7.,i.y)));
   float ob=os?sin((e.y+k)*1.5708):sin((e.x+k-2.)*1.5708);id=os?h1(vec2(i.x,1.)):h1(vec2(2.,i.y));h=.18+n.x*(.34+.2*abs(ob))+n.y*.1*n.x+f*.1;A=vlas(p,40.,1.);h+=A*.22;float zm=smoothstep(.62,.8,fb3(p*17.,17.))*smoothstep(.3,.6,vn(p*90.,90.));h+=zm*.16;B=zm;}
  else if(t==1){// kůže: zrno, póry, hluboké záhyby
-  vec2 w=(vec2(fb3(p*9.,9.),fb3(p*9.+5.,9.))-.5)*.16;vec4 a=vo((p+w)*62.,62.,1.),b=vo((p+w*.6)*23.,23.,1.),c=vo((p+w*1.6)*vec2(5.,5.),5.,1.);h=.62+.16*smoothstep(0.,.22,a.x)+.05*f;h-=smoothstep(.07,.0,b.x)*.12;float po=smoothstep(.13,.05,length(a.zw))*step(.55,a.y);h-=po*.1;float z=smoothstep(.055,.0,c.x)*smoothstep(.35,.6,vn(p*6.+2.,6.));h-=z*.42;id=b.y;A=z;B=smoothstep(.5,.72,fb(p*6.+3.,6.)+.12*(h-.6));}
+  vec2 w=(vec2(fb3(p*9.,9.),fb3(p*9.+5.,9.))-.5)*.16;vec4 a=vo((p+w)*62.,62.,1.),b=vo((p+w*.6)*23.,23.,1.),c=vo((p+w*1.6)*vec2(5.,5.),5.,1.);h=.62+.16*smoothstep(0.,.22,a.x)+.05*f;h-=smoothstep(.07,.0,b.x)*.12;float po=smoothstep(.13,.05,length(a.zw))*step(.55,a.y);h-=po*.1;float z=smoothstep(.045,.0,c.x)*smoothstep(.56,.8,vn(p*6.+2.,6.));h-=z*.26;id=b.y;A=z;B=smoothstep(.5,.72,fb(p*6.+3.,6.)+.12*(h-.6));}
  else if(t==2){// pleť: jemná síť rýh, póry
   vec2 w=(vec2(vn(p*16.,16.),vn(p*16.+5.,16.))-.5)*.12;vec4 a=vo((p+w)*vec2(70.),70.,1.),b=vo((p+w)*31.,31.,1.);h=.6+.1*smoothstep(0.,.16,a.x)-.05*smoothstep(.05,.0,b.x)+.05*f;float po=smoothstep(.2,.06,length(b.zw))*step(.35,b.y);h-=po*.16;A=po;id=g;B=smoothstep(.54,.7,fb(p*4.+7.,4.));}
  else if(t==3){// plátno: řídká vazba, nestejně silné nitě, díry
@@ -170,7 +170,7 @@ void main(){vec2 p=u;int t=int(uT+.5);float e=1./uR;vec4 v=texture2D(uV,p);float
  float ao=clamp(1.-o*(t==2?.35:.42),.1,1.),id=v.y,A=v.z,B=v.w,f=fb(p*60.,60.),g=fb(p*5.+3.,5.),ro=.9;vec3 c=vec3(.5);
  // barva je násobek: .5 = beze změny, díl si odstín určuje sám
  if(t==0){c=vec3(.5)*(.72+.5*id)*(.8+.4*f);c=mix(c,vec3(.72,.7,.66),A*.45);c=mix(c,vec3(.66,.63,.6),B*.35);ro=.95;}
- else if(t==1){c=vec3(.5)*(.82+.3*id)*(.85+.3*f);c=mix(c,vec3(.86,.78,.68),B*.5*smoothstep(.55,.8,h));c*=1.-A*.55;ro=.62-.18*B+.2*A;}
+ else if(t==1){c=vec3(.5)*(.82+.3*id)*(.85+.3*f);c=mix(c,vec3(.86,.78,.68),B*.5*smoothstep(.55,.8,h));c*=.82+.36*smoothstep(.3,.7,fb(p*3.+1.,3.));c*=1.-A*.4;ro=.6-.18*B+.2*A;}
  else if(t==2){c=vec3(.52,.5,.49)*(.9+.2*f);c=mix(c,vec3(.62,.42,.38),smoothstep(.45,.7,id)*.35);c=mix(c,vec3(.5,.47,.36),B*.25);c*=1.-A*.28;ro=.58+.12*A;}
  else if(t==3){c=vec3(.5)*(.75+.45*id)*(.82+.36*f);c=mix(c,vec3(.42,.32,.2),smoothstep(.5,.75,g)*.5);c*=1.-B*.75;c=mix(c,vec3(.75),A*.3);ro=.94;}
  else if(t==4){c=vec3(.5)*(.7+.6*h)*(.9+.2*id);c=mix(c,vec3(.7,.66,.6),A*.35+B*.16);ro=.96;}

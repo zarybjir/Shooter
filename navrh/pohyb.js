@@ -106,12 +106,16 @@ export function kresliTela(C,dt,na){const G=C.G,l=G.tela;if(!l||!l.length)return
 // ---------- hrdina ----------
 // držení zbraně: z poloha a sklon v soustavě trupu, uP a uL místa rukou na zbrani, gL bod levé ruky, j = jednou rukou
 // drz: poloha úchopu v soustavě míření (x vlevo, y nad pasem, z dopředu) a natočení trupu ty; převede se do soustavy trupu
-const drz=(x,y,z,ty,o={})=>({z:[x*cos(ty)-z*sin(ty),y,x*sin(ty)+z*cos(ty),o.rx??-1.57,(o.ry||0)-ty,o.rz||0],ty,uP:.02,uL:.29,hl:o.hl??1,uch:{sk:.85,g:[[0,-.028],[0,-.022]]},...o});
+const drz=(x,y,z,ty,o={})=>({z:[x*cos(ty)-z*sin(ty),y,x*sin(ty)+z*cos(ty),o.rx??-1.57,(o.ry||0)-ty,o.rz||0],ty,uP:.02,uL:.29,hl:o.hl??1,uch:{g:[[-.004,-.03],[0,-.022]]},...o});
 // dlouhá zbraň: pažba v pravém rameni, levý bok vpřed, tvář u pažby
 const DLO=drz(-.125,.425,.3,-.62),DRZ={brok:DLO,samo:drz(-.12,.42,.27,-.6,{uL:.27}),kuse:drz(-.12,.42,.29,-.62,{uL:.27}),puska:drz(-.125,.43,.3,-.66,{uL:.28}),kadi:drz(-.13,.4,.28,-.5,{uL:.17}),lebk:drz(-.13,.36,.24,-.5,{uL:.24,hl:.5}),harp:drz(-.125,.42,.29,-.62,{uL:.28}),pila:drz(-.14,.16,.24,-.45,{uL:.2,hl:0}),pist:{...drz(-.02,.24,.27,-.2,{hl:0}),uL:.04,gL:[.09,-.02,-.02],gP:[-.09,-.02,-.02]},hromn:drz(-.13,.24,.26,-.45,{uL:.17,hl:.2,rx:-1.45,uch:{typ:1}}),
  // jednou rukou: pravé rameno vpřed, paže skoro natažená ve výšce očí, levá ruka vzadu u pasu
- revo:drz(-.1,.45,.54,.5,{j:1,uch:{sk:1.25,g:[[0,-.05]]}}),svice:drz(-.14,.32,.44,.35,{j:1,uch:{typ:1},rx:-1.35}),zebro:drz(-.16,.3,.4,.4,{j:1,uch:{typ:1},rx:-1.3,rz:.2}),roj:drz(-.14,.32,.44,.35,{j:1,uch:{typ:1},rx:-1.45}),slzy:drz(-.13,.36,.46,.4,{j:1,uch:{typ:1},rx:-1.4}),flas:drz(-.12,.32,.42,.35,{j:1,uch:{typ:1}}),dvoj:{z:[0,.38,.46,-1.57,0,0],ty:0,hl:.4,uP:0,gL:[.2,0,0],gP:[-.2,0,0]},kosa:{z:[-.06,.12,.26,-1.05,.75,0],ty:-.2,hl:0,uP:-.22,uL:.2,uch:{typ:1}}};
+ revo:drz(-.1,.45,.54,.5,{j:1,uch:{sk:1.5,bo:.25,g:[[0,-.05]]}}),svice:drz(-.14,.32,.44,.35,{j:1,uch:{typ:1},rx:-1.35}),zebro:drz(-.16,.3,.4,.4,{j:1,uch:{typ:1},rx:-1.3,rz:.2}),roj:drz(-.14,.32,.44,.35,{j:1,uch:{typ:1},rx:-1.45}),slzy:drz(-.13,.36,.46,.4,{j:1,uch:{typ:1},rx:-1.4}),flas:drz(-.12,.32,.42,.35,{j:1,uch:{typ:1}}),dvoj:{z:[0,.38,.46,-1.57,0,0],ty:0,hl:.4,uP:0,gL:[.2,0,0],gP:[-.2,0,0]},kosa:{z:[-.06,.12,.26,-1.05,.75,0],ty:-.2,hl:0,uP:-.22,uL:.2,uch:{typ:1}}};
 const VEL=1.0,ZN=new T.Matrix4,LO=new T.Matrix4;
+// Havran na levém rameni: rozhlíží se po krocích, při běhu balancuje křídly, při úskoku vzlétne nad hrdinu a zase dosedne.
+function havran(A,j,h,a,s,t,run,fl,y,dt,put){const H=A.hav||(A.hav={v:0,k:0,c:0,n:0});H.v+=((fl?1:0)-H.v)*min(1,dt*(fl?13:4.5));H.n-=dt;if(H.n<0){H.n=.7+R()*2.2;H.c=(R()-.35)*1.7}H.k+=(H.c-H.k)*min(1,dt*13);
+ const e=j.tr.elements,px=.262,py=.425,pz=-.015,v=H.v,X=e[12]+e[0]*px+e[4]*py+e[8]*pz,Y=e[13]+e[1]*px+e[5]*py+e[9]*pz,Z=e[14]+e[2]*px+e[6]*py+e[10]*pz,b=.5+.5*sin(A.f*4*PI),m=kost(null,mix(X,h.x-sin(a)*.2,v),mix(Y,(h.y||0)+2.35*s+.1*sin(t*13),v),mix(Z,h.z-cos(a)*.2,v),.12*run+.25*v,a+.42,-.05-.06*run*b,s*.84);
+ put('hav',m);put('havH',kost(m,0,.178,.052,.05-.12*run*b,H.k*(1-v),0));const kr=v*(1.25+.75*sin(t*30))+run*(.16+.2*b)*(1-v);for(const q of[-1,1])put(q<0?'havP':'havL',kost(m,q*.036,.15,.03,-.1*kr,-q*.75*min(1,kr),q*kr))}
 export function hrdina(C,h,A,o,dt,put){const s=1.18*ZV,G=C.G,w=o.w||C.zb(),id=w.id,D0=DRZ[id]||DLO,t=A.t,run=A.w,S=P.hrob,R0=MIRY.hrob,v=hypot(A.vx,A.vz);dt=min(.05,dt);
  // výstřel: zpětný ráz do paží, ramen i boků
  const zp=h.zp||0;if(zp>(A.zp0||0)+.3){const q=min(1.6,.25+(w.s.ot||.2)*2.1)*(zp>1.5?1.5:1);A.v[38]-=4.2*q;A.v[39]-=9*q;A.v[7]-=2.2*q;A.v[6]-=2.4*q;A.v[2]-=.55*q;A.v[9]-=1.4*q;A.v[41]+=(R()-.5)*3*q}A.zp0=zp;
@@ -132,17 +136,20 @@ export function hrdina(C,h,A,o,dt,put){const s=1.18*ZV,G=C.G,w=o.w||C.zb(),id=w.
  let y=h.y||0,k=null;if(sk){// kotoul přes rameno ve směru úskoku
   const u=cl(1-(o.su??h.sk/.21),0,1);a=h.sa;const sb=1.0*s*.52,th=u*2*PI;y+=0;po={pan:[0,-.42,0],n:[.9],t:[1.15],h:[.75],p:[-1.5,.3,-.1,-1.7],l:[-1.5,-.3,.1,-1.7],np:[-.0,.34,.34],nl:[.0,.34,.34]};O={krok:0,tv:900,tl:46,spic:.6};const r=kost(null,h.x,y+sb*(.74+.12*sin(u*PI)),h.z,0,a,0,s),r2=kost(r,0,0,0,th*.98,0,0);k=kost(r2,0,-.56,-.12)}
  if(o.pad){po={pan:[0,0,0],n:[-.3],t:[-.3],h:[-.3],p:[-2.6+.4*sin(t*16),0,-.5,-.3],l:[-2.6+.4*sin(t*14),0,.5,-.3],np:[0,.25,.2],nl:[0,.15,-.2]};O={krok:0,tv:200,tl:16};a+=t*3}
+ // mimo boj drží dlouhou zbraň napříč tělem, hlavní šikmo dolů; výstřel nebo souboj ji hned zvedne
+ {const G=C.G||{},v=o.klid?1:D0.j||D0.gL||id=='kosa'||sk||kp||lop||ml||o.pad||o.klon||pr>=0||G.boj||zp>.02?0:1;A.kt=v?(A.kt||0)+dt:0;const c=o.klid?1:v&&A.kt>1.1?1:0;A.kl=(A.kl||0)+(c-(A.kl||0))*min(1,dt*(c?5:22));if(o.klid&&!A.kl0){A.kl=1;A.kl0=1}const u=A.kl;if(u>.01&&!lop&&!kp&&!sk){const L=[-.165,.045,.2,-1.25,.98+.12,.0];po.z=po.z.map((q,i)=>mix(q,L[i],u));po.t[1]=mix(po.t[1],-.12,u);po.t[0]=mix(po.t[0],.05,u);po.h=po.h.map((q,i)=>mix(q,(o.klid?.h||[.04,.16+.12*sin(t*.4),0])[i],u));if(o.klid){po.np=[-.075,0,-.1];po.nl=[.085,0,.12]}}}
  if(o.poza){po=o.poza.po;O=o.poza.O;lop=2} // úvod: hotová póza, v rukou je lopata a zbraň na zádech
  chuze(A,h.x,h.z,a,s,dt,R0);
  // zbraň zůstává přesně ve směru míření, i když se trup kroutí
- if(!kp&&!lop&&!sk)O.zbU=Z=>{const e=Z.elements;Z.copy(kost(null,e[12],e[13],e[14],A.x[39]+A.x[3]+A.x[6],a+(pr<0?0:A.x[40]+A.x[7]+A.x[4])+(id=='kosa'?.75:0),A.x[41],s*VEL))};if(kp||lop)O.uch={typ:1};
+ if(!kp&&!lop&&!sk)O.zbU=Z=>{const e=Z.elements;Z.copy(kost(null,e[12],e[13],e[14],A.x[39]+A.x[3]+A.x[6],a+(pr<0?.98*(A.kl||0):A.x[40]+A.x[7]+A.x[4])+(id=='kosa'?.75:0),A.x[41],s*VEL))};if(kp||lop)O.uch={typ:1};
  const j=postava(S,R0,A,{...O,po,x:h.x,y,z:h.z,a,s,k,vP:D0.gP&&!lop?gl(A,D0.gP):null,vL:O.vL||(D0.gL&&!lop?gl(A,D0.gL):null)},dt,put);
  if(kp||o.poza){put('lopata',j.zb);if(kp)naLzici(C,j.zb,kp);put(id,kost(j.tr,-.03,.36,-.23,.1,PI,.75))}else if(j.zb&&!sk)put(id,j.zb);
  // lopata v ruce nebo na zádech
- if(kp||o.poza);else if(lop){const q=A.lo,m=kost(null,h.x+sin(a+q)*.1,y+1.0*s,h.z+cos(a+q)*.1,-1.32,a+q,0,s*1.08);put('lopata',m)}else if(!ml||ml<.5){const m=kost(j.tr,-.02,.3,-.2,.12,PI,.62);put('lopata',m)}
+ if(kp||o.poza);else if(lop){const q=A.lo,m=kost(null,h.x+sin(a+q)*.1,y+1.0*s,h.z+cos(a+q)*.1,-1.32,a+q,0,s*1.08);put('lopata',m)}else if(!ml||ml<.5){const m=kost(j.tr,.13,-.24,-.22,-.1,0,PI+.56,.9);put('lopata',m)}
+ if(!o.klon&&!ml)havran(A,j,h,a,s,t,run,sk||o.pad?1:0,y,dt,put);
  // šosy kabátu: devět dvoudílných pruhů kolem pasu, vpředu zůstává rozparek, každý dohání pohyb těla
  const X=A.sos||(A.sos=Array.from({length:18},()=>[0,0,0,0]));for(let i=0;i<9;i++){const u=(i-4)*.62+PI,sx=sin(u),cz=cos(u),q1=X[i],q2=X[i+9],vz=A.vz,vx=A.vx,kl=(cos(A.f*2*PI+(sx>0?0:PI))*.3*run)*(abs(sx)+.25);const c1=cl(.1+vz*.075*(cz<0?1:.45)-(cz>0?.06:0)+kl*.5,-.35,1.0),c2=cl(.05+vz*.05+kl*.4+.05*sin(t*7+i),-.4,.9),r1=cl(-vx*.06-sx*.08,-.7,.7),r2=cl(-vx*.045,-.6,.6);if(dt>0){const n=Math.ceil(dt*120),d=dt/n;for(let g=0;g<n;g++){q1[2]+=((c1-q1[0])*95-q1[2]*9)*d;q1[0]+=q1[2]*d;q1[3]+=((r1-q1[1])*95-q1[3]*9)*d;q1[1]+=q1[3]*d;q2[2]+=((c2-q2[0]-q1[2]*.05)*60-q2[2]*6)*d;q2[0]+=q2[2]*d;q2[3]+=((r2-q2[1]-q1[3]*.05)*60-q2[3]*6)*d;q2[1]+=q2[3]*d}}const nk=A.x[3];let m=kost(j.pan,sx*.15,.04,cz*.125,0,0,0);m=kost(m,0,0,0,q1[0]-nk*.8,0,q1[1]);m=kost(m,0,0,0,0,u,0);LO.copy(m);if(ml<.6&&!sk||1){put('cip',LO);put('cip2',kost(LO,0,-.36,0,-(cz<0?1:-1)*q2[0]*(abs(cz)>.3?1:.3),0,q2[1]*(cz<0?-1:1)*.8))}}
- put('lamp',kost(j.pan,.16,.03,.03,A.x[32]*1.2+.15*sin(A.f*2*PI)*run-A.x[3],0,A.x[33]+.06));return j}
+ return j}
 const gB=[0,0,0],gl=(A,g)=>{const x=A.x,m=kost(null,x[36],x[37],x[38],x[39],x[40],x[41]).elements;return[m[12]+m[0]*g[0]+m[4]*g[1]+m[8]*g[2],m[13]+m[1]*g[0]+m[5]*g[1]+m[9]*g[2],m[14]+m[2]*g[0]+m[6]*g[1]+m[10]*g[2]]};
 // ruce v pohledu z první osoby; k = matice kamery (x vlevo, y nahoru, z dopředu), oto = rychlost otáčení
 export function rukyFP(C,h,A,k,dt,oto,put){const w=C.zb(),id=w.id,D0=DRZ[id]||DLO,t=A.t,G=C.G,v=hypot(h.vx,h.vz);dt=min(.05,dt);A.t+=dt;A.f=(A.f+dt*v*.27)%1;A.w+=((v>.6?1:0)-A.w)*min(1,dt*9);A.oto=(A.oto||0)+(cl(oto*.05,-.16,.16)-(A.oto||0))*min(1,dt*9);const f=A.f*2*PI,W=A.w,zp=h.zp||0;

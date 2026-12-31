@@ -44,8 +44,6 @@ export function uvodni(o){const{C,sc,cam,post,sv,X,ef,zare,stn,r,hrub,klid,konec
   q.h={x:HR.x,z:HR.z,y:.03,a:HR.a,hp:9,mhp:9,sk:0,zp:0,ss:1,ska:0,sek:9,vx:0,vz:0};q.A=an({});
   q.kult=KULT.map(([k,x,z])=>({k,x,z,y:0,a:atan2(-x,-z)+.12*sin(x*9),s:E[k].s,r:.5,st:'jde',t:9,sn:0,sn0:1,f:1,kx:0,kz:0,vx:0,vz:0,wx:0,wz:0,n:0,i:0,run:0,hp:9,max:9,boss:k=='opat'}));
   q.sn=Array.from({length:hrub?46:90},()=>[R(),R(),R(),R()])}
- // opřený o lopatu zabodnutou do hlíny; dýchá, občas zvedne hlavu k zvonku
- const poza=t=>{const b=.012*sin(t*1.5),po=hl(.0,.5,cukT)*(1-hl(2.6,3.6,cukT));return{po:{pan:[.03,-.035+b*.4,-.02],n:[.05,0,.03],t:[.16+b,-.05,-.03],h:[.02-.12*po,.14+.42*po,.07],z:[.0,-.16+b*.3,.46,-.29-b,0,.02],np:[-.035,0,-.06],nl:[.05,0,.13]},O:{krok:0,zb:1,uP:-.385,uL:-.345,lok:.62,tv:70,tl:13}}};
  function kamera(dt){const vys=cam.aspect<1,t=C.cas0;px+=(mx-px)*min(1,dt*2.2);py+=(my-py)*min(1,dt*2.2);
   if(vys){oko.set(.75+px*.2,1.0,8.6);cil.set(.72,.35,-1)}else{const s=min(1,max(0,(cam.aspect-1.2)/.6));oko.set(-.28+.16*sin(t*.09)+px*.34,.66+.05*sin(t*.13)-py*.12,mix(6.3,5.05,s));cil.set(mix(-.45,-.98,s)+px*.08,1.62-py*.05,-1.2)}
   // měsíc visí za kloboukem, ať je silueta čitelná
@@ -61,12 +59,12 @@ export function uvodni(o){const{C,sc,cam,post,sv,X,ef,zare,stn,r,hrub,klid,konec
   {const nap=exp(-cukT*3.2),a=[zx+sin(uhel)*.27*cos(ka),zy-.27*cos(uhel),zz],b=[-.95,-.02,-.78],c=[-.35,-1.15,-.1],P_=[a];for(let i=1;i<=9;i++){const u=i/9;P_.push([mix(a[0],b[0],u),mix(a[1],b[1],u)-sin(u*PI)*.2*(1-nap),mix(a[2],b[2],u)+.05*sin(u*PI)])}P_.push([-.8,-.3,-.55],c);for(let i=1;i<P_.length;i++)X.jisk.usek(...P_[i-1],...P_[i],.0135,'#cfc09c',1)}
   // náhrobky, stromy, kříže
   for(const[k,x,z,s,ry,rz]of ROZM)d[k]?.dej(x,vyskaZ(x,z)-.06,z,s,0,ry,rz);
-  const TE=C.telo;TE.zacni();TE.svetla(0,.35,.25,-.35,3.6,'#ff9a52',1.25*(1+.1*sin(t*7.1)));TE.svetla(1,q.h.x-2.2,2.6,q.h.z+.6,4,'#a9c0ff',.35);
-  hrdina(C,q.h,q.A,{w:G.h.zbr[0],poza:poza(t),sk:false,se:9},dt,(k,m)=>{if(!TE.put(k,m))P.hrob[k]?.m4(m,0,0,0,0,0)});TE.kresli(dt,q.h.z,[0,0,0,0],hrub?.5:.95);
+  const TE=C.telo;TE.zacni();TE.svetla(0,.35,.25,-.35,3.6,'#ffb27a',.85*(1+.1*sin(t*7.1)));TE.svetla(1,q.h.x-2.2,2.6,q.h.z+.6,4,'#a9c0ff',.35);
+  hrdina(C,q.h,q.A,{w:G.h.zbr[0],klid:{h:[.02-.1*hl(0,.5,cukT)*(1-hl(2.6,3.6,cukT)),-.02+.55*hl(0,.5,cukT)*(1-hl(2.6,3.6,cukT)),.03]},sk:false,se:9},dt,(k,m)=>{if(!TE.put(k,m))P.hrob[k]?.m4(m,0,0,0,0,0)});TE.kresli(dt,q.h.z,[0,0,0,0],hrub?.5:.95);
   for(const e2 of q.kult){e2.t=9;kresliNepr(e2,dt,[0,0,0,0],null,G);const v=e2.k=='opat'?4.6:e2.k=='svicnik'?3.9:2.98,b=.8+.2*sin(t*7+e2.x*3)*sin(t*4.3+e2.z);sv.dej(e2.x,e2.z,e2.k=='novic'?3.4:5,'#ffa24a',.6*b,v);zare.dej(e2.x,v,e2.z,(e2.k=='novic'?.32:.6)*b,0,14,'#ff9a3c',.2,1)}
   // světlo z hrobu: zdola, teplé, dýchá
   const zar=1+.12*sin(t*1.3)+.06*sin(t*7.1)+.5*exp(-cukT*2.4);sv.dej(0,-.1,5.6,'#ff8a38',2.9*zar,-.42);sv.dej(.4,-.1,2.3,'#ffb060',2.2*zar,-.7);q.uS.value=.15*zar;zare.dej(0,-.7,0,1.7,0,14,'#ff8a35',.24*zar,1);zare.dej(-.35,-1.1,0,1.5,t*.1,14,'#ffd08a',.5*zar,1);ef.ch.dej(0,0,.9,-.1,1.5,.7,1,1.4);
-  sv.dej(q.h.x-.25,q.h.z+.75,2.7,'#ff9c4a',.8*zar,.35);
+  sv.dej(q.h.x-.25,q.h.z+.75,2.7,'#ffb070',.45*zar,.35);
   // jiskry a prach stoupají, mlha se válí, padá sníh
   if(R()<dt*(hrub?18:36))ef.p(D.uhlik,(R()-.5)*2.1,-.9+R()*.5,(R()-.5)*1.1,(R()-.5)*.3,.9+R()*1.5,(R()-.5)*.3,2.2+R()*2,.04+R()*.05,.012,R()<.3?'#ffc05a':'#ff8c1e',1.5,-.12,.25,.5);
   if(R()<dt*(hrub?5:8))ef.p(D.duch,(R()-.5)*2,-.5,(R()-.5)*1,(R()-.5)*.2,.55+R()*.6,(R()-.5)*.2,2.6+R()*1.4,.05,.12,'#ff9a48',.13,0,.1,.5,0,.6);

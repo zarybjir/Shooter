@@ -53,7 +53,7 @@ export const D={};export{kst,predl,prsty,pest,chod,kos,panev,vl,rukav,noha,bota}
 MIRY.lid={ky:.105,s1:.46,s2:.45,ko:.08,tr:.15,ry:.37,rm:.2,rz:-.01,a1:.3,a2:.27,kr:.47,L:1.5,sw:.025,sy:.05};
 const miry=(n,o)=>MIRY[n]={...MIRY.lid,...o};
 // ---------- hrdina: hrobník v dlouhém kabátě a klobouku ----------
-miry('hrob',{cy:.41,cz:-.02,kly:.203,klz:-.02,zd:.13,sw:.018,ram:.35});
+miry('hrob',{kr:.512,cy:.41,cz:-.02,kly:.188,klz:-.02,zd:.13,sw:.018,ram:.35});
 const KAB='#7a2220',KAT='#4c1816',PL='#2c2524';
 D.hrob={
  pan(k){opasek(k);k.mat('latka');vl(k,'#2a2524',[[.1,-.12],[.145,-.05],[.152,.02],[.135,.09],[.07,.13]],[1,1,.8]);k.mat('kuze');vl(k,'#2e1f16',[[.146,-.105],[.156,-.1],[.158,-.055],[.148,-.05]],[1,1,.82],0,0,18);for(const[a,w]of[[.9,.035],[1.5,.03],[-1.2,.04]])k.q('#3a281c',[sin(a)*.165,.035,cos(a)*.135],[w,.045,.022],[0,a,0]);k.mat('kov');k.q(ZL,[0,.078,.132],[.03,.024,.006],0,.9);k.t(OC,.03,.004,[-.12,.03,-.11],[0,.6,0],6.283,.9,0,8)},
