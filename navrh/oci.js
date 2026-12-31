@@ -1,7 +1,7 @@
 import{usti}from'./vystrel.js';
 import{vyska}from'./podzemi.js';
 // Pohled z první osoby: obloha, zbraň v ruce, kamera v očích hrdiny a ukazatele útoků mimo záběr. Pravidla hry se nemění.
-import{T,U,Dil,mPostava,mZeme}from'./jadro.js';import{P}from'./postavy.js';import{an,rukyFP}from'./pohyb.js';import{abs,sin,cos,atan2,hypot,PI,min,max,R,exp,cl,uh}from'./pomoc.js';
+import{T,U,Dil,mPostava,mZeme}from'./jadro.js';import{P}from'./postavy.js';import{an,rukyFP}from'./pohyb.js';import{abs,sin,cos,atan2,hypot,PI,min,max,R,exp,cl,uh}from'./pomoc.js';import{Ruce}from'./telo.js';
 export function oci(C,sc,cam){
 C.fp=false;C.yaw=0;C.pitch=-.07;
 // obloha: přechod, hvězdy, měsíc a silueta na obzoru podle patra
@@ -50,9 +50,9 @@ const nebe=new T.Mesh(new T.SphereGeometry(110,40,24),new T.ShaderMaterial({unif
   c=mix(c,B*vec3(.6,.9,1.02),(1.-smoothstep(-.03,.15,y))*.94);gl_FragColor=vec4(c,1.);}`}));nebe.renderOrder=-5;nebe.frustumCulled=false;nebe.visible=false;sc.add(nebe);
 // zbraň v ruce: vlastní materiál, který se kreslí vždy před scénou
 const bl=m=>new T.ShaderMaterial({uniforms:U,side:m.side,fragmentShader:m.fragmentShader,vertexShader:m.vertexShader.replace(/gl_Position=projectionMatrix\*viewMatrix\*w;/,'gl_Position=projectionMatrix*viewMatrix*w;gl_Position.z=gl_Position.z*.03-gl_Position.w*.97;')}),mt=bl(mPostava),V={},dil=(k,g)=>V[k]||(V[k]=new Dil(sc,g.clone(),3,{mat:mt,bezStinu:1}));
-const M=new T.Matrix4,f=new T.Vector3,u=new T.Vector3,r=new T.Vector3,X=new T.Vector3,Y=new T.Vector3,e=new T.Vector3;let py=0;const st={};
+const M=new T.Matrix4,f=new T.Vector3,u=new T.Vector3,r=new T.Vector3,X=new T.Vector3,Y=new T.Vector3,e=new T.Vector3;let py=0,rce=null;const st={};
 // ruce se zbraní: stejné díly a stejná kostra jako hrdina shora, jen zavěšené na kameru
-function ruce(G,dt){const h=G.h;if(!C.zb()||G.stav=='smrt'||G.stav=='propad')return;const dy=uh(C.yaw-py);py=C.yaw;const ta=h.krit>0||h.zbes>0?[1,.85,.4,.1]:[0,0,0,0];M.makeBasis(X.copy(r).negate(),u,f).setPosition(e);rukyFP(C,h,an(st),M,dt,dt>0?dy/dt:0,(d,m)=>{const g=P.hrob[d];if(g&&d==C.zb().id)usti(C,d,m,g.m[0].geometry);g&&dil(d,g.m[0].geometry).m4(m,...ta)})}
+function ruce(G,dt){const h=G.h;if(!C.zb()||G.stav=='smrt'||G.stav=='propad')return;const dy=uh(C.yaw-py);py=C.yaw;const ta=h.krit>0||h.zbes>0?[1,.85,.4,.1]:[0,0,0,0];M.makeBasis(X.copy(r).negate(),u,f).setPosition(e);const RU=rce||(rce=new Ruce(sc,C.hrub));RU.zacni();rukyFP(C,h,an(st),M,dt,dt>0?dy/dt:0,(d,m)=>{if(RU.put(d,m))return;const g=P.hrob[d];if(g&&d==C.zb().id)usti(C,d,m,g.m[0].geometry);g&&dil(d,g.m[0].geometry).m4(m,...ta)});RU.konec(ta)}
 return{nebe,
 // výřez, který má cenu kreslit
 na(h){const s=sin(C.yaw),c=cos(C.yaw);return(x,z,q=3)=>{const dx=x-h.x,dz=z-h.z,v=dx*s+dz*c,l=abs(dx*c-dz*s);return v>-q-1&&v<44+q&&l<v*1.35*max(1,cam.aspect*.62)+q+3}},

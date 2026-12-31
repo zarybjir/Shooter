@@ -21,9 +21,11 @@ export class Post{constructor(r){this.r=r;const g=new T.BufferGeometry;g.setAttr
   float zn=uIn>0.?smoothstep(.04,.4,texture2D(t,q).a-1.):0.;vec3 hu=vec3(0.);if(zn>0.){float M=max(c.r,max(c.g,c.b));hu=pow(c/max(M,.001),vec3(1./1.7));hu=mix(hu,vec3(1.),.75*smoothstep(3.5,10.,M));hu*=pow(film(vec3(M*uE)).r,1./2.2);}
   c=film(c*uE);c=pow(c,vec3(1./2.2));float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,.98);c=mix(c+uStin*.12*(1.-l),c,smoothstep(.0,.45,l));c*=mix(vec3(1.),uSvt,smoothstep(.3,.95,l));
   // omezená barevnost místa: jas prostředí se rozloží do čtyř barev, postavy vystoupí v papírové a černé, sytě svítící útoky a výstřely si barvu nechají
-  if(uIn>0.){float m=max(c.r,max(c.g,c.b)),n=min(c.r,min(c.g,c.b)),sy=(m-n)/max(m,.001),L=dot(c,vec3(.34,.5,.16)),al=texture2D(t,q).a,po=1.-smoothstep(.52,.9,al);
+  if(uIn>0.){float m=max(c.r,max(c.g,c.b)),n=min(c.r,min(c.g,c.b)),sy=(m-n)/max(m,.001),L=dot(c,vec3(.34,.5,.16)),al=texture2D(t,q).a,po=1.-smoothstep(.52,.9,al),rl=1.-smoothstep(.36,.47,al);
    float d=(h(gl_FragCoord.xy)-.5)*.05,x=clamp(pow(clamp(L*1.12,0.,1.),.92)*3.,0.,3.)+d,f=floor(x),t1=smoothstep(.22,.78,fract(x));vec3 a=f<1.?mix(uI[0],uI[1],t1):f<2.?mix(uI[1],uI[2],t1):mix(uI[2],uI[3],min(1.,x-2.));
    float y=smoothstep(.05,.62,L*1.22+d*.5);vec3 e=mix(uI[0]*.55,uI[3],y);e=mix(e,c*(1.05+.65*y),smoothstep(.12,.5,sy)*.62);
+   // hrobník (průhlednost .35) si nechá skutečné světlo a barvy, místo ho jen lehce obarví
+   e=mix(e,smoothstep(vec3(-.03),vec3(.82),c*1.55)*.55+c*.75+uI[0]*.06*(1.-y),rl*.9);
    float k=smoothstep(.62,.86,sy)*smoothstep(.42,.72,m)*step(c.b,c.r);k=max(k,smoothstep(.1,.26,c.r-1.45*max(c.g,c.b)));vec3 v=mix(mix(a,e,po),c*1.08,k);if(zn>0.){float M=max(hu.r,max(hu.g,hu.b)),s2=(M-min(hu.r,min(hu.g,hu.b)))/max(M,.001);v=mix(v,hu*1.06,zn*max(smoothstep(.16,.36,s2),smoothstep(.8,.95,M)*smoothstep(.8,.95,M-s2)));}c=mix(c,v,uIn);}
   float vg=smoothstep(.1,.62,r2);c*=1.-vg*(.62+uTma*.3);
   if(uSlow>0.){vec3 m=vec3(l)*vec3(.62,.82,1.15)+vec3(.0,.015,.05);c=mix(c,m,uSlow*(.3+.55*smoothstep(.02,.3,r2)));}
