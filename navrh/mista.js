@@ -5,16 +5,16 @@ const{sin,cos,PI,hypot}=Math;
 // kolik vody stojí v prohlubních podlahy: 0 sucho, 1 samé kaluže, -1 sníh se závějemi
 export const MOKRO={bridlice:.3,trava:.25,dlazba:.1,prkna:0,desky:.42,cihly:.62,jeskyne:.4,piskovec:0,mramor:.08,parkety:0,zrcadlo:.12,krvava:.35,dlazbaV:.62,bahno:.62,sul:.06,plechy:.36,snih:-1};
 // klic = odstín hlavního světla (chladný proti teplým lampám), dno = barva mlhy v propasti, kap = čím jsou plná jezírka (0 voda, 1 jed, 2 tavenina, 3 solanka)
-// moz = vzor mozaiky a její barva (null = žádná), kouty = zátiší u zdí [model, barva světla, dosah, síla, výška], hust = kolik ze sta míst u zdi dostane zátiší
+// moz = vzor mozaiky a její barva (null = žádná), kouty = zátiší u zdí [model, barva světla, dosah, síla, výška], trsy = hustota trsů trávy, hust = kolik ze sta míst u zdi dostane zátiší
 const S1='#ffa552',S2='#ffb468';
 export const MISTO=[
-{klic:[.78,1.26,1.95],dno:'#5a86b8',kap:0,moz:[0,'#a88650'],hust:15,kouty:[['kSvicky',S1,5.2,.95,.7],['kNahrobky',S1,4.2,.6,.5],['kKoreny','',0,0,0],['kSvicky',S1,5.2,.95,.7]]},
-{klic:[.74,1.2,1.5],dno:'#7a9a5a',kap:1,moz:[1,'#d8ccb0'],hust:17,kouty:[['kKosti',S2,5,.85,.6],['kSvicky',S2,5.2,.9,.7],['kKoreny','',0,0,0],['kKosti',S2,5,.85,.6]]},
-{klic:[.86,1.08,1.78],dno:'#c87840',kap:2,moz:[0,'#b48c50'],hust:18,kouty:[['kKnihy',S1,5.2,.95,.9],['kSvicky',S1,5.6,1.05,.7],['kKosti',S1,4.6,.7,.6]]},
-{klic:[.72,1.24,1.62],dno:'#4aa8a0',kap:0,moz:[3,'#6f9c8c'],hust:14,kouty:[['kSudy','#ffc070',5.4,.95,.9],['kKoreny','',0,0,0],['kSudy','#ffc070',5.4,.95,.9],['kNahrobky','#ffc070',4,.55,.5]]},
-{klic:[1.04,1.12,1.6],dno:'#c08898',kap:3,moz:[4,'#8a7672'],hust:16,kouty:[['kKrystaly','#ffd2b0',5,.8,.6],['kKrystaly','#e8c0d8',4.2,.6,.6],['kSvicky',S2,5,.85,.7]]},
-{klic:[.74,1.02,1.62],dno:'#ff7a28',kap:2,moz:[5,'#7c7874'],hust:17,kouty:[['kUhli','#ff7a2c',5.6,1.15,.5],['kUhli','#ff7a2c',5.6,1.15,.5],['kSudy',S1,4.8,.8,.9]]},
-{klic:[.98,1.14,1.42],dno:'#c8dcf0',kap:0,moz:[6,'#8fa4c4'],hust:9,kouty:[['kZaveje','#ffc890',6,.9,.9],['kNahrobky','#ffc890',4,.6,.5]]}];
+{klic:[.78,1.26,1.95],dno:'#5a86b8',kap:0,trsy:1.2,moz:[0,'#a88650'],hust:15,kouty:[['kSvicky',S1,5.2,.95,.7],['kNahrobky',S1,4.2,.6,.5],['kKoreny','',0,0,0],['kSvicky',S1,5.2,.95,.7]]},
+{klic:[.74,1.2,1.5],dno:'#7a9a5a',kap:1,trsy:.3,moz:[1,'#d8ccb0'],hust:17,kouty:[['kKosti',S2,5,.85,.6],['kSvicky',S2,5.2,.9,.7],['kKoreny','',0,0,0],['kKosti',S2,5,.85,.6]]},
+{klic:[.86,1.08,1.78],dno:'#c87840',kap:2,trsy:0,moz:[0,'#b48c50'],hust:18,kouty:[['kKnihy',S1,5.2,.95,.9],['kSvicky',S1,5.6,1.05,.7],['kKosti',S1,4.6,.7,.6]]},
+{klic:[.72,1.24,1.62],dno:'#4aa8a0',kap:0,trsy:.8,moz:[3,'#6f9c8c'],hust:14,kouty:[['kSudy','#ffc070',5.4,.95,.9],['kKoreny','',0,0,0],['kSudy','#ffc070',5.4,.95,.9],['kNahrobky','#ffc070',4,.55,.5]]},
+{klic:[1.04,1.12,1.6],dno:'#c08898',kap:3,trsy:0,moz:[4,'#8a7672'],hust:16,kouty:[['kKrystaly','#ffd2b0',5,.8,.6],['kKrystaly','#e8c0d8',4.2,.6,.6],['kSvicky',S2,5,.85,.7]]},
+{klic:[.74,1.02,1.62],dno:'#ff7a28',kap:2,trsy:.12,moz:[5,'#7c7874'],hust:17,kouty:[['kUhli','#ff7a2c',5.6,1.15,.5],['kUhli','#ff7a2c',5.6,1.15,.5],['kSudy',S1,4.8,.8,.9]]},
+{klic:[.98,1.14,1.42],dno:'#c8dcf0',kap:0,trsy:.35,moz:[6,'#8fa4c4'],hust:9,kouty:[['kZaveje','#ffc890',6,.9,.9],['kNahrobky','#ffc890',4,.6,.5]]}];
 // ---------- zátiší: stojí zády ke zdi (-Z), hloubka do 0,8, nic nepřekážejí ----------
 let sem=41;const R=()=>(sem=(sem*16807)%2147483647)/2147483647,j=v=>(R()-.5)*v,los=a=>a[R()*a.length|0];
 export const KOUTY={
@@ -29,7 +29,7 @@ kUhli(k){k.mat('kamen');for(let i=0;i<34;i++){const a=R()*PI,q=Math.sqrt(R())*.8
 kZaveje(k){k.mat('kamen');k.b('#dfe8f2',[0,-.05,-.25],[1.0,.34,.55],0,0,0,8);k.b('#d4dfec',[-.6,-.08,.1],[.5,.22,.36],0,0,0,7);k.mat('drevo').c('#5a4c40',.035,.045,1.3,[.35,.6,-.15],[.05,0,.08],0,0,7);k.h('#5a4c40',[[.32,1.2,-.15],[.5,1.27,-.13],[.6,1.17,-.12]],.018,.014);k.mat('kov').q('#3a3c42',[.6,.98,-.12],[.08,.014,.08],0,.7);k.c('#3a3c42',.02,.1,.08,[.6,1.17,-.12],0,.7,0,6);k.mat('sklo').b('#ffe8b8',[.6,1.06,-.12],[.05,.07,.05],0,0,1,3)}};
 // rozmístění po vygenerování patra: vrací zátiší a středy mozaik. Bere jen vlastní rozptyl, náhodu hry neposouvá.
 export function osadMisto(S,P,MW,MH){const M=MISTO[P]||MISTO[0],kz=[],TS=2;let r=(S.pt+1)*7919+P*131;for(let k=0;k<MW*MH;k+=37)r=(r*31+S.t[k])%2147483647;const n=()=>(r=(r*16807+7)%2147483647)/2147483647,zed=(x,y)=>{const q=S.dl(x,y);return q==0||q==6};
- for(let y=1;y<MH-1;y++)for(let x=1;x<MW-1;x++){if(S.t[S.i(x,y)]!=1||n()*100>M.hust)continue;const st=zed(x,y-1)&&zed(x-1,y-1)&&zed(x+1,y-1)&&S.dl(x-1,y)==1&&S.dl(x+1,y)==1?0:zed(x-1,y)&&zed(x-1,y-1)&&zed(x-1,y+1)?PI/2:zed(x+1,y)&&zed(x+1,y-1)&&zed(x+1,y+1)?-PI/2:9;if(st==9)continue;
+ for(let y=1;y<MH-1;y++)for(let x=1;x<MW-1;x++){if(S.t[S.i(x,y)]!=1||n()*100>M.hust*(S.lev?.6:1))continue;const st=zed(x,y-1)&&zed(x-1,y-1)&&zed(x+1,y-1)&&S.dl(x-1,y)==1&&S.dl(x+1,y)==1?0:zed(x-1,y)&&zed(x-1,y-1)&&zed(x-1,y+1)?PI/2:zed(x+1,y)&&zed(x+1,y-1)&&zed(x+1,y+1)?-PI/2:9;if(st==9)continue;
   const X=(x+.5)*TS-sin(st)*.34,Z=(y+.5)*TS-cos(st)*.34;if(kz.some(o=>hypot(o.x-X,o.z-Z)<6.5)||S.ob.some(o=>hypot(o.x-X,o.z-Z)<o.r+1)||S.zar.some(o=>o.x!=null&&hypot(o.x-X,(o.z??0)-Z)<2.6)||S.brany.some(o=>hypot(o.x-X,o.z-Z)<4))continue;
   const[m,c,d,i,v]=M.kouty[n()*M.kouty.length|0];kz.push({x:X,z:Z,a:st,m,c,r:d,i,y:v,s:.92+n()*.2,f:n()*9})}
  const moz=[];if(M.moz)for(const m of S.K.mist||[]){if(!['boj','straz','ukol','boss','poklad','kram'].includes(m.typ)||m.x==null)continue;let q=0,c=0;for(let b=-2;b<3;b++)for(let a=-2;a<3;a++){c++;if(S.dl((m.x/TS|0)+a,(m.z/TS|0)+b)==1)q++}if(q/c>.6&&hypot(m.x-S.K.cx,m.z-S.K.cz)>8)moz.push([m.x,m.z,m.typ=='boss'?8.4:6.2])}

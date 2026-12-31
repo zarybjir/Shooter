@@ -6,7 +6,7 @@ export const SV2=[
 {n:'Drowned Parish',ink4:['#120a24','#1d3f6e','#4fb0a8','#fff2d0'],key:'#a8d8d0',amb:'#143c40',ink:'#030809',rim:'#7fe0d0',dal:'#04161a',dal2:'#0f3a3e',krev:'#5a1014',svit:'#b8e8a8',tox:['#2a7a78','#062a30'],stin:'#04242c',svt:'#e6fff6',roz:['stolek','urna','bedna','lahve'],vyb:'lucV',deko:['komin','komin','vrak'],ob:['louze','mech','prasklina','louze','listi','rozbite']},
 {n:'Saltworks',ink4:['#1c0818','#7a2c4c','#f0a0a0','#fff6ea'],key:'#ffe8e4',amb:'#4a3444',ink:'#0a0608',rim:'#ffb8c0',dal:'#1a1016',dal2:'#4a3038',krev:'#7a0c10',svit:'#ffd8a0',tox:['#e8b8b8','#6a3a44'],stin:'#2a1424',svt:'#fff0ec',roz:['krystal','krystal','bedna','lopatyS'],vyb:'kahan',deko:['krapnik','vydreva','krapnik'],ob:['prasklina','rozbite','prasklina','hlina']},
 {n:'Bell Foundry',ink4:['#070a12','#28303c','#b06038','#ffe0a0'],key:'#ffd0a0',amb:'#3a2420',ink:'#080403',rim:'#ff9a50',dal:'#120804',dal2:'#4a2410',krev:'#7a0c10',svit:'#ff7a28',tox:['#ffb040','#c83a08'],stin:'#2a0c04',svt:'#fff0dc',roz:['ingoty','sudU','bedna','ingoty'],vyb:'koks',deko:['kominH','jerab','kominH'],ob:['prasklina','hlina','rozbite','louze','prasklina']},
-{n:'The Field',ink4:['#1c2440','#5a78a8','#b8d0e8','#ffffff'],key:'#8e9ab4',amb:'#3e4a62',ink:'#20242c',rim:'#ffffff',dal:'#aab8cc',dal2:'#dce6f2',krev:'#8a1016',svit:'#ffe0b0',tox:['#9ab8d0','#5a7a98'],stin:'#3a4c6a',svt:'#ffffff',roz:['kul_','kul_'],vyb:'lucP',deko:['stromZ','stromZ','kul_'],ob:['stopy']}];
+{n:'The Field',ink4:['#1c2440','#5a78a8','#b8d0e8','#ffffff'],key:'#8e9ab4',amb:'#3e4a62',ink:'#20242c',rim:'#ffffff',dal:'#64789a',dal2:'#8fa4c2',krev:'#8a1016',svit:'#ffe0b0',tox:['#9ab8d0','#5a7a98'],stin:'#3a4c6a',svt:'#ffffff',roz:['kul_','kul_'],vyb:'lucP',deko:['stromZ','stromZ','kul_'],ob:['stopy']}];
 export const VYS2=[2.7,2.6,2.8,1.15];
 const t0={cast:'prach',pap:'',rim:'#8fa3c4',stin:'#10141f',zdi:[1,1,1]};
 export const TEMATA2=[[
@@ -22,7 +22,7 @@ export const TEMATA2=[[
  {...t0,n:'Pattern shop',cast:'prach',pap:'#ffb870',zem:'prkna',key:'#d8b490',amb:'#40302a',rim:'#e8b080',stin:'#180c06',svit:'#ffa050',zdi:[1,.94,.86],vz:'police',roz:['bedna','sud0','bedna'],ob:['rozbite','listy','prasklina'],cel:{regaly:4,bedny:4,formy:3,zvonice:3,pily:2}},
  {...t0,n:'Coke yard',cast:'zhav',pap:'',zem:'jeskyne',key:'#c89880',amb:'#362624',rim:'#ff8a48',stin:'#140604',svit:'#ff6a20',zdi:[.82,.72,.7],vz:'bedny',roz:['sudU','ingoty','sud0'],ob:['hlina','rozbite','prasklina'],cel:{ohnisko:5,trat:4,barikada:3,formy:2,ostny:2}},
  {...t0,n:'Tuning room',cast:'prach',pap:'#e8b888',zem:'plechy',key:'#d0b8a0',amb:'#3c342e',rim:'#d8c090',stin:'#160e08',svit:'#ffb060',zdi:[1,1,.96],roz:['ingoty','bedna','svicen'],ob:['prasklina','rozbite','vosk'],cel:{zvonice:6,sloupy:3,formy:3,zrcadla:2,kolonada:2}}],
- Array.from({length:4},()=>({...t0,n:'The Field',cast:'snih',pap:'',zem:'snih',key:'#8e9ab4',amb:'#3e4a62',rim:'#dfe8f6',stin:'#384a68',svit:'#c89a5c',zdi:[1,1,1],roz:['kul_'],ob:['stopy','stopy'],cel:{hrobyS:3}}))];
+ Array.from({length:4},()=>({...t0,n:'The Field',cast:'snih',pap:'',zem:'snih',key:'#a4aec2',amb:'#3a4660',rim:'#dfe8f6',stin:'#384a68',svit:'#c89a5c',zdi:[1,1,1],roz:['kul_'],ob:['stopy','stopy'],cel:{hrobyS:3}}))];
 // ---------- stěny ----------
 const om=(k,c,H)=>{k.mat('zdivo').kv(c,[0,H/2,0],[1,H/2,1])};
 // zatopená ves: domovní průčelí s čarou vody, řasami a svijonožci

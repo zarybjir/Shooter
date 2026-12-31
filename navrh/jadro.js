@@ -310,7 +310,7 @@ export const mZeme=new T.ShaderMaterial({uniforms:{...U,uStred:{value:new T.Vect
    if(uKap>.5&&uKap<1.5){// jed: hustý, zakalený, po hladině se táhne pěna a praskají bubliny
     vec2 wr=(texture2D(uDet,p*.045+uCas*vec2(.006,-.004)).rg-.5)*3.;float z=texture2D(uDet,(p+wr)*.06).r,z2=texture2D(uDet,(p-wr*.7)*.16+uCas*.004).a;float pe=smoothstep(.55,.78,z*.75+z2*.3);
     vec3 te2=mix(t2*.16,t2*.62,smoothstep(.3,.8,z));te2=mix(te2,t1*.30+.02,pe*.7);o=mix(o,te2*svt*.95+t1*.014*smoothstep(.45,.8,z2),smoothstep(-.02,.34,te_));
-    vec2 bg=p*1.1,bi=floor(bg),bf=fract(bg);float bh=fract(sin(dot(bi,vec2(12.98,78.23)))*43758.5),fa=fract(uCas*(.18+.2*bh)+bh*9.),br=.05+.2*bh*sqrt(fa),bd=length(bf-.3-.4*vec2(bh,fract(bh*7.3)))-br;float zv=step(.55,fract(bh*5.7))*smoothstep(1.,.93,fa)*smoothstep(.12,.3,te_);o+=zv*(svt*t1*.5+.01)*(smoothstep(.028,.0,abs(bd))+.25*smoothstep(.0,-.05,bd));if(bd<.0)vn=normalize(vn+zv*vec3(.4,0.,-.5));
+    vec2 bg=p*.95,bi=floor(bg),bf=fract(bg);float bh=fract(sin(dot(bi,vec2(12.98,78.23)))*43758.5),fa=fract(uCas*(.18+.2*bh)+bh*9.),br=.04+.3*bh*bh*sqrt(fa),bd=length(bf-.3-.4*vec2(bh,fract(bh*7.3)))-br;float zv=step(.8,fract(bh*5.7))*smoothstep(1.,.93,fa)*smoothstep(.12,.3,te_);o+=zv*(svt*t1*.5+.01)*(smoothstep(.028,.0,abs(bd))+.25*smoothstep(.0,-.05,bd));if(bd<.0)vn=normalize(vn+zv*vec3(.4,0.,-.5));
    }else{// voda: dno mizí do hloubky, na hladině odlesk; solanka je mléčná
     float mle=uKap>2.5?1.:0.;vec3 poh=mix(vec3(2.3,1.15,.95),vec3(.9,1.1,1.05),mle);vec3 zak=mix(t2*.55+t1*.03,t1*.34,mle);o=mix(zak*svt,o,exp(-hlo*poh*1.35));
     float kau=pow(max(0.,1.-abs(texture2D(uDet,p*.13+uCas*.014).r-texture2D(uDet,p*.13+.5-uCas*.012).r)*8.),3.);o+=al*kau*svt*.5*exp(-hlo*1.6)*smoothstep(.0,.3,te_);}

@@ -73,6 +73,7 @@ uniform sampler2DArray uTe;uniform vec4 uTi,uBp[2];uniform vec3 uBc[2];uniform f
    if(vM.z>.01&&m!=9){vec4 a=texture(uHl,vec3(vU*.62,0.)),b=texture(uHl,vec3(vU*.62,1.));float s=smoothstep(.32,.62,vM.z*1.25+a.a*.55-h*.42-.1);al=mix(al,a.rgb*a.rgb*.6,s*.93);ro=mix(ro,1.,s);met*=1.-s;n=normalize(n-(tx*(b.x-.5)+ty*(b.y-.5))*iq*1.6*s);ao*=mix(1.,b.w,s*.8);}
   }
   if(met<.1)ro=max(ro,.46);
+  float drob=length(fwidth(n));ro=min(1.,ro+min(.45,drob*.7));// z dálky se drobná výstroj neleskne jako jiskry
   vec3 ns=normalize(vN);if(vl)ns=n;float s=stin(vW,ns)*mix(.55,1.,ao);vec3 kc=li(uKeyC)*uKeyT*1.05*s*mesic(vW);
   #ifdef NOVY_KABAT
   // světlo zezadu by na látce dalo zrcadlový odlesk a rukáv přepálilo do bíla
@@ -93,7 +94,7 @@ uniform sampler2DArray uTe;uniform vec4 uTi,uBp[2];uniform vec3 uBc[2];uniform f
   if(vl){vec3 t=normalize(vN),L=normalize(uKey+v);float q=dot(t,L);o+=(al*.6+.02)*pow(sqrt(max(0.,1.-q*q)),38.)*kc*.7*ao;}
   if(met>.1){vec3 od=reflect(-v,n);o+=met*(.035+al)*vec3(.33,.42,.55)*(.09+smoothstep(.1,.6,od.y)*.8+1.4*pow(max(0.,dot(od,uKey)),14.))*ao;}
   o+=li(uRimC)*pow(nv,2.6)*max(dot(n,normalize(vec3(.55,.6,-.78))),0.)*(m==10?.17:1.7)*ao*(met>.1?1.:.7);
-  if(uPosv.x>0.){vec3 lp=sv(vW.xz);vec3 ng=normalize(mix(n,normalize(vN),.7));o+=1.7*scena(max(al,vec3(.075,.066,.058)),ng,.85*(1.-abs(dot(ng,v))),dot(lp*lp*1.6+li(uKeyC)*uKeyT*s*.6,vec3(.3,.5,.2)))*ao;}
+  if(uPosv.x>0.){vec3 lp=sv(vW.xz);vec3 ng=normalize(mix(n,normalize(vN),.7));o+=vec3(1.85,1.68,1.5)*scena(max(al,vec3(.075,.064,.054)),ng,.85*(1.-abs(dot(ng,v)))*(1.-.75*smoothstep(.25,1.,drob)),dot(lp*lp*1.6+li(uKeyC)*uKeyT*s*.6,vec3(.3,.5,.2)))*ao;}
   o=mix(o,li(vC)*(1.6+vM.y*2.6),vM.y);if(uTi.a>0.){vec3 t=li(uTi.rgb);o=mix(o,t*(.3+.5*nv),uTi.a*.45)+t*pow(nv,2.2)*uTi.a*2.6;}
   #ifdef OBR
   // Žár pod popraskaným povrchem. Barva útoku má přednost.
