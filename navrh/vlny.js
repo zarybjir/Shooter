@@ -1,6 +1,6 @@
 import{nastup}from'./obri.js';
 // Vlny: složení, nasazování nepřátel, místa zájmu na mapě, dočasná posílení a žeň (série zabití).
-import{TEMPO,mira,abs,sin,cos,atan2,hypot,PI,min,max,R,floor,round,cl,los,D,mich,vaha}from'./pomoc.js';import{ruch,zvuk}from'./zvuk.js';import{E}from'./nepratele.js';import{ZMENY,slozMn}from'./zmeny.js';import{UKOL}from'./ukoly.js';import{ODM}from'./posily.js';import{OSOBY}from'./farnost.js';
+import{tlak_,TEMPO,mira,abs,sin,cos,atan2,hypot,PI,min,max,R,floor,round,cl,los,D,mich,vaha}from'./pomoc.js';import{ruch,zvuk}from'./zvuk.js';import{E}from'./nepratele.js';import{ZMENY,slozMn}from'./zmeny.js';import{UKOL}from'./ukoly.js';import{ODM}from'./posily.js';import{OSOBY}from'./farnost.js';
 // h = horda (váhy slabých druhů), t = těžší nepřátelé; první v seznamu patra jde vždy první
 export const VLNY=[[
 {n:'Fresh graves',h:{drobek:1},t:{kostra:1}},{n:'The pack',h:{krysa:2,drobek:1},t:{pes:3,kostra:1}},{n:'Archery',h:{drobek:3,netopyr:1},t:{strel:3,kostra:1}},{n:'Belfry',h:{netopyr:3,drobek:1},t:{zvonik:2,strel:1}},{n:'Bloaters',h:{nafouk:2,drobek:3},t:{kostra:2,pes:1}},{n:'Cobwebs',h:{krysa:2,drobek:2},t:{pavouk:2,kostra:1}},{n:'Slaughterhouse',h:{drobek:3,nafouk:1},t:{reznik:1,kostra:2}}],[
@@ -16,7 +16,7 @@ export const MISTA={truhla:['Chest',1.1,2.3,'#d8a848'],oltar:['Blood altar',2,2.
 export const MOC={zbesil:['Frenzy','#ffd24a'],bomba:['Explosion','#ff7a1a'],led:['Frost','#9fe8ff'],magnet:['Magnet','#a88ac0'],stit:['Shield','#ffe9b8'],srdce:['Health','#ff3a5a']};
 export const ZEN=[12,30,60,110,180];
 export function vlny(C){
-const strop=C.strop=()=>min(54,round(TEMPO.strop*(26+2.9*C.G.vi)*C.G.ob.n*min(1.35,C.G.mn.n))),delka=v=>min(56,28+v*2.6);
+const strop=C.strop=()=>min(54,round(TEMPO.strop*(26+2.9*tlak_(C.G.vi))*C.G.ob.n*min(1.35,C.G.mn.n))),delka=v=>min(56,28+v*2.6);
 // složení pater se losuje při startu běhu
 function rozpis(){return VLNY.map(l=>[l[0],...mich(l.slice(1)).slice(0,NAV-1)])}
 const popis=()=>{const G=C.G,b=G.vp>=NAV;if(b)return{n:OSOBY[G.bossK][0],boss:1,k:[G.bossK]};const c=G.cesta,q=c?.tm||G.rozpis[G.kde][G.vp];return{...q,uk:c?.uk,zm:c?.zm,odm:c?.odm,k:Object.keys({...q.h,...q.t})}};
@@ -25,12 +25,12 @@ function krizovatka(){const G=C.G,p=G.kde;if(G.vp>=NAV){G.mz=null;G.cesta=null;C
 function cesta(i){const G=C.G;G.cesta=G.mz.l[i];(G.bylo||(G.bylo=[])).push(G.cesta.tm.n);G.mz=null;C.ui.zavri();C.dalsiVlna()}
 function zacni(){const G=C.G,P=popis();G.zmena=G.pristi||P.zm||null;G.pristi=null;const mn=slozMn(G),V=G.V={n:P.n,boss:P.boss,h:P.h,tt:P.t,t:0,bH:2,bT:0,ko:0,pu:1.2,tr:.4,el:0,smer:R()*6.283};V.d=V.boss?1e9:delka(G.vi);V.odm=P.odm;V.uk=P.uk;V.dR=V.d;if(mn.zur&&V.boss)V.zur=1;G.boj={zas:0};G.stav='hra';G.vlC=V.d;G.konV=0;zvuk.klid=false;zvuk.hraje=true;zvuk.tempo=1+min(.14,G.vi*.008);for(const w of G.h.zbr){w.nab=w.s.nab;w.pre=0}C.vy.vrat(999);G.h.inv=1.2;ruch('mriz');
  G.ukol=null;if(V.uk){V.d=1e9;G.vlC=1e9;C.uk.zacni(V.uk,{misto:(od,o=G.h)=>C.misto(od,od+9),t:V.tt},{d:14+min(8,G.vi*.5)})}if(G.zmena)C.ui.vzal(ZMENY[G.zmena].n+': '+ZMENY[G.zmena].p,true);else if(V.uk)C.ui.vzal(UKOL[V.uk][0],true);
- if(V.boss){G.boss=nastup(C,G.bossK,kraj);if(V.zur)G.boss.hp=G.boss.max*.499;ruch('boss');zvuk.tempo=1.08;C.ui.boss(G,...OSOBY[G.bossK])}else C.ui.nadpis(V.n);
+ if(V.boss){G.boss=nastup(C,G.bossK,kraj);if(V.zur)G.boss.hp=G.boss.max*.499;ruch('boss');zvuk.tempo=1.08;C.ui.boss(G,OSOBY[G.bossK][0],C.vetaP(G.boss)||OSOBY[G.bossK][1])}else C.ui.nadpis(V.n);
  truhly(1+(G.up.mapa?1:0));if(!V.boss&&(G.vi>=2&&R()<.75||mn.straz)){V.el=V.dR*(.35+R()*.3);V.elN=1+mn.straz}C.Q.boj();C.ui.hud(G)}
 // místo na kraji obrazu, odkud nepřátelé přicházejí
 function kraj(a=15.5,b=20){const G=C.G,S=C.S,h=G.h;for(let i=0;i<40;i++){const u=G.V&&R()<.5?G.V.smer+(R()-.5)*1.7:R()*6.283,l=a+R()*(b-a)-(i>24?6:0),x=h.x+sin(u)*l,z=h.z+cos(u)*l*.78;if(S.dl(x/2|0,z/2|0)==1&&S.dosah(x,z)&&!S.blizko(x,z).some(o=>hypot(o.x-x,o.z-z)<o.r+.8))return[x,z]}return C.misto(7,14)}
 const skupina=(k,n,x,z,sn)=>{const S=C.S;for(let i=0;i<n;i++){let a=x,b=z;for(let g=0;g<6;g++){const u=R()*6.283,l=Math.sqrt(R())*(1+n*.17);a=x+sin(u)*l;b=z+cos(u)*l;if(S.dl(a/2|0,b/2|0)==1&&S.dosah(a,b))break;a=x;b=z}C.nepr(k,a,b,sn+R()*.35)}};
-function nasad(dt){const G=C.G,V=G.V,vi=G.vi,zive=G.foes.length,st=strop()*(V.boss?.28:1);V.t+=dt;const cil=st*(V.boss?.8:.45+.5*min(1,V.t/V.dR)),q=V.boss?.34:.75+1.9*max(0,1-zive/cil),t=(2.6+.5*vi+.02*vi*vi)*q*G.ob.n*G.mn.n;V.bH+=t*.66*dt;if(!V.boss)V.bT+=t*.62*dt;
+function nasad(dt){const G=C.G,V=G.V,vi=tlak_(G.vi),zive=G.foes.length,st=strop()*(V.boss?.28:1);V.t+=dt;const cil=st*(V.boss?.8:.45+.5*min(1,V.t/V.dR)),q=V.boss?.34:.75+1.9*max(0,1-zive/cil),t=(2.6+.5*vi+.02*vi*vi)*q*G.ob.n*G.mn.n;V.bH+=t*.66*dt;if(!V.boss)V.bT+=t*.62*dt;
  const H=V.boss?{drobek:3,netopyr:1,krysa:1}:V.h;
  // jednotlivci přicházejí průběžně, větší část hordy v nárazech z jednoho směru
  if((V.tr-=dt)<=0&&zive<st&&V.bH>1){V.tr=.55+R()*.7;const k=vaha(H),p=kraj();C.nepr(k,...p,.55);V.bH-=E[k].c}
