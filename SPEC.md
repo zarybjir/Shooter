@@ -70,7 +70,7 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - První osoba je zkušební.
 
 ## Vzhled
-- Na severu mapy vede schodiště do katedrály. Střed lodi je volný pro budoucí velké bossy. Vnitřní zdi a čtyři zlaté schránky jdou rozbít, nosné pilíře a okraj mapy ne.
+- Na severu mapy vede schodiště do katedrály. Ve Vigil se tu Řezník, Vdova a Kat utkají s hrdinou uvnitř pečeti o poloměru 14. V Descent zůstávají ve svých síních a jsou o pětinu menší. Při nástupu a pod polovinou zdraví používají vějíř trhlin, ledové kruhy nebo otáčivou mříž. Kamera shora plynule rozšíří záběr (obri.js, obraz.js). Vnitřní zdi a čtyři zlaté schránky jdou rozbít, nosné pilíře a okraj mapy ne.
 - Omezená barevnost jako u tištěného plakátu: každý kus farnosti má jen čtyři vlastní barvy (hřbitov indigo, ves modrá s mořskou zelenou, sůl vínová s růžovou, huť ocelová s oranžovou, pole bílé a modré). Postavy vystupují v papírové a černé, sytá zůstává jen červená a zlatá u útoků a oheň. Rozhraní přebírá barvy místa.
 - Modely a světlo jsou dál realistické: opotřebený kámen, kost, železo, látka, svíčky a měsíc.
 - Hřbitov s hrobkami a mlhou, katakomby s kostmi ve zdech, kostnice s vitrážemi.
@@ -134,6 +134,7 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - 31. 12. 2026: nikdo nezůstane mrtvý, dokud ho nepohřbíš. Těžší nepřítel po smrti leží, po osmi vteřinách vstane s polovinou sil, jeden úder lopatou ho pohřbí a nechá po něm náhrobek jako kryt. Koho zabije místnost, ten nevstane. Důvod: hra působila genericky, tohle je její vlastní nápad a vychází z příběhu.
 - 31. 12. 2026: velké síně s vlastním půdorysem místo obdélníků s náhodnými předměty: regály, které se kácejí jako domino, stavidlo, hráz, zvon na řetězu, solné pilíře držící strop, licí pánev, hřbitov s otevřenými hroby, propast s mosty a dělostřelecká síň. Důvod: místnosti byly malé, podobné si a prostředí v souboji nic neznamenalo.
 - 31. 12. 2026: okrajové zdi kobky jsou tenké a za nimi není hmota. Pod zemí nejsou okna. Nadzemní místa (hřbitov, ves) mají kolem sebe krajinu s cestami a lampami, vitráže má jen kaple a světlo z nich se počítá od nejbližší lampy.
+- 31. 12. 2026: Hrobník má plnější šedý vous, vyšší krempu, ovázané rukavice a upravený úchop dvojky. Mlha respektuje schody, světlo bran se mění při otevření a podle lokace.
 
 ## Později
 - Hroby: tři druhy podle náhrobku (prostý, bohatý se strážcem, prokletý s duší), rychlejší kopání pro povolání Digger, pohřeb bosse.

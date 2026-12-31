@@ -62,6 +62,9 @@ export const FS=LIT+`uniform sampler2DArray uTe;uniform vec4 uTi,uBp[2];uniform 
   float nv=1.-max(dot(n,v),0.);
   if(m==0||m==4||m==3)o+=(al*1.5+.004)*pow(nv,3.)*(li(uKeyC)*s*.5+li(uAmb)*1.4+sv(vW.xz)*.25)*ao;// chmýří proti světlu
   if(m==2)o+=al*vec3(.34,.09,.05)*(kc*max(0.,dot(n,uKey)+.4)*.3+sv(vW.xz)*.18)*ao;
+  // Studené světlo od podlahy pod krempou, měkký odlesk na vlasech.
+  if(m==2)o+=al*vec3(.11,.141,.174)*ao*(.58+.42*max(dot(n,v),0.));
+  if(vl)o+=al*vec3(.085,.116,.15)*ao;
   if(vl){vec3 t=normalize(vN),L=normalize(uKey+v);float q=dot(t,L);o+=(al*.6+.02)*pow(sqrt(max(0.,1.-q*q)),38.)*kc*.7*ao;}
   if(met>.1){vec3 od=reflect(-v,n);o+=met*(.035+al)*vec3(.33,.42,.55)*(.09+smoothstep(.1,.6,od.y)*.8+1.4*pow(max(0.,dot(od,uKey)),14.))*ao;}
   o+=li(uRimC)*pow(nv,2.6)*max(dot(n,normalize(vec3(.55,.6,-.78))),0.)*1.7*ao*(met>.1?1.:.7);
@@ -123,7 +126,8 @@ export class Telo{constructor(sc,hrub){this.sc=sc;UT.uTe.value=teloTex(hrub?256:
  zacni(){this.k={ram:0,pre:0,ruk:0,ste:0,hol:0,bot:0};this.ma=0;for(const i of[KB.lamp,KB.lopata,KB.hav,KB.havH,KB.havP,KB.havL])UT.uK.value[i].makeScale(0,0,0)}
  // pravá ruka chodí první, u nohou levá; vrací pravdu, když díl patří tělu
  put(d,m){let n=d;if(d in this.k){const i=this.k[d]++;n=d+(/^(ram|pre|ruk)$/.test(d)?(i?'L':'P'):(i?'P':'L'))}if(KB[n]===undefined)return/^(cape|cip2?|vlas)$/.test(d);if(n=='rukP')n=pest(UT.uK.value,m);UT.uK.value[KB[n]].copy(m);this.ma=1;return true}
- kresli(dt,z,ti,hu,vid=true){for(const k in this.sady)for(const[m]of this.sady[k].M)m.visible=false;this.zap=0;if(!this.ma||!vid&&0)return;const S=this.sada(hu),K=UT.uK.value,e=K[KB.pan].elements,s=hypot(e[0],e[1],e[2]);UT.uVy.value=vyska(z);UT.uTi.value.set(...ti);
+ skryj(){for(const k in this.sady)for(const[m]of this.sady[k].M)m.visible=false;this.zap=0}
+ kresli(dt,z,ti,hu,vid=true){this.skryj();if(!this.ma||!vid&&0)return;const S=this.sada(hu),K=UT.uK.value,e=K[KB.pan].elements,s=hypot(e[0],e[1],e[2]);UT.uVy.value=vyska(z);UT.uTi.value.set(...ti);
   const te=this.te||(this.te=[]);te.length=0;const cap=(a,b,r,ox=0,oy=0,ox2=ox,oy2=oy,oz=0)=>{const A=K[KB[a]].elements,B=K[KB[b]].elements;te.push(A[12]+A[0]*ox+A[4]*oy+A[8]*oz,A[13]+A[1]*ox+A[5]*oy+A[9]*oz,A[14]+A[2]*ox+A[6]*oy+A[10]*oz,B[12]+B[0]*ox2+B[4]*oy2+B[8]*oz,B[13]+B[1]*ox2+B[5]*oy2+B[9]*oz,B[14]+B[2]*ox2+B[6]*oy2+B[10]*oz,r*s)};
   for(const q of['L','P']){cap('ste'+q,'hol'+q,.108);cap('hol'+q,'bot'+q,.094)}cap('pan','trup',.13,.045,0,.045,.1);cap('pan','trup',.13,-.045,0,-.045,.1);const no=te.slice();te.length=0;cap('trup','trup',.185,.05,.02,.06,.29,-.012);cap('trup','trup',.185,-.05,.02,-.06,.29,-.012);cap('trup','trup',.115,.0,.36,.0,.42);for(const q of['L','P']){cap('ram'+q,'pre'+q,.112,0,0,0,0);cap('pre'+q,'ruk'+q,.104)}const tr=te.slice();cap('trup','trup',.21,0,.2,0,.36,-.03);
   {const H=UT.uHr.value,A=K[KB.trup].elements,t=(v,x,y,z,r)=>v.set(A[12]+A[0]*x+A[4]*y+A[8]*z,A[13]+A[1]*x+A[5]*y+A[9]*z,A[14]+A[2]*x+A[6]*y+A[10]*z,r*s);t(H[0],-.05,.0,-.01,.215);t(H[1],-.05,.2,-.03,0);t(H[2],.05,.0,-.01,.215);t(H[3],.05,.2,-.03,0);t(H[4],0,.24,-.02,.125);t(H[5],0,.34,-.03,0)}

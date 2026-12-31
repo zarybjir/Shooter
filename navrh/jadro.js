@@ -56,14 +56,14 @@ import {hmota,vzor} from './atlas.js';
 function obrazek(url){
  const t=new T.TextureLoader().load(url);t.flipY=false;t.anisotropy=4;return t;
 }
-export const U={uHmota:{value:obrazek(hmota)},uVzor:{value:obrazek(vzor)},uKey:{value:V(-.46,.48,-.77).normalize()},uKeyC:{value:new T.Color('#fff')},uAmb:{value:new T.Color('#334')},uInk:{value:new T.Color('#07071c')},uRimC:{value:new T.Color('#f43')},uSv:{value:null},uSvR:{value:new T.Vector4(0,0,1,1)},uDet:{value:null},uD:{value:null},uSt:{value:null},uStM:{value:new T.Matrix4},uStP:{value:1/2048},uPx:{value:1},uCas:{value:0},uMl:{value:new T.Vector4(0,0,0,0)},uHl:{value:null},uJam:{value:Array.from({length:8},()=>new T.Vector2)},uJamN:{value:0}};
+export const U={uPrizemi:{value:0},uHmota:{value:obrazek(hmota)},uVzor:{value:obrazek(vzor)},uKey:{value:V(-.46,.48,-.77).normalize()},uKeyC:{value:new T.Color('#fff')},uAmb:{value:new T.Color('#334')},uInk:{value:new T.Color('#07071c')},uRimC:{value:new T.Color('#f43')},uSv:{value:null},uSvR:{value:new T.Vector4(0,0,1,1)},uDet:{value:null},uD:{value:null},uSt:{value:null},uStM:{value:new T.Matrix4},uStP:{value:1/2048},uPx:{value:1},uCas:{value:0},uMl:{value:new T.Vector4(0,0,0,0)},uHl:{value:null},uJam:{value:Array.from({length:8},()=>new T.Vector2)},uJamN:{value:0}};
 export const LIT=`precision highp sampler2DShadow;uniform sampler2D uSv,uDet,uHmota,uVzor;
  vec3 povrch(vec2 p,vec2 roh){
   vec2 du=dFdx(p),dv=dFdy(p);
   return textureGrad(uHmota,roh+.004+.492*fract(p),du*.492,dv*.492).rgb;
  }
  vec3 motiv(vec2 p,vec2 roh){return texture2D(uVzor,roh+.003+.494*clamp(p,0.,1.)).rgb;}
- uniform sampler2DArray uD,uHl;uniform vec2 uJam[8];uniform int uJamN;uniform sampler2DShadow uSt;
+ uniform float uPrizemi;uniform sampler2DArray uD,uHl;uniform vec2 uJam[8];uniform int uJamN;uniform sampler2DShadow uSt;
  // Otevřená jáma: podlaha a kresby na ní se v jejím obrysu nekreslí. Stejný obrys počítá hlina.js.
  bool vJame(vec2 p){for(int i=0;i<uJamN;i++){vec2 q=(p-uJam[i])/vec2(.92,1.4);q*=q;if(dot(q,q)<1.)return true;}return false;}uniform mat4 uStM;uniform vec4 uSvR,uMl;uniform vec3 uKey,uKeyC,uAmb,uInk,uRimC;uniform float uPx,uCas,uStP;
  // nad kolenem se světlo zploští, aby stěna těsně u několika lamp nevypálila do bíla
@@ -78,7 +78,9 @@ export const LIT=`precision highp sampler2DShadow;uniform sampler2D uSv,uDet,uHm
   vec2 p=w.xz-uKey.xz*w.y/uKey.y;
   vec2 q=vec2(dot(p,vec2(.83,-.55)),dot(p,vec2(.55,.83)));
   float a=texture2D(uDet,q*vec2(.036,.012)+uCas*vec2(.003,.001)).r;
-  return .13+1.25*smoothstep(.33,.67,a);
+  // Pruhy měsíčního světla ve stínu vysokých oken.
+  float okno=smoothstep(.22,.62,abs(sin(q.x*.74+.17*sin(q.y*.81))));
+  return .16+1.36*smoothstep(.33,.67,a)*mix(.53,1.,okno);
  }
  // světlo svíček a střel: směr se odhadne ze sklonu světelné mapy
  vec3 lampy(vec3 al,float met,float ro,vec3 w,vec3 n,vec3 v,float vy){vec2 p=w.xz+n.xz*.35;vec4 lm=texture2D(uSv,(p-uSvR.xy)/uSvR.zw+.5);vec3 a=sv(p);const vec3 k=vec3(.35,.5,.15);const float e=.9;vec2 g=vec2(dot(sv(p+vec2(e,0.))-sv(p-vec2(e,0.)),k),dot(sv(p+vec2(0.,e))-sv(p-vec2(0.,e)),k));float m=dot(lm.rgb,k)+1e-4;float dy=clamp(lm.a/m,.05,6.)-w.y;
@@ -86,7 +88,10 @@ export const LIT=`precision highp sampler2DShadow;uniform sampler2D uSv,uDet,uHm
  float utlum=1./(1.+.45*pow(max(0.,-dy),2.));{float x=max(max(a.r,a.g),a.b),y=x/(1.+x*.24);y/=pow(1.+pow(y/1.9,4.),.25);a*=y/max(x,1e-4);}vec3 c=(a*a*2.15+a*.42)*utlum;return brdf(al,met,ro,n,v,l,c*1.65)+al*(1.-met*.7)*c*.18;}
  vec3 okoli(vec3 al,float met,float ro,vec3 n,vec3 v){vec3 s=li(uAmb)*vec3(.69,.94,1.35),z=s*vec3(.5,.42,.4);vec3 a=mix(z,s,n.y*.5+.5);float f=1.-max(dot(n,v),0.);f=pow(f,4.)*(1.-ro*.75)*(1.-smoothstep(.82,1.,f)*.8);return a*(al*(1.-met)+mix(vec3(.04),al,met)*(1.1-ro)+f*.6);}
  vec3 dalka(vec3 o,vec3 w){if(uMl.a<=0.)return o;float d=distance(w,cameraPosition);float ml=texture2D(uDet,w.xz*.032+vec2(.005,-.003)*uCas).r;
- float f=1.-exp(-d*(.008+.031*smoothstep(.28,.7,ml)*exp(-max(0.,w.y)*.86))-d*d*.0009);
+ // Mlha sleduje podlahu i po schodech. Blízké cíle si podrží kontrast.
+ float y=w.y-uPrizemi*sign(w.z-66.)*clamp((abs(w.z-66.)-10.)*.4,0.,3.2);
+ float b=max(0.,d-2.);
+ float f=1.-exp(-b*(.008+.044*smoothstep(.29,.7,ml)*exp(-max(0.,y)*1.12))-b*b*.00083);
  return mix(o,uMl.rgb*vec3(.64,.94,1.04),f*uMl.a);}`;
 const Mv=`attribute vec4 ae;varying float vZnak;attribute vec4 iT;attribute vec4 color;varying vec3 vN,vW,vC,vP,vL;varying vec3 vA;varying vec4 vT;void main(){vec4 w=modelMatrix*instanceMatrix*vec4(position,1.);vN=mat3(instanceMatrix)*normal.xyz;vZnak=ae.w*255.;vL=normal.xyz;vP=position;vW=w.xyz;vC=color.rgb;vA=vec3(ae.xy,ae.z*255./16.);vT=iT;gl_Position=projectionMatrix*viewMatrix*w;}`;
 const ROZPAD=`float rh(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}float rn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(rh(i),rh(i+vec3(1,0,0)),f.x),mix(rh(i+vec3(0,1,0)),rh(i+vec3(1,1,0)),f.x),f.y),mix(mix(rh(i+vec3(0,0,1)),rh(i+vec3(1,0,1)),f.x),mix(rh(i+vec3(0,1,1)),rh(i+1.),f.x),f.y),f.z);}`;
