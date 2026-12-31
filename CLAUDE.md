@@ -17,7 +17,7 @@
 - `ulozeni.js` localStorage, `skutky.js` skutky, Kostnice, odemykání, skóre a denní běh.
 - `ukazka.js` živá ukázka zbraně na kartě (2D plátno), základní útok počítá ze skutečných hodnot, sekundární je nákres po stupních.
 - `uvodni.js` úvodní scéna (hrobník nad hrobem Smrti, kult, zvonek) a sjezd kamery do hrobu. Je to vlastní snímek mimo mapu, `C.kresli` ho volá místo hry, když je zapnutý úvod. Hrdina dostane pózu přes `o.poza` v `hrdina()`.
-- UI: `rozhrani.js` ukazatele, propojení a konec běhu, `obrazovky.js` obrazovky uvnitř běhu, `menu.js` úvod a jeho obrazovky, `strom.js` rozeta, `ui.css` vzhled, `ikony_data.js` cesty ikon (349 kB, nečíst celé).
+- UI: `rozhrani.js` ukazatele, propojení a konec běhu, `obrazovky.js` obrazovky uvnitř běhu, `menu.js` úvod a jeho obrazovky, `strom.js` obrazovka stromu, `stromTvar.js` jeho tvar, `ui.css` vzhled, `ikony_data.js` cesty ikon (349 kB, nečíst celé).
 - `farnost.js` příběh: kusy farnosti, bossové, jména strážců, sedm stránek příběhu (`PRIBEH`) a dva konce (`KONCE`). `svice.js` žebříček 20 svic na povolání, `hrob.js` vlastní hrob z minulého běhu.
 - `prostredi.js` čtyři nová prostředí (nálada, témata, stěny, rekvizity) a modely vzácných setkání, `zivly.js` příliv, sůl a odpich bronzu.
 - `farniciAI.js` šest nových nepřátel a sedm bossů (pravidla), `farnici.js` jejich modely, míry a postoje, `farniciObraz.js` kresby kolem nich (vlasce, stuhy, řetězy, stíny, provázek).
@@ -30,7 +30,7 @@
 - `jamy.js` hroby, jámy jako past a pohřbívání lopatou (pravidla), `hlina.js` modely hrobů a jam, náhrobky a odletující hroudy.
 - Hrobník: `hrobnik.js` díly a tvary hrdiny (tvář, vousy, ruce, kabát, výstroj, havran), `telo.js` z nich skládá jednu síť na kostech, počítá látku (sukně kabátu, plášť, šátek) a kreslí ji vlastním shaderem. `Telo` je postava shora a v úvodu, `Ruce` první osoba. Předloha je v `dokumentace/hrobnik_predloha.jpg`. Dvojníci (klon, předek) kreslí tytéž díly postaru přes `Kus`.
 - `kopani.js` pózy kopání a zasypávání (tělo i první osoba), časy zásahu jsou v `CASY` a řídí se jimi i pravidla v jamy.js.
-- `zbrojnice.js` modely většiny zbraní, `predmety.js` předměty a objekty (přepisují stejnojmenné ze stavby.js), `zrudy.js` modely a doplňky monster.
+- `zbrojnice.js` a `zbrojnice2.js` modely zbraní, `zbrojir.js` pravidla a kreslení zbraní se zvláštní střelbou, `predmety.js` předměty a objekty (přepisují stejnojmenné ze stavby.js), `zrudy.js` modely a doplňky monster.
 - `nemrtvi.js` modely postav s vlastním obrysem (šermíř `kostra`, lovec `strel`, doktor, kajícník `mnich`, zvoník, přízrak `duch`, vdova, plazivec `drobek`, bezhlavý jezdec, řezník, kat) i jejich míry, `pozy.js` jejich postoje. Na tyto díly se nepoužijí ozdoby z des, zrudy a rubas.
 - `rezba.js`, `rubas.js`, `des.js` doplňky postav přidávané do dílů kloubů. `atlas.js` textury jako data URI (1,9 MB, nečíst celé).
 - `kostra.js` pružiny kloubů, chůze s oporou nohou, dosah rukou, pád těla. `pohyb.js` pózy a pohyb všech postav, hrdina (`hrdina`), ruce v první osobě (`rukyFP`), smrt (`umri`).
@@ -64,7 +64,10 @@
 - `G.boj` je pravdivé jen během vlny nebo souboje v místnosti, `G.mz` jen na obrazovkách (pravidla tehdy stojí). `G.rez` je `kobka` nebo `vlny`, pořadí síly `G.vi` je společné (v kobce patro*6 + vyčištěné síně).
 - Souboj patří místnosti `G.mb`, hrdina stojí v `G.m`. Dlaždice 5 je zavřená mříž, 7 popraskaná zeď, viditelnost je v `S.vid` a `data[1]` mapy.
 - Násobky ze ztížení a znamení se skládají do `G.mn` (`slozMn`), nic jiného je nenásobí.
-- Strom: uzel je `větev*9+j`, účinky dovedností jsou háčky `C.U` v umeni.js, klíčový uzel jen jeden za běh.
+- Strom má 65 uzlů: větev b má uzly `b*18+j`, 54 a 55 jsou rouby mezi větvemi, 56 až 64 kořeny společné všem povoláním. Druh a data uzlu vrací `data(rem,k)` v talenty.js, místo, rodiče a výlučné dvojice jsou ve stromTvar.js. Účinky dovedností jsou háčky `C.U` v umeni.js. Klíčový uzel jen jeden za běh, stojí dva body.
+- Obraz stromu (`img/strom.webp`, `img/medailony.webp`) maluje `nastroje/strom_malba.c` podle `HRANY` a `POZ`. Po změně tvaru ho namaluj znovu (postup je v záhlaví), jinak míza a medailony nebudou sedět na větve.
+- Zbraně se zvláštní střelbou mají `typ` v `salva` (zbrojir.js): kadidelnice, zvonec, hmoždíř, lucerna, cibule, provaz a zpěvník. Hřebíkovačka, sekery a ladička střílejí běžně a účinek přidá `zasah[typ]`. Dosah těchto zbraní je `dlk`, střely po vlastní dráze mají `b.pohyb`, `b.let` = letí a nezasahuje, `b.pruch` = projde zdí.
+- Nová zbraň potřebuje záznam v ZB, EVO, VK, PR a SEK (zbrane.js), `ROLE` (obrazovky.js), USTI a DOPAD (rukopis.js), zvuk se stejným jménem, sekundární útok, ukázku (ukazka.js), model, `DRZ` a upečený úchop.
 - Nové zbraně, relikvie a povolání musí mít záznam ve skutky.js, jinak jsou odemčené hned. Relikvie je v běhu jen jednou, sílu běžných násobí `SI`, trofeje bossů jsou v `TROFEJ`.
 - Běh má mít kolem deseti relikvií a deseti úrovní. Novou odměnu nedávej další obrazovkou, truhla se otevírá hned (`truhlaHned`).
 - Zkoušky v prohlížeči: `window.ZKUS=1` před načtením zastaví živou úvodní scénu, `window.hotovo` hlásí načtení.

@@ -53,11 +53,11 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 ## Arzenál
 - Hrdina nese tři zbraně (až pět). Jedna je v ruce, ostatní se vznášejí vedle něj a střílejí samy asi třetinovou silou, kterou zvyšuje vlastnost Haunting.
 - Štafeta: přepnutí z prázdné nebo přebíjené zbraně dá na 1,8 s rychlejší a silnější palbu. Střídat se vyplatí víc než přebíjet.
-- 18 zbraní, každá má proměnu: zbraň úrovně IV a příslušná duše stupně 2, u kramáře za mince. Proměna mění chování, ne jen čísla.
+- 30 zbraní, každá má proměnu: zbraň úrovně IV a příslušná duše stupně 2, u kramáře za mince. Proměna mění chování, ne jen čísla.
 - Stejná zbraň se spojí do vyšší úrovně, jiná vymění nejslabší, roztavená nechá jen duši.
 
 ## Růst v běhu
-- Strom povolání jako rozeta: 3 větve po 9 uzlech (kouzlo, dvě vlastnosti po třech stupních, dvě výlučné podoby kouzla, dvě dovednosti, mistrovství, klíčový uzel). Bod za každou úroveň, dva na začátku, další z odměn. Klíčový uzel jen jeden za běh a mění pravidla.
+- Strom povolání roste z hrobu: 65 uzlů, tři větve po 18, dva rouby a devět uzlů v kořenech. Ve čtrnácti dvojicích jde vzít jen jeden uzel a klíčových uzlů je šest, vzít jde jeden. Celý strom stojí kolem 70 bodů, za běh jich hráč dostane zhruba 10 až 18. Bod za každou úroveň, další z odměn.
 - Dvě kouzla zároveň (E a R), z libovolných větví.
 - 17 vlastností, posily ve čtyřech vzácnostech. Zelené krystaly jsou zkušenosti, mince platí u kramáře.
 - Brašna unese šest druhů duší do stupně 4, další druh vytlačí nejslabší. Dvojice a trojice duší tvoří 42 spojení.
@@ -150,3 +150,5 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - 31. 12. 2026: pomalejší tempo a postoj. Důvod: souboj byl hlavně o utíkání. Robot, který jen stojí a střílí, vydržel 150 vteřin vlny v 8 z 12 pokusů, teď v 10 z 11, délka běhu zůstala.
 - 31. 12. 2026: ovladač s novým rozložením a vlastními popisky, protože rozhraní ukazovalo klávesy i při hře na Legionu.
 - 31. 12. 2026: držení zbraně podle fotky (`dokumentace/drzeni_predloha.jpg`): dlouhé zbraně dostaly pistolovou rukojeť s lučíkem, prsty se na každé zbrani zavírají až po dotyk. Důvod: ruka působila zlomeně, prsty byly válečky a procházely zbraní.
+- 31. 12. 2026: strom z hrobu místo rozety a 12 nových zbraní s vlastní mechanikou. Důvod: strom se rychle zaplnil bez nutnosti vybírat a vypadal chudě, zbraní bylo málo. Podmínky odemykání zbraní jsou zhruba poloviční.
+- 31. 12. 2026: další vývoj řídí `dokumentace/VIZE.md`: pohřbívání jako jádro, dvůr mezi běhy, příběh hrobníka a jeho dcery Nell, epitafy. Přání uživatele: hloubka, příběh, dokonalá hratelnost, špičková grafika.
