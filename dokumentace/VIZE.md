@@ -39,6 +39,23 @@ Malý hřbitovní dvůr za soumraku, po kterém se chodí. Nahradí cestu přes 
 ## Zvuk
 Komorní temná hudba s vlastním motivem (zvonek na provázku, tři klepnutí), která roste s bojem, má téma pro každou část farnosti a pro bosse. Ruchy s hloubkou a dozvukem prostoru. Všechno syntetizované v prohlížeči, žádné stažené nahrávky.
 
+## Laťka
+Cíl je nejlepší hra svého žánru na Steamu. Porovnáváme se s Hades (postavy, odezva, příběh přes prohry), The Binding of Isaac (kombinace, tajemství), Dead Cells (pohyb), Risk of Rain 2 (růst bez stropu) a Slay the Spire (rozhodnutí). U každé novinky se tým ptá: Poznal by ji hráč po deseti minutách? A bude pro něj zajímavá i po sto hodinách? Když ne, předělat nebo vyhodit. Lepší méně věcí, které na sebe působí, než seznam bonusů v procentech.
+
+## Nekonečná znovuhratelnost
+Stojí na pěti nohách:
+1. **Kombinace, které nikdo nenavrhl.** Zbraně, duše, relikvie, strom, epitafy a kouzla mluví stejným jazykem událostí (zásah, zabití, pohřbení, úskok, výbuch, vyvolání, mince, zranění) a spouštějí se navzájem. Relikvie mění pravidla, nepřidávají procenta. Žádný strop síly, jen ochrana proti zacyklení a zahlcení obrazu.
+2. **Běh bez konce.** Po výhře jde sestoupit do hlubin (The Long Night). Každé další patro si hráč vybere jednu ze tří kleteb, které se sčítají, a mrtví sílí rychleji než on. Cíl je hloubka, vlastní rekordy se drží podle povolání.
+3. **Pokaždé jiný svět.** Víc síní, vedlejší patra, vzácná setkání na pokračování i přes více běhů, tajemství, na která se nedá narazit náhodou. Semínko běhu jde opsat a zahrát znovu.
+4. **Pokaždé jiný hrdina.** Každé povolání má tři břemena: jiný začátek a jiné pravidlo, které mění způsob hry.
+5. **Vždy je další cíl.** Zakázky na dvoře (ručně vymyšlené úkoly s vlastním pravidlem a jedinečnou odměnou), svíce, tři konce, tajní bossové, rekordy.
+
+### Rozhraní mezi týmy
+- `zakazky.js` dodá tým Znovuhratelnost: `nabidka()` vrátí tři zakázky, `prijmi(id)`, `stav()`. Dvůr pro ně drží nástěnku, dokud nejsou hotové, je prázdná.
+- Epitafy (`epitafy.js`): `C.ep.dej(k,silny)`, `C.ep.ma(k)`. Relikvie a břemena je smějí číst i měnit.
+- Zvuk: `zvuk.misto(k)`, k je `uvod`, `dvur`, `p0` až `p6`, `boss`, `hlubina`, `konec`.
+- Události běhu: společný seznam háčků je v umeni.js a relikvie.js, nový háček se přidá na obě místa přes `spoj` v hra.js.
+
 ## Týmy a hranice
 Každý tým pracuje ve vlastní kopii repozitáře a na vlastní větvi, slučuje režisér.
 
@@ -48,7 +65,11 @@ Každý tým pracuje ve vlastní kopii repozitáře a na vlastní větvi, sluču
 | Obraz | `malba.js`, `jadro.js`, `post.js`, `svet.js`, světla a podlahy, `prostredi.js` | pravidla, rozhraní |
 | Souboj | nové `epitafy.js`, `mrtvi.js`, `nepratele.js`, `farniciAI.js`, `kultAI.js`, bossové, ukazatel epitafů | podlahy, dvůr, zvuk |
 | Zvuk | `zvuk.js`, nové `hudba*.js` | ostatní; nové ruchy jen přidá |
-| Zkoušky a rovnováha | `nastroje/`, čísla v `pomoc.js`, `zbrane.js`, `umeni.js` | vzhled |
+| Znovuhratelnost | nové `zakazky.js`, `bremena.js`, `hlubina.js`, `seminko.js`, `relikvie.js`, `udalosti.js`, `skutky.js`, `svice.js`, `zmeny.js`, `posily.js` | dvůr, nepřátelé, vzhled |
+| Zkoušky a rovnováha (po sloučení) | `nastroje/`, čísla v `pomoc.js`, `zbrane.js`, `umeni.js` | vzhled |
+| Svět (po sloučení obrazu) | `sine.js`, `mechanismy.js`, `kobka.js`, vedlejší patra, tajní bossové | rozhraní |
+| Postavy (po sloučení obrazu) | modely a pohyb nepřátel a bossů, smrti | pravidla |
+| Zážitek (po sloučení dvora) | nastavení, ovládání, přístupnost, výkon, první hodina, uložení | pravidla |
 
 ## Hotovo znamená
 - Robot dohraje oba režimy, výhry s reakcí 0,5 s mezi 35 a 55 %, žádné povolání ani zbraň mimo dvojnásobek ostatních.
