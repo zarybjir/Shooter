@@ -10,7 +10,7 @@ zuby:['Sharp teeth','Enemies deal 30% more damage.',2,{dm:1.3}],
 neklid:['Restless graves','25% more enemies.',2,{n:1.25}],
 strazci:['Watchful lords','One more guardian in every guarded fight.',2,{straz:1}],
 sucho:['Dry wells','Healing is halved.',2,{lec:.5}],
-nohy:['Heavy feet','One dodge fewer.',2,{sn:-1}],
+nohy:['Heavy feet','Stamina for one dodge fewer.',2,{sn:-1}],
 ticho:['Muffled prayers','Spells take 60% longer to return.',2,{kouz:1.6}],
 pani:['Crowned dead','Bosses have 50% more health and start enraged.',3,{boss:1.5,zur:1}]};
 export const ZNAM1=['rychli','bida','mrak','brasna','kuze','zuby'];
@@ -22,7 +22,7 @@ lov:{n:'Hunted',p:'A guardian joins the fight and leaves a chest.',m:{straz:1}},
 tich:{n:'Silence',p:'Spells are silenced. Secondary attacks charge twice as fast.',m:{tich:1,zar:2}},
 ruce:{n:'Hungry ground',p:'Hands reach out sooner when you stand still. Half again as much experience.',m:{ruce:1,xp:1.5}},
 sklo:{n:'Thin veil',p:'Everyone deals 40% more damage.',m:{dm:1.4,sil:1.4}},
-mraz:{n:'Deep frost',p:'Enemies are 15% slower. Dodges return half as fast.',m:{v:.85,usk:.5}},
+mraz:{n:'Deep frost',p:'Enemies are 15% slower. Stamina returns half as fast.',m:{v:.85,usk:.5}},
 hody:{n:'Funeral feast',p:'Enemies have 25% more health and drop far more hearts.',m:{hp:1.25,srd:4}}};
 import{SVICE}from'./svice.js';
 const NAS=['hp','dm','v','n','mince','xp','lec','zar','sil','boss','kouz','usk','srd','klid','cena','ry'],SOU=['straz','sn','vyb'];

@@ -101,7 +101,7 @@ hromn:{n:'Storm',p:'Eight lightning strikes on targets',t:10,l:['Twelve strikes'
 zebro:{n:'Cage',p:'Ribs circle you and block shots, 4 s',t:12,l:['Lasts 6 s','Twelve ribs','The ribs fly outward at the end','Each blocked shot returns 3% charge']},
 roj:{n:'Queen',p:'Releases 18 homing flies',t:8,l:['Twenty-eight flies','Flies carry plague','Holds two charges','Flies sting three targets'],dva:4},
 pila:{n:'Buzzsaws',p:'Two giant bouncing blades',t:9,l:['Three blades','Blades last half again as long','Blades drag enemies along','Five blades']},
-pist:{n:'Conductor',p:'Clears shots and stuns everyone nearby',t:10,l:['Stuns 1 s longer','Restores one dodge','Holds two charges','A second, stronger chord follows'],dva:4},
+pist:{n:'Conductor',p:'Clears shots and stuns everyone nearby',t:10,l:['Stuns 1 s longer','Restores stamina for one dodge','Holds two charges','A second, stronger chord follows'],dva:4},
 lebk:{n:'Giant',p:'A large skull with a large explosion',t:10,l:['Explosion 30% larger','Bursts into four small skulls','Holds two charges','Two giants'],dva:4},
 slzy:{n:'Ice age',p:'Freezes everyone, clears shots',t:12,l:['Reaches 40% farther','Frozen 1 s longer','Throws shards in every direction','A second wave follows']},
 dvoj:{n:'Double',p:'A twin fires beside you for 5 s',t:12,l:['Stays for 8 s','The twin fires 40% faster','Its bullets pierce','Explodes when it leaves']},

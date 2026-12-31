@@ -17,7 +17,7 @@ export const SVICE=[
 ['The dead have 15% more health.',{hp:1.15}],
 ['The dead attack 10% faster.',{ry:1.1}],
 ['Spells take 40% longer to return.',{kouz:1.4}],
-['One dodge fewer.',{sn:-1}],
+['Stamina for one dodge fewer.',{sn:-1}],
 ['Healing is reduced by a third.',{lec:.67}],
 ['Bosses have 25% more health.',{boss:1.25}],
 ['The dead hit 15% harder.',{dm:1.15}],

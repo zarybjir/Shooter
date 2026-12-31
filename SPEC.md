@@ -43,7 +43,9 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - Najednou smí zdálky útočit jen omezený počet nepřátel, s pořadím vlny roste. Kdo je u hrdiny déle než půl vteřiny, kousne i mimo pořadí.
 - Stání na místě se trestá: po 2,6 s sahají ze země ruce, s předzvěstí a stále častěji. Kdo jen stojí, do 15 vteřin zemře.
 - Nic běžného neumírá na jednu ránu: horda snese v průměru 4 až 6 zásahů, těžší nepřítel 7 a víc.
-- Lopata kope hroby (8 na patro, tři údery): mince, zdraví, truhla nebo nepřátelé. Zůstane jáma. Horda do ní padá sama, těžší nepřítel jen po odhození nebo omráčení, bossové, strážci a létající nikdy. Vejde se 6 malých nebo 2 těžší. Do 4 až 6 vteřin vylezou, dalším úderem je hrdina pohřbí: žár, mince a od 3 naráz rázová vlna. Zasypaný hrob jde vykopat znovu, už bez kořisti. První hrob běhu vždy ukáže obojí.
+- Kopání má jedno pořadí: místo označené bílým křížem, provazem a lucernou se vykope třemi údery (mince, zdraví, truhla nebo nepřátelé), zůstane jáma jako past a jedním úderem se zasype. Tím vznikne hotový hrob s náhrobkem, který už otevřít nejde. Horda do jámy padá sama, těžší nepřítel jen po odhození nebo omráčení, bossové, strážci a létající nikdy. Vejde se 6 malých nebo 2 těžší, do 4 až 6 vteřin vylezou. Pohřbení dá žár, mince a výdrž, od 3 naráz rázovou vlnu. Vlastní hrob z minulého běhu má náhrobek od začátku.
+- Výdrž: úskok, lopata a sekundární útok berou v souboji z jedné zásoby (26, 15, 30 ze 100), střelba a kopání jsou zadarmo. Po půl vteřině klidu se vrací. Kdo ji vybere do dna, čeká, než se z třetiny doplní. Odražený útok, úskok na poslední chvíli a pohřbení část vrátí. Zdraví a výdrž ukazují orby v dolních rozích, z první osoby malé a průhledné s obloučky u zaměřovače.
+- Zdi jsou vysoké 6 až 7,5 jednotky s oblouky a branami. Shora se zeď mezi kamerou a hrdinou zasune. Podzemní patra kobky mají z první osoby klenbu.
 - Žeň: série zabití zrychluje hrdinu, na konci dá mince.
 
 ## Arzenál
@@ -133,6 +135,7 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - 31. 12. 2026: kamera drží hrdinu u středu a u kraje mapy neuhýbá. Propast při chůzi drží jako zábradlí, spadne se do ní jen úskokem. Předměty hrdina obejde sám. Důvod: hrdina se zasekával a skákal po obrazovce.
 - 31. 12. 2026: nikdo nezůstane mrtvý, dokud ho nepohřbíš. Těžší nepřítel po smrti leží, po osmi vteřinách vstane s polovinou sil, jeden úder lopatou ho pohřbí a nechá po něm náhrobek jako kryt. Koho zabije místnost, ten nevstane. Důvod: hra působila genericky, tohle je její vlastní nápad a vychází z příběhu.
 - 31. 12. 2026: velké síně s vlastním půdorysem místo obdélníků s náhodnými předměty: regály, které se kácejí jako domino, stavidlo, hráz, zvon na řetězu, solné pilíře držící strop, licí pánev, hřbitov s otevřenými hroby, propast s mosty a dělostřelecká síň. Důvod: místnosti byly malé, podobné si a prostředí v souboji nic neznamenalo.
+- 31. 12. 2026: vysoké zdi, klenby v podzemí, kopání jen jednou na označeném místě, výdrž a orby. Důvod: nízké zdi působily jako stavebnice, zasypaný hrob vypadal jako nový a akce šlo opakovat bez rozmyslu.
 - 31. 12. 2026: okrajové zdi kobky jsou tenké a za nimi není hmota. Pod zemí nejsou okna. Nadzemní místa (hřbitov, ves) mají kolem sebe krajinu s cestami a lampami, vitráže má jen kaple a světlo z nich se počítá od nejbližší lampy.
 
 ## Později

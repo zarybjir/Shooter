@@ -52,7 +52,7 @@ function zasyp(j){
  j.pryc=1;G.jamy=G.jamy.filter(q=>q!=j);
  for(const e of p){e.jam=null;e.sn=0;C.smrt(e,0,{pad:1,hrob:1,past:1})}
  S.rek({id:0},j.x,j.z,'hrob',{prazdny:1});S.ob=[...S.ob];G.pohr=(G.pohr||0)+n;C.U.pohrbeno(n);
- C.zar(min(60,8*v));C.hodM(j.x,j.z,n+(v>3?2:0));
+ C.zar(min(60,8*v));C.vy.vrat(8*v);C.hodM(j.x,j.z,n+(v>3?2:0));
  ruch('hrob');ruch('rakev');if(v>3)ruch('tajna');C.stopni(.05+.01*v);C.otres(.5+.1*v);
  C.kour(j.x,.5,j.z,14,1.3,hlina,6);C.skvrna(j.x,j.z,1.5,'#0c0808');C.svetlo(j.x,1.2,j.z,7,DUCH,.4);
  if(!C.sim)hazej(G,j.x,j.z,34,{v:2.4,vy:5,y:.2,s:1.3});

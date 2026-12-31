@@ -46,7 +46,7 @@ function sesli(C,V,chci,mraz,k){
  case 'zaval':case 'ohen':cil.slice(0,n(M?5:3)).forEach(({x,z},i)=>{const t=.28+i*.19;znak(x,z,2.7,t+.38,id=='ohen'?2:0);G.casy.push({t,f:()=>{vyb(x,z,2.7,7*sila);if(id=='zaval')trosky(C,x,z,18);else G.ohne.push({x,z,t:2,d:8});po()}})});break;
  case 'cas':G.zl=max(G.zl,M?3:2);G.zlC=G.zl;break;
  case 'stih':h.krit=max(h.krit,M?3:2);break;
- case 'vitr':h.sn=C.smax();nabij();h.vitr=M?5:3;break;
+ case 'vitr':C.vy.vrat(999);nabij();h.vitr=M?5:3;break;
  case 'blesk':for(const e of cil.slice(0,n(M?8:5))){C.fx({k:'hrom',x:e.x,z:e.z,t:.39,m:.39,c});blesk(e);znak(e.x,e.z,1.3,.55);zasah(e,8)}break;
  case 'rez':C.zar(M?50:30);for(const b of G.kul)if(d(b)<6)C.odrazMoje(b,1);smaz(6);break;
  case 'puls':for(let i=0;i<(M?5:3);i++)G.casy.push({t:i*.32,f:()=>{C.fx({k:'kruh',x,z,r0:.7,r1:r,c,t:.42,m:.42});ruch('pist');for(const e of[...G.foes])if(!e.dead&&hypot(e.x-x,e.z-z)<r&&S.vidi(x,z,e.x,e.z))zasah(e,3,11);if(!i)po()}});break;
@@ -62,7 +62,7 @@ function sesli(C,V,chci,mraz,k){
  // účinek varianty na zasažené
  function po(){for(const e of tref){if(e.dead)continue;if(X=='ohen'){e.oh=max(e.oh||0,6);e.ohS=max(e.ohS||1,sila);e.oht=3}else if(X=='led')C.stavy(e,{e_mraz:4},1);else if(X=='omr'&&!e.boss&&!['lihen','varhanik'].includes(e.k)){e.st='omr';e.t=1;if(!['lebka','netopyr'].includes(e.k))e.y=0}}if(X=='min'&&k==1)for(const e of tref)C.hodM(e.x,e.z,1);tref.clear()}
  if(id=='rubas'||id=='seance'||id=='polter')for(const e of blizko)tref.add(e);po();
- if(k==1){if(X=='nab')nabij();else if(X=='zar')C.zar(20);else if(X=='usk')h.sn=C.smax();else if(X=='stit')h.stit=max(h.stit||0,1);else if(X=='lec')C.lec(2);else if(X=='cas'){G.zl=max(G.zl,1);G.zlC=max(G.zlC,G.zl)}else if(X=='duch')h.dRy=5;
+ if(k==1){if(X=='nab')nabij();else if(X=='zar')C.zar(20);else if(X=='usk')C.vy.vrat(999);else if(X=='stit')h.stit=max(h.stit||0,1);else if(X=='lec')C.lec(2);else if(X=='cas'){G.zl=max(G.zl,1);G.zlC=max(G.zlC,G.zl)}else if(X=='duch')h.dRy=5;
   else if(X=='leb')for(let i=0;i<3;i++){const q=R()*6.283;G.moje.push({typ:'lebka',x,z,y:1.2,vx:sin(q)*13,vz:cos(q)*13,d:4*sila,r:.45,t:2.4,m:2.4,k:4,pr:0,od:0,nav:8,ret:0,bum:1.6,hit:new Map})}
   else if(X=='ozv')G.casy.push({t:.8,f:()=>{if(G.boj)sesli(C,V,0,mraz,.5)}})}
  return true}

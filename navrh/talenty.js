@@ -16,7 +16,7 @@ kopac:[
 posel:[
  v('cas','Stolen time','#6eeaff',11,'Slows the world around you for 2 s.',['Light step','pohyb',5],['Haste','tempo',7],['Reloaded','nab'],['Second breath','usk'],['Momentum','b_beh'],['Fast hands','p_ryc'],'Slowdown lasts 3 s','kl_cas'),
  v('stih','Unerring','#ff9282',12,'All shots are critical for 2 s.',['Sharp eye','krit',4],['Long road','dosah',10],['Full magazine','nab'],['Choir of aim','duch'],['Opening shot','z_prvni'],['Blind side','z_zad'],'Critical shots for 3 s','kl_oko'),
- v('vitr','Following wind','#9defbf',10,'Restores dodges, reloads and speeds up fire for 3 s.',['Second wind','regen',2],['Runner','pohyb',5],['Tail wind','ryc'],['Swept along','hak'],['Slipstream','d_sil'],['Loading roll','d_nab'],'Faster fire lasts 5 s','kl_beh')],
+ v('vitr','Following wind','#9defbf',10,'Restores stamina, reloads and speeds up fire for 3 s.',['Second wind','regen',2],['Runner','pohyb',5],['Tail wind','ryc'],['Swept along','hak'],['Slipstream','d_sil'],['Loading roll','d_nab'],'Faster fire lasts 5 s','kl_beh')],
 zvonik:[
  v('blesk','Storm bell','#bb9dff',9,'Calls lightning on the five nearest targets.',['Lightning rod','zivly',13],['Rhythm','tempo',6],['Rolling thunder','ozv'],['Stunning peal','omr'],['Struck by toll','k_kou'],['Overcharge','m_sil'],'Lightning on eight targets','kl_bou'),
  v('rez','Resonance','#ffd961',14,'Adds 30% charge before bonuses and deflects nearby shots.',['Glowing metal','zar',12],['Echo','vybuch',9],['Tempered','stit'],['Shared note','duch'],['Afterglow','s_kou'],['Thick bronze','s_stit'],'Adds 50% charge before bonuses','kl_pret'),
