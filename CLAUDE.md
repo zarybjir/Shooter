@@ -49,7 +49,8 @@
 - Animace nesmí měnit pravidla: čte stav nepřítele (`st`, `ut`, `t`, `nt`), nic do něj nezapisuje. V `A.sim` se nekreslí.
 - Postavy jsou shora o třetinu větší než mapa (`ZV`), dosahy útoků na tom nezávisí.
 - Kus farnosti určuje `G.kde` a `S.P` (0 až 2 staré, 3 ves, 4 sůl, 5 huť, 6 pole), hloubku `G.patro%3`. Boss patra je `G.bossK`, vyvolává ho `C.vyvolej`. Boss `novo` jsou dvě těla (`e.druh`), `loutk` dvě ruce (`e.leva`, `e.tel`).
-- Barvy místa: `ink4` ve SV jsou čtyři barvy, do kterých `post.js` rozloží jas prostředí. Rozhraní je přebírá do `--i0` až `--i3`. Postavy (`post:1` v Dil) zapisují průhlednost .5 a vystoupí v papírové a černé, značky z `Plocha` ji sčítají nad 1 a barvu si nechají. Novou značku útoku proto kresli přes `X`, jinak ztratí červenou.
+- Barvy místa: `ink4` ve SV jsou čtyři barvy jen pro rozhraní (`--i0` až `--i3`), obraz se do nich nerozkládá. Postavy zapisují průhlednost .5, hrobník .35 (`post.js` ho mírně zesvětlí), značky z `Plocha` a efekty ji sčítají nad 1 a tím si drží odstín. Novou značku útoku proto kresli přes `X`.
+- Kamera shora sleduje hrdinu, nic ji nesmí posouvat skokem podle okolí. Do propasti (dlaždice 8) se při chůzi nevejde, hlídá to `srazka(h,.12,1,1)` v hra.js. Po změně map nebo pohybu projdi mapy zkušební chůzí a zkontroluj, že hrdina nestojí bez zdi před sebou.
 - Kult: `e.kryt>G.t` znamená krytí svícníkem (`zran` sníží poškození na .3, kromě `past`), chycený hrdina = vazač ve stavu `tah` s `e.vaz`, modlící se novic je `modl`. Na poli je `G.bossK` nejdřív `opat`, po něm `vstane` v sestup.js vyvolá `prvni`.
 - Trvalé nebezpečné úsečky a kruhy (řetěz, stuha, zástup) dávej do `G.cary` přes `cara()`, kreslí je farniciObraz.js a zná je i bot.
 - Příběh: Smrt je zaživa pohřbená, proto nikdo nezůstane mrtvý, a provázek vede k jejímu hrobu. Texty musí jít převyprávět nahlas: krátké věty, žádná data, částky ani životopisy. Stránky ukládá `ul.mat` jako `p0` až `p6`, `konec0`, `konec1`.
@@ -70,7 +71,7 @@
 - `iT.a` pod nulou u postav znamená rozpad (0 až -1) a `iT.rgb` barvu hrany, u staveb násobek barvy.
 - Zbraň: `w.ur` úroveň základního útoku, `w.u2` sekundárního, `w.zar` nabití (100 = jedno). Stupně jsou v `PR` a `SEK` (zbrane.js), sekundární útok čte svůj stupeň jako `L`. Při změně stupně uprav i `ukazka.js`. Nabíjí se přes `C.zar(n,w)` a `nabijej`, střela sekundárního útoku má `ne:1`, aby nenabíjela sama sebe.
 - Barva zbraně je `ZB[id].c` a jde do `s.bar`. Svítící částice, stuhy a kresby přičítají průhlednost nad 1, podle toho `post.js` pozná efekt a nechá mu odstín.
-- Hrobník: rysy tváře jsou zapsané ve vlastní míře, na skutečnou výšku je převádí `wy` a `SX` (oči v polovině hlavy). Víčka, vrásky i nos jsou posun jedné plochy, nepřidávej na tvář samostatné tvary. Zapisuje průhlednost .35, podle ní mu `post.js` nechá skutečné barvy.
+- Hrobník: rysy tváře jsou zapsané ve vlastní míře, na skutečnou výšku je převádí `wy` a `SX` (oči v polovině hlavy). Víčka, vrásky i nos jsou posun jedné plochy, nepřidávej na tvář samostatné tvary. Zapisuje průhlednost .35.
 - Ruka drží zbraň přes `uchop` (kostra.js): nejdřív se posadí ruka na zbraň, paže se dopočítá k zápěstí. Úchop zbraně je `uch` v `DRZ` (pohyb.js). Levá ruka je zrcadlo pravé (`zrcadli`). Mimo boj drží hrdina zbraň napříč tělem (`A.kl`).
 - Hustotu hrdiny určuje `hu`: hra .42, telefon .36 (do 60 tisíc trojúhelníků), úvod .95. Prohlížeč modelů: `telo({hu:.95,uh:.4,d:4,bez:'brok,klob'})`, `bez` skryje díly.
 - Vlastní střely a efekty nesmí být červené ani zlaté, to jsou barvy útoků. V první osobě hlídej jas efektů blízko kamery.

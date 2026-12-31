@@ -71,7 +71,7 @@ export function uvodni(o){const{C,sc,cam,post,sv,X,ef,zare,stn,r,hrub,klid,konec
   if(R()<dt*1.4)ef.p(D.kour,(R()-.5)*2,-.3,(R()-.5)*.9,(R()-.5)*.25,.34+R()*.25,-.05,4.5+R()*2,.35,1.5,'#7a6a62',.06,0,.05,.3,0,0,(R()-.5)*.3);
   if(R()<dt*(hrub?1.1:2.2)){const x=(R()-.5)*18,z=-3.4-R()*9;ef.p(D.kour,x,.35+R()*.3,z,.22,.02,.05,9+R()*4,1.4+R(),3.2+R()*1.6,'#7f93b8',.085,0,0,.4,0,0,(R()-.5)*.1)}
   for(let i=0;i<q.sn.length;i++){const[a,b,c,g]=q.sn[i],v=.3+g*.35,y=5.4-((c*5.6+t*v)%5.6),x=((a*15+t*(.22+.1*g)+.35*sin(t*.7+i))%15)-7.5,z=2.3-b*11;zare.dej(x,y,z,.018+g*.022,0,14,'#dfe8f6',.75*hl(0,.5,y),1)}
-  q.zem.konec();q.kul.konec();q.zvon.konec();konec(dt);const u=post.u;u.uStin.value.set('#04070e');u.uSvt.value.set('#fff1de');u.uSlow.value=u.uKrev.value=u.uNeg.value=u.uChr.value=u.uTma.value=0;u.uCas.value=t;u.uIn.value=.2;u.uB.value=.12;BARVY.forEach((x,i)=>u.uI.value[i].set(x));for(let i=0;i<4;i++)u.uV.value[i].set(0,0,9,0);
+  q.zem.konec();q.kul.konec();q.zvon.konec();konec(dt);const u=post.u;u.uStin.value.set('#04070e');u.uSvt.value.set('#fff1de');u.uSlow.value=u.uKrev.value=u.uNeg.value=u.uChr.value=u.uTma.value=0;u.uCas.value=t;u.uB.value=.12;for(let i=0;i<4;i++)u.uV.value[i].set(0,0,9,0);
   sv.konec(r);stn.kresli(r,sc,0,-3.5,11);post.kresli(sc,cam)}
  return{snimek,
   zapni(v){zap=v;if(v){uK.copy(U.uKey.value);srovnej(true);cam.near=.12;cam.up.set(0,1,0);cam.updateProjectionMatrix();stav='nahore';ses=null;cuk=2.2;BARVY.forEach((c,i)=>document.documentElement.style.setProperty('--i'+i,c))}else if(q){post.u.uB.value=.205;U.uKey.value.copy(uK);srovnej(C.S.kb);C.S.zem.visible=true;q.nebe.visible=q.sloup.visible=false;ses=null}},

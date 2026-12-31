@@ -212,11 +212,15 @@ export const mZeme=new T.ShaderMaterial({uniforms:{...U,uStred:{value:new T.Vect
  al*=mix(vec3(1.),vec3(.21)+dla*dla*6.2,kamen);
  ao*=mix(1.,.51+.49*smoothstep(.07,.28,ster),kamen);
  nx+=kamen*vec2(ster-povrch(uvK+vec2(.002,0.),vec2(.5)).g,ster-povrch(uvK+vec2(0.,.002),vec2(.5)).g)*1.12;
- float vl=smoothstep(.44,.67,texture2D(uDet,p*.043+.7).r+.09*(de.z-.5))*(1.-smoothstep(.32,.93,vys));ro=mix(ro,.12,vl*.85);al*=1.-vl*.45;nx*=1.-vl*.8;
- vec3 n=normalize(vec3(nx.x,1.,nx.y));float st=stin(vW,vec3(0.,1.,0.));
+ float vl=smoothstep(.44,.67,texture2D(uDet,p*.043+.7).r+.09*(de.z-.5))*(1.-smoothstep(.32,.93,vys));ro=mix(max(ro,.55),.3,vl*.6);al*=1.-vl*.35;nx*=.8*(1.-vl*.8);
+ vec3 n=normalize(vec3(nx.x,1.,nx.y));
+ // kde je povrch drobnější než obrazový bod, odlesk se rozptýlí místo třpytu
+ ro=min(1.,ro+min(.4,length(fwidth(n))*1.1));float st=stin(vW,vec3(0.,1.,0.));
  if(m.x>2.5&&m.x<3.5){vec2 kr=vec2(1.4);if(abs(s.x-3.)>.5)kr.x=min(kr.x,r.x);if(abs(s.y-3.)>.5)kr.x=min(kr.x,r.y);if(abs(s.z-3.)>.5)kr.y=min(kr.y,r.z);if(abs(s.w-3.)>.5)kr.y=min(kr.y,r.w);float b=1.4-length(1.4-kr)+(mk-.5)*.9+(texture2D(uDet,p*.35).a-.5)*.4;if(b>.2){vec2 w1=texture2D(uDet,p*.11+vec2(uCas*.021,uCas*.013)).rg-.5,w2=texture2D(uDet,p*.27-vec2(uCas*.03,uCas*.022)).rg-.5;n=normalize(vec3((w1.x+w2.x)*.5,1.,(w1.y+w2.y)*.5));float hl=smoothstep(.2,1.1,b);al=mix(al*.35,li(uTox2)*.1,hl);ro=.09;vec3 o=okoli(al,0.,ro,n,v)*1.6+brdf(al,0.,ro,n,v,uKey,li(uKeyC)*1.7*st)+lampy(al,0.,ro,vW,n,v,.4)+li(uTox)*hl*smoothstep(.5,.8,texture2D(uDet,p*.15+uCas*.02).r)*.16;gl_FragColor=vec4(o,1.);return;}al*=mix(.3,1.,smoothstep(.2,-.5,b));ro=mix(.2,ro,smoothstep(.2,-.4,b));ao*=mix(.6,1.,smoothstep(.2,-.3,b));}
  if(m.x>3.5&&m.x<4.5){vec2 g=fract(p*1.5)-.5;float l=length(g);al=mix(al,vec3(.055,.055,.062),.85);ro=.42;ao*=smoothstep(.13,.2,l);al*=mix(.1,1.,smoothstep(.15,.2,l));if(l<.27&&l>.17)n=normalize(vec3(-g.x*2.,1.,-g.y*2.));}
- float d=9.;if(pev(s.x)>.5)d=min(d,r.x);if(pev(s.y)>.5)d=min(d,r.y);if(pev(s.z)>.5)d=min(d,r.z*.8);if(pev(s.w)>.5)d=min(d,r.w*1.1);if(m.x>7.5){al*=mix(1.05,.35,smoothstep(-.35,.22,la));ao*=smoothstep(.3,.0,la);}
+ float d=9.;if(pev(s.x)>.5)d=min(d,r.x);if(pev(s.y)>.5)d=min(d,r.y);if(pev(s.z)>.5)d=min(d,r.z*.8);if(pev(s.w)>.5)d=min(d,r.w*1.1);if(m.x>7.5){al*=mix(1.05,.35,smoothstep(-.35,.22,la));ao*=smoothstep(.3,.0,la);
+  // vyštípaný světlý okraj propasti
+  float ok=smoothstep(-.2,.02,la)*(1.-smoothstep(.12,.21,la));al=mix(al,vec3(.34,.33,.30)*(.5+de.z),ok*.8);ao=mix(ao,1.,ok);}
  ao*=mix(.32,1.,smoothstep(.0,1.25,d));if(d<1.)ro=mix(ro,.9,.5);
  float luna=mesic(vW);
  al*=vec3(.72,.79,.87)*(.69+.55*de.z);

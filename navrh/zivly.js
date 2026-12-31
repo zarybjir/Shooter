@@ -12,8 +12,8 @@ fragmentShader:`uniform float uCas,uV;uniform sampler2D uDet,uMapa,uSv;uniform v
   float k=pow(max(0.,1.-abs(a-b)*7.),3.)*.32+pow(max(0.,1.-abs(c-d)*7.),3.)*.3;
   float dno=texture2D(uDet,p*.021+.2).r*.65+texture2D(uDet,p*.06+.6).r*.35,m=smoothstep(.66-uV*1.1,.74-uV*1.1,dno);float okr=m*(1.-smoothstep(.74-uV*1.1,.80-uV*1.1,dno));
   vec3 l=texture2D(uSv,(p-uSvR.xy)/uSvR.zw+.5).rgb;vec3 v=normalize(cameraPosition-w);float f=pow(1.-max(v.y,0.),3.);
-  vec3 o=vec3(.008,.055,.058)+vec3(.10,.34,.30)*k*(.35+.65*uV)+l*(.05+.5*k)+vec3(.05,.13,.14)*f+vec3(.16,.34,.30)*okr*.5;
-  float al=m*(.42+.26*uV+.4*k+.2*f+.3*okr);gl_FragColor=vec4(o,min(.94,al));
+  vec3 o=vec3(.008,.055,.058)+vec3(.07,.2,.18)*k*.35*(.35+.65*uV)+l*(.06+.16*k)+vec3(.05,.13,.14)*f+vec3(.12,.2,.18)*okr*.16;
+  float al=m*(.42+.26*uV+.1*k+.2*f+.1*okr);gl_FragColor=vec4(o,min(.94,al));
   if(uMl.a>0.){float q=1.-exp(-pow(distance(w,cameraPosition)*.032,1.6));gl_FragColor.rgb=mix(gl_FragColor.rgb,uMl.rgb,q);}}`}));
 hl.frustumCulled=false;hl.renderOrder=3.6;hl.visible=false;sc.add(hl);
 // roztavený bronz: žhavý proud s tmavou kůrou na okrajích, teče podél rýhy

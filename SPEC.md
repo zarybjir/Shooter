@@ -129,6 +129,8 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - 31. 12. 2026: hrobník podle vlastní předlohy (`dokumentace/hrobnik_predloha.jpg`): čtyřicátník s prošedivělým plnovousem, kožený kabát s krátkým pláštěm, bandalír s kolíky a náboji, stříbrný kříž, lopata na zádech listem nahoru, havran na levém rameni. Tvář, ruce a držení zbraně jsou změřené podle realistických předloh. Důvod: předchozí tvář působila jako panenka a ruce nedržely zbraň.
 - 31. 12. 2026: mimo boj drží hrdina zbraň napříč tělem, v souboji ji má zapřenou v rameni. Havran při úskoku vzlétne a zase dosedne.
 - 31. 12. 2026: boss ve vlnách, který hrdinu ztratí na víc než 23 jednotek, vystoupí ze země poblíž. Důvod: na otevřené mapě se souboj vlekl i několik minut.
+- 31. 12. 2026: konec omezené barevnosti (rozklad obrazu do čtyř barev místa), mapy mají zase přirozené barvy a světlo, podlahy jsou matnější. Důvod: rozklad roztrhal odlesky na ostré skvrny a obraz byl nečitelný.
+- 31. 12. 2026: kamera drží hrdinu u středu a u kraje mapy neuhýbá. Propast při chůzi drží jako zábradlí, spadne se do ní jen úskokem. Předměty hrdina obejde sám. Důvod: hrdina se zasekával a skákal po obrazovce.
 
 ## Později
 - Hroby: tři druhy podle náhrobku (prostý, bohatý se strážcem, prokletý s duší), rychlejší kopání pro povolání Digger, pohřeb bosse.

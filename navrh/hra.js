@@ -127,7 +127,11 @@ function hrac(dt,I){const h=G.h,w=zb(),ml=hypot(I.mx,I.mz),mx=ml>1?I.mx/ml:I.mx,
  if(h.sk>0){h.sk-=dt;const vu=26*(.55+.9*max(0,h.sk)/USK);h.vx=sin(h.sa)*vu;h.vz=cos(h.sa)*vu;h.nez=max(h.nez,.07);C.fx({k:'duch',x:h.x,z:h.z,t:.16,m:.16,c:'#a8c4ff',a:h.sa});Q.behemUskoku();if(h.sk<=0){h.sk=0;h.vx*=.28;h.vz*=.28}}
  else{const v=7.9*(G.up.olovo?.88:1)*(1+st('pohyb')/100)*(1+.025*(G.zen||0))*(h.kop&&h.kop.t<.42?.3:h.sek<.1?.55:1)*(1-.13*min(3,G.drz||0))*(h.brod||1)*(dl==3||G.site.some(q=>D(q,h)<q.r)?.48:1),k=1-exp(-(ml>.1?20:26)*dt);h.vx+=(mx*v-h.vx)*k;h.vz+=(mz*v-h.vz)*k;
   if(dl==3&&(S.P==1||S.P==2||S.P==5)){h.baz+=dt;if(R()<dt*20)kour(h.x,.2,h.z,1,.35,S.S.tox[0],1);if(h.baz>.9){h.baz=0;rana(h.x-h.vx,h.z-h.vz,2)}}else h.baz=max(0,h.baz-dt*2)}
- h.run+=(min(1,hypot(h.vx,h.vz)/7)-h.run)*min(1,dt*16);h.f+=dt*15*h.run;h.x+=h.vx*dt;h.z+=h.vz*dt;S.srazka(h,.38);J.kraj(h,dt);
+ h.run+=(min(1,hypot(h.vx,h.vz)/7)-h.run)*min(1,dt*16);h.f+=dt*15*h.run;h.x+=h.vx*dt;h.z+=h.vz*dt;{const p=S.srazka(h,.38);
+  // o předmět se nezastaví: při čelním nárazu ho sám obejde po kratší straně
+  if(p&&p.r&&h.sk<=0){const x=h.x-p.x,z=h.z-p.z,l=hypot(x,z)||1,v=hypot(h.vx,h.vz)||1,c=-(x*h.vx+z*h.vz)/l/v;if(c>.7&&v>1){const s=(x*h.vz-z*h.vx)>0?1:-1;h.x+=z/l*-s*c*5*dt;h.z+=x/l*s*c*5*dt;S.srazka(h,.38)}}
+  // okraj propasti drží při chůzi jako zábradlí, přes ni jde jen úskokem
+  if(h.sk<=0&&!(h.zen>0)&&!(h.nez>0))S.srazka(h,.12,1,1)}J.kraj(h,dt);
  // propast: spadne ten, kdo nad ní skončí bez úskoku
  if(S.dl(h.x/TS|0,h.z/TS|0)==8){if(h.sk<=0&&!(h.zen>0)&&(h.nadP=(h.nadP||0)+dt)>.07){h.nadP=0;kour(h.x,.2,h.z,8,.7,'#4a3c2e',4);h.x=h.bx;h.z=h.bz2;h.vx=h.vz=0;h.nez=0;ruch('pad');if(G.boj)rana(h.x,h.z,4);h.inv=max(h.inv,1)}}else{h.nadP=0;if(h.sk<=0){h.bx=h.x;h.bz2=h.z}}
  if(h.bs>0&&h.scd<=0&&h.sk<=.05){h.bs=0;sekni()}
