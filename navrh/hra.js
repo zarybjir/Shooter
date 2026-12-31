@@ -1,3 +1,4 @@
+import{hranice}from'./obri.js';
 
 import{magie,trosky}from'./magie.js';import{jamy}from'./jamy.js';import{umeni}from'./umeni.js';import*as TAL from'./talenty.js';import{arzenal,DUCH}from'./arzenal.js';import{ukoly}from'./ukoly.js';import{sestup}from'./sestup.js';import{slozMn}from'./zmeny.js';import{kap,zapisBeh,maKus}from'./skutky.js';import{videl,ul}from'./ulozeni.js';import{kusy,BOSSI}from'./farnost.js';import{zivly}from'./zivly.js';import{vCare}from'./farniciAI.js';import{vlastni}from'./hrob.js';
 // Hrobník: pravidla souboje a krok hry. Vlny a místa zájmu jsou ve vlny.js, úrovně a kram v posily.js. Vstup je ve vstup.js, obraz v obraz.js, chování nepřátel v nepratele.js.
@@ -131,7 +132,7 @@ function hrac(dt,I){const h=G.h,w=zb(),ml=hypot(I.mx,I.mz),mx=ml>1?I.mx/ml:I.mx,
   // o předmět se nezastaví: při čelním nárazu ho sám obejde po kratší straně
   if(p&&p.r&&h.sk<=0){const x=h.x-p.x,z=h.z-p.z,l=hypot(x,z)||1,v=hypot(h.vx,h.vz)||1,c=-(x*h.vx+z*h.vz)/l/v;if(c>.7&&v>1){const s=(x*h.vz-z*h.vx)>0?1:-1;h.x+=z/l*-s*c*5*dt;h.z+=x/l*s*c*5*dt;S.srazka(h,.38)}}
   // okraj propasti drží při chůzi jako zábradlí, přes ni jde jen úskokem
-  if(h.sk<=0&&!(h.zen>0)&&!(h.nez>0))S.srazka(h,.12,1,1)}J.kraj(h,dt);
+  if(h.sk<=0&&!(h.zen>0)&&!(h.nez>0))S.srazka(h,.12,1,1)}J.kraj(h,dt);if(G.boss?.lod&&!G.boss.dead)hranice(h,.38);
  // propast: spadne ten, kdo nad ní skončí bez úskoku
  if(S.dl(h.x/TS|0,h.z/TS|0)==8){if(h.sk<=0&&!(h.zen>0)&&(h.nadP=(h.nadP||0)+dt)>.07){h.nadP=0;kour(h.x,.2,h.z,8,.7,'#4a3c2e',4);h.x=h.bx;h.z=h.bz2;h.vx=h.vz=0;h.nez=0;ruch('pad');if(G.boj)rana(h.x,h.z,4);h.inv=max(h.inv,1)}}else{h.nadP=0;if(h.sk<=0){h.bx=h.x;h.bz2=h.z}}
  if(h.bs>0&&h.scd<=0&&h.sk<=.05&&C.vy.smi('lopata')){h.bs=0;sekni()}

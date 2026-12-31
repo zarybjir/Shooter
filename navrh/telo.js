@@ -1,6 +1,6 @@
 // Tělo hrobníka: jedna souvislá síť ohýbaná kostrou, povrchy z teloTex (nitě, póry, vlákna) a látka kabátu, pláště a šátku počítaná po bodech.
 // Tvary dílů bere z hrobnik.js, matice kostí dostává od hrdina() v pohyb.js. Lehká síť je do hry, hustá do úvodu.
-import{T,U,LIT}from'./jadro.js';import{vyska}from'./podzemi.js';import{teloTex}from'./malba.js';import{MIRY}from'./kostra.js';import{TELO_D,RUKAVY}from'./hrobnik.js';import{D as DILY}from'./postavy.js';
+import{T,U,LIT}from'./jadro.js';import{vyska}from'./podzemi.js';import{teloTex}from'./malba.js';import{MIRY}from'./kostra.js';import{TELO_D,RUKAVY,portret}from'./hrobnik.js';import{D as DILY}from'./postavy.js';
 const{sin,cos,PI,abs,min,max,hypot,sqrt,exp,floor,ceil,round}=Math,cl=(x,a,b)=>x<a?a:x>b?b:x,hl=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 const KB={pan:0,trup:1,hlava:2,klob:3,ramP:4,preP:5,rukP:6,ramL:7,preL:8,rukL:9,steL:10,holL:11,botL:12,steP:13,holP:14,botP:15,lamp:16,lopata:17,hav:18,havH:19,havP:20,havL:21,rukQ:22},NB=23;
 // povrchy: 0 vlna, 1 kůže, 2 pleť, 3 plátno, 4 plst, 5 kov, 6 dřevo, 7 vlasy, 8 vosk, 9 hlína
@@ -43,15 +43,27 @@ const KOST=`attribute vec4 aM,aK;uniform mat4 uK[${NB}];uniform vec3 uO[${NB}];u
  VS=s=>KOST+`attribute vec3 color;centroid varying vec3 vN,vW,vC;centroid varying vec2 vU;centroid varying vec4 vM;uniform vec4 uHr[6];
 vec3 ven(vec3 p){for(int i=0;i<6;i+=2){vec3 a=uHr[i].xyz,b=uHr[i+1].xyz-a,o=p-a;o-=b*clamp(dot(o,b)/max(dot(b,b),1e-6),0.,1.);float l=length(o),r=uHr[i].w;if(l<r)p+=o/max(l,1e-4)*(r-l);}return p;}
 void main(){${s?`int a=int(aK.x+.5),b=int(aK.y+.5);float w=aK.z/255.;vec3 q=position+uO[a]-uO[b];vec3 p=mix((uK[a]*vec4(position,1.)).xyz,(uK[b]*vec4(q,1.)).xyz,w);vN=mix(mat3(uK[a])*normal,mat3(uK[b])*normal,w);if(aM.x>6.5&&aM.x<7.5)p=ven(p);`:'vec3 p=position;vN=normal;'}p.y+=uVy;vW=p;${s?'':'p+=normalize(cameraPosition-p)*.028;'}vU=uv;vC=color;vM=vec4(aM.x,aM.yzw/255.);gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`;
-export const FS=LIT+`uniform sampler2DArray uTe;uniform vec4 uTi,uBp[2];uniform vec3 uBc[2];uniform float uMok;centroid varying vec3 vN,vW,vC;centroid varying vec2 vU;centroid varying vec4 vM;
+export const FS=LIT+`
+#ifdef NOVY_KABAT
+uniform sampler2D uBarva,uNormaly;
+#endif
+uniform sampler2DArray uTe;uniform vec4 uTi,uBp[2];uniform vec3 uBc[2];uniform float uMok;centroid varying vec3 vN,vW,vC;centroid varying vec2 vU;centroid varying vec4 vM;
  void main(){int m=int(vM.x+.5);vec3 v=normalize(cameraPosition-vW),n=normalize(vN),al=li(vC);float ao=vM.w,ro=.8,met=0.,h=.5;bool vl=m==7;
   if(vl){// vlas: lesk běží podél pramene
    vec3 t=n;float sh=.62+.38*(1.-abs(vU.y));al*=sh*(.6+.7*vU.x);n=normalize(v-t*dot(v,t));ro=.42;}
   else{if(!gl_FrontFacing)n=-n;
    vec3 dx=dFdx(vW),dy=dFdy(vW);vec2 ux=dFdx(vU),uy=dFdy(vU);vec3 r1=cross(dy,n),r2=cross(n,dx);vec3 tx=r1*ux.x+r2*uy.x,ty=r1*ux.y+r2*uy.y;float mx=max(dot(tx,tx),dot(ty,ty));float iq=mx>1e-12?inversesqrt(mx):0.;
+   #ifdef NOVY_KABAT
+   vec3 pigment=texture(uBarva,vU).rgb;
+   al=li(pigment)*1.24;
+   vec2 hrbol=texture(uNormaly,vU).rg*2.-1.;
+   n=normalize(n+(tx*hrbol.x+ty*hrbol.y)*iq*.63);
+   ro=.71;
+   #else
    if(m<7){vec4 a=texture(uTe,vec3(vU,float(m*2))),b=texture(uTe,vec3(vU,float(m*2+1)));h=a.a;al*=a.rgb*a.rgb*4.;vec2 k=(b.xy-.5)*(m==2?1.1:m==1?1.7:2.1);n=normalize(n-(tx*k.x+ty*k.y)*iq);ro=b.z;ao*=mix(1.,b.w,.85);if(m==5){met=.9*(1.-smoothstep(.55,.8,ro));al=mix(al,a.rgb*a.rgb*1.6,.35);}}
    else if(m==9){vec4 a=texture(uHl,vec3(vU,0.)),b=texture(uHl,vec3(vU,1.));al=a.rgb*a.rgb*.62;n=normalize(n-(tx*(b.x-.5)+ty*(b.y-.5))*iq*2.2);ro=1.;ao*=b.w;}
    else{ro=.38;}
+   #endif
    // hlína zadřená do povrchu: drží se v prohlubních, na hřebenech je setřená
    if(vM.z>.01&&m!=9){vec4 a=texture(uHl,vec3(vU*.62,0.)),b=texture(uHl,vec3(vU*.62,1.));float s=smoothstep(.32,.62,vM.z*1.25+a.a*.55-h*.42-.1);al=mix(al,a.rgb*a.rgb*.6,s*.93);ro=mix(ro,1.,s);met*=1.-s;n=normalize(n-(tx*(b.x-.5)+ty*(b.y-.5))*iq*1.6*s);ao*=mix(1.,b.w,s*.8);}
   }
@@ -60,11 +72,18 @@ export const FS=LIT+`uniform sampler2DArray uTe;uniform vec4 uTi,uBp[2];uniform 
   vec3 o=okoli(al,met,ro,n,v)*ao*1.15+brdf(al,met,ro,n,v,uKey,kc)+lampy(al,met,ro,vW,n,v,.45)*mix(.35,1.,ao);
   for(int i=0;i<2;i++)if(uBp[i].w>0.){vec3 d=uBp[i].xyz-vW;float l=length(d);o+=brdf(al,met,ro,n,v,d/l,li(uBc[i])*mix(.3,1.,ao)/(1.+l*l/(uBp[i].w*uBp[i].w)));if(m==2)o+=al*li(uBc[i])*vec3(.3,.1,.055)*max(0.,dot(n,d/l)+.35)*.35/(1.+l*l/(uBp[i].w*uBp[i].w));}
   float nv=1.-max(dot(n,v),0.);
+  #ifdef NOVY_KABAT
+  nv=1.-abs(dot(n,v));
+  o+=al*(vec3(.11,.092,.078)+.24*li(uAmb))*ao;
+  #endif
   if(m==0||m==4||m==3)o+=(al*1.5+.004)*pow(nv,3.)*(li(uKeyC)*s*.5+li(uAmb)*1.4+sv(vW.xz)*.25)*ao;// chmýří proti světlu
   if(m==2)o+=al*vec3(.34,.09,.05)*(kc*max(0.,dot(n,uKey)+.4)*.3+sv(vW.xz)*.18)*ao;
+  // Studené světlo od podlahy pod krempou, měkký odlesk na vlasech.
+  if(m==2)o+=al*vec3(.207,.211,.242)*ao*(.58+.42*max(dot(n,v),0.));
+  if(vl)o+=al*vec3(.132,.157,.194)*ao;
   if(vl){vec3 t=normalize(vN),L=normalize(uKey+v);float q=dot(t,L);o+=(al*.6+.02)*pow(sqrt(max(0.,1.-q*q)),38.)*kc*.7*ao;}
   if(met>.1){vec3 od=reflect(-v,n);o+=met*(.035+al)*vec3(.33,.42,.55)*(.09+smoothstep(.1,.6,od.y)*.8+1.4*pow(max(0.,dot(od,uKey)),14.))*ao;}
-  o+=li(uRimC)*pow(nv,2.6)*max(dot(n,normalize(vec3(.55,.6,-.78))),0.)*1.7*ao*(met>.1?1.:.7);
+  o+=li(uRimC)*pow(nv,2.6)*max(dot(n,normalize(vec3(.55,.6,-.78))),0.)*(m==10?.44:1.7)*ao*(met>.1?1.:.7);
   o=mix(o,li(vC)*(1.6+vM.y*2.6),vM.y);if(uTi.a>0.){vec3 t=li(uTi.rgb);o=mix(o,t*(.3+.5*nv),uTi.a*.45)+t*pow(nv,2.2)*uTi.a*2.6;}
   // jednotlivé jiskřící body z hran se ořežou
   float jm=max(o.r,max(o.g,o.b));o*=min(1.,2.6/max(jm,1e-4));if(!(jm<1e4))o=vec3(0.);gl_FragColor=vec4(dalka(o,vW),.35);}`;
@@ -91,12 +110,13 @@ class Plat{constructor(l,o,hu){this.l=l;const nu=this.nu=max(8,round(l.nu*o.hu*h
   for(let i=0;i<=nu;i++)for(let q=0;q<=nv;q++){const a=(max(0,i-1)*W+q)*3,c=(min(nu,i+1)*W+q)*3,d=(i*W+max(0,q-1))*3,e=(i*W+min(nv,q+1))*3,ux=b[c]-b[a],uy=b[c+1]-b[a+1],uz=b[c+2]-b[a+2],vx=b[e]-b[d],vy=b[e+1]-b[d+1],vz=b[e+2]-b[d+2];let x=vy*uz-vz*uy,y=vz*ux-vx*uz,z=vx*uy-vy*ux;const L=hypot(x,y,z)||1;x/=L;y/=L;z/=L;const k=(i*W+q)*3,m=n*3+k,f=(o.od||0)*s,t=(o.tl||.007)*s*(i==0||i==nu||q==nv?0:1);P[k]=b[k]+x*f;P[k+1]=b[k+1]+y*f;P[k+2]=b[k+2]+z*f;P[m]=b[k]+x*(f-t);P[m+1]=b[k+1]+y*(f-t);P[m+2]=b[k+2]+z*(f-t);N[k]=x;N[k+1]=y;N[k+2]=z;N[m]=-x;N[m+1]=-y;N[m+2]=-z}this.po.needsUpdate=this.no.needsUpdate=true}}
 // ---------- sestavení ----------
 function klid(){const R=MIRY.hrob,y=R.ko+R.s1+R.s2,t=y+R.tr,O=[];const s=(k,...p)=>O[KB[k]]=p;s('pan',0,y,0);s('trup',0,t,0);s('hlava',0,t+R.kr,R.kz||0);s('klob',0,t+R.kr+(R.kly||.2),(R.klz||0));for(const[k,q]of[['P',-1],['L',1]]){s('ram'+k,q*R.rm,t+R.ry,R.rz||0);s('pre'+k,q*R.rm,t+R.ry-R.a1,R.rz||0);s('ruk'+k,q*R.rm,t+R.ry-R.a1-R.a2,R.rz||0);s('ste'+k,q*R.ky,y,0);s('hol'+k,q*R.ky,y-R.s1,0);s('bot'+k,q*R.ky,y-R.s1-R.s2,0)}s('lamp',9,0,9);s('lopata',-9,0,9);s('hav',9,0,-9);s('havH',9,2,-9);s('havP',-9,2,-9);s('havL',-9,4,-9);O[KB.rukQ]=O[KB.rukP].slice();O[KB.rukQ][1]-=9;return O}
-function sestav(hu){const O=klid(),k=new Sit(hu),R=MIRY.hrob,dil=(n,b,f,sp)=>{k.vaz=typeof b=='function'?b:()=>[KB[b],KB[b],0];k.spin=sp||null;k.lt='vlna';k.znak=0;k.mt='latka';f(k)},H=TELO_D;
- dil('trup',(x,y)=>[KB.trup,KB.pan,.75*hl(.06,-.14,y)],H.trup,(x,y,z)=>.18*hl(.1,-.1,y));dil('pan','pan',H.pan,()=>.22);dil('hlava','hlava',H.hlava);dil('klob','klob',H.klob,(x,y,z)=>.3*hl(.2,.32,hypot(x,z)));
+function sestav(hu,vybava=false){const O=klid(),k=new Sit(hu),R=MIRY.hrob,dil=(n,b,f,sp)=>{k.vaz=typeof b=='function'?b:()=>[KB[b],KB[b],0];k.spin=sp||null;k.lt='vlna';k.znak=0;k.mt='latka';f(k)},H=TELO_D;
+ if(!vybava){dil('trup',(x,y)=>[KB.trup,KB.pan,.75*hl(.06,-.14,y)],H.trup,(x,y,z)=>.18*hl(.1,-.1,y));dil('pan','pan',H.pan,()=>.22);dil('hlava','hlava',H.hlava);dil('klob','klob',H.klob,(x,y,z)=>.3*hl(.2,.32,hypot(x,z)));}
  for(const[q,s]of[['P',-1],['L',1]]){k.zrc=s;
   // rukáv v jednom kuse od ramene po manžetu, loket se ohýbá přes pět centimetrů
-  dil('rukav',(x,y)=>y>-R.a1*.55?[KB['ram'+q],KB.trup,.5*hl(-.03,.05,y)]:[KB['ram'+q],KB['pre'+q],hl(-R.a1+.075,-R.a1-.075,y)],g=>RUKAVY.ruka(g,R.a1,R.a2,s),(x,y)=>.35*hl(-R.a1-.1,-R.a1-R.a2,y));
-  dil('manz','pre'+q,H.preM,()=>.4);dil('ramD','ram'+q,H.ramM);{const v0=k._p.length/3,i0=k._i.length;k.zrc=s;dil('ruk','ruk'+q,H.ruk,()=>.16);if(s>0)k.zrcadli(v0,i0);else{k.zrc=1;dil('pest','rukQ',H.ruk,()=>.16)}}
+  if(!vybava)dil('rukav',(x,y)=>y>-R.a1*.55?[KB['ram'+q],KB.trup,.5*hl(-.03,.05,y)]:[KB['ram'+q],KB['pre'+q],hl(-R.a1+.075,-R.a1-.075,y)],g=>RUKAVY.ruka(g,R.a1,R.a2,s),(x,y)=>.35*hl(-R.a1-.1,-R.a1-R.a2,y));
+  dil('manz','pre'+q,H.preM,()=>.4);if(!vybava)dil('ramD','ram'+q,H.ramM);{const v0=k._p.length/3,i0=k._i.length;k.zrc=s;dil('ruk','ruk'+q,H.ruk,()=>.16);if(s>0)k.zrcadli(v0,i0);else{k.zrc=1;dil('pest','rukQ',H.ruk,()=>.16)}}
+  if(vybava)continue;
   dil('noha',(x,y)=>y>-R.s1*.5?[KB['ste'+q],KB.pan,.65*hl(-.06,.05,y)]:[KB['ste'+q],KB['hol'+q],hl(-R.s1+.085,-R.s1-.085,y)],g=>RUKAVY.noha(g,R.s1,R.s2,s),(x,y)=>.75*hl(-.3,-.62,y));
   dil('kol','ste'+q,H.steM,()=>.6);dil('hol',(x,y)=>[KB['hol'+q],KB['bot'+q],.8*hl(-R.s2+.1,-R.s2+.0,y)],H.holM,(x,y)=>.45+.4*hl(-.2,-.45,y));dil('bot','bot'+q,H.bot,()=>.9)}
  dil('hav','hav',H.hav);dil('havH','havH',H.havH);for(const[q,s]of[['P',-1],['L',1]]){k.zrc=s;dil('havK','hav'+q,H.havK)}
@@ -111,14 +131,19 @@ export class Ruce{constructor(sc,hrub){const k=new Sit(hrub?.42:.6),H=TELO_D,R=M
  put(d,m){if(!(d in this.k))return false;let n=d+(this.k[d]++?'L':'P');if(n=='rukP')n=pest(this.u.uK.value,m);this.u.uK.value[KB[n]].copy(m);this.ma=1;return true}
  konec(ti){this.m.visible=!!this.ma;this.u.uTi.value.set(...ti)}}
 export class Telo{constructor(sc,hrub){this.sc=sc;UT.uTe.value=teloTex(hrub?256:512);this.O=klid();this.O.forEach((o,i)=>UT.uO.value[i].set(...o));this.hrub=hrub;this.sady={};this.stin=new T.Scene;const s0=mt(VS(1),FS,UN),l0=mt(VS(0),FS,UN,{side:T.FrontSide}),sh=k=>mt(KOST+`void main(){${k?'int a=int(aK.x+.5),b=int(aK.y+.5);vec3 p=mix((uK[a]*vec4(position,1.)).xyz,(uK[b]*vec4(position+uO[a]-uO[b],1.)).xyz,aK.z/255.);':'vec3 p=position;'}p.y+=uVy;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,HL,UN,{colorWrite:false});this.mat=[s0,l0,sh(1),sh(0)];
+ if(portret&&typeof window!=='undefined')this.pripraven=import('./kabat.js').then(m=>m.nacti(this.O)).then(({g,albedo,normaly})=>{
+  const u={...UN,uBarva:{value:albedo},uNormaly:{value:normaly}};
+  const mat=mt(VS(1),'#define NOVY_KABAT\n'+FS,u);
+  this.kabat={g,mat}
+ }).catch(e=>console.warn('Hrobník: používám původní model.',e));
   const it=hrub?4:6,o=.2;
   // sukně kabátu s rozparkem vpředu, plášť přes ramena, cíp šátku
   this.suk=new Latka(hrub?22:30,hrub?8:10,(u,v)=>{const a=.52+u*5.243,r=.178+.19*v**.85+.012*sin(a*9)*v;return[sin(a)*r*1.02,.055-.86*v,cos(a)*r*.86]},{it,tl:.962,un:.78});
   this.pla=new Latka(hrub?24:32,hrub?7:9,(u,v)=>{const a=.62+u*5.043,k=sin(a)<0?.88:1,r=.1+.2*v**.8;return[sin(a)*r*1.3,.49-(.03*v+.235*v*v*k),cos(a)*r*.92-.012]},{it,tl:.95,tu:.2,pr:1,un:.9,vr:.045});
   this.sat=new Latka(4,hrub?9:13,(u,v)=>[(u-.5)*(.075+.05*v)-.03,-.07-.34*v,-.12-.04*v],{it:4,tl:.975,tu:.05,un:.62});
   this.k={};this.t=0}
- sada(hu){const k=hu+'';if(this.sady[k])return this.sady[k];const g=sestav(hu),L=[],pl=(l,o)=>L.push(new Plat(l,o,min(1.25,.62+hu*.42)));pl(this.suk,{c:'#4c3626',c2:'#241a13',u0:0,u1:1,hu:1.9,hv:1.9,su:1.9,sv:.86,trh:.12,spin:.95,tl:.009,d:1});pl(this.pla,{c:'#513a29',c2:'#241a13',u0:0,u1:1,hu:2,hv:1.7,su:2.0,sv:.36,trh:.1,spin:.35,tl:.01,d:1});pl(this.sat,{c:'#5a554c',c2:'#3f3b34',u0:0,u1:1,hu:2.2,hv:1.6,su:.12,sv:.36,trh:.18,d:3,spin:.4,tl:.004});
-  const me=(g,a,b)=>{const m=new T.Mesh(g,a),sg=g.userData.bez?new T.BufferGeometry:g,n=new T.Mesh(sg,b);if(sg!=g){for(const k in g.attributes)sg.setAttribute(k,g.attributes[k]);sg.setIndex(g.index);sg.setDrawRange(0,g.userData.bez);sg.boundingSphere=g.boundingSphere}m.frustumCulled=n.frustumCulled=false;m.renderOrder=1;m.visible=false;this.sc.add(m);this.stin.add(n);return[m,n]};return this.sady[k]={L,M:[me(g,this.mat[0],this.mat[2]),...L.map(l=>me(l.g,this.mat[1],this.mat[3]))],tr:(g.index.count+L.reduce((a,l)=>a+l.g.index.count,0))/3}}
+ sada(hu){const k=this.kabat?'mesh':hu+'';if(this.sady[k])return this.sady[k];const g=sestav(this.kabat?.65:hu,!!this.kabat),L=[],pl=(l,o)=>L.push(new Plat(l,o,min(1.25,.62+hu*.42)));if(!this.kabat){pl(this.suk,{c:'#4c3626',c2:'#241a13',u0:0,u1:1,hu:1.9,hv:1.9,su:1.9,sv:.86,trh:.12,spin:.95,tl:.009,d:1});pl(this.pla,{c:'#513a29',c2:'#241a13',u0:0,u1:1,hu:2,hv:1.7,su:2.0,sv:.36,trh:.1,spin:.35,tl:.01,d:1});pl(this.sat,{c:portret?'#782d26':'#5a554c',c2:portret?'#391912':'#3f3b34',u0:0,u1:1,hu:2.2,hv:1.6,su:.12,sv:.36,trh:.18,d:3,spin:.4,tl:.004})}
+  const me=(g,a,b)=>{const m=new T.Mesh(g,a),sg=g.userData.bez?new T.BufferGeometry:g,n=new T.Mesh(sg,b);if(sg!=g){for(const k in g.attributes)sg.setAttribute(k,g.attributes[k]);sg.setIndex(g.index);sg.setDrawRange(0,g.userData.bez);sg.boundingSphere=g.boundingSphere}m.frustumCulled=n.frustumCulled=false;m.renderOrder=1;m.visible=false;this.sc.add(m);this.stin.add(n);return[m,n]};const telo=this.kabat?[me(this.kabat.g,this.kabat.mat,this.mat[2])]:[];return this.sady[k]={L,M:[...telo,me(g,this.mat[0],this.mat[2]),...L.map(l=>me(l.g,this.mat[1],this.mat[3]))],tr:((this.kabat?.g.index.count||0)+g.index.count+L.reduce((a,l)=>a+l.g.index.count,0))/3}}
  // ---- snímek ----
  zacni(){this.k={ram:0,pre:0,ruk:0,ste:0,hol:0,bot:0};this.ma=0;for(const i of[KB.lamp,KB.lopata,KB.hav,KB.havH,KB.havP,KB.havL])UT.uK.value[i].makeScale(0,0,0)}
  // pravá ruka chodí první, u nohou levá; vrací pravdu, když díl patří tělu
@@ -129,7 +154,7 @@ export class Telo{constructor(sc,hrub){this.sc=sc;UT.uTe.value=teloTex(hrub?256:
   const te=this.te||(this.te=[]);te.length=0;const cap=(a,b,r,ox=0,oy=0,ox2=ox,oy2=oy,oz=0)=>{const A=K[KB[a]].elements,B=K[KB[b]].elements;te.push(A[12]+A[0]*ox+A[4]*oy+A[8]*oz,A[13]+A[1]*ox+A[5]*oy+A[9]*oz,A[14]+A[2]*ox+A[6]*oy+A[10]*oz,B[12]+B[0]*ox2+B[4]*oy2+B[8]*oz,B[13]+B[1]*ox2+B[5]*oy2+B[9]*oz,B[14]+B[2]*ox2+B[6]*oy2+B[10]*oz,r*s)};
   for(const q of['L','P']){cap('ste'+q,'hol'+q,.108);cap('hol'+q,'bot'+q,.094)}cap('pan','trup',.13,.045,0,.045,.1);cap('pan','trup',.13,-.045,0,-.045,.1);const no=te.slice();te.length=0;cap('trup','trup',.185,.05,.02,.06,.29,-.012);cap('trup','trup',.185,-.05,.02,-.06,.29,-.012);cap('trup','trup',.115,.0,.36,.0,.42);for(const q of['L','P']){cap('ram'+q,'pre'+q,.112,0,0,0,0);cap('pre'+q,'ruk'+q,.104)}const tr=te.slice();cap('trup','trup',.21,0,.2,0,.36,-.03);
   {const H=UT.uHr.value,A=K[KB.trup].elements,t=(v,x,y,z,r)=>v.set(A[12]+A[0]*x+A[4]*y+A[8]*z,A[13]+A[1]*x+A[5]*y+A[9]*z,A[14]+A[2]*x+A[6]*y+A[10]*z,r*s);t(H[0],-.05,.0,-.01,.215);t(H[1],-.05,.2,-.03,0);t(H[2],.05,.0,-.01,.215);t(H[3],.05,.2,-.03,0);t(H[4],0,.24,-.02,.125);t(H[5],0,.34,-.03,0)}
-  this.suk.zem=this.pla.zem=this.sat.zem=.03;this.suk.krok(dt,K[KB.pan],no,s);this.pla.krok(dt,K[KB.trup+0],tr,s);this.sat.krok(dt,K[KB.hlava],te,s);for(const l of S.L)l.kresli(s);for(const[m]of S.M)m.visible=true;for(const k in this.sady)for(const[,n]of this.sady[k].M)n.visible=this.sady[k]==S;this.zap=1}
+  if(!this.kabat){this.suk.zem=this.pla.zem=this.sat.zem=.03;this.suk.krok(dt,K[KB.pan],no,s);this.pla.krok(dt,K[KB.trup+0],tr,s);this.sat.krok(dt,K[KB.hlava],te,s);for(const l of S.L)l.kresli(s)}for(const[m]of S.M)m.visible=true;for(const k in this.sady)for(const[,n]of this.sady[k].M)n.visible=this.sady[k]==S;this.zap=1}
  stiny(r,c){if(this.zap)r.render(this.stin,c)}
  svetla(i,x,y,z,r,c,s=1){UT.uBp.value[i].set(x,y,z,s>0?r:0);UT.uBc.value[i].set(c).multiplyScalar(s)}
 }

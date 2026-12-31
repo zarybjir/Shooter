@@ -20,14 +20,21 @@ export class Post{constructor(r){this.r=r;const g=new T.BufferGeometry;g.setAttr
   // efekty a značky (průhlednost nad 1) si při převodu nechají odstín, jen nejžhavější jádro zbělá
   float zn=smoothstep(.04,.4,texture2D(t,q).a-1.);vec3 hu=vec3(0.);if(zn>0.){float M=max(c.r,max(c.g,c.b));hu=pow(c/max(M,.001),vec3(1./1.7));hu=mix(hu,vec3(1.),.75*smoothstep(3.5,10.,M));hu*=pow(film(vec3(M*uE)).r,1./2.2);}
   c=film(c*uE);c=pow(c,vec3(1./2.2));float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,.98);c=mix(c+uStin*.12*(1.-l),c,smoothstep(.0,.45,l));c*=mix(vec3(1.),uSvt,smoothstep(.3,.95,l));
+  // Studené železo ve stínu, teplé světlé hrany. Vynechat signály útoků.
+  float popel=1.-zn;
+  vec3 tisk=mix(vec3(l),c,.82+.14*smoothstep(.0,.32,abs(c.r-c.b)));
+  tisk+=vec3(-.008,.005,.009)*(1.-smoothstep(.14,.46,l));
+  tisk+=vec3(.036,.009,-.028)*smoothstep(.46,.93,l);
+  tisk+=(smoothstep(.035,.88,l)-l)*.18;
+  c=mix(c,max(tisk,vec3(.009)),popel);
   // výstřely, kouzla a značky si nechají odstín
   if(zn>0.){float M=max(hu.r,max(hu.g,hu.b)),s2=(M-min(hu.r,min(hu.g,hu.b)))/max(M,.001);c=mix(c,hu*1.06,zn*max(smoothstep(.16,.36,s2),smoothstep(.8,.95,M)*smoothstep(.8,.95,M-s2)));}
   // hrobník (průhlednost .35) je o něco světlejší než okolí, aby se neztratil ve tmě
   {float al=texture2D(t,q).a,rl=1.-smoothstep(.36,.47,al);c=mix(c,smoothstep(vec3(-.03),vec3(.85),c*1.4)*.5+c*.72,rl*.85);}
   float vg=smoothstep(.1,.62,r2);c*=1.-vg*(.62+uTma*.3);
   if(uSlow>0.){vec3 m=vec3(l)*vec3(.62,.82,1.15)+vec3(.0,.015,.05);c=mix(c,m,uSlow*(.3+.55*smoothstep(.02,.3,r2)));}
-  if(uKrev>0.){float a=smoothstep(.05,.45,r2+uKrev*.12);c=mix(c,vec3(.52,.02,.03)*(.35+l),uKrev*a);}
-  if(uNeg>.5)c=vec3(1.-l)*vec3(1.,.96,.9);c+=(h(gl_FragCoord.xy+fract(uCas)*61.)-.5)*.032*(1.-l*.6);gl_FragColor=vec4(c,1.);}`,this.u)}
+  if(uKrev>0.){float a=smoothstep(.05,.45,r2+uKrev*.12);c=mix(c,vec3(.41,.013,.009)*(.31+l),uKrev*a*(.73+.27*h(floor(u*vec2(170.,98.)))));}
+  if(uNeg>.5)c=vec3(1.-l)*vec3(1.,.96,.9);c+=(h(gl_FragCoord.xy+fract(uCas)*61.)-.5)*.043*(1.-l*.69);gl_FragColor=vec4(c,1.);}`,this.u)}
  velikost(w,h){this.w=w;this.h=h;this.rt?.depthTexture?.dispose();this.rt?.dispose();this.bl?.forEach(b=>b.dispose());this.am?.forEach(b=>b.dispose());const o={type:this.ty,samples:4,depthBuffer:true,minFilter:T.LinearFilter,magFilter:T.LinearFilter};if(this.ao)o.depthTexture=new T.DepthTexture(w,h,T.UnsignedIntType);this.rt=new T.WebGLRenderTarget(w,h,o);this.am=this.ao?[0,1].map(()=>new T.WebGLRenderTarget(Math.max(2,w>>1),Math.max(2,h>>1),{type:this.ty,depthBuffer:false})):null;this.wd?.dispose();this.wd=this.ty==T.HalfFloatType?new T.WebGLRenderTarget(Math.max(2,w>>2),Math.max(2,h>>2),{type:this.ty,depthBuffer:false}):null;this.bl=[];let a=w,b=h;for(let i=0;i<6;i++){a=Math.max(2,a>>1);b=Math.max(2,b>>1);this.bl.push(new T.WebGLRenderTarget(a,b,{type:this.ty,depthBuffer:false}));this.bl.push(new T.WebGLRenderTarget(a,b,{type:this.ty,depthBuffer:false}))}this.u.uA.value=w/h;this.u.uBod.value.set(1/w,1/h)}
  pas(m,c){this.q.material=m;this.r.setRenderTarget(c);this.r.render(this.sc,this.cam)}
  kresli(sc,cam){const r=this.r;r.setRenderTarget(this.rt);r.clear();r.render(sc,cam);this.u.uO.value=this.ao?1:0;if(this.ao){const k=this.okl.uniforms,a=this.am;k.d.value=this.rt.depthTexture;k.iP.value.copy(cam.projectionMatrixInverse);k.px.value.set(2/this.w,2/this.h);k.uR.value=1.1;k.uF.value=.5*cam.projectionMatrix.elements[5];this.pas(this.okl,a[0]);this.roz.uniforms.t.value=a[0].texture;this.roz.uniforms.p.value.set(1/a[0].width,1/a[0].height);this.pas(this.roz,a[1]);this.u.o.value=a[1].texture}
