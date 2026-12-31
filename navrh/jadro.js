@@ -160,7 +160,8 @@ export class Stiny{constructor(n=2048,dal){this.n=n;this.dal=dal;const d=new T.D
 // Země: jedna plocha pod kamerou, tvar patra čte z datové textury (r = druh dlaždice, b = téma). Povrchy jsou ve dvou polích textur.
 export const mZeme=new T.ShaderMaterial({uniforms:{...U,uStred:{value:new T.Vector2},uPa:{value:null},uPn:{value:null},uMapa:{value:null},uMS:{value:new T.Vector2(1,1)},uDal:{value:new T.Color},uDal2:{value:new T.Color},uTox:{value:new T.Color},uTox2:{value:new T.Color},uTma:{value:0},uVen:{value:0}},vertexShader:`varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
  fragmentShader:LIT+`uniform sampler2DArray uPa,uPn;uniform sampler2D uMapa;uniform vec2 uMS,uStred;uniform vec3 uDal,uDal2,uTox,uTox2;uniform float uTma,uVen;varying vec3 vW;
- vec2 dl(vec2 t){if(t.x<0.||t.y<0.||t.x>=uMS.x||t.y>=uMS.y)return vec2(0.);vec4 m=texture2D(uMapa,(t+.5)/uMS);return vec2(floor(m.r*255.+.5),m.g);}
+ vec2 dl(vec2 t){if(t.x<0.||t.y<0.||t.x>=uMS.x||t.y>=uMS.y){if(uVen<.5)return vec2(0.);// za krajem mapy krajina pokračuje a ztrácí se v mlze
+  vec2 c=clamp(t,vec2(0.),uMS-1.);vec4 e=texture2D(uMapa,(c+.5)/uMS);return vec2(0.,e.r<.002?e.g*max(0.,1.-distance(t,c)/7.):0.);}vec4 m=texture2D(uMapa,(t+.5)/uMS);return vec2(floor(m.r*255.+.5),m.g);}
  float pev(float a){return a<.5||a>5.5&&a<7.5?1.:0.;}
  float te(vec2 p){vec2 t=clamp(floor(p/2.),vec2(0.),uMS-1.);return floor(texture2D(uMapa,(t+.5)/uMS).b*4.25+.5);}
  vec3 mlha(vec2 p){float a=texture2D(uDet,p*.013+vec2(uCas*.005,-uCas*.003)).r*.6+texture2D(uDet,p*.037-vec2(uCas*.007,0.)).r*.4;return li(uDal)*.5+li(uDal2)*smoothstep(.42,.75,a)*.35;}

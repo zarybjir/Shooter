@@ -15,18 +15,18 @@ constructor(sc){const g=new T.PlaneGeometry(1,1).rotateX(-PI/2);this.iL=new T.In
   vec3 d=vec3(P.x,0.,P.y)-L;float r2=dot(d,d);gl_FragColor=vec4(sk(mod(i.x*2.+i.y*3.,5.))*v*(1.-ol)*(1.-pr)*(L.y/sqrt(r2))*L4.w/r2,0.);}`}),NO);
  this.m.frustumCulled=false;this.m.renderOrder=3;this.m.visible=false;sc.add(this.m);this.lampy=[];this.veci=[]}
 // rozmístění po vygenerování patra
-postav(S,P,MW,MH){this.lampy=[];this.veci=[];this.je=S.kb&&NADZEMI.includes(P);if(!this.je)return;const vol=(x,z,r=1)=>{const X=x/TS|0,Y=z/TS|0;for(let b=-r;b<=r;b++)for(let a=-r;a<=r;a++)if(S.dl(X+a,Y+b))return false;return X>0&&Y>=0&&X<MW-1&&Y<MH};
+postav(S,P,MW,MH){this.lampy=[];this.veci=[];this.je=S.kb&&NADZEMI.includes(P);if(!this.je)return;const vol=(x,z,r=1)=>{const X=Math.floor(x/TS),Y=Math.floor(z/TS);for(let b=-r;b<=r;b++)for(let a=-r;a<=r;a++)if(S.dl(X+a,Y+b))return false;return true};
  const L=(x,z)=>{if(vol(x,z)&&!this.lampy.some(l=>hypot(l.x-x,l.z-z)<11))this.lampy.push({x,z,h:3.7})};
  // lampy stojí po jedné straně cesty v pravidelných rozestupech
  for(let z=0;z<=MH*TS;z+=DZ)for(let x=9;x<MW*TS;x+=14)L(x,min(MH*TS-2,max(1.6,z-1.9)));
  for(let x=DX;x<MW*TS;x+=DX)for(let z=15;z<MH*TS;z+=16)L(x+1.7,z);
  const ce=(x,z)=>min(abs((x+DX/2)%DX-DX/2),abs((z+DZ/2)%DZ-DZ/2));
- for(let g=0;g<900&&this.veci.length<150;g++){const x=random()*MW*TS,z=random()*MH*TS,n=CO[P][random()*CO[P].length|0],c=ce(x,z);if(c<2.6||!vol(x,z,n=='strom'?2:1)||this.lampy.some(l=>hypot(l.x-x,l.z-z)<2.4)||this.veci.some(v=>hypot(v.x-x,v.z-z)<(n=='strom'?4:2)))continue;this.veci.push({n,x,z,s:n=='strom'?.9+random()*.5:.85+random()*.3,a:n=='plotek'?0:random()*6.28})}}
+ for(let g=0;g<1400&&this.veci.length<230;g++){const x=random()*(MW*TS+22)-11,z=random()*(MH*TS+22)-11,n=CO[P][random()*CO[P].length|0],c=ce(x,z);if(c<2.6||!vol(x,z,n=='strom'?2:1)||this.lampy.some(l=>hypot(l.x-x,l.z-z)<2.4)||this.veci.some(v=>hypot(v.x-x,v.z-z)<(n=='strom'?4:2)))continue;this.veci.push({n,x,z,s:n=='strom'?.9+random()*.5:.85+random()*.3,a:n=='plotek'?0:random()*6.28})}}
 // nejbližší lampa, která svítí do okna ve zdi se středem dlaždice X, Z
 lampa(X,Z){let b=null,q=1e9;for(const l of this.lampy){const dx=l.x-X,dz=l.z-Z;if(dz>-1.6||dz<-13||abs(dx)>9)continue;const d=hypot(dx,dz);if(d<q){q=d;b=l}}return b}
 // viditelnost okolí odkryté místnosti slábne do dálky
 odkryj(S,x0,y0,x1,y1,MW,MH){if(!this.je)return;const D=8;for(let y=max(0,y0-D);y<=min(MH-1,y1+D);y++)for(let x=max(0,x0-D);x<=min(MW-1,x1+D);x++){const k=S.i(x,y);if(S.t[k])continue;const d=hypot(max(0,x0-x,x-x1),max(0,y0-y,y-y1));S.data[k*4+1]=max(S.data[k*4+1],255*max(0,1-d/D)|0)}}
-kresli(S,naF,nb0,sv,spr,t,P){this.m.visible=false;if(!this.je)return;const vi=(x,z)=>S.data[S.i(x/TS|0,min(65,z/TS|0))*4+1]/255,la=S.d[P==3?'lucV':'lampa'];
+kresli(S,naF,nb0,sv,spr,t,P){this.m.visible=false;if(!this.je)return;const vi=(x,z)=>{const X=x/TS,Y=z/TS,a=min(91,max(0,Math.floor(X))),b=min(65,max(0,Math.floor(Y))),k=S.i(a,b);return S.t[k]?0:S.data[k*4+1]/255*max(0,1-hypot(X-a>1||X<a?X-a:0,Y-b>1||Y<b?Y-b:0)/7)},la=S.d[P==3?'lucV':'lampa'];
  for(const l of this.lampy){if(!nb0(l.x,l.z,9))continue;const v=vi(l.x,l.z);if(v<.12)continue;const q=min(1,v*2.2)*(1+.05*sin(t*8+l.x)+.04*sin(t*13.7+l.z));la.dej(l.x,0,l.z,1.72);sv.dej(l.x,l.z,8.5,'#ff9a48',1.5*q,3.4);spr.dej(l.x,l.h,l.z+.05,2.6,0,14,'#ff9a4a',.5*q,1)}
  for(const o of this.veci)if(nb0(o.x,o.z,4)&&vi(o.x,o.z)>.1)S.d[o.n]?.dej(o.x,0,o.z,o.s,0,o.a);
  let n=0;for(const o of S.okna){if(n>=NO||!nb0(o.x,o.z,8)||!S.vid[S.i(o.x/TS|0,(o.z+2)/TS|0)])continue;const l=o.l;M.makeScale(12,1,10);M.setPosition(o.x,.03,o.z+5.9);this.m.setMatrixAt(n,M);this.iL.setXYZW(n++,l.x-o.x,l.h,l.z-o.z,150*(1+.05*sin(t*8+l.x)+.04*sin(t*13.7+l.z)))}
