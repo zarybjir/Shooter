@@ -1,6 +1,6 @@
 // Kostra a pohyb: pružinové pózy, krok s nohama opřenýma o zem, ruce dosahující na zbraň, dozvuk zásahu a pád těla.
 // Póza je pole úhlů a posunů, ke které se postava dopruží. Proto má každý pohyb rozběh, překmit i dojezd a nic neskáče.
-import{T,kost,matice}from'./jadro.js';
+import{UCHOPY}from'./uchopy.js';import{T,kost,matice}from'./jadro.js';
 const{sin,cos,abs,min,max,PI,sqrt,atan2,hypot,exp}=Math,V=()=>new T.Vector3,cl=(x,a,b)=>x<a?a:x>b?b:x,hl=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
 // kanály pózy: pánev posun 0–2 a sklon 3–5, trup 6–8, hlava 9–11, pravá ruka 12–18 (rameno, loket, zápěstí), levá 19–25, pravá noha 26–28, levá 29–31,
 // 32–33 látka, 34 čelist, 35 závaží, 36–41 zbraň v obou rukou (poloha a sklon)
@@ -27,7 +27,7 @@ const Lp=new T.Matrix4,ky=V();
 // typ 0 = puška: pravá svírá krk pažby šikmo (sk = sklon), levá podpírá předpažbí dlaní vzhůru. typ 1 = tyč: palec k hornímu konci, zápěstí k lokti.
 export const STR=[.0,-.045,.025],ZAP=[-.025,-.047,-.1];const uX=V(),uY=V(),uZ=V(),uG=V(),uF=V(),uU=V(),uL_=V(),uM=new T.Matrix4,uW=V(),uM2=V();
 // volná ruka: zápěstí navazuje na konec předloktí, prsty míří dál, r je pokrčení v zápěstí
-export function volna(pre,l,q,r=0){const m=kost(kost(pre,0,-l,0,PI/2+r,0,0),-q*-1*ZAP[0]*1,-ZAP[1],-ZAP[2]);m.pest=1;return m}
+export function volna(pre,l,q,r=0){const m=kost(kost(pre,0,-l,0,PI/2+r,0,0),-q*-1*ZAP[0]*1,-ZAP[1],-ZAP[2]);m.pest=1;m.uk=null;return m}
 // kam po tyči posunout úchop, aby na něj paže dosáhla; ram = rameno, L = dosah
 export function dosah(zb,d,ram,L){const E=zb.elements,x=ram.x-E[12],y=ram.y-E[13],z=ram.z-E[14],n=E[4]*E[4]+E[5]*E[5]+E[6]*E[6],d0=-(x*E[4]+y*E[5]+z*E[6])/n,h=hypot(x+E[4]*d0,y+E[5]*d0,z+E[6]*d0),r=hypot(h,(d-d0)*Math.sqrt(n));if(r<=L)return d;return d0+Math.sign(d-d0)*Math.sqrt(max(0,L*L-h*h)/n)}
 export function uchop(zb,d,q,o,lok){const E=zb.elements,s=hypot(E[4],E[5],E[6]);uF.set(-E[4],-E[5],-E[6]).normalize();uU.set(E[8],E[9],E[10]).normalize();uL_.set(E[0],E[1],E[2]).normalize();const[gx,gz]=o.g?.[q<0?0:1]||[0,0];uG.set(E[12]-E[4]*d+E[0]*gx+E[8]*gz,E[13]-E[5]*d+E[1]*gx+E[9]*gz,E[14]-E[6]*d+E[2]*gx+E[10]*gz);
@@ -35,7 +35,8 @@ export function uchop(zb,d,q,o,lok){const E=zb.elements,s=hypot(E[4],E[5],E[6]);
  else if(q<0||o.oba){const a=o.sk??1.22;uY.copy(uF).multiplyScalar(cos(a)).addScaledVector(uU,sin(a));uZ.copy(uF).multiplyScalar(sin(a)).addScaledVector(uU,-cos(a));const b=o.bo??.42;uX.copy(uL_);uZ.multiplyScalar(cos(b)).addScaledVector(uX,-q*sin(b)).normalize()}
  else{const a=o.palec??.62;uY.copy(uF).multiplyScalar(cos(a)).addScaledVector(uL_,sin(a));uZ.copy(uL_).multiplyScalar(-cos(a)).addScaledVector(uF,sin(a));const n=o.dlan??.3;uX.copy(uZ);uZ.multiplyScalar(cos(n)).addScaledVector(uU,sin(n)).normalize()}
  uY.addScaledVector(uZ,-uY.dot(uZ)).normalize();uX.crossVectors(uY,uZ);const z=q<0?1:-1;// levá: prsty se ovíjejí na opačnou stranu, model je zrcadlový
- uM.makeBasis(uX,uY,uZ);const e=uM.elements;for(const i of[0,1,2,4,5,6,8,9,10])e[i]*=s;const b=(x,y,w,t)=>t.set(e[0]*x+e[4]*y+e[8]*w,e[1]*x+e[5]*y+e[9]*w,e[2]*x+e[6]*y+e[10]*w);b(STR[0]*z,STR[1],STR[2],uW);e[12]=uG.x-uW.x;e[13]=uG.y-uW.y;e[14]=uG.z-uW.z;b(ZAP[0]*z,ZAP[1],ZAP[2],uW);uW.x+=e[12];uW.y+=e[13];uW.z+=e[14];const mm=matice().copy(uM);mm.pest=o.typ||o.pest?1:0;return{m:mm,w:uW}}
+ uM.makeBasis(uX,uY,uZ);const e=uM.elements;for(const i of[0,1,2,4,5,6,8,9,10])e[i]*=s;const b=(x,y,w,t)=>t.set(e[0]*x+e[4]*y+e[8]*w,e[1]*x+e[5]*y+e[9]*w,e[2]*x+e[6]*y+e[10]*w);b(STR[0]*z,STR[1],STR[2],uW);e[12]=uG.x-uW.x;e[13]=uG.y-uW.y;e[14]=uG.z-uW.z;b(ZAP[0]*z,ZAP[1],ZAP[2],uW);uW.x+=e[12];uW.y+=e[13];uW.z+=e[14];// dlaň dosedne na povrch zbraně a prsty dostanou její tvar
+ const D=UCHOPY[o.k]?.[q<0?'P':'L'];if(D){const X=D.o[0]*z;for(let i=0;i<3;i++){e[12+i]+=e[i]*X;uW.setComponent(i,uW.getComponent(i)+e[i]*X)}}const mm=matice().copy(uM);mm.pest=o.typ||o.pest?1:0;mm.uk=D?o.k:null;return{m:mm,w:uW}}
 // celá postava. S díly, R míry, o: x,y,z,a,s, po cílová póza, tv,tl pružina, krok 0–1 váha kroku, k hotová kořenová matice, ruce 'fk' nebo 'zb'
 export function postava(S,R,A,o,dt,put){const s=o.s||1;if(!o.k&&!o.krokHotov)chuze(A,o.x,o.z,o.a,s,dt,R);pruz(A,o.po||{},dt,o.tv,o.tl,o.zakl);const x=A.x,k=o.k||kost(null,o.x,o.y||0,o.z,0,o.a,0,s),v=hypot(A.vx,A.vz),dx=v>.05?A.vx/v:0,dz=v>.05?A.vz/v:1,w=A.w*(o.krok??1),f=A.f*2*PI,S0=cl(.64-.042*v,.35,.64),cf=cos(f),beh=hl(2.4,4.6,v),kul=R.kul||0;
 

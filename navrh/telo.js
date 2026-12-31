@@ -1,6 +1,6 @@
 // Tělo hrobníka: jedna souvislá síť ohýbaná kostrou, povrchy z teloTex (nitě, póry, vlákna) a látka kabátu, pláště a šátku počítaná po bodech.
 // Tvary dílů bere z hrobnik.js, matice kostí dostává od hrdina() v pohyb.js. Lehká síť je do hry, hustá do úvodu.
-import{T,U,LIT}from'./jadro.js';import{vyska}from'./podzemi.js';import{teloTex}from'./malba.js';import{MIRY}from'./kostra.js';import{TELO_D,RUKAVY,portret}from'./hrobnik.js';import{D as DILY}from'./postavy.js';
+import{T,U,LIT}from'./jadro.js';import{vyska}from'./podzemi.js';import{teloTex}from'./malba.js';import{MIRY}from'./kostra.js';import{TELO_D,RUKAVY,portret}from'./hrobnik.js';import{UCHOPY}from'./uchopy.js';import{D as DILY}from'./postavy.js';
 const{sin,cos,PI,abs,min,max,hypot,sqrt,exp,floor,ceil,round}=Math,cl=(x,a,b)=>x<a?a:x>b?b:x,hl=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 const KB={pan:0,trup:1,hlava:2,klob:3,ramP:4,preP:5,rukP:6,ramL:7,preL:8,rukL:9,steL:10,holL:11,botL:12,steP:13,holP:14,botP:15,lamp:16,lopata:17,hav:18,havH:19,havP:20,havL:21,rukQ:22},NB=23;
 // povrchy: 0 vlna, 1 kůže, 2 pleť, 3 plátno, 4 plst, 5 kov, 6 dřevo, 7 vlasy, 8 vosk, 9 hlína
@@ -135,21 +135,28 @@ function sestav(hu,vybava=false){const O=klid(),k=new Sit(hu),R=MIRY.hrob,dil=(n
  for(const[q,s]of[['P',-1],['L',1]]){k.zrc=s;
   // rukáv v jednom kuse od ramene po manžetu, loket se ohýbá přes pět centimetrů
   if(!vybava)dil('rukav',(x,y)=>y>-R.a1*.55?[KB['ram'+q],KB.trup,.5*hl(-.03,.05,y)]:[KB['ram'+q],KB['pre'+q],hl(-R.a1+.075,-R.a1-.075,y)],g=>RUKAVY.ruka(g,R.a1,R.a2,s),(x,y)=>.35*hl(-R.a1-.1,-R.a1-R.a2,y));
-  dil('manz','pre'+q,H.preM,()=>.4);if(!vybava)dil('ramD','ram'+q,H.ramM);{const v0=k._p.length/3,i0=k._i.length;k.zrc=s;dil('ruk','ruk'+q,H.ruk,()=>.16);if(s>0)k.zrcadli(v0,i0);else{k.zrc=1;dil('pest','rukQ',H.ruk,()=>.16)}}
+  dil('manz','pre'+q,H.preM,()=>.4);if(!vybava)dil('ramD','ram'+q,H.ramM);{const v0=k._p.length/3,i0=k._i.length;k.zrc=s;dil('ruk','ruk'+q,H.ruk,()=>.16);if(s>0)k.zrcadli(v0,i0);else{k.zrc=1;k.pesQ=1;dil('pest','rukQ',H.ruk,()=>.16);k.pesQ=0}k['oR'+q]=v0}
   if(vybava)continue;
   dil('noha',(x,y)=>y>-R.s1*.5?[KB['ste'+q],KB.pan,.65*hl(-.06,.05,y)]:[KB['ste'+q],KB['hol'+q],hl(-R.s1+.085,-R.s1-.085,y)],g=>RUKAVY.noha(g,R.s1,R.s2,s),(x,y)=>.75*hl(-.3,-.62,y));
   dil('kol','ste'+q,H.steM,()=>.6);dil('hol',(x,y)=>[KB['hol'+q],KB['bot'+q],.8*hl(-R.s2+.1,-R.s2+.0,y)],H.holM,(x,y)=>.45+.4*hl(-.2,-.45,y));dil('bot','bot'+q,H.bot,()=>.9)}
  dil('hav','hav',H.hav);dil('havH','havH',H.havH);for(const[q,s]of[['P',-1],['L',1]]){k.zrc=s;dil('havK','hav'+q,H.havK)}
  dil('lopata','lopata',DILY.hrob.lopata,(x,y)=>.0);
- k.zastin(O);return k.geo()}
+ k.zastin(O);const g=k.geo();g.userData.ruce={P:k.oRP,L:k.oRL,hu};return g}
 // pravá ruka má dvě podoby: ukazovák u spouště, nebo sevřenou pěst (lopata, volná ruka); druhá se schová
 const pest=(K,m)=>{K[m.pest?KB.rukP:KB.rukQ].makeScale(0,0,0);return m.pest?'rukQ':'rukP'};
+// skenovaný model má rukávy moc hubené, hlavně levý; kosti paží je rozšíří do stran
+const SILA={ramP:1.14,preP:1.1,ramL:1.36,preL:1.2};
+// Prsty podle zbraně: při změně zbraně se v hotové síti přepíše jen tvar rukou (uchopy.js), počet bodů i barvy zůstávají. Hotové tvary se pamatují.
+const TVARY=new Map;function tvarRuky(g,q,uk){const R=g?.userData.ruce;if(!R)return;const A=R.akt||(R.akt={P:null,L:null});uk=UCHOPY[uk]?.[q]?uk:null;if(A[q]===uk)return;A[q]=uk;const kl=R.hu+q+uk;let t=TVARY.get(kl);
+ if(!t){const k=new Sit(R.hu);k.vaz=()=>[0,0,0];k.lt='vlna';k.mt='latka';k.uch=uk?UCHOPY[uk][q]:null;k.zrc=q=='P'?-1:1;TELO_D.ruk(k);if(q=='L')k.zrcadli(0,0);else{k.zrc=1;k.pesQ=1;TELO_D.ruk(k)}t={p:new Float32Array(k._p),n:new Int16Array(k._n.map(x=>x*32767))};TVARY.set(kl,t)}
+ for(const[a,d]of[[g.attributes.position,t.p],[g.attributes.normal,t.n]]){a.array.set(d,R[q]*3);a.addUpdateRange(R[q]*3,d.length);a.needsUpdate=true}}
 // ruce v pohledu z první osoby: stejné rukávy, manžety a dlaně, kreslí se před scénou jako zbraň
-export class Ruce{constructor(sc,hrub){const k=new Sit(hrub?.42:.6),H=TELO_D,R=MIRY.hrob,O=klid();const dil=(b,f,sp)=>{k.vaz=typeof b=='function'?b:()=>[KB[b],KB[b],0];k.spin=sp||null;k.lt='vlna';k.znak=0;k.mt='latka';f(k)};for(const[q,s]of[['P',-1],['L',1]]){dil((x,y)=>[KB['ram'+q],KB['pre'+q],hl(-R.a1+.075,-R.a1-.075,y)],g=>RUKAVY.ruka(g,R.a1,R.a2,s),(x,y)=>.35*hl(-R.a1-.1,-R.a1-R.a2,y));dil('pre'+q,H.preM,()=>.35);dil('ram'+q,H.ramM);const v0=k._p.length/3,i0=k._i.length;k.zrc=s;dil('ruk'+q,H.ruk,()=>.14);if(s>0)k.zrcadli(v0,i0);else{k.zrc=1;dil('rukQ',H.ruk,()=>.14)}}k.zastin(O);
-  this.u={...UN,uK:{value:Array.from({length:NB},()=>new T.Matrix4)},uVy:{value:0},uTi:{value:new T.Vector4}};this.m=new T.Mesh(k.geo(),mt(VS(1).replace(/gl_Position=projectionMatrix\*viewMatrix\*vec4\(p,1\.\);/,'gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);gl_Position.z=gl_Position.z*.03-gl_Position.w*.97;'),FS,this.u));this.m.frustumCulled=false;this.m.renderOrder=8.5;this.m.visible=false;sc.add(this.m)}
- zacni(){this.k={ram:0,pre:0,ruk:0};this.ma=0}
- put(d,m){if(!(d in this.k))return false;let n=d+(this.k[d]++?'L':'P');if(n=='rukP')n=pest(this.u.uK.value,m);this.u.uK.value[KB[n]].copy(m);this.ma=1;return true}
- konec(ti){this.m.visible=!!this.ma;this.u.uTi.value.set(...ti)}}
+export class Ruce{constructor(sc,hrub){const k=new Sit(hrub?.42:.6),H=TELO_D,R=MIRY.hrob,O=klid();const dil=(b,f,sp)=>{k.vaz=typeof b=='function'?b:()=>[KB[b],KB[b],0];k.spin=sp||null;k.lt='vlna';k.znak=0;k.mt='latka';f(k)};for(const[q,s]of[['P',-1],['L',1]]){dil((x,y)=>[KB['ram'+q],KB['pre'+q],hl(-R.a1+.075,-R.a1-.075,y)],g=>RUKAVY.ruka(g,R.a1,R.a2,s),(x,y)=>.35*hl(-R.a1-.1,-R.a1-R.a2,y));dil('pre'+q,H.preM,()=>.35);dil('ram'+q,H.ramM);const v0=k._p.length/3,i0=k._i.length;k.zrc=s;dil('ruk'+q,H.ruk,()=>.14);if(s>0)k.zrcadli(v0,i0);else{k.zrc=1;k.pesQ=1;dil('rukQ',H.ruk,()=>.14);k.pesQ=0}k['oR'+q]=v0}k.zastin(O);const g=k.geo();g.userData.ruce={P:k.oRP,L:k.oRL,hu:k.hu};this.zu={};
+  this.u={...UN,uK:{value:Array.from({length:NB},()=>new T.Matrix4)},uVy:{value:0},uTi:{value:new T.Vector4}};this.m=new T.Mesh(g,mt(VS(1).replace(/gl_Position=projectionMatrix\*viewMatrix\*vec4\(p,1\.\);/,'gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);gl_Position.z=gl_Position.z*.03-gl_Position.w*.97;'),FS,this.u));this.m.frustumCulled=false;this.m.renderOrder=8.5;this.m.visible=false;sc.add(this.m)}
+ // ruka, která se v tomhle snímku nedrží zbraně, se schová
+ zacni(){this.k={ram:0,pre:0,ruk:0};this.ma=0;for(const n of['ramP','preP','rukP','rukQ','ramL','preL','rukL'])this.u.uK.value[KB[n]].makeScale(0,0,0)}
+ put(d,m){if(!(d in this.k))return false;let n=d+(this.k[d]++?'L':'P');if(d=='ruk')this.zu[n[3]]=m.uk;if(n=='rukP')n=pest(this.u.uK.value,m);this.u.uK.value[KB[n]].copy(m);this.ma=1;return true}
+ konec(ti){this.m.visible=!!this.ma;if(this.ma)for(const q of'PL')tvarRuky(this.m.geometry,q,this.zu[q]);this.u.uTi.value.set(...ti)}}
 export class Telo{constructor(sc,hrub){this.sc=sc;UT.uTe.value=teloTex(hrub?256:512);this.O=klid();this.O.forEach((o,i)=>UT.uO.value[i].set(...o));this.hrub=hrub;this.sady={};this.stin=new T.Scene;const s0=mt(VS(1),FS,UN),l0=mt(VS(0),FS,UN,{side:T.FrontSide}),sh=k=>mt(KOST+`void main(){${k?'int a=int(aK.x+.5),b=int(aK.y+.5);vec3 p=mix((uK[a]*vec4(position,1.)).xyz,(uK[b]*vec4(position+uO[a]-uO[b],1.)).xyz,aK.z/255.);':'vec3 p=position;'}p.y+=uVy;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,HL,UN,{colorWrite:false});this.mat=[s0,l0,sh(1),sh(0)];
  if(portret&&typeof window!=='undefined')this.pripraven=import('./kabat.js').then(m=>m.nacti(this.O)).then(({g,albedo,normaly})=>{
   const u={...UN,uBarva:{value:albedo},uNormaly:{value:normaly}};
@@ -167,10 +174,10 @@ export class Telo{constructor(sc,hrub){this.sc=sc;UT.uTe.value=teloTex(hrub?256:
  // ---- snímek ----
  zacni(){this.k={ram:0,pre:0,ruk:0,ste:0,hol:0,bot:0};this.ma=0;for(const i of[KB.lamp,KB.lopata,KB.hav,KB.havH,KB.havP,KB.havL])UT.uK.value[i].makeScale(0,0,0)}
  // pravá ruka chodí první, u nohou levá; vrací pravdu, když díl patří tělu
- put(d,m){let n=d;if(d in this.k){const i=this.k[d]++;n=d+(/^(ram|pre|ruk)$/.test(d)?(i?'L':'P'):(i?'P':'L'))}if(KB[n]===undefined)return/^(cape|cip2?|vlas)$/.test(d);if(n=='rukP')n=pest(UT.uK.value,m);UT.uK.value[KB[n]].copy(m);this.ma=1;return true}
+ put(d,m){let n=d;if(d in this.k){const i=this.k[d]++;n=d+(/^(ram|pre|ruk)$/.test(d)?(i?'L':'P'):(i?'P':'L'))}if(KB[n]===undefined)return/^(cape|cip2?|vlas)$/.test(d);if(d=='ruk')(this.zu||(this.zu={}))[n[3]]=m.uk;if(n=='rukP')n=pest(UT.uK.value,m);const e=UT.uK.value[KB[n]].copy(m).elements,q=this.kabat&&SILA[n];if(q)for(const i of[0,1,2,8,9,10])e[i]*=q;this.ma=1;return true}
  // schová tělo i jeho stín; v první osobě ho nikdo nekreslí a jinak by zůstalo stát na místě
  skryj(){for(const k in this.sady)for(const[m]of this.sady[k].M)m.visible=false;this.zap=0}
- kresli(dt,z,ti,hu,vid=true){this.skryj();if(!this.ma||!vid&&0)return;const S=this.sada(hu),K=UT.uK.value,e=K[KB.pan].elements,s=hypot(e[0],e[1],e[2]);UT.uVy.value=vyska(z);UT.uTi.value.set(...ti);
+ kresli(dt,z,ti,hu,vid=true){this.skryj();if(!this.ma||!vid&&0)return;const S=this.sada(hu);if(this.zu)for(const[m]of S.M)if(m.geometry.userData.ruce)for(const q of'PL')tvarRuky(m.geometry,q,this.zu[q]);const K=UT.uK.value,e=K[KB.pan].elements,s=hypot(e[0],e[1],e[2]);UT.uVy.value=vyska(z);UT.uTi.value.set(...ti);
   const te=this.te||(this.te=[]);te.length=0;const cap=(a,b,r,ox=0,oy=0,ox2=ox,oy2=oy,oz=0)=>{const A=K[KB[a]].elements,B=K[KB[b]].elements;te.push(A[12]+A[0]*ox+A[4]*oy+A[8]*oz,A[13]+A[1]*ox+A[5]*oy+A[9]*oz,A[14]+A[2]*ox+A[6]*oy+A[10]*oz,B[12]+B[0]*ox2+B[4]*oy2+B[8]*oz,B[13]+B[1]*ox2+B[5]*oy2+B[9]*oz,B[14]+B[2]*ox2+B[6]*oy2+B[10]*oz,r*s)};
   for(const q of['L','P']){cap('ste'+q,'hol'+q,.108);cap('hol'+q,'bot'+q,.094)}cap('pan','trup',.13,.045,0,.045,.1);cap('pan','trup',.13,-.045,0,-.045,.1);const no=te.slice();te.length=0;cap('trup','trup',.185,.05,.02,.06,.29,-.012);cap('trup','trup',.185,-.05,.02,-.06,.29,-.012);cap('trup','trup',.115,.0,.36,.0,.42);for(const q of['L','P']){cap('ram'+q,'pre'+q,.112,0,0,0,0);cap('pre'+q,'ruk'+q,.104)}const tr=te.slice();cap('trup','trup',.21,0,.2,0,.36,-.03);
   {const H=UT.uHr.value,A=K[KB.trup].elements,t=(v,x,y,z,r)=>v.set(A[12]+A[0]*x+A[4]*y+A[8]*z,A[13]+A[1]*x+A[5]*y+A[9]*z,A[14]+A[2]*x+A[6]*y+A[10]*z,r*s);t(H[0],-.05,.0,-.01,.215);t(H[1],-.05,.2,-.03,0);t(H[2],.05,.0,-.01,.215);t(H[3],.05,.2,-.03,0);t(H[4],0,.24,-.02,.125);t(H[5],0,.34,-.03,0)}

@@ -1,7 +1,7 @@
 import{stinLebky,des}from'./des.js';
 import{opasek,sukne,holen,zbroj,manzeta,hadry,klobouk,plast}from'./rezba.js';
 // Postavy: modely po dílech. Počátky dílů jsou v kloubech, končetiny míří po ose -Y, dopředu je +Z. Pohyb řeší kostra.js a pohyb.js.
-import{Kus,Dil}from'./jadro.js';import{MIRY}from'./kostra.js';import{D2,POC2}from'./postavy2.js';import{ZBR}from'./zbrojnice.js';import{ZR,zruda}from'./zrudy.js';import{NX,nasadNove}from'./nemrtvi.js';import{POCF,NASF}from'./farnici.js';import{POCK}from'./kult.js';
+import{Kus,Dil}from'./jadro.js';import{MIRY}from'./kostra.js';import{UCHY}from'./pohyb.js';import{UCHOPY}from'./uchopy.js';import{D2,POC2}from'./postavy2.js';import{ZBR}from'./zbrojnice.js';import{ZR,zruda}from'./zrudy.js';import{NX,nasadNove}from'./nemrtvi.js';import{POCF,NASF}from'./farnici.js';import{POCK}from'./kult.js';
 const PI=Math.PI,{sin,cos,abs}=Math,KO='#e6dac0',KS='#c0ac86',CE='#0a090b',RU='#7c1420',RT='#5a1018',ZL='#b08a3c',OC='#a4a8ae',ZE='#3a3b41',DR='#5a3a24';
 let sem=11;const R=()=>(sem=(sem*16807)%2147483647)/2147483647,j=v=>(R()-.5)*v;
 // ---------- stavební prvky ----------
@@ -130,7 +130,7 @@ D.hrob={
   }
  }
  k.q('#322c29',[0,-.46,.049],[.004,.31,.004],0,1);
- for(const y of[-.43,-.77])k.q(ZL,[0,y,.03],[.047,.008,.026],0,.9);k.t(ZE,.03,.004,[0,-.03,-.045],[0,PI/2,0],6.283,.8,0,10)},
+ for(const y of[-.43,-.77])k.q(ZL,[0,y,.03],[.047,.008,.026],0,.9)},
  kadi(k){k.mat('drevo');bok(k,DR,[[-.03,.04],[.03,.03],[.01,.26],[-.08,.28],[-.085,.22]],.04);k.mat('kov');k.c('#44474d',.032,.03,.34,[0,-.14,.02],0,.85,0,10);k.o(ZL,[[.03,0],[.05,.02],[.075,.09],[.07,.17],[.05,.2]],[0,-.29,.02],[PI,0,0],1,.9,0,14);k.t(ZL,.072,.008,[0,-.39,.02],[PI/2,0,0],6.283,.9,0,16);k.b('#ff8a2a',[0,-.47,.02],[.042,.02,.042],0,0,1,3);for(let i=0;i<8;i++){const a=i*.785;k.b('#ff7a1a',[cos(a)*.068,-.37,.02+sin(a)*.068],[.009,.014,.009],0,0,.9,1)}for(let i=0;i<4;i++)k.t('#8a6c3c',.014,.003,[-.05,.0-i*.022,-.03-i*.012],[0,i%2*1.57,0],6.283,.9,0,6);bok(k,'#4a2f1e',[[-.03,-.05],[-.005,-.05],[-.005,-.2],[-.025,-.2]],.05)},
  puska(k){k.mat('drevo');bok(k,'#4a2f1e',[[-.02,.04],[.03,.02],[.012,.32],[-.1,.35],[-.11,.28],[-.05,.1]],.042);k.mat('kost');vl(k,KO,[[.02,-.02],[.04,.0],[.03,.05],[.021,.12],[.019,.5],[.021,.82],[.034,.9],[.03,.94],[.015,.95]],[1,1,1],[0,0,.025],0,10);for(const y of[-.12,-.34,-.6])k.t(ZE,.027,.007,[0,y,.025],[PI/2,0,0],6.283,.8,0,9);k.b(CE,[0,-.95,.025],[.014,.006,.014],0,0,0,2);leb2(k,0,-.36,.062,.2,.5);k.mat('kov').c('#3c3e44',.013,.013,.2,[0,-.12,.085],0,.85,0,8);k.c('#9fd0dc',.012,.012,.004,[0,-.222,.085],0,.3,.5,7);bok(k,'#54575d',[[-.03,.03],[.02,.03],[.03,-.1],[-.024,-.1]],.05,.85)},
  svice(k){k.mat('kov');
@@ -263,5 +263,13 @@ export let P={};
 // kolik kusů dílu smí být naráz na obrazovce, včetně ležících těl
 const POC={hrob:4,kostra:34,strel:24,doktor:14,reznik:10,vdova:12,kat:4,pes:30,lebka:50,mnich:12,plivac:12,mimik:8,zvonik:14,duch:14,jezd:8,kun:8,pavouk:16,varhan:6,hrac:6,rakvar:12},NAS={ste:2,hol:2,bot:2,ram:2,pre:2,ruk:2,cip:9,cip2:9,car:5,clan:4,lal:5,jaz:3,ocas:2,lamp:1},HU={kostra:.85,strel:.85,pes:.85,lebka:.8,hrob:.55};
 import{rubas}from"./rubas.js";
-export function priprav(sc){Object.assign(D,D2);for(const p in ZR)Object.assign(D[p],ZR[p]);const nove=nasadNove();for(const p in D){P[p]={};const n=POC[p]||POCF[p]||POCK[p]||0,ct=/^(pes|kun)$/.test(p)?2:p=='pavouk'?4:1;for(const d in D[p]){const k=new Kus({hu:POC2[p]?.85:p=='hrob'&&ZBR[d]?1.15:HU[p]||.95});D[p][d](k);if(!nove.has(p+'.'+d)){des(k,p,d);zruda(k,p,d);rubas(k,p,d)}NX[p]?.[d]?.(k);P[p][d]=new Dil(sc,k.hotovo(),POC2[p]?POC2[p][d]:Math.ceil(n*(NAS[d]||NASF[d]||1)*(/ste|hol/.test(d)?ct:1)*1.5)+6,{post:1})}}}
+// Pistolová rukojeť s lučíkem a spouští pod zbraněmi, které se drží za krk pažby: dává ruce něco, co jde opravdu obejmout.
+// Leží v ose úchopu pravé ruky (pohyb.js: dno = spodek zbraně, sk sklon), prostředník jde těsně pod lučík, ukazovák do něj.
+export function rukojet(k,{uch,uP}){const[gx,gz]=uch.g[0],a=uch.sk,C=cos(a),S=sin(a),b=(t,w=0,x=0)=>[gx+x,-uP-C*t-S*w,gz+S*t-C*w];
+ k.mat('drevo').h(DR,[b(.07,-.004),b(.042,-.003),b(.012),b(-.014,.001),b(-.04,-.002),b(-.063,-.006)],.0195,.0205,0,0,16,12);
+ for(let i=0;i<5;i++)for(const s of[-1,1])for(const q of[-1,1])k.h('#3a2616',[b(.018-i*.014,-.01*q,s*.0172),b(.006-i*.014,.0,s*.0204),b(-.006-i*.014,.01*q,s*.0172)],.0011,.0011,0,0,4,3);
+ k.mat('kov').c('#6a5a48',.0222,.0212,.008,b(-.067,-.007),[PI-a,0,0],.85,0,14);k.c('#8f8b84',.005,.005,.003,b(-.072,-.007),[PI-a,0,0],1,0,8);
+ k.h('#4a4c52',[b(.058,.02),b(.036,.0235),b(.0295,.036),b(.0285,.055),b(.0305,.074),b(.04,.085),b(.058,.088)],.0036,.0036,.85,0,18,6);
+ k.h('#8d9097',[b(.056,.05),b(.047,.0475),b(.039,.05),b(.0335,.055)],.0042,.0026,.9,0,8,6)}
+export function priprav(sc){Object.assign(D,D2);for(const p in ZR)Object.assign(D[p],ZR[p]);const nove=nasadNove();for(const p in D){P[p]={};const n=POC[p]||POCF[p]||POCK[p]||0,ct=/^(pes|kun)$/.test(p)?2:p=='pavouk'?4:1;for(const d in D[p]){const k=new Kus({hu:POC2[p]?.85:p=='hrob'&&ZBR[d]?1.15:HU[p]||.95});D[p][d](k);if(!nove.has(p+'.'+d)){des(k,p,d);zruda(k,p,d);rubas(k,p,d)}NX[p]?.[d]?.(k);if(p=='hrob'&&d!='revo'&&UCHY[d]?.uch?.sp&&UCHOPY[d])rukojet(k,UCHY[d]);P[p][d]=new Dil(sc,k.hotovo(),POC2[p]?POC2[p][d]:Math.ceil(n*(NAS[d]||NASF[d]||1)*(/ste|hol/.test(d)?ct:1)*1.5)+6,{post:1})}}}
 export const vsechny=f=>{for(const p in P)for(const d in P[p])f(P[p][d])};

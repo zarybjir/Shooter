@@ -149,3 +149,4 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - Podle vyzkoušení: jeden z pohledů jako hlavní, případně mapa a nepřátelé upravení pro něj.
 - 31. 12. 2026: pomalejší tempo a postoj. Důvod: souboj byl hlavně o utíkání. Robot, který jen stojí a střílí, vydržel 150 vteřin vlny v 8 z 12 pokusů, teď v 10 z 11, délka běhu zůstala.
 - 31. 12. 2026: ovladač s novým rozložením a vlastními popisky, protože rozhraní ukazovalo klávesy i při hře na Legionu.
+- 31. 12. 2026: držení zbraně podle fotky (`dokumentace/drzeni_predloha.jpg`): dlouhé zbraně dostaly pistolovou rukojeť s lučíkem, prsty se na každé zbrani zavírají až po dotyk. Důvod: ruka působila zlomeně, prsty byly válečky a procházely zbraní.

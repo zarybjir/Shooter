@@ -1,4 +1,4 @@
-import{odstin}from'./patina.js';
+import{odstin}from'./patina.js';import{klouby,palec,VOLNA}from'./uchopy.js';
 export const portret=new URLSearchParams(globalThis.location?.search).get('model')!=='classic';
 // Hrobník: vlastní model hrdiny podle předlohy v dokumentace/hrobnik_predloha.jpg. Kožený kabát s krátkým pláštěm, bandalír s kolíky a náboji, stříbrný kříž,
 // šedý plnovous, klobouk, lopata na zádech a havran na rameni. Díly přepisují D.hrob, zbraně zůstávají v zbrojnice.js. Počátky jsou v kloubech, končetiny míří po -Y, dopředu je +Z.
@@ -146,22 +146,37 @@ function preM(k){k.lt='kuze';k.mat('latka');
 const lom=(B,t)=>{const n=B.length-1,q=Math.min(n-1,t*n|0),f=t*n-q,g=k=>B[cl(k,0,n)],o=[0,0,0];for(let a=0;a<3;a++){const p0=g(q-1)[a],p1=g(q)[a],p2=g(q+1)[a],p3=g(q+2)[a];o[a]=p1+.5*f*(p2-p0+f*(2*p0-5*p1+4*p2-p3+f*(3*(p1-p2)+p3-p0)))}return o};
 const kozR=(t0)=>{const f=(u,v,p)=>{const t=t0(u,v),kl=G2(t-.36,0,.06,1)+G2(t-.7,0,.05,1),s=abs(sin(u*PI*2));let c=mix3([.40,.30,.205],[.52,.40,.285],.75*kl);c=mix3(c,[.17,.12,.085],.75*hl(.985,1,s)+.4*hl(.45,.85,nah(p[0]*1.7,p[1]*1.6+p[2])*.5+.5)+.3*kl*(.5+.5*sin(t*150))**3);return c};f.bod=1;return f};
 const pletR=(t0)=>{const f=(u,v,p)=>{const t=t0(u,v),kl=G2(t-.36,0,.05,1)+G2(t-.7,0,.045,1);let c=mix3([.585,.475,.385],[.60,.40,.32],.5*kl+.3*hl(.82,1,t));c=mix3(c,[.27,.2,.155],.62*kl*(.5+.5*sin(t*210))**2+.42*hl(.35,.8,nah(p[0]*1.7,p[1]*1.6+p[2])*.5+.5)+.25*hl(-.2,.2,sin(u*6.28)*sin(u*6.28)-.6));return c};f.bod=1;return f};
-const kuzR=(()=>{const f=(u,v,p)=>{const kl=G2(v-.36,0,.045,1)+G2(v-.7,0,.045,1),hr=hl(-.2,.8,-cos(u*2*PI));let c=mix3([.70,.52,.42],[.74,.45,.38],.6*kl+.45*hl(.86,1,v));c=mix3(c,[.36,.24,.19],.55*kl*hr*(.5+.5*sin(v*230))**2+.3*hl(.45,.85,nah(p[0]*1.7,p[1]*1.6+p[2])*.5+.5));return c};f.bod=1;return f})();
-// rk = kam až sahá rukavice (podíl délky prstu)
-function prst(k,B,r0,r1,ru=.4){const G=(t,u,rv,zak,v)=>{const p=lom(B,t),e=lom(B,Math.min(1,t+.02)),z=lom(B,Math.max(0,t-.02)),T=[e[0]-z[0],e[1]-z[1],e[2]-z[2]],l=Math.hypot(...T)||1;T.forEach((x,i)=>T[i]=x/l);// druhá osa je podél násady, prsty se skládají nad sebe
-  const Y=[0,1,0],d=T[1];for(let i=0;i<3;i++)Y[i]-=T[i]*d;const m=Math.hypot(...Y)||1;Y.forEach((x,i)=>Y[i]=x/m);const N=[Y[1]*T[2]-Y[2]*T[1],Y[2]*T[0]-Y[0]*T[2],Y[0]*T[1]-Y[1]*T[0]],a=u*2*PI,kl=G2(t-.36,0,.055,1)+.85*G2(t-.7,0,.05,1),R=(r0+(r1-r0)*t)*(1+.24*kl-.1*G2(t-.53,0,.075,1)-.08*G2(t-.19,0,.09,1))*rv*zak+.0009*kl*sin(t*210)*max(0,-cos(a)+.4)+.00035*sm3(p[0]*3,p[1]*3,p[2]*3),s=sin(a),c=cos(a);return[p[0]+(Y[0]*s*.96+N[0]*c)*R,p[1]+(Y[1]*s*.96+N[1]*c)*R,p[2]+(Y[2]*s*.96+N[2]*c)*R]};
- k.znak=9;k.mat('kuze');k.pl(k.vl?kuzR:PLE,(u,v)=>G(v*.985,u,1,Math.sqrt(Math.max(0,1-hl(.9,1,v)**2*.96)),v),13,22);k.znak=0;k.pl(k.vl?kozR((u,v)=>v*ru):RUK,(u,v)=>G(v*ru*(1-.03*max(0,sin(u*25))),u,1.15+.05*hl(.8,1,v)+.03*sin(v*21),1,v),13,10);const E=G(ru,0,1.17,1,1);return G}
+const kuzR=(()=>{const f=(u,v,p)=>{const kl=G2(v-.36,0,.045,1)+G2(v-.7,0,.045,1),hr=hl(-.2,.8,-cos(u*2*PI));let c=mix3([.63,.53,.46],[.66,.47,.41],.6*kl+.45*hl(.86,1,v));c=mix3(c,[.34,.25,.21],.5*kl*hr*(.5+.5*sin(v*230))**2+.3*hl(.45,.85,nah(p[0]*1.7,p[1]*1.6+p[2])*.5+.5));return c};f.bod=1;return f})();
+// Prst ze tří článků: J = [kořen, klouby, špička] spočítané v uchopy.js. Na hřbetě kostnaté klouby s vráskami, na bříšku polštářky oddělené ohyby,
+// článek se ke středu zužuje, špička je zploštělá s nehtem v lůžku. ru = kam až sahá rukavice (podíl délky), palec má jen dva volné články.
+function prst(k,J,r0,r1,ru,pal=0){const m=J.length-1,B=[J[0]];for(let i=0;i<m;i++){const a=J[i],b=J[i+1];B.push(a.map((x,q)=>x+(b[q]-x)*.5));if(i<m-1){const c=J[i+2];B.push(b.map((x,q)=>x*.86+(a[q]+c[q])*.07))}else B.push(b)}
+ const kl1=(pal?1:1)/m,kl2=2/m,le=Math.hypot(...J[m].map((x,q)=>x-J[m-1][q])),sp=r1*1.05/le/m,
+  // hustší řádky u špičky
+  tv=v=>v<.74?v/.74*(1-sp):1-sp+sp*sin((v-.74)/.26*PI/2),
+  kloub=(t,w)=>G2(t-kl1,0,w,1)+(m>2?.85*G2(t-kl2,0,w*.92,1):0),
+  G=(t,u,rv,vy=0)=>{t=cl(t,0,1);const p=lom(B,t),e=lom(B,min(1,t+.02)),z=lom(B,max(0,t-.02)),T=[e[0]-z[0],e[1]-z[1],e[2]-z[2]],l=Math.hypot(...T)||1;T.forEach((x,i)=>T[i]=x/l);
+   const Y=[0,1,0],d=T[1];for(let i=0;i<3;i++)Y[i]-=T[i]*d;const n=Math.hypot(...Y)||1;Y.forEach((x,i)=>Y[i]=x/n);const N=[Y[1]*T[2]-Y[2]*T[1],Y[2]*T[0]-Y[0]*T[2],Y[0]*T[1]-Y[1]*T[0]],a=u*2*PI,s=sin(a),c=cos(a),hr=max(0,-c),br=max(0,c),bo=abs(s),
+    q=(t*m)%1,pol=t<1-1e-6?sin(PI*q)**.8:0,kl=kloub(t,.05),oh=kloub(t,.022),
+    sk=t>1-sp?Math.sqrt(max(0,1-((t-1+sp)/sp)**2)):1,ko=t<.05?Math.sqrt(max(0,1-(1-t/.05)**2)):1,ks=hl(1-1.0/m,1,t),
+    // hřbet: kloub vystoupí, mezi klouby propadne; bříško: polštářky a zářez v ohybu; bok: kloub širší, špička užší
+    R=(r0+(r1-r0)*t)*rv*sk*ko*(1+hr*(.17*kl-.07*pol-.13*ks)+br*(.12*pol-.13*oh+.05*ks)+bo*(.09*kl-.045*pol-.07*ks))+.0006*kloub(t,.03)*hr**2*sin(t*m*60)*sk+vy;
+   return[p[0]+(Y[0]*s+N[0]*c)*R,p[1]+(Y[1]*s+N[1]*c)*R,p[2]+(Y[2]*s+N[2]*c)*R]};
+ const kuze=(u,v,p)=>{const t=tv(v),c=cos(u*2*PI),hr=max(0,-c),br=max(0,c),kl=kloub(t,.045),oh=kloub(t,.013),ks=hl(1-.8/m,1,t);let b=mix3([.62,.51,.435],[.67,.46,.39],.55*kl*hr+.5*ks*br);b=mix3(b,[.33,.225,.18],.75*oh*br+.6*kloub(t,.032)*hr**2*(.5+.5*sin(t*m*60))**3+.28*hl(.5,.85,nah(p[0]*1.7,p[1]*1.6+p[2])*.5+.5));return b};kuze.bod=1;
+ k.znak=9;k.mat('kuze');k.pl(k.vl?kuze:PLE,(u,v)=>G(tv(v),u,1),16,30);
+ // nehet v lůžku: boky a kořen zanořené pod kůži, bílý okraj vpředu
+ const neh=(u,v)=>v>.86?[.72,.66,.58]:mix3([.70,.52,.45],[.74,.62,.55],G2(v-.08,0,.12,1));const nf=(u,v)=>neh(u,v);nf.bod=1;
+ k.pl(k.vl?nf:'#b9958a',(u,v)=>{const x=(u-.5)*2,t=1-.62/m+(.62/m-sp*.3)*v,w=.118*(1-.18*v);return G(t,.5+x*w,1,(1-x*x)*.0009+(v<.12?-.0008:.0003)-.0011*x*x)},7,8);
+ // prst rukavice s roztřepeným zahnutým lemem
+ k.znak=0;k.pl(k.vl?kozR((u,v)=>v*ru):RUK,(u,v)=>G(v*ru*(1-.02*sin(u*31)*hl(.8,1,v)),u,(1.15+.02*sin(v*19))*(v>.92?1-.12*((v-.92)/.08)**2:1)),16,14)}
 function ruk(k){const v=1.12,P=(x,y,z)=>[x*v,y*v,z*v];
  // dlaň od zápěstí ke kloubům: hřbet míří na -X, polštář palce je nahoře na vnitřní straně
  const ob=(a,z,o=0)=>{const t=(z+.108)/.128,s=sin(a),c=cos(a),hy=tab([[0,.0255],[.2,.0265],[.45,.037],[.8,.0425],[1,.0405]],t)[1]+o,hx=tab([[0,.0185],[.2,.0175],[.5,.0175],[.85,.0135],[1,.0125]],t)[1]+o,pal=.0095*max(0,c)*G2(s-.55,z+.045,.5,.03)+.005*max(0,c)*G2(s+.6,z+.04,.45,.03),sl=.0016*max(0,-c)*max(0,cos(s*7.2))**4*hl(.3,.7,t);return[-.0225+c*hx+pal-sl,-.0405-.002*(1-t)+s*hy,z]};
  k.mat('kuze');k.pl(RUK,(u,v)=>{const q=Math.sqrt(max(0,1-hl(.9,1,v)**2)),p=ob(u*2*PI,-.108+.128*v);return P(-.0225+(p[0]+.0225)*q,-.0405+(p[1]+.0405)*(.3+.7*q),p[2])},26,20);
- for(let i=0;i<4;i++){const y=-.0095-i*.0212,q=[.97,1.04,1,.84][i],l=[.98,1.07,1.03,.86][i],r=.0094*v*(i==3?.88:1);// ukazovák pravé ruky leží podél lučíku
-  const G=prst(k,i==0&&k.zrc<0?[P(-.031,y,-.006),P(-.0415,y+.001,.012),P(-.0425,y-.003,.029),P(-.0405,y-.009,.049),P(-.033,y-.018,.066),P(-.022,y-.025,.078),P(-.01,y-.031,.084)]:[P(-.031,y,-.006),P(-.042,y,.013),P(-.0425,y-.0005,.0285*l),P(-.0335,y-.001,.0445*l),P(-.0145,y-.0015,.0525*l),P(.0055,y-.002,.0505*l),P(.0215,y-.002,.0415*l),P(.0285*q,y-.0015,.03*l)],r,r*.78,i==0?.36:.33);
-  if(!(i==0&&k.zrc<0)){k.znak=9;k.b('#b98f7c',P(.0318*q,y-.0015,.0335*l),[.0014*v,.0056*v*q,.0062*v],[0,.45,0],0,0,4);k.znak=0}k.mat('kuze')}
- // palec: pravý leží přes krk pažby dopředu, levý objímá předpažbí
- prst(k,k.zrc<0?[P(-.012,.012,-.024),P(.006,.014,-.014),P(.0215,.0135,.002),P(.031,.0105,.02),P(.0345,.0065,.038),P(.0335,.003,.054),P(.030,.001,.066)]:[P(-.012,.012,-.022),P(.012,.006,-.02),P(.03,-.004,-.006),P(.0385,-.0155,.014),P(.0375,-.0265,.034),P(.0285,-.0365,.0525),P(.0165,-.0425,.0655)],.0112*v,.0094*v,.5);k.znak=9;k.b('#b98f7c',k.zrc<0?P(.034,.0055,.0635):P(.0205,-.0405,.0715),[.0058*v,.0064*v,.0016*v],[-.35,.45,.5],0,0,4);k.znak=0;k.mat('kuze');
- // klouby rukavice, řemínek a obvaz přes dlaň
- k.mat('kuze');for(let i=0;i<4;i++)k.b(KUS,P(-.0425,-.0095-i*.0212,.0085),[.0048*v,.0072*v,.0082*v],[0,.1,0],0,0,5);
+ // tvar podle zbraně: Telo a Ruce sem dají spočítaný úchop, jinak je ruka volně pokrčená
+ const U=k.uch||VOLNA;for(let i=0;i<4;i++){const r=[.0113,.0117,.0113,.0101][i];prst(k,klouby(i,U.f[i],U.u&&k.zrc<0),r,r*.84,i==0?.44:.4)}
+ prst(k,palec(U.p,k.zrc>0&&!k.pesQ,U.u&&!(k.zrc>0&&!k.pesQ)),.0145,.0112,.58,1);k.mat('kuze');
+ // řemínek a obvaz přes dlaň
+ k.mat('kuze');
  // šikmý obvaz od palce k hraně dlaně, řemínek na zápěstí a holé zápěstí
  k.lt='platno';k.mat('latka');for(const[o,c,d]of[[0,OBV,0],[.0014,'#bba885',.007],[.0024,'#c6b99f',-.009]])k.pl(c,(u,w)=>{const a=-u*2*PI;return P(...ob(a,cl(-.034+d+.03*sin(a)+(w-.5)*(.026-abs(d))+.0012*sin(a*9+w*4),-.1,.012),.0018+o+.0014*sin(w*PI)))},32,4);
  k.lt='vlna';k.mat('kuze');k.pl(KUT,(u,w)=>P(...ob(-u*2*PI,-.084+(w-.5)*.017,.0014+.0018*sin(w*PI))),24,4);k.q(KUS,P(-.0425,-.041,-.084),[.0032,.0125,.0068],0);k.znak=9;k.pl(k.vl?kuzR:PLE,(u,w)=>P(...ob(-u*2*PI,-.09-.04*w,-.0012+.002*w)),20,5);k.znak=0}
