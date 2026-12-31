@@ -102,7 +102,7 @@ export class Ruce{constructor(sc,hrub){const k=new Sit(hrub?.55:.85),H=TELO_D,R=
  zacni(){this.k={ram:0,pre:0,ruk:0};this.ma=0}
  put(d,m){if(!(d in this.k))return false;const n=d+(this.k[d]++?'L':'P');this.u.uK.value[KB[n]].copy(m);this.ma=1;return true}
  konec(ti){this.m.visible=!!this.ma;this.u.uTi.value.set(...ti)}}
-export class Telo{constructor(sc,hrub){this.sc=sc;UT.uTe.value=teloTex(hrub?256:512);this.O=klid();this.O.forEach((o,i)=>UT.uO.value[i].set(...o));this.hrub=hrub;this.sady={};this.stin=new T.Scene;const s0=mt(VS(1),FS,UN),l0=mt(VS(0),FS,UN),sh=k=>mt(KOST+`void main(){${k?'int a=int(aK.x+.5),b=int(aK.y+.5);vec3 p=mix((uK[a]*vec4(position,1.)).xyz,(uK[b]*vec4(position+uO[a]-uO[b],1.)).xyz,aK.z/255.);':'vec3 p=position;'}p.y+=uVy;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,HL,UN,{colorWrite:false});this.mat=[s0,l0,sh(1),sh(0)];
+export class Telo{constructor(sc,hrub){this.sc=sc;UT.uTe.value=teloTex(hrub?256:512);this.O=klid();this.O.forEach((o,i)=>UT.uO.value[i].set(...o));this.hrub=hrub;this.sady={};this.stin=new T.Scene;const s0=mt(VS(1),FS,UN),l0=mt(VS(0),FS,UN,{side:T.FrontSide}),sh=k=>mt(KOST+`void main(){${k?'int a=int(aK.x+.5),b=int(aK.y+.5);vec3 p=mix((uK[a]*vec4(position,1.)).xyz,(uK[b]*vec4(position+uO[a]-uO[b],1.)).xyz,aK.z/255.);':'vec3 p=position;'}p.y+=uVy;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,HL,UN,{colorWrite:false});this.mat=[s0,l0,sh(1),sh(0)];
   const it=hrub?4:6,o=.2;
   // sukně kabátu s rozparkem vpředu, plášť přes ramena, cíp šátku
   this.suk=new Latka(hrub?22:30,hrub?8:10,(u,v)=>{const a=.2+u*5.883,r=.17+.19*v**.85+.012*sin(a*9)*v;return[sin(a)*r*1.02,.055-.86*v,cos(a)*r*.86]},{it,tl:.962,un:.78});
