@@ -1,5 +1,5 @@
 // Trvalý postup mezi běhy: počitadla, objevené věci, skutky, kosti a kaple. Uloženo v localStorage, bez něj hra běží dál, jen si nic nepamatuje.
-const KL='hrobnik.meta1',ZAKL=()=>({kosti:0,celkem:0,st:{},vid:{z:{},e:{},r:{},s:{},n:{},u:{},k:{}},sk:{},pom:{},vyh:{},den:{},vol:{rem:'hrobnik',obt:'bezna',fp:0,rez:'kobka',znam:[],hlas:1},nove:[],sv:{},mat:{},hrob:null,posB:{},v:2});
+const KL='hrobnik.meta1',ZAKL=()=>({kosti:0,celkem:0,st:{},vid:{z:{},e:{},r:{},s:{},n:{},u:{},k:{},ep:{}},sk:{},pom:{},vyh:{},den:{},vol:{rem:'hrobnik',obt:'bezna',fp:0,rez:'kobka',znam:[],hlas:1},nove:[],sv:{},mat:{},hrob:null,posB:{},v:2});
 // starší uložení: výhry se přepočtou na zhasnuté svíce a stránky příběhu
 const prevod=u=>{u.v=2;u.sv=u.sv||{};u.mat=u.mat||{};for(const r in u.vyh){u.sv[r]=Math.min(8,1+Math.max(0,...Object.values(u.vyh[r]).map(x=>x||0)));u.mat[r+0]=1}u.vol.znam=[];if(u.vol.obt=='kruta')u.vol.obt='bezna'};
 export let ul=ZAKL();

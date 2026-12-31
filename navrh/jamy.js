@@ -51,7 +51,9 @@ function zasyp(j){
  const G=C.G,S=C.S,p=j.p.filter(e=>!e.dead),n=p.length,v=plno(j);if(!n)return;
  j.pryc=1;G.jamy=G.jamy.filter(q=>q!=j);
  for(const e of p){e.jam=null;e.sn=0;C.smrt(e,0,{pad:1,hrob:1,past:1})}
- S.rek({id:0},j.x,j.z,'hrob',{prazdny:1});S.ob=[...S.ob];G.pohr=(G.pohr||0)+n;C.U.pohrbeno(n);
+ S.rek({id:0},j.x,j.z,'hrob',{prazdny:1});S.ob=[...S.ob];G.pohr=(G.pohr||0)+n;C.U.pohrbeno(n,j.x,j.z);
+ // kdo šel do země zaživa, nechá po sobě silnější epitaf
+ for(const e of p)if(!e.mala&&!e.vst)C.epi.vezmi(e.k,2);
  C.zar(min(60,8*v));C.vy.vrat(8*v);C.hodM(j.x,j.z,n+(v>3?2:0));
  ruch('hrob');ruch('rakev');if(v>3)ruch('tajna');C.stopni(.05+.01*v);C.otres(.5+.1*v);
  C.kour(j.x,.5,j.z,14,1.3,hlina,6);C.skvrna(j.x,j.z,1.5,'#0c0808');C.svetlo(j.x,1.2,j.z,7,DUCH,.4);
@@ -60,7 +62,7 @@ function zasyp(j){
  // víc pohřbených najednou zvedne zem a srazí okolí, třeba do další jámy
  if(v>2){const r=2.6+.3*v;C.fx({k:'kruh',x:j.x,z:j.z,r0:.8,r1:r,t:.35,m:.35,c:DUCH});C.tlak(j.x,.5,j.z,.7);
   for(const e of[...G.foes])if(!e.dead&&!(e.sn>0)&&D(e,j)<r+e.r)C.zran(e,1.6*v*(1+.15*G.vi),atan2(e.x-j.x,e.z-j.z),13,{past:1})}
- C.ui.vzal(`Buried ${n}`,v>3);
+ if(!p.some(e=>!e.mala&&!e.vst))C.ui.vzal(`Buried ${n}`,v>3);
 }
 // Úder lopatou se u jámy s nepřáteli změní v zasypání, u hrobu v kopnutí. Když je na dosah nepřítel, zůstane úderem.
 function zacni(h){

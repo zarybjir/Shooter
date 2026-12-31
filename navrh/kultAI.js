@@ -16,7 +16,7 @@ novic(e,dt,d,a,c){if(!e.modlil&&e.hp<e.max*.45&&e.st!='utok'&&!e.jam){e.modlil=1
  e.wx=sin(e.a)*14;e.wz=cos(e.a)*14;if(!e.zas&&d<1.75){e.zas=1;if(C.uder(e)=='par')return}if(e.t<=0)odd(e,.8)},
 // Vazač: hodí smyčku, koho chytí, toho táhne k háku
 vazac(e,dt,d,a,c){const G=C.G,h=G.h;
- if(e.st=='tah'){toc(e,a,dt,10);e.vaz=1;if(h.sk>0||h.sek<.1){pretrhni(e);return}const k=min(1,(d-1.5)*.8);if(k>0){h.vx-=sin(a)*96*k*dt;h.vz-=cos(a)*96*k*dt}if(d<2.6){e.vaz=0;nap(e,.42,3.2,true,'hak');return}if(e.t<=0){e.vaz=0;vol(e,1.4)}return}
+ if(e.st=='tah'){toc(e,a,dt,10);e.vaz=1;G.tahT=G.t;if(h.sk>0||h.sek<.1){pretrhni(e);return}const k=min(1,(d-1.5)*.8);if(k>0){h.vx-=sin(a)*96*k*dt;h.vz-=cos(a)*96*k*dt}if(d<2.6){e.vaz=0;nap(e,.42,3.2,true,'hak');return}if(e.t<=0){e.vaz=0;vol(e,1.4)}return}
  if(e.st=='jde'){e.vaz=0;toc(e,c.vi?a:c.sm,dt);okraj(e,!c.vi?c.sm:d<5?a+PI:d>9?c.sm:a+PI/2*e.sm);if(e.t<0&&c.da&&c.vi&&d<10.5){if(d<2.7)nap(e,.42,3.2,true,'hak');else nap(e,.62,11,false,'lano')}return}
  if(e.st=='nap'){if(e.ut=='hak'){toc(e,a,dt,e.t>.13?12:0);if(e.t<=0){e.st='utok';e.t=.16;ruch('sek')}return}
   toc(e,atan2(h.x+h.vx*.12-e.x,h.z+h.vz*.12-e.z),dt,e.t>.24?9:0);if(e.t>0)return;ruch('retez');const dx=h.x-e.x,dz=h.z-e.z,p=dx*sin(e.a)+dz*cos(e.a),q=abs(dx*cos(e.a)-dz*sin(e.a));
