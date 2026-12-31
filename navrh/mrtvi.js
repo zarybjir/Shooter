@@ -11,7 +11,7 @@ function padl(e,o={}){const G=C.G;if(!bezi()||e.mala||e.boss||e.klam)return;if(o
 function pohrbi(c){const G=C.G,S=C.S;c.pryc=1;if(c.q)c.q.t=1e9;G.pohr=(G.pohr||0)+1;C.U.pohrbeno(1,c.x,c.z);if(c.el||c.k!='novic'||!c.sb||R()<.5)C.ep.dej(c.k,c.el);const B=G.boss;if(B&&!B.dead){if(c.sb)C.zran(B,B.max*.025,0,0,{past:1});if(c.lout){for(const q of[B,B.leva])if(q){q.st='lezi';q.t=2.8;q.y=0}C.zran(B,B.max*.03,0,0,{past:1});ruch('nit');C.ui.vzal('A string snaps',true)}}
  // zem kolem hrobu odhodí hordu, ať je po pohřbu kam ustoupit
  for(const e of G.foes)if(!e.dead&&!(e.sn>0)&&e.mala&&e.st!='drz'&&D(e,c)<3.2){const a=atan2(e.x-c.x,e.z-c.z);e.kx+=sin(a)*11;e.kz+=cos(a)*11;if(e.st=='nap'){e.st='odd';e.t=.4}}
- S.rek({id:0},c.x,c.z,'nahrob',{hp:14,ry:(R()-.5)*.5});S.ob=[...S.ob];C.zar(c.el?45:18);C.vy.vrat(20);C.lec(c.el?5:1);C.hodM(c.x,c.z,c.el?5:1);ruch('udus');ruch('rakev');C.stopni(.035);C.otres(.35);C.kour(c.x,.4,c.z,12,1,HL,6);C.skvrna(c.x,c.z,1.2,'#0c0808');C.svetlo(c.x,1.2,c.z,5,ZEL,.3);C.fx({k:'duse',x:c.x,z:c.z,y:.2,t:.8,m:.8,s:c.s});C.G.h.scd=min(C.G.h.scd,.26);}
+ S.rek({id:0},c.x,c.z,'nahrob',{hp:14,ry:(R()-.5)*.5});S.ob=[...S.ob];C.zar(c.el?45:18);C.vy.vrat(20);C.lec(c.el?5:1);C.hodM(c.x,c.z,c.el?5:1);ruch('pohreb',c);C.stopni(.035);C.otres(.35);C.kour(c.x,.4,c.z,12,1,HL,6);C.skvrna(c.x,c.z,1.2,'#0c0808');C.svetlo(c.x,1.2,c.z,5,ZEL,.3);C.fx({k:'duse',x:c.x,z:c.z,y:.2,t:.8,m:.8,s:c.s});C.G.h.scd=min(C.G.h.scd,.26);}
 function lopata(h,uv,ds,sh){let n=0;for(const c of C.G.mrt||[]){if(c.pryc||sh.has(c)||!uv(c,D(c,h)-.9,ds+.3))continue;sh.add(c);pohrbi(c);n++}return n}
 // lopata si vybere mrtvého dřív než hrob
 const nablizku=h=>(C.G.mrt||[]).some(c=>!c.pryc&&D(c,h)<3.2);

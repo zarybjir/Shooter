@@ -26,7 +26,7 @@ vazac(e,dt,d,a,c){const G=C.G,h=G.h;
 svicnik(e,dt,d,a,c){const G=C.G,h=G.h;if(e.st!='omr')for(const f of G.foes)if(f!=e&&KULTISTI.has(f.k)&&f.k!='svicnik'&&!f.dead&&hypot(f.x-e.x,f.z-e.z)<KRYT_R)f.kryt=G.t+.12;
  if(e.st=='jde'){toc(e,c.vi?a:c.sm,dt,6);let cx=0,cz=0,n=0;for(const f of G.foes)if(KULTISTI.has(f.k)&&f!=e&&!(f.sn>0)){cx+=f.x;cz+=f.z;n++}const k=n&&d>4.5?atan2(cx/n-e.x,cz/n-e.z):null;okraj(e,!c.vi?c.sm:d<5.5?a+PI:k!=null?k:a+PI/2*e.sm);
   if(e.t<0&&c.da&&c.vi&&d<14)nap(e,.78,0,false,'svice');return}
- if(e.st=='nap'){toc(e,a,dt,5);if(e.t<=0){for(let i=0;i<4;i++)lah('uhli',h.x+h.vx*.14*i+(i?R()*3.4-1.7:0),h.z+h.vz*.14*i+(i?R()*3.4-1.7:0),.62+i*.16,{x0:e.x,z0:e.z,r:1.25});ruch('vyst');vol(e,3)}return}
+ if(e.st=='nap'){toc(e,a,dt,5);if(e.t<=0){for(let i=0;i<4;i++)lah('uhli',h.x+h.vx*.14*i+(i?R()*3.4-1.7:0),h.z+h.vz*.14*i+(i?R()*3.4-1.7:0),.62+i*.16,{x0:e.x,z0:e.z,r:1.25});ruch('vyst',e);vol(e,3)}return}
  if(e.t<=0)vol(e,.6)},
 // Opat: berla se zvonem, napnuté provázky, ruce ze země. Dvakrát zazvoní na noviče a dokud žijí, nejde zranit.
 opat(e,dt,d,a,c){const G=C.G,h=G.h,o=mist(),p=e.hp/e.max,f2=p<.5;
