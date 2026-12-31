@@ -38,6 +38,7 @@
 - `jadro.js` materiály, stíny, světelná mapa a hromadné kreslení, `post.js` zastínění koutů, záře a filmové ladění barev, `obraz.js` kreslení snímku a kamera shora, `oci.js` pohled z první osoby, `ikony.js` obrázky zbraní a značky, `vstup.js` ovládání, `zvuk.js` hudba a ruchy.
 - `nastroje/bot.js` zkušební hráč. `const b=BOT(A,{re:.4,lid:1})`, pak `A.krok(1/90,b.krok())`, obrazovky a cestu kobkou řeší sám. Režim určuje `A.novy({rez:'kobka'|'vlny',rem,obt})`, `A.G.zkus=1` vypne zápis postupu. Volby jsou popsané v záhlaví souboru. `A.sim=true` vypne částice.
 - `nastroje/modely.html` prohlížeč modelů. Server spusť z kořene repozitáře, pak v konzoli `arch(['z:revo','n:kat','h:brok','o:truhla'],{w:400,h:400,sl:4})`. Vrací i počty trojúhelníků. S `m:2.3` mají všichni stejné měřítko, `sil:1` ukáže jen obrysy.
+- Zvuk: `zvuk.js` přehrávání, sběrnice a rozhraní pro hru (`zvuk.misto`, `zvuk.zahraj`, `zvuk.hlasitost`, `ruch(k,{x,z})`), `hudbaSkladby.js` noty, místa a skladatel s obměnami, `hudbaNastroje.js` nástroje, zvony, prostředí a dozvuky, `hudbaRuchy.js` recepty ruchů, `hudbaPece.js` jejich výpočet ve vedlejším vlákně po startu. `node nastroje/zvuk.cjs <port> <složka> [scénáře]` změří hlasitost a uloží WAV.
 
 # Pravidla
 - Zadání je v SPEC.md, při změně rozhodnutí ho uprav.
@@ -108,6 +109,7 @@
 - Počty dílů: zbraň do 7 tisíc trojúhelníků, těžší nepřítel do 20, horda do 7, mince a bodce do 350 (jsou jich desítky naráz).
 - Každý nepřítel má mít obrys, který jiný nemá, poznávací barvu a vlastní úkol pro hráče. Nového porovnej s ostatními v obrysech z výšky (`shora:.8`), malá hlava a dlouhé končetiny, žádné svítící tečky místo očí.
 - Dvojník přízraku (`e.klam`) je skutečný nepřítel v `G.foes` bez odměny a předzvěsti. Plazivec pověšený na hrdinovi má stav `drz`, zpomalení počítá `G.drz`. Očkovaný nepřítel má `e.zur`.
+- Zvuk se nedá poslechnout, proto po každé změně změř: hudba v klidu kolem −20 LUFS, v boji −15, boss −13, špičky pod −1 dB. Nový ruch patří do `RUCHY` (hlasitost `L`, přednost `p`), předzvěst útoku musí mít `pred:1`, jinak ji palba překryje. Nová melodie má mít na těžkých dobách tóny akordu.
 - Názvy tříd v HTML: `.v` je celoobrazovková vrstva, `.o` obrys písma, nepoužívat pro nic jiného.
 - Vzdálenost, na kterou nepřítel zasáhne, musí být větší než odstup od kamery v první osobě (nepratele.js, `C.fp`), jinak horda neškodí.
 - Po změně souboje přeměř botem `re` 0,5 s s `lid:1` shora i s `fp:1`, `neuhyba` a všechny čtyři styly, a taky hrdinu, který jen stojí.
