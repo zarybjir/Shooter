@@ -57,7 +57,7 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - Stejná zbraň se spojí do vyšší úrovně, jiná vymění nejslabší, roztavená nechá jen duši.
 
 ## Růst v běhu
-- Strom povolání roste z hrobu: 65 uzlů, tři větve po 18, dva rouby a devět uzlů v kořenech. Ve čtrnácti dvojicích jde vzít jen jeden uzel a klíčových uzlů je šest, vzít jde jeden. Celý strom stojí kolem 70 bodů, za běh jich hráč dostane zhruba 10 až 18. Bod za každou úroveň, další z odměn.
+- Strom povolání roste z hrobu: 65 uzlů, tři větve po 18, dva rouby a devět uzlů v kořenech. V patnácti dvojicích jde vzít jen jeden uzel a klíčových uzlů je šest, vzít jde jeden. Celý strom stojí kolem 70 bodů, za běh jich hráč dostane zhruba 10 až 18. Bod za každou úroveň, další z odměn.
 - Dvě kouzla zároveň (E a R), z libovolných větví.
 - 17 vlastností, posily ve čtyřech vzácnostech. Zelené krystaly jsou zkušenosti, mince platí u kramáře.
 - Brašna unese šest druhů duší do stupně 4, další druh vytlačí nejslabší. Dvojice a trojice duší tvoří 42 spojení.
