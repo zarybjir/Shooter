@@ -1,0 +1,89 @@
+# Vydání aplikace pro SteamOS a Windows. Nová verze = zvýšit "version" v aplikace/package.json a nahrát do main.
+# Verze, která už vydaná je, se znovu nevydává. Samotnou hru (navrh/) si aplikace stahuje z main bez vydání.
+name: Vydání aplikace
+on:
+  push:
+    branches: [main]
+    paths: ["aplikace/**", ".github/workflows/vydani.yml"]
+  workflow_dispatch:
+concurrency:
+  group: vydani
+permissions:
+  contents: read
+
+jobs:
+  sestaveni:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      verze: ${{ steps.verze.outputs.verze }}
+      nova: ${{ steps.verze.outputs.nova }}
+    defaults:
+      run:
+        working-directory: aplikace
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Je to nová verze?
+        id: verze
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(node -p "require('./package.json').version")
+          echo "verze=$V" >> "$GITHUB_OUTPUT"
+          VYDANE=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '.[].tag_name')
+          if grep -qxF "v$V" <<< "$VYDANE"; then echo "nova=false" >> "$GITHUB_OUTPUT"; echo "::notice::Verze $V už vydaná je, jen se zkouší sestavení."; else echo "nova=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Závislosti
+        run: npm ci --no-audit --no-fund
+      - name: Zkouška aktualizací
+        run: npm run zkouska
+      - name: Sestavení
+        run: npm run sestav
+      - name: Obsah a spuštění
+        run: bash zkouska-sestaveni.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aplikace
+          path: |
+            aplikace/dist/Gravedigger.AppImage
+            aplikace/dist/Gravedigger-Windows.zip
+            aplikace/dist/SHA256SUMS.txt
+          if-no-files-found: error
+
+  # Zapisovat smí jen tahle úloha, která nespouští žádný kód z projektu.
+  vydani:
+    if: github.ref == 'refs/heads/main' && needs.sestaveni.outputs.nova == 'true'
+    needs: sestaveni
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: aplikace
+          path: aplikace
+      - name: Vydání
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERZE: ${{ needs.sestaveni.outputs.verze }}
+        run: |
+          cat > popis.md <<'POPIS'
+          Aplikace pro SteamOS a Windows. Hru má v sobě, takže se spustí i bez internetu. Novější verze hry si stahuje sama.
+
+          **SteamOS (Legion Go S, Steam Deck) a jiný 64bitový Linux**
+          1. V režimu plochy stáhnout `Gravedigger.AppImage`.
+          2. Ve vlastnostech souboru povolit spouštění a soubor otevřít.
+          3. Do knihovny: Steam > Hry > Přidat hru mimo službu Steam > Gravedigger.
+
+          **Windows**
+          1. Stáhnout a rozbalit `Gravedigger-Windows.zip`.
+          2. Spustit `Gravedigger.exe`. Aplikace není podepsaná, Windows proto může zobrazit varování.
+
+          Kontrolní součty jsou v `SHA256SUMS.txt`.
+          POPIS
+          (cd aplikace && sha256sum -c SHA256SUMS.txt)
+          gh release create "v$VERZE" aplikace/Gravedigger.AppImage aplikace/Gravedigger-Windows.zip aplikace/SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Gravedigger $VERZE" --notes-file popis.md
