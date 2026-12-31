@@ -140,6 +140,44 @@ void main(){vec2 p=u;float e=1./uR;vec4 v=texture2D(uV,p);float h=v.x,sk=30./(.3
  c=mix(c,vec3(.34,.25,.15)*(.8+.4*f),v.w*.85);
  if(uN<.5)gl_FragColor=vec4(sqrt(clamp(c,0.,1.)),clamp(h,0.,1.));else{s/=sqrt(1.+dot(s,s));gl_FragColor=vec4(s*.5+.5,ro,ao);}}`;
 export function hlinaTex(vel=512){const t=new T.WebGLArrayRenderTarget(vel,vel,2,{depthBuffer:false}),v=cil(vel,true,{type:T.HalfFloatType});nast(t.texture,true,16);kresli(HLINA_V,v,0,{uZ:41});for(const k of[0,1])kresli(HLINA_B,t,k,{uZ:42,uV:v.texture,uR:vel,uN:k});mat(HLINA_B).uniforms.uV.value=null;v.dispose();return t.texture}
+// Povrchy hrobníka: čtverec asi 20 cm, na 512 bodech jsou vidět jednotlivé nitě, póry a vlákna. Počítá se jednou při startu stejným postupem jako hlína.
+// 0 vlna, 1 kůže, 2 pleť, 3 plátno, 4 plst, 5 kov, 6 dřevo
+const TELO_V=S+`
+// nit: profil přes šířku a zákrut podél délky
+vec2 nit(float w,float l,float zk,float id){float d=abs(w-.5)*2.,r=sqrt(max(0.,1.-d*d));return vec2(r,sin((l*zk+w*1.6+id*7.)*6.2832)*.5+.5);}
+float vlas(vec2 p,float P,float s){float m=0.;for(int i=0;i<3;i++){vec2 q=i==0?p:i==1?p.yx+.37:vec2(p.x+p.y,p.y-p.x+.2);float w=(vn(q*P*.12+float(i)*5.+s,P*.12)-.5)*.5;float d=abs(vn(vec2(q.x*P*.16+w*3.,q.y*P+w*22.)+float(i)*17.,P*8.)-.5);m=max(m,smoothstep(.05,.0,d)*smoothstep(.45,.75,vn(q*P*.3+float(i)*3.+s,P*4.)));}return m;}
+void main(){vec2 p=u;int t=int(uT+.5);float h=.5,id=.5,A=0.,B=0.,f=fb(p*48.,48.),g=fb(p*7.,7.);
+ if(t==0){// vlna: kepr 2/2, vytahané chlupy, žmolky
+  float P=52.;vec2 w=(vec2(vn(p*13.,13.),vn(p*13.+4.,13.))-.5)*.35,q=p*P+w,i=mod(floor(q),P),e=fract(q);float k=mod(i.x+i.y,4.);bool os=k<2.;vec2 n=os?nit(e.x,q.y,1.5,h1(vec2(i.x,3.))):nit(e.y,q.x,1.5,h1(vec2(7.,i.y)));
+  float ob=os?sin((e.y+k)*1.5708):sin((e.x+k-2.)*1.5708);id=os?h1(vec2(i.x,1.)):h1(vec2(2.,i.y));h=.18+n.x*(.34+.2*abs(ob))+n.y*.1*n.x+f*.1;A=vlas(p,40.,1.);h+=A*.22;float zm=smoothstep(.62,.8,fb3(p*17.,17.))*smoothstep(.3,.6,vn(p*90.,90.));h+=zm*.16;B=zm;}
+ else if(t==1){// kůže: zrno, póry, hluboké záhyby
+  vec2 w=(vec2(fb3(p*9.,9.),fb3(p*9.+5.,9.))-.5)*.16;vec4 a=vo((p+w)*62.,62.,1.),b=vo((p+w*.6)*23.,23.,1.),c=vo((p+w*1.6)*vec2(5.,5.),5.,1.);h=.62+.16*smoothstep(0.,.22,a.x)+.05*f;h-=smoothstep(.07,.0,b.x)*.12;float po=smoothstep(.13,.05,length(a.zw))*step(.55,a.y);h-=po*.1;float z=smoothstep(.055,.0,c.x)*smoothstep(.35,.6,vn(p*6.+2.,6.));h-=z*.42;id=b.y;A=z;B=smoothstep(.5,.72,fb(p*6.+3.,6.)+.12*(h-.6));}
+ else if(t==2){// pleť: jemná síť rýh, póry
+  vec2 w=(vec2(vn(p*16.,16.),vn(p*16.+5.,16.))-.5)*.12;vec4 a=vo((p+w)*vec2(70.),70.,1.),b=vo((p+w)*31.,31.,1.);h=.6+.1*smoothstep(0.,.16,a.x)-.05*smoothstep(.05,.0,b.x)+.05*f;float po=smoothstep(.2,.06,length(b.zw))*step(.35,b.y);h-=po*.16;A=po;id=g;B=smoothstep(.54,.7,fb(p*4.+7.,4.));}
+ else if(t==3){// plátno: řídká vazba, nestejně silné nitě, díry
+  float P=44.;vec2 w=(vec2(vn(p*11.,11.),vn(p*11.+4.,11.))-.5)*.55,q=p*P+w,i=mod(floor(q),P),e=fract(q);float sx=.72+.5*h1(vec2(i.x,9.)),sy=.72+.5*h1(vec2(4.,i.y));vec2 a=nit((e.x-.5)/sx+.5,q.y,2.2,h1(vec2(i.x,3.))),b=nit((e.y-.5)/sy+.5,q.x,2.2,h1(vec2(7.,i.y)));float k=mod(i.x+i.y,2.)<1.?1.:-1.,na=sin(e.y*3.1416)*k,nb=-sin(e.x*3.1416)*k;float ha=a.x*(.5+.24*na)+a.y*.06*a.x,hb=b.x*(.5+.24*nb)+b.y*.06*b.x;h=max(ha,hb)*.8+f*.06;id=ha>hb?h1(vec2(i.x,1.)):h1(vec2(2.,i.y));A=vlas(p,34.,2.);h+=A*.2;B=smoothstep(.12,.02,max(ha,hb));}
+ else if(t==4){// plst: slehlé chlupy všemi směry
+  float s=0.;for(int i=0;i<5;i++){vec2 q=i==0?p:i==1?p.yx:i==2?vec2(p.x+p.y,p.y-p.x):i==3?vec2(p.x-p.y,p.x+p.y):vec2(p.x*2.+p.y,p.y*2.-p.x);float wv=vn(q*9.+float(i)*4.,99.);s=max(s,(1.-abs(vn(vec2(q.x*14.+wv*2.,q.y*120.+wv*26.)+float(i)*31.,999.)*2.-1.))*(.6+.4*vn(q*20.+float(i),99.)));}h=.25+.45*s*s+.2*f+.12*g;A=vlas(p,46.,3.);h+=A*.14;id=g;B=smoothstep(.55,.75,fb(p*5.+1.,5.));}
+ else if(t==5){// kov: údery, škrábance, rez
+  vec4 a=vo(p*17.,17.,1.);h=.66+.06*smoothstep(0.,.5,a.x)+.02*f;float sk=0.;for(int i=0;i<4;i++){vec2 q=i==0?p:i==1?p.yx:i==2?vec2(p.x+p.y,p.y-p.x):vec2(p.x*2.-p.y,p.y*2.+p.x);sk=max(sk,smoothstep(.02,.004,abs(vn(vec2(q.x*3.,q.y*70.)+float(i)*13.,999.)-.5))*smoothstep(.55,.7,vn(q*7.+float(i)*5.,99.)));}h-=sk*.1;float rz=smoothstep(.47,.66,fb(p*8.+2.,8.)+.1*(f-.5));h+=rz*(.12*f+.1*vn(p*150.,150.)-.06);A=rz;B=sk;id=a.y;}
+ else{// dřevo: léta, praskliny, ohmatání
+  float y=p.y*20.,w=fb3(vec2(p.x*3.,p.y*9.),9.);float l=fb(vec2(p.x*4.,p.y*140.+w*9.),999.);h=.45+.35*l+.08*f;float pr_=smoothstep(.62,.72,fb(vec2(p.x*3.,p.y*90.),999.));h-=pr_*.3;A=pr_;id=l;B=smoothstep(.4,.7,g);}
+ gl_FragColor=vec4(h,id,A,B);}`;
+const TELO_B=S+`uniform float uR,uN;
+void main(){vec2 p=u;int t=int(uT+.5);float e=1./uR;vec4 v=texture2D(uV,p);float h=v.x,sk=t==0?9.:t==1?8.:t==2?4.5:t==3?10.:t==4?6.5:t==5?5.:6.;
+ vec2 s=vec2(texture2D(uV,p-vec2(e,0.)).x-texture2D(uV,p+vec2(e,0.)).x,texture2D(uV,p-vec2(0.,e)).x-texture2D(uV,p+vec2(0.,e)).x)*sk;
+ float o=0.;for(int i=0;i<8;i++){float a=float(i)*.785;vec2 d=vec2(cos(a),sin(a))*e;o+=max(0.,texture2D(uV,p+d*2.).x-h)*1.3+max(0.,texture2D(uV,p+d*6.).x-h)*.8;}
+ float ao=clamp(1.-o*(t==2?.35:.42),.1,1.),id=v.y,A=v.z,B=v.w,f=fb(p*60.,60.),g=fb(p*5.+3.,5.),ro=.9;vec3 c=vec3(.5);
+ // barva je násobek: .5 = beze změny, díl si odstín určuje sám
+ if(t==0){c=vec3(.5)*(.72+.5*id)*(.8+.4*f);c=mix(c,vec3(.72,.7,.66),A*.45);c=mix(c,vec3(.66,.63,.6),B*.35);ro=.95;}
+ else if(t==1){c=vec3(.5)*(.82+.3*id)*(.85+.3*f);c=mix(c,vec3(.86,.78,.68),B*.5*smoothstep(.55,.8,h));c*=1.-A*.55;ro=.62-.18*B+.2*A;}
+ else if(t==2){c=vec3(.52,.5,.49)*(.9+.2*f);c=mix(c,vec3(.62,.42,.38),smoothstep(.45,.7,id)*.35);c=mix(c,vec3(.5,.47,.36),B*.25);c*=1.-A*.28;ro=.58+.12*A;}
+ else if(t==3){c=vec3(.5)*(.75+.45*id)*(.82+.36*f);c=mix(c,vec3(.42,.32,.2),smoothstep(.5,.75,g)*.5);c*=1.-B*.75;c=mix(c,vec3(.75),A*.3);ro=.94;}
+ else if(t==4){c=vec3(.5)*(.7+.6*h)*(.9+.2*id);c=mix(c,vec3(.7,.66,.6),A*.35+B*.16);ro=.96;}
+ else if(t==5){c=vec3(.5)*(.85+.3*id)*(.9+.2*f);c=mix(c,vec3(.8),B*.5);c=mix(c,vec3(.42,.2,.09)*(.6+.8*f),A*.85);ro=.34+.5*A+.08*f-.08*B;}
+ else{c=mix(vec3(.3,.24,.18),vec3(.62,.55,.47),id)*(.85+.3*f);c*=1.-A*.6;ro=.66-.16*B;}
+ if(uN<.5)gl_FragColor=vec4(clamp(c,0.,1.),h);else{s/=sqrt(1.+dot(s,s));gl_FragColor=vec4(s*.5+.5,ro,ao);}}`;
+export function teloTex(vel=512){const t=new T.WebGLArrayRenderTarget(vel,vel,14,{depthBuffer:false}),v=cil(vel,true,{type:T.HalfFloatType});nast(t.texture,true,8);for(let i=0;i<7;i++){kresli(TELO_V,v,0,{uT:i,uZ:60+i});for(const k of[0,1])kresli(TELO_B,t,i*2+k,{uT:i,uZ:70+i,uV:v.texture,uR:vel,uN:k})}mat(TELO_B).uniforms.uV.value=null;v.dispose();return t.texture}
 export const struktura=()=>{const t=cil(512,true);kresli(SUM,t,0,{uZ:3});return t.texture};
 export const obtisky=()=>{const t=cil(2048,false);kresli(OBTISKY,t,0,{uZ:5});return t.texture};
 export const efekty=()=>{const t=cil(1024,false);kresli(EFEKTY,t,0,{uZ:8});return t.texture};

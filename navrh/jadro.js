@@ -92,7 +92,7 @@ const Mv=`attribute vec4 ae;varying float vZnak;attribute vec4 iT;attribute vec4
 const ROZPAD=`float rh(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}float rn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(rh(i),rh(i+vec3(1,0,0)),f.x),mix(rh(i+vec3(0,1,0)),rh(i+vec3(1,1,0)),f.x),f.y),mix(mix(rh(i+vec3(0,0,1)),rh(i+vec3(1,0,1)),f.x),mix(rh(i+vec3(0,1,1)),rh(i+1.),f.x),f.y),f.z);}`;
 const Mf=st=>LIT+(st?'':ROZPAD)+`varying float vZnak;varying vec3 vN,vW,vC,vP,vL,vA;varying vec4 vT;void main(){vec3 n=normalize(vN),v=normalize(cameraPosition-vW);if(!gl_FrontFacing)n=-n;vec3 al=li(vC);${st?'if(vT.a<0.)al*=vT.rgb;':'float rz=9.;if(vT.a<0.){rz=rn(vP*7.)*.62+rn(vP*19.)*.38+vT.a*1.12+.06;if(rz<0.)discard;al*=smoothstep(.0,.3,rz);}'}int m=int(vA.z+.5);
  // jemný povrch z pole detailů: u postav drží na dílu, u staveb na světě
- vec3 ${st?'q=vW,g=abs(n)':'q=vP,g=abs(normalize(vL))'};float me=m==0?.62:m==4?.8:m==3?2.6:m==1?1.5:m==10?2.2:m==5?2.8:m>7?.5:1.7;vec2 u=g.y>g.x&&g.y>g.z?q.xz:g.x>g.z?q.zy:q.xy;vec4 d=texture(uD,vec3(u*me,float(m)));vec2 dn=(d.xy-.5)*(m==0?2.6:m==3?1.1:m==1?1.5:m==2?.8:m==10?1.8:m>7?3.2:1.7);
+ vec3 ${st?'q=vW,g=abs(n)':'q=vP,g=abs(normalize(vL))'};float me=m==0?.62:m==4?.8:m==3?${st?'2.6':'6.2'}:m==1?1.5:m==10?${st?'2.2':'4.5'}:m==5?${st?'2.8':'5.2'}:m>7?.5:1.7;vec2 u=g.y>g.x&&g.y>g.z?q.xz:g.x>g.z?q.zy:q.xy;vec4 d=texture(uD,vec3(u*me,float(m)));vec2 dn=(d.xy-.5)*(m==0?2.6:m==3?1.1:m==1?1.5:m==2?.8:m==10?1.8:m>7?3.2:1.7);
  vec3 tx=normalize(abs(n.y)>.9?cross(n,vec3(0.,0.,1.)):cross(vec3(0.,1.,0.),n)),ty=cross(n,tx);n=normalize(n+tx*dn.x+ty*dn.y);
  al*=.42+1.16*d.z;float met=m==2?.86:0.,ro=clamp((m==2?.42:m==1?.62:m==3?.9:m==5?.64:m==10?.88:m==7?.16:m==4?.72:.78)+(d.w-.5)*.5,.12,1.);
  ${st?'float sp=smoothstep(1.1,.0,vW.y);al*=mix(1.,.55,sp*(.5+d.z*.5));al=mix(al,al*vec3(.62,.8,.5),smoothstep(.55,.8,texture2D(uDet,vW.xz*.09+vW.y*.05).r)*.55);if(m==0||m>7)ro=mix(ro,.38,smoothstep(.5,.75,texture2D(uDet,vW.zx*.06).r)*.7);':''}
@@ -110,6 +110,8 @@ const Mf=st=>LIT+(st?'':ROZPAD)+`varying float vZnak;varying vec3 vN,vW,vC,vP,vL
   sklo=motiv(vec2(.5+vP.x*.49,.5-(vP.y-6.85)*.49),vec2(0.,.5));
  }else if(znak==4){
   al=li(motiv(vec2(.5+vP.x/1.22,(5.79-vP.y)/2.86),vec2(.5)))*1.6;
+${st?'':` }else if(znak==9){// pleť: hladká, jen jemné skvrny, bez rýh kůže
+  n=normalize(mix(normalize(vN),n,.16));al=li(vC)*(.74+.5*rn(vP*31.))*vec3(1.04,.97,.93);ro=.52;`}
  }else if(m==0||m==8){
   vec3 kamen=povrch(u*vec2(.34,-.34),vec2(0.));
   al*=mix(vec3(1.),kamen*kamen*3.1,m==8?.92:.62);
@@ -120,7 +122,7 @@ const Mf=st=>LIT+(st?'':ROZPAD)+`varying float vZnak;varying vec3 vN,vW,vC,vP,vL
   vec4 zr=texture(uHl,vec3(u/1.7*2.,0.)),zn=texture(uHl,vec3(u/1.7*2.,1.));
   al=zr.rgb*zr.rgb*.72*mix(.45,1.,zn.w);n=normalize(vN);n=normalize(n+(tx*(zn.x-.5)+ty*(zn.y-.5))*1.5);ro=1.;
  }else if(m==3){
-  vec3 nit=povrch(u*1.5,vec2(0.,.5));
+  vec3 nit=povrch(u*${st?'1.5':'3.4'},vec2(0.,.5));
   al*=.54+nit.rrr*1.9;al+=li(nit)*.22*smoothstep(.04,.19,vC.r-vC.g);
  }
  if(znak==8){

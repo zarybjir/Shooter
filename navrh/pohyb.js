@@ -1,4 +1,4 @@
-import{pozaKopani,pozaOci,naLzici}from'./kopani.js';import{vyska}from'./podzemi.js';import{FPOZY,FZVL,trojnozka}from'./farnici.js';import{NPOZY}from'./pozy.js';
+import{pozaKopani,pozaOci,naLzici}from'./kopani.js';import{vyska}from'./podzemi.js';import{FPOZY,FZVL,trojnozka}from'./farnici.js';import{NPOZY}from'./pozy.js';import{KPOZY}from'./kult.js';
 // Pohyb: jak se která postava drží, chodí, napřahuje, bije, schytává rány, vylézá z hrobu a padá. Nic zde nemění pravidla.
 // Každý druh má funkci v POZY, která podle stavu e.st vrátí cílovou pózu. K té se kostra dopruží (kostra.js).
 import{kost,matice,T}from'./jadro.js';import{P}from'./postavy.js';import{MIRY,NK,an,pruz,chuze,postava,ik,trhni,padTelo,korenPadu,lezPoza,cl,hl,mix}from'./kostra.js';
@@ -23,9 +23,9 @@ rakvar(e,q,A){const t=A.t;if(e.st=='saje')return{krok:.2,tv:180,st:[.0,.08,.5,-.
  if(q.odd||q.om)return{tv:55,tl:9,krok:.5,st:[.22,-.25,.42,.35],po:{pan:[0,-.12,0],n:[.22],t:[.38+.05*sin(t*5),.15,.05],l:[-.8,-.1,.3,-.5],p:[-.2,0,-.35,-.4],h:[.25]}};
  return{st:[.06,.0,.4,-.04],po:{pan:[0,-.06,0],n:[.1],t:[.12,.12,0],l:[-1.15,-.2,.2,-.85],p:[-.3,-.55,-.42,-1.0,-1.0],h:[-.05,.08*sin(t*.7),0]}}},
 hrac(e,q,A){const t=A.t,r=q.nap?14:6;return{krok:0,po:{pan:[0,-.42,0],n:[.12],t:[.18+.08*sin(t*r*.5),.15*sin(t*r*.35),0],p:[-1.0+.2*sin(t*r),.15*sin(t*r*.6),-.1,-.55],l:[-1.0+.2*sin(t*r+2),.15*sin(t*r*.5+1),.1,-.55],h:[.1+.2*sin(t*r*.5),0,.1*sin(t*r*.3)],np:[0,.08,.2],nl:[0,.08,.2],c:q.nap?.6:.1}}}};
-Object.assign(POZY,NPOZY,FPOZY);
+Object.assign(POZY,NPOZY,FPOZY,KPOZY);
 const omracen=(A,o)=>{const t=A.t;return{...o,krok:.4,tv:45,tl:8,po:{...o.po,pan:[.03*sin(t*4),-.12,0],n:[.12,0,.06*sin(t*4)],t:[.3+.1*sin(t*3.1),.12*sin(t*2.3),.14*sin(t*4)],h:[.35,.35*sin(t*3.3),.35*sin(t*4)],p:[-.05+.1*sin(t*3),0,-.18,-.2],l:[-.05+.1*sin(t*3+1),0,.18,-.2],c:.35,...(o.zb?{z:[-.05,-.05,.22,-.35,.5,0]}:{})}}};
-const LID=new Set(['kostra','strel','doktor','reznik','vdova','kat','mnich','zvonik','rakvar','rybar','plavec','solna','havir','topic','odlitek','potap','zenich','nevesta','mernik']),RK=k=>k=='brez'?'reznik':k=='bvdo'?'vdova':k=='loutk'||k=='loutl'?'ruka':k;
+const LID=new Set(['kostra','strel','doktor','reznik','vdova','kat','mnich','zvonik','rakvar','rybar','plavec','solna','havir','topic','odlitek','potap','zenich','nevesta','mernik','novic','vazac','svicnik','opat']),RK=k=>k=='brez'?'reznik':k=='bvdo'?'vdova':k=='loutk'||k=='loutl'?'ruka':k;
 const q0={};
 // ---------- zvířata a zvláštní tvary ----------
 // čtyřnohý běh: R rozměry, fz fáze nohou [LP, PP, LZ, PZ]
@@ -133,8 +133,8 @@ export function hrdina(C,h,A,o,dt,put){const s=1.18*ZV,G=C.G,w=o.w||C.zb(),id=w.
  if(kp){put('lopata',j.zb);naLzici(C,j.zb,kp);put(id,kost(j.tr,-.03,.36,-.23,.1,PI,.75))}else if(j.zb&&!sk){ZN.copy(j.zb);if(!lop){const p2=ZN.elements,x0=p2[12],y0=p2[13],z0=p2[14];const m=kost(null,x0,y0,z0,A.x[39]+(pr<0?0:0),a+(pr<0&&!D0.j?0:A.x[40]*(pr<0?0:1))+(id=='kosa'?.75:0),A.x[41],s*VEL);ZN.copy(m)}put(id,ZN);j.zb=ZN}
  // lopata v ruce nebo na zádech
  if(kp);else if(lop){const q=A.lo,m=kost(null,h.x+sin(a+q)*.1,y+1.0*s,h.z+cos(a+q)*.1,-1.32,a+q,0,s*1.08);put('lopata',m)}else if(!ml||ml<.5){const m=kost(j.tr,-.02,.3,-.2,.12,PI,.62);put('lopata',m)}
- // šosy kabátu: pět dvoudílných pruhů kolem pasu, každý dohání pohyb těla
- const X=A.sos||(A.sos=Array.from({length:14},()=>[0,0,0,0]));for(let i=0;i<7;i++){const u=(i-3)*.6+PI,sx=sin(u),cz=cos(u),q1=X[i],q2=X[i+7],vz=A.vz,vx=A.vx,kl=(cos(A.f*2*PI+(sx>0?0:PI))*.3*run)*(abs(sx)+.25);const c1=cl(.1+vz*.075*(cz<0?1:.45)-(cz>0?.06:0)+kl*.5,-.35,1.0),c2=cl(.05+vz*.05+kl*.4+.05*sin(t*7+i),-.4,.9),r1=cl(-vx*.06-sx*.08,-.7,.7),r2=cl(-vx*.045,-.6,.6);if(dt>0){const n=Math.ceil(dt*120),d=dt/n;for(let g=0;g<n;g++){q1[2]+=((c1-q1[0])*95-q1[2]*9)*d;q1[0]+=q1[2]*d;q1[3]+=((r1-q1[1])*95-q1[3]*9)*d;q1[1]+=q1[3]*d;q2[2]+=((c2-q2[0]-q1[2]*.05)*60-q2[2]*6)*d;q2[0]+=q2[2]*d;q2[3]+=((r2-q2[1]-q1[3]*.05)*60-q2[3]*6)*d;q2[1]+=q2[3]*d}}const nk=A.x[3];let m=kost(j.pan,sx*.135,.055,cz*.115,0,0,0);m=kost(m,0,0,0,q1[0]-nk*.8,0,q1[1]);m=kost(m,0,0,0,0,u,0);LO.copy(m);if(ml<.6&&!sk||1){put('cip',LO);put('cip2',kost(LO,0,-.345,0,-(cz<0?1:-1)*q2[0]*(abs(cz)>.3?1:.3),0,q2[1]*(cz<0?-1:1)*.8))}}
+ // šosy kabátu: devět dvoudílných pruhů kolem pasu, vpředu zůstává rozparek, každý dohání pohyb těla
+ const X=A.sos||(A.sos=Array.from({length:18},()=>[0,0,0,0]));for(let i=0;i<9;i++){const u=(i-4)*.62+PI,sx=sin(u),cz=cos(u),q1=X[i],q2=X[i+9],vz=A.vz,vx=A.vx,kl=(cos(A.f*2*PI+(sx>0?0:PI))*.3*run)*(abs(sx)+.25);const c1=cl(.1+vz*.075*(cz<0?1:.45)-(cz>0?.06:0)+kl*.5,-.35,1.0),c2=cl(.05+vz*.05+kl*.4+.05*sin(t*7+i),-.4,.9),r1=cl(-vx*.06-sx*.08,-.7,.7),r2=cl(-vx*.045,-.6,.6);if(dt>0){const n=Math.ceil(dt*120),d=dt/n;for(let g=0;g<n;g++){q1[2]+=((c1-q1[0])*95-q1[2]*9)*d;q1[0]+=q1[2]*d;q1[3]+=((r1-q1[1])*95-q1[3]*9)*d;q1[1]+=q1[3]*d;q2[2]+=((c2-q2[0]-q1[2]*.05)*60-q2[2]*6)*d;q2[0]+=q2[2]*d;q2[3]+=((r2-q2[1]-q1[3]*.05)*60-q2[3]*6)*d;q2[1]+=q2[3]*d}}const nk=A.x[3];let m=kost(j.pan,sx*.15,.04,cz*.125,0,0,0);m=kost(m,0,0,0,q1[0]-nk*.8,0,q1[1]);m=kost(m,0,0,0,0,u,0);LO.copy(m);if(ml<.6&&!sk||1){put('cip',LO);put('cip2',kost(LO,0,-.36,0,-(cz<0?1:-1)*q2[0]*(abs(cz)>.3?1:.3),0,q2[1]*(cz<0?-1:1)*.8))}}
  put('lamp',kost(j.pan,.16,.03,.03,A.x[32]*1.2+.15*sin(A.f*2*PI)*run-A.x[3],0,A.x[33]+.06));return j}
 const gB=[0,0,0],gl=(A,g)=>{const x=A.x,m=kost(null,x[36],x[37],x[38],x[39],x[40],x[41]).elements;return[m[12]+m[0]*g[0]+m[4]*g[1]+m[8]*g[2],m[13]+m[1]*g[0]+m[5]*g[1]+m[9]*g[2],m[14]+m[2]*g[0]+m[6]*g[1]+m[10]*g[2]]};
 // ruce v pohledu z první osoby; k = matice kamery (x vlevo, y nahoru, z dopředu), oto = rychlost otáčení
