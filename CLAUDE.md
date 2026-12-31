@@ -23,6 +23,7 @@
 - `talenty.js` data a pravidla stromu povolání, `magie.js` 18 kouzel a jejich kreslení. `zivel.js` plameny a proud ohně, `vystrel.js` ústí zbraní a stopy střel.
 - Efekty: `castice.js` částice počítané na grafice, kniha ohně a kouře, chvění vzduchu. `efekty.js` skladby (výbuch, jiskry, kouř, ústí, popel, runy), kresby na zemi, blesky a stuhy.
 - `jamy.js` hroby, jámy jako past a pohřbívání lopatou (pravidla), `hlina.js` modely hrobů a jam, náhrobky a odletující hroudy.
+- Hrobník: `hrobnik.js` díly a tvary hrdiny (tvář, vousy, ruce, kabát, výstroj, havran), `telo.js` z nich skládá jednu síť na kostech, počítá látku (sukně kabátu, plášť, šátek) a kreslí ji vlastním shaderem. `Telo` je postava shora a v úvodu, `Ruce` první osoba. Předloha je v `dokumentace/hrobnik_predloha.jpg`. Dvojníci (klon, předek) kreslí tytéž díly postaru přes `Kus`.
 - `kopani.js` pózy kopání a zasypávání (tělo i první osoba), časy zásahu jsou v `CASY` a řídí se jimi i pravidla v jamy.js.
 - `zbrojnice.js` modely většiny zbraní, `predmety.js` předměty a objekty (přepisují stejnojmenné ze stavby.js), `zrudy.js` modely a doplňky monster.
 - `nemrtvi.js` modely postav s vlastním obrysem (šermíř `kostra`, lovec `strel`, doktor, kajícník `mnich`, zvoník, přízrak `duch`, vdova, plazivec `drobek`, bezhlavý jezdec, řezník, kat) i jejich míry, `pozy.js` jejich postoje. Na tyto díly se nepoužijí ozdoby z des, zrudy a rubas.
@@ -69,6 +70,9 @@
 - `iT.a` pod nulou u postav znamená rozpad (0 až -1) a `iT.rgb` barvu hrany, u staveb násobek barvy.
 - Zbraň: `w.ur` úroveň základního útoku, `w.u2` sekundárního, `w.zar` nabití (100 = jedno). Stupně jsou v `PR` a `SEK` (zbrane.js), sekundární útok čte svůj stupeň jako `L`. Při změně stupně uprav i `ukazka.js`. Nabíjí se přes `C.zar(n,w)` a `nabijej`, střela sekundárního útoku má `ne:1`, aby nenabíjela sama sebe.
 - Barva zbraně je `ZB[id].c` a jde do `s.bar`. Svítící částice, stuhy a kresby přičítají průhlednost nad 1, podle toho `post.js` pozná efekt a nechá mu odstín.
+- Hrobník: rysy tváře jsou zapsané ve vlastní míře, na skutečnou výšku je převádí `wy` a `SX` (oči v polovině hlavy). Víčka, vrásky i nos jsou posun jedné plochy, nepřidávej na tvář samostatné tvary. Zapisuje průhlednost .35, podle ní mu `post.js` nechá skutečné barvy.
+- Ruka drží zbraň přes `uchop` (kostra.js): nejdřív se posadí ruka na zbraň, paže se dopočítá k zápěstí. Úchop zbraně je `uch` v `DRZ` (pohyb.js). Levá ruka je zrcadlo pravé (`zrcadli`). Mimo boj drží hrdina zbraň napříč tělem (`A.kl`).
+- Hustotu hrdiny určuje `hu`: hra .5 (do 70 tisíc trojúhelníků), úvod .95. Prohlížeč modelů: `telo({hu:.95,uh:.4,d:4,bez:'brok,klob'})`, `bez` skryje díly.
 - Vlastní střely a efekty nesmí být červené ani zlaté, to jsou barvy útoků. V první osobě hlídej jas efektů blízko kamery.
 - Poškození od zařízení a relikvií volat s `{past:1}`, jinak ho sníží pancíř.
 - Překážky hledej přes `S.blizko(x,z)`, ne procházením `S.ob`, jsou jich stovky.
