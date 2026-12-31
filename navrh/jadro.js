@@ -176,7 +176,7 @@ export const mTvar=new T.ShaderMaterial({uniforms:U,vertexShader:Mv,fragmentShad
 // horní patro zdí: tak vysoko žádný stín nesahá, jeho počítání se vynechá
 mVrch=new T.ShaderMaterial({uniforms:U,vertexShader:Mv,fragmentShader:Mf(1).replace('if(vA.y<.01&&znak!=3&&m!=7&&m!=11){','if(false){').replace('float s=stin(vW,normalize(vN));','float s=.85;').replace('lampy(al,met,ro,vW,','lampy(al,met,ro,vW*vec3(1.,.62,1.),'),side:T.DoubleSide}),
 // strop: světlo lamp na něj dosáhne, měsíc ne
-mStrop=new T.ShaderMaterial({uniforms:U,vertexShader:Mv,fragmentShader:Mf(1).replace('if(vA.y<.01&&znak!=3&&m!=7&&m!=11){','if(false){').replace('float s=stin(vW,normalize(vN));','float s=0.;').replace('lampy(al,met,ro,vW,','lampy(al,met,ro,vec3(vW.x,2.3,vW.z),'),side:T.DoubleSide}),
+mStrop=new T.ShaderMaterial({uniforms:U,vertexShader:Mv,fragmentShader:Mf(1).replace('if(vA.y<.01&&znak!=3&&m!=7&&m!=11){','if(false){').replace('float s=stin(vW,normalize(vN));','float s=0.;').replace('vec3 o=okoli(al,met,ro,n,v)+','vec3 o=okoli(al,met,ro,n,v)*2.2+').replace('lampy(al,met,ro,vW,','lampy(al,met,ro,vec3(vW.x,2.3,vW.z),'),side:T.DoubleSide}),
  mHloubka=new T.ShaderMaterial({vertexShader:'void main(){gl_Position=projectionMatrix*viewMatrix*instanceMatrix*vec4(position,1.);}',fragmentShader:'void main(){gl_FragColor=vec4(1.);}',side:T.DoubleSide,colorWrite:false});
 // Hlína: jeden průmět zrnité textury podle sklonu plochy, žádné další výpočty na bod. Barva vrcholu tónuje, ae = vlhkost, kámen, zastínění.
 export const mHlina=new T.ShaderMaterial({uniforms:U,vertexShader:`attribute vec4 ae,iT,color;varying vec3 vN,vW,vC,vP,vL;varying vec4 vA;void main(){vec4 w=modelMatrix*instanceMatrix*vec4(position,1.);vN=mat3(instanceMatrix)*normal;vL=normal;vP=position*length(instanceMatrix[0].xyz);vW=w.xyz;vC=color.rgb;vA=ae;gl_Position=projectionMatrix*viewMatrix*w;}`,
@@ -235,11 +235,11 @@ export const mZeme=new T.ShaderMaterial({uniforms:{...U,uStred:{value:new T.Vect
   if(la>.22){// propast: stěna z vrstev skály mizí v mlze, která zespodu svítí barvou místa; mlha leží v hloubce, proto se proti okraji posouvá
    float hv=abs(s.z-8.)>.5?f.y:abs(dl(t+vec2(0,-2)).x-8.)>.5?f.y+2.:9.;vec2 sm=v.xz/max(.3,v.y);
    float m1=texture2D(uDet,(p-sm*3.)*.045+uCas*vec2(.006,.003)).r,m2=texture2D(uDet,(p-sm*6.)*.075-uCas*vec2(.004,.007)).r,m3=texture2D(uDet,(p-sm*9.)*.16+uCas*.011).a;
-   vec3 dno=li(uDno);float mh=m1*.62+m2*.38;vec3 dn=dno*(.012+.2*smoothstep(.3,.95,mh)+.16*pow(smoothstep(.55,1.,mh),2.)*(.5+m3));
-   if(hv<8.){float y=(hv+nz)*1.15;vec4 z1=texture(uD,vec3(vec2(p.x,y)*vec2(.4,.55),0.)),z2=texture(uD,vec3(vec2(p.x+y*.2,y)*vec2(.16,.9)+.3,1.));float vrs=texture2D(uDet,vec2(p.x*.05,y*.42)).a;
-    vec3 nn=normalize(vec3((z1.x-.5)*2.4+(z2.x-.5)*1.6,.45+(vrs-.5)*.9,1.));vec3 ka=vec3(.15,.145,.14)*(.35+z1.z*1.1)*(.55+vrs*.9);
-    vec3 o=okoli(ka,0.,.9,nn,v)+brdf(ka,0.,.85,nn,v,uKey,li(uKeyC)*uKeyT*.5)+lampy(ka,0.,.8,vW,nn,v,.4)*1.3+ka*scena(vec3(1.),nn,0.,.3)*.5;float de8=clamp((hv-.2)/2.7,0.,1.);
-    dn=mix(o*1.5*pow(1.-de8,1.6)+ka*dno*de8*1.6,dn,smoothstep(.45,1.,de8));}
+   vec3 dno=li(uDno);float mh=m1*.62+m2*.38;vec3 dn=dno*(.008+.075*smoothstep(.3,.95,mh)+.12*pow(smoothstep(.5,1.,mh),3.)*(.4+m3));
+   if(hv<8.){float y=(hv+nz)*1.15;vec2 zu=vec2(p.x*.21,-y*.24);vec3 zd=povrch(zu,vec2(0.));float zl_=dot(zd,vec3(.3,.5,.2)),zp=dot(povrch(zu+vec2(.004,0.),vec2(0.)),vec3(.3,.5,.2)),zq=dot(povrch(zu+vec2(0.,.004),vec2(0.)),vec3(.3,.5,.2));
+    vec3 nn=normalize(vec3((zl_-zp)*2.6,.35+(zl_-zq)*2.6,1.));vec3 ka=zd*zd*.36*(.45+.8*texture2D(uDet,vec2(p.x,y)*.09).r);
+    vec3 o=okoli(ka,0.,.9,nn,v)*1.3+brdf(ka,0.,.85,nn,v,uKey,li(uKeyC)*uKeyT*.5)+lampy(ka,0.,.8,vW,nn,v,.4)*1.3+scena(ka,nn,0.,.35)*.55;float de8=clamp((hv-.2)/2.7,0.,1.);
+    dn=mix(o*1.5*pow(1.-de8,1.9)*smoothstep(-.25,.35,hv+nz)+ka*dno*de8*1.8,dn,smoothstep(.45,1.,de8));}
    gl_FragColor=vec4(dn*(.4+.6*smoothstep(.22,.34,la)),1.);return;}}
  // ---------- kapalina ----------
  // te_ = jak hluboko v kapalině bod je: pod nulou břeh, 1,2 střed; hladina se u břehu jemně vlní
@@ -276,7 +276,7 @@ export const mZeme=new T.ShaderMaterial({uniforms:{...U,uStred:{value:new T.Vect
  }
  for(int i=0;i<4;i++){vec2 q=p-uMed[i].xy;float R=uMed[i].z;if(R<=0.||dot(q,q)>R*R)continue;q*=6./R;float vz=mozaika(q)+.05*(vel_-.5)+.05*(vys-.5),f=max(sirka*0.+fwidth(q.x)*.9,.015),rq=length(q);
   float kr_=smoothstep(5.98,5.9,rq),li_=(1.-smoothstep(0.,f,vz)),op=smoothstep(.12,.42,vys+.25*mk);float lem=(1.-smoothstep(.03,.07+f,vz))*(1.-li_);
-  al=mix(al,al*mix(.78,.62,step(5.45,rq)),kr_);al*=1.-.62*lem*kr_;kov=li_*op*kr_*(uMedT>5.5?0.:1.);if(uMedT>5.5)al*=1.-.5*li_*kr_;else al=mix(al,li(uMedC)*(.55+.7*mk)*(.75+.5*vys),kov*.9);ro=mix(ro,.36,kov*.8);nx*=1.-.4*kov;break;}
+  al=mix(al,al*mix(.78,.62,step(5.45,rq)),kr_);al*=1.-.62*lem*kr_;kov=li_*op*kr_*(uMedT>5.5?0.:1.);if(uMedT>5.5)al*=1.-.5*li_*kr_;else al=mix(al,li(uMedC)*(.8+.7*mk)*(.75+.5*vys),kov*.95);ro=mix(ro,.36,kov*.8);nx*=1.-.4*kov;break;}
  // kaluže: voda stojí v prohlubních tam, kde je místo níž
  float x0=te(p),mok=x0<.5?uMok.x:x0<1.5?uMok.y:x0<2.5?uMok.z:uMok.w,niz=texture2D(uDet,p*.033+.7).r*.7+texture2D(uDet,p*.11+.2).r*.3,hla=(niz-.62+mok*.3)*1.9,vl=mok>.01?smoothstep(-.03,.07,hla-(vys-.28)*.8)*(1.-kov):0.,vlh=mok>.01?smoothstep(-.35,.06,hla-(vys-.28)*.8):0.;
  if(mok<0.){float q=.02,e2=.02;vec2 g1=vec2(texture2D(uDet,p*q+vec2(e2,0.)).r-texture2D(uDet,p*q-vec2(e2,0.)).r,texture2D(uDet,p*q+vec2(0.,e2)).r-texture2D(uDet,p*q-vec2(0.,e2)).r);nx-=g1*1.1;al*=.9+.25*texture2D(uDet,p*q).r;}
@@ -336,10 +336,12 @@ export class Dil{ // jeden druh dílu, libovolně mnoho kusů
 // Neprůsvitnost se u nich sčítá nad jedničku, závěr obrazu podle toho pozná značky útoků a nechá jim barvu.
 export class Plocha{ // jednobarevné efekty: záblesky, stopy, značky. Barvy převádí na světlo, f může tvar rozostřit
  constructor(sc,g,n,o={}){this.n=n;this.i=0;const m=this.mt=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,blending:o.svit?T.AdditiveBlending:T.CustomBlending,blendSrc:T.SrcAlphaFactor,blendDst:T.OneMinusSrcAlphaFactor,blendSrcAlpha:T.OneFactor,blendDstAlpha:T.OneFactor,depthTest:!o.vzdy,uniforms:{uCas:U.uCas},vertexShader:`attribute vec4 iT;varying vec4 vT;varying vec2 vU;varying vec3 vP;varying float vN,vS_;void main(){vS_=fract(instanceMatrix[3].x*.37+instanceMatrix[3].z*.23)*40.;vT=iT;vT.rgb=iT.rgb*iT.rgb*(iT.rgb*.31+.69);vU=uv;vP=position;gl_Position=viewMatrix*modelMatrix*instanceMatrix*vec4(position,1.);vN=length(gl_Position.xyz);gl_Position=projectionMatrix*gl_Position;}`,fragmentShader:`uniform float uCas;varying vec4 vT;varying vec2 vU;varying vec3 vP;varying float vN,vS_;${o.h||''}void main(){${o.f||'gl_FragColor=vT;'}gl_FragColor.rgb*=${(o.jas||1.4).toFixed(2)};gl_FragColor.a*=smoothstep(.3,2.2,vN);}`});
-  this.it=new T.InstancedBufferAttribute(new Float32Array(n*4),4);this.it.setUsage(T.DynamicDrawUsage);g.setAttribute('iT',this.it);this.m=new T.InstancedMesh(g,m,n);this.m.frustumCulled=false;this.m.renderOrder=o.ro||6;this.m.visible=false;sc.add(this.m)}
+  this.it=new T.InstancedBufferAttribute(new Float32Array(n*4),4);this.it.setUsage(T.DynamicDrawUsage);g.setAttribute('iT',this.it);this.m=new T.InstancedMesh(g,m,n);this.m.frustumCulled=false;this.m.renderOrder=o.ro||6;this.m.visible=false;sc.add(this.m);
+  // o.varuj: předzvěsti nepřátel (červená a zlatá) se po všech efektech nakreslí ještě jednou, takže je nepřekryje ani velká palba
+  if(o.varuj){const v=m.clone();v.uniforms.uCas=U.uCas;v.blending=T.CustomBlending;v.vertexShader=m.vertexShader.replace('vU=uv;','vU=uv;float vr=iT.r>.8&&(max(iT.g,iT.b)<.46||iT.g>.55&&iT.g<.82&&iT.b<.32)?1.:0.;vT.a*=.62;').replace(/}$/,'if(vr<.5)gl_Position=vec4(9.,9.,9.,1.);}');const q=this.m2=new T.InstancedMesh(g,v,n);q.instanceMatrix=this.m.instanceMatrix;q.frustumCulled=false;q.renderOrder=7.9;q.visible=false;sc.add(q)}}
  dej(x,y,z,sx,sy,sz,rx,ry,rz,c,a=1){if(this.i>=this.n)return;M.compose(W.set(x,y+vyska(z),z),Q.setFromEuler(E.set(rx,ry,rz,'YXZ')),X.set(sx,sy,sz));this.m.setMatrixAt(this.i,M);K.set(c);this.it.setXYZW(this.i++,K.r,K.g,K.b,a)}
  usek(ax,ay,az,bx,by,bz,r,c,a=1){if(this.i>=this.n)return;ay+=vyska(az);by+=vyska(bz);W.set(bx-ax,by-ay,bz-az);const l=W.length();if(l<.001)return;Q.setFromUnitVectors(B,W.divideScalar(l));M.compose(W.set((ax+bx)/2,(ay+by)/2,(az+bz)/2),Q,X.set(r,l,r));this.m.setMatrixAt(this.i,M);K.set(c);this.it.setXYZW(this.i++,K.r,K.g,K.b,a)}
- konec(){this.m.count=this.i;this.m.visible=this.i>0;if(this.i){this.m.instanceMatrix.needsUpdate=true;this.it.needsUpdate=true}this.i=0}}
+ konec(){this.m.count=this.i;this.m.visible=this.i>0;if(this.m2){this.m2.count=this.i;this.m2.visible=this.i>0}if(this.i){this.m.instanceMatrix.needsUpdate=true;this.it.needsUpdate=true}this.i=0}}
 // zásobník matic pro kosti
 const PO=Array.from({length:16000},()=>new T.Matrix4);let pi=0;export const novySnimek=()=>pi=0,matice=()=>PO[pi++%16000];
 export function kost(r,x,y,z,rx=0,ry=0,rz=0,s=1){const m=PO[pi++%16000];M.compose(W.set(x,y,z),Q.setFromEuler(E.set(rx,ry,rz,'YXZ')),X.set(s,s,s));return r?m.multiplyMatrices(r,M):m.copy(M)}

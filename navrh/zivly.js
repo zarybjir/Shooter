@@ -15,8 +15,8 @@ fragmentShader:`uniform float uCas,uV;uniform sampler2D uDet,uMapa,uSv;uniform v
   vec3 v=normalize(cameraPosition-w),n=normalize(vec3(g.x*.5,1.,g.y*.5));float f=.03+.97*pow(1.-max(dot(n,v),0.),5.);
   vec3 l=texture2D(uSv,(p-uSvR.xy)/uSvR.zw+.5).rgb,od=texture2D(uSv,(p-v.xz*min(6.,2.4/max(.2,v.y))+g*4.-uSvR.xy)/uSvR.zw+.5).rgb,mes=li(uKeyC)*uKeyT;
   float kau=pow(max(0.,1.-abs(a.x-b.y)*6.),4.);
-  vec3 o=vec3(.012,.05,.055)*(li(uAmb)*5.+mes*.28+l*l*1.5)*(.7+1.1*hl)+vec3(.05,.12,.11)*kau*(.12+l*.5)*(1.-hl*.6);
-  o+=mes*pow(max(dot(n,normalize(v+uKey)),0.),160.)*1.8+od*od*(.03+f*1.4)+(li(uAmb)*1.3+mes*.07)*(f+.12*smoothstep(.0,.3,g.x+g.y));
+  vec3 o=vec3(.016,.045,.05)*(li(uAmb)*5.+mes*.28+l*l*1.5)*(.7+1.1*hl)+vec3(.05,.12,.11)*kau*(.12+l*.5)*(1.-hl*.6);
+  vec2 dr=texture2D(uDet,p*.47+uCas*vec2(.035,-.02)).ar-.5;o+=mes*pow(max(dot(normalize(vec3(g.x*.45+dr.x*.75,1.,g.y*.45+dr.y*.75)),normalize(v+uKey)),0.),260.)*1.1*smoothstep(.5,.72,texture2D(uDet,p*.05-uCas*.006).g)+od*od*(.03+f*1.4)+(li(uAmb)*1.3+mes*.06)*(f+.07*smoothstep(-.1,.35,g.x+g.y));
   float pen=smoothstep(.03,.012,abs(hlo-.02))*smoothstep(.42,.62,texture2D(uDet,p*.31+uCas*.012).r);o+=vec3(.16,.2,.19)*pen*(.35+l);
   float al=m*(.3+.42*hl+.12*uV)+pen*.25+f*.4;gl_FragColor=vec4(o,min(.93,al));
   if(uMl.a>0.){float q=1.-exp(-pow(distance(w,cameraPosition)*.032,1.6));gl_FragColor.rgb=mix(gl_FragColor.rgb,uMl.rgb,q);}}`}));
