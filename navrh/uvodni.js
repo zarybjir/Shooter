@@ -34,7 +34,7 @@ void main(){vec3 n=normalize(d);float y=n.y,a=atan(n.x,-n.z);vec3 c=mix(vec3(.03
 // sloup světla nad jámou
 const SLOUP=`uniform float uCas,uS;varying vec3 p,w;varying vec3 nn;float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
 void main(){float a=atan(p.x,p.z),y=p.y;vec3 v=normalize(cameraPosition-w);float f=abs(dot(normalize(nn),v));float s=n(vec2(a*2.6,y*1.1-uCas*.35))*.6+n(vec2(a*6.5+3.,y*2.4-uCas*.7))*.4;float k=pow(f,1.5)*smoothstep(0.,.06,y)*pow(1.-y,2.1)*(.35+1.1*s);gl_FragColor=vec4(vec3(1.,.46,.15)*k*uS,0.);}`;
-export function uvodni(o){const{C,sc,cam,post,sv,X,ef,zare,stn,r,hrub,klid,konec}=o;let q=null,zap=false,mx=0,my=0,px=0,py=0,ses=null,stav='nahore',cuk=9,cukT=0,vel=0,uhel=0,dech=2;const uK=new T.Vector3,cil=new T.Vector3,oko=new T.Vector3,M=new T.Vector3,A1=new T.Vector3,A2=new T.Vector3;
+export function uvodni(o){const{C,sc,cam,post,sv,X,ef,zare,stn,r,hrub,klid,konec}=o;let q=null,zap=false,mx=0,my=0,px=0,py=0,ses=null,stav='nahore',cuk=9,cukT=0,vel=0,uhel=0;const uK=new T.Vector3,cil=new T.Vector3,oko=new T.Vector3,M=new T.Vector3,A1=new T.Vector3,A2=new T.Vector3;
  addEventListener('pointermove',e=>{if(zap&&e.pointerType=='mouse'){mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1}});
  // sestup jde přeskočit klávesou i klepnutím
  const pres=e=>{if(ses&&ses.t>.05){e.preventDefault();e.stopImmediatePropagation();ses.t=9}};addEventListener('keydown',pres,true);addEventListener('pointerdown',pres,true);
@@ -71,7 +71,6 @@ export function uvodni(o){const{C,sc,cam,post,sv,X,ef,zare,stn,r,hrub,klid,konec
   if(R()<dt*(hrub?5:8))ef.p(D.duch,(R()-.5)*2,-.5,(R()-.5)*1,(R()-.5)*.2,.55+R()*.6,(R()-.5)*.2,2.6+R()*1.4,.05,.12,'#ff9a48',.13,0,.1,.5,0,.6);
   if(R()<dt*1.4)ef.p(D.kour,(R()-.5)*2,-.3,(R()-.5)*.9,(R()-.5)*.25,.34+R()*.25,-.05,4.5+R()*2,.35,1.5,'#7a6a62',.06,0,.05,.3,0,0,(R()-.5)*.3);
   if(R()<dt*(hrub?1.1:2.2)){const x=(R()-.5)*18,z=-3.4-R()*9;ef.p(D.kour,x,.35+R()*.3,z,.22,.02,.05,9+R()*4,1.4+R(),3.2+R()*1.6,'#7f93b8',.085,0,0,.4,0,0,(R()-.5)*.1)}
-  if((dech-=dt)<0){dech=3.4+R()*1.2;for(let i=0;i<3;i++)ef.p(D.kour,q.h.x-.04,2.3,q.h.z+.46,-.1+R()*.08,-.12,.42+i*.1,1.1,.04,.22,'#8d9ab0',.09,.02,1.4,.1,i*.07,0,R())}
   for(let i=0;i<q.sn.length;i++){const[a,b,c,g]=q.sn[i],v=.3+g*.35,y=5.4-((c*5.6+t*v)%5.6),x=((a*15+t*(.22+.1*g)+.35*sin(t*.7+i))%15)-7.5,z=2.3-b*11;zare.dej(x,y,z,.018+g*.022,0,14,'#dfe8f6',.75*hl(0,.5,y),1)}
   q.zem.konec();q.kul.konec();q.zvon.konec();konec(dt);const u=post.u;u.uStin.value.set('#04070e');u.uSvt.value.set('#fff1de');u.uSlow.value=u.uKrev.value=u.uNeg.value=u.uChr.value=u.uTma.value=0;u.uCas.value=t;u.uIn.value=.2;u.uB.value=.12;BARVY.forEach((x,i)=>u.uI.value[i].set(x));for(let i=0;i<4;i++)u.uV.value[i].set(0,0,9,0);
   sv.konec(r);stn.kresli(r,sc,0,-3.5,11);post.kresli(sc,cam)}
