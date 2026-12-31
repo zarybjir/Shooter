@@ -33,7 +33,7 @@ opat(e,dt,d,a,c){const G=C.G,h=G.h,o=mist(),p=e.hp/e.max,f2=p<.5;
  if(e.st!='zvoni'&&e.st!='nap'&&p<((e.zv||0)==0?.68:(e.zv||0)==1?.34:-1)){e.zv=(e.zv||0)+1;if(!e.f2&&f2)faze(e);e.st='zvoni';e.t=15;e.vk=0;e.sbor=[];G.pruhy=[];G.lah=[];ruch('zvon');C.otres(.9);C.ui.vzal('Silence the choir',true);
   const n=e.zv==1?4:5;for(let i=0;i<n;i++){const b=i/n*6.283+R()*.5;let l=4.6,x,z;do{x=cl(e.x+sin(b)*l,o.x0+1.4,o.x1-1.4);z=cl(e.z+cos(b)*l,o.z0+1.4,o.z1-1.4);l-=.9}while(l>1&&!volno(x,z));e.sbor.push(nepr(i==0&&e.zv>1?'svicnik':'novic',x,z,.9+i*.1))}}
  if(e.st=='zvoni'){e.nehm=.12;e.wx=e.wz=0;toc(e,a,dt,4);e.vk-=dt;const z=e.sbor.filter(q=>!q.dead).length;if(e.vk<=0&&e.t<14.2){e.vk=2.9;G.vlny.push({x:e.x,z:e.z,r:.8,v:5.6,m:17,h:0,mez:a+(R()-.5)*2.2,ms:.62,zv:1});ruch('zvon');C.otres(.5)}if(!z||e.t<=0){e.nehm=0;ruch('zlomek');C.otres(.8);odd(e,2.2)}return}
- if(e.st=='jde'){toc(e,a,dt,6);jdi(e,!c.vi?c.sm:d>5.6?a:d<3.2?a+PI:a+PI/2*e.sm);if(e.nz)e.sm*=-1;if(e.t<0){e.ak=los(['kosa','struny','ruce'].filter(q=>q!=e.ak&&(q!='kosa'||d<7.5)));e.i=0;e.ak=='kosa'?nap(e,.62,5.4,true,'kosa'):nap(e,.7,0,false,e.ak)}return}
+ if(e.st=='jde'){toc(e,a,dt,6);jdi(e,!c.vi?c.sm:d>5.6?a:d<3.2?a+PI:a+PI/2*e.sm);if(e.nz)e.sm*=-1;if(e.t<0){e.ak=los(['kosa','struny','ruce'].filter(q=>q!=e.ak&&(q!=e.nez||q=='kosa')&&(q!='kosa'||d<7.5)));e.i=0;e.ak=='kosa'?nap(e,.62,5.4,true,'kosa'):nap(e,.7,0,false,e.ak)}return}
  if(e.st=='nap'){if(e.ak=='kosa'){toc(e,a,dt,e.t>.18?9:0);if(d>3.4&&e.t>.18)jdi(e,a,5)}if(e.t>0)return;
   if(e.ak=='kosa'){e.st='utok';e.t=.2;e.zas=0;ruch('kosa');C.otres(.6,e.a)}
   else if(e.ak=='struny')struny(e,f2?8:6);

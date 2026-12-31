@@ -35,7 +35,7 @@ const e_=k=>C.G.epi?.find(q=>q.k==k)?.r||0,sl=()=>mira('rel',C.G.vi)*(1+C.stat('
  omr=(e,t)=>{if(e.dead||e.boss||e.jam||e.k=='lihen'||e.k=='varhanik')return;e.t=max(e.st=='omr'?e.t:0,t);e.st='omr';if(!['lebka','netopyr'].includes(e.k))e.y=0},
  kr=(z,x,y,r,m,c,a=1)=>{if(!C.sim)C.ef.kresba(z,x,y,r,m,c,a)};
 // vezme epitaf; stejný povýší na II a posune mezi nejnovější
-function vezmi(k,r=1){const G=C.G;if(!EPI[k])return;const l=G.epi||(G.epi=[]),i=l.findIndex(q=>q.k==k);if(i>=0){r=min(2,l[i].r+1);l.splice(i,1)}l.push({k,r});const ven=l.length>NEJV?l.shift():null;G.epN=(G.epN||0)+1;const nov=G.zkus?0:videl('ep',k);
+function vezmi(k,r=1){const G=C.G;if(!EPI[k])return;const l=G.epi||(G.epi=[]),nejv=NEJV+(G.epM||0),i=l.findIndex(q=>q.k==k);if(i>=0){r=min(2,l[i].r+1);l.splice(i,1)}l.push({k,r});const ven=l.length>nejv?l.shift():null;G.epN=(G.epN||0)+1;const nov=G.zkus?0:videl('ep',k);
  ruch('napz');C.ui.epi?.(G,k);if(nov)C.ui.oznam?.('ep_'+k,EPI[k][0],EPI[k][r]);C.ui.vzal(`${EPI[k][0]}${r>1?' II':''}${ven?`, ${EPI[ven.k][0]} is gone`:''}`,r>1)}
 const Q={
 uskok(){const G=C.G,h=G.h;h.eBit=new Set;h.eKon=1;if(e_('kostra'))h.eRip=1.4;
@@ -85,5 +85,6 @@ function kresli(sv,X,na,t){const G=C.G,l=znaky();for(const c of G.mrt||[]){const
  for(const s of G.eSit||[])if(na(s.x,s.z,4))for(const[u,v,r]of[[1,1,0],[1,-1,PI/2],[-1,-1,PI],[-1,1,-PI/2]])C.S.ob_?.dej(s.x+u*s.r/2,.02,s.z+v*s.r/2,s.r/2,r,7,'#dfe8f0',min(1,s.t)*.9,.35);
  const h=G.h;for(let i=0;i<(h.eJe||0);i++){const u=i*6.283/h.eJe+(h.eT||0)*2,x=h.x+sin(u)*1.2,z=h.z+cos(u)*1.2;C.ef.st.usek(x-sin(u)*.25,1.3,z-cos(u)*.25,x+sin(u)*.3,1.3,z+cos(u)*.3,.07,'#bfe6ff',.8)}
  if(e_('rakvar')&&!((h.eVi||0)>G.t)&&boj()&&!C.fp){const a=h.a;X.oblouk.dej(h.x+sin(a)*.2,.5,h.z+cos(a)*.2,.95,1,.95,0,a-PI/2,0,'#c8a884',.4)}}
-C.epi={vezmi,kresli,ma:e_,zivy:()=>C.G.epi||[]};
+// rozhraní pro ostatní: dej(druh, silný), ma(druh) = 0, 1 nebo 2, seznam nesených, zahod(druh)
+C.ep={dej:(k,silny)=>vezmi(k,silny?2:1),ma:e_,zahod(k){const G=C.G;G.epi=(G.epi||[]).filter(q=>q.k!=k);C.ui.epi?.(G)},seznam:()=>C.G.epi||[],kresli};
 return Q}

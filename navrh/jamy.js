@@ -1,7 +1,7 @@
 // Kopání má jedno pořadí: označené místo se vykope třemi údery (kořist nebo potíže), zůstane jáma, do ní padají nepřátelé
 // a jeden úder je zasype. Tím vznikne hotový hrob s náhrobkem, který už otevřít nejde. Vlastní hrob z minulého běhu má náhrobek od začátku.
 // Uvězněný nepřítel zůstává v G.foes s e.jam a zamrzlým e.sn, takže na něj nic nemíří a sám neútočí.
-import{sin,cos,atan2,hypot,PI,min,max,R,round,D,uh}from'./pomoc.js';import{ruch}from'./zvuk.js';import{CASY}from'./kopani.js';import{vyska}from'./podzemi.js';import{U}from'./jadro.js';import{kresliJamu,kresliHlinu,krokHlina,hazej}from'./hlina.js';
+import{mira,sin,cos,atan2,hypot,PI,min,max,R,round,D,uh}from'./pomoc.js';import{ruch}from'./zvuk.js';import{CASY}from'./kopani.js';import{vyska}from'./podzemi.js';import{U}from'./jadro.js';import{kresliJamu,kresliHlinu,krokHlina,hazej}from'./hlina.js';
 const MISTO=6,RJ=1.12,DUCH='#a9ecc2';
 // kolik místa nepřítel v jámě zabere
 const vaha=e=>e.mala?1:3,plno=j=>j.p.reduce((s,e)=>s+vaha(e),0);
@@ -53,7 +53,7 @@ function zasyp(j){
  for(const e of p){e.jam=null;e.sn=0;C.smrt(e,0,{pad:1,hrob:1,past:1})}
  S.rek({id:0},j.x,j.z,'hrob',{prazdny:1});S.ob=[...S.ob];G.pohr=(G.pohr||0)+n;C.U.pohrbeno(n,j.x,j.z);
  // kdo šel do země zaživa, nechá po sobě silnější epitaf
- for(const e of p)if(!e.mala&&!e.vst)C.epi.vezmi(e.k,2);
+ for(const e of p)if(!e.mala&&!e.vst)C.ep.dej(e.k,1);
  C.zar(min(60,8*v));C.vy.vrat(8*v);C.hodM(j.x,j.z,n+(v>3?2:0));
  ruch('hrob');ruch('rakev');if(v>3)ruch('tajna');C.stopni(.05+.01*v);C.otres(.5+.1*v);
  C.kour(j.x,.5,j.z,14,1.3,hlina,6);C.skvrna(j.x,j.z,1.5,'#0c0808');C.svetlo(j.x,1.2,j.z,7,DUCH,.4);
@@ -61,7 +61,7 @@ function zasyp(j){
  for(let i=0;i<n;i++)C.fx({k:'duse',x:j.x+sin(i*2.4)*.6,z:j.z+cos(i*2.4)*.8,y:.2,t:.9,m:.9,s:p[i].s});
  // víc pohřbených najednou zvedne zem a srazí okolí, třeba do další jámy
  if(v>2){const r=2.6+.3*v;C.fx({k:'kruh',x:j.x,z:j.z,r0:.8,r1:r,t:.35,m:.35,c:DUCH});C.tlak(j.x,.5,j.z,.7);
-  for(const e of[...G.foes])if(!e.dead&&!(e.sn>0)&&D(e,j)<r+e.r)C.zran(e,1.6*v*(1+.15*G.vi),atan2(e.x-j.x,e.z-j.z),13,{past:1})}
+  for(const e of[...G.foes])if(!e.dead&&!(e.sn>0)&&D(e,j)<r+e.r)C.zran(e,1.6*v*max(1+.15*G.vi,.05*mira('lop',G.vi)),atan2(e.x-j.x,e.z-j.z),13,{past:1})}
  if(!p.some(e=>!e.mala&&!e.vst))C.ui.vzal(`Buried ${n}`,v>3);
 }
 // Úder lopatou se u jámy s nepřáteli změní v zasypání, u hrobu v kopnutí. Když je na dosah nepřítel, zůstane úderem.
