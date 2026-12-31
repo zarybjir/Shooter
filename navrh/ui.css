@@ -209,3 +209,10 @@ button.ak,button.ak :is(b,small,.zn,i,h3){color:var(--i0)!important}button.ak sm
 #b div::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 49.6%,#290901 49.6% 50.4%,transparent 50.4%),repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),#1603028a calc(10% - 1px) 10%)}
 #b b{color:#ffe7c0}
 @media (forced-colors:active){#u h1,.zah h2,#e h2{-webkit-text-fill-color:currentColor}}
+
+/* Nad hlavami obrů ponechat prostor pro korunu, kápi i nápřah. */
+#hud:not(.dot):not(.dot *) #b{top:6px;width:min(42vw,540px)}
+#hud:not(.dot):not(.dot *) #b b{font-size:clamp(18px,3.3vh,26px)}
+#hud:not(.dot):not(.dot *) #b div{height:11px}
+#hud:not(.dot):not(.dot *):has(#b:not([hidden])) #st{top:54px}
+#hud:not(.dot):not(.dot *):has(#b:not([hidden])) #st::before{display:none}
