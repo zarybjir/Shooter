@@ -1,14 +1,14 @@
 {
   "name": "gravedigger",
   "productName": "Gravedigger",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Gravedigger",
   "author": "zarybjir",
   "private": true,
   "main": "main.js",
   "scripts": {
     "start": "electron .",
-    "zkouska": "node zkouska.js",
+    "zkouska": "node zkouska.js && node zkouska-steam.js",
     "sestav": "electron-builder --linux --win --x64"
   },
   "devDependencies": {
@@ -21,6 +21,8 @@
       "main.js",
       "obnova.js",
       "preload.js",
+      "steam.js",
+      "steam/*",
       "nacitani.html",
       "ikona.png"
     ],

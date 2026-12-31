@@ -7,7 +7,7 @@ Rychlá akční střílečka pro krátké, pokaždé jiné běhy. Hráč sestupu
 Prohlížeč s WebGL 2: počítač, Legion Go S, telefon. Three.js 0.180 uložený v `navrh/lib`, vlastní ES moduly bez sestavení. Trvalý postup, kniha a volby v localStorage (`hrobnik.meta1`), hra funguje i bez něj.
 
 ## Vydávání
-- Aplikace ke stažení z GitHub Releases: AppImage pro SteamOS (Legion Go S, Steam Deck) a ZIP pro Windows. Hru má v sobě, jede i bez internetu.
+- Aplikace ke stažení z GitHub Releases: AppImage pro SteamOS (Legion Go S, Steam Deck) a ZIP pro Windows. Hru má v sobě, jede i bez internetu. Při spuštění si doplní obrázky do knihovny Steamu, pokud v ní je.
 - Novou verzi hry si aplikace stahuje sama z větve `main`: při spuštění, po probuzení a každých 15 minut, jen změněné soubory. Převezme ji na úvodní obrazovce, nikdy uprostřed běhu. Verzi, která se nespustí, vrátí zpět.
 - Postup je uložený v aplikaci na daném zařízení, mezi zařízeními se nepřenáší.
 

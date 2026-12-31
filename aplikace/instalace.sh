@@ -111,6 +111,7 @@ chmod +x "$NOVA/gravedigger" "$NOVA/chrome_crashpad_handler" "$NOVA/chrome-sandb
 rm -f "$NOVA/resources/default_app.asar"
 mkdir "$NOVA/resources/app"
 for s in main.js obnova.js preload.js nacitani.html ikona.png package.json; do cp "$TMP/kod/aplikace/$s" "$NOVA/resources/app/"; done
+for s in steam.js steam; do if [ -e "$TMP/kod/aplikace/$s" ]; then cp -r "$TMP/kod/aplikace/$s" "$NOVA/resources/app/"; fi; done
 cp -r "$TMP/kod/navrh" "$NOVA/resources/hra"
 # stará verze zmizí, až když je nová celá
 if [ -e "$CIL" ]; then mv "$CIL" "$TMP/stara"; fi

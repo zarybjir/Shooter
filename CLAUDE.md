@@ -7,7 +7,7 @@
 
 # Soubory
 - `.github/workflows/vydani.yml` vydává aplikaci sám: stačí zvýšit `version` v `aplikace/package.json` a nahrát do `main`. Vydanou verzi znovu nevydá. Hotové balíčky kontroluje `aplikace/zkouska-sestaveni.sh` (obsah a spuštění). Ze sezení v cloudu vydání přímo vytvořit nejde.
-- `aplikace/` program pro Legion (Electron): `main.js` okno, adresa `hra://`, spuštění a návrat z vadné verze, `obnova.js` stahování z `main` po souborech s kontrolou otisků, `preload.js` dává hře `window.aplikace`.
+- `aplikace/` program pro Legion (Electron): `main.js` okno, adresa `hra://`, spuštění a návrat z vadné verze, `obnova.js` stahování z `main` po souborech s kontrolou otisků, `preload.js` dává hře `window.aplikace`, `steam.js` doplní hře obrázky do knihovny Steamu (`steam/`).
 - `navrh/hra.js` pravidla souboje a krok hry, `vlny.js` složení vln, křižovatka, místa zájmu a žeň, `posily.js` vlastnosti, úrovně, odměny a kram (jen pravidla).
 - Kobka: `kobka.js` rozvržení patra (čistá funkce), `sestup.js` průběh místností, mříže, odměny, schodiště, `ukoly.js` úkoly místností a vln, `zmeny.js` ztížení a znamení, `udalosti.js` události, `mapa.js` kreslení mapy.
 - Síně: `sine.js` půdorysy velkých síní (jméno, nápověda, tvar, rozmístění) a jejich výběr podle místa, `mechanismy.js` pravidla a modely velkých mechanismů, `mrtvi.js` ležící mrtví a pohřbívání lopatou. `venku.js` krajina kolem nadzemních místností, pouliční lampy a světlo okny.

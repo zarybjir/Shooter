@@ -1,7 +1,7 @@
 // Okno hry. Hru podává z vlastní adresy hra://, aby postup v localStorage přežil každou aktualizaci.
 const { app, BrowserWindow, ipcMain, net, powerMonitor, protocol, session } = require('electron');
 const path = require('node:path'), fs = require('node:fs/promises');
-const { Obnova } = require('./obnova.js');
+const { Obnova } = require('./obnova.js'), { obrazky } = require('./steam.js');
 const ADRESA = 'hra://gravedigger/', TYPY = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webp': 'image/webp', '.png': 'image/png' };
 if (process.env.GRAVEDIGGER_DATA) app.setPath('userData', process.env.GRAVEDIGGER_DATA); // pro zkoušky
 if (!app.requestSingleInstanceLock()) app.quit();
@@ -60,6 +60,7 @@ app.whenReady().then(async () => {
   okno.webContents.on('will-navigate', (e, u) => { if (!u.startsWith(ADRESA)) e.preventDefault() });
   okno.webContents.on('before-input-event', (e, k) => { if (k.type == 'keyDown' && k.key == 'F11') okno.setFullScreen(!okno.isFullScreen()) });
   await okno.loadFile('nacitani.html');
+  obrazky(path.join(__dirname, 'steam'), path.join(app.getPath('userData'), 'steam.json')).then(n => n && log('obrázky do Steamu:', n), e => log('obrázky do Steamu:', e.message));
   // stahování smí start zdržet nejvýš 20 s, potom doběhne na pozadí
   const v = await Promise.race([hledej(p => ve(`t.textContent='Downloading update';p.style.width='${p * 100 | 0}%'`)), cekej(20000)]);
   if (v) { ceka = null; await ob.prepni(v) }
