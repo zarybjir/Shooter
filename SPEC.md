@@ -126,10 +126,10 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - Ověřeno botem: obtížnost zůstává přibližně jako dřív, 126 až 148 zabití za minutu proti 122 až 150 (výhry 4 ze 6 shora, 2 ze 3 z první osoby, 4 z 8 se svícemi 4 a 10, vzorek je malý). Proti davu dá sekundární útok obvykle 0,3 až 0,9 síly základního, nejvýš 1,65 (dvojník na stupni V), snímek trvá stejně dlouho.
 - 31. 12. 2026: příběh o pohřbené Smrti místo příběhu o 412 zvoncích bez provázku. Důvod: podle uživatele byl kostrbatý a příliš detailní, má jít snadno vyprávět, být nadpřirozený a záležet na něm má osud lidstva.
 - 31. 12. 2026: Smrt pohřbil prastarý kult a hlídá ji. Tři nepřátelé (Novice, Binder, Candle bearer) hlavně ve třetím patře, boss Elder na poli před Smrtí, Shromáždění je součást kultu. Důvod: přání uživatele, konec má mít vlastního protivníka.
+- 31. 12. 2026: hrobník podle vlastní předlohy (`dokumentace/hrobnik_predloha.jpg`): čtyřicátník s prošedivělým plnovousem, kožený kabát s krátkým pláštěm, bandalír s kolíky a náboji, stříbrný kříž, lopata na zádech listem nahoru, havran na levém rameni. Tvář, ruce a držení zbraně jsou změřené podle realistických předloh. Důvod: předchozí tvář působila jako panenka a ruce nedržely zbraň.
+- 31. 12. 2026: mimo boj drží hrdina zbraň napříč tělem, v souboji ji má zapřenou v rameni. Havran při úskoku vzlétne a zase dosedne.
+- 31. 12. 2026: boss ve vlnách, který hrdinu ztratí na víc než 23 jednotek, vystoupí ze země poblíž. Důvod: na otevřené mapě se souboj vlekl i několik minut.
 
 ## Později
 - Hroby: tři druhy podle náhrobku (prostý, bohatý se strážcem, prokletý s duší), rychlejší kopání pro povolání Digger, pohřeb bosse.
 - Podle vyzkoušení: jeden z pohledů jako hlavní, případně mapa a nepřátelé upravení pro něj.
-- 31. 12. 2026: hrobník podle vlastní předlohy (`dokumentace/hrobnik_predloha.jpg`): čtyřicátník s prošedivělým plnovousem, kožený kabát s krátkým pláštěm, bandalír s kolíky a náboji, stříbrný kříž, lopata na zádech listem nahoru, havran na levém rameni. Tvář, ruce a držení zbraně jsou změřené podle realistických předloh. Důvod: předchozí tvář působila jako panenka a ruce nedržely zbraň.
-- 31. 12. 2026: mimo boj drží hrdina zbraň napříč tělem, v souboji ji má zapřenou v rameni. Havran při úskoku vzlétne a zase dosedne.
-- 31. 12. 2026: boss ve vlnách, který hrdinu ztratí na víc než 23 jednotek, vystoupí ze země poblíž. Důvod: na otevřené mapě se souboj vlekl i několik minut.

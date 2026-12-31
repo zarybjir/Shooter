@@ -72,7 +72,7 @@
 - Barva zbraně je `ZB[id].c` a jde do `s.bar`. Svítící částice, stuhy a kresby přičítají průhlednost nad 1, podle toho `post.js` pozná efekt a nechá mu odstín.
 - Hrobník: rysy tváře jsou zapsané ve vlastní míře, na skutečnou výšku je převádí `wy` a `SX` (oči v polovině hlavy). Víčka, vrásky i nos jsou posun jedné plochy, nepřidávej na tvář samostatné tvary. Zapisuje průhlednost .35, podle ní mu `post.js` nechá skutečné barvy.
 - Ruka drží zbraň přes `uchop` (kostra.js): nejdřív se posadí ruka na zbraň, paže se dopočítá k zápěstí. Úchop zbraně je `uch` v `DRZ` (pohyb.js). Levá ruka je zrcadlo pravé (`zrcadli`). Mimo boj drží hrdina zbraň napříč tělem (`A.kl`).
-- Hustotu hrdiny určuje `hu`: hra .5 (do 70 tisíc trojúhelníků), úvod .95. Prohlížeč modelů: `telo({hu:.95,uh:.4,d:4,bez:'brok,klob'})`, `bez` skryje díly.
+- Hustotu hrdiny určuje `hu`: hra .42, telefon .36 (do 60 tisíc trojúhelníků), úvod .95. Prohlížeč modelů: `telo({hu:.95,uh:.4,d:4,bez:'brok,klob'})`, `bez` skryje díly.
 - Vlastní střely a efekty nesmí být červené ani zlaté, to jsou barvy útoků. V první osobě hlídej jas efektů blízko kamery.
 - Poškození od zařízení a relikvií volat s `{past:1}`, jinak ho sníží pancíř.
 - Překážky hledej přes `S.blizko(x,z)`, ne procházením `S.ob`, jsou jich stovky.
