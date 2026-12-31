@@ -61,13 +61,21 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - Dvě kouzla zároveň (E a R), z libovolných větví.
 - 17 vlastností, posily ve čtyřech vzácnostech. Zelené krystaly jsou zkušenosti, mince platí u kramáře.
 - Brašna unese šest druhů duší do stupně 4, další druh vytlačí nejslabší. Dvojice a trojice duší tvoří 42 spojení.
-- 65 relikvií, z toho 5 prokletých a 9 trofejí bossů. V jednom běhu je každá nejvýš jednou.
+- 107 relikvií, z toho 9 prokletých a 9 trofejí bossů. V jednom běhu je každá nejvýš jednou. Nové mění pravidla a spouštějí se navzájem (`dokumentace/KOMBINACE.md`).
 
 ## Postup mezi běhy
-- Skutky (64) odemykají povolání, zbraně, relikvie a kusy farnosti. Konec běhu ukáže splněné a nejbližší.
+- Skutky (133) odemykají povolání, zbraně, relikvie a kusy farnosti. Konec běhu ukáže splněné a nejbližší.
 - Kosti z každého běhu se utrácejí v Kostnici (12 trvalých vylepšení). Mají pomáhat, ne nahradit hru.
 - Svíce: žebříček dvaceti stupňů na povolání. Výhra na nejvyšším stupni jednu zhasne a ta přidá jedno pravidlo, další je vždy vidět. Znamení (12) zůstala jen v denním běhu. Klidná obtížnost svíce nezhasíná.
 - Kniha: objevené zbraně, proměny, relikvie, spojení a nepřátelé.
+
+## Znovuhratelnost
+- **The Long Night:** po výhře jde sestupovat bez konce. Před každým patrem se bere jedna ze tří kleteb (27), sčítají se a každá přinese odměnu. Mrtví sílí rychleji než hrdina, rekord hloubky se drží podle povolání.
+- **Břemena:** každé povolání tři, jiný začátek a jedno jiné pravidlo. První po dokončeném běhu s povoláním, druhé po třech bossech, třetí po výhře.
+- **Zakázky:** 48 ručně vymyšlených. Platí pro další běhy, dokud se nesplní, a každá dá památku. S sebou jde vzít jedna.
+- **Setkání:** 46, z toho šest příběhů na pokračování přes víc běhů. Některé volby se vrátí o několik síní později.
+- **Tajemství:** hra o nich nemluví, jen pro skutky existují: klepání na provázek, příbuzní strážci, nechat vlastní hrob na pokoji, půlnoc, slova místo semínka.
+- **Semínko:** stejné semínko dá stejná patra, odměny, setkání, bosse a kletby, souboj zůstává náhodný. Denní běh na něm stojí.
 
 ## Pohled
 - Shora (výchozí) a z první osoby, přepíná tlačítko pod mapou, klávesa V, Y na ovladači a volba v pauze i na začátku. Pravidla jsou stejná. V první osobě smí ze zad útočit jen dva nepřátelé naráz, zranění je o 15 % nižší a směr hrozeb ukazují oblouky kolem zaměřovače.

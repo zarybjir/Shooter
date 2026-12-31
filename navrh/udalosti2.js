@@ -95,7 +95,7 @@ hlidac:{n:'The Night Watchman',ik:'m_udalost',m:'socha',t:'He has been told to c
  ['Count him as well','+3 talent points, the next fight is hunted',0,(H,G)=>{G.bodN=(G.bodN||0)+3;G.pristi='lov';return 'He checks his own pulse and closes the notebook.'}]]},
 poklop:{n:'The Trapdoor',ik:'sestup',m:'rakevO',kdy:G=>G.rez=='kobka'&&G.vyc<3,t:'A trapdoor, and a draught that smells of the last room. Next to it, somebody has scratched: not yet.',vol:[
  ['Open it','The last room is open now. The boss is already awake',0,(H,G)=>{G.vyc=3;G.bossZ=1;return 'It bangs against the floor. Everybody down there heard it.'}],
- ['Nail it shut','The last room needs two more halls. Every hall on this floor pays twice',0,(H,G)=>{G.vyc-=2;for(const m of G.mist)if(m.stav=='nova'&&m.typ!='boss')m.x2=1;return 'You use good nails. The draught stops, and the floor settles in for a long night.'}],
+ ['Nail it shut','The last room needs two more halls. Every hall on this floor pays twice',G=>G.mist.filter(m=>m.stav=='nova'&&m.typ!='boss').length>=6-G.vyc,(H,G)=>{G.vyc-=2;for(const m of G.mist)if(m.stav=='nova'&&m.typ!='boss')m.x2=1;return 'You use good nails. The draught stops, and the floor settles in for a long night.'}],
  ['Shout down','+12% fire rate',0,H=>{H.stat('tempo',12);return 'Your own voice comes back, faster than you sent it.'}]]},
 sklenar:{n:'The Glazier',ik:'zrcadlo',m:'zrcadlo',t:'He is repairing a window in a wall that has none. He offers to do you next.',vol:[
  ['Have your bones glazed','−10 health. Every fight begins with two shields',G=>G.h.mhp>18,(H,G)=>{H.stat('zivot',-10);G.sklenar=2;return 'He taps your knee with a spoon and listens. “Lovely.”'}],
