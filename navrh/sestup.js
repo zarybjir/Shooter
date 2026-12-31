@@ -45,7 +45,7 @@ function zacniBoj(m){const G=C.G,S=C.S,h=G.h;m.stav='boj';G.mb=m;for(const g of 
 function strazce(m){const G=C.G,k=vaha(m.tm.t),q=misto(m,7),e=C.nepr(k,q[0],q[1],1.1,{elit:1,straz:1});e.hp=e.max*=1.3;zapisOs(e);return e}
 // strážce má jméno, řemeslo a zápis v matrice
 const zapisOs=e=>{const o=e.os=osoba();C.G.casy.push({t:1.6,f:()=>C.ui.epitaf?.(o.n,o.k)})};
-function nasad(m,dw){if(C.G.bossK=='prvni'&&C.G.V.boss)return;const G=C.G,b=m.b,vi=G.vi;b.t-=dw;if(b.t>0)return;const zive=G.foes.filter(e=>e.k!='lihen'&&!e.klam).length,U=G.ukol,stale=U&&U.typ!='vycisti';if(zive>=b.cap){b.t=.3;return}
+function nasad(m,dw){if(C.G.kde==6)return;const G=C.G,b=m.b,vi=G.vi;b.t-=dw;if(b.t>0)return;const zive=G.foes.filter(e=>e.k!='lihen'&&!e.klam).length,U=G.ukol,stale=U&&U.typ!='vycisti';if(zive>=b.cap){b.t=.3;return}
  const horda=G.V.boss?{drobek:3,netopyr:1,krysa:1}:G.V.h;
  // první vlna hned, další až když se síň vyprázdní; úkoly mají přísun stálý
  const kol=b.kolo++,n0=kol==0?.42:.2;let H=stale||G.V.boss?(2+vi*.55)*(G.V.boss?1:1.6):min(b.H,max(5,(27+11*vi)*n0));b.t=G.V.boss?3.2:stale?1.5:kol==0?2.2:.9+zive/b.cap*2.4;
@@ -80,8 +80,11 @@ function krok(dw){const G=C.G,h=G.h,S=C.S;if(G.snura&&(G.snT-=dw)<=0){G.snT=G.bo
  // zamčené mříže
  if(G.up.mapa&&!G.mapO){G.mapO=1;mapa()}
  for(const g of S.brany)if(g.zam&&hypot(g.x-h.x,g.z-h.z)<2.9){if(g.m.typ=='poklad'&&G.klice>0){G.klice--;g.zam=0;zav(g,0);ruch('klic');ruch('mriz');C.ui.vzal('Treasury unlocked');C.ui.mapaK?.()}else if(g.m.typ=='boss'&&G.vyc>=PECETI){g.zam=0;zav(g,0);ruch('mriz');C.otres(.6)}else if(!(tKl>G.t)){tKl=G.t+3;C.ui.vzal(g.m.typ=='poklad'?'Locked. The guardian holds the key':`Sealed. Clear ${PECETI-G.vyc} more ${PECETI-G.vyc==1?'hall':'halls'}`)}}
- if(G.boj&&!G.boj.kon){const M=G.mb;nasad(M,dw);let hot;if(G.V.boss)hot=!G.boss||G.boss.dead;else if(G.ukol?.typ=='vycisti'){const zb=G.foes.filter(e=>!e.klam&&e.k!='lihen').length,b=M.b,sp=b.H<=0&&b.T<3;G.ukol.p=max(0,min(1,1-(max(0,b.H)+zb)/max(8,(27+11*G.vi))));G.ukol.zb=zb;hot=(b.H<=.5)&&b.kolo>1&&!zb}else hot=C.uk.krok(dw);if(hot)hotovoBoj(M)}
+ if(G.boj&&!G.boj.kon){const M=G.mb;nasad(M,dw);let hot;if(G.V.boss){hot=!G.boss||G.boss.dead;if(hot&&G.kde==6&&G.bossK=='opat')hot=vstane(M,dw)}else if(G.ukol?.typ=='vycisti'){const zb=G.foes.filter(e=>!e.klam&&e.k!='lihen').length,b=M.b,sp=b.H<=0&&b.T<3;G.ukol.p=max(0,min(1,1-(max(0,b.H)+zb)/max(8,(27+11*G.vi))));G.ukol.zb=zb;hot=(b.H<=.5)&&b.kolo>1&&!zb}else hot=C.uk.krok(dw);if(hot)hotovoBoj(M)}
  else if(G.boj?.kon&&(G.konV-=dw)<=0){G.boj=null;G.zmena=null;slozMn(G);C.beh?.();if(G.zlC)G.zl=0;C.obch.fronta()}
  else if(!G.boj&&!G.mz&&(G.urov>0||G.truhly.length||G.fronta?.length)&&!(G.minc.some(c=>c.sber))&&(G.fr=(G.fr||0)+dw)>.45){G.fr=0;C.obch.fronta()}}
+// pole: po pádu opata se hrob otevře a za chvíli vstane Smrt. Vrací, jestli souboj skončil.
+function vstane(m,dw){const G=C.G;if(!G.smT){G.smT=2.5;G.boss=null;C.ui.boss(G,null);for(const e of G.foes)if(!e.dead){C.kour(e.x,.5,e.z,6,.7,['#3a3028','#c8b48a'],4);e.dead=1}G.kul=[];G.vlny=[];G.cary=[];G.lah=[];G.pruhy=[];G.pap=[];ruch('umir');C.otres(1.2);C.ui.vzal('The grave is open',true);C.lec(round(G.h.mhp*.45));return false}if((G.smT-=dw)>0){if(R()<dw*14)C.kour(m.x+R()*3-1.5,.3,m.z+R()*3-1.5,2,.8,['#dfe8f4','#8a98b0'],3);return false}
+ G.bossK='prvni';G.bossi?.push('prvni');G.smT=0;const h=G.h,q=hypot(m.x-h.x,m.z-h.z)>4?[m.x,m.z]:misto(m,7);G.boss=C.vyvolej('prvni',q[0],q[1],1.4);ruch('boss');C.ui.boss(G,...OSOBY.prvni);return false}
 const kamJde=b=>{const G=C.G,k=b.kam;C.ui.epitaf?.(k<0?'Out':KUSY[k][0],k<0?'Morning is close.':KUSY[k][1])};
 return{osad,krok,kruh,kamJde,schody,tajna,mapa,dolu,misto,vstup,PECETI}}

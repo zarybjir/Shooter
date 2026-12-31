@@ -15,6 +15,7 @@
 - `farnost.js` příběh: kusy farnosti, bossové, jména strážců, sedm stránek příběhu (`PRIBEH`) a dva konce (`KONCE`). `svice.js` žebříček 20 svic na povolání, `hrob.js` vlastní hrob z minulého běhu.
 - `prostredi.js` čtyři nová prostředí (nálada, témata, stěny, rekvizity) a modely vzácných setkání, `zivly.js` příliv, sůl a odpich bronzu.
 - `farniciAI.js` šest nových nepřátel a sedm bossů (pravidla), `farnici.js` jejich modely, míry a postoje, `farniciObraz.js` kresby kolem nich (vlasce, stuhy, řetězy, stíny, provázek).
+- Kult: `kult.js` modely, míry a postoje (novic, vazac, svicnik, opat, dav `sbor`), `kultAI.js` jejich pravidla, kresby jsou ve `farniciObraz.js` (`kult`).
 - `nepratele.js` chování, `kulky.js` nepřátelské střely, `pasti.js` zařízení, `specialy.js` sekundární útoky zbraní, `rukopis.js` ústí, stopa a dopad každé zbraně, `relikvie.js` bonusy a jejich háčky, `zbrane.js` data zbraní, duší a spojení.
 - `krajina.js` čtvrtě, celky a rozmístění mapy, `svet.js` dlaždice, kolize a hledání cesty. `zdi.js` gotické zdi podle pater, `stavby.js`, `stavby2.js` ostatní modely prostředí, `postavy.js` díly hrdiny, zbraní a nepřátel, `postavy2.js` horda.
 - `podzemi.js` výška terénu (`vyska`), schodiště a výbava katedrály, `katedrala.js` její modely, `ambit.js` brány a okolí nádvoří.
@@ -47,6 +48,7 @@
 - Postavy jsou shora o třetinu větší než mapa (`ZV`), dosahy útoků na tom nezávisí.
 - Kus farnosti určuje `G.kde` a `S.P` (0 až 2 staré, 3 ves, 4 sůl, 5 huť, 6 pole), hloubku `G.patro%3`. Boss patra je `G.bossK`, vyvolává ho `C.vyvolej`. Boss `novo` jsou dvě těla (`e.druh`), `loutk` dvě ruce (`e.leva`, `e.tel`).
 - Barvy místa: `ink4` ve SV jsou čtyři barvy, do kterých `post.js` rozloží jas prostředí. Rozhraní je přebírá do `--i0` až `--i3`. Postavy (`post:1` v Dil) zapisují průhlednost .5 a vystoupí v papírové a černé, značky z `Plocha` ji sčítají nad 1 a barvu si nechají. Novou značku útoku proto kresli přes `X`, jinak ztratí červenou.
+- Kult: `e.kryt>G.t` znamená krytí svícníkem (`zran` sníží poškození na .3, kromě `past`), chycený hrdina = vazač ve stavu `tah` s `e.vaz`, modlící se novic je `modl`. Na poli je `G.bossK` nejdřív `opat`, po něm `vstane` v sestup.js vyvolá `prvni`.
 - Trvalé nebezpečné úsečky a kruhy (řetěz, stuha, zástup) dávej do `G.cary` přes `cara()`, kreslí je farniciObraz.js a zná je i bot.
 - Příběh: Smrt je zaživa pohřbená, proto nikdo nezůstane mrtvý, a provázek vede k jejímu hrobu. Texty musí jít převyprávět nahlas: krátké věty, žádná data, částky ani životopisy. Stránky ukládá `ul.mat` jako `p0` až `p6`, `konec0`, `konec1`.
 - Zlatá (`zl`) = jde odrazit, červená = jen uskočit. Předzvěst zadávej přes `nap`, `lah`, `pruh` a `pap`, ty čas samy prodlouží (`ZP`). Útočit smí jen ten, komu to dovolí `c.zb`, `c.da` nebo u hordy `c.hz`.
