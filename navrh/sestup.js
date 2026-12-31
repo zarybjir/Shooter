@@ -9,11 +9,11 @@ const m_=id=>C.G.mist?.[id];
 function osad(){const G=C.G,S=C.S,p=G.kde;G.stav='hra';G.mapO=0;G.mist=S.K.mist;G.mrt=[];G.hrany=S.K.hrany;G.body=[];G.jamy=[];G.m=null;G.klice=0;G.vyc=0;G.trof=0;G.ukol=null;
  const tm=mich([...(VLNY[p]||VLNY[2])]),B=G.mist.filter(m=>m.typ=='boj'),od=['zbran','duse','bod','posila','zivot','mince','duse'],prvni=B.slice().sort((a,b)=>a.dal-b.dal)[0];
  // první síň dá vždy zbraň, ostatní po jedné od každého druhu
- let vol=mich(od.slice(1));for(const m of B){m.odm=m==prvni?'zbran':vol.length?vol.pop():los(od);m.od2=vol.length?vol.pop():los(['mince','bod','zivot','duse']);m.zm=G.vi+m.dal>2&&R()<.34?los(Object.keys(ZMENY)):null}
+ let vol=mich(od.slice(1));for(const m of B){m.odm=m==prvni?'zbran':vol.length?vol.pop():los(od);m.od2=vol.length?vol.pop():los(['mince','bod','zivot','duse']);const r=R(),q=los(Object.keys(ZMENY));m.zm=G.patro*6+m.dal>2&&r<.34?q:null}
  for(const m of G.mist){m.stav=BOJ.includes(m.typ)?'nova':'klid';m.vid=0;m.zn=0;if(m.stav=='nova'){m.tm=tm.length?tm.pop():los(VLNY[p]||VLNY[2]);m.n=m.tm.n}
   if(m.typ=='straz'){m.odm='relikvie';m.klic=1}if(m.typ=='ukol'){m.odm=los(['posila','bod','zbran']);m.uk=los(['obrad','exhum','lov','preziti'])}
   const b=(typ,o={})=>{const q={typ,x:m.x,z:m.z,p:0,m,...o};G.body.push(q);return q};
-  if(m.typ=='kram')b('kram');else if(m.typ=='udalost'){const u=dalsiUd(G),q=b('udalost',{u,z:m.z+1.1});const t=UD[u].m;S.rek({id:0},m.x,m.z-.9,t,{hp:1e9,ry:0,s:1.15,kop:9})}
+  if(m.typ=='kram')b('kram');else if(m.typ=='udalost'){const u=svet('ud'+G.patro,()=>dalsiUd(G)),q=b('udalost',{u,z:m.z+1.1});const t=UD[u].m;S.rek({id:0},m.x,m.z-.9,t,{hp:1e9,ry:0,s:1.15,kop:9})}
   else if(m.typ=='poklad'){b('odmena',{odm:'mince',x:m.x-1.6});b('odmena',{odm:'relikvie',x:m.x+1.6,v:1})}
   else if(m.typ=='tajna'){b('odmena',{odm:los(['relikvie','zbran','bod']),v:1,x:m.x})}
   else if(m.typ=='studna'){S.rek({id:0},m.x,m.z,'fontana');b('studna')}else if(m.typ=='oltar'){S.rek({id:0},m.x,m.z,'oltar');b('oltar')}

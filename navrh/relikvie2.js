@@ -4,9 +4,9 @@ import{mira,sin,cos,atan2,hypot,PI,min,max,R,los,D,floor,uh}from'./pomoc.js';imp
 export const RE2={
 dvojrakev:['Twin coffin','Every burial also buries the nearest body or pit',2],umiracek:['Passing bell rope','Burying someone casts your first spell for free',2],vino:['Grave wine','Every burial doubles the damage of the magazine in hand',1],usta:['Open mouth','A pit explodes when you fill it, once for everyone inside',1],cibulky:['Snowdrops','Burials leave bulbs that burst under the next one to pass',1],nahrobky:['Restless headstones','Every burial raises a headstone that shoots at the dead for 25 s',2],hladhrob:['Hungry pit','Open pits drag the small dead in',1],propadlina:['Loose floor','Your explosions sometimes open a grave',1],nedopsane:['Unfinished business','The fallen you do not bury rise as five skulls that hunt for you',2],
 mincokul:['Coin shot','Coins flying to you strike everyone in their way',1],uplatek:['Bribe','A hit takes coins instead of health. The price grows during a fight',2],mesec:['Heavy purse','Every 40 coins you carry add one lead coin to each shot',2],pokladnicka:['Collection box','Reloading is instant and costs a coin, as long as you have one',2],kocici:['Fool’s gold','Coins on the ground blow up under the dead',1],lichvar:['Usurer’s scale','Picking up coins charges the weapon in hand',1],
-inkoust:['Red ink','Spells cost 2 health instead of time',3],zpevnik:['Choirbook','A spell cast within 5 s of the last one is twice as strong, over and over',2],namesic:['Sleepwalker’s candle','Your spells cast themselves every 4 s. You no longer do',3],
+inkoust:['Red ink','Spells cost 2 health instead of time',3],zpevnik:['Choirbook','A spell cast within 5 s of the last one is twice as strong, up to sixteen times',2],namesic:['Sleepwalker’s candle','Your spells cast themselves every 4 s. You no longer do',3],
 dluznik:['Promissory note','Wounds are paid off one point at a time. A kill forgives one, a burial forgives all',2],bolest:['Shared pain','Whenever you lose health, the nearest enemy loses many times as much',2],prebytek:['Overflowing cup','Healing you do not need flies at the dead',1],knotek:['Candle end','Standing in your own fire heals you',1],plice:['Drowned lungs','No stamina. Every action takes 1 health, every fifth kill gives one back',3],zrcadlov:['Black mirror','Every shot repeats. So does every hit on you, unless you dodge the second one',3],
-hodinar:['Stopped hands','Shots hang in the air while time is slow, then fly on twice as hard',2],stinek:['Second shadow','After a dodge your shadow stays behind and fires with you',2],boty:['Muddy boots','Dodging through the dead marks them. The next shovel strike hits all of them, wherever they are',1],zpatecni:['Return to sender','Shots you graze turn around',2],maska:['Death mask','Stand still without firing and the dead take you for one of theirs',1],
+hodinar:['Stopped hands','Shots hang in the air while time is slow, then fly on twice as hard',2],stinek:['Second shadow','After a dodge your shadow stays behind and fires with you',2],boty:['Muddy boots','Dodging through the dead marks them. The next shovel strike hits all of them, wherever they are',1],zpatecni:['Return to sender','Shots you graze turn around',2],maska:['Death mask','Stand still and strike nobody, and the dead take you for one of theirs',1],
 hrebiky:['Coffin nails','Whoever is knocked into a wall is nailed there for 3 s and takes half again as much damage',1],rozbuska:['Blasting cap','Executions explode, and the blast stuns',2],magnetovec:['Lodestone','Everything you fire turns toward the last enemy you struck with the shovel',1],brousek:['Whetstone','Deflecting an attack releases your secondary attack, once every 5 s',2],
 hlavicka:['Rolling heads','A critical kill sends the head into the next enemy, and it always crits',1],skrinka:['Music box','Every fiftieth hit plays the tune. Everyone near you has to dance',1],dratek:['Puppet wire','Every tenth hit makes all floating weapons fire at the same target with full strength',1],spreh:['Harness','Floating weapons fire only together with you, and with full strength',2],kapsy:['Loose pockets','Swapping weapons throws out the whole magazine at once',2],
 alembik:['Alembic','An enemy that burns, freezes and rots at once bursts and passes it all on',2],struna:['Bell string','The string on the floor cuts the dead who cross it',1],schranka:['Empty reliquary','Every third relic you find brings another one along',2],kohout:['Rooster','A hall cleared without a scratch gives its reward twice',2]};
@@ -37,7 +37,7 @@ vybuch(x,z,r,d,o){const G=C.G;if(!u('propadlina')||o.zly||o.dv||r<1.4||!G.boj||R
 mince(n){const G=C.G;if(u('lichvar')&&G.boj)C.zar(1.6*n);if(u('dan'))G.xp+=n*1.4},
 // rána, kterou hrdina zaplatí mincemi
 uhrad(k){const G=C.G,h=G.h;h.zrU=k;if(!u('uplatek'))return false;const c=5+(G.upl||0);if(G.mince<c)return false;G.mince-=c;G.upl=(G.upl||0)+3;h.inv=.7;ruch('mince');C.jiskry(h.x,1.2,h.z,14,'#e8d8a8',12);C.ui.mince(G);return true},
-kouzlo(){const G=C.G,h=G.h;if(u('inkoust')){h.hp=max(1,h.hp-2);C.ui.zdravi(G);ztrata(2)}if(u('zpevnik')){h.zpN=G.t<(h.zpT||0)?min(6,(h.zpN||0)+1):0;h.zpT=G.t+5}},
+kouzlo(){const G=C.G,h=G.h;if(u('inkoust')){h.hp=max(1,h.hp-2);C.ui.zdravi(G);ztrata(2)}if(u('zpevnik')){h.zpN=G.t<(h.zpT||0)?min(3,(h.zpN||0)+1):0;h.zpT=G.t+5}},
 kouzS(){const h=C.G.h;return u('zpevnik')&&C.G.t<(h.zpT||0)?2**((h.zpN||0)+1):1},
 zraneni(d=1){const G=C.G,h=G.h;ztrata(d);if(u('dluznik')&&d>1){h.hp+=d-1;h.dl=(h.dl||0)+d-1}
  if(u('zrcadlov')&&!h.zrc){const k=h.zrU||3;G.casy.push({t:.65,f:()=>{if(h.hp<=0||!G.boj)return;h.zrc=1;h.inv=0;C.rana(h.x+sin(h.a),h.z+cos(h.a),k);h.zrc=0}})}},
@@ -45,7 +45,7 @@ zraneni(d=1){const G=C.G,h=G.h;ztrata(d);if(u('dluznik')&&d>1){h.hp+=d-1;h.dl=(h
 prebytek(n){const G=C.G,h=G.h;if(!u('prebytek')||!G.boj)return;h.pb=(h.pb||0)+n;if(h.pb<1||!jde('prebytek',10))return;const c=C.cilOd(h.x,h.z,13);if(!c)return;str(h.x,h.z,atan2(c.x-h.x,c.z-h.z),h.pb*4.5*sil(),{duch:'#a9ecc2',nav:9,r:.4,t:1.3,m:1.3});h.pb=0},
 zed(e){if(u('hrebiky')&&!e.boss){omr(e,3);e.hrv=C.G.t+3;C.jiskry(e.x,1.2,e.z,8,'#c2cfda',9)}},
 nasobek(e,b){const G=C.G;let m=1;if(e.hrv>G.t)m*=1.5;if(u('dalek')){const l=b&&b.w&&!b.pohyb?(b.m-b.t)*hypot(b.vx,b.vz):D(e,G.h);m*=1+.11*max(0,l-3.5)}return m},
-zasah(e,b,kn){const G=C.G,h=G.h;
+zasah(e,b,kn){const G=C.G,h=G.h;h.mkT=G.t+1.5;
  if(u('skrinka')&&(G.skN=(G.skN||0)+1)%50==0&&jde('skrinka',1)){ruch('valcik');C.fx({k:'kruh',x:h.x,z:h.z,r0:.6,r1:9,t:.5,m:.5,c:'#e8d0ff'});for(const f of kol(h,9))omr(f,2.6)}
  if(u('dratek')&&!b?.du&&(G.drN=(G.drN||0)+1)%10==0&&jde('dratek',4))for(const w of C.arz.letaji())if(w.dx!=null)C.salva(w,atan2(e.x-w.dx,e.z-w.dz),1,{x:w.dx,z:w.dz})},
 zabiti(e,a,o){const G=C.G,h=G.h;
@@ -72,7 +72,7 @@ krok(dt,dw){const G=C.G,h=G.h,b=G.boj&&!G.boj.kon;
  if(G.stinS){G.stinS.t-=dt;if(!C.sim&&R()<dt*30)C.fx({k:'duch',x:G.stinS.x,z:G.stinS.z,t:.2,m:.2,c:'#a8c4ff',a:G.stinS.a});if(G.stinS.t<=0)G.stinS=null}
  if(u('hromnicka'))for(const w of h.zbr)if(w.zar>=C.zarM(w)-.5)w.pren=min(2,(w.pren||0)+dt/9);
  if(!b)return;
- if(u('maska')&&h.stoj>.8&&h.klid>.6)h.skryt=max(h.skryt||0,.25);
+ if(u('maska')&&h.stoj>.8&&h.klid>.6&&!((h.mkT||0)>G.t))h.skryt=max(h.skryt||0,.25);
  if(u('pokladnicka'))for(const w of h.zbr)if(w.pre>0&&G.mince>0&&jde('pokladnicka',9)){G.mince--;w.pre=0;w.nab=w.s.nab;C.Q.prebito(w);if(w==C.zb()){ruch('nabito');C.ui.mince(G)}}
  if(u('namesic')&&(h.nmT=(h.nmT??2)-dw)<=0){h.nmT=4;kouzli(C,R()*2|0)}
  if(u('brousek')&&G.odr>(h.odB??G.odr)&&!((h.brT||0)>G.t)){h.brT=G.t+5;C.sa.pal(C.zb(),.6)}h.odB=G.odr;
@@ -81,8 +81,8 @@ krok(dt,dw){const G=C.G,h=G.h,b=G.boj&&!G.boj.kon;
  if(u('hladhrob'))for(const j of G.jamy)for(const e of G.foes)if(e.mala&&ziv(e)){const d=D(e,j);if(d<5.4&&d>.4){e.kx+=(j.x-e.x)/d*30*dw;e.kz+=(j.z-e.z)/d*30*dw}}
  if(u('nahrobky')&&G.nah){for(const q of G.nah){q.t-=dw;q.k-=dw;if(q.k<=0){q.k=.95;const c=C.cilOd(q.x,q.z,12);if(c){str(q.x,q.z,atan2(c.x-q.x,c.z-q.z),3*sil(),{duch:'#a9ecc2'});if(!C.sim)C.svetlo(q.x,1,q.z,2.5,'#a9ecc2',.12)}}}G.nah=G.nah.filter(q=>q.t>0)}
  if(u('magnetovec')&&G.magE){const m=G.magE;if(m.dead||!G.foes.includes(m))G.magE=null;else for(const b of G.moje)if(b.w&&!b.pohyb&&!b.zp&&!b.let&&!b.hx){const v=hypot(b.vx,b.vz),a=atan2(b.vx,b.vz),q=max(-9*dt,min(9*dt,uh(atan2(m.x-b.x,m.z-b.z)-a)));b.vx=sin(a+q)*v;b.vz=cos(a+q)*v}}
- if(u('hodinar')){const st=G.zl>0;for(const b of G.moje){if(!b.w||b.pohyb||b.zp||b.let)continue;if(st){if(b.hx==null&&b.m-b.t>.05){b.hx=b.vx;b.hz=b.vz;b.vx*=.001;b.vz*=.001}if(b.hx!=null)b.t+=dt}else if(b.hx!=null){b.vx=b.hx;b.vz=b.hz;b.hx=null;b.d*=2}}}
+ if(u('hodinar')){const st=G.zl>0;for(const b of G.moje){if(!b.w||b.pohyb||b.zp||b.let)continue;if(st){if(b.hx==null&&b.m-b.t>.012){b.hx=b.vx;b.hz=b.vz;b.vx*=.001;b.vz*=.001}if(b.hx!=null)b.t+=dt}else if(b.hx!=null){b.vx=b.hx;b.vz=b.hz;b.hx=null;b.d*=2}}}
  if((h.r2T=(h.r2T||0)-dw)<=0){h.r2T=.2;
   if(u('knotek')&&G.ohne.some(o=>D(o,h)<1.1))C.lec(.25,1);
   if(u('struna')&&G.snura)for(const e of G.foes)if(ziv(e)&&!(e.stT>G.t)){for(let i=0;i<G.snura.length;i+=2){const p=G.snura[i];if(abs(p.x-e.x)<e.r+.6&&abs(p.z-e.z)<e.r+.6){e.stT=G.t+.4;C.zran(e,3.4*sil(),R()*6,1);C.jiskry(e.x,.3,e.z,4,'#f4ead0',8);break}}}
-  if(u('alembik'))for(const e of G.foes)if(ziv(e)&&e.oh>0&&(e.mr>.12||e.zm>0)&&e.mo>.4&&jde('alembik',5)){const{x,z}=e;e.oh=0;e.mo=0;e.mr=0;C.vybuch(x,z,2.8,9*sil(),{c:'#d8b0ff'});for(const f of kol({x,z},4.4)){if(f==e)continue;f.oh=max(f.oh||0,4);f.oht=3;f.mo=max(f.mo||0,4);f.ohS=max(f.ohS||1,sil());C.stavy(f,{e_mraz:2},1)}}}}}}
+  if(u('alembik'))for(const e of G.foes)if(ziv(e)&&e.oh>0&&(e.mr>.12||e.zm>0)&&e.mo>.4&&!(e.alT>G.t)&&jde('alembik',5)){const{x,z}=e;e.alT=G.t+3;e.oh=0;e.mo=0;e.mr=0;C.vybuch(x,z,2.8,9*sil(),{c:'#d8b0ff'});for(const f of kol({x,z},4.4)){if(f==e)continue;f.oh=max(f.oh||0,4);f.oht=3;f.mo=max(f.mo||0,4);f.ohS=max(f.ohS||1,sil());C.stavy(f,{e_mraz:2},1)}}}}}}

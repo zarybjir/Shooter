@@ -1,5 +1,5 @@
 // Události: krátká setkání s volbou. vol = [popis, důsledek, podmínka(G) nebo 0, akce(H,G)], akce vrací větu, která se ukáže jako výsledek. H jsou pomocné funkce z posily.js.
-import{R,los,mich,min,max,round}from'./pomoc.js';import{RE,TROFEJ}from'./relikvie.js';import{EF,ZB,jmZ}from'./zbrane.js';import{UD2,nasledky}from'./udalosti2.js';
+import{R,los,mich,min,max,round}from'./pomoc.js';import{RE,TROFEJ}from'./relikvie.js';import{EF,ZB,jmZ}from'./zbrane.js';import{UD2,nasledky}from'./udalosti2.js';import{svet}from'./seminko.js';
 const jm=k=>EF[k][0].replace('+','');
 export const UD={
 prevoz:{n:'The Ferryman',ik:'prevoz',m:'socha',t:'A ferryman waits beside a dry riverbed and holds out an open hand.',vol:[
@@ -85,4 +85,5 @@ Object.assign(UD,UD2);export{nasledky};
 export const dalsiUd=G=>{const jde=k=>!UD[k].kdy||UD[k].kdy(G),p=Object.keys(UD).filter(k=>UD[k].ret&&jde(k)&&!(G.udB||(G.udB=[])).includes(k)).sort((a,b)=>UD[b].ret-UD[a].ret);
  if(p.length&&(UD[p[0]].ret>1||R()<.6)){const k=UD[p[0]].ret>1?p[0]:los(p);G.udB.push(k);return k}
  if(!G.udV&&(G.udPul||R()<.04)){G.udV=1;return los(Object.keys(UD).filter(k=>UD[k].vz))}
- for(let g=0;g<60;g++){if(!G.udP?.length)G.udP=mich(Object.keys(UD).filter(k=>!UD[k].vz&&!UD[k].skr&&!UD[k].ret));const k=G.udP.pop();if(jde(k))return k}return 'prevoz'};
+ // pořadí je dané semínkem na celý běh, takže nezáleží na tom, co se mezitím stalo
+ const X=G.udX||(G.udX=[]);let l=svet('setkani',()=>mich(Object.keys(UD).filter(k=>!UD[k].vz&&!UD[k].skr&&!UD[k].ret)));let k=l.find(k=>!X.includes(k)&&jde(k));if(!k){X.length=0;k=l.find(jde)||'prevoz'}X.push(k);return k};
