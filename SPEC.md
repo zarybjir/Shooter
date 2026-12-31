@@ -152,3 +152,5 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - 31. 12. 2026: držení zbraně podle fotky (`dokumentace/drzeni_predloha.jpg`): dlouhé zbraně dostaly pistolovou rukojeť s lučíkem, prsty se na každé zbrani zavírají až po dotyk. Důvod: ruka působila zlomeně, prsty byly válečky a procházely zbraní.
 - 31. 12. 2026: strom z hrobu místo rozety a 12 nových zbraní s vlastní mechanikou. Důvod: strom se rychle zaplnil bez nutnosti vybírat a vypadal chudě, zbraní bylo málo. Podmínky odemykání zbraní jsou zhruba poloviční.
 - 31. 12. 2026: další vývoj řídí `dokumentace/VIZE.md`: pohřbívání jako jádro, dvůr mezi běhy, příběh hrobníka a jeho dcery Nell, epitafy. Přání uživatele: hloubka, příběh, dokonalá hratelnost, špičková grafika.
+- 31. 12. 2026: epitafy, dorážka bosse lopatou, povahy bossů a budík patra. Důvod: pohřbívání bylo jen povinnost, teď je to volba, koho pohřbít, jak a kdy. Mrtví spolu hrají: šermíř kryje kouzelníky, doktor budí ležící, zvoník jim zkracuje čas, vazač chyceného nabídne šermíři.
+- 31. 12. 2026: síla v hlubinách (nad patrem 3) roste o 28 % za patro místo kubicky. Důvod: na třicátém patře čísla přestala dávat smysl.

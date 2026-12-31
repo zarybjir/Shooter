@@ -162,7 +162,7 @@ prvni(e,dt,d,a,c){const G=C.G,h=G.h,o=mist(),f2=e.hp<e.max*.62;if(f2&&!e.f2){faz
 const tan=(e,x,z,dt,u)=>{const k=min(1,dt*(3+u*14));e.x+=(x-e.x)*k;e.z+=(z-e.z)*k;e.vx=e.vz=0},
  slib=(e,n)=>{const h=C.G.h,g=e.va,p=cil(h.x+sin(g)*6.4,h.z+cos(g)*6.4,1),q=cil(h.x-sin(g)*6.4,h.z-cos(g)*6.4,1);zmiz(e,p,['#e8e0f0','#8a86a8']);zmiz(n,q,['#e8e0f0','#8a86a8']);e.a=atan2(q[0]-p[0],q[1]-p[1]);n.a=e.a+PI;pruh(p[0],p[1],e.a,hypot(q[0]-p[0],q[1]-p[1]),1.5,.6);e.st=n.st='slib';e.t=.6*1.45;n.t=99;ruch('napz')},
  beran=(e,a)=>{e.a=a;e.sk='beran';pruh(e.x,e.z,a,15,3,.72,{od:e});nap(e,.8,0,false,'beran')},
- vstan=e=>{const n=e.druh;if(n.dead||kleci(n))return;e.hp=e.max*.35;e.nehm=0;e.pul=0;ruch('leci');C.fx({k:'blesk',x:n.x,z:n.z,x2:e.x,z2:e.z,t:.3,m:.3,c:'#f0d8ff'});C.ui.vzal('Raised again');vol(e,.6)};
+ vstan=e=>{const n=e.druh;if(n.dead||kleci(n))return;e.zved=(e.zved||0)+1;e.hp=e.max*.35*.6**(e.zved-1);e.nehm=0;e.pul=0;ruch('leci');C.fx({k:'blesk',x:n.x,z:n.z,x2:e.x,z2:e.z,t:.3,m:.3,c:'#f0d8ff'});C.ui.vzal('Raised again');vol(e,.6)};
 const dlan=r=>{const h=C.G.h,p=cil(h.x+h.vx*.3,h.z+h.vz*.3,1.6);r.cil_=p;lah('dlan',p[0],p[1],.72,{r:2.15});r.st='dlan';r.t=r.nt=.72*1.45;ruch('nap')};
 // pohyb jedné ruky: visí po straně hrdiny, padá na podlahu, přejede sál
 function ruka(r,j,dt,o){const G=C.G,h=G.h,H=r.k=='loutk'?r:j,s=r.k=='loutk'?1:-1,k=min(1,dt*3.4);r.vx=r.vz=r.wx=r.wz=0;r.a=0;r.f+=0;r.nehm=r.y>3.4?.05:0;if(r.k=='loutl')r.t-=0;
@@ -179,7 +179,7 @@ function vyvolej(k,x,z,sn){const G=C.G;if(k=='novo'){const q=cil(x+4,z),e=nepr('
 // Povahy: od druhého setkání má boss při každém běhu jinou náladu a jeden ze svých útoků nepoužije. [věta pod jménem, co se děje]
 const UTOKY={brez:['sek','hod','haky'],bvdo:['kruh','spir','led','jehly','plac'],kat:['skok','hod','kruh'],potap:['hod','miny','sani'],novo:['valcik','slib','ryze'],mernik:['hledi','koliky','oprava','sit'],loutk:['dlan','smet','struny'],marg:['uder','skok','valeni','srdce'],sbor:['beran','prsten','kriz','zpev'],opat:['kosa','struny','ruce']},
  POVAHY={ozvena:'It remembers how the others fought.',doprovod:'It did not come alone tonight.',zvon:'The bell rings for it.',jamy:'It has dug a few graves already.',spech:'It is in a hurry tonight.',zavoj:'It waits until you strike first.'};
-function povaha(e,k){const G=C.G;if(!UTOKY[k]||!G.zkus&&!G.bossZ?.[k])return;e.nez=los(UTOKY[k]);let l=Object.keys(POVAHY).filter(q=>q!=G.posPov&&!(k=='loutk'&&q=='zavoj')&&!(G.mn.stin&&q=='ozvena'));e.pov=G.posPov=los(l);
+function povaha(e,k){const G=C.G;if(!UTOKY[k]||!G.zkus&&!G.bossZ?.[k])return;e.nez=los(UTOKY[k]);let l=Object.keys(POVAHY).filter(q=>q!=G.posPov&&!(k=='loutk'&&q=='zavoj')&&!(G.mn.stin&&q=='ozvena')&&!(G.patro<1&&['ozvena','doprovod','zvon'].includes(q)));e.pov=G.posPov=los(l);
  if(e.pov=='spech'){e.pf=.7;if(e.druh)e.druh.pf=.7}if(e.pov=='zavoj'){e.t=5}
  if(e.pov=='jamy')G.casy.push({t:.1,f:()=>{const o=mist();for(let i=0,g=0;i<3&&g<60;g++){const x=o.x0+3+R()*(o.x1-o.x0-6),z=o.z0+3+R()*(o.z1-o.z0-6);if(volno(x,z,1.6)&&D({x,z},G.h)>4&&!G.jamy.some(j=>hypot(j.x-x,j.z-z)<4)){C.jam.otevri({x,z}).um=1;i++}}}});
  if(e.pov=='doprovod')druzina(e)}
