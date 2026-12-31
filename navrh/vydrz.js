@@ -5,7 +5,7 @@ import{min,max,floor,TEMPO}from'./pomoc.js';import{ruch}from'./zvuk.js';
 export const CENA={uskok:26,lopata:15,spec:30},VRAT={odraz:22,strela:10,uskok:26,pohreb:20,jama:8,zasah:4};
 const LEV={kopac:['lopata',.3],posel:['uskok',.75],zvonik:['spec',.6]},ZPET=36,PAUZA=.5;
 export function vydrz(C){
-const plna=()=>100+26*((C.smax()||1)-2),cena=k=>{const l=LEV[C.G.rem];return CENA[k]*(l&&l[0]==k?l[1]:1)};
+const plna=()=>100+26*((C.smax()||1)-2),cena=k=>{const l=LEV[C.G.rem];return CENA[k]*(l&&l[0]==k?l[1]:1)*(C.G.um.h_dech?.8:1)*(k=='uskok'&&C.G.um.kl_duch?1.5:1)};
 // h.sn = na kolik úskoků teď zásoba stačí
 const pocet=h=>{h.sn=!C.smax()||h.zad||h.vyd<=0?0:max(1,floor(h.vyd/cena('uskok')))};
 return{plna,cena,

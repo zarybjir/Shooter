@@ -19,7 +19,20 @@ slzy:{n:'Widow’s tears',c:'#5cdcff',p:'Three ice shards that freeze',e:'mraz',
 dvoj:{n:'Twin',c:'#ff86d0',p:'Fires forward and backward',e:'zpet',kad:.13,nab:18,pre:.75,ks:1,roz:.06,v:44,d:1.9,t:.5,r:.23,k:3,pc:.6,vl:{zpet:1},ot:.16},
 harp:{n:'Harpoon',c:'#3fa0ff',p:'Pulls targets toward you',e:'hak',kad:.5,nab:4,pre:.7,ks:1,roz:0,v:52,d:3.7,t:.45,r:.34,k:0,pr:2,vl:{hak:2},ot:.3,typ:'harp'},
 flas:{n:'Plague flask',c:'#a2ff22',p:'Poison cloud that spreads',e:'mor',kad:.55,nab:4,pre:.9,ks:1,roz:.03,v:20,d:1.15,t:.75,r:.36,k:0,mrak:2.1,vl:{mor:2},ot:.2,typ:'flaska'},
-kosa:{n:'Blood scythe',c:'#ff52e0',p:'Wide arc at close range',e:'upir',kad:.4,nab:5,pre:.6,ks:1,roz:0,v:27,d:4.2,t:.15,r:1.6,k:9,pr:99,ot:.35,typ:'kosa'}};
+kosa:{n:'Blood scythe',c:'#ff52e0',p:'Wide arc at close range',e:'upir',kad:.4,nab:5,pre:.6,ks:1,roz:0,v:27,d:4.2,t:.15,r:1.6,k:9,pr:99,ot:.35,typ:'kosa'},
+// zbraně se zvláštní střelbou, pravidla jsou ve zbrojir.js: dlk = dosah, hr = po kolika hřebech se vytrhnou, tah = natahuje se, toc = roztáčí se, rez = podíl poškození pro označené
+hreb:{n:'Coffin nailer',c:'#c2cfda',p:'Nails stay in. The sixth tears them all out',e:'prur',kad:.15,nab:18,pre:.85,ks:1,roz:.07,v:48,d:1.25,t:.5,r:.22,k:2,pc:.45,ot:.16,typ:'hreb',hr:6},
+cep:{n:'Thurible',c:'#ecd2b4',p:'Swings a heavy censer around you',e:'vel',kad:.6,nab:6,pre:.6,ks:1,roz:0,v:28,d:4.4,t:.62,r:.66,k:8,pr:99,pc:.8,ot:.22,typ:'cep',dlk:3},
+zvek:{n:'Handbell',c:'#9be0d0',p:'Rings hit everyone around. The last toll stuns',e:'zpet',kad:.56,nab:4,pre:.8,ks:1,roz:0,v:17,d:3,t:.3,r:.5,k:7,pc:.7,ot:.3,typ:'kruh',dlk:4.8},
+mozd:{n:'Grave mortar',c:'#c3d488',p:'Lobs shells over walls',e:'vyb',kad:.78,nab:3,pre:1,ks:1,roz:0,v:18,d:7.8,t:.6,r:.4,k:0,bum:2.7,pc:.8,ot:.5,typ:'mina',dlk:12},
+luk:{n:'Longbow',c:'#d6f0a0',p:'The longer the draw, the harder the hit',e:'krit',kad:.8,nab:8,pre:.6,ks:1,roz:0,v:62,d:11,t:.55,r:.3,k:10,pr:3,krit:.15,ot:.3,typ:'sip',tah:1},
+lucr:{n:'Miner’s lantern',c:'#fff0c8',p:'A beam that burns hotter the longer it stays on a target',e:'blesk',kad:.09,nab:55,pre:.9,ks:1,roz:0,v:40,d:.62,t:.3,r:.32,k:.3,pc:.14,pr:2,ot:.04,typ:'svit',dlk:8.5},
+flin:{n:'Hurdy-gurdy',c:'#d0a0ff',p:'Fires faster the longer it plays',e:'kad',kad:.17,nab:60,pre:1.2,ks:1,roz:.13,v:42,d:1.35,t:.52,r:.22,k:1.5,pc:.35,ot:.13,toc:1},
+cibu:{n:'Bulb planter',c:'#e8b0ff',p:'Bulbs burst under whoever steps on them',e:'mor',kad:.36,nab:5,pre:.8,ks:1,roz:0,v:14,d:6.2,t:14,r:.95,k:0,bum:2,pc:.7,ot:.15,typ:'cibule',dlk:4.6},
+sekr:{n:'Hatchets',c:'#9fc4d8',p:'Stick where they land. Reloading calls them back',e:'navrat',kad:.28,nab:5,pre:.7,ks:1,roz:.03,v:31,d:3.6,t:.4,r:.42,k:5,pr:1,ot:.2,typ:'sekr'},
+bic:{n:'Bell rope',c:'#e0c0a0',p:'Lashes everything in line. The tip hits twice as hard',e:'hak',kad:.44,nab:6,pre:.55,ks:1,roz:0,v:30,d:3.2,t:.2,r:.5,k:3,pr:99,pc:.8,ot:.25,typ:'bic',dlk:5.6},
+zalm:{n:'Hymnal',c:'#e6f2ff',p:'Pages circle you and fly at whoever comes near',e:'nav',kad:.16,nab:12,pre:.7,ks:1,roz:0,v:25,d:2.8,t:5,r:.3,k:2,nav:8,pc:.5,ot:.08,typ:'list',dlk:9},
+ladi:{n:'Tuning fork',c:'#7ef0e8',p:'Struck enemies ring together and share the damage',e:'odr',kad:.27,nab:8,pre:.7,ks:1,roz:.02,v:37,d:2.3,t:.42,r:.3,k:3,ot:.2,typ:'ton',rez:.45}};
 // proměny: zbraň aspoň IV. úrovně a duše s druhého stupně dají novou zbraň se stejným základem. z = změněné hodnoty, poškození navíc o čtvrtinu
 export const EVO={
 brok:{n:'Widowmaker',p:'Twelve pellets, each piercing two targets',s:'prur',z:{ks:12,roz:.62,pr:2,nab:6,ot:.65}},
@@ -39,7 +52,19 @@ slzy:{n:'Glacier',p:'Seven shards that pierce and freeze',s:'prur',z:{ks:7,roz:.
 dvoj:{n:'Quartet',p:'Fires in four directions',s:'kad',z:{vl:{zpet:3},kad:.11,nab:26}},
 harp:{n:'Leviathan',p:'The hook explodes and drags the crowd in',s:'vyb',z:{bum:2.1,vl:{hak:4},d:5.4}},
 flas:{n:'Pandemic',p:'Three flasks with larger clouds',s:'vyb',z:{ks:3,roz:.7,mrak:2.8}},
-kosa:{n:'Harvest Moon',p:'Vast arc that flies back',s:'sila',z:{r:2.2,t:.2,ret:1,d:5}}};
+kosa:{n:'Harvest Moon',p:'Vast arc that flies back',s:'sila',z:{r:2.2,t:.2,ret:1,d:5}},
+hreb:{n:'Undertaker’s Due',p:'Four nails are enough and the magazine is larger',s:'sila',z:{hr:4,nab:28,d:1.45}},
+cep:{n:'High Mass',p:'Two burning censers on longer chains',s:'ohen',z:{ks:2,dlk:3.7,vl:{ohen:2},d:3.6}},
+zvek:{n:'Passing Bell',p:'Six tolls that carry much farther',s:'vel',z:{dlk:6.4,nab:6,d:3.7}},
+mozd:{n:'Last Battery',p:'Three shells with every shot',s:'broky',z:{ks:3,d:6}},
+luk:{n:'Hunter’s Moon',p:'Three arrows through the whole crowd',s:'prur',z:{ks:3,roz:.2,pr:9,d:7.6}},
+lucr:{n:'Lighthouse',p:'Three beams at once',s:'broky',z:{ks:3,roz:.55}},
+flin:{n:'Danse Macabre',p:'Charged shots from an enormous magazine',s:'blesk',z:{nab:110,vl:{blesk:2}}},
+cibu:{n:'Night Garden',p:'Two bulbs at a time, some of them grow skulls',s:'lebka',z:{ks:2,bum:2.3,vl:{lebka:2},d:5}},
+sekr:{n:'Headsman’s Set',p:'Two hatchets per throw with frequent crits',s:'krit',z:{ks:2,roz:.3,krit:.35,d:3.3}},
+bic:{n:'Nine Tails',p:'Three ropes in a wide fan',s:'broky',z:{ks:3,roz:1.1,d:2.9}},
+zalm:{n:'Day of Wrath',p:'Twenty burning pages that pierce',s:'ohen',z:{nab:20,pr:1,vl:{ohen:2}}},
+ladi:{n:'Perfect Pitch',p:'Most of the damage is shared, and the sound chills',s:'mraz',z:{rez:.8,nab:12,vl:{mraz:2}}}};
 export const EVU=4,EVD=2,jmZ=w=>w.evo?EVO[w.id].n:ZB[w.id].n,poZ=w=>w.evo?EVO[w.id].p:ZB[w.id].p,jdeEvo=(w,D)=>!w.evo&&w.ur>=EVU&&(D[EVO[w.id].s]||0)>=EVD;
 // spojení: vzniknou, jakmile má hrdina všechny uvedené duše, a platí pro každou jeho zbraň
 export const SP={
@@ -58,11 +83,11 @@ export const spoje=D=>Object.keys(SP).filter(k=>SP[k][0].every(q=>D[q]>0));
 // st = vlastnosti z posil (procenta), up = relikvie, D = duše
 export function spocti(w,up={},D={},st={}){const b=zakl(w),q=k=>(D[k]||0)+(b.vl?.[k]||0),v=k=>(st[k]||0)/100,s=w.s={...b},u=UR(w.ur),op=up.opile?1:0,vic=b.ks>2,te=max(.35,1+v('tempo'));s.sp={};for(const k of spoje(D))s.sp[k]=1;s.ur=u*max(.3,1+v('sila'));s.zv=1+v('zivly');s.ks=b.ks+(vic?2:1)*q('broky')+(op?2:0);s.roz=b.roz+(vic?.05:.11)*q('broky')+op*.3;s.kad=b.kad/(1+.11*q('kad'))/te;s.nab=Math.ceil(b.nab*(1+.12*q('kad')+.35*(up.sklad||0)));s.pre=b.pre/(1+.1*q('kad'))/te;
  s.d=b.d*s.ur*(1+.17*q('sila'))*(1+.06*(q('prur')+q('odr')+q('vel')))*(vic?1:(1+.5*q('broky'))/(1+q('broky')))*(up.sklen?1.7:1)*(w.evo?1.25:1);s.v=b.v*(1+.06*q('sila'));s.t=b.t*(1+.07*q('sila'))*(s.sp.bludny?1.4:1)*max(.5,1+v('dosah'));s.pr=(b.pr||0)+q('prur');s.od=(b.od||0)+q('odr')*(b.od?2:1)+(s.sp.bludny?1:0);s.nav=(b.nav||0)+2.2*q('nav');s.ret=(b.ret||0)+(q('navrat')>0?1:0)+(q('navrat')>2?1:0);s.r=b.r*(1+.18*q('vel'));s.k=b.k*(1+.35*q('vel'));s.krit=(b.krit||.05)+.09*q('krit')+v('krit');s.skok=b.skok||0;s.pc=b.pc||1;for(const k of['ohen','mraz','mor','blesk','vyb','lebka','zpet','hak','upir','vel'])s['e_'+k]=q(k);
- const p=[['ohen','#ff8a1a'],['mraz','#9fe8ff'],['mor','#a8ff2e'],['blesk','#8fb8ff'],['vyb','#ff5a1a'],['krit','#ff4a5a']].filter(([k])=>q(k)).sort((a,c)=>q(c[0])-q(a[0]));s.bar=b.c;s.bar2=p[0]?.[1]||(w.id=='dvoj'?'#7ec8ff':b.c);s.dos=b.typ=='blesk'?(8.5+1.2*q('nav'))*max(.6,1+v('dosah')):s.v*s.t+(b.typ=='kosa'?1.2:.3);s.jed=(SEK[w.id].dva<=w.u2?2:1)+(up.nadoba||0);return s}
+ const p=[['ohen','#ff8a1a'],['mraz','#9fe8ff'],['mor','#a8ff2e'],['blesk','#8fb8ff'],['vyb','#ff5a1a'],['krit','#ff4a5a']].filter(([k])=>q(k)).sort((a,c)=>q(c[0])-q(a[0]));s.bar=b.c;s.bar2=p[0]?.[1]||(w.id=='dvoj'?'#7ec8ff':b.c);if(b.typ=='sekr'){s.zpt=1+.25*q('navrat');s.ret=0}s.dos=b.dlk?b.dlk*max(.6,1+v('dosah'))*(['cep','kruh','bic'].includes(b.typ)?1+.1*q('vel'):1):b.typ=='blesk'?(8.5+1.2*q('nav'))*max(.6,1+v('dosah')):s.v*s.t+(b.typ=='kosa'?1.2:.3);s.jed=(SEK[w.id].dva<=w.u2?2:1)+(up.nadoba||0);return s}
 // ur úroveň základního útoku, u2 sekundárního, zar jeho nabití (100 = jedno)
 export const nova=(id,ur=1,ef={},u2=1)=>({id,ur,u2,zar:0,ef:{...ef},nab:99,pre:0});
 // přepočet papírové síly na naměřenou (horda i jeden cíl), jen pro karty v kramu
-export const VK={puska:1.4,harp:2.6,flas:9.5,brok:.85,kuse:1.3,zebro:1.7,kosa:1.6,revo:1.05,samo:1,hromn:1.85,svice:1.75,pist:2.1,kadi:1.65,lebk:1.5,dvoj:1.05,slzy:.95,roj:1.15,pila:.8};
+export const VK={puska:1.4,harp:2.6,flas:9.5,brok:.85,kuse:1.3,zebro:1.7,kosa:1.6,revo:1.05,samo:1,hromn:1.85,svice:1.75,pist:2.1,kadi:1.65,lebk:1.5,dvoj:1.05,slzy:.95,roj:1.15,pila:.8,hreb:2.1,cep:1.75,zvek:3,mozd:2.6,luk:1.3,lucr:3.2,flin:1.7,cibu:1.9,sekr:2.6,bic:2.3,zalm:.75,ladi:1.45};
 // ---------- stupně základního útoku ----------
 // Každá úroveň zvedne poškození, třetí a pátá přidají ještě něco navíc. Klíč s hvězdičkou násobí, ostatní se přičítají, vl jsou vrozené duše.
 export const PR={
@@ -83,7 +108,19 @@ slzy:[['Two more shards',{ks:2,roz:.1}],['Shards pierce one target',{pr:1}]],
 dvoj:[['Magazine half again as large',{'*nab':1.5}],['Fires to one side as well',{vl:{zpet:1}}]],
 harp:[['Pierces two more targets',{pr:2}],['Fires and reloads 30% faster',{'*kad':.77,'*pre':.7}]],
 flas:[['Cloud 25% larger',{'*mrak':1.25}],['Throws two flasks',{ks:1,roz:.42,'*d':.7}]],
-kosa:[['Arc 20% wider',{'*r':1.2}],['The arc flies back',{ret:1}]]};
+kosa:[['Arc 20% wider',{'*r':1.2}],['The arc flies back',{ret:1}]],
+hreb:[['Magazine half again as large',{'*nab':1.5}],['Nails pierce one target',{pr:1}]],
+cep:[['Chain 20% longer',{'*dlk':1.2}],['Swings a second censer',{ks:1,'*d':.65}]],
+zvek:[['Rings reach 25% farther',{'*dlk':1.25}],['Rings 30% faster',{'*kad':.77,'*pre':.7}]],
+mozd:[['Blast 25% wider',{'*bum':1.25}],['Fires two shells',{ks:1,'*d':.65}]],
+luk:[['Draws 25% faster',{'*kad':.77}],['Arrows pierce five more targets',{pr:5}]],
+lucr:[['Beam 40% wider',{'*r':1.4}],['Heats up twice as fast',{rz:1}]],
+flin:[['Magazine half again as large',{'*nab':1.5}],['Shots pierce one target',{pr:1}]],
+cibu:[['Burst 25% wider',{'*bum':1.25}],['Plants two bulbs',{ks:1,'*d':.7}]],
+sekr:[['Two more hatchets',{nab:2}],['Hatchets pierce two more targets',{pr:2}]],
+bic:[['Rope 20% longer',{'*dlk':1.2}],['Lashes with two ropes',{ks:1,roz:.4,'*d':.65}]],
+zalm:[['Four more pages',{nab:4}],['Pages pierce one target',{pr:1}]],
+ladi:[['Marked enemies share more damage',{rez:.2}],['Two notes at once',{ks:1,roz:.3,'*d':.65}]]};
 export const PRU=[3,5];
 // základ zbraně po stupních; proměněná zbraň střílí víc kusů už sama, proto jí stupeň poškození nesníží
 const zakl=w=>{const b=w.evo?{...ZB[w.id],...EVO[w.id].z}:{...ZB[w.id]};PRU.forEach((u,i)=>{if(w.ur<u)return;const z=PR[w.id][i][1];for(const k in z)if(k=='vl'){b.vl={...b.vl};for(const q in z.vl)b.vl[q]=(b.vl[q]||0)+z.vl[q]}else if(k[0]=='*'){const q=k.slice(1);b[q]=(b[q]||0)*(q=='d'&&w.evo?1:z[k]);if(q=='nab')b.nab=Math.round(b.nab)}else b[k]=(b[k]||0)+z[k]});return b};
@@ -107,6 +144,18 @@ slzy:{n:'Ice age',p:'Freezes everyone, clears shots',t:12,l:['Reaches 40% farthe
 dvoj:{n:'Double',p:'A twin fires beside you for 5 s',t:12,l:['Stays for 8 s','The twin fires 40% faster','Its bullets pierce','Explodes when it leaves']},
 harp:{n:'Vortex',p:'Pulls everyone in and explodes',t:10,l:['Explosion 30% larger','Pulls from twice as far','Holds two charges','Survivors are stunned for 2 s'],dva:4},
 flas:{n:'Epidemic',p:'Infects everyone, leaves four clouds',t:10,l:['Seven clouds','Clouds last twice as long','Holds two charges','Double plague dose'],dva:4},
-kosa:{n:'Reaping',p:'Two untouchable lunges',t:8,l:['Three lunges','Kills on the way heal 1','Holds two charges','Five lunges'],dva:4}};
+kosa:{n:'Reaping',p:'Two untouchable lunges',t:8,l:['Three lunges','Kills on the way heal 1','Holds two charges','Five lunges'],dva:4},
+hreb:{n:'Lid',p:'Nails everyone nearby to the floor for 2 s',t:10,l:['Holds them 1 s longer','Leaves three nails in each','Holds two charges','Tears the nails out at the end'],dva:4},
+cep:{n:'Full swing',p:'A giant censer circles you for 4 s',t:11,l:['Lasts 6 s','Swings a third wider','Leaves fire behind','Two giant censers']},
+zvek:{n:'Vespers',p:'Six tolls, each wider than the last',t:10,l:['Eight tolls','Tolls clear shots','Holds two charges','Every toll stuns'],dva:4},
+mozd:{n:'Barrage',p:'Eight shells rain on enemies',t:10,l:['Twelve shells','Blasts 25% wider','Leaves burning ground','Eighteen shells']},
+luk:{n:'Arrow rain',p:'Arrows fall on a wide area for 2 s',t:10,l:['Lasts 3 s','Arrows chill','Holds two charges','Falls in a second place as well'],dva:4},
+lucr:{n:'Revolving light',p:'A wide beam sweeps a full circle',t:10,l:['Reaches 30% farther','Blinds everyone for 1 s','Two beams','Sweeps twice']},
+flin:{n:'Encore',p:'Full speed and no ammo used for 4 s',t:12,l:['Lasts 5 s','Shots turn toward enemies','Lasts 7 s','Plays to both sides as well']},
+cibu:{n:'Flower bed',p:'Ten bulbs in a ring around you',t:9,l:['Fourteen bulbs','Bursts spread plague','Holds two charges','A second ring'],dva:4},
+sekr:{n:'Clearing',p:'Ten hatchets fly out and come back',t:9,l:['Fourteen hatchets','They return twice as strong','Holds two charges','A second volley'],dva:4},
+bic:{n:'Lasso',p:'Drags everyone in front of you close and stuns them',t:9,l:['Reaches 30% farther','Stunned 1 s longer','Catches enemies all around','Ends with a heavy blow']},
+zalm:{n:'Litany',p:'Twenty pages circle you, then fly out',t:10,l:['Thirty pages','Pages block shots','Holds two charges','Pages pierce two targets'],dva:4},
+ladi:{n:'Standing wave',p:'Marks everyone in sight, then strikes them all at once',t:10,l:['Strikes twice','Strikes are 30% stronger','Holds two charges','Stuns everyone marked'],dva:4}};
 // co přinese další úroveň: k = 'ur' základní útok, 'u2' sekundární
 export const stupen=(w,k,u=w[k]+1)=>k=='ur'?(PRU.includes(u)?PR[w.id][PRU.indexOf(u)][0]:'')||'':SEK[w.id].l[u-2]||'';

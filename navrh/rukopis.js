@@ -20,6 +20,17 @@ slzy(u,a,c,k){rozstrik(D.led,u.x,u.y,u.z,a,1.1,7,9,'#d8f6ff',.08,.03,12,.35);p(D
 dvoj(u,a,c,k,c2){p(D.zar,u.x+sin(a)*.15,u.y,u.z+cos(a)*.15,0,0,0,.06,.6*k,.95*k,c,.8);const h=C.G.h;p(D.zar,h.x-sin(a)*.8,1.25,h.z-cos(a)*.8,0,0,0,.06,.5*k,.8*k,c2,.8)},
 harp(u,a,c,k){rozstrik(D.kapka,u.x,u.y,u.z,a,.9,8,9,c,.045,.04,18,.5);E().kresba(Z.vlna,u.x,u.z,1.1,.2,c,.6)},
 flas(u,a,c){rozstrik(D.kapka,u.x,u.y,u.z,a,1.2,5,6,c,.04,.04,18,.5)},
+hreb(u,a,c,k){p(D.zar,u.x,u.y,u.z,0,0,0,.06,.5*k,.8*k,c,.7);rozstrik(D.jiskra,u.x,u.y,u.z,a,.5,3,15,c,.026,.01,8,.2)},
+cep(u,a,c){E().kresba(Z.vlna,C.G.h.x,C.G.h.z,1.6,.2,c,.4)},
+zvek(u,a,c,k){E().kresba(Z.vlna,C.G.h.x,C.G.h.z,2,.3,c,.8);p(D.zar,u.x,u.y,u.z,0,0,0,.14,.7*k,1.4*k,c,.7);E().ch.dej(1,u.x,u.y,u.z,1.3*k,.7)},
+mozd(u,a,c,k){E().usti(u,a,1.2,c,0);for(let i=N(6);i--;)p(D.kour,u.x,u.y,u.z,sin(a)*2+(R()-.5)*3,2+R()*2,cos(a)*2+(R()-.5)*3,.8+R()*.4,.3*k,1.2*k,'#a59a90',.4*k,-.3,2.4,.2,0,0,2)},
+luk(u,a,c,k){rozstrik(D.jiskra,u.x,u.y,u.z,a,.4,5,18,c,.03,.01,6,.2);E().kresba(Z.vlna,u.x,u.z,1,.16,c,.5)},
+lucr(u,a,c,k){p(D.zar,u.x,u.y,u.z,0,0,0,.1,.7*k,.9*k,c,.5)},
+flin(u,a,c,k){p(D.zar,u.x+sin(a)*.1,u.y,u.z+cos(a)*.1,0,0,0,.05,.5*k,.8*k,c,.8);if(R()<.5)p(D.jiskra,u.x,u.y,u.z,sin(a)*14,1,cos(a)*14,.16,.02,.01,c,1,10,1,0,0,.03)},
+cibu(u,a,c){rozstrik(D.kapka,u.x,u.y,u.z,a,1.2,4,5,'#5a4634',.05,.04,18,.5)},
+sekr(){},bic(){},
+zalm(u,a,c,k){p(D.zar,u.x,u.y,u.z,0,0,0,.1,.5*k,.9*k,c,.6)},
+ladi(u,a,c,k){for(let i=0;i<2;i++)E().kresba(Z.vlna,u.x+sin(a)*i*.6,u.z+cos(a)*i*.6,.9+i*.5,.2,c,.7,i*.03);p(D.zar,u.x,u.y,u.z,0,0,0,.08,.5*k,.9*k,c,.7)},
 kosa(){},svice(){},hromn(u,a,c,k){p(D.zar,u.x,u.y,u.z,0,0,0,.08,.7*k,1.2*k,c,.9);rozstrik(D.jiskra,u.x,u.y,u.z,a,2.4,6,12,c,.03,.01,4,.2)}};
 function usti(w,u,a){if(C.sim)return;USTI[w.id](u,a,w.s.bar,F1()?.3:1,w.s.bar2)}
 // ---------- stopa jednoduchých střel ----------
@@ -45,7 +56,17 @@ lebk(x,y,z,a,c,k){for(let i=0;i<2;i++)p(D.duch,x,y,z,(R()-.5)*3,1.5,(R()-.5)*3,.
 slzy(x,y,z,a,c,k){rozstrik(D.led,x,y,z,a+PI,2.2,6,8,'#d8f6ff',.09,.03,18,.45);p(D.zar,x,y,z,0,0,0,.1,.4*k,.8*k,c,.7);if(R()<.35)E().kresba(Z.mraz,x,z,.9,1.3,c,.6)},
 dvoj(x,y,z,a,c,k,kr,c2){p(D.zasah,x,y,z,0,0,0,.12,.35*k,.7*k,R()<.5?c:c2,.9)},
 harp(x,y,z,a,c,k){rozstrik(D.kapka,x,y,z,a+PI,1.4,10,10,c,.055,.05,20,.6);p(D.zasah,x,y,z,0,0,0,.14,.5*k,k,c,.9)},
-flas(){},
+flas(){},mozd(){},cibu(){},
+hreb(x,y,z,a,c,k){rozstrik(D.jiskra,x,y,z,a+PI,1.4,3,11,c,.03,.01);p(D.zasah,x,y,z,0,0,0,.09,.25*k,.5*k,c,.8)},
+cep(x,y,z,a,c,k){sek(x,y,z,a,1,c,.2);rozstrik(D.jiskra,x,y,z,a,1.2,7,14,c,.035,.01,16,.35);p(D.zasah,x,y,z,0,0,0,.14,.5*k,1.1*k,c,.9)},
+zvek(x,y,z,a,c,k){E().kresba(Z.vlna,x,z,1.2,.24,c,.7);p(D.zar,x,y,z,0,0,0,.1,.4*k,.8*k,c,.6)},
+luk(x,y,z,a,c,k,kr){C.fx({k:'sek_',x:x-sin(a)*.7,z:z-cos(a)*.7,x2:x+sin(a)*2.2,z2:z+cos(a)*2.2,y,t:.18,m:.18,c,w:.16});rozstrik(D.ulomek,x,y,z,a,.6,kr?8:4,10,'#e2d8b8',.06,.04,20,.45);if(kr)E().kresba(Z.paprsky,x,z,1.7,.25,c,.8)},
+lucr(x,y,z,a,c,k){if(R()<.6)p(D.zar,x,y,z,0,0,0,.09,.35*k,.65*k,c,.7);if(R()<.35)p(D.uhlik,x,y,z,(R()-.5)*2,2+R()*2,(R()-.5)*2,.5,.04,.01,c,1,0,.8,.4)},
+flin(x,y,z,a,c,k){p(D.zar,x,y,z,0,0,0,.07,.35*k,.6*k,c,.9);if(R()<.4)rozstrik(D.jiskra,x,y,z,a+PI,1.6,2,9,c,.025,.01)},
+sekr(x,y,z,a,c,k){sek(x,y,z,a+(R()-.5),1.1,c,.18);rozstrik(D.jiskra,x,y,z,a+PI,1.4,6,13,c,.035,.01,14,.32)},
+bic(x,y,z,a,c,k){sek(x,y,z,a+PI/2,.8,c,.12);p(D.zasah,x,y,z,0,0,0,.11,.4*k,.8*k,c,.8)},
+zalm(x,y,z,a,c,k){rozstrik(D.ulomek,x,y,z,a,2.4,4,5,'#f2ecd8',.09,.07,6,.7);p(D.zar,x,y,z,0,0,0,.09,.35*k,.7*k,c,.7)},
+ladi(x,y,z,a,c,k){E().kresba(Z.vlna,x,z,1.4,.26,c,.8);p(D.zar,x,y,z,0,0,0,.1,.4*k,.75*k,c,.7)},
 kosa(x,y,z,a,c,k){sek(x,y,z,a+(R()-.5)*1.2,1.5,c,.22);rozstrik(D.jiskra,x,y,z,a+PI/2,.6,6,15,c,.035,.01,14,.3)}};
 function dopad(w,x,y,z,a,kr){if(C.sim||C.ef.cs.t-tD<.012&&C.ef.cs.t>=tD)return;tD=C.ef.cs.t;DOPAD[w.id](x,y,z,a,w.s.bar,F1()?.4:1,kr,w.s.bar2)}
 // ---------- nástup sekundárního útoku ----------

@@ -1,4 +1,4 @@
-import{kouzla,varianta,st,NV}from'./talenty.js';
+import{kouzla,varianty,st,NV}from'./talenty.js';
 import{ruch}from'./zvuk.js';import{Z}from'./efekty.js';
 const {sin,cos,hypot,min,max,PI,atan2,random:R}=Math;
 export function trosky(C,x,z,n=10){
@@ -19,10 +19,10 @@ export function magie(C,I,dt,mraz){
  if(!G.boj||G.boj.kon)return;
  kouzla(G).forEach((V,i)=>{const chci=i?I.mag2:I.mag;if(h.mg[V.b]>0||!(chci||C.dotyk))return;
   if(G.mn.tich){if(chci)C.ui.vzal('Spells are silenced');return}
-  if(sesli(C,V,chci,mraz,1)){h.mg[V.b]=max(3,(V.cd-(st(G,V.b*NV+7)?2:0)-(varianta(G,V.b)?.[1]=='ryc'?4:0))*G.mn.kouz);(h.mgM||(h.mgM=[]))[V.b]=h.mg[V.b]}})
+  if(sesli(C,V,chci,mraz,1)){h.mg[V.b]=max(3,(V.cd-(st(G,V.b*NV+7)?2:0)-(varianty(G,V.b).includes('ryc')?4:0))*G.mn.kouz*(G.um.m_rych?.8:1));if(G.um.g_l)for(let q=0;q<3;q++)if(q!=V.b)h.mg[q]=max(0,(h.mg[q]||0)-3);if(G.um.m_dvoj&&(h.uKz=(h.uKz||0)+1)%4==0)h.mg[V.b]=.6;(h.mgM||(h.mgM=[]))[V.b]=h.mg[V.b]}})
 }
 function sesli(C,V,chci,mraz,k){
- const G=C.G,h=G.h,S=C.S,{id,c,b}=V,M=st(G,b*NV+7),X=varianta(G,b)?.[1],sir=X=='sir',d=e=>hypot(e.x-h.x,e.z-h.z),R0=16;
+ const G=C.G,h=G.h,S=C.S,{id,c,b}=V,M=st(G,b*NV+7),X=new Set(varianty(G,b)),sir=X.has('sir'),d=e=>hypot(e.x-h.x,e.z-h.z),R0=16;
  const vidim=()=>G.foes.filter(e=>!e.dead&&!(e.sn>0)&&!(e.nehm>0)&&!e.klam&&d(e)<R0&&S.vidi(h.x,h.z,e.x,e.z)).sort((a,b)=>d(a)-d(b));
  const cil=vidim(),r=(({otres:M?8.1:5.4,led:7.5,puls:8,dluh:9,mor:10,polter:6,seance:12,stin:12})[id]||16)*(sir?1.4:1),blizko=cil.filter(e=>d(e)<r),n=q=>q+(sir?2:0);
  if(k==1&&!blizko.length&&(!chci||['hrob','blesk','zaval','ohen','mor','dluh','zlato'].includes(id))){if(chci)C.ui.vzal('No target in range');return false}
@@ -34,7 +34,7 @@ function sesli(C,V,chci,mraz,k){
  const smaz=r=>G.kul=G.kul.filter(b=>d(b)>r);
  C.svetlo(x,1,z,6,c,.5);C.otres(.32);znak(x,z,1.8);ruch(id=='led'?'led':id=='blesk'?'blesk':'tajna');
  if(k==1){C.U.kouzlo();G.kouz=(G.kouz||0)+1}
- if(X=='hak')for(const e of blizko)if(!e.boss){const q=atan2(x-e.x,z-e.z),v=min(20,4+d(e)*2.6);e.kx+=sin(q)*v;e.kz+=cos(q)*v}
+ if(X.has('hak'))for(const e of blizko)if(!e.boss){const q=atan2(x-e.x,z-e.z),v=min(20,4+d(e)*2.6);e.kx+=sin(q)*v;e.kz+=cos(q)*v}
  // výbuch kouzla: zapamatuje si zasažené
  const vyb=(x,z,r,q)=>{for(const e of G.foes)if(!e.dead&&!(e.sn>0)&&hypot(e.x-x,e.z-z)<r+e.r)tref.add(e);C.vybuch(x,z,r,q)};
  switch(id){
@@ -60,11 +60,11 @@ function sesli(C,V,chci,mraz,k){
  case 'stin':G.klon={t:M?9:6,w:C.zb(),x,z,kad:0,a};C.kour(x,1,z,10,.8,['#ff9ad0','#8a2a70'],5);break;
  }
  // účinek varianty na zasažené
- function po(){for(const e of tref){if(e.dead)continue;if(X=='ohen'){e.oh=max(e.oh||0,6);e.ohS=max(e.ohS||1,sila);e.oht=3}else if(X=='led')C.stavy(e,{e_mraz:4},1);else if(X=='omr'&&!e.boss&&!['lihen','varhanik'].includes(e.k)){e.st='omr';e.t=1;if(!['lebka','netopyr'].includes(e.k))e.y=0}}if(X=='min'&&k==1)for(const e of tref)C.hodM(e.x,e.z,1);tref.clear()}
+ function po(){for(const e of tref){if(e.dead)continue;if(X.has('ohen')){e.oh=max(e.oh||0,6);e.ohS=max(e.ohS||1,sila);e.oht=3}if(X.has('led'))C.stavy(e,{e_mraz:4},1);if(X.has('omr')&&!e.boss&&!['lihen','varhanik'].includes(e.k)){e.st='omr';e.t=1;if(!['lebka','netopyr'].includes(e.k))e.y=0}}if(X.has('min')&&k==1)for(const e of tref)C.hodM(e.x,e.z,1);tref.clear()}
  if(id=='rubas'||id=='seance'||id=='polter')for(const e of blizko)tref.add(e);po();
- if(k==1){if(X=='nab')nabij();else if(X=='zar')C.zar(20);else if(X=='usk')C.vy.vrat(999);else if(X=='stit')h.stit=max(h.stit||0,1);else if(X=='lec')C.lec(2);else if(X=='cas'){G.zl=max(G.zl,1);G.zlC=max(G.zlC,G.zl)}else if(X=='duch')h.dRy=5;
-  else if(X=='leb')for(let i=0;i<3;i++){const q=R()*6.283;G.moje.push({typ:'lebka',x,z,y:1.2,vx:sin(q)*13,vz:cos(q)*13,d:4*sila,r:.45,t:2.4,m:2.4,k:4,pr:0,od:0,nav:8,ret:0,bum:1.6,hit:new Map})}
-  else if(X=='ozv')G.casy.push({t:.8,f:()=>{if(G.boj)sesli(C,V,0,mraz,.5)}})}
+ if(k==1){if(X.has('nab'))nabij();if(X.has('zar'))C.zar(20);if(X.has('usk'))C.vy.vrat(999);if(X.has('stit'))h.stit=max(h.stit||0,1);if(X.has('lec'))C.lec(2);if(X.has('cas')){G.zl=max(G.zl,1);G.zlC=max(G.zlC,G.zl)}if(X.has('duch'))h.dRy=5;
+  if(X.has('leb'))for(let i=0;i<3;i++){const q=R()*6.283;G.moje.push({typ:'lebka',x,z,y:1.2,vx:sin(q)*13,vz:cos(q)*13,d:4*sila,r:.45,t:2.4,m:2.4,k:4,pr:0,od:0,nav:8,ret:0,bum:1.6,hit:new Map})}
+  if(X.has('ozv'))G.casy.push({t:.8,f:()=>{if(G.boj)sesli(C,V,0,mraz,.5)}})}
  return true}
 export function kresliMagii(C,sv,X,zare,F,t,na){
  const {G,S}=C,h=G.h;

@@ -1,62 +1,69 @@
-// Strom povolání: tři větve po devíti uzlech. Uzel větve b má číslo b*9+j:
-// j 0 kouzlo, 1 a 2 vlastnosti (tři stupně), 3 a 4 varianty kouzla (jen jedna), 5 a 6 schopnosti, 7 mistrovství, 8 klíčový uzel (jen jeden v celém stromu).
-// Bod za každou úroveň. Účinky schopností a klíčových uzlů jsou v umeni.js, varianty kouzel v magie.js.
-import{VAR,UM,KLIC}from'./umeni.js';
-const v=(id,n,c,cd,p,a,b,x,y,s,q,m,k)=>({id,n,c,cd,p,a,b,x,y,s,q,m,k});
-export const NV=9,STUP=3;
+// Strom povolání: tři větve po osmnácti uzlech, dva rouby mezi větvemi a devět uzlů v kořenech, které mají všechna povolání stejné. Kde uzly visí a co na čem závisí, je ve stromTvar.js.
+// Uzel větve b má číslo b*18+j: 0 kouzlo, 1, 2, 9 a 10 vlastnosti, 3|4 a 11|12 varianty kouzla, 5 a 6 schopnosti, 7 mistrovství, 13|14 a 15|16 volba schopnosti, 8 a 17 klíčové uzly (jen jeden za běh, stojí dva body).
+// Bod za každou úroveň. Z dvojice s | jde mít jen jeden uzel. Účinky schopností a klíčových uzlů jsou v umeni.js, varianty kouzel v magie.js.
+import{VAR,UM,KLIC}from'./umeni.js';import{NV,N_VET,POCET,RODIC,DRUHA,KLICE}from'./stromTvar.js';
+export{NV,POCET};
+const v=(id,n,c,cd,p,a,b,x,y,s,q,m,k,[c2,d2,x2,y2,A,B,k2])=>({id,n,c,cd,p,a,b,x,y,s,q,m,k,c2,d2,x2,y2,A,B,k2});
+const klicJ=k=>KLICE.includes(k);
+// kořeny: [název, vlastnost, o kolik] nebo [název, schopnost]
+export const KOREN=[['Firm grip','sila',6],['Heavy hand','w_ruka'],['Loose grip','w_duch'],['Slow burn','zar',12],['Held note','s_sil'],['Short fuse','s_lev'],['Callus','zivot',5],['Deep breath','h_dech'],['Thick skin','h_kuze']],ROUB=[['Shared sap','g_l'],['Shared shade','g_p']];
+const CKOR='#d8c49a',CROUB='#c9d2dc';
 export const stromy={
 hrobnik:[
- v('hrob','Death knell','#a9ecc2',12,'Drains up to four targets. Each restores 1 health.',['Steady hand','sila',5],['Grave soil','zivot',3],['Second toll','ozv'],['Mass funeral','sir'],['Final breath','z_slab'],['Ledger of the dead','k_ser'],'Double healing','kl_zen'),
- v('rubas','Shroud','#88baff',14,'Invulnerable for 2 s and clears nearby shots.',['Iron hem','pancir',2],['Eternal rest','regen',2],['Quiet hour','cas'],['Cold linen','led'],['Close call','d_lec'],['Grudge','r_msta'],'Protection lasts 3 s','kl_smrt'),
- v('exhum','Exhumation','#ffbf70',10,'Three explosions in a line ahead of you.',['Deep dig','lopata',16],['Gunpowder','vybuch',9],['Bone harvest','leb'],['Grave fire','ohen'],['Practised hands','l_hrob'],['Volatile dead','k_vyb'],'Five explosions in a line','kl_zeme')],
+ v('hrob','Death knell','#a9ecc2',12,'Drains up to four targets. Each restores 1 health.',['Steady hand','sila',5],['Grave soil','zivot',3],['Second toll','ozv'],['Mass funeral','sir'],['Final breath','z_slab'],['Ledger of the dead','k_ser'],'Double healing','kl_zen',[['Cold hands','krit',6],['Long watch','regen',3],['led'],['leb'],[['Last mourner','z_sam'],['Full churchyard','z_dav']],[['Tithe of life','k_lec'],['Reaping pace','k_rych']],'kl_sber']),
+ v('rubas','Shroud','#88baff',14,'Invulnerable for 2 s and clears nearby shots.',['Iron hem','pancir',2],['Eternal rest','regen',2],['Quiet hour','cas'],['Cold linen','led'],['Close call','d_lec'],['Grudge','r_msta'],'Protection lasts 3 s','kl_smrt',[['Winding cloth','zivot',5],['Quiet step','pohyb',6],['zar'],['duch'],[['From the shadow','d_vlk'],['Held breath','d_kou']],[['Evensong','r_lec'],['Burial coat','r_stit']],'kl_duch']),
+ v('exhum','Exhumation','#ffbf70',10,'Three explosions in a line ahead of you.',['Deep dig','lopata',16],['Gunpowder','vybuch',9],['Bone harvest','leb'],['Grave fire','ohen'],['Practised hands','l_hrob'],['Volatile dead','k_vyb'],'Five explosions in a line','kl_zeme',[['Sexton’s back','zivot',5],['Wide grave','dosah',12],['omr'],['min'],[['Decent burial','l_lec'],['Dig and load','l_nab']],[['Loose skulls','k_leb'],['Spent brass','k_nab']],'kl_dvoj'])],
 kopac:[
- v('otres','Earthquake','#ff9952',9,'Breaks nearby walls and knocks enemies back.',['Heavy blade','lopata',20],['Iron boots','pancir',2],['Aftershock','ozv'],['Dizzying blow','omr'],['Ground wave','l_vlna'],['Full swing','l_kruh'],'50% larger radius','kl_obr'),
- v('kov','Iron skin','#e2c294',16,'Shield that absorbs two hits.',['Riveting','pancir',3],['Granite heart','zivot',3],['Forge charge','zar'],['Quick rivets','ryc'],['Stand firm','r_zem'],['Shock plate','r_vlna'],'Shield absorbs three hits','kl_brn'),
- v('zaval','Cave-in','#ffda7e',12,'Drops rocks on the three nearest targets.',['Powder store','vybuch',11],['Wide swing','dosah',8],['Rockslide','sir'],['Smelter','ohen'],['Against the wall','l_zed'],['Buried alive','l_lec'],'Hits up to five targets','kl_lom')],
+ v('otres','Earthquake','#ff9952',9,'Breaks nearby walls and knocks enemies back.',['Heavy blade','lopata',20],['Iron boots','pancir',2],['Aftershock','ozv'],['Dizzying blow','omr'],['Ground wave','l_vlna'],['Full swing','l_kruh'],'50% larger radius','kl_obr',[['Broad back','zivot',5],['Heavy swing','sila',8],['led'],['leb'],[['Quick spade','l_rych'],['Hot iron','l_ohn']],[['Worked metal','l_zar'],['Shovel and shell','l_nab']],'kl_lav']),
+ v('kov','Iron skin','#e2c294',16,'Shield that absorbs two hits.',['Riveting','pancir',3],['Granite heart','zivot',3],['Forge charge','zar'],['Quick rivets','ryc'],['Stand firm','r_zem'],['Shock plate','r_vlna'],'Shield absorbs three hits','kl_brn',[['Bedrock','regen',3],['Iron rations','zivot',5],['nab'],['lec'],[['Rooted','r_stoj'],['Riveted coat','r_stit']],[['Temper','r_msta'],['Water break','r_lec']],'kl_trn']),
+ v('zaval','Cave-in','#ffda7e',12,'Drops rocks on the three nearest targets.',['Powder store','vybuch',11],['Wide swing','dosah',8],['Rockslide','sir'],['Smelter','ohen'],['Against the wall','l_zed'],['Buried alive','l_lec'],'Hits up to five targets','kl_lom',[['Long fuse','vybuch',16],['Loose stone','lopata',22],['omr'],['ozv'],[['Down and out','z_omr'],['Arm’s length','z_bli']],[['Unstable ground','k_vyb'],['Big game','z_vel']],'kl_dul'])],
 posel:[
- v('cas','Stolen time','#6eeaff',11,'Slows the world around you for 2 s.',['Light step','pohyb',5],['Haste','tempo',7],['Reloaded','nab'],['Second breath','usk'],['Momentum','b_beh'],['Fast hands','p_ryc'],'Slowdown lasts 3 s','kl_cas'),
- v('stih','Unerring','#ff9282',12,'All shots are critical for 2 s.',['Sharp eye','krit',4],['Long road','dosah',10],['Full magazine','nab'],['Choir of aim','duch'],['Opening shot','z_prvni'],['Blind side','z_zad'],'Critical shots for 3 s','kl_oko'),
- v('vitr','Following wind','#9defbf',10,'Restores stamina, reloads and speeds up fire for 3 s.',['Second wind','regen',2],['Runner','pohyb',5],['Tail wind','ryc'],['Swept along','hak'],['Slipstream','d_sil'],['Loading roll','d_nab'],'Faster fire lasts 5 s','kl_beh')],
+ v('cas','Stolen time','#6eeaff',11,'Slows the world around you for 2 s.',['Light step','pohyb',5],['Haste','tempo',7],['Reloaded','nab'],['Second breath','usk'],['Momentum','b_beh'],['Fast hands','p_ryc'],'Slowdown lasts 3 s','kl_cas',[['No time to lose','tempo',9],['Pocket watch','zar',14],['zar'],['stit'],[['Quickening','k_rych'],['Second gear','s_rych']],[['No empty hands','k_nab'],['Loose cartridges','p_kruh']],'kl_hod']),
+ v('stih','Unerring','#ff9282',12,'All shots are critical for 2 s.',['Sharp eye','krit',4],['Long road','dosah',10],['Full magazine','nab'],['Choir of aim','duch'],['Opening shot','z_prvni'],['Blind side','z_zad'],'Critical shots for 3 s','kl_oko',[['Clean barrel','sila',8],['Steady breath','krit',6],['cas'],['ryc'],[['Far sight','z_dal'],['Duel','z_sam']],[['Caught out','z_omr'],['Finishing shot','z_slab']],'kl_jed']),
+ v('vitr','Following wind','#9defbf',10,'Restores stamina, reloads and speeds up fire for 3 s.',['Second wind','regen',2],['Runner','pohyb',5],['Tail wind','ryc'],['Swept along','hak'],['Slipstream','d_sil'],['Loading roll','d_nab'],'Faster fire lasts 5 s','kl_beh',[['Lean and light','pohyb',7],['Letter bag','stesti',12],['lec'],['duch'],[['Running shot','d_vlk'],['Cold draught','d_led']],[['Light feet','d_zab'],['Narrow miss','d_lec']],'kl_vich'])],
 zvonik:[
- v('blesk','Storm bell','#bb9dff',9,'Calls lightning on the five nearest targets.',['Lightning rod','zivly',13],['Rhythm','tempo',6],['Rolling thunder','ozv'],['Stunning peal','omr'],['Struck by toll','k_kou'],['Overcharge','m_sil'],'Lightning on eight targets','kl_bou'),
- v('rez','Resonance','#ffd961',14,'Adds 30% charge before bonuses and deflects nearby shots.',['Glowing metal','zar',12],['Echo','vybuch',9],['Tempered','stit'],['Shared note','duch'],['Afterglow','s_kou'],['Thick bronze','s_stit'],'Adds 50% charge before bonuses','kl_pret'),
- v('puls','Triple strike','#ff8a4c',12,'Three pressure waves knock the crowd back.',['Heavy bell','sila',6],['Resounding','dosah',8],['Frozen bronze','led'],['Wider ring','sir'],['Deafening','s_omr'],['Bell spade','l_zar'],'Two more waves','kl_zvon')],
+ v('blesk','Storm bell','#bb9dff',9,'Calls lightning on the five nearest targets.',['Lightning rod','zivly',13],['Rhythm','tempo',6],['Rolling thunder','ozv'],['Stunning peal','omr'],['Struck by toll','k_kou'],['Overcharge','m_sil'],'Lightning on eight targets','kl_bou',[['Storm front','zivly',18],['Bell tower','dosah',12],['sir'],['zar'],[['Short rests','m_rych'],['Fourth bell','m_dvoj']],[['Ringing ears','m_rez'],['Feedback','m_zar']],'kl_mrak']),
+ v('rez','Resonance','#ffd961',14,'Adds 30% charge before bonuses and deflects nearby shots.',['Glowing metal','zar',12],['Echo','vybuch',9],['Tempered','stit'],['Shared note','duch'],['Afterglow','s_kou'],['Thick bronze','s_stit'],'Adds 50% charge before bonuses','kl_pret',[['Tuned bronze','zar',16],['Shock wave','vybuch',14],['usk'],['cas'],[['Third strike','s_dvoj'],['Warm bronze','s_lec']],[['Bronze skin','r_stit'],['Struck back','r_vlna']],'kl_tich']),
+ v('puls','Triple strike','#ff8a4c',12,'Three pressure waves knock the crowd back.',['Heavy bell','sila',6],['Resounding','dosah',8],['Frozen bronze','led'],['Wider ring','sir'],['Deafening','s_omr'],['Bell spade','l_zar'],'Two more waves','kl_zvon',[['Church bell','sila',8],['Long rope','lopata',22],['hak'],['ozv'],[['Dazed','z_omr'],['Double time','s_rych']],[['Low note','l_vlna'],['Cold iron','l_led']],'kl_ozv'])],
 vdovec:[
- v('led','Winter mourning','#79deff',10,'Freezes nearby regular enemies and dissolves shots.',['Ice veins','zivly',12],['Hardiness','pancir',2],['Long winter','sir'],['Ice bones','leb'],['Frostbite','z_mraz'],['Cold wake','d_led'],'Doubles freeze duration','kl_tri'),
- v('ohen','Funeral pyre','#ff844a',11,'Three fire strikes on enemies.',['Ashes','vybuch',11],['Quick pyre','zar',10],['Rekindled','ozv'],['Drawn to light','hak'],['Kindling','z_hori'],['Bone dust','p_kruh'],'Five fire strikes','kl_poh'),
- v('mor','Black veil','#cbff6a',10,'Infects visible enemies nearby with plague.',['Poison tip','zivly',14],['Blood bond','kradez',1],['Bitter cure','lec'],['Creeping rot','sir'],['Weakened','z_jed'],['Restless skulls','k_leb'],'Double plague dose','kl_nos')],
+ v('led','Winter mourning','#79deff',10,'Freezes nearby regular enemies and dissolves shots.',['Ice veins','zivly',12],['Hardiness','pancir',2],['Long winter','sir'],['Ice bones','leb'],['Frostbite','z_mraz'],['Cold wake','d_led'],'Doubles freeze duration','kl_tri',[['Deep frost','zivly',18],['Black coat','pancir',3],['ozv'],['stit'],[['Winter ground','l_led'],['Cold shoulder','r_vlna']],[['Left behind','d_min'],['Passing chill','d_omr']],'kl_kra']),
+ v('ohen','Funeral pyre','#ff844a',11,'Three fire strikes on enemies.',['Ashes','vybuch',11],['Quick pyre','zar',10],['Rekindled','ozv'],['Drawn to light','hak'],['Kindling','z_hori'],['Bone dust','p_kruh'],'Five fire strikes','kl_poh',[['Bright pyre','zivly',18],['Smoke','pohyb',6],['sir'],['leb'],[['Burning train','d_hor'],['Ember spade','l_ohn']],[['Dry bones','k_vyb'],['Long procession','k_ser']],'kl_zar']),
+ v('mor','Black veil','#cbff6a',10,'Infects visible enemies nearby with plague.',['Poison tip','zivly',14],['Blood bond','kradez',1],['Bitter cure','lec'],['Creeping rot','sir'],['Weakened','z_jed'],['Restless skulls','k_leb'],'Double plague dose','kl_nos',[['Strong dose','zivly',18],['Leeches','kradez',2],['led'],['omr'],[['Among many','z_dav'],['Failing breath','z_slab']],[['Black harvest','k_lec'],['Slow mending','r_lec']],'kl_inf'])],
 kramar:[
- v('zlato','Golden rain','#ffcc54',10,'Hits up to five targets and pulls in all coins.',['Gold digger','sklizen',3],['Lucky hand','stesti',7],['Tip jar','min'],['Bright coins','cas'],['Appraisal','k_min'],['Compound interest','e_uro'],'Each hit is 60% stronger','kl_zla'),
- v('dluh','Blood debt','#fa7e83',12,'Hits nearby targets. Every 10 coins held add 1 power, up to 8. Coins are kept.',['Collection','sila',7],['Long fingers','magnet',19],['Repossession','lec'],['Bailiff','hak'],['Haggling','e_sle'],['Second offer','e_odm'],'Bonus limit rises to 16','kl_dlu'),
- v('sklad','Black market','#97ebce',14,'Reloads all weapons and firing uses no ammo for 2 s.',['Supplies','tempo',6],['Insurance','zivot',3],['Hired hands','duch'],['Hot goods','zar'],['Deep pockets','a_mag'],['Relay trade','a_sta'],'Free ammo for 3 s','kl_zbr')],
+ v('zlato','Golden rain','#ffcc54',10,'Hits up to five targets and pulls in all coins.',['Gold digger','sklizen',3],['Lucky hand','stesti',7],['Tip jar','min'],['Bright coins','cas'],['Appraisal','k_min'],['Compound interest','e_uro'],'Each hit is 60% stronger','kl_zla',[['Full pockets','sklizen',4],['Good fortune','stesti',12],['sir'],['ohen'],[['Valued customer','z_vel'],['First offer','z_prvni']],[['Small change','e_zak'],['Treasure sense','l_hrob']],'kl_lich']),
+ v('dluh','Blood debt','#fa7e83',12,'Hits nearby targets. Every 10 coins held add 1 power, up to 8. Coins are kept.',['Collection','sila',7],['Long fingers','magnet',19],['Repossession','lec'],['Bailiff','hak'],['Haggling','e_sle'],['Second offer','e_odm'],'Bonus limit rises to 16','kl_dlu',[['Hard terms','sila',8],['Sharp pen','krit',6],['omr'],['led'],[['Close dealing','z_bli'],['Bad blood','r_msta']],[['Three for two','s_dvoj'],['Rush order','s_rych']],'kl_exe']),
+ v('sklad','Black market','#97ebce',14,'Reloads all weapons and firing uses no ammo for 2 s.',['Supplies','tempo',6],['Insurance','zivot',3],['Hired hands','duch'],['Hot goods','zar'],['Deep pockets','a_mag'],['Relay trade','a_sta'],'Free ammo for 3 s','kl_zbr',[['Quick delivery','tempo',9],['Heavy crates','pancir',3],['stit'],['cas'],[['Ready stock','p_ryc'],['Refund','k_nab']],[['Shop assistants','a_ryc'],['Long reach','a_dal']],'kl_sklad'])],
 medium:[
- v('seance','Séance','#b9a2ff',14,'Floating weapons fire three times as fast for 4 s.',['Open door','duch',9],['Whispers','tempo',5],['Answered call','leb'],['Shared breath','lec'],['Restless arms','a_ryc'],['Guided hand','a_kri'],'Lasts 6 s','kl_sbo'),
- v('polter','Poltergeist','#8fd8ff',11,'Floating weapons whirl around you for 4 s and cut everything nearby.',['Rattling','lopata',14],['Cold spot','pancir',2],['Slammed doors','omr'],['Undertow','hak'],['Warding circle','a_stit'],['Haunted step','d_omr'],'Whirl lasts 6 s','kl_zrc'),
- v('stin','Shade','#ff9ad0',16,'A shade with your weapon fights beside you for 6 s.',['Pale twin','sila',5],['Thin veil','krit',4],['Full hands','nab'],['Borrowed breath','zar'],['Spirit toll','m_rez'],['Soul reserve','d_zab'],'The shade stays for 9 s','kl_dum')]
+ v('seance','Séance','#b9a2ff',14,'Floating weapons fire three times as fast for 4 s.',['Open door','duch',9],['Whispers','tempo',5],['Answered call','leb'],['Shared breath','lec'],['Restless arms','a_ryc'],['Guided hand','a_kri'],'Lasts 6 s','kl_sbo',[['Full table','duch',14],['Cold draught','zivly',16],['zar'],['stit'],[['Far voices','a_dal'],['Passing hands','a_sta']],[['Protective spirits','a_hn'],['Called back','k_leb']],'kl_vude']),
+ v('polter','Poltergeist','#8fd8ff',11,'Floating weapons whirl around you for 4 s and cut everything nearby.',['Rattling','lopata',14],['Cold spot','pancir',2],['Slammed doors','omr'],['Undertow','hak'],['Warding circle','a_stit'],['Haunted step','d_omr'],'Whirl lasts 6 s','kl_zrc',[['Broken plates','duch',14],['Heavy curtains','zivot',5],['led'],['ohen'],[['Salt line','r_stit'],['Trance','r_stoj']],[['Cold lantern','d_min'],['Will-o’-wisp','d_hor']],'kl_tan']),
+ v('stin','Shade','#ff9ad0',16,'A shade with your weapon fights beside you for 6 s.',['Pale twin','sila',5],['Thin veil','krit',4],['Full hands','nab'],['Borrowed breath','zar'],['Spirit toll','m_rez'],['Soul reserve','d_zab'],'The shade stays for 9 s','kl_dum',[['Dark twin','sila',8],['Second sight','krit',6],['usk'],['ryc'],[['Kind ghost','m_lec'],['Open channel','m_rych']],[['Answered','k_kou'],['Echoed step','d_kou']],'kl_dvo'])]
 };
 export function zaloz(G,i=0){G.tal={uzly:{[i*NV]:1},kouzla:[i]};G.um={};G.h.mg=[0,0,0]}
+// co je uzel k zač: druh, název, hodnoty, nejvyšší stupeň, cena
+export function data(rem,k){if(k>=56){const[n,id,q]=KOREN[k-56];return{t:q?'vl':'um',n,id,q,m:q?2:1,c:CKOR,vet:'Roots'}}if(k>=N_VET){const[n,id]=ROUB[k-N_VET];return{t:'um',n,id,m:1,c:CROUB,vet:'Graft'}}
+ const V=stromy[rem][k/NV|0],j=k%NV,z={c:V.c,vet:V.n+' branch',m:1},vl=([n,id,q],m)=>({...z,t:'vl',n,id,q,m}),um=([n,id])=>({...z,t:'um',n,id}),va=([n,id],nn)=>({...z,t:'va',n:nn||n,id});
+ return[()=>({...z,t:'ko',n:V.n,id:V.id}),()=>vl(V.a,3),()=>vl(V.b,3),()=>va(V.x),()=>va(V.y),()=>um(V.s),()=>um(V.q),()=>({...z,t:'mi',n:'Mastery',id:'mistr'}),()=>({...z,t:'kl',n:KLIC[V.k][0],id:V.k}),()=>vl(V.c2,2),()=>vl(V.d2,2),()=>va([VARN[V.x2[0]],V.x2[0]]),()=>va([VARN[V.y2[0]],V.y2[0]]),()=>um(V.A[0]),()=>um(V.A[1]),()=>um(V.B[0]),()=>um(V.B[1]),()=>({...z,t:'kl',n:KLIC[V.k2][0],id:V.k2})][j]()}
+const VARN={ozv:'Second voice',sir:'Wider reach',ohen:'Open flame',led:'Cold touch',leb:'Restless heads',nab:'Fresh rounds',zar:'Live current',usk:'Clear lungs',stit:'Warding word',lec:'Kind word',cas:'Held moment',hak:'Drawn in',duch:'Chorus',ryc:'Short rest',min:'Toll',omr:'Heavy silence'};
+export const cena=k=>klicJ(k)?2:1;
 // body: tři do začátku, pak jeden za úroveň; odměny a kaple přidávají G.bodN
-export const ziskane=G=>1+(G.bodN||0)+G.lv,utracene=G=>Object.values(G.tal.uzly).reduce((a,b)=>a+b,0)-1,body=G=>Math.max(0,ziskane(G)-utracene(G));
+export const ziskane=G=>1+(G.bodN||0)+G.lv,utracene=G=>Object.entries(G.tal.uzly).reduce((a,[k,n])=>a+n*cena(+k),0)-1,body=G=>Math.max(0,ziskane(G)-utracene(G));
 export const st=(G,k)=>G.tal?.uzly[k]||0,vetev=(G,b)=>{let n=0;for(let j=1;j<NV;j++)n+=st(G,b*NV+j);return n};
-export const maKlic=G=>[0,1,2].find(b=>st(G,b*NV+8))??-1;
+export const maKlic=G=>KLICE.find(k=>st(G,k))??-1;
 // proč uzel nejde koupit; prázdný řetězec = jde
-export function proc(G,k){const b=k/NV|0,j=k%NV,u=st(G,k),n=vetev(G,b);
- if(j==1||j==2?u>=STUP:u)return 'Learned';
- if(j&&!st(G,b*NV))return 'Needs the spell above it';
- if(j==3||j==4){if(st(G,b*NV+7-j))return 'Excludes the other variant';if(n<2)return `Needs ${2-n} more in this branch`}
- if((j==5||j==6)&&n<3)return `Needs ${3-n} more in this branch`;
- if(j==7&&n<5)return `Needs ${5-n} more in this branch`;
- if(j==8){if(!st(G,b*NV+7))return 'Needs mastery';if(maKlic(G)>=0)return 'Only one keystone per run'}
- return body(G)>0?'':'No points'}
-export function ucit(C,k){const G=C.G,b=k/NV|0,j=k%NV;if(!(k>=0&&k<27)||proc(G,k))return false;const V=stromy[G.rem][b];G.tal.uzly[k]=st(G,k)+1;
- if(!j){if(G.tal.kouzla.length<2)G.tal.kouzla.push(b)}
- else if(j<3){const[,s,n]=V[j==1?'a':'b'];C.obch.pridejS(s,n)}
- else if(j==5||j==6)pridejUm(G,V[j==5?'s':'q'][1]);else if(j==8)pridejUm(G,V.k);
+export function proc(G,k){const u=st(G,k),r=RODIC[k];
+ if(u>=data(G.rem,k).m)return 'Learned';
+ if(DRUHA[k]!=null&&st(G,DRUHA[k]))return `Excluded by ${data(G.rem,DRUHA[k]).n}`;
+ if(klicJ(k)&&maKlic(G)>=0)return 'Only one keystone per run';
+ if(r.length){if(k>=N_VET&&k<56){const c=r.find(q=>!st(G,q));if(c!=null)return `Needs ${data(G.rem,c).n}`}else if(!r.some(q=>st(G,q)))return `Needs ${r.map(q=>data(G.rem,q).n).join(' or ')}`}
+ const c=cena(k)-body(G);return c<=0?'':body(G)?`Needs ${cena(k)} points`:'No points'}
+export function ucit(C,k){const G=C.G;if(!(k>=0&&k<POCET)||proc(G,k))return false;const d=data(G.rem,k);G.tal.uzly[k]=st(G,k)+1;
+ if(d.t=='ko'){if(G.tal.kouzla.length<2)G.tal.kouzla.push(k/NV|0)}else if(d.t=='vl')C.obch.pridejS(d.id,d.q);else if(d.t=='um'||d.t=='kl')G.um[d.id]=(G.um[d.id]||0)+1;
  C.prepocti();return true}
-const pridejUm=(G,id)=>G.um[id]=(G.um[id]||0)+1;
 // nasazení naučeného kouzla do pozice 0 (E) nebo 1 (R)
 export function nasad(G,b,i){const l=G.tal.kouzla;if(!st(G,b*NV))return;const j=l.indexOf(b);if(j>=0)l[j]=l[i]??l[j];l[i]=b;G.tal.kouzla=l.filter((q,a)=>q!=null&&l.indexOf(q)==a)}
 export const kouzla=G=>G.tal?G.tal.kouzla.map(b=>({...stromy[G.rem][b],b})):[];
-export const varianta=(G,b)=>st(G,b*NV+3)?stromy[G.rem][b].x:st(G,b*NV+4)?stromy[G.rem][b].y:null;
-// popis uzlu pro obrazovku: název, text, stupeň, nejvyšší stupeň
-export function uzel(rem,k,ST){const V=stromy[rem][k/NV|0],j=k%NV;return j==0?{n:V.n,p:V.p,d:`Cooldown ${V.cd} s`,m:1,typ:'Spell'}:j<3?(([n,s,q])=>({n,p:`${ST[s][0]} +${q}${ST[s][1]} per rank`,m:STUP,typ:'Trait',ik:ST[s][4]}))(V[j==1?'a':'b']):j<5?(([n,x])=>({n,p:VAR[x][0],m:1,typ:'Spell variant',ik:'v_'+x}))(V[j==3?'x':'y']):j<7?(([n,x])=>({n,p:UM[x],m:1,typ:'Skill',ik:x}))(V[j==5?'s':'q']):j==7?{n:'Mastery',p:`${V.m}. Cooldown 2 s shorter.`,m:1,typ:'Mastery',ik:'mistr'}:{n:KLIC[V.k][0],p:KLIC[V.k][1],m:1,typ:'Keystone',ik:V.k}}
+// naučené varianty kouzla ve větvi b
+export const varianty=(G,b)=>{const V=stromy[G.rem][b];return[[3,V.x[1]],[4,V.y[1]],[11,V.x2[0]],[12,V.y2[0]]].filter(([j])=>st(G,b*NV+j)).map(a=>a[1])};
+// popis uzlu pro obrazovku: název, text, nejvyšší stupeň, druh, ikona
+const TYP={ko:'Spell',vl:'Trait',va:'Spell variant',um:'Skill',mi:'Mastery',kl:'Keystone'};
+export function uzel(rem,k,ST){const d=data(rem,k),V=stromy[rem][k/NV|0];return{n:d.n,m:d.m,c:d.c,vet:d.vet,typ:TYP[d.t],t:d.t,ik:d.t=='ko'?'k_'+d.id:d.t=='vl'?ST[d.id][4]:d.t=='va'?'v_'+d.id:d.id,d:d.t=='ko'?`Cooldown ${V.cd} s`:'',p:d.t=='ko'?V.p:d.t=='vl'?`${ST[d.id][0]} +${d.q}${ST[d.id][1]}${d.m>1?' per rank':''}`:d.t=='va'?VAR[d.id][0]:d.t=='um'?UM[d.id]:d.t=='mi'?`${V.m}. Cooldown 2 s shorter.`:KLIC[d.id][1]}}

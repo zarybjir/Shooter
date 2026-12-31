@@ -1,7 +1,7 @@
 import{stinLebky,des}from'./des.js';
 import{opasek,sukne,holen,zbroj,manzeta,hadry,klobouk,plast}from'./rezba.js';
 // Postavy: modely po dílech. Počátky dílů jsou v kloubech, končetiny míří po ose -Y, dopředu je +Z. Pohyb řeší kostra.js a pohyb.js.
-import{Kus,Dil}from'./jadro.js';import{MIRY}from'./kostra.js';import{UCHY}from'./pohyb.js';import{UCHOPY}from'./uchopy.js';import{D2,POC2}from'./postavy2.js';import{ZBR}from'./zbrojnice.js';import{ZR,zruda}from'./zrudy.js';import{NX,nasadNove}from'./nemrtvi.js';import{POCF,NASF}from'./farnici.js';import{POCK}from'./kult.js';
+import{Kus,Dil}from'./jadro.js';import{MIRY}from'./kostra.js';import{UCHY}from'./pohyb.js';import{UCHOPY}from'./uchopy.js';import{D2,POC2}from'./postavy2.js';import{ZBR}from'./zbrojnice.js';import{ZBR2}from'./zbrojnice2.js';import{ZR,zruda}from'./zrudy.js';import{NX,nasadNove}from'./nemrtvi.js';import{POCF,NASF}from'./farnici.js';import{POCK}from'./kult.js';
 const PI=Math.PI,{sin,cos,abs}=Math,KO='#e6dac0',KS='#c0ac86',CE='#0a090b',RU='#7c1420',RT='#5a1018',ZL='#b08a3c',OC='#a4a8ae',ZE='#3a3b41',DR='#5a3a24';
 let sem=11;const R=()=>(sem=(sem*16807)%2147483647)/2147483647,j=v=>(R()-.5)*v;
 // ---------- stavební prvky ----------
@@ -145,7 +145,7 @@ D.hrob={
  hromn(k){k.mat('drevo').c('#3a281c',.017,.02,.3,[0,.04,0],0,0,0,8);k.mat('kov');k.c('#54575d',.014,.014,.4,[0,-.26,0],0,.85,0,7);for(let i=0;i<9;i++)k.t('#a8703c',.026,.0065,[0,-.1-i*.02,0],[PI/2,0,0],6.283,.9,0,10);for(const s of[-1,1])k.h('#6a6d73',[[0,-.4,0],[s*.075,-.45,0],[s*.085,-.54,0],[s*.035,-.64,0]],.012,.005,.9,0,8,5);k.h('#6a6d73',[[0,-.4,0],[0,-.45,.06],[0,-.54,.07],[0,-.62,.03]],.01,.004,.9,0,7,4);k.mat('sklo').b('#9fdcf4',[0,-.52,0],[.024,.05,.024],0,0,.9,3)},
  roj(k){k.mat('drevo').c('#3a281c',.016,.018,.22,[0,.02,0],0,0,0,7);k.mat('latka');vl(k,'#a08458',[[0,.08],[.045,.09],[.075,.14],[.072,.17],[.105,.2],[.1,.25],[.12,.28],[.108,.33],[.11,.36],[.085,.4],[.08,.43],[.04,.47],[0,.475]],[1,1,1],0,0,18);vl(k,'#7a6240',[[.06,.12],[.082,.15],[.06,.17]],[1,1,1],0,0,18);k.b(CE,[0,-.465,.0],[.028,.014,.028],0,0,0,2);for(let i=0;i<7;i++){const a=i*2.1,y=.18+i*.035;k.b('#2a1e10',[sin(a)*.112,-y,cos(a)*.112],[.01,.016,.01],0,0,0,1)}},
  lebk(k){k.mat('drevo');bok(k,DR,[[-.03,.05],[.03,.04],[.01,.26],[-.08,.28],[-.085,.22]],.044);k.mat('kov');vl(k,'#44474d',[[.03,-.04],[.055,.0],[.058,.1],[.066,.3],[.082,.4],[.086,.42],[.07,.43]],[1,1,1],[0,0,.02],0,14,.85);for(const y of[.04,.2,.4])k.t(ZL,.064+y*.05,.008,[0,-y,.02],[PI/2,0,0],6.283,.9,0,14);leb2(k,0,-.44,.02,.42,PI/2)},
-};Object.assign(D.hrob,ZBR);
+};Object.assign(D.hrob,Object.assign(ZBR,ZBR2));
 // ---------- kostlivci ----------
 const kostliv=(o={})=>({pan(k){panev(k);o.pan?.(k)},trup(k){kos(k);o.trup?.(k)},hlava(k){lebka(k,1.04,o.oc);o.hlava?.(k)},cel(k){celist(k,1.04)},ram:k=>{kst(k,.31);o.ram?.(k)},pre:k=>predl(k,.27),ruk:k=>{k.mat('kost');pest(k,KO,.9)},ste:k=>kst(k,.46,.021),hol(k){kst(k,.45,.018);o.hol?.(k)},bot:k=>chod(k)});
 miry('kostra',{kul:.35,hop:1.5,sw:.045,ram:.8,a1:.31,rm:.19,ry:.385,rz:-.0});
@@ -261,7 +261,7 @@ D.lebka={telo(k){lebka(k,1.75,'#ff8a2a',KO,[0,-.2,0]);for(const s of[-1,1])k.h('
 
 export let P={};
 // kolik kusů dílu smí být naráz na obrazovce, včetně ležících těl
-const POC={hrob:4,kostra:34,strel:24,doktor:14,reznik:10,vdova:12,kat:4,pes:30,lebka:50,mnich:12,plivac:12,mimik:8,zvonik:14,duch:14,jezd:8,kun:8,pavouk:16,varhan:6,hrac:6,rakvar:12},NAS={ste:2,hol:2,bot:2,ram:2,pre:2,ruk:2,cip:9,cip2:9,car:5,clan:4,lal:5,jaz:3,ocas:2,lamp:1},HU={kostra:.85,strel:.85,pes:.85,lebka:.8,hrob:.55};
+const POC={hrob:4,kostra:34,strel:24,doktor:14,reznik:10,vdova:12,kat:4,pes:30,lebka:50,mnich:12,plivac:12,mimik:8,zvonik:14,duch:14,jezd:8,kun:8,pavouk:16,varhan:6,hrac:6,rakvar:12},NAS={sekr:5,ste:2,hol:2,bot:2,ram:2,pre:2,ruk:2,cip:9,cip2:9,car:5,clan:4,lal:5,jaz:3,ocas:2,lamp:1},HU={kostra:.85,strel:.85,pes:.85,lebka:.8,hrob:.55};
 import{rubas}from"./rubas.js";
 // Pistolová rukojeť s lučíkem a spouští pod zbraněmi, které se drží za krk pažby: dává ruce něco, co jde opravdu obejmout.
 // Leží v ose úchopu pravé ruky (pohyb.js: dno = spodek zbraně, sk sklon), prostředník jde těsně pod lučík, ukazovák do něj.
