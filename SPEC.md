@@ -18,7 +18,7 @@ Prohlížeč s WebGL 2: počítač, Legion Go S, telefon. Three.js 0.180 uložen
 - Zbraně, strom, duše, relikvie, skutky a kaple jsou pro oba režimy společné.
 
 ## Příběh
-Lidé zaživa pohřbili Smrt a na její hrob přivázali zvonek. Od té doby nikdo nezůstane mrtvý a mrtvých je stokrát víc než živých. Dnes v noci zvonek zvoní. Hrdina jde po provázku dolů a rozhodne, jestli Smrt pustí ven.
+Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal ji hlídat. Od té doby nikdo nezůstane mrtvý a mrtvých je stokrát víc než živých. Dnes v noci zvonek zvoní. Hrdina jde po provázku dolů a rozhodne, jestli Smrt pustí ven.
 - Příběh se musí dát převyprávět třemi větami. Žádná data, částky ani životopisy.
 - Provázek leží na zemi a vede od vchodu k bossovi každého patra. S hloubkou se zvonek ozývá hlasitěji.
 - Bossové jsou mrtví, kteří se nechtějí vrátit do hrobu. Každý má jméno podle role a jednu větu.
@@ -125,6 +125,7 @@ Lidé zaživa pohřbili Smrt a na její hrob přivázali zvonek. Od té doby nik
 - 31. 12. 2026: každá zbraň má vlastní barvu, ústí, stopu a dopad, závěr obrazu barvu efektů nepřelívá do barev místa. Karta zbraně ukazuje oba útoky živě.
 - Ověřeno botem: obtížnost zůstává přibližně jako dřív, 126 až 148 zabití za minutu proti 122 až 150 (výhry 4 ze 6 shora, 2 ze 3 z první osoby, 4 z 8 se svícemi 4 a 10, vzorek je malý). Proti davu dá sekundární útok obvykle 0,3 až 0,9 síly základního, nejvýš 1,65 (dvojník na stupni V), snímek trvá stejně dlouho.
 - 31. 12. 2026: příběh o pohřbené Smrti místo příběhu o 412 zvoncích bez provázku. Důvod: podle uživatele byl kostrbatý a příliš detailní, má jít snadno vyprávět, být nadpřirozený a záležet na něm má osud lidstva.
+- 31. 12. 2026: Smrt pohřbil prastarý kult a hlídá ji. Tři nepřátelé (Novice, Binder, Candle bearer) hlavně ve třetím patře, boss Elder na poli před Smrtí, Shromáždění je součást kultu. Důvod: přání uživatele, konec má mít vlastního protivníka.
 
 ## Později
 - Hroby: tři druhy podle náhrobku (prostý, bohatý se strážcem, prokletý s duší), rychlejší kopání pro povolání Digger, pohřeb bosse.
