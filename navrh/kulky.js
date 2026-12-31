@@ -26,7 +26,7 @@ function krok(dw){const G=C.G,h=G.h,S=C.S,ry=(G.mn.ry-1)*.5+1+.008*min(16,G.vi)+
   if(k.vr!=null){k.vr-=dw;if(k.vr<0||S.pev(k.x+k.vx*.03,k.z+k.vz*.03))k.zp=1;if(k.zp){const e=k.od;if(!e||e.dead){k.t=0;continue}const a=atan2(e.x-k.x,e.z-k.z),w=k.sekera?15:12;k.vx+=(sin(a)*w-k.vx)*min(1,dw*7);k.vz+=(cos(a)*w-k.vz)*min(1,dw*7);if(D(k,e)<1.1){k.t=0;if(k.sekera||k.typ=='lebka')e.bezZ=0}}}
   const px=k.x,pz=k.z;k.x+=k.vx*dw;k.z+=k.vz*dw;C.pasti.cizi(k);if(k.t<=0)continue;
   if(k.vr==null&&S.pev(k.x,k.z)){if(k.od2>0){k.od2--;const zx=S.pev(k.x,pz),zz=S.pev(px,k.z);if(zx||!zz)k.vx*=-1;if(zz||!zx)k.vz*=-1;k.x=px;k.z=pz;C.jiskry(k.x,1.2,k.z,4,DR[k.typ][1],9);ruch('odskok')}else{k.t=k.typ=='bublina'?.01:0;C.jiskry(k.x,1,k.z,2,DR[k.typ][1],7)}}
-  else{const o=S.blizko(k.x,k.z).find(q=>!q.pryc&&hypot(q.x-k.x,q.z-k.z)<q.r);if(o&&k.typ!='plamen'){if(k.vr==null)k.t=0;if(o.hp<1e6)C.rozbij(o,k.vel?4:.7);if(o.vyb)C.rozbij(o,9)}
+  else{const o=S.blizko(k.x,k.z).find(q=>!q.pryc&&!q.plo&&hypot(q.x-k.x,q.z-k.z)<q.r);if(o&&k.typ!='plamen'){if(k.vr==null)k.t=0;if(o.hp<1e6)C.rozbij(o,k.vel?4:.7);if(o.vyb)C.rozbij(o,9)}
    else if(k.t>0&&G.stav=='hra'){const d=D(k,h);if(d<k.r+.26&&h.sk<=0&&!(h.nez>0)&&h.inv<=0){if(k.vr==null)k.t=0;C.rana(k.x-k.vx*.05,k.z-k.vz*.05,k.sekera?5:k.vel?3:2)}else if(d<k.r+1.0&&!k.ot&&(h.inv<=0||h.sk>0)&&!(k.cek>0)){k.ot=1;C.otreni(k)}}}
   if(k.t<=0&&k.sekera)k.od.bezZ=0;if(k.t<=0&&k.typ=='lebka'&&k.od)k.od.bezZ=0}
  G.kul=G.kul.filter(k=>k.t>0);if(G.kul.length>420)G.kul.splice(0,G.kul.length-420)}

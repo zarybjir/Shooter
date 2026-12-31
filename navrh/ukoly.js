@@ -1,6 +1,6 @@
 // Úkoly soubojů: jak skončí boj v místnosti nebo ve vlně. vycisti = pobít všechny, preziti = vydržet, lov = zabít označené, obrad = stát v putujícím světle, exhum = vykopat označené hroby.
 import{sin,cos,atan2,hypot,min,max,R,los,D,floor}from'./pomoc.js';import{ruch}from'./zvuk.js';import{E}from'./nepratele.js';
-export const UKOL={vycisti:['Clear the room','ukol_boj'],preziti:['Survive','ukol_cas'],lov:['Hunt the marked','ukol_lov'],obrad:['Follow the light','ukol_obrad'],exhum:['Dig up the marked graves','ukol_hrob']};
+export const UKOL={vycisti:['Clear the room','ukol_boj'],preziti:['Survive','ukol_cas'],lov:['Hunt the marked','ukol_lov'],obrad:['Follow the light','ukol_obrad'],exhum:['Dig at the white crosses','ukol_hrob']};
 export function ukoly(C){
 // oblast.misto(od) vrací volné místo aspoň od jednotek od hrdiny, oblast.t = těžší nepřátelé podle tématu
 function zacni(typ,oblast,o={}){const G=C.G,U=G.ukol={typ,p:0,n:0,c:0,t:0,ob:oblast,...o};

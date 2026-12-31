@@ -2,7 +2,7 @@
 import{mira,sin,cos,atan2,hypot,PI,min,max,R,los,D,uh,abs}from'./pomoc.js';import{ruch}from'./zvuk.js';
 export const UM={
 d_nab:'Dodging reloads a quarter of the magazine.',d_sil:'After a dodge, +30% damage for 2 s.',d_omr:'Dodging through an enemy stuns it.',d_led:'Dodging chills everyone nearby.',d_lec:'A perfect dodge heals 1 health.',d_zab:'Every 12 kills restore one dodge.',
-l_vlna:'Shovel strikes send a shockwave along the ground.',l_kruh:'Every third strike hits all around you with double damage.',l_zar:'Each enemy struck with the shovel gives 3% charge.',l_lec:'Burying enemies heals 1 health each, up to 4.',l_zed:'Enemies knocked into walls are stunned.',l_hrob:'Graves take a single strike and always hold loot.',
+l_vlna:'Shovel strikes send a shockwave along the ground.',l_kruh:'Every third strike hits all around you with double damage.',l_zar:'Each enemy struck with the shovel gives 3% charge.',l_lec:'Burying enemies heals 1 health each, up to 4.',l_zed:'Enemies knocked into walls are stunned.',l_hrob:'Marked spots take a single strike and always hold loot.',
 k_vyb:'A tenth of kills explode.',k_leb:'One kill in twelve releases a homing skull.',k_ser:'Every 10 kills in a harvest add 4% damage, up to 24%.',k_kou:'Every 25 kills cut spell cooldowns by 3 s.',k_min:'Heavy enemies drop 2 extra coins.',
 z_slab:'Enemies below a quarter health take 40% more damage.',z_prvni:'The first hit on an unhurt enemy deals double damage.',z_hori:'Burning enemies take 20% more damage.',z_jed:'Infected enemies take 20% more damage.',z_mraz:'Chilled and frozen enemies take 25% more damage.',z_zad:'Enemies hit from behind take 35% more damage.',
 p_kruh:'Reloading releases a ring of shards.',p_ryc:'Reload 25% faster, 45% faster below half health.',

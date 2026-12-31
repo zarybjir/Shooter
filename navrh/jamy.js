@@ -1,4 +1,5 @@
-// Hroby a jámy: hrob jde vykopat třemi údery lopaty, zůstane po něm jáma. Do ní padají nepřátelé a dalším úderem je hrdina zasype.
+// Kopání má jedno pořadí: označené místo se vykope třemi údery (kořist nebo potíže), zůstane jáma, do ní padají nepřátelé
+// a jeden úder je zasype. Tím vznikne hotový hrob s náhrobkem, který už otevřít nejde. Vlastní hrob z minulého běhu má náhrobek od začátku.
 // Uvězněný nepřítel zůstává v G.foes s e.jam a zamrzlým e.sn, takže na něj nic nemíří a sám neútočí.
 import{sin,cos,atan2,hypot,PI,min,max,R,round,D,uh}from'./pomoc.js';import{ruch}from'./zvuk.js';import{CASY}from'./kopani.js';import{vyska}from'./podzemi.js';import{U}from'./jadro.js';import{kresliJamu,kresliHlinu,krokHlina,hazej}from'./hlina.js';
 const MISTO=6,RJ=1.12,DUCH='#a9ecc2';
@@ -24,7 +25,7 @@ function osad(){
  S.ob=[...S.ob];S.hrobM=S.ob.filter(o=>o.typ=='hrob');
 }
 // poslední úder otevře hrob; vrací jámu
-function otevri(o){const G=C.G,S=C.S,j={x:o.x,z:o.z,p:[],t:0,m:1};S.ob=S.ob.filter(q=>q!=o);G.jamy.push(j);return j}
+function otevri(o){const G=C.G,S=C.S,j={x:o.x,z:o.z,p:[],t:0,m:1,hrob:o.vlastni};S.ob=S.ob.filter(q=>q!=o);G.jamy.push(j);return j}
 function vlez(e,j,t){
  const G=C.G;e.jam=j;e.vx=e.vz=e.kx=e.kz=0;e.st='jde';e.t=.4;e.y=0;e.zl=0;e.sn0=1;e.sn=.8;j.p.push(e);j.t=j.m=max(j.t,t);
  const u=j.p.length*2.4,r=e.mala?.42:.12;e.x=j.x+sin(u)*r;e.z=j.z+cos(u)*r*1.5;
@@ -66,7 +67,7 @@ function zacni(h){
  const G=C.G,ds=2.5*(1+.28*(G.up.lopata||0)),uv=(o,d,q=ds)=>d<q&&(d<.9||Math.abs(uh(atan2(o.x-h.x,o.z-h.z)-h.a))<1.2),q=h.ss||1;
  if(C.mr.nablizku(h))return null;const j=G.jamy.find(j=>j.p.length&&uv(j,D(j,h)-RJ));if(j){j.t=max(j.t,.4);return{typ:2,o:j,t:0,q}}
  if(G.foes.some(e=>!e.dead&&!(e.sn>0)&&uv(e,D(e,h)-e.r,2)))return null;
- const o=C.S.blizko(h.x,h.z).filter(o=>o.typ=='hrob'&&o.kop<3&&uv(o,D(o,h)-o.r)).sort((a,b)=>D(a,h)-D(b,h))[0];return o?{typ:1,o,t:0,q}:null;
+ const o=C.S.blizko(h.x,h.z).filter(o=>o.typ=='hrob'&&!o.prazdny&&o.kop<3&&uv(o,D(o,h)-o.r)).sort((a,b)=>D(a,h)-D(b,h))[0];return o?{typ:1,o,t:0,q}:null;
 }
 const dohod=(h,k)=>{k.b=1;if(k.typ==1){odhod(k.o,h,k.q);ruch('hod')}else{ruch('udus');C.otres(.35);C.kour(k.o.x,.3,k.o.z,7,.9,hlina,5)}};
 // průběh pohybu: zabodnutí, odhoz, konec; úskok ho zruší

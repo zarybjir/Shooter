@@ -143,6 +143,10 @@ ${st?'':` }else if(znak==9){// pleť: hladká, jen jemné skvrny, bez rýh kůž
  if(znak==2)o+=al*vec3(.025,.038,.052);gl_FragColor=vec4(dalka(o,vW),1.);}`;
 // postavy zapisují do průhlednosti .5, závěr obrazu je podle toho ladí jinak než prostředí
 export const mTvar=new T.ShaderMaterial({uniforms:U,vertexShader:Mv,fragmentShader:Mf(0),side:T.DoubleSide}),mPostava=new T.ShaderMaterial({uniforms:U,vertexShader:Mv,fragmentShader:Mf(0).replace('vec4(dalka(o,vW),1.)','vec4(dalka(o,vW),.5)'),side:T.DoubleSide}),mStavba=new T.ShaderMaterial({uniforms:U,vertexShader:Mv,fragmentShader:Mf(1),side:T.DoubleSide}),
+// horní patro zdí: tak vysoko žádný stín nesahá, jeho počítání se vynechá
+mVrch=new T.ShaderMaterial({uniforms:U,vertexShader:Mv,fragmentShader:Mf(1).replace('float s=stin(vW,normalize(vN));','float s=.85;').replace('lampy(al,met,ro,vW,','lampy(al,met,ro,vW*vec3(1.,.62,1.),'),side:T.DoubleSide}),
+// strop: světlo lamp na něj dosáhne, měsíc ne
+mStrop=new T.ShaderMaterial({uniforms:U,vertexShader:Mv,fragmentShader:Mf(1).replace('float s=stin(vW,normalize(vN));','float s=0.;').replace('lampy(al,met,ro,vW,','lampy(al,met,ro,vec3(vW.x,2.3,vW.z),'),side:T.DoubleSide}),
  mHloubka=new T.ShaderMaterial({vertexShader:'void main(){gl_Position=projectionMatrix*viewMatrix*instanceMatrix*vec4(position,1.);}',fragmentShader:'void main(){gl_FragColor=vec4(1.);}',side:T.DoubleSide,colorWrite:false});
 // Hlína: jeden průmět zrnité textury podle sklonu plochy, žádné další výpočty na bod. Barva vrcholu tónuje, ae = vlhkost, kámen, zastínění.
 export const mHlina=new T.ShaderMaterial({uniforms:U,vertexShader:`attribute vec4 ae,iT,color;varying vec3 vN,vW,vC,vP,vL;varying vec4 vA;void main(){vec4 w=modelMatrix*instanceMatrix*vec4(position,1.);vN=mat3(instanceMatrix)*normal;vL=normal;vP=position*length(instanceMatrix[0].xyz);vW=w.xyz;vC=color.rgb;vA=ae;gl_Position=projectionMatrix*viewMatrix*w;}`,
@@ -244,7 +248,7 @@ export const mZeme=new T.ShaderMaterial({uniforms:{...U,uStred:{value:new T.Vect
 // ---------- hromadné kreslení ----------
 const W=new T.Vector3,X=new T.Vector3,B=new T.Vector3(0,1,0),K=new T.Color;
 export class Dil{ // jeden druh dílu, libovolně mnoho kusů
- constructor(sc,g,n=40,o={}){this.rucni=!!o.mat;this.n=n;this.i=0;const it=this.it=new T.InstancedBufferAttribute(new Float32Array(n*4),4);it.setUsage(T.DynamicDrawUsage);g.setAttribute('iT',it);const q=new T.InstancedMesh(g,o.mat||(o.hlina?mHlina:o.stavba?mStavba:o.post?mPostava:mTvar),n);q.frustumCulled=false;q.renderOrder=o.mat?8.5:o.ro||1;q.count=0;q.visible=false;q.instanceMatrix.setUsage(T.DynamicDrawUsage);if(!o.bezStinu&&!o.mat)q.layers.enable(1);sc.add(q);this.m=[q]}
+ constructor(sc,g,n=40,o={}){this.rucni=!!o.mat;this.n=n;this.i=0;const it=this.it=new T.InstancedBufferAttribute(new Float32Array(n*4),4);it.setUsage(T.DynamicDrawUsage);g.setAttribute('iT',it);const q=new T.InstancedMesh(g,o.mat||(o.vrch?mVrch:o.strop?mStrop:o.hlina?mHlina:o.stavba?mStavba:o.post?mPostava:mTvar),n);q.frustumCulled=false;q.renderOrder=o.mat?8.5:o.ro||1;q.count=0;q.visible=false;q.instanceMatrix.setUsage(T.DynamicDrawUsage);if(!o.bezStinu&&!o.mat)q.layers.enable(1);sc.add(q);this.m=[q]}
  m4(m,r=0,g=0,b=0,a=0,z=m.elements[14]){if(this.i>=this.n)return;this.m[0].setMatrixAt(this.i,m);if(!this.rucni)this.m[0].instanceMatrix.array[this.i*16+13]+=vyska(z);this.it.setXYZW(this.i++,r,g,b,a)}
  dej(x,y,z,s=1,rx=0,ry=0,rz=0,sy=s,sz=s){M.compose(W.set(x,y,z),Q.setFromEuler(E.set(rx,ry,rz,'YXZ')),X.set(s,sy,sz));this.m4(M)}
  // stavba s násobkem barvy podle čtvrti

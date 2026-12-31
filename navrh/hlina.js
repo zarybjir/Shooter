@@ -1,5 +1,6 @@
 // Modely hrobů a jam. Tvar je síť s hrudami do velikosti 2 cm, zrnka jsou jen textura (malba.js), aby to utáhl i telefon.
-// Fáze hrobu: 0 celý, 1 a 2 rozkopaný, 3 otevřená jáma, 4 zasypaný. Obrys jámy musí sedět s vJame v jadro.js.
+// Označené místo (bílý kříž, kolíky s provazem, lucerna) se vykope, zůstane jáma a po zasypání hotový hrob s náhrobkem, který už nejde otevřít.
+// Tvary hlíny: 0 hotový hrob, 1 a 2 rozkopané místo, 3 otevřená jáma, 4 rovná zem označeného místa. Obrys jámy musí sedět s vJame v jadro.js.
 import{T,Kus,Dil,U}from'./jadro.js';import{hlinaTex}from'./malba.js';import{leb,svicka,trs,kostD}from'./stavby.js';
 const{abs,sin,cos,min,max,PI,floor,hypot,exp,sqrt}=Math;
 export const JA=.92,JB=1.4,HL=1.3;const HLAVA=-1.74;
@@ -108,6 +109,14 @@ function deska(k){
 // společná pata: placák se svíčkami, tráva
 function zaklad(k){k.mat('kamen').r('#77736e',[.56,.035,.33],[.2,.045,.15],[0,.6,0],0,0,2,.2);svicka(k,.5,.075,.34,.2,.04);svicka(k,.6,.075,.28,.13,.036);svicka(k,.62,.075,.39,.09,.04);
  trs(k,-.6,.05,.12,.9);trs(k,.2,.04,.2,.7);trs(k,-.25,.04,.16,.6)}
+// označené místo: kolíky s provazem, na jednom lucerna; ve předu je provaz otevřený
+const KOL=[[-1.2,-1.62],[1.2,-1.62],[1.2,1.5],[-1.2,1.5]];
+function koly(k){KOL.forEach(([x,z],i)=>{const n=[.05,-.07,.06,-.04][i],v=i==1?1.45:1;k.mat('drevo').c('#8a6a44',.045,.03,v,[x+n*.5,v/2-.06,z],[0,i,n],0,0,6);k.b('#c9b48c',[x+n,v-.07,z],[.05,.03,.05],0,0,0,3);k.mat('latka');for(let j=0;j<3;j++)k.t('#d8cdb0',.055,.013,[x+n*.8,.68+j*.03,z],[PI/2,0,0],6.283,0,0,8)});
+ for(const[a,b]of[[0,1],[1,2],[3,0]]){const[x,z]=KOL[a],[u,w]=KOL[b];k.h('#e6dcc0',[[x,.7,z],[(x*2+u)/3,.6,(z*2+w)/3],[(x+u*2)/3,.59,(z+w*2)/3],[u,.7,w]],.02,.02,0,.12,9,4);for(const t of[.3,.62]){const X=x+(u-x)*t,Z=z+(w-z)*t;k.e('#c8bca0',[[-.05,0],[.05,0],[.03,-.24],[0,-.16],[-.04,-.26]],.008,[X,.61,Z],[0,abs(u-x)>.1?0:PI/2,0])}}
+ // lucerna na vyšším kolíku
+ const[x,z]=KOL[1];k.mat('kov').h('#3a3a40',[[x-.03,1.38,z],[x-.2,1.42,z+.05],[x-.27,1.3,z+.08]],.016,.012,.8,0,6,4);k.q('#3a3a40',[x-.27,1.24,z+.08],[.08,.02,.08],0,.8);k.q('#3a3a40',[x-.27,.98,z+.08],[.08,.02,.08],0,.8);for(const a of[-1,1])for(const b of[-1,1])k.c('#3a3a40',.008,.008,.25,[x-.27+a*.065,1.11,z+.08+b*.065],0,.8,0,3);k.b('#ffc46a',[x-.27,1.1,z+.08],[.045,.09,.045],0,0,1,4)}
+// bílý kříž z vápna, vystupuje jen tolik, aby neležel v hlíně
+function vapno(k){k.mat('kamen');for(const s of[-1,1])for(let i=0;i<13;i++){const t=(i-6)/6,w=.12+.05*hs(i,s+4);k.r(i%3?'#e9e4d6':'#d6cfbd',[t*.62+.05*(hs(i,s+9)-.5),.17+.02*hs(i,3),s*t*.98+.05*(hs(i,s+2)-.5)],[w,.035,.13],[0,i*1.7,0],0,.22,2,.25)}}
 // v jámě: kořeny ze stěn, prolomená rakev, kosti
 function vnitrek(k){
  for(let i=0;i<17;i++){const a=i*2.399+.3,c=cos(a),s=sin(a),r=1/((abs(c)/JA)**4+(abs(s)/JB)**4)**.25,y=-.07-.3*((i*37%17)/17),l=.12+.26*((i*11%17)/17),w=.006+.011*((i*5%7)/7);
@@ -124,14 +133,16 @@ const VOL=['kus0','kus1','kus2','kamen'];
 export function modelyHrobu(sc,d,hrub){
  U.uHl.value=hlinaTex(512);
  for(const f of[0,1,2,3,4])d['hl'+f]=new Dil(sc,sit(f,hrub?.08:.056,hrub?70:150),10,{hlina:1});
- for(const[n,f]of[['hrKriz',kriz],['hrDeska',deska],['hrVnitr',vnitrek]]){const k=new Kus({v:0});f(k);d[n]=new Dil(sc,k.hotovo(),10)}
+ for(const[n,f]of[['hrKriz',kriz],['hrDeska',deska],['hrVnitr',vnitrek],['hrKoly',koly],['hrX',vapno]]){const k=new Kus({v:0});f(k);d[n]=new Dil(sc,k.hotovo(),10)}
  VOL.forEach((n,i)=>{const m=new Sit;m.kus(0,0,0,1,i==3?KAM[1]:[STR,HUM,SUCH][i],.25,i==3?1:0,1,i*7+3);d[n]=new Dil(sc,m.hotovo(),i==3?30:60,{hlina:1})});
 }
 // ---------- kreslení ----------
 // náhrobek podle místa, ať je na stejném hrobě pořád stejný
 function nahrobek(S,x,z,sv,b){const v=abs(Math.round(x*3+z*7))%3;if(v==0){S.d.nahrob.dej(x,0,z+HLAVA,1,0,0,0)}else S.d[v==1?'hrKriz':'hrDeska'].dej(x,0,z+HLAVA+.06,v==1?1.06:1.1,0,v==1?.06:-.04,0);if(b>0)sv.dej(x+(v?.58:0),z+HLAVA+.5,3.6,'#ffb45a',.75*b,.55)}
-export function kresliHrob(C,S,q,sv,b){S.d['hl'+(q.kop>0?min(2,q.kop):q.prazdny?4:0)].dej(q.x,0,q.z);nahrobek(S,q.x,q.z,sv,q.prazdny?0:b)}
-export function kresliJamu(C,S,j,sv){S.d.hl3.dej(j.x,0,j.z);S.d.hrVnitr.dej(j.x,0,j.z);nahrobek(S,j.x,j.z,sv,.7)}
+// označené místo svítí lucernou, hotový a vlastní hrob mají náhrobek
+const misto=(S,x,z,sv,b)=>{S.d.hrKoly.dej(x,0,z);sv.dej(x+.93,z-1.5,4.6,'#ffb45a',1.05*b,1.1);sv.dej(x,z,2.6,'#fff0d0',.5*b,.4)};
+export function kresliHrob(C,S,q,sv,b){const h=q.prazdny||q.vlastni;S.d['hl'+(q.kop>0?min(2,q.kop):h?0:4)].dej(q.x,0,q.z);if(h)nahrobek(S,q.x,q.z,sv,q.prazdny?.45*b:b);else{misto(S,q.x,q.z,sv,b);if(!q.kop)S.d.hrX.dej(q.x,0,q.z)}}
+export function kresliJamu(C,S,j,sv){S.d.hl3.dej(j.x,0,j.z);S.d.hrVnitr.dej(j.x,0,j.z);if(j.hrob)nahrobek(S,j.x,j.z,sv,.7);else misto(S,j.x,j.z,sv,.8)}
 // ---------- odhozená hlína ----------
 export function hazej(G,x,z,n,o={}){for(let i=0;i<n;i++){const a=o.a==null?Math.random()*2*PI:o.a+(Math.random()-.5)*(o.ro??1.6),v=(o.v||3)*(.35+Math.random()),r=.012+.06*Math.random()**2.6;G.hrudy.push({x:x+(Math.random()-.5)*(o.s||.5),y:o.y??.25,z:z+(Math.random()-.5)*(o.s||.5),vx:sin(a)*v,vz:cos(a)*v,vy:(o.vy||4)*(.45+Math.random()*.8),r,u:Math.random()*6,w:(Math.random()-.5)*16,m:Math.random()<.1?3:Math.random()*3|0,t:9+Math.random()*5})}if(G.hrudy.length>130)G.hrudy.splice(0,G.hrudy.length-130)}
 export function krokHlina(G,dt){for(const b of G.hrudy){b.t-=dt;if(b.lezi)continue;b.vy-=17*dt;b.x+=b.vx*dt;b.z+=b.vz*dt;b.y+=b.vy*dt;b.u+=b.w*dt;const dno=G.jamy.some(j=>obrys(b.x-j.x,b.z-j.z)<.93)?-HL+.12:b.r*.4;if(b.y<dno){b.y=dno;if(b.vy>-1.1){b.lezi=1;continue}b.vy*=-.24;b.vx*=.5;b.vz*=.5;b.w*=.5}}G.hrudy=G.hrudy.filter(b=>b.t>0)}

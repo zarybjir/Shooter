@@ -19,7 +19,7 @@ function osad(){const G=C.G,S=C.S,p=G.kde;G.stav='hra';G.mapO=0;G.mist=S.K.mist;
   // hroby: v části síní jeden nebo dva
   if(m.typ=='boj'&&m.si!='hrbitov'&&R()<.4||m.typ=='tajna'&&R()<.4)for(let i=0,n=1+(R()<.35);i<n;i++){const q=misto(m,0,null,2.1);if(q)S.rek({id:0},q[0],q[1],'hrob')}
   if(['kram','poklad'].includes(m.typ)&&kap('plan'))m.zn=1}
- for(const[x,z]of S.jamy0||[])if(S.dl(x/2|0,z/2|0)==1&&!S.ob.some(o=>hypot(o.x-x,o.z-z)<o.r+1.3))G.jamy.push({x,z,p:[],t:0,m:1});
+ for(const[x,z]of S.jamy0||[])if(S.dl(x/2|0,z/2|0)==1&&!S.ob.some(o=>hypot(o.x-x,o.z-z)<o.r+1.3))G.jamy.push({x,z,p:[],t:0,m:1,hrob:1});
  C.hrob.osad(misto);
  S.ob=[...S.ob];S.hrobM=S.ob.filter(o=>o.typ=='hrob');
  provazek(S.K.mist);
