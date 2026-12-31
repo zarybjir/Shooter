@@ -43,6 +43,8 @@ jobs:
         run: npm run sestav
       - name: Obsah a spuštění
         run: bash zkouska-sestaveni.sh
+      - name: Instalátor
+        run: bash zkouska-instalace.sh
       - uses: actions/upload-artifact@v4
         with:
           name: aplikace
@@ -71,16 +73,20 @@ jobs:
           VERZE: ${{ needs.sestaveni.outputs.verze }}
         run: |
           cat > popis.md <<'POPIS'
-          Aplikace pro SteamOS a Windows. Hru má v sobě, takže se spustí i bez internetu. Novější verze hry si stahuje sama.
+          Aplikace pro SteamOS a Windows. Hru má v sobě, takže se spustí i bez internetu.
 
           **SteamOS (Legion Go S, Steam Deck) a jiný 64bitový Linux**
-          1. V režimu plochy stáhnout `Gravedigger.AppImage`.
-          2. Ve vlastnostech souboru povolit spouštění a soubor otevřít.
-          3. Do knihovny: Steam > Hry > Přidat hru mimo službu Steam > Gravedigger.
+          V režimu plochy otevřít Konsole a vložit příkaz. Hru nainstaluje a přidá do knihovny Steamu:
+          ```
+          curl -fsSL https://raw.githubusercontent.com/zarybjir/Shooter/main/aplikace/instalace.sh | bash
+          ```
 
           **Windows**
-          1. Stáhnout a rozbalit `Gravedigger-Windows.zip`.
-          2. Spustit `Gravedigger.exe`. Aplikace není podepsaná, Windows proto může zobrazit varování.
+          V PowerShellu:
+          ```
+          irm https://raw.githubusercontent.com/zarybjir/Shooter/main/aplikace/instalace.ps1 | iex
+          ```
+          Nebo ručně rozbalit `Gravedigger-Windows.zip` a spustit `Gravedigger.exe`. Aplikace není podepsaná, Windows proto může zobrazit varování.
 
           Kontrolní součty jsou v `SHA256SUMS.txt`.
           POPIS

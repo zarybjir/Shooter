@@ -1,7 +1,7 @@
 {
   "name": "gravedigger",
   "productName": "Gravedigger",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Gravedigger",
   "author": "zarybjir",
   "private": true,
@@ -43,7 +43,7 @@
     },
     "win": {
       "target": "zip",
-      "icon": "ikona.png",
+      "icon": "ikona.ico",
       "artifactName": "Gravedigger-Windows.zip"
     },
     "publish": null
