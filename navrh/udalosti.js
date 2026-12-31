@@ -77,9 +77,10 @@ snih_:{vz:1,n:'Snow',ik:'snih_',m:'kopecS_',t:'It is snowing in one corner of th
  ['Leave a coin','−10 coins. A guardian angel for this floor',G=>G.mince>=10,(H,G)=>{G.mince-=10;G.andel=(G.andel||0)+1;return 'The coin sinks without a sound.'}],
  ['Lie down','+20 health, the next fight is freezing',0,(H,G)=>{H.stat('zivot',20);G.pristi='mraz';return 'It is exactly your size. You get up again.'}]]}});
 // konec na poli: volba, která rozhodne, kdo zůstane dole
-UD.konec_={skr:1,n:'Death',ik:'r_hrobnik',m:'hrob',t:'It has your face, and the string is tied to its hand. “Let me up,” it says. “They could not hold me without you.”',vol:[
+UD.konec_={skr:1,n:'Death',ik:'r_hrobnik',m:'hrob',t:'It has your face, and the string is tied to its hand. “Let me up,” it says. “They could not hold me without you.”',get vol(){return tretiJde()?KON:KON.slice(0,2)}};
+const KON=[
  ['Let Death out','People will die again. The dead will rest',0,(H,G)=>{G.konecV=0;return 'You take its hand. All over the world, the dead stop walking.'}],
  ['Cut the string','Nobody will ever die. Nobody will ever rest',0,(H,G)=>{G.konecV=1;return '“Then it is your world,” it says. You fill in the grave.'}],
  // skrytý konec: jen pro toho, kdo viděl oba a pohřbil každého bosse
- ['Take its place','It has had your face long enough',()=>tretiJde(),(H,G)=>{G.konecV=2;return '“You are never late,” it says, and it gives you the list. It is very long. Your own street is at the top.'}]].filter(v=>v[0]!='Take its place'||tretiJde())};
+ ['Take its place','It has had your face long enough',0,(H,G)=>{G.konecV=2;return '“You are never late,” it says, and it gives you the list. It is very long. Your own street is at the top.'}]];
 export const dalsiUd=G=>{if(!G.udV&&R()<.04){G.udV=1;return los(Object.keys(UD).filter(k=>UD[k].vz))}if(!G.udP?.length)G.udP=mich(Object.keys(UD).filter(k=>!UD[k].vz&&!UD[k].skr));return G.udP.pop()};
