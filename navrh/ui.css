@@ -308,3 +308,6 @@ body:has(#e:not([hidden])) :is(#hud,#t){visibility:hidden}
 
 /* půdorys přes hru: průhledný, nebere dotyky */
 #mp{position:fixed;inset:0;margin:auto;width:min(82vw,112vh);height:auto;aspect-ratio:92/66;max-height:82vh;opacity:.62;pointer-events:none;z-index:3}#mp[hidden]{display:none}body:has(#mp:not([hidden])) #r{visibility:hidden}
+/* mapa: rytina bez rámu, pod ní jen měkké ztmavení */
+#r{background:radial-gradient(closest-side,#070506c9 0,#07050699 62%,#07050600 100%);border:0;box-shadow:none;padding:0}
+#mp{opacity:1;background:radial-gradient(closest-side,#060405d9 0,#060405bd 66%,#06040500 100%)}
