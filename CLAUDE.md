@@ -15,11 +15,16 @@
 - `vrch.js` horní patro zdí, oblouky nad dveřmi, klenby (`strop`) a pravidlo, kdy se zeď shora zasune (`vyskaV`). `vydrz.js` výdrž: ceny akcí (`CENA`), co ji vrací (`VRAT`), slevy povolání.
 - Skenované modely z Meshy: `sit.js` rozbalí síť, `sitHrobnika.js`, `barvaHrobnika.js`, `normalyHrobnika.js` a `kabat.js` jsou hrobník, `brez*`, `bvdo*`, `kat*` (`Sit`, `Barva`, `Normaly`, `Povrch`) obři. Jsou to data v base64 (dohromady 9 MB, nečíst celé), načítají se až při potřebě a při chybě zůstane původní model (`?model=classic`, `?boss=classic`). `obri.js` pravidla obřích bossů (Řezník, Vdova, Kat): míry, pečeť ve vlnách, plošné útoky. `patina.js` barva tváře.
 - `arzenal.js` vznášející se zbraně a štafeta, `umeni.js` účinky dovedností a klíčových uzlů.
+- Znovuhratelnost: `relikvie2.js` relikvie s pravidly (kombinace jsou v `dokumentace/KOMBINACE.md`), `hlubina.js` nekonečný sestup a kletby, `bremena.js` břemena povolání, `zakazky.js` zakázky a památky, `udalosti2.js` setkání na pokračování, `tajemstvi.js` skrytá pravidla, `seminko.js` náhoda světa, `znovuUI.js` jejich obrazovky, `ikony_znovu.js` ikony (nečíst celé).
 - `ulozeni.js` localStorage, `skutky.js` skutky, Kostnice, odemykání, skóre a denní běh.
 - `ukazka.js` živá ukázka zbraně na kartě (2D plátno), základní útok počítá ze skutečných hodnot, sekundární je nákres po stupních.
 - `uvodni.js` úvodní scéna (hrobník nad hrobem Smrti, kult, zvonek) a sjezd kamery do hrobu. Je to vlastní snímek mimo mapu, `C.kresli` ho volá místo hry, když je zapnutý úvod. Hrdina dostane pózu přes `o.poza` v `hrdina()`.
 - UI: `rozhrani.js` ukazatele, propojení a konec běhu, `obrazovky.js` obrazovky uvnitř běhu, `menu.js` úvod a jeho obrazovky, `strom.js` obrazovka stromu, `stromTvar.js` jeho tvar, `ui.css` vzhled, `ikony_data.js` cesty ikon (349 kB, nečíst celé).
 - `farnost.js` příběh: kusy farnosti, bossové, jména strážců, sedm stránek příběhu (`PRIBEH`) a dva konce (`KONCE`). `svice.js` žebříček 20 svic na povolání, `hrob.js` vlastní hrob z minulého běhu.
+- UI: `rozhrani.js` ukazatele, propojení a konec běhu, `obrazovky.js` obrazovky uvnitř běhu, `menu.js` úvod a jeho obrazovky, `strom.js` rozeta, `ui.css` vzhled, `ikony_data.js` cesty ikon (349 kB, nečíst celé).
+- `farnost.js` příběh: kusy farnosti, bossové, jména strážců, sedm stránek příběhu (`PRIBEH`) a tři konce (`KONCE`). `svice.js` žebříček 20 svic na povolání, `hrob.js` vlastní hrob z minulého běhu.
+- Dvůr (domov mezi běhy): `dvur.js` místo samo (rozmístění, kolize, kamera, světlo, střelnice), `dvurModely.js` stavby a terén, `dvurLide.js` Nell, kovář, svíčkářka a převozník (tvar, pohyb), `dvurSmrt.js` Smrt s tváří hrobníka, `dvurUI.js` rozhovory, popisky, scény, rady v prvním běhu a hlas Smrti v sestupu, `dvurSceny.js` záběry úvodu a tří konců (jen data), `dvurNastenka.js` převod zakázek ze `zakazky.js`, `dvur.css` vzhled.
+- Texty postav: `hlasy.js` rozhovory, krátké věty a hlas Smrti, `hlasyBeh.js` reakce na konkrétní běh (kdo zabil, zbraň, místo, kabát, okolnosti), `hlasyVyber.js` pravidla výběru a paměť v `ul.dv`.
 - `prostredi.js` čtyři nová prostředí (nálada, témata, stěny, rekvizity) a modely vzácných setkání, `zivly.js` příliv, sůl a odpich bronzu.
 - `farniciAI.js` šest nových nepřátel a sedm bossů (pravidla), `farnici.js` jejich modely, míry a postoje, `farniciObraz.js` kresby kolem nich (vlasce, stuhy, řetězy, stíny, provázek).
 - Kult: `kult.js` modely, míry a postoje (novic, vazac, svicnik, opat, dav `sbor`), `kultAI.js` jejich pravidla, kresby jsou ve `farniciObraz.js` (`kult`).
@@ -64,7 +69,11 @@
 - `G.bud` (0 až 5) je počet síní vyčištěných nad potřebné tři, zesiluje mrtvé i odměny (`slozMn`, sestup.js). Na nule má boss o 15 % méně zdraví.
 - Kult: `e.kryt>G.t` znamená krytí svícníkem (`zran` sníží poškození na .3, kromě `past`), chycený hrdina = vazač ve stavu `tah` s `e.vaz`, modlící se novic je `modl`. Na poli je `G.bossK` nejdřív `opat`, po něm `vstane` v sestup.js vyvolá `prvni`.
 - Trvalé nebezpečné úsečky a kruhy (řetěz, stuha, zástup) dávej do `G.cary` přes `cara()`, kreslí je farniciObraz.js a zná je i bot.
-- Příběh: Smrt je zaživa pohřbená, proto nikdo nezůstane mrtvý, a provázek vede k jejímu hrobu. Texty musí jít převyprávět nahlas: krátké věty, žádná data, částky ani životopisy. Stránky ukládá `ul.mat` jako `p0` až `p6`, `konec0`, `konec1`.
+- Příběh: Smrt je zaživa pohřbená, proto nikdo nezůstane mrtvý, a provázek vede k jejímu hrobu. Texty musí jít převyprávět nahlas: krátké věty, žádná data, částky ani životopisy. Stránky ukládá `ul.mat` jako `p0` až `p6`, `konec0` až `konec2`.
+- Dvůr je hra s `G.dvur=1` a `G.rez='dvur'` na srovnané mapě, `G.boj` je v něm pravdivé jen na střelnici. Otevírá ho `C.naDvur`, zavírá `C.dv.vypni` (volá ho i `novy`). Co platí jen v podzemí, musí mít v kroku i v kreslení výjimku na `G.dvur`.
+- Nová postava na dvoře: místo v `MISTA_D` a díly v `LIDE` s pohybem v `POHYB`, volby a popisek v `VOLBY` a `SLOVO` (dvurUI.js), kdy je doma v `jeTu`, texty v `HLASY`. Věc bez postavy má v `MISTA_D` `vec:1`.
+- Jednání příběhu: první do tří stránek, druhé od čtvrté, třetí po rozhovoru `n_pravda`. Každý rozhovor zazní jednou, reakce na běh se vrací nejdřív po 15 návštěvách. Třetí konec dovolí `tretiJde` (oba konce a všichni bossové pohřbení).
+- Nový nepřítel, zbraň nebo místo: přidej větu do `hlasyBeh.js`. Bez ní se řekne obecná.
 - Zlatá (`zl`) = jde odrazit, červená = jen uskočit. Předzvěst zadávej přes `nap`, `lah`, `pruh` a `pap`, ty čas samy prodlouží (`ZP`). Útočit smí jen ten, komu to dovolí `c.zb`, `c.da` nebo u hordy `c.hz`.
 - Síla roste s pořadím vlny `G.vi`, křivky jsou v pomoc.js (`rust`, `mira`). Počty nepřátel drží `strop` a `nasad` ve vlny.js.
 - `G.boj` je pravdivé jen během vlny nebo souboje v místnosti, `G.mz` jen na obrazovkách (pravidla tehdy stojí). `G.rez` je `kobka` nebo `vlny`, pořadí síly `G.vi` je společné (v kobce patro*6 + vyčištěné síně).
@@ -74,6 +83,11 @@
 - Obraz stromu (`img/strom.webp`, `img/medailony.webp`) maluje `nastroje/strom_malba.c` podle `HRANY` a `POZ`. Po změně tvaru ho namaluj znovu (postup je v záhlaví), jinak míza a medailony nebudou sedět na větve.
 - Zbraně se zvláštní střelbou mají `typ` v `salva` (zbrojir.js): kadidelnice, zvonec, hmoždíř, lucerna, cibule, provaz a zpěvník. Hřebíkovačka, sekery a ladička střílejí běžně a účinek přidá `zasah[typ]`. Dosah těchto zbraní je `dlk`, střely po vlastní dráze mají `b.pohyb`, `b.let` = letí a nezasahuje, `b.pruch` = projde zdí.
 - Nová zbraň potřebuje záznam v ZB, EVO, VK, PR a SEK (zbrane.js), `ROLE` (obrazovky.js), USTI a DOPAD (rukopis.js), zvuk se stejným jménem, sekundární útok, ukázku (ukazka.js), model, `DRZ` a upečený úchop.
+- Háčky (`uskok`, `zasah`, `zabiti`, `pohrbeno`, `vybuch`, `mince`, `ztrata`, `prebytek`, `kouzlo`, `boj`, `konec`, `krok`…) skládá `spoj` v hra.js ze všech zdrojů do `C.Q` (`C.U` je totéž). Čísla se násobí, pravdivost se sčítá. Nový zdroj stačí přidat do seznamu, nový háček zavolat přes `C.Q`.
+- `C.Q.zasah` běží jen z ran zbraní (střela má `w` a `s`), ne z účinků relikvií. Účinek relikvie proto dávej bez `w`, jinak se spustí sám.
+- Náhoda světa: mapy, odměny, nabídky, setkání a kletby losuj uvnitř `svet(klic,f)` nebo `svetN(druh,f)` (seminko.js), klíč nesmí záviset na průběhu souboje. `R` z pomoc.js čte `Math.random` až při volání, `Math.random` si při načtení neukládej. Shodu ověří dvojí běh se stejným `sem`.
+- Hlubiny: `G.hlub` je 1 po výhře a o jednu víc za každé patro, `G.klet` seznam kleteb. Násobky kleteb jdou přes `G.mnK`, zakázek a břemen přes `G.mnP` (zmeny.js). Počty nepřátel počítej z `pocV(G.vi)`, sílu z `G.vi`.
+- Zkušební běhy robota (`G.zkus`) nic trvalého nezapisují, paměť setkání mají v `G.tvZ`.
 - Nové zbraně, relikvie a povolání musí mít záznam ve skutky.js, jinak jsou odemčené hned. Relikvie je v běhu jen jednou, sílu běžných násobí `SI`, trofeje bossů jsou v `TROFEJ`.
 - Běh má mít kolem deseti relikvií a deseti úrovní. Novou odměnu nedávej další obrazovkou, truhla se otevírá hned (`truhlaHned`).
 - Zkoušky v prohlížeči: `window.ZKUS=1` před načtením zastaví živou úvodní scénu, `window.hotovo` hlásí načtení.

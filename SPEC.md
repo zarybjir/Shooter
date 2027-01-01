@@ -22,8 +22,11 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - Příběh se musí dát převyprávět třemi větami. Žádná data, částky ani životopisy.
 - Provázek leží na zemi a vede od vchodu k bossovi každého patra. S hloubkou se zvonek ozývá hlasitěji.
 - Bossové jsou mrtví, kteří se nechtějí vrátit do hrobu. Každý má jméno podle role a jednu větu.
-- Sedm stránek po řadě, každý běh s poraženým bossem odkryje další, a dva konce (`farnost.js`). Po výhrách se třemi povoláními vedou z posledního patra i druhé schody na pole pod sněhem, kde je hrob Smrti. Smrt má tvář i zbraň hrdiny.
-- Konce: pustit Smrt (lidé budou zase umírat, mrtví dojdou klidu) nebo přestřihnout provázek (nikdo už nezemře, ale svět připadne mrtvým).
+- Sedm stránek po řadě, každý běh s poraženým bossem odkryje další, a tři konce (`farnost.js`). Po výhrách se třemi povoláními vedou z posledního patra i druhé schody na pole pod sněhem, kde je hrob Smrti. Smrt má tvář i zbraň hrdiny.
+- Konce: pustit Smrt (lidé budou zase umírat, Nell v klidu odejde), přestřihnout provázek (nikdo už nezemře, Nell zůstane navždy nemocná) a skrytý třetí, převzít její práci. Ten se nabídne, až hráč viděl oba předchozí a pohřbil všechny bosse. Každý konec má krátkou scénu na dvoře a hra po něm pokračuje.
+- Hrobník pohřbil Smrt kvůli nemocné dceři Nell. Od té doby se jí nepřitížilo ani neulevilo. Nell na pravdu přijde, nejdřív se zlobí, pak řekne, co chce: aby na ni přišla řada.
+- Mezi běhy se hráč vrací na dvůr. Mluví tam s Nell, se Smrtí na konci provázku a s lidmi, kteří se přistěhují (slepý kovář se střelnicí, svíčkářka, převozník). Dvůr se mění podle postupu: náhrobky bossů, květiny, zhaslé svíce, sníh, po třetím konci ráno a prázdné křeslo.
+- Rozhovory mají vydržet přes sto běhů: příběhové zazní jednou, k nim reakce na skutečný běh. Z úvodu jde dál sestoupit i přímo.
 - Prohra zapadá do příběhu: nikdo nezůstane mrtvý, ani hrdina.
 
 ## Průběh běhu
@@ -61,13 +64,21 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - Dvě kouzla zároveň (E a R), z libovolných větví.
 - 17 vlastností, posily ve čtyřech vzácnostech. Zelené krystaly jsou zkušenosti, mince platí u kramáře.
 - Brašna unese šest druhů duší do stupně 4, další druh vytlačí nejslabší. Dvojice a trojice duší tvoří 42 spojení.
-- 65 relikvií, z toho 5 prokletých a 9 trofejí bossů. V jednom běhu je každá nejvýš jednou.
+- 107 relikvií, z toho 9 prokletých a 9 trofejí bossů. V jednom běhu je každá nejvýš jednou. Nové mění pravidla a spouštějí se navzájem (`dokumentace/KOMBINACE.md`).
 
 ## Postup mezi běhy
-- Skutky (64) odemykají povolání, zbraně, relikvie a kusy farnosti. Konec běhu ukáže splněné a nejbližší.
+- Skutky (133) odemykají povolání, zbraně, relikvie a kusy farnosti. Konec běhu ukáže splněné a nejbližší.
 - Kosti z každého běhu se utrácejí v Kostnici (12 trvalých vylepšení). Mají pomáhat, ne nahradit hru.
 - Svíce: žebříček dvaceti stupňů na povolání. Výhra na nejvyšším stupni jednu zhasne a ta přidá jedno pravidlo, další je vždy vidět. Znamení (12) zůstala jen v denním běhu. Klidná obtížnost svíce nezhasíná.
 - Kniha: objevené zbraně, proměny, relikvie, spojení a nepřátelé.
+
+## Znovuhratelnost
+- **The Long Night:** po výhře jde sestupovat bez konce. Před každým patrem se bere jedna ze tří kleteb (27), sčítají se a každá přinese odměnu. Mrtví sílí rychleji než hrdina, rekord hloubky se drží podle povolání.
+- **Břemena:** každé povolání tři, jiný začátek a jedno jiné pravidlo. První po dokončeném běhu s povoláním, druhé po třech bossech, třetí po výhře.
+- **Zakázky:** 48 ručně vymyšlených. Platí pro další běhy, dokud se nesplní, a každá dá památku. S sebou jde vzít jedna.
+- **Setkání:** 46, z toho šest příběhů na pokračování přes víc běhů. Některé volby se vrátí o několik síní později.
+- **Tajemství:** hra o nich nemluví, jen pro skutky existují: klepání na provázek, příbuzní strážci, nechat vlastní hrob na pokoji, půlnoc, slova místo semínka.
+- **Semínko:** stejné semínko dá stejná patra, odměny, setkání, bosse a kletby, souboj zůstává náhodný. Denní běh na něm stojí.
 
 ## Pohled
 - Shora (výchozí) a z první osoby, přepíná tlačítko pod mapou, klávesa V, Y na ovladači a volba v pauze i na začátku. Pravidla jsou stejná. V první osobě smí ze zad útočit jen dva nepřátelé naráz, zranění je o 15 % nižší a směr hrozeb ukazují oblouky kolem zaměřovače.
@@ -154,3 +165,4 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - 31. 12. 2026: další vývoj řídí `dokumentace/VIZE.md`: pohřbívání jako jádro, dvůr mezi běhy, příběh hrobníka a jeho dcery Nell, epitafy. Přání uživatele: hloubka, příběh, dokonalá hratelnost, špičková grafika.
 - 31. 12. 2026: epitafy, dorážka bosse lopatou, povahy bossů a budík patra. Důvod: pohřbívání bylo jen povinnost, teď je to volba, koho pohřbít, jak a kdy. Mrtví spolu hrají: šermíř kryje kouzelníky, doktor budí ležící, zvoník jim zkracuje čas, vazač chyceného nabídne šermíři.
 - 31. 12. 2026: síla v hlubinách (nad patrem 3) roste o 28 % za patro místo kubicky. Důvod: na třicátém patře čísla přestala dávat smysl.
+- 31. 12. 2026: dvůr jako domov mezi běhy a konec běhu vrací na dvůr místo na úvod. Důvod: hráč má mít kvůli komu se vracet a příběh má jít dál i po prohře.

@@ -57,7 +57,7 @@ zraneni(){const G=C.G,h=G.h,r=e_('odlitek');if(r&&!h.eOdl&&h.hp>0&&h.hp<h.mhp*(r
 obrana(){const G=C.G,r=e_('svicnik');return r&&(G.eSv||[]).some(q=>D(q,G.h)<q.r)?(r>1?.4:.6):1},
 // zásah zepředu zachytí víko rakve
 blok(sx,sz){const G=C.G,h=G.h,r=e_('rakvar');if(!r||(h.eVi||0)>G.t||abs(uh(atan2(sx-h.x,sz-h.z)-(C.fp?C.yaw:h.a)))>1.05)return false;h.eVi=G.t+(r>1?3:6);h.inv=max(h.inv,.45);ruch('rakev');C.otres(.5);const a=atan2(sx-h.x,sz-h.z);C.kour(h.x+sin(a)*.8,1.1,h.z+cos(a)*.8,5,.5,['#6a4a30','#3f2718'],5);return true},
-pohrbeno(n,x,z){const G=C.G;if(x==null)return;let r=e_('zvonik');if(r){ruch('zvon');C.fx({k:'kruh',x,z,r0:.6,r1:9,t:.45,m:.45,c:'#cfe6ff'});for(const e of zive({x,z},9))omr(e,r>1?2.3:1.3);if(r>1)G.kul=G.kul.filter(k=>hypot(k.x-x,k.z-z)>9)}
+pohrbeno(n,c){const G=C.G;if(!c)return;const{x,z}=c;let r=e_('zvonik');if(r){ruch('zvon');C.fx({k:'kruh',x,z,r0:.6,r1:9,t:.45,m:.45,c:'#cfe6ff'});for(const e of zive({x,z},9))omr(e,r>1?2.3:1.3);if(r>1)G.kul=G.kul.filter(k=>hypot(k.x-x,k.z-z)>9)}
  if(r=e_('doktor')){const l=G.eDy||(G.eDy=[]);l.push({x,z,r:r>1?4.4:3.1,t:6,k:0});if(l.length>3)l.shift()}if(r=e_('svicnik')){const l=G.eSv||(G.eSv=[]);l.push({x,z,r:r>1?5.4:4});if(l.length>3)l.shift()}},
 mince(){const G=C.G,h=G.h,r=e_('mimik');if(!r||!boj())return;const l=zive(h,11).sort((a,b)=>D(a,h)-D(b,h)).slice(0,r);for(const c of l){C.fx({k:'sek_',x:h.x,z:h.z,x2:c.x,z2:c.z,y:1.1,t:.14,m:.14,c:'#e8dcc8',w:.1});C.zran(c,3.4*sl(),atan2(c.x-h.x,c.z-h.z),3)}},
 // návnada: kam se nepřítel nechá odlákat
