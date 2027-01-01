@@ -101,7 +101,7 @@ const y_=.8;function vybuch(x,z,r0,c='#ff8a2a',o={}){if(C.sim)return;const q=min
 let zT=0;function jiskry(x,y,z,n,c,v=14,a=null,ro=PI){if(C.sim)return;const krev=c==C.S.S?.krev,f=F1();n=min(n,40);
  // hvězdice zásahu nejvýš jedna za chvilku, aby se u dávky neslévaly
  const hv=cs.t-zT>.035||cs.t<zT;if(hv)zT=cs.t;
- if(krev){for(let i=N(n*1.5+1);i--;){const b=a==null?R()*6.283:a+(R()-.5)*2*ro,q=v*(.2+R()*.6);p(D.kapka,x,y+(R()-.5)*.5,z,sin(b)*q,1+R()*v*.32,cos(b)*q,.6+R()*.7,.028+R()*.04,.035,'#7a0c12',1,26,1.1,0,0,.03)}
+ if(krev){for(let i=N(n*1.5+1);i--;){const b=a==null?R()*6.283:a+(R()-.5)*2*ro,q=v*(.2+R()*.6);p(D.kapka,x,y+(R()-.5)*.5,z,sin(b)*q,1+R()*v*.32,cos(b)*q,.6+R()*.7,.028+R()*.04,.035,'#3a070a',1,26,1.1,0,0,.03)}
   if(n>2)for(let i=N(1.4);i--;){const b=a??R()*6.283;p(D.kour,x,y,z,sin(b)*v*.16,.5,cos(b)*v*.16,.4+R()*.2,.14,.55,'#5a0a0e',.32,1,3,0,0,0,R()*2)}
   return}
  for(let i=N(n*.95+1);i--;){const b=a==null?R()*6.283:a+(R()-.5)*2*ro,q=v*(.35+R()*.8);p(D.jiskra,x,y,z,sin(b)*q,.5+R()*v*.5,cos(b)*q,.24+R()*.42,.032+R()*.014,.012,c,1,24,1.4,0,0,.036)}

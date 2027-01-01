@@ -180,7 +180,7 @@ C.kresli=dt=>{best.reset(dt,C.G);velci.reset();const G=C.G;if(!G)return;post.u.u
    const a=f.a+sin(i*7.4+f.x)*.92,r=.42+.17*(i%6),dx=sin(a)*r,dz=cos(a)*r,v=.32+.27*(i%5),y=f.y+p*(v-3*p);
    if(y<.03)continue;
    const q=p+.045+.01*(i%3),b=f.kost&&i%3!=1;
-   X.jisk.usek(f.x+p*dx,y,f.z+p*dz,f.x+q*dx,Math.max(.02,f.y+q*(v-3*q)),f.z+q*dz,b?.035:.024,b?'#d1b998':'#8c0c18',1-p*p)
+   X.jisk.usek(f.x+p*dx,y,f.z+p*dz,f.x+q*dx,Math.max(.02,f.y+q*(v-3*q)),f.z+q*dz,b?.035:.024,b?'#d1b998':'#4c0a10',1-p*p)
   }
  }else if(f.k=='zareni'){X.plamen.dej(f.x,1.28+p*.67,f.z,.9,1.5,1,F1?0:-.6,F1?C.yaw:0,.23*sin(t*15),'#ff641c',1-p)}else if(f.k=='cocka'){const q=f.r1*p;X.cocka.dej(f.x,.08,f.z,q,1,q,0,0,0,f.c,hus);X.cocka.dej(f.x,.08,f.z,q*.9,1,q*.9,0,0,0,f.c,.6*hus)}else if(f.k=='kruh'){const q=f.r0+(f.r1-f.r0)*(1-(1-p)**2);if(f.c=='#ff3a2a'||f.c=='#ffb222'){ef.zem.dej(Z.vlna,f.x,f.z,f.r1*1.14,p,f.c,.85,f.x*3+f.r1);sv.dej(f.x,f.z,q*1.2,f.c,.3*(1-p))}else if(!f.ef)ef.vlnaV(f.x,f.z,max(f.r0,f.r1)*1.05,f.m,f.c,.9*hus);if(!f.ef){f.ef=1;if(f.r1>5)ef.vlnaPrach(f.x,f.z,f.r1,f.m,f.c)}}
   else if(f.k=='hvez'){if(!f.ef){f.ef=1;const r=f.r*(F1?.45:1),a=(f.a||0)*6.3;ef.os.pust(O.zasah,f.x,f.y+(F1?0:.25),f.z,r,f.x+sin(a),f.y+(F1?0:.25),f.z+cos(a),1,f.c,max(.07,f.m),{k:8})}}else if(f.k=='vys'&&f.id)vyboj(C,f,p,X,zare,sv);else if(f.k=='vys'){if(!f.ef){f.ef=1;const r=f.r*(F1?.4:1);ef.os.pust(O.zasah,f.x,f.y,f.z,r*.95,f.x+1,f.y,f.z,1,f.c,.08,{k:9})}sv.dej(f.x,f.z,f.r*4.5,f.c,.5*(1-p))}
