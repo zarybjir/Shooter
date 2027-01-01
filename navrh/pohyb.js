@@ -1,3 +1,4 @@
+import {nesZbran} from './dilna.js';
 import{pozaKopani,pozaOci,naLzici}from'./kopani.js';import{vyska}from'./podzemi.js';import{FPOZY,FZVL,trojnozka}from'./farnici.js';import{NPOZY}from'./pozy.js';import{KPOZY}from'./kult.js';import{TPOZY}from'./tajniBossi.js';
 // Pohyb: jak se která postava drží, chodí, napřahuje, bije, schytává rány, vylézá z hrobu a padá. Nic zde nemění pravidla.
 // Každý druh má funkci v POZY, která podle stavu e.st vrátí cílovou pózu. K té se kostra dopruží (kostra.js).
@@ -242,7 +243,7 @@ export function hrdina(C,h,A,o,dt,put){const s=1.18*ZV,G=C.G,w=o.w||C.zb(),id=w.
   }
  };if(kp||lop)O.uch=LOPATA;
  const j=postava(S,R0,A,{...O,krokHotov:true,po,x:h.x,y,z:h.z,a,s,k,vP:D0.gP&&!lop?gl(A,D0.gP):null,vL:O.vL||(D0.gL&&!lop?gl(A,D0.gL):null)},dt,put);
- if(kp||o.poza){put('lopata',j.zb);if(kp)naLzici(C,j.zb,kp);put(id,kost(j.tr,-.03,.36,-.23,.1,PI,.75))}else if(j.zb&&!sk)put(id,j.zb);
+ if(kp||o.poza){put('lopata',j.zb);if(kp)naLzici(C,j.zb,kp);nesZbran(w,kost(j.tr,-.03,.36,-.23,.1,PI,.75),G.t,put,C.klid)}else if(j.zb&&!sk)nesZbran(w,j.zb,G.t,put,C.klid);
  // lopata v ruce nebo na zádech
  if(kp||o.poza);else if(lop){const q=A.lo,m=kost(null,h.x+sin(a+q)*.1,y+1.0*s,h.z+cos(a+q)*.1,-1.32,a+q,0,s*1.08);put('lopata',m)}else if(!ml||ml<.5){const m=kost(j.tr,.13,-.24,-.163,.044,0,PI+.56,.9);put('lopata',m)}
  if(!o.klon&&!ml)havran(A,j,h,a,s,t,run,sk||o.pad?1:0,y,dt,put);
@@ -257,7 +258,7 @@ export function rukyFP(C,h,A,k,dt,oto,put){const w=C.zb(),id=w.id,D0=DRZ[id]||DL
  z[0]+=.011*sin(f)*W+A.oto*.35;z[1]+=.004*sin(t*1.8)-.013*abs(cos(f))*W;z[4]+=A.oto*1.1+.012*sin(f)*W;z[5]+=-A.oto*.8;z[3]+=cl(h.vz*0,-.1,.1);if(h.sk>0){z[1]-=.16;z[3]+=.7;z[5]+=.5;z[2]-=.08}
  if(pr>=0){const n=hl(0,.16,pr)*(1-hl(.86,1,pr)),u=hl(.12,.34,pr),q2=hl(.42,.62,pr);z[1]-=.05*n;z[3]+=.34*n-.12*hl(.57,.64,pr)*(1-hl(.66,.77,pr));z[4]+=.38*n;z[5]+=.6*n;if(!D0.gL){lFK=0;const q=u*(1-hl(.72,.86,pr));pust=q;if(q>0)vL=[mix(.12,.03,q2),mix(-.55,-.2,q2),mix(.2,.36,q2)]}if(pr>.62&&!(A.prd>.62))A.v[39]-=3}A.prd=pr;
  const kp=h.sk>0?null:h.kop,se=h.sek<.42&&!kp?h.sek:9,lop=se<.42;if(kp){z[1]-=.75;z[3]+=.9}if(lop){z[1]-=.3;z[3]+=.7}
- pruz(A,{z},dt,lop?420:240,lop?30:20);const x=A.x,s=1.12,zb=kost(k,x[36],x[37],x[38],x[39],x[40],x[41],s);if(!kp)put(id,zb);
+ pruz(A,{z},dt,lop?420:240,lop?30:20);const x=A.x,s=1.12,zb=kost(k,x[36],x[37],x[38],x[39],x[40],x[41],s);if(!kp)nesZbran(w,zb,G.t,put,C.klid);
  const E=zb.elements,I=LO.copy(k).invert(),bod=(a,b,c)=>new T.Vector3(E[12]+E[0]*a+E[4]*b+E[8]*c,E[13]+E[1]*a+E[5]*b+E[9]*c,E[14]+E[2]*a+E[6]*b+E[10]*c).applyMatrix4(I),ruka=(q,p,m,d=0,c=D0.uf||D0.uch)=>{if(m&&c&&d!=null){const U=uchop(m,d,q,c,c.typ?new T.Vector3(q*.3,-.55,.05).applyMatrix4(k):null),w=U.w.clone().applyMatrix4(I);
   if(q>0&&vL&&m===zb){
    const cil=new T.Vector3(...vL);
