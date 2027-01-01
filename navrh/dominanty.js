@@ -32,7 +32,7 @@ const paprsky=secti(new Plocha(S.sc,new T.PlaneGeometry(1,1).translate(0,.5,0),8
 // ---------- kadidelnice ----------
 const poloha=(v,t=C.G.t)=>{const u=(v.am??1)*v.A*sin(t*.92+v.f)+(v.nak||0),d=sin(u)*v.L;return{u,x:v.x+(v.osa?0:d),z:v.z+(v.osa?d:0),y:2.35+((v.vel||1)>1.4?.3:0)+(1-cos(u))*v.L+(v.y||0)}};
 function strhni(v){if(v.st)return;const p=poloha(v);v.st=1;v.px=p.x;v.pz=p.z;v.y0=p.y;v.vy=0;v.u0=p.u;ruch('retez',v);ruch('lustr',v);C.otres(.5);C.jiskry(p.x,p.y+5,p.z,16,'#ffc27a',12)}
-function dopad(v){const G=C.G,x=v.px,z=v.pz;v.st=2;v.y0=0;ruch('lustr',v);ruch('vybuch',v);C.otres(1.5);C.stopni(.06);C.tlak(x,.5,z,1.3);C.fy.prach(x,z,2.6);C.fy.vlna(x,z,9,1);C.pl?.hluk?.(x,z,16);
+function dopad(v){const G=C.G,x=v.px,z=v.pz;v.st=2;v.y0=0;ruch('lustr',v);ruch('vybuch',v);C.otres(1.5);C.stopni(.06);C.tlak(x,.5,z,1.3);C.fy.prach(x,z,2.6);C.fy.vlna(x,z,9,1);C.pl?.hluk?.(x,z,9);
  for(const e of[...G.foes]){if(e.dead||e.sn>0)continue;const d=hypot(e.x-x,e.z-z);if(d<2.6+.8*(v.vel||1)+e.r){C.zran(e,(d<1.8+e.r?24:15)*sila()*(e.boss?1.3:1),atan2(e.x-x,e.z-z),14,{past:1});if(!e.dead&&!e.boss){e.st='omr';e.t=1.4}}}
  for(const o of[...S.ob])if(o.hp<1e6&&!o.zar&&hypot(o.x-x,o.z-z)<3)C.rozbij(o,20);
  // žhavé uhlíky se rozsypou a chvíli hoří
@@ -44,7 +44,7 @@ function vybuch(x,z,r){for(const v of S.zar)if(v.typ=='kadid'&&!v.st){const p=po
 const faze=()=>C.G.t%CYK;
 function krokV(v,dw){const G=C.G,h=hr(),d=hypot(h.x-v.x,h.z-v.z-4),cil=d<22?(C.pl?.otevreno?.()||G.boss?1:.6):d<34&&G.boss?.7:0;v.hr=(v.hr||0)+(cil-(v.hr||0))*min(1,dw*1.3);const f=faze(),hraje=v.hr>.3;if(!hraje){v.kol=null;return}
  const k=floor(G.t/CYK);if(v.nad!==k&&f<NAD){v.nad=k;if(v.nadT=f<.3)ruch('sykot',v)}
- if(f>=NAD&&v.kol!==k){v.kol=k;ruch('varhany',v);C.otres(.22*v.hr);if(v.hr>.8)C.pl?.hluk?.(v.x,v.z+4,9)}
+ if(f>=NAD&&v.kol!==k){v.kol=k;ruch('varhany',v);C.otres(.22*v.hr);}
  if(f<NAD||f>NAD+PARA)return;if((v.zr=(v.zr||0)-dw)<=0){v.zr=.34;for(const[x,z]of v.dir)for(const e of[...G.foes])if(!e.dead&&!(e.sn>0)&&hypot(e.x-x,e.z-z)<1.7+e.r)C.zran(e,4.5*sila()*(e.boss?.6:1),atan2(e.x-x,e.z-z),9,{past:1})}
  // hrdinu pára jen odtlačí
  for(const[x,z]of v.dir){const a=atan2(h.x-x,h.z-z),l=hypot(h.x-x,h.z-z);if(l<1.55&&h.sk<=0){h.x+=sin(a)*6.5*dw;h.z+=cos(a)*6.5*dw;S.srazka(h,.38)}}}
@@ -53,7 +53,7 @@ function krok(dw){const G=C.G,h=hr();for(const v of S.zar){if(v.typ=='varh')krok
 const klic=o=>C.G.patro+':'+(o.x|0)+','+(o.z|0);
 // po načtení uloženého běhu zůstanou rozbité sarkofágy rozbité
 function obnov(){const s=new Set(C.G.sark||[]);if(!s.size)return;for(const o of S.ob)if(o.vn&&s.has(klic(o)))S.rozb.push({x:o.x,z:o.z,a:o.ry});S.ob=S.ob.filter(o=>!(o.vn&&s.has(klic(o))))}
-function otevri(o){const G=C.G,x=o.x,z=o.z;(S.rozb||(S.rozb=[])).push({x,z,a:o.ry});(G.sark||(G.sark=[])).push(klic(o));ruch('kamen',o);ruch('rakev',o);C.otres(.5);C.fy.prach(x,z,1.4);C.pl?.hluk?.(x,z,8);
+function otevri(o){const G=C.G,x=o.x,z=o.z;(S.rozb||(S.rozb=[])).push({x,z,a:o.ry});(G.sark||(G.sark=[])).push(klic(o));ruch('kamen',o);ruch('rakev',o);C.otres(.5);C.fy.prach(x,z,1.4);C.pl?.hluk?.(x,z,4);
  if(o.vn=='c')C.hodM(x,z,round(4+G.vi*.7+R()*3));else if(o.vn=='s')G.veci.push({typ:'moc',k:'srdce',x,z,y:.45,f:0,t:18});
  else if(o.vn=='m'&&!(G.prvni==1&&!G.patro)){const m=G.mist?.[max(0,S.mist(x,z))],k=los(G.patro?['kostra','kostra','strel','duch']:['kostra','kostra','drobek']);C.kour(x,.6,z,8,.9,['#8a8090','#5a5468'],4);const n=k=='drobek'?3:1;for(let i=0;i<n;i++){const e=C.nepr(k,x+sin(i*2.1)*.5*(n>1),z+cos(i*2.1)*.5*(n>1),.5);if(m)e.zon=m.id;e.kl=1}if(m&&C.pl?.jede?.())C.pl.zacniZ(m)}}
 // ---------- obraz ----------

@@ -7,7 +7,7 @@ export const model=(P,n,x,z,o={})=>{const m=MIRY_SV[n],s=o.s||1;return P.st(n,x,
 // plačící nebo otočený anděl i se světlem svící od paty, které ho nasvítí zespodu. Měří čtyři a půl výšky hrdiny.
 export const andel=(P,x,z,o={},c='#ffae5c')=>{const a=o.a||0,s=o.s||1,v=model(P,o.ot?'andel_otoceny':'andel_placici',x,z,o);P.svetlo(x+sin(a)*2.7*s,z+cos(a)*2.7*s,7*s,c,1.05,1.1);return v};
 // sarkofág: překážka, která se dá rozbít; co je uvnitř, se losuje hned, ať sedí semínko
-export const sarkofag=(P,x,z,o={})=>{const u=rn();P.S.rek(P.S.m[0],x,z,'sarkofagV',{r:1.4,hp:9,s:1,ry:o.ry??los([0,PI/2]),vn:u<.27?'m':u<.6?'c':u<.72?'s':'n',...o})};
+export const sarkofag=(P,x,z,o={})=>{const u=rn();P.S.rek(P.S.m[0],x,z,'sarkofagV',{r:1.4,hp:9,s:1,ry:o.ry??los([0,PI/2]),vn:u<.15?'m':u<.5?'c':u<.7?'s':'n',...o})};
 // kolik sarkofágů kam: volná místa v zóně
 export const sarkofagy=(P,m,n,J=[],l=5.5)=>{for(let i=0;i<n;i++){const q=P.misto(m,2.2,{cesta:0,kraj:1,od:J,l});if(!q)break;J.push({x:q[0],z:q[1]});sarkofag(P,q[0],q[1])}return J};
 // severní okraj místa: body, kde na šířku w a hloubku d rovně navazuje podlaha a za nimi na severu nic není. Vrací středy [x, z okraje]
