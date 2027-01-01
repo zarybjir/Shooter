@@ -1,3 +1,4 @@
+import {dilna} from './dilna.js';
 import{stinLebky,des}from'./des.js';
 import{TELA}from'./tela.js';
 import{BOSSOVE}from'./bossove.js';import{rukav,noha,bota,pest,ruka,zapec}from'./anatomie.js';
@@ -148,6 +149,7 @@ D.hrob={
  roj(k){k.mat('drevo').c('#3a281c',.016,.018,.22,[0,.02,0],0,0,0,7);k.mat('latka');vl(k,'#a08458',[[0,.08],[.045,.09],[.075,.14],[.072,.17],[.105,.2],[.1,.25],[.12,.28],[.108,.33],[.11,.36],[.085,.4],[.08,.43],[.04,.47],[0,.475]],[1,1,1],0,0,18);vl(k,'#7a6240',[[.06,.12],[.082,.15],[.06,.17]],[1,1,1],0,0,18);k.b(CE,[0,-.465,.0],[.028,.014,.028],0,0,0,2);for(let i=0;i<7;i++){const a=i*2.1,y=.18+i*.035;k.b('#2a1e10',[sin(a)*.112,-y,cos(a)*.112],[.01,.016,.01],0,0,0,1)}},
  lebk(k){k.mat('drevo');bok(k,DR,[[-.03,.05],[.03,.04],[.01,.26],[-.08,.28],[-.085,.22]],.044);k.mat('kov');vl(k,'#44474d',[[.03,-.04],[.055,.0],[.058,.1],[.066,.3],[.082,.4],[.086,.42],[.07,.43]],[1,1,1],[0,0,.02],0,14,.85);for(const y of[.04,.2,.4])k.t(ZL,.064+y*.05,.008,[0,-y,.02],[PI/2,0,0],6.283,.9,0,14);leb2(k,0,-.44,.02,.42,PI/2)},
 };Object.assign(D.hrob,Object.assign(ZBR,ZBR2));
+dilna(D.hrob);
 // ---------- kostlivci ----------
 const kostliv=(o={})=>({pan(k){panev(k);o.pan?.(k)},trup(k){kos(k);o.trup?.(k)},hlava(k){lebka(k,1.04,o.oc);o.hlava?.(k)},cel(k){celist(k,1.04)},ram:k=>{kst(k,.31);o.ram?.(k)},pre:k=>predl(k,.27),ruk:k=>{k.mat('kost');pest(k,KO,.9)},ste:k=>kst(k,.46,.021),hol(k){kst(k,.45,.018);o.hol?.(k)},bot:k=>chod(k)});
 miry('kostra',{kul:.35,hop:1.5,sw:.045,ram:.8,a1:.31,rm:.19,ry:.385,rz:-.0});
