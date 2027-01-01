@@ -43,6 +43,7 @@
 - `talenty.js` data a pravidla stromu povolání, `magie.js` 18 kouzel a jejich kreslení. `zivel.js` plameny a proud ohně, `vystrel.js` ústí zbraní a stopy střel.
 - Efekty: `castice.js` částice počítané na grafice, kniha ohně a kouře, chvění vzduchu. `efekty.js` skladby (výbuch, jiskry, kouř, ústí, popel, runy), kresby na zemi, blesky a stuhy.
 - `fyzika.js` fyzika světa (`C.fy`): odhození nepřátel (`odhod`, `let_`, jediná část, která je pravidlo), kusy rozbitých věcí (`rozpad`, `zrit`), prach, tlaková vlna (`vlna`), cákání vody a listí. Modely kusů `ku*`, složení předmětu je v `LATKA`.
+- Živý svět: `zivysvet.js` (`C.zs`) jeden systém pro okolí, které si hráče všímá: havrani, krysy, kyvadla (zavinutá těla, řetězy, lustry), chrliče, sochy, praskání nábytku a trosky. `zivysvetModely.js` jejich drobné modely, chrliče a těla kreslí `C.ms`.
 - `jamy.js` hroby, jámy jako past a pohřbívání lopatou (pravidla), `hlina.js` modely hrobů a jam, náhrobky a odletující hroudy.
 - Hrobník: `hrobnik.js` díly a tvary hrdiny (tvář, vousy, ruce, kabát, výstroj, havran), `telo.js` z nich skládá jednu síť na kostech, počítá látku (sukně kabátu, plášť, šátek) a kreslí ji vlastním shaderem. `Telo` je postava shora a v úvodu, `Ruce` první osoba. Předloha je v `dokumentace/hrobnik_predloha.jpg`. Dvojníci (klon, předek) kreslí tytéž díly postaru přes `Kus`.
 - `kopani.js` pózy kopání a zasypávání (tělo i první osoba), časy zásahu jsou v `CASY` a řídí se jimi i pravidla v jamy.js.
@@ -185,6 +186,8 @@
 - Obloha se kreslí až po zdech a podlaze (`renderOrder` 1.5), jinak by se počítala i pod nimi. Horní patro zdí a strop nevrhají stín.
 - Nepřítel v jámě zůstává v `G.foes` s `e.jam` a zamrzlým `e.sn` > 0, proto ho všechno ostatní přeskočí. Jáma není v `S.ob`, je v `G.jamy`. Po `S.rek` za běhu přiřaď `S.ob=[...S.ob]`, jinak zůstane stará mřížka.
 - Jáma je skutečná díra: podlaha a kresby na zemi se v obrysu `vJame` (jadro.js) nekreslí. Obrys musí sedět s `obrys` v hlina.js.
+- Živý svět je jen obraz: čte `G`, nic do pravidel nezapisuje, v `C.sim` neběží a má vlastní dvě náhody (rozmístění z mapy, chování). Podněty chodí přes `C.zs.vlna` (z `C.fy.vlna`), `rana` a `trosky` (z `rozbij`), výstřel si pozná sám ze zásobníku. Nové bidlo pro havrany = záznam v `BID` (výška se změří na modelu), nový kus nábytku v `NABYTEK` a `LATKA`, socha s druhou pózou v `SOCHY` (póza musí mít stejný podstavec). Počty podle části farnosti jsou v `KOLIK`.
+- Nábytek souvislých pater (lavice, zpovědnice, rakve) jde rozbít: výdrž má v `DREVENE` (planObraz.js) a dostane ji až po kontrole průchodnosti. Všechny jeho překážky mají stejné `o.st` a mizí naráz.
 - Modely drž střídmé, hra má běžet na telefonu a Legionu. Po změně vzhledu porovnej čas snímku s předchozí verzí, víc než o desetinu pomalejší nemá být. Stíny a posuny zrnek v shaderu ho u jámy zvedly 2,5krát.
 - Úder lopatou u hrobu nebo jámy spustí `h.kop` (jamy.js, `zacni`). Efekt nastane až při zabodnutí, úskok ho zruší, výstřel ho utne. S nepřítelem na dosah zůstane obyčejným švihem.
 - Počty dílů: zbraň do 7 tisíc trojúhelníků, těžší nepřítel do 20, horda do 7, mince a bodce do 350 (jsou jich desítky naráz).

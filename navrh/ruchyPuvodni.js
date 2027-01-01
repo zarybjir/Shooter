@@ -20,6 +20,11 @@ const PUV={
 };
 // ruchy, které první verze neměla, ve stejném duchu
 Object.assign(PUV,{zvonecek:PUV.zvonecek1,
+ // živý svět: vzlétající hejno s jedním vzdáleným krákáním, pískot krys, vrznutí provazu, praskot dřeva
+ hejno(){for(let i=0;i<9;i++)N(.05,.1*(1-i*.07),620+Math.random()*300,240,.9,'bandpass',i*.062+Math.random()*.03);const z=.12+Math.random()*.2;S(172,124,.15,'sawtooth',.045,z);N(.15,.12,780,540,2.4,'bandpass',z)},
+ krysy(){for(let i=0;i<4;i++){const f=2900+Math.random()*900;S(f,f*1.12,.035,'sine',.022,i*.07+Math.random()*.05)}for(let i=0;i<7;i++)N(.012,.05,2600,1800,3,'bandpass',i*.045)},
+ lano(){for(const z of[0,.34]){S(148,176,.24,'sawtooth',.018,z);N(.24,.07,520,690,7,'bandpass',z)}},
+ praskot(){N(.05,.3,1900,600,1.6);S(210,110,.06,'triangle',.18);for(let i=0;i<4;i++)N(.022,.17,1500+Math.random()*1500,900,4,'bandpass',.04+i*.04+Math.random()*.02)},
  drevo(){N(.1,.42,900,260,1.4);S(190,80,.1,'triangle',.34);N(.03,.2,2600,1400,3,'bandpass',.03)},
  klep(){N(.04,.36,1500,500,2);S(240,120,.06,'triangle',.26)},
  krit(){S(1500,520,.1,'triangle',.24);N(.07,.34,5200,1800,1.2)},

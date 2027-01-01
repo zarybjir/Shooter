@@ -67,10 +67,12 @@ function hrobkaF(k,v){const a=[K1,'#7d7a74','#8c8a92'][v];k.mat('zdivo').kv(a,[0
  k.kv('#0d0c0f',[0,1.75,1.1],[.85,1.4,.03]);k.mat('kov');if(v!=1)for(let i=0;i<6;i++)k.c(ZE,.035,.035,2.7,[-.7+i*.28,1.7,1.18],0,.8,0,5);else{k.mat('kamen').q(K2,[.3,1.5,1.35],[.62,1.25,.1],[-.12,0,.16])}k.mat('kamen');k.t(K3,.9,.13,[0,3.0,1.14],0,PI,0,0,14);leb(k,0,4.75,v<2?1.1:1.0,3);svicka(k,-1.1,.36,1.7,.3,.05);svicka(k,1.0,.36,1.75,.2,.045);brectan(k,-1.9,4.1,1.15,14)}
 // kolik kusů naráz smí být na obrazovce
 const POC={...POC_J,hrbObruba:90,hrbTrava0:70,hrbTrava1:70,hrbNahrob0:30,hrbNahrob1:30,hrbNahrob2:30,hrbNahrob3:30,hrbZed:90,hrbTeras:110,zivyPlot:70,hrbRuina:60,hrbZidka:50,mohyla0:40,mohyla1:40,mohyla2:40};
+// výdrž dřevěného nábytku, který jde rozstřílet
+const DREVENE={chrLavice:10,vesLavice:12,hrbRakve:16,katRakve:16,chrZpoved:30};
 // co leží nízko u země, nevrhá stín: z výšky by nebyl vidět a stínovou mapu jen prodraží
 const NIZKE=/^hrbObruba$|^hrbTrava|Sut\d|Skvara|Lavka$|Kolej$/;
 // připraví modely a pásy pro kreslení, volá se po vygenerování patra
-export function stavbyPlanu(S){const P=S.plan,n={};for(const v of P.stav)n[v.n]=(n[v.n]||0)+1;if(P.zvonice)n[P.zvonice.n]=1;for(const k of P.mody||[])n[k]=1;for(const k in n)if(!S.d[k]){const q=new Kus({v:0});MODELY_P[k](q);S.d[k]=new Dil(S.sc,q.hotovo(),POC[k]||10,{stavba:1,bezStinu:NIZKE.test(k)})}
+export function stavbyPlanu(S){const P=S.plan,n={};for(const v of P.stav)n[v.n]=(n[v.n]||0)+1;/* dřevěný nábytek jde rozbít; výdrž dostane až po kontrole průchodnosti, ta s ním počítá jako s pevným */for(const o of S.ob)if(o.st){if(DREVENE[o.st.n])o.hp=o.hp0=DREVENE[o.st.n];else delete o.st}if(P.zvonice)n[P.zvonice.n]=1;for(const k of P.mody||[])n[k]=1;for(const k in n)if(!S.d[k]){const q=new Kus({v:0});MODELY_P[k](q);S.d[k]=new Dil(S.sc,q.hotovo(),POC[k]||10,{stavba:1,bezStinu:NIZKE.test(k)})}
  // pod hráz se protáhne nejbližší podlaha
  for(const k of P.bezZdi)if(!S.t[k])for(const d of[1,-1,MW,-MW,MW+1,-MW-1,MW-1,1-MW,2,-2,2*MW,-2*MW]){if(S.t[k+d]){S.tem[k]=S.tem[k+d];break}}
  const r=Array.from({length:floor(MH*TS/8)+2},()=>[]);for(const v of P.stav)r[max(0,min(r.length-1,v.z/8|0))].push(v);S.pasP=r;S.pasS=Array.from({length:r.length},()=>[]);for(const v of P.sv)S.pasS[max(0,min(r.length-1,v.z/8|0))].push(v);P.st_=0;P.tv=0}
@@ -81,5 +83,5 @@ export function kresliPlan(S,naF,nb0,sv,spr,t,V,bl){const P=S.plan,C=S.C,h=C.G.h
  const vi=(x,z)=>{const k=floor(z/TS)*MW+floor(x/TS);return k>=0&&k<MW*MH&&S.vis[k]>.03};
  // střecha: zvedne se a zmizí, když je hrdina uvnitř nebo za budovou
  const m=C.G.m,uv=naF||m&&P.strM===m.id||P.strZ&&P.strZ(h.x,h.z)?1:0;P.st_+=(uv-P.st_)*min(1,dt*5);if(sk)P.st_=uv;
- for(const v of V(S.pasP,9)){if(!nb0(v.x,v.z,v.dal||4)||!vi(v.x,v.z))continue;if(v.dum){const q=naF?1:v.jz?hl((h.z-v.z-v.hl+.9)/2.6):0;S.d[v.n].dejB(v.x,.35+q*(HT[S.P]-.35),v.z,v.s,v.a,v.sy*(.5+.5*q),v.c);continue}if(v.strecha!=null){P.strM=v.strecha;if(P.st_>.985)continue;S.d[v.n].dej(v.x,v.y+P.st_*9,v.z,v.s,0,v.a,0,v.s*(1-P.st_*.9));if(P.zvonice){const q=P.zvonice,k=max(0,1-(t-(q.t||-99))/7);S.d[q.n].dej(v.x+q.x,v.y+q.y+P.st_*9,v.z+q.z,1,0,0,sin((t-(q.t||0))*3.4)*.75*k,1-P.st_*.9)}continue}if(v.c)S.d[v.n].dejB(v.x,v.y||0,v.z,v.s,v.a,v.sy,v.c);else S.d[v.n].dej(v.x,v.y||0,v.z,v.s,0,v.a,0,v.sy)}
+ for(const v of V(S.pasP,9)){if(!nb0(v.x,v.z,v.dal||4)||!vi(v.x,v.z))continue;if(v.vrak||v.zs)continue;if(v.dum){const q=naF?1:v.jz?hl((h.z-v.z-v.hl+.9)/2.6):0;S.d[v.n].dejB(v.x,.35+q*(HT[S.P]-.35),v.z,v.s,v.a,v.sy*(.5+.5*q),v.c);continue}if(v.strecha!=null){P.strM=v.strecha;if(P.st_>.985)continue;S.d[v.n].dej(v.x,v.y+P.st_*9,v.z,v.s,0,v.a,0,v.s*(1-P.st_*.9));if(P.zvonice){const q=P.zvonice,k=max(0,1-(t-(q.t||-99))/7);S.d[q.n].dej(v.x+q.x,v.y+q.y+P.st_*9,v.z+q.z,1,0,0,sin((t-(q.t||0))*3.4)*.75*k,1-P.st_*.9)}continue}if(v.c)S.d[v.n].dejB(v.x,v.y||0,v.z,v.s,v.a,v.sy,v.c);else S.d[v.n].dej(v.x,v.y||0,v.z,v.s,v.nx||0,v.a,v.nz||0,v.sy)}
  for(const l of V(S.pasS,5))if(nb0(l.x,l.z,6)&&vi(l.x,l.z))sv.dej(l.x,l.z,l.r,l.c,l.i*bl(l.x),l.y);P.kresli?.(S,sv,spr,t,nb0,vi)}

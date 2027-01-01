@@ -120,7 +120,7 @@ export class Svet{
   {const u=mZeme.uniforms.uMed.value;for(let i=0;i<4;i++)u[i].z=0;let i=0;for(const q of this.moz||[])if(i<4&&nb0(q[0],q[1],q[2]))u[i++].set(...q)}
   for(const l of V(this.pas.sv,5))if(nb(l.x,l.z,5))sv.dej(l.x,l.z,l.r,l.c,l.i*bl(l.x)*this.rozsvit(l.x,l.z)*FY.jas(l.x,l.z));
   for(const o of V(this.pas.obt,5))if(nb(o.x,o.z,5)&&(!this.plan||this.vis[this.i(o.x/TS|0,o.z/TS|0)]>.9))(o.sv?this.obS:this.ob_).dej(o.x,.012,o.z,o.s,o.r,o.b,o.c,o.a*(o.b==OB.stin?1:.62),o.sv?1:0,o.p||1);
-  for(const q of this.ob)if(q.typ!='_'&&nb(q.x,q.z)){const h=q.tres>0?Math.sin(q.tres*90)*.06:0;{if(q.typ=='hrob')kresliHrob(this.C,this,q,sv,bl(q.x));else this.d[q.typ].dej(q.x+h,0,q.z,q.s,0,q.ry,h+FY.kyv(q.x,q.z))}if(q.vyb){
+  for(const q of this.ob)if(q.typ!='_'&&nb(q.x,q.z)){const h=q.tres>0?Math.sin(q.tres*90)*.06:0;{if(q.typ=='hrob')kresliHrob(this.C,this,q,sv,bl(q.x));else this.d[q.typ].dej(q.x+h,0,q.z,q.s,q.nx||0,q.ry,h+FY.kyv(q.x,q.z)+(q.nz||0))}if(q.vyb){
     const l=q.typ=='lampa',y=(l?2.16:q.typ=='svicen'?1.56:1)*q.s,b=bl(q.x)*FY.jas(q.x,q.z);
     sv.dej(q.x,q.z,6.8,l?'#ff8b38':this.S.svit,1.32*b,y);
     if(l)spr.dej(q.x,y,q.z,1.66*q.s,0,14,'#ff832a',.19*b,1);
