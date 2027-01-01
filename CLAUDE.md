@@ -49,6 +49,7 @@
 - `pohreb.js` obraz pohřbu: hlína, propadnutí těla, přetržená nit, náhrobek a svíčka. Pravidla jsou v mrtvi.js a hra.js.
 - `vlasy.js` vlasy, vousy, šál a kabát obyvatel dvora a jejich hlavy bez rysů, skládá je `dvurLide.js`.
 - `nemrtvi.js` modely postav s vlastním obrysem (šermíř `kostra`, lovec `strel`, doktor, kajícník `mnich`, zvoník, přízrak `duch`, vdova, plazivec `drobek`, bezhlavý jezdec, řezník, kat) i jejich míry, `pozy.js` jejich postoje. Na tyto díly se nepoužijí ozdoby z des, zrudy a rubas.
+- Pohyb nepřátel: `kroky.js` krok s nohou, která stojí ve světě na místě, natáčení těla a prach pod těžkými (`TEZKY`), `kosti.js` totéž pro skenované modely přímo na kostech (krok `CHODY`, postoj `STYL`, čas klipu útoku), `chovani.js` pravidla pohybu: rozběh podle váhy (`VAHA`), plížení (`PLIZ`), trhavý běh, skok při útoku (`SKOK`) a přeskok nízké hráze (`PRES`, stav `pres`).
 - `rezba.js`, `rubas.js`, `des.js` doplňky postav přidávané do dílů kloubů. `atlas.js` textury jako data URI (1,9 MB, nečíst celé).
 - `kostra.js` pružiny kloubů, chůze s oporou nohou, dosah rukou, pád těla. `pohyb.js` pózy a pohyb všech postav, hrdina (`hrdina`), ruce v první osobě (`rukyFP`), smrt (`umri`).
 - `mista.js` tvář míst jako data: odstín hlavního světla, voda v podlaze, čím jsou plná jezírka, mlha v propasti, mozaika síně, zátiší u zdí (modely `KOUTY`) a jejich rozmístění.
@@ -83,6 +84,8 @@
 - Plocha `k.pl(c,f,nu,nv)` kouká ven, když první parametr stoupá vzhůru a druhý jde zleva doprava při pohledu zepředu (jinak je osvětlená naopak). `hotovo()` slučuje body po 2 mm, jemnější tvary patří do vlastní sítě jako ve vlasy.js.
 - Díl s dvojkou na konci (`hlava2`, `trup2`) nahradí ve druhé fázi bosse díl bez ní (`e.f2`).
 - Chůze druhu je v `CHU` (pohyb.js), přičítá se k postoji. Po smrti rozhoduje příčina: zmrzlý se roztříští, hořící zuhelnatí, ostatní padají jako tělo. Vstávání na niti je `vstPoza`, klečící boss `klekPoza`, klopýtnutí `zakopnuti`.
+- Nohy nepřátel se nehýbou podle klipu ani fáze, ale podle `krokuj`: kam našlápnout, se počítá ze skutečné rychlosti a otáčení. Noha na zemi se nesmí posunout (`node nastroje/krok.cjs <port> <druhy>` změří klouzání), póza posouvá jen místo, kam se našlapuje. Ve vzduchu (skok, odhození) se předá `let_` s polohami nohou. Nový skenovaný druh potřebuje záznam v `CHODY` a `STYL`.
+- Tělo se za směrem pravidel otáčí s rozběhem (`natoc`, `A.sa` a `K.sa`), v kreslení proto nepoužívej `e.a`. Nový stav nepřítele, který obchází `AI` (jako `pres`), patří i do seznamu neútočících a létajících v `krok` (nepratele.js).
 - Díly končetin i zbraně míří po ose -Y, dopředu je +Z. Úhel je `atan2(x,z)`.
 - Póza je 42 čísel (`KL` v kostra.js), kloub k ní dojíždí pružinou. Nový nepřítel potřebuje díly v postavy.js, rozměry v `MIRY` a pózu v `POZY`. Skok do pózy se dělá nárazem do `A.v`, ne nastavením `A.x`.
 - Animace nesmí měnit pravidla: čte stav nepřítele (`st`, `ut`, `t`, `nt`), nic do něj nezapisuje. V `A.sim` se nekreslí.
