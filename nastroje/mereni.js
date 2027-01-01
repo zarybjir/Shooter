@@ -23,6 +23,7 @@ function dal(ms=1500){const t0=performance.now();let n=0;while(performance.now()
   if(cfg.boss&&!cfg.ven&&!B&&R.sine.length&&R.sine.at(-1).t=='boss'&&G.stav!='smrt'&&klid>.3){R.porazen=1;return konec()}
   if(cfg.sin&&!B&&R.sine.filter(s=>s.t=='boj'||s.t=='straz').length>=(cfg.sin.kol||2)){R.porazen=1;return konec()}
   if(cfg.ven&&G.patro!=KDE[cfg.boss][0]){R.porazen=1;return konec()}
+  if(cfg.patro&&G.patro>=cfg.patro||cfg.sini&&G.mistC>=cfg.sini){R.porazen=1;return konec()}
   if(G.hot||G.stav=='vitez'){if(G.stav=='vitez'&&cfg.hlub&&!G.hlub){A.hlub?.sestup?.();G.hot=0}else return konec()}}
   if((st_+=30)>180){st_=0;const f=G.foes.find(f=>!f.dead),h=G.h,V=(a,b)=>f?A.S[a](h.x,h.z,f.x,f.z)?b:'-':'';pos_.push([h.x.toFixed(1),h.z.toFixed(1),f?.x.toFixed(1),f?.z.toFixed(1),f?.st,f?.hp|0,A.zb().nab+(A.zb().pre>0?'p':''),V('vidi','v')+V('suse','s'),b.cil?(b.cil.x|0)+'/'+(b.cil.z|0):''].join(' '));if(pos_.length>9)pos_.shift()}
   if(!R.mimo&&G.rez=='kobka'&&G.stav=='hra'){const X=G.h.x/2|0,Z=G.h.z/2|0,t=A.S.t[A.S.i(X,Z)];if(A.S.plna(X,Z))R.mimo={t,c:G.cas|0,h:[G.h.x|0,G.h.z|0],m:[G.m?.id,G.m?.typ,G.m?.stav],kde:G.kde,boj:!!G.boj,zb:A.zb().id,sk:G.h.sk,kop:!!G.h.kop,pr:R.pr}}R.pr=[G.h.x.toFixed(1),G.h.z.toFixed(1),G.h.vx.toFixed(0),G.h.vz.toFixed(0),G.boss?.k,G.boss?.st].join(' ');
