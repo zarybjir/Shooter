@@ -50,23 +50,3 @@ export function proud(C,b,p,t,X,zare,sv){
  if(p<.3)X.plamen.dej(x-b.vx/v*.1,y+q*.1,z-b.vz/v*.1,q*.8,q*1.5,1,fp?0:-.87,fp?C.yaw:0,.2*sin(t*13+b.n),c,(fp?.28:.5)*(1-p*3.3));
  sv.dej(x,z,3.8,c,.3*min(1,(1-p)*4));
 }
-const tvar=new Set(['sip','harp','lebka','moucha','led','koule','pila','zebro','flaska','paprsek','kosa','vlna']);
-export function ocas(b,p,t,X,zare){
- if(!tvar.has(b.typ)||!b.w)return;const c=b.s.bar;
- const v=hypot(b.vx,b.vz)||1,a=b.vx/v,d=b.vz/v,y=b.typ=='flaska'?b.y+sin(p*Math.PI)*1.2:b.typ=='pila'?.7:b.y;
- const l=min(v*max(0,b.m-b.t),b.typ=='paprsek'?4.7:1.56);
- if(b.typ=='kosa'||b.typ=='vlna'){
-  const r=b.r;
-  for(let j=-4;j<=4;j++){
-   const k=j*.265,x=b.x+(d*sin(k)+a*(cos(k)-1))*r,z=b.z+(d*(cos(k)-1)-a*sin(k))*r;
-   X.usk.usek(x,y,z,x-a*l*.46,y+.19*cos(k*7+t*16),z-d*l*.46,.094,c,.66);
-  }
-  return;
- }
- const r=b.typ=='paprsek'?.24:b.typ=='moucha'?.056:.12;
- X.usk.usek(b.x,y,b.z,b.x-a*l,y-.03,b.z-d*l,r,c,.74);
- for(let j=0;j<4;j++){
-  const u=j*.25,f=12*t+j*1.42,q=(.06+.15*u)*min(1,b.r*3);
-  zare.dej(b.x-a*l*u+d*q*cos(f),y+q*sin(f),b.z-d*l*u-a*q*cos(f),r*2.4,f,9,c,.75-u*.6,1);
- }
-}

@@ -22,5 +22,5 @@ const SVIT={brok:1,revo:.75,samo:.45,dvoj:.5,puska:1.2,mozd:.9,kadi:.6};
 export function vyboj(C,f,p,X,zare,sv){
  const u=C.usti?.id===f.id&&C.usti.fp==C.fp?C.usti:f,k=SVIT[f.id];
  if(!f.ef){f.ef=1;C.ruk.usti(f.w,u,f.u)}
- if(k&&p<.6)sv.dej(u.x,u.z,1.5+1.3*k,'#ffdcae',k*.95*(1-p/.6));
+ if(k&&p<.6)sv.dej(u.x+Math.sin(f.u)*.8,u.z+Math.cos(f.u)*.8,2+1.5*k,'#ffdcae',k*.5*(1-p/.6));
 }
