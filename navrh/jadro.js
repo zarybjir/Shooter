@@ -352,6 +352,8 @@ export const mZeme=new T.ShaderMaterial({uniforms:{...U,uStred:{value:new T.Vect
 function shluk(g,n){const p=g.attributes.position,i=g.index.array,c=g.index.count;g.boundingBox||g.computeBoundingBox();const b=g.boundingBox,K=g.attributes.aK,s=K?.016:Math.max(b.max.x-b.min.x,b.max.y-b.min.y,b.max.z-b.min.z)/n||1,M=new Map,k=new Int32Array(p.count).fill(-1),o=[];const z=v=>{if(k[v]>=0)return k[v];const q=((p.getX(v)-b.min.x)/s|0)*1048576+((p.getY(v)-b.min.y)/s|0)*1024+((p.getZ(v)-b.min.z)/s|0)+(K?K.getX(v)*1099511627776:0);let r=M.get(q);if(r===undefined)M.set(q,r=v);return k[v]=r};
  for(let t=0;t<c;t+=3){const a=z(i[t]),e=z(i[t+1]),f=z(i[t+2]);if(a!=e&&e!=f&&a!=f)o.push(a,e,f)}return new T.BufferAttribute(p.count<65536?new Uint16Array(o):new Uint32Array(o),1)}
 export function hrube(sc,v){sc.traverse(m=>{const g=m.geometry;if(!m.isMesh||!g?.index||!g.attributes.position||m.material.transparent)return;const u=g.userData,i0=u.i0||(u.i0=g.index),c=i0.count/3;if(c<3000)return;if(v&&!u.i1)u.i1=shluk(g,c>15000?120:80);const i=v?u.i1:i0;if(g.index!=i)g.setIndex(i)})}
+// totéž po kouscích dopředu, aby první snížení kvality uprostřed souboje nezadrhlo; vrátí pravdu, když je hotovo
+export function hrubePredem(sc,ms){const t=performance.now();let ok=true;sc.traverse(m=>{if(!ok)return;const g=m.geometry;if(!m.isMesh||!g?.index||!g.attributes.position||m.material.transparent)return;const u=g.userData,c=(u.i0||g.index).count/3;if(c<3000||u.i1)return;if(performance.now()-t>=ms){ok=false;return}u.i0=u.i0||g.index;u.i1=shluk(g,c>15000?120:80)});return ok}
 // ---------- hromadné kreslení ----------
 const W=new T.Vector3,X=new T.Vector3,B=new T.Vector3(0,1,0),K=new T.Color;
 export class Dil{ // jeden druh dílu, libovolně mnoho kusů
