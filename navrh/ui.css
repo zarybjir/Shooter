@@ -268,3 +268,8 @@ body:has(:is(#mv,#m,#e):not([hidden])) :is(#rd,#hs){visibility:hidden}
 body.hlasi #rd{visibility:hidden}
 /* konec běhu: nic z ukazatelů pod ním */
 body:has(#e:not([hidden])) :is(#hud,#t){visibility:hidden}
+#m .sk:focus-visible{outline:none}
+/* telefon na výšku: pod ukazateli nahoře zleva body, hlášení přes celou šířku, tlačítko druhého útoku z dosahu levého palce */
+@media(max-aspect-ratio:1/1){.dot #sb{position:fixed;left:12px;top:236px;z-index:2}.dot #epi{top:236px;left:136px}.dot #bp span{display:none}.dot #oz{left:12px;right:12px;top:352px;width:auto;justify-items:stretch}.dot #oz .oz:not(:last-child){display:none}.dot #oz .oz{grid-template-columns:38px minmax(0,1fr);padding:9px 14px 10px}
+.dot #rd{bottom:296px}.dot #tx{right:132px;bottom:132px}#hs{top:288px}#hs span{padding:0 20px}.dot #n{top:288px}.dot #ep,.dot #ep.ve{top:288px}.dot #p{top:54%}#mv .pat button,#e .pat button{white-space:nowrap;font-size:16px;padding-inline:13px}
+#m .kr.k4{grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;gap:12px}#m .kr.k4 .nah{min-width:0}}
