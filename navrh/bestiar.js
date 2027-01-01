@@ -18,7 +18,9 @@ void main(){vec3 v=normalize(cameraPosition-vW),n=normalize(vN);if(dot(n,v)<-.25
  float jm=max(o.r,max(o.g,o.b));o*=min(1.,2.2/max(jm,1e-4));gl_FragColor=vec4(dalka(o,vW),uOb);}`;
 // obrys postavy (viz OBR v jadro.js)
 const OBA=[.5,.405,.4375,.4525,.475];
-const druhy={kostra:['sermir',1.85],strel:['lovec',1.94],doktor:['doktor',1.88],mnich:['mnich',1.94],zvonik:['zvonik',1.91],pes:['pes',.91],lebka:['lebka',.92],duch:['duch',1.68]};
+const druhy={kostra:['sermir',1.85],strel:['lovec',1.94],doktor:['doktor',1.88],mnich:['mnich',1.94],zvonik:['zvonik',1.91],pes:['pes',.91],lebka:['lebka',.92],duch:['duch',1.68],
+ // druhé podoby bossů: nepřítel s e.mdl se kreslí jimi (výška podle původních obrů), načtou se až při potřebě
+ brez2:['brez2',1.83],bvdo2:['bvdo2',1.9],kat2:['kat2',2.02],zvonik_boss:['zvonik_boss',1.72],zvonik_boss2:['zvonik_boss2',1.72]},PREDEM=['kostra','strel','doktor','mnich','zvonik','pes','lebka','duch'];
 
 // Čte pouze jednosíťové GLB této sady, včetně prokládaných atributů.
 export async function nacti(jmeno){
@@ -73,7 +75,7 @@ export function bestiar(scene,stiny,prog){
  let frame=0;
  // načte druh, vyrobí první postavu a přeloží shader, ať se při prvním spatření nic nezasekne
  function priprav(k){const name=druhy[k][0];if(slib.has(name))return slib.get(name);cache.set(name,null);pool.set(k,[]);const s=(HERCI.has(k)?Promise.all([nacti(name),klipy()]).then(q=>q[0]):nacti(name)).then(make=>{cache.set(name,make);const v=make();scene.add(v.root);stiny?.()?.add(v.stin);v.root.visible=v.stin.visible=false;pool.get(k).push(v);prog?.(v)}).catch(err=>console.warn('Původní model',name,err));slib.set(name,s);return s}
- const predem=()=>disabled?null:Promise.all(Object.keys(druhy).map(priprav));
+ const predem=()=>disabled?null:Promise.all(PREDEM.map(priprav));
  function smrt(e,world){
   const v=active.get(e);
   if(!v||!v.root.visible)return false;
@@ -102,18 +104,18 @@ export function bestiar(scene,stiny,prog){
    v.root.visible=v.stin.visible=false;
    if(frame-v.frame>2){
     active.delete(e);v.mix?.stopAllAction();v.action=null;v.death=null;v.world=null;
-    pool.get(e.k).push(v)
+    pool.get(v.dr).push(v)
    }
   }
  }
  function draw(e,dt,scale,ground,bl,parts){
-  if(disabled||!Object.hasOwn(druhy,e.k)||e.st==='pod'||e.klek>0||e.klam)return false;
-  const [name,height]=druhy[e.k];
-  if(!cache.has(name))priprav(e.k);
+  const k=e.mdl||e.k;if(disabled||!Object.hasOwn(druhy,k)||e.st==='pod'||e.klek>0&&!e.mdl||e.klam)return false;
+  const [name,height]=druhy[k];
+  if(!cache.has(name))priprav(k);
   const make=cache.get(name);if(!make)return false;
-  let v=active.get(e),nova=!v;
+  let v=active.get(e);if(v&&v.dr!==k){/* boss změnil podobu */v.root.visible=v.stin.visible=false;pool.get(v.dr).push(v);active.delete(e);v=null}const nova=!v;
   if(!v){
-   v=pool.get(e.k).pop()||make();active.set(e,v);
+   v=pool.get(k).pop()||make();v.dr=k;active.set(e,v);
    if(!v.root.parent){scene.add(v.root);stiny?.()?.add(v.stin)}
    v.x=e.x;v.z=e.z;v.speed=0;v.hit=0;v.rN=e.rN||0;v.zkN=e.zkN||0;v.nad=0
   }
@@ -121,7 +123,7 @@ export function bestiar(scene,stiny,prog){
   const s=scale*e.s,d=e.zm>0?0:Math.min(dt,.06),dist=Math.hypot(e.x-v.x,e.z-v.z);
   if(d>0)v.speed+=(Math.min(8,dist/d/s)-v.speed)*(1-Math.exp(-14*d));
   v.x=e.x;v.z=e.z;
-  if(!v.mix)v.root.scale.setScalar(s*height/v.h),herec(v,e,e.k,s*height/v.h,d,ground,nova);else{
+  if(!v.mix)v.root.scale.setScalar(s*height/v.h),herec(v,e,k,s*height/v.h,d,ground,nova);else{
   const attack=e.st==='nap'||e.st==='utok'||e.st==='beh'||v.action===v.actions.Attack&&v.action.time<v.action.getClip().duration*.96&&e.st!=='omr'&&!(v.hit>0);
   v.hit-=d;const zk=(e.zkN||0)!==(v.zkN||0);if((e.rN||0)!==(v.rN||0)&&(zk||v.hit<.1)){v.hit=zk?.42:.2;v.znovu=zk?2:1;v.zkN=e.zkN||0}v.rN=e.rN||0;
   const hit=v.hit>0||e.st==='omr';
@@ -139,8 +141,8 @@ export function bestiar(scene,stiny,prog){
   if(key==='Hit'&&v.znovu){a.time=v.znovu===2?0:.06;v.druh=v.znovu;v.znovu=0}
   if(key==='Hit'&&e.st!=='omr')a.timeScale=v.druh===2?1.15:1.9;
   vrat(v);v.mix.update(d);v.root.visible=true;v.root.scale.setScalar(s*height/v.h);
-  telo(v,e,e.k,s*height/v.h,d,ground,nova)}v.root.visible=true;
-  v.root.position.set(e.x,ground+(e.y||0)-(1-(v.K.hl??1))*v.h*v.root.scale.x*.8+(e.k==='lebka'?-.5*height*s:e.k==='duch'?.16*s:0),e.z);
+  telo(v,e,k,s*height/v.h,d,ground,nova)}v.root.visible=true;
+  v.root.position.set(e.x,ground+(e.klek>0?0:e.y||0)+(e.vzl||0)-(1-(v.K.hl??1))*v.h*v.root.scale.x*.8+(e.k==='lebka'?-.5*height*s:e.k==='duch'?.16*s:0),e.z);
   const ob=bl[3]>=1.5?Math.floor(bl[3]*.5+.02):0;v.ob.value=OBA[ob];v.ti.set(bl[0],bl[1],bl[2],Math.max(0,(bl[3]||0)-2*ob));v.stin.visible=true;
   const weapon=!v.mix&&parts?.zbrN&&e.st==='nap'&&e.t<e.nt*.75?parts.zbrN:parts?.zbr,hand=v.mesh.skeleton.getBoneByName('HandR');
   v.zbr=weapon&&!e.bezZ?weapon:null;

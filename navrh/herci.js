@@ -13,6 +13,15 @@ const POV={
  doktor:{klid:'klid',chuze:'kracej',beh:'beh',kr:KR({L:1.5,zd:.2,dos:.4,S:[.62,.44]}),ot:5,tu:10,drz:0,na:[.1,-.05]},
  mnich:{klid:'shrb',chuze:'zchuze',beh:'beh',kr:KR({L:1.5,zd:.05,dos:.38,S:[.7,.42]}),ot:5,tu:9,drz:0,na:[0,0]},
  zvonik:{klid:'klid',chuze:'nese',beh:'beh',kr:KR({L:1.4,zd:.16,dos:.4,S:[.68,.5]}),ot:3.6,tu:8,drz:0,na:[.14,0]}};
+// Druhé podoby bossů (modely brez2, bvdo2, kat2, zvonik_boss, zvonik_boss2): kreslí je bestiar.js, když má nepřítel e.mdl. tez = jak ztěžka šlape, ryc = rychlost postoje.
+Object.assign(POV,{
+ brez2:{klid:'klid',chuze:'nese',beh:'beh',kr:KR({L:1.5,zd:.14,dos:.42,S:[.7,.5]}),ot:3.4,tu:8,drz:0,na:[.1,0],tez:1,ryc:.6},
+ bvdo2:{klid:'klid',chuze:'kracej',beh:'chuze',kr:KR({L:1.1,zd:.05,dos:.34,S:[.66,.5]}),ot:4.4,tu:9,drz:0,na:[.04,-.04],tez:0,ryc:.55},
+ kat2:{klid:'shrb',chuze:'chuze',beh:'beh',kr:KR({L:1.8,zd:.12,dos:.46,S:[.66,.44]}),ot:4,tu:9,drz:0,na:[-.18,.02],tez:.6,ryc:.6},
+ zvonik_boss:{klid:'klid',chuze:'nese',beh:'beh',kr:KR({L:1.1,zd:.13,dos:.36,S:[.72,.54]}),ot:3,tu:7,drz:0,na:[.06,0],tez:1.3,ryc:.5},
+ zvonik_boss2:{klid:'klid',chuze:'chuze',beh:'beh',kr:KR({L:1.5,zd:.14,dos:.42,S:[.68,.5]}),ot:3.6,tu:8,drz:0,na:[.08,0],tez:.9,ryc:.55}});
+// tři nápřahy každého bosse; podle jména útoku (e.ak nebo e.ut), jinak se střídají podle e.n
+export const BOSS_U={brez2:{uder:'sekA',sek:'sekA',hod:'hod',haky:'hak',hak:'hak',_:['sekA','hak','kos']},bvdo2:{jehly:'kouzlo',steh:'hak',prsten:'drap',plac:'drap',_:['drap','kouzlo','hak']},kat2:{komb:'sekN',sek:'sekA',hod:'hod',gil:'sekA',_:['sekN','sekA','sekC']},zvonik_boss:{uder:'kos',hod:'hod',_:['kos','naraz','drap']},zvonik_boss2:{uder:'kos',hod:'hod',srdce:'naraz',_:['kos','hak','sekA']}};
 export const HERCI=new Set(Object.keys(POV));
 // Útoky: který klip patří ke kterému útoku. hned = úder padne na konci nápřahu (střela, kouzlo), jinak až v útoku za běhu.
 const UTOK={
@@ -22,12 +31,13 @@ const UTOK={
  doktor:e=>({k:{lahve:'hod',kruh:'hod',vlny:'kos'}[e.ut]||'kouzlo',hned:1}),
  mnich:e=>({k:e.ut==='hvezda'?'klek':e.ut==='stit'?'kouzlo':'drap',hned:1}),
  zvonik:e=>({k:e.ut==='noty'?'naraz':'kos',hned:1})};
+for(const k in BOSS_U)UTOK[k]=e=>{const u=BOSS_U[k];return{k:u[e.ak]||u[e.ut]||u._[(e.n||0)%3],hned:!(e.dos>0)}};
 const KON={bod:1.25,sekA:1.2,sekB:1.25,sekC:1.6,sekN:1.1,hod:1.2,kos:.9,naraz:.9,hak:1,drap:1.5,kouzlo:1.3,luk:1.25};
 const A_=new Float32Array(PN),B_=new Float32Array(PN),C_=new Float32Array(PN),N_=new Float32Array(PN);
 const q1=new T.Quaternion,q2=new T.Quaternion,q3=new T.Quaternion,eu=new T.Euler(0,0,0,'YXZ'),A=new T.Vector3,B=new T.Vector3,D=new T.Vector3,Pn=new T.Vector3,X=new T.Vector3,Y=new T.Vector3,Z=new T.Vector3,M=new T.Matrix4,uchop=new T.Matrix4().makeRotationX(-PI/2);
 const smer=(kost,d,pol,out)=>{Y.copy(d).normalize();Z.copy(pol).addScaledVector(Y,-pol.dot(Y)).normalize();X.crossVectors(Y,Z);M.makeBasis(X,Y,Z);return out.setFromRotationMatrix(M).multiply(kost.ri)};
 const JM=Object.keys(IX);
-function priprav(v,k){const b=v.mesh.skeleton.bones,g=POV[k].kr,kn=n=>b.find(x=>x.name===n),K=v.K={p:0,...noveKroky(2),g:{...g,m:[[0,0],[0,0]]},Z:noveZbytky(),x:new Float32Array(12),vp:new Float32Array(12),c:new Float32Array(12)};v.b=JM.map(kn);v.zem=-v.mesh.geometry.boundingBox.min.y;
+function priprav(v,k){const b=v.mesh.skeleton.bones,g=POV[k].kr,kn=n=>b.find(x=>x.name===n),K=v.K={p:0,...noveKroky(2),g:{...g,m:[[0,0],[0,0]]},Z:noveZbytky(),x:new Float32Array(12),vp:new Float32Array(12),c:new Float32Array(12)};v.b=JM.map(kn);v.zem=-v.mesh.geometry.boundingBox.min.y;K.nav=b.filter(x=>/^(Provaz|Srdce|Pav)/.test(x.name)).map((x,i)=>({b:x,i,vis:!x.name.startsWith('Pav'),q:x.name.endsWith('R')?-1:1,rad:+x.name[4]||0,dru:x.name[3],z:0,x:0,vz:0,vx:0,p:null,n:0,u:0,vn:0,vu:0}));
  K.noh=['R','L'].map(s=>{const o={s:kn('Thigh'+s),h:kn('Knee'+s),f:kn('Foot'+s),t:kn('Toe'+s)};o.l1=o.h.position.length();o.l2=o.f.position.length();for(const[bo,d2]of[[o.s,o.h.position],[o.h,o.f.position]]){Y.copy(d2).normalize();Z.set(0,0,1).addScaledVector(Y,-Y.z).normalize();X.crossVectors(Y,Z);M.makeBasis(X,Y,Z);bo.ri=new T.Quaternion().setFromRotationMatrix(M).invert()}o.q=new T.Quaternion;o.C=new T.Vector3;return o});
  // míry: délka nohy proti zdroji, výška kotníku nad podrážkou a výška pánve v póze T
  const o=K.noh[1];K.mer=(o.l1+o.l2)/ZDROJ.noha;K.kot=v.kot;K.pan=K.kot+o.l1+o.l2-o.s.position.y;K.kx=abs(o.s.position.x+o.h.position.x+o.f.position.x);K.kz=o.s.position.z+o.h.position.z+o.f.position.z;K.hz=v.b[0].position.z;
@@ -48,22 +58,25 @@ function pridavky(k,e,K,c,t){const P=POV[k],s=K.sd;c[6]+=P.na[0];c[9]+=P.na[1];
  if(k==='zvonik'){const r=sin(t*19)*(e.kyv||0);if((e.kyv||0)>.3){st(c,{0:.04*r,5:.07*r,8:.12*r});return[320,20]}}
  if(k==='strel'&&K.ak&&K.ut?.dest)st(c,{6:-.4*min(1,q_.nap?q_.nap*1.6:1),3:-.12,9:-.15});
  if(k==='doktor'&&!q_.nap)st(c,{9:.14*sin(K.p*4*PI)*K.jde,11:.2*sin(t*.8+s)});
+ if(P.tez){const f=K.p*2*PI,w=K.jde*P.tez;c[0]+=.055*sin(f-.5)*w;c[1]-=.06*w*max(0,cos(2*f-.5))**3;c[5]-=.085*sin(f-.5)*w;c[8]+=.06*sin(f-.5)*w}
  if(q_.nap){const n=q_.nap;c[1]-=.035*n*n;c[6]-=.05*n;if(n>.55)c[7]+=.014*sin(t*46)}return[130,18]}
 // ---------- celé tělo ----------
 export function herec(v,e,k,s,d,ground,nova){const K=v.K||priprav(v,k),P=POV[k],Zb=K.Z;
- if(nova){K.nov=1;K.px=null;K.sd=e.sd??(e.x*7.3+e.z*3.1)%20;K.cas=K.sd;K.ul=0;K.st0='';K.klic='';K.ak=null;K.x.fill(0);K.vp.fill(0);Zb.n=0;Zb.x.fill(0);Zb.v.fill(0);K.pl=0;K.smrt=null;K.odk=K.zas=K.letT=0;K.kl0=0;K.konec=undefined;K.rN=e.rN||0;K.zkN=e.zkN||0;for(const n of K.n){n.zam=0;n.t=1}}
- K.cas+=d;const t=K.cas;K.skok=K.ox==null||nova||hypot(e.x-K.ox,e.z-K.oz)>2?1:0;K.dx=K.skok?0:e.x-K.ox;K.dz=K.skok?0:e.z-K.oz;K.ox=e.x;K.oz=e.z;q_.nap=e.st==='nap'?max(.001,1-max(0,e.t)/e.nt):0;q_.ut=e.st==='utok'?1:0;q_.odd=e.st==='odd'?1:0;q_.om=e.st==='omr'?1:0;
+ if(nova){K.nov=1;K.px=null;K.sd=e.sd??(e.x*7.3+e.z*3.1)%20;K.cas=K.sd;K.ul=0;K.st0='';K.klic='';K.ak=null;K.x.fill(0);K.vp.fill(0);Zb.n=0;Zb.x.fill(0);Zb.v.fill(0);K.pl=0;K.smrt=null;K.odk=K.zas=K.letT=K.vKl=K.vstan=0;K.kl0=0;K.konec=undefined;K.rN=e.rN||0;K.zkN=e.zkN||0;for(const n of K.n){n.zam=0;n.t=1}}
+ K.cas+=d;const t=K.cas;K.skok=K.ox==null||nova||hypot(e.x-K.ox,e.z-K.oz)>2?1:0;K.dx=K.skok?0:e.x-K.ox;K.dz=K.skok?0:e.z-K.oz;K.ox=e.x;K.oz=e.z;q_.nap=e.st==='nap'?max(.001,1-max(0,e.t)/e.nt):0;q_.ut=e.st==='utok'?1:0;q_.odd=e.st==='odd'?1:0;q_.om=e.st==='omr'&&!(e.klek>0)?1:0;K.e=e;
  const st0=K.st0;if(st0!==e.st){K.st0=e.st;K.ut0=max(.05,e.t);K.ul=0;K.stT=0}else K.stT=(K.stT||0)+d;if(e.st==='nap'&&e.nt!==K.nt0){K.nt0=e.nt;K.novy=1}if(q_.ut||q_.odd)K.ul=1-max(0,e.t)/K.ut0;
  const pevne=q_.nap||q_.ut||e.st==='pres',a=natoc(K,e.a||0,d,pevne?14:P.ot,pevne?20:P.tu),Ca=cos(a),Sa=sin(a);K.lx=K.v>.05?(K.vx*Ca-K.vz*Sa)/s/K.v:0;K.lz=K.v>.05?(K.vx*Sa+K.vz*Ca)/s/K.v:1;
  K.pl+=((e.pli?1:0)-K.pl)*min(1,d*7);
  // 1) základ: klid, chůze, běh, plížení
- const vv=K.v||0,jd=K.jde||0,bh=hl(1.5,2.9,vv),faz=x=>(K.p+(KL[x].faz||0)+1)%1*KL[x].T,kl=KL[P.klid];poza(kl,t*.9,A_);if(jd>.01){poza(KL[P.chuze],faz(P.chuze),B_);if(bh>0){poza(KL[P.beh],faz(P.beh),C_);smichej(B_,0,C_,0,bh,B_)}smichej(A_,0,B_,0,jd,N_);/* zbraň zůstává ve střehu i za chůze */if(P.drz)for(const q of[5,6,7,8])kost(N_,q,A_,P.drz*(1-bh*.45))}else N_.set(A_);
+ const vv=K.v||0,jd=K.jde||0,bh=hl(1.5,2.9,vv),faz=x=>(K.p+(KL[x].faz||0)+1)%1*KL[x].T,kl=KL[P.klid];poza(kl,t*(P.ryc||.9),A_);if(jd>.01){poza(KL[P.chuze],faz(P.chuze),B_);if(bh>0){poza(KL[P.beh],faz(P.beh),C_);smichej(B_,0,C_,0,bh,B_)}smichej(A_,0,B_,0,jd,N_);/* zbraň zůstává ve střehu i za chůze */if(P.drz)for(const q of[5,6,7,8])kost(N_,q,A_,P.drz*(1-bh*.45))}else N_.set(A_);
  if(P.pliz&&K.pl>.01){poza(KL[P.pliz],faz(P.pliz),B_);poza(KL[P.krci],t,C_);for(let i=NOH;i<PN;i++)A_[i]=mix(A_[i],C_[i],K.pl);smichej(C_,0,B_,0,jd,B_);smichej(N_,0,B_,0,K.pl,N_)}
  // 2) akce přes celé tělo nebo jen přes trup
  let ak=null,cas=0,dot=3,cele=1,tu=22,vz=0;
  if(e.sn>0){const spi=e.kl&&!e.vzb?0:cl(1-e.sn/max(.05,K.sn0||(K.sn0=e.vzb||!e.kl?e.sn:1)),0,1);if(e.kl){ak=KL.zkleku;cas=spi*ak.T;K.hl=1}else{ak=KL.vstava;cas=spi*ak.T;K.hl=E(min(1,spi*2.2))}}
  else{K.sn0=0;K.hl=1;const ut=UTOK[k](e);
-  if(q_.nap){ut.dest=e.ut==='dest';K.ut=ut;ak=KL[ut.k];cas=casUtoku(ak,ut,e,K);K.ak=ak;K.akt=cas;K.zas=null}
+  if(e.klek>0){/* poražený boss klečí, ke konci lhůty se začne zvedat */const p=1-e.klek/(e.klekM||7);if(!K.vKl){K.vKl=1;K.klT=0}K.klT+=d;ak=KL.klek;cas=min(ak.T-.25,K.klT*1.4)+.1*sin(t*2.6)*min(1,K.klT)-.5*hl(.85,1,p);K.ak=null}
+  else if(K.vKl){K.vKl=0;K.ak=ak=KL.zkleku;K.akt=cas=.1;K.konec=.95;K.ryc=1}
+  else if(q_.nap){ut.dest=e.ut==='dest';K.ut=ut;ak=KL[ut.k];cas=casUtoku(ak,ut,e,K);K.ak=ak;K.akt=cas;K.zas=null}
   else if(q_.ut&&K.ak){ak=K.ak;cas=casUtoku(ak,K.ut,e,K);K.akt=cas;tu=34;vz=1}
   else if(e.le){ak=KL.odhoz;K.letT=(K.letT||0)+d;cas=min(.5,.06+K.letT*.8);vz=1;K.ak=null;tu=30}
   else if(K.letT){K.letT=0;K.ak=KL.vstava;K.akt=.75;K.konec=1.5;K.ryc=1.1;ak=K.ak;cas=K.akt}
@@ -78,7 +91,7 @@ export function herec(v,e,k,s,d,ground,nova){const K=v.K||priprav(v,k),P=POV[k],
  if(ak){dot=poza(ak,cas,B_);if(cele>=.999)N_.set(B_);else{/* nohy a pánev z chůze, trup a paže z akce; natočení trupu ve světě zůstane */const w=cele;q1.fromArray(N_,0);smichejNohy(N_,B_,w);q2.fromArray(N_,0).invert();q3.fromArray(B_,0);q2.multiply(q3).multiply(q1.fromArray(B_,4)).toArray(C_,4);kost(N_,1,C_,1);for(let i=2;i<13;i++)kost(N_,i,B_,1)}}
  // omráčený se zhroutí do sebe, zbraň mu visí u země
  K.om=(K.om||0)+(q_.om-(K.om||0))*min(1,d*(q_.om?9:6));if(K.om>.02){poza(KL.shrb,t*.8,B_);for(let i=0;i<13;i++)kost(N_,i,B_,K.om*.9);N_[PAN+1]=mix(N_[PAN+1],B_[PAN+1]-.05,K.om*.8);N_[PAN+2]=mix(N_[PAN+2],B_[PAN+2],K.om*.8)}
- if(K.zas){K.zt+=d;if(K.zt>K.zas.T)K.zas=null;else{poza(K.zas,K.zt,B_);poza(K.zas,K.zas.T,C_);pricti(N_,B_,C_,K.sil*(1-hl(.6,1,K.zt/K.zas.T)));N_[PAN+1]-=.09*sin(PI*min(1,K.zt/K.zas.T))}}
+ if(K.zas&&!(e.klek>0)){K.zt+=d;if(K.zt>K.zas.T)K.zas=null;else{poza(K.zas,K.zt,B_);poza(K.zas,K.zas.T,C_);pricti(N_,B_,C_,K.sil*(1-hl(.6,1,K.zt/K.zas.T)));N_[PAN+1]-=.09*sin(PI*min(1,K.zt/K.zas.T))}}
  // 3) přechod setrvačností při každé změně klipu
  const klic=(ak?ak.jm+(K.novy?'*':''):'')+(cele<.5?'t':'');if(klic.replace('*','')!==K.klic||K.novy){if(Zb.n>0)zlom(Zb,N_);K.klic=klic.replace('*','')}K.novy=0;
  // škubnutí ranou: rychlost do páteře, hlavy a paží po směru rány
@@ -98,7 +111,15 @@ export function herec(v,e,k,s,d,ground,nova){const K=v.K||priprav(v,k),P=POV[k],
  // 6) zápis do kostí
  v.root.rotation.y=a;const b=v.b;for(let i=0;i<NKO;i++)b[i].quaternion.fromArray(N_,i*4);const hp=b[0];hp.position.set(N_[PAN]*K.mer+x[0],K.pan+(N_[PAN+1]-ZDROJ.pan[0])*K.mer+x[1]-v.zem,(N_[PAN+2]-ZDROJ.pan[1])*K.mer+K.hz+x[2]);
  if(!klip&&jd>0)hp.position.y-=.02*jd;
- noh(v,K,N_,e,a,vel,klip,d)}
+ noh(v,K,N_,e,a,vel,klip,d);if(K.nav.length)navic(K,e,t,d)}
+// kosti navíc: srdce a provazy visí k zemi a houpou se podle toho, jak se hýbe jejich závěs; nohy Vdovy se v nápřahu rozevřou nad hlavou a v úderu bodnou dopředu
+const QP=new T.Quaternion,QS=new T.Quaternion,VP=new T.Vector3,VQ=new T.Vector3;
+function navic(K,e,t,d){const nap=q_.nap?E(q_.nap*1.5):0,ut=q_.ut?min(1,K.ul*3):q_.nap&&K.ut?.hned?hl(.86,1,q_.nap):0,mr=e.dead||e.klek>0?1:0;for(const o of K.nav){const b=o.b;
+ if(o.vis){/* závěs v soustavě postavy */QP.identity();VP.copy(b.position);for(let r=b.parent;r&&r.isBone;r=r.parent){VP.applyQuaternion(r.quaternion).add(r.position);QP.premultiply(r.quaternion)}if(o.p&&d>0){const ax=(VP.x-o.p[0])/d,az=(VP.z-o.p[2])/d;o.vx+=(ax-(o.lx||0))*-1.5;o.vz+=(az-(o.lz||0))*1.5;o.lx=ax;o.lz=az}o.p=[VP.x,VP.y,VP.z];const w=K.v*.05*K.lz;if(d>0){const n=Math.ceil(d*120),h=d/n;for(let i=0;i<n;i++){o.vx+=(-o.x*46-o.vx*3.2)*h;o.vz+=((w-o.z)*46-o.vz*3.2)*h;o.x=cl(o.x+o.vx*h,-1.1,1.1);o.z=cl(o.z+o.vz*h,-1.1,1.1)}}
+  QS.setFromEuler(eu.set(o.z-(o.b.name==='Srdce'?.16:0),0,o.x));b.quaternion.copy(QP.invert()).multiply(QS);continue}
+ const tn=mr?-.55:nap*(1-ut)+.06*sin(t*1.4+o.i*1.9),tu=ut;if(d>0){const n=Math.ceil(d*120),h=d/n;for(let i=0;i<n;i++){o.vn+=((tn-o.n)*190-o.vn*20)*h;o.n+=o.vn*h;o.vu+=((tu-o.u)*420-o.vu*32)*h;o.u+=o.vu*h}}
+ const r=o.rad,q=o.q,f=o.dru==='A'?1:.7,k=K.jde*.07*sin(K.p*2*PI+(o.dru==='A'?0:PI)+(q>0?0:PI));/* články: kořen zvedá a otáčí dopředu, další se rozevírají */
+ if(r===1)b.quaternion.setFromEuler(eu.set(.1*o.n-.25*o.u,-q*(.95*o.u*f-.2*o.n)+k,q*(.38*o.n*f-.3*o.u)));else if(r===2)b.quaternion.setFromEuler(eu.set(-.35*o.u,-q*.35*o.u,q*(.5*o.n-.25*o.u)+k));else if(r===3)b.quaternion.setFromEuler(eu.set(-.5*o.u,0,q*(.45*o.n-.1*o.u)));else b.quaternion.setFromEuler(eu.set(-.35*o.u,0,q*(.3*o.n)))}}
 const PR=[],KG0={m:[],f:[],L:2,vb:3,S:[.6,.4],zd:0,dos:1,prah:9};
 function smichejNohy(o,B,w){for(const i of[0,13,14,15,16,17,18,19,20])kost(o,i,B,w);for(let i=PAN;i<PN;i++)o[i]=mix(o[i],B[i],w)}
 const NZ=[0,0,0];
@@ -135,4 +156,4 @@ const MV_Y=new T.Vector3(0,1,0),QI=new T.Quaternion;
 export function umri(v,e,sila){const K=v.K;K.smrt={k:sila>1?KL.odhoz:KL.smrt,t:sila>1?.08:.55,r:sila>1?1:1.35};K.ak=null;
  // póza, ze které padá
  K.novaS=1}
-export function pad(v,d){const K=v.K,m=K.smrt;if(!m)return;m.t+=d*m.r;poza(m.k,m.t,N_);if(K.novaS){K.novaS=0;zlom(K.Z,N_)}dojed(K.Z,N_,d,16);const b=v.b;for(let i=0;i<NKO;i++)b[i].quaternion.fromArray(N_,i*4);b[0].position.set(N_[PAN]*K.mer,K.pan+(N_[PAN+1]-ZDROJ.pan[0])*K.mer-v.zem,(N_[PAN+2]-ZDROJ.pan[1])*K.mer+K.hz)}
+export function pad(v,d){const K=v.K,m=K.smrt;if(!m)return;for(const o of K.nav){if(o.vis){QP.identity();for(let r=o.b.parent;r&&r.isBone;r=r.parent)QP.premultiply(r.quaternion);o.b.quaternion.slerp(QP.invert().multiply(QS.setFromEuler(eu.set(-1.5,o.i*.4-.3,0))),min(1,d*9))}else o.b.quaternion.slerp(QI,min(1,d*7))}/* provazy a nohy Vdovy lehnou s tělem */m.t+=d*m.r;poza(m.k,m.t,N_);if(K.novaS){K.novaS=0;zlom(K.Z,N_)}dojed(K.Z,N_,d,16);const b=v.b;for(let i=0;i<NKO;i++)b[i].quaternion.fromArray(N_,i*4);b[0].position.set(N_[PAN]*K.mer,K.pan+(N_[PAN+1]-ZDROJ.pan[0])*K.mer-v.zem,(N_[PAN+2]-ZDROJ.pan[1])*K.mer+K.hz)}
