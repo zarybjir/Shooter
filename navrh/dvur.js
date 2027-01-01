@@ -41,7 +41,7 @@ const akt=()=>C.dv.akt?.()||1;
 // ---------- vstup na dvůr a odchod ----------
 function zapni(G,zb){if(!q)priprav();zap=1;srovnej(true);const S=C.S,h=G.h,s3=!!ul.mat.konec2,sn=!s3&&(ul.mat.konec0||ul.mat.konec1)?1:0;zemD(sn);q.uDen.value=den=s3?1:0;
  S.t.fill(0);for(let x=-7;x<7;x++)for(let z=-5;z<5;z++)S.t[(Z0/2+z)*92+X0/2+x]=1;S.hroty=[];S.zar=[];S.brany=[];S.hrobM=[];const l=[],p=(x,z,r)=>l.push({x:X0+x,z:Z0+z,r,typ:'_',hp:1e9,s:1,ry:0});for(const a of PREK)p(...a);for(const[a,b,c,d]of HRAN){const r=.45;for(let x=a+r;x<=b-r+.01;x+=.6)for(const z of[c+r*.4,d-r*.4])p(x,z,r);for(let z=c;z<=d;z+=.6)for(const x of[a+r*.4,b-r*.4])p(x,z,r)}for(const k of kameny())if(k.ma)p(k.x,k.z,.42);S.ob=l;
- h.x=X0+.2;h.z=Z0+1.6;h.a=PI;h.vx=h.vz=0;C.yaw=PI;C.pitch=-.04;h.bx=h.x;h.bz2=h.z;h.zbr=[zb];h.iz=0;kx=h.x;kz=h.z;zab=null;zabT=0;C.skok=1;G.foes=TERC.map(([x,z])=>({k:'kostra',terc:1,x:X0+x,z:Z0+z,x0:X0+x,z0:Z0+z,y:0,a:-PI/2,s:1.2,r:.6,hp:1e7,max:1e7,st:'jde',t:1e9,sn:0,sn0:1,f:1,kx:0,kz:0,vx:0,vz:0,wx:0,wz:0,n:0,run:0,u:0,v:0,ux:0,uv:0,rany:0}));
+ h.x=X0+.2;h.z=Z0+1.6;h.a=PI;h.vx=h.vz=0;C.yaw=PI;C.pitch=-.04;h.bx=h.x;h.bz2=h.z;h.zbr=[zb];kx=h.x;kz=h.z;zab=null;zabT=0;C.skok=1;G.foes=TERC.map(([x,z])=>({k:'kostra',terc:1,x:X0+x,z:Z0+z,x0:X0+x,z0:Z0+z,y:0,a:-PI/2,s:1.2,r:.6,hp:1e7,max:1e7,st:'jde',t:1e9,sn:0,sn0:1,f:1,kx:0,kz:0,vx:0,vz:0,wx:0,wz:0,n:0,run:0,u:0,v:0,ux:0,uv:0,rany:0}));
  C.S.zem.visible=false;cam.near=.12;cam.updateProjectionMatrix();uK.copy(U.uKey.value);q.sm=null}
 // Schová se vždycky, i když je dvůr už vypnutý: jediný opožděný snímek by jinak nechal louku ležet přes celé podzemí.
 const schovej=()=>{if(!q)return;q.nebe.visible=q.hlad.visible=false;for(const s of[q.o,...Object.values(q.l)])for(const d of Object.values(s)){d.i=0;d.konec()}if(q.zem){q.zem.i=0;q.zem.konec()}};
@@ -50,7 +50,7 @@ function vypni(){schovej();if(!zap)return;zap=0;C.S.zem.visible=true;srovnej(C.S
 const vRanu=h=>h.x-X0>RAN[0]&&h.z-Z0>RAN[1]&&h.z-Z0<RAN[3];
 // kdo je na dosah: vrátí klíč postavy nebo náhrobku
 function blizko(h){let b=null,m=1e9;for(const k in MISTA_D){if(C.dv.pryc?.(k))continue;const p=MISTA_D[k],d=min(hypot(h.x-X0-p.st[0],h.z-Z0-p.st[1])-1.4,hypot(h.x-X0-p.x,h.z-Z0-p.z)-p.r-.4);if(d<0&&d<m){m=d;b=k}}if(!b)for(const k of kameny())if(k.ma&&hypot(h.x-X0-k.x,h.z-Z0-k.z)<1.25)b='k:'+k.k;return b}
-function vstup(I){const G=C.G,h=G.h,ui=C.dv.ui;if(C.dv.stoj?.()){for(const k of['mx','mz','skok','sek','spec','vym','mag','mag2','vyb'])I[k]=0;I.str=false;if(!zab){I.ax=I.az=0}else I.ax=I.az=0;return I}
+function vstup(I){const G=C.G,h=G.h,ui=C.dv.ui;if(C.dv.stoj?.()){for(const k of['mx','mz','skok','sek','spec','mag','mag2'])I[k]=0;I.str=false;if(!zab){I.ax=I.az=0}else I.ax=I.az=0;return I}
  const n=ui?.nab;if(n&&(I.mag||C.pad&&I.skok)){I.mag=I.skok=0;ui.akce(n)}const v=vRanu(h);if(!v){I.str=false;I.sek=I.sek&&0;I.spec=0;if(!C.fp&&(I.mx||I.mz)){I.ax=I.az=0}else if(!C.fp&&!C.pad)I.ax=I.az=0}I.vym=I.vyb=I.mag2=0;return I}
 function krok(dt){const G=C.G,h=G.h,v=vRanu(h);t+=dt;if(!!G.boj!=v){G.boj=v?{t:0,dvur:1}:null;if(v){const w=C.zb();w.zar=100}}h.hp=h.mhp;h.inv=max(h.inv,0);if(v){const w=C.zb();if(w.zar<100&&(G.zarT=(G.zarT||0)+dt)>3){G.zarT=0;w.zar=100}}
  for(const e of G.foes){if(e.hp<1e7-.01){e.uv+=min(3,(1e7-e.hp)*.18+.5)*(e.kx>=0?1:-1);e.rany+=1e7-e.hp;e.rt=t;e.hp=1e7}e.kx=e.kz=0;e.x=e.x0;e.z=e.z0;e.st='jde';e.dead=0;e.zm=0;e.jam=null;e.uv+=(-e.ux*70-e.uv*4)*dt;e.ux+=e.uv*dt;e.ux=max(-.5,min(.5,e.ux))}

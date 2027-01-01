@@ -12,14 +12,14 @@ rakev:{n:'The Open Coffin',ik:'rakev',m:'rakevO',t:'The lid lies aside. Somethin
  ['Leave it open','+15 coins from the lining',0,(H,G)=>{H.mince(15);return 'The lining was sewn with coins.'}]]},
 vaha:{n:'The Crooked Scale',ik:'vaha',m:'oltar',t:'A brass scale hangs over the altar. One pan is empty, the other is heavy with something unseen.',vol:[
  ['Lay down a relic','Trade a random relic for two others',G=>G.rel.length>0,(H,G)=>{const k=H.ztratRel();return `${RE[k][0]} sinks out of sight. In its place: ${H.relikvie()} and ${H.relikvie()}.`}],
- ['Lay down a weapon','Trade your weakest floating weapon for 3 talent points',G=>G.h.zbr.length>1,(H,G)=>{const w=H.ztratZbr();G.bodN=(G.bodN||0)+3;return `${jmZ(w)} turns to dust on the pan.`}],
+ ['Lay down your weapon','Both its attacks lose a level, you gain 3 talent points',G=>G.h.zbr[0].ur>1,(H,G)=>{const w=H.oslab();G.bodN=(G.bodN||0)+3;return `${jmZ(w)} comes back lighter than it went.`}],
  ['Steady the pan',ucZ('zbytek')+'. −2 maximum health',0,H=>{H.zvyk('zbytek');H.stat('zivot',-2);return 'It balances, at a price. Nothing is wasted now.'}]]},
 obesenec:{n:'The Hanged Man',ik:'obesenec',m:'stromN',t:'He turns slowly on the rope and speaks without moving his lips. He offers advice.',vol:[
  ['“Strike harder”','+12% damage, −3 maximum health',0,H=>{H.stat('sila',12);H.stat('zivot',-3);return 'Your hands feel heavier.'}],
  ['“Strike back”',ucZ('zast')+'',0,H=>{H.zvyk('zast');return 'He tells you who did it. He has had time to think about it.'}],
  ['Cut him down','+1 talent point',0,(H,G)=>{G.bodN=(G.bodN||0)+1;return 'He thanks you and walks into the wall.'}]]},
 kovar:{n:'The Blind Smith',ik:'kovar',m:'kovadl',t:'He weighs your weapon in his palms and names its faults without looking.',vol:[
- ['Let him sharpen it','30 coins: the primary attack of the weapon in hand gains a level',G=>G.mince>=30,(H,G)=>{G.mince-=30;const w=G.h.zbr[G.h.iz];w.ur++;H.prepocti();return `${jmZ(w)} comes back brighter.`}],
+ ['Let him sharpen it','30 coins: the primary attack of your weapon gains a level',G=>G.mince>=30,(H,G)=>{G.mince-=30;const w=G.h.zbr[0];w.ur++;H.prepocti();return `${jmZ(w)} comes back brighter.`}],
  ['Let him melt it','The weapon in hand becomes a random one, one level higher',0,(H,G)=>{const w=H.promen();return `He hands you a ${ZB[w.id].n.toLowerCase()}, still hot.`}],
  ['Work the bellows',ucZ('hlaven')+'',0,H=>{H.zvyk('hlaven');return 'The heat stays in your hands.'}]]},
 jmeno:{n:'The Nameless Grave',ik:'jmeno',m:'nahrob',t:'The stone is blank and the soil is fresh. A chisel lies on top.',vol:[
@@ -29,7 +29,7 @@ jmeno:{n:'The Nameless Grave',ik:'jmeno',m:'nahrob',t:'The stone is blank and th
 sbor:{n:'The Choir of Skulls',ik:'sbor',m:'hromada',t:'Forty skulls on forty shelves draw breath at the same time.',vol:[
  ['Sing with them','Spells are 20% stronger for the rest of the run',0,(H,G)=>{G.kouzS=(G.kouzS||1)*1.2;return 'You learn the second voice.'}],
  ['Conduct',ucZ('sbor')+'',0,H=>{H.zvyk('sbor');return 'They follow your hand exactly.'}],
- ['Take one from the shelf','+16% haunting',0,H=>{H.stat('duch',16);return 'It hums whenever your weapons move.'}]]},
+ ['Take one from the shelf','+16% haunting',0,H=>{H.stat('duch',16);return 'It hums whenever your weapon moves.'}]]},
 zrcadlo:{n:'The Dust Mirror',ik:'zrcadlo',m:'zrcadlo',t:'Your reflection arrives a moment late and holds things you do not.',vol:[
  ['Take what it holds','Copy one of your relics',G=>G.rel.some(k=>RE[k][2]==1),(H,G)=>{const k=los(G.rel.filter(k=>RE[k][2]==1));H.dejRel(k);return `Now there are two: ${RE[k][0]}.`}],
  ['Trade places','Damage +20%, armor −4',0,H=>{H.stat('sila',20);H.stat('pancir',-4);return 'The room is reversed. You are too.'}],
@@ -62,7 +62,7 @@ hostina:{vz:1,n:'The Long Table',ik:'hostina',m:'hostina',t:'A dinner is laid fo
  ['Take a plate to go','Restores all health, +8 health',0,(H,G)=>{H.stat('zivot',8);H.lec(G.h.mhp);return 'Nobody minds. There has always been too much food.'}]]},
 telefon:{vz:1,n:'The Telephone',ik:'telefon',m:'telefon',t:'A telephone on a small table, far below the ground. The wire goes straight down. It rings.',vol:[
  ['Answer','+4 talent points',0,(H,G)=>{G.bodN=(G.bodN||0)+4;return 'Breathing. Then, very close: “Are you coming?”'}],
- ['Let it ring','+30 luck, +20% haunting',0,H=>{H.stat('stesti',30);H.stat('duch',20);return 'It stops. Then every phone above you starts.'}],
+ ['Let it ring','+30 luck, +12% haunting',0,H=>{H.stat('stesti',30);H.stat('duch',12);return 'It stops. Then every phone above you starts.'}],
  ['Call your own number','A rare relic, lose a quarter of your health',G=>G.h.hp>G.h.mhp*.4,(H,G)=>{H.zran(round(G.h.mhp*.25));return `It is answered at once. Your own voice tells you where ${H.relikvie(2)} is hidden, and asks you to hurry.`}]]},
 pes_:{vz:1,n:'The Dog',ik:'pes_',m:'pesak',t:'A dog lies on a grave and will not leave. It has been waiting for someone to come back. Everyone else already has.',vol:[
  ['Sit with it','Restores all health, +5 regeneration',0,(H,G)=>{H.stat('regen',5);H.lec(G.h.mhp);return 'You sit for a while. It is warm. That is unusual down here.'}],
@@ -71,7 +71,7 @@ pes_:{vz:1,n:'The Dog',ik:'pes_',m:'pesak',t:'A dog lies on a grave and will not
 divadlo:{vz:1,n:'The Small Theatre',ik:'divadlo',m:'divadlo',t:'A puppet stage no bigger than a coffin. The puppet on it has your hat, your coat and your spade. It has just finished digging.',vol:[
  ['Applaud','+25% damage, +25% fire rate, −8 health',G=>G.h.mhp>16,H=>{H.stat('sila',25);H.stat('tempo',25);H.stat('zivot',-8);return 'It bows. You feel your own back bend.'}],
  ['Look behind the stage','A trophy of the puppeteer',G=>!G.up.nitky,H=>{H.dejRel('nitky');return 'Nobody is there. The strings go straight up into the dark.'}],
- ['Cut one string','Both attacks of the weapon in hand gain a level',0,(H,G)=>{G.h.zbr[G.h.iz].ur++;G.h.zbr[G.h.iz].u2++;H.prepocti();return 'Its right arm drops. Yours feels lighter.'}]]},
+ ['Cut one string','Both attacks of your weapon gain a level',0,(H,G)=>{G.h.zbr[0].ur++;G.h.zbr[0].u2++;H.prepocti();return 'Its right arm drops. Yours feels lighter.'}]]},
 snih_:{vz:1,n:'Snow',ik:'snih_',m:'kopecS_',t:'It is snowing in one corner of the room. There is no hole in the ceiling. Under the snow is a mound the size of a person, and no stone.',vol:[
  ['Clear the snow','+3 talent points, +20% spell strength',0,(H,G)=>{G.bodN=(G.bodN||0)+3;G.kouzS=(G.kouzS||1)*1.2;return 'The ground beneath is soft. Somebody dug here first, and dug properly.'}],
  ['Leave a coin','−10 coins. A guardian angel for this floor',G=>G.mince>=10,(H,G)=>{G.mince-=10;G.andel=(G.andel||0)+1;return 'The coin sinks without a sound.'}],

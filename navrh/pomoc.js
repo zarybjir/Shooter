@@ -18,3 +18,8 @@ export const BOSS_U={kat:.55,loutk:.65,mernik:.65,marg:.55,opat:.65,prvni:.7,sbo
 export const cl=(v,a,b)=>v<a?a:v>b?b:v,uh=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,los=a=>a[R()*a.length|0],D=(a,b)=>hypot(a.x-b.x,a.z-b.z),mich=a=>{for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 // náhodný výběr podle vah {klíč: váha}
 export const vaha=o=>{let s=0;for(const k in o)s+=o[k];s*=R();for(const k in o)if((s-=o[k])<0)return k;return Object.keys(o)[0]};
+
+// Síla jediné zbraně: nahrazuje to, co dřív přidávaly létající zbraně (na konci prvního patra asi polovinu). Roste s pořadím síně, protože i jich přibývalo.
+export const RUKA=(v=0)=>1.1+.55*(1-Math.exp(-Math.min(v||0,18)/4));
+// přebití je kratší, není čím střílet mezitím
+export const PREB=.72;

@@ -2,19 +2,19 @@
 import{mira,sin,cos,atan2,hypot,min,max,R,los,D}from'./pomoc.js';import{ruch}from'./zvuk.js';
 // [název, stupeň I, co přidá stupeň II, znak, barva]
 export const ZVYK={
-hrob:['Grave wages','Every burial fully charges the weapon in hand','Charges every weapon you carry','l_lec','#a9ecc2'],
+hrob:['Grave wages','Every burial fully charges the weapon','It also reloads it','l_lec','#a9ecc2'],
 pochod:['Marching fire','While you walk, every third shot is fired twice','Now every second shot','b_beh','#9defbf'],
 koreny:['Planted feet','While you hold your stance, every third shot also drives an iron spike through everyone in line','Now every second shot','r_stoj','#c4d0e4'],
 hlaven:['Hot barrel','After two seconds of steady fire your shots set the dead alight. Reloading cools the barrel','Now after one second','z_hori','#ff9a4a'],
-rozlouc:['Parting shot','Every dodge fires the weapon in hand at the nearest enemy, free of ammo','Floating weapons fire too','d_vlk','#8fc8ff'],
+rozlouc:['Parting shot','Every dodge fires at the nearest enemy, free of ammo','Now it fires twice','d_vlk','#8fc8ff'],
 dopad:['Heavy landing','A dodge ends in a shockwave that throws the dead back','It also stuns them','d_omr','#e2c294'],
 cise:['Spare blood','Healing past full health is kept. Every 3 health become a shield against one hit','Now every 2 health','s_stit','#a9d8ff'],
 dech:['Second wind','Once per fight, falling below a third of your health slows time, reloads everything and restores stamina','Also heals 5','r_zem','#6eeaff'],
 zast:['Grudge','Whoever wounds you is marked for 8 s. Kill it in time and the lost health comes back','The marked take double damage','r_msta','#ff9ad0'],
 zbytek:['Overkill','Damage left over from a kill leaps to the nearest enemy','Now it leaps up to three times','k_rych','#cfe6ff'],
 amen:['Amen','After a spell, your next four shots are fired three abreast','Now the next eight shots','m_rez','#b9a2ff'],
-sbor:['Choirmaster','A secondary attack makes floating weapons fire twice as fast for 4 s','Now for 8 s','a_ryc','#ffe3a0'],
-dokonci:['Finish the job','A shovel strike kills any ordinary enemy below a third of its health','It also reloads the weapon in hand','z_slab','#d8c49a']};
+sbor:['Choirmaster','After a secondary attack, a ghost repeats every shot for 4 s','Now for 8 s','a_ryc','#ffe3a0'],
+dokonci:['Finish the job','A shovel strike kills any ordinary enemy below a third of its health','It also reloads the weapon','z_slab','#d8c49a']};
 export const ZV_M=2;
 // popis volby v setkání, která zvyk naučí
 export const ucZ=k=>`Learn a habit, ${ZVYK[k][0]}: ${ZVYK[k][1][0].toLowerCase()+ZVYK[k][1].slice(1)}`;
@@ -28,7 +28,7 @@ vystrel(w){const G=C.G,h=G.h,t=G.t;h.hvT=t;if(!boj())return 1;
  if(h.zvA>0&&t-(h.zvAt??-9)>.01){h.zvA--;h.zvAt=t;for(const q of[-.2,.2])C.salva(w,h.a+q,.7)}
  return 1},
 zasah(e,b,kr,w){const h=C.G.h;if(u('hlaven')&&h.hor>=3-u('hlaven')&&w==C.zb()&&!b?.du&&!e.dead){e.oh=max(e.oh||0,3);e.oht=2.2;e.ohS=max(e.ohS||1,sl())}},
-uskok(){const G=C.G,h=G.h;if(!u('rozlouc')||!boj())return;const c=C.cilOd(h.x,h.z,13);if(!c)return;const w=C.zb();C.salva(w,atan2(c.x-h.x,c.z-h.z),1);ruch(w.id);if(u('rozlouc')>1)for(const q of C.arz.letaji())if(q.dx!=null)C.salva(q,atan2(c.x-q.dx,c.z-q.dz),C.arz.sila()*1.6,{x:q.dx,z:q.dz})},
+uskok(){const G=C.G,h=G.h;if(!u('rozlouc')||!boj())return;const c=C.cilOd(h.x,h.z,13);if(!c)return;const w=C.zb();C.salva(w,atan2(c.x-h.x,c.z-h.z),1);ruch(w.id);if(u('rozlouc')>1)G.casy.push({t:.1,f:()=>C.salva(w,atan2(c.x-h.x,c.z-h.z),1)})},
 prebytek(n){const h=C.G.h;if(!u('cise')||!boj()||h.stit>0)return;if((h.zCi=(h.zCi||0)+n)<4-u('cise'))return;h.zCi=0;h.stit=1;ruch('nabitoS');C.fx({k:'kruh',x:h.x,z:h.z,r0:3,r1:.8,t:.35,m:.35,c:'#a9d8ff'})},
 zraneni(d=1,sx,sz){const G=C.G,h=G.h;if(!boj())return;
  if(u('zast')&&sx!=null){const e=G.foes.filter(ziv).sort((a,b)=>hypot(a.x-sx,a.z-sz)-hypot(b.x-sx,b.z-sz))[0];if(e&&hypot(e.x-sx,e.z-sz)<9){e.zvM=G.t+8;e.zvH=(e.zvH||0)+d;ruch('klep')}}

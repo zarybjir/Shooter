@@ -8,7 +8,7 @@ inkoust:['Red ink','Spells cost 2 health instead of time',3],zpevnik:['Choirbook
 dluznik:['Promissory note','Wounds are paid off over several seconds. A kill forgives a part, a burial forgives the rest',2],bolest:['Shared pain','Whenever you lose health, the nearest enemy loses many times as much',2],prebytek:['Overflowing cup','Healing you do not need flies at the dead',1],knotek:['Candle end','Standing in your own fire heals you',1],plice:['Drowned lungs','No stamina. Every action takes 1 health, every fifth kill gives one back',3],zrcadlov:['Black mirror','Every shot repeats. So does every hit on you, unless you dodge the second one',3],
 hodinar:['Stopped hands','Shots hang in the air while time is slow, then fly on twice as hard',2],stinek:['Second shadow','After a dodge your shadow stays behind and fires with you',2],boty:['Muddy boots','Dodging through the dead marks them. The next shovel strike hits all of them, wherever they are',1],zpatecni:['Return to sender','Shots you graze turn around',2],maska:['Death mask','Stand still and strike nobody, and the dead take you for one of theirs',1],
 hrebiky:['Coffin nails','Whoever is knocked into a wall is nailed there for 3 s and takes half again as much damage',1],rozbuska:['Blasting cap','Executions explode, and the blast stuns',2],magnetovec:['Lodestone','Everything you fire turns toward the last enemy you struck with the shovel',1],brousek:['Whetstone','Deflecting an attack releases your secondary attack, once every 5 s',2],
-hlavicka:['Rolling heads','A critical kill sends the head into the next enemy, and it always crits',1],skrinka:['Music box','Every fiftieth hit plays the tune. Everyone near you has to dance',1],dratek:['Puppet wire','Every tenth hit makes all floating weapons fire at the same target with full strength',1],spreh:['Harness','Floating weapons fire only together with you, and with full strength',2],kapsy:['Loose pockets','Swapping weapons throws out the whole magazine at once',2],
+hlavicka:['Rolling heads','A critical kill sends the head into the next enemy, and it always crits',1],skrinka:['Music box','Every fiftieth hit plays the tune. Everyone near you has to dance',1],dratek:['Puppet wire','Every tenth hit calls three ghosts to fire at the same target with full strength',1],spreh:['Harness','Every third shot also strikes your target from behind',2],kapsy:['Loose pockets','Dodging with half a magazine or less throws the rest out at once and reloads',2],
 alembik:['Alembic','An enemy that burns, freezes and rots at once bursts and passes it all on',2],struna:['Bell string','The string on the floor cuts the dead who cross it',1],schranka:['Empty reliquary','Every third relic you find brings another one along',2],kohout:['Rooster','A hall cleared without a scratch gives its reward twice',2]};
 const abs=Math.abs;
 export function relikvie2(C){const u=k=>C.G.up[k]||0,sil=()=>mira('rel',C.G.vi)*(1+(C.G.st.sila||0)/200),ziv=e=>!e.dead&&!(e.sn>0)&&!(e.nehm>0)&&!e.klam,kol=(o,r)=>C.G.foes.filter(e=>ziv(e)&&D(e,o)<r+e.r),
@@ -17,7 +17,7 @@ export function relikvie2(C){const u=k=>C.G.up[k]||0,sil=()=>mira('rel',C.G.vi)*
  str=(x,z,a,d,o={})=>C.G.moje.push({typ:'',w:null,s:null,duch:'#cfe6ff',x,z,y:1.2,vx:sin(a)*28,vz:cos(a)*28,d,r:.3,t:.8,m:.8,k:3,pr:0,od:0,nav:0,ret:0,hit:new Map,...o}),
  ztrata=n=>{const G=C.G;if(!u('bolest')||!G.boj||!jde('bolest',8))return;const c=C.cilOd(G.h.x,G.h.z,14);if(!c)return;C.fx({k:'blesk',x:G.h.x,z:G.h.z,x2:c.x,z2:c.z,t:.18,m:.18,c:'#d8b0ff'});C.zran(c,n*3.2*sil(),atan2(c.x-G.h.x,c.z-G.h.z),6)};
 return{ztrata,
-uskok(){const G=C.G,h=G.h;if(u('stinek')&&G.boj)G.stinS={x:h.x,z:h.z,a:h.a,t:2.4}},
+uskok(){const G=C.G,h=G.h;if(u('kapsy')&&G.boj){const w=C.zb();if(w.nab>0&&w.nab<=w.s.nab/2&&!(w.pre>0)){const n=min(16,w.nab);for(let i=0;i<n;i++)G.casy.push({t:i*.022,f:()=>C.salva(w,h.a+(R()-.5)*.55,.8)});w.nab=0;w.pre=w.s.pre}}if(u('stinek')&&G.boj)G.stinS={x:h.x,z:h.z,a:h.a,t:2.4}},
 behemUskoku(){const G=C.G,h=G.h;if(u('boty'))for(const e of kol(h,.9))if(!(e.zna>G.t)){e.zna=G.t+9;C.fx({k:'kruh',x:e.x,z:e.z,r0:.3,r1:1.2,t:.25,m:.25,c:'#cfe6ff'})}},
 otreni(k){if(u('zpatecni')&&k.vx!=null&&k.t>0&&!k.sekera&&jde('zpatecni',6)){k.t=0;C.odrazMoje(k)}return 1},
 lopata(){const G=C.G,h=G.h;if(u('boty'))for(const e of G.foes)if(ziv(e)&&e.zna>G.t){e.zna=0;C.fx({k:'blesk',x:h.x,z:h.z,x2:e.x,z2:e.z,t:.14,m:.14,c:'#cfe6ff'});C.Q.hitLop(e);C.zran(e,5.4*sil()*(1+C.stat('lopata')/100),atan2(e.x-h.x,e.z-h.z),12,{lop:1})}},
@@ -47,7 +47,7 @@ zed(e){if(u('hrebiky')&&!e.boss){omr(e,3);e.hrv=C.G.t+3;C.jiskry(e.x,1.2,e.z,8,'
 nasobek(e,b){const G=C.G;let m=1;if(e.hrv>G.t)m*=1.5;if(u('dalek')){const l=b&&b.w&&!b.pohyb?(b.m-b.t)*hypot(b.vx,b.vz):D(e,G.h);m*=1+.11*max(0,l-3.5)}return m},
 zasah(e,b,kn){const G=C.G,h=G.h;h.mkT=G.t+1.5;
  if(u('skrinka')&&(G.skN=(G.skN||0)+1)%50==0&&jde('skrinka',1)){ruch('valcik');C.fx({k:'kruh',x:h.x,z:h.z,r0:.6,r1:9,t:.5,m:.5,c:'#e8d0ff'});for(const f of kol(h,9))omr(f,2.6)}
- if(u('dratek')&&!b?.du&&(G.drN=(G.drN||0)+1)%10==0&&jde('dratek',4))for(const w of C.arz.letaji())if(w.dx!=null)C.salva(w,atan2(e.x-w.dx,e.z-w.dz),1,{x:w.dx,z:w.dz})},
+ if(u('dratek')&&!b?.du&&(G.drN=(G.drN||0)+1)%10==0&&jde('dratek',4))for(let i=0;i<3;i++)G.casy.push({t:.05+i*.06,f:()=>{if(!e.dead)C.duc.vypal(C.zb(),1/.6,i,atan2(e.x-h.x,e.z-h.z))}})},
 zabiti(e,a,o){const G=C.G,h=G.h;
  if(u('dluznik')&&h.dl>0)h.dl=max(0,h.dl-Math.ceil(h.dl*.1));if(u('plice')&&(G.plN=(G.plN||0)+1)%5==0)C.lec(1,1);
  if(u('sklad')&&(G.sdN=(G.sdN||0)+1)%3==0){const w=C.zb();if(!(w.pre>0))w.nab++}
@@ -58,10 +58,9 @@ vystrel(w){const G=C.G,h=G.h;let m=1;if(w.vino)m*=2;
  if(u('zrcadlov'))G.casy.push({t:.1,f:()=>C.salva(w,h.a,m*.9)});
  if(u('stinek')&&G.stinS){const q=G.stinS;G.casy.push({t:.05,f:()=>{const c=C.cilOd(q.x,q.z,13);C.salva(w,c?atan2(c.x-q.x,c.z-q.z):h.a,.85,{x:q.x,z:q.z})}})}
  if(u('mesec')&&!((h.msT||0)>G.t)){h.msT=G.t+.13;const n=min(14,floor(G.mince/40));for(let i=0;i<n;i++)str(h.x+sin(h.a),h.z+cos(h.a),h.a+(R()-.5)*(.2+n*.05),2.2*sil(),{duch:'#e8d8a8',r:.26,t:.5,m:.5})}
- if(u('spreh'))for(const q of C.arz.letaji())if(q.nab>0&&!(q.pre>0)&&q.dx!=null&&!((q.spT||0)>G.t)){q.nab--;q.spT=G.t+q.s.kad;q.dzp=1;C.salva(q,h.a,1,{x:q.dx,z:q.dz});if(q.nab<=0)q.pre=q.s.pre}
+ if(u('spreh')&&(h.spN=(h.spN||0)+1)%3==0){const c=C.cil(h.a,.5);if(c){const a=atan2(c.x-h.x,c.z-h.z),x=c.x+sin(a)*(c.r+1.6),z=c.z+cos(a)*(c.r+1.6);if(!C.S.pev(x,z))G.casy.push({t:.08,f:()=>C.salva(w,atan2(c.x-x,c.z-z),1,{x,z})})}}
  return m},
 prebito(w){w.vino=0},
-vymena(st){if(!u('kapsy')||!C.G.boj||!(st.nab>0))return;const G=C.G,h=G.h,n=min(16,st.nab);for(let i=0;i<n;i++)G.casy.push({t:i*.022,f:()=>C.salva(st,h.a+(R()-.5)*.55,.8)});st.nab=0;st.pre=st.s.pre;h.cer=max(h.cer||0,1.8);h.cerM=h.cer},
 silaS(){const w=C.zb();return u('hromnicka')?1+(w.pren||0):1},
 special(){const w=C.zb();w.pren=0},
 boj(){const G=C.G;G.upl=0;G.h.dl=G.h.dl||0},

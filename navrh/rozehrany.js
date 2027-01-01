@@ -1,7 +1,7 @@
 // Rozehraný běh: uloží se na začátku patra, v klidu mezi síněmi a na křižovatce vln, po zavření hry jde v něm pokračovat.
 // Patro se neukládá, vznikne znovu ze semínka (seminko.js) a ze stavu běhu těsně před jeho vznikem (G.pred), takže vyjde totéž i s pytli, ze kterých se losuje. Ukládá se stav hrdiny a běhu, síně, odměny na zemi, mříže a hroby. Boj se neukládá: kdo odejde uprostřed, vrátí se před něj.
 import{ul,uloz,pric,ulozBeh,nactiBeh}from'./ulozeni.js';import{ZB,nova}from'./zbrane.js';import{UD}from'./udalosti.js';import{kostiBehu}from'./skutky.js';import{citace,nastav}from'./seminko.js';import{KUSY}from'./farnost.js';import{REM}from'./posily.js';
-const VERZE=3;
+const VERZE=4;
 // co vzniká s patrem nebo jen na obrazovku, se do uložení nedává
 const VEN=new Set('hlad h mz V boj boss ob mn D mist hrany body m mb snura snP foes kul moje mraky vlny lah pap pruhy zle site tlak casy klon vir vez prst seky dest minc veci ohne fx sut hrudy kosti tela skv jis kou stiny nabk svet epi_ eSv eDy eSit mrt cary sul tav_ pril hrobM ukol nasl novSk novMat obn pred vedl zkus smT posk hav zmena sala jamy drz'.split(' '));
 const prosty=o=>{const p=Object.getPrototypeOf(o);return p===Object.prototype||p===null};

@@ -175,7 +175,6 @@ export const OKOLNOSTI=[
 ['nell',x=>x.poProhre>=3&&x.v,'You see? It only took you all of those other times.'],
 ['nell',x=>x.patro==0&&!x.v&&x.behu>10,'The first floor, Dad. After all this time. Did you trip?\n- There was a step.\nThere has always been a step.'],
 ['nell',x=>x.patro==2&&!x.v,'You were nearly there. I could tell, because the birds stopped.\n- What do the birds know?\nThey know when to stop. It is more than you do.'],
-['nell',x=>x.N.zbr2,'You took two with you. The good one and the loud one.\n- Which one is the good one?\nI was hoping that you knew.'],
 ['nell',x=>x.spoju>=6,'You were glowing when you came up. Six colours at least. Do not touch the milk.'],
 ['nell',x=>x.evoB>1,'Your things changed again down there. You went out with a gun and you came back with a piece of furniture.'],
 ['smrt',x=>x.vRade>=2,'Twice in a row. They have begun to expect you. One of them has started to tidy up.'],

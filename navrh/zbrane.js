@@ -1,4 +1,5 @@
 // Zbraně, duše a spojení. Zbraň je vyměnitelný základ, duše každé získané zbraně zůstává hrdinovi a platí pro všechno, čím střílí.
+import{PREB}from'./pomoc.js';
 export const EF={broky:['+shots','#ffd23f'],krit:['crit','#ff4a5a'],kad:['rapid fire','#ffe9a0'],prur:['pierce','#e6edff'],vyb:['blast','#ff8a1a'],sila:['power','#ff2a3a'],ohen:['fire','#ff6a1a'],blesk:['lightning','#7fd8ff'],navrat:['return','#f4e7c8'],nav:['homing','#ffb52e'],odr:['bounce','#c4d0e4'],vel:['size','#ffc928'],lebka:['skulls','#f4e7c8'],mraz:['frost','#bff0ff'],zpet:['rear fire','#ff7ac0'],hak:['pull','#c9a24a'],mor:['plague','#a8ff2e'],upir:['vampire','#ff3a5a']};
 // n název, c vlastní odstín, p popis, e efekt duše, kad perioda, nab zásobník, pre přebití, ks střel, roz rozptyl, v rychlost, d poškození, t dolet v s, r poloměr, k odhoz, pc váha efektů na zásah
 export const ZB={
@@ -81,11 +82,13 @@ export const pridej=(kam,co)=>{for(const k in co)kam[k]=Math.min(MAXE,(kam[k]||0
 export const soucet=(duse,zbr)=>zbr.reduce((o,w)=>pridej(o,duseZ(w)),{...duse});
 export const spoje=D=>Object.keys(SP).filter(k=>SP[k][0].every(q=>D[q]>0));
 // st = vlastnosti z posil (procenta), up = relikvie, D = duše
-export function spocti(w,up={},D={},st={}){const b=zakl(w),q=k=>(D[k]||0)+(b.vl?.[k]||0),v=k=>(st[k]||0)/100,s=w.s={...b},u=UR(w.ur),op=up.opile?1:0,vic=b.ks>2,te=max(.35,1+v('tempo'));s.sp={};for(const k of spoje(D))s.sp[k]=1;s.ur=u*max(.3,1+v('sila'));s.zv=1+v('zivly');s.ks=b.ks+(vic?2:1)*q('broky')+(op?2:0);s.roz=b.roz+(vic?.05:.11)*q('broky')+op*.3;s.kad=b.kad/(1+.11*q('kad'))/te;s.nab=Math.ceil(b.nab*(1+.12*q('kad')));s.pre=b.pre/(1+.1*q('kad'))/te;
+export function spocti(w,up={},D={},st={}){const b=zakl(w),q=k=>(D[k]||0)+(b.vl?.[k]||0),v=k=>(st[k]||0)/100,s=w.s={...b},u=UR(w.ur),op=up.opile?1:0,vic=b.ks>2,te=max(.35,1+v('tempo'));s.sp={};for(const k of spoje(D))s.sp[k]=1;s.ur=u*max(.3,1+v('sila'));s.zv=1+v('zivly');s.ks=b.ks+(vic?2:1)*q('broky')+(op?2:0);s.roz=b.roz+(vic?.05:.11)*q('broky')+op*.3;s.kad=b.kad/(1+.11*q('kad'))/te;s.nab=Math.ceil(b.nab*(1+.12*q('kad')));s.pre=b.pre*PREB/(1+.1*q('kad'))/te;
  s.d=b.d*s.ur*(1+.17*q('sila'))*(1+.06*(q('prur')+q('odr')+q('vel')))*(vic?1:(1+.5*q('broky'))/(1+q('broky')))*(up.sklen?1.7:1)*(w.evo?1.25:1);s.v=b.v*(1+.06*q('sila'));s.t=b.t*(1+.07*q('sila'))*(s.sp.bludny?1.4:1)*max(.5,1+v('dosah'));s.pr=(b.pr||0)+q('prur');s.od=(b.od||0)+q('odr')*(b.od?2:1)+(s.sp.bludny?1:0);s.nav=(b.nav||0)+2.2*q('nav');s.ret=(b.ret||0)+(q('navrat')>0?1:0)+(q('navrat')>2?1:0);s.r=b.r*(1+.18*q('vel'));s.k=b.k*(1+.35*q('vel'));s.krit=(b.krit||.05)+.09*q('krit')+v('krit');s.skok=b.skok||0;s.pc=b.pc||1;for(const k of['ohen','mraz','mor','blesk','vyb','lebka','zpet','hak','upir','vel'])s['e_'+k]=q(k);
  const p=[['ohen','#ff8a1a'],['mraz','#9fe8ff'],['mor','#a8ff2e'],['blesk','#8fb8ff'],['vyb','#ff5a1a'],['krit','#ff4a5a']].filter(([k])=>q(k)).sort((a,c)=>q(c[0])-q(a[0]));s.bar=b.c;s.bar2=p[0]?.[1]||(w.id=='dvoj'?'#7ec8ff':b.c);if(b.typ=='sekr'){s.zpt=1+.25*q('navrat');s.ret=0}s.dos=b.dlk?b.dlk*max(.6,1+v('dosah'))*(['cep','kruh','bic'].includes(b.typ)?1+.1*q('vel'):1):b.typ=='blesk'?(8.5+1.2*q('nav'))*max(.6,1+v('dosah')):s.v*s.t+(b.typ=='kosa'?1.2:.3);s.jed=(SEK[w.id].dva<=w.u2?2:1)+(up.nadoba||0);return s}
 // ur úroveň základního útoku, u2 sekundárního, zar jeho nabití (100 = jedno)
 export const nova=(id,ur=1,ef={},u2=1)=>({id,ur,u2,zar:0,ef:{...ef},nab:99,pre:0});
+// jak zbraň dopadne po vzetí, s je ta v ruce: stejná ji posílí, jiná převezme její stupně bez jednoho, aby výměna nestála celý běh (karta i skutečná výměna)
+export const poVzeti=(s,w)=>s.id==w.id?{...s,ur:max(s.ur,w.ur)+1,u2:max(s.u2,w.u2)+1}:{...w,ur:max(w.ur,s.ur-1),u2:max(w.u2,s.u2-1)};
 // přepočet papírové síly na naměřenou (horda i jeden cíl), jen pro karty v kramu
 export const VK={puska:1.4,harp:2.6,flas:9.5,brok:.85,kuse:1.3,zebro:1.7,kosa:1.6,revo:1.05,samo:1,hromn:1.85,svice:1.75,pist:2.1,kadi:1.65,lebk:1.5,dvoj:1.05,slzy:.95,roj:1.15,pila:.8,hreb:2.1,cep:1.75,zvek:3,mozd:2.6,luk:1.3,lucr:3.2,flin:1.7,cibu:1.9,sekr:2.6,bic:2.3,zalm:.75,ladi:1.45};
 // ---------- stupně základního útoku ----------

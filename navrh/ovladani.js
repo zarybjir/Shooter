@@ -3,7 +3,7 @@ import{ul,uloz}from'./ulozeni.js';
 // akce: [popis v nastavení, klávesy (první jde změnit, ostatní jsou pevné náhrady), tlačítka ovladače]
 export const AKCE={
 nahoru:['Move up',['KeyW','ArrowUp'],null],dolu:['Move down',['KeyS','ArrowDown'],null],vlevo:['Move left',['KeyA','ArrowLeft'],null],vpravo:['Move right',['KeyD','ArrowRight'],null],
-str:['Fire',['Mouse0'],[7]],skok:['Dodge',['Space','ShiftLeft'],[5,0]],sek:['Shovel',['Mouse2','KeyC'],[4]],spec:['Secondary attack',['KeyF','Mouse1'],[6]],mag:['First spell',['KeyE'],[2]],mag2:['Second spell',['KeyR'],[1]],vym:['Next weapon',['KeyQ'],[3,11]],strom:['Skill tree',['KeyT'],[12]],mapa:['Map and pause',['KeyM','Tab'],[9,8]],pohled:['Switch view',['KeyV'],[10,13]]};
+str:['Fire',['Mouse0'],[7]],skok:['Dodge',['Space','ShiftLeft'],[5,0]],sek:['Shovel',['Mouse2','KeyC'],[4]],spec:['Secondary attack',['KeyF','Mouse1'],[6]],mag:['First spell',['KeyE'],[2]],mag2:['Second spell',['KeyR'],[1]],strom:['Skill tree',['KeyT'],[12]],mapa:['Map and pause',['KeyM','Tab'],[9,8]],pohled:['Switch view',['KeyV'],[10,13]]};
 const JK={Space:'Space',ShiftLeft:'Shift',ShiftRight:'Right Shift',ControlLeft:'Ctrl',AltLeft:'Alt',Tab:'Tab',Enter:'Enter',Backspace:'Backspace',CapsLock:'Caps',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',Mouse0:'Left button',Mouse1:'Wheel button',Mouse2:'Right button',Mouse3:'Side button',Mouse4:'Side button 2',Minus:'-',Equal:'=',BracketLeft:'[',BracketRight:']',Semicolon:';',Quote:"'",Comma:',',Period:'.',Slash:'/',Backslash:'\\',Backquote:'`'};
 export const jmK=c=>JK[c]||c.replace(/^Key|^Digit/,'').replace(/^Numpad/,'Num ');
 // tlačítka podle výrobce; Legion, Steam Deck a většina ostatních hlásí rozložení Xbox

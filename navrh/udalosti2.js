@@ -28,7 +28,7 @@ kluk3:{n:'The Boy at the Gate',ik:'svickar',m:'svicen',ret:1,kdy:je('kluk','spol
 // ---------- okov ----------
 okov1:{n:'The Rope in the Wall',ik:'m_studna',m:'fontana',kdy:jeste('okov'),t:'A rope runs out of one wall and into another. It is under tension. Something at the far end is heavy.',vol:[
  ['Pull','Lose 3 health. It moves a little',G=>G.h.hp>4,(H,G)=>{H.zran(3);bylo(G,'okov',1);H.mince(15);return 'An arm’s length of rope and 15 coins that were caught in it. You tie a knot so it cannot slip back.'}],
- ['Cut it','+2 to the primary level of the weapon in hand',0,(H,G)=>{G.h.zbr[G.h.iz].ur+=2;H.prepocti();zap(G,'okov','pryc');return 'Far away, something large sits down.'}]]},
+ ['Cut it','+2 to the primary level of your weapon',0,(H,G)=>{G.h.zbr[0].ur+=2;H.prepocti();zap(G,'okov','pryc');return 'Far away, something large sits down.'}]]},
 okov2:{n:'The Knot',ik:'m_studna',m:'fontana',ret:1,kdy:je('okov',1),t:'The rope again, in a different wall. Your knot is still in it, and it has come closer.',vol:[
  ['Pull harder','Lose 6 health, gain a random soul',G=>G.h.hp>7,(H,G)=>{H.zran(6);bylo(G,'okov',2);return `The soul of ${H.duse()} was holding on to it. You tie a second knot.`}],
  ['Leave it for today','+10 health',0,(H,G)=>{H.stat('zivot',10);return 'You rest with your back against the tight rope. It hums.'}]]},
@@ -73,9 +73,9 @@ pisar:{n:'The Scribe',ik:'jmeno',m:'knihy',kdy:G=>G.rez=='kobka',t:'A scribe is 
  ['Write “weapons”','Every hall left on this floor gives a weapon',0,(H,G)=>{for(const m of G.mist)if(m.stav=='nova'&&m.odm)m.odm='zbran';return 'The ink dries at once.'}],
  ['Write “relics”','The next hall gives a relic, all others coins',0,(H,G)=>{const l=G.mist.filter(m=>m.stav=='nova'&&m.odm&&m.typ!='boss').sort((a,b)=>a.dal-b.dal);l.forEach((m,i)=>m.odm=i?'mince':'relikvie');return 'You try to write it twice. The second one comes out as “coins”.'}],
  ['Write “souls”','Every hall left on this floor gives a soul',0,(H,G)=>{for(const m of G.mist)if(m.stav=='nova'&&m.odm)m.odm='duse';return 'Something under the paper sighs.'}]]},
-nozir:{n:'The Cutler',ik:'kovar',m:'kovadl',kdy:G=>G.h.zbr.length>1,t:'He has two of your weapons on the bench before you notice they are gone. “Uneven,” he says.',vol:[
- ['Let him even them out','Primary levels are pooled into the weapon in hand, the others drop to I',0,(H,G)=>{const h=G.h,w=h.zbr[h.iz];for(const q of h.zbr)if(q!=w){w.ur+=q.ur-1;q.ur=1}H.prepocti();return `${jmZ(w)} takes everything the others knew.`}],
- ['Let him turn them inside out','Primary and secondary levels change places on every weapon, and each gains one',0,(H,G)=>{for(const w of G.h.zbr)[w.ur,w.u2]=[w.u2+1,w.ur+1];H.prepocti();return 'They feel the same. They do not behave the same.'}],
+nozir:{n:'The Cutler',ik:'kovar',m:'kovadl',kdy:G=>G.h.zbr[0].ur!=G.h.zbr[0].u2,t:'He has your weapon on the bench before you notice it is gone. “Uneven,” he says.',vol:[
+ ['Let him even it out','The weaker attack rises to the level of the stronger one',0,(H,G)=>{const w=G.h.zbr[0];w.ur=w.u2=Math.max(w.ur,w.u2);H.prepocti();return `${jmZ(w)} sits level on the bench for the first time.`}],
+ ['Let him turn it inside out','Primary and secondary levels change places, and each gains one',0,(H,G)=>{for(const w of G.h.zbr)[w.ur,w.u2]=[w.u2+1,w.ur+1];H.prepocti();return 'It feels the same. It does not behave the same.'}],
  ['Ask for a new blade','+45% shovel damage',0,H=>{H.stat('lopata',45);return 'He sharpens the spade and refuses to say what for.'}]]},
 pruvod:{n:'The Procession',ik:'m_straz',m:'rakevO',t:'Six of the dead carry a coffin past you. They are one short, and the front corner keeps dipping.',vol:[
  ['Carry the corner','The next hall is hunted and pays twice',0,(H,G)=>{G.pristi='lov';G.x2p=1;return 'It is lighter than it looks. You try not to work out why.'}],
@@ -103,7 +103,7 @@ sklenar:{n:'The Glazier',ik:'zrcadlo',m:'zrcadlo',t:'He is repairing a window in
  ['Hold the ladder',ucZ('koreny')+'',0,H=>{H.zvyk('koreny');return 'He falls off it anyway. You do not move an inch.'}]]},
 zavazadlo:{n:'Lost Property',ik:'m_poklad',m:'bedna',t:'A counter, a bell, and shelves of things people were buried without. The clerk asks you to describe what you lost.',vol:[
  ['Describe a weapon','A weapon two levels higher than usual',0,(H,G)=>{(G.fronta||(G.fronta=[])).push({typ:'zbran',v:2,s:'ztraty'});return 'He puts three on the counter and lets you pretend.'}],
- ['Describe a person','+16% haunting, a random soul',0,H=>{H.stat('duch',16);return `He is quiet for a while. Then he brings the soul of ${H.duse()}.`}],
+ ['Describe a person','+10% haunting, a random soul',0,H=>{H.stat('duch',10);return `He is quiet for a while. Then he brings the soul of ${H.duse()}.`}],
  ['Ring the bell','Marks the secret room and the treasury',G=>G.rez=='kobka',H=>{H.mapa('tajna');H.mapa('poklad');return 'Every shelf turns to look at the same two walls.'}]]},
 detskyhrob:{n:'The Small Stone',ik:'kap_plan',m:'nahrob',t:'A small headstone with fresh flowers. No name, only a drawing of a man with a spade.',vol:[
  ['Put the flowers in water','Restores half of your health, +5 health',0,(H,G)=>{H.stat('zivot',5);H.lec(round(G.h.mhp*.5));return 'Somebody has been here today. Nobody down here walks this quietly.'}],

@@ -57,14 +57,14 @@ function sesli(C,V,chci,mraz,k){
  case 'zlato':for(const m of G.minc)m.sber=1;for(const e of cil.slice(0,n(5))){blesk(e);zasah(e,M?8:5)}break;
  case 'dluh':for(const e of blizko){blesk(e);zasah(e,4+min(M?16:8,Math.floor(G.mince/10)))}break;
  case 'sklad':nabij();h.kru=max(h.kru||0,M?3:2);break;
- case 'seance':h.seance=M?6:4;for(const w of h.zbr){w.pre=0;w.nab=w.s.nab}break;
+ case 'seance':h.seance=M?6:4;nabij();break;
  case 'polter':h.polter=M?6:4;h.polS=3.4*sila;break;
  case 'stin':G.klon={t:M?9:6,w:C.zb(),x,z,kad:0,a};C.kour(x,1,z,10,.8,['#ff9ad0','#8a2a70'],5);break;
  }
  // účinek varianty na zasažené
  function po(){for(const e of tref){if(e.dead)continue;if(X.has('ohen')){e.oh=max(e.oh||0,6);e.ohS=max(e.ohS||1,sila);e.oht=3}if(X.has('led'))C.stavy(e,{e_mraz:4},1);if(X.has('omr')&&!e.boss&&!['lihen','varhanik'].includes(e.k)){e.st='omr';e.t=1;if(!['lebka','netopyr'].includes(e.k))e.y=0}}if(X.has('min')&&k==1)for(const e of tref)C.hodM(e.x,e.z,1);tref.clear()}
  if(id=='rubas'||id=='seance'||id=='polter')for(const e of blizko)tref.add(e);po();
- if(k==1){if(X.has('nab'))nabij();if(X.has('zar'))C.zar(20);if(X.has('usk'))C.vy.vrat(999);if(X.has('stit'))h.stit=max(h.stit||0,1);if(X.has('lec'))C.lec(2);if(X.has('cas')){G.zl=max(G.zl,1);G.zlC=max(G.zlC,G.zl)}if(X.has('duch'))h.dRy=5;
+ if(k==1){if(X.has('nab'))nabij();if(X.has('zar'))C.zar(20);if(X.has('usk'))C.vy.vrat(999);if(X.has('stit'))h.stit=max(h.stit||0,1);if(X.has('lec'))C.lec(2);if(X.has('cas')){G.zl=max(G.zl,1);G.zlC=max(G.zlC,G.zl)}if(X.has('duch'))h.dRy=4;
   if(X.has('leb'))for(let i=0;i<3;i++){const q=R()*6.283;G.moje.push({typ:'lebka',x,z,y:1.2,vx:sin(q)*13,vz:cos(q)*13,d:4*sila,r:.45,t:2.4,m:2.4,k:4,pr:0,od:0,nav:8,ret:0,bum:1.6,hit:new Map})}
   if(X.has('ozv'))G.casy.push({t:.8,f:()=>{if(G.boj)sesli(C,V,0,mraz,.5)}})}
  return true}

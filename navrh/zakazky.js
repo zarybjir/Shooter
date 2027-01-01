@@ -9,11 +9,11 @@ lopata:['Spade only','Your weapons do not fire. The shovel is twice as strong.',
 ticho:['A quiet funeral','No spells, no secondary attacks.','Defeat 2 bosses',{kl:['ticho'],v:'bezspec'},['boss',2],['Black ribbon','+40% charge',st('zar',40)]],
 reznik:['Meat inspection','The dead are a fifth larger and slower.','Bury the Butcher',{mn:{hp:1.25,v:.85}},['bosek',1,'brez'],['Meat ticket','Start with the Butcher’s hook',rel('hak')]],
 vdova:['Condolences','Nothing heals you. A burial gives back 2 health.','Bury the Widow',{kl:['krev']},['bosek',1,'bvdo'],['Mourning band','Start with the Four wedding rings',rel('prsteny')]],
-kat:['Last request','You carry one weapon.','Bury the Hangman',{v:'jedna'},['bosek',1,'kat'],['Cut rope','Start with the Hangman’s hood',rel('kapuce')]],
+kat:['Last request','You never change your weapon.','Bury the Hangman',{v:'jedna'},['bosek',1,'kat'],['Cut rope','Start with the Hangman’s hood',rel('kapuce')]],
 potap:['Dry land','Stamina returns only while you stand still.','Bury the Diver',{kl:['dech']},['bosek',1,'potap'],['Brass valve','+6 armor',st('pancir',6)]],
 novo:['Best man','Larger dead come in pairs.','Bury the Newlyweds',{kl:['dvojice']},['bosek',1,'zenich'],['Dry bouquet','Start with the Wedding ribbon',rel('svatba')]],
 mernik:['Boundary dispute','A string ties you to the place where the fight began.','Bury the Surveyor',{kl:['kul']},['bosek',1,'mernik'],['Brass ruler','Start with the Surveyor’s chain',rel('retizek')]],
-loutk:['Stage hands','Floating weapons fall silent while you fire.','Bury the Puppeteer',{kl:['jednaruka']},['bosek',1,'loutk'],['Wooden finger','Start with the Cut strings',rel('nitky')]],
+loutk:['Stage hands','Firing for 3 s without a pause jams the weapon for a second.','Bury the Puppeteer',{kl:['jednaruka']},['bosek',1,'loutk'],['Wooden finger','Start with the Cut strings',rel('nitky')]],
 marg:['Noise complaint','The bell rings every 18 s and the dead speed up.','Bury the Great Bell',{kl:['zvonec']},['bosek',1,'marg'],['Cotton wool','Start with the Bell shard',rel('puklina')]],
 sbor:['Late for service','Hands reach out much sooner when you stand still.','Bury the Congregation',{kl:['ruce']},['bosek',1,'sbor'],['Hymn number','Start with the List of names',rel('zapis')]],
 cisto:['White gloves','','Clear 4 halls without a scratch',{},['cisto',4],['White gloves','Start with 2 shields',(H,G)=>{G.h.stit=2}]],
@@ -31,7 +31,7 @@ posel:['Registered mail','Play as the Messenger. A wound gives you no moment of 
 zvonik:['Change ringing','Play as the Bell ringer. Every fight begins without charge.','Use 60 secondary attacks',{rem:'zvonik',kl:['prazdne']},['spec',60],['Tuning peg','Start with a Second vessel',rel('nadoba')]],
 vdovec:['Two graves','Play as the Widower. The fallen get up after three seconds.','Discover 6 combos in one run',{rem:'vdovec',kl:['kratky']},['spoj',6],['Second ring','Start with a random soul at stage II',(H,G)=>{const k=los(Object.keys(G.EFk||{ohen:1,mraz:1,blesk:1,mor:1}));G.duse[k]=2}]],
 kramar:['Closing sale','Play as the Peddler. A wound costs 15 coins as well.','Collect 1,000 coins',{rem:'kramar',kl:['vyberci']},['mincC',1000],['Price list','Start with the Peddler’s contract',rel('sleva')]],
-medium:['Empty chair','Play as the Medium. The weapon in your hand does not fire.','Clear 7 halls',{rem:'medium',br:'prazdne'},['mist',7],['Spirit board','+60% haunting',st('duch',60)]],
+medium:['Empty chair','Play as the Medium. Only ghosts fire, and they choose the target.','Clear 7 halls',{rem:'medium',br:'prazdne'},['mist',7],['Spirit board','+30% haunting',st('duch',30)]],
 hrobnik:['Old habits','Play as the Gravedigger. Magazines are loaded by the shovel.','Defeat 2 bosses',{rem:'hrobnik',br:'ruce'},['boss',2],['Tin mug','+4 regeneration',st('regen',4)]],
 brok:['Seven pellets','Shotgun and Revolver only. The first hit on every enemy does nothing.','Clear 8 halls',{zb:['brok','revo'],kl:['lebky'],v:'dve'},['mist',8],['Spent shell','Start with a soul of extra shots',du('broky',2)]],
 luky:['No powder','Crossbow and Longbow only.','Defeat 2 bosses',{zb:['kuse','luk'],v:'dve'},['boss',2],['Goose feather','Start with a soul of piercing',du('prur',2)]],
@@ -46,7 +46,7 @@ promeny:['Alterations','','Evolve 3 weapons in one run',{},['evo',3],['Sewing ki
 sbirka:['Inventory','','Carry 14 relics at once',{},['relik',14],['Paper label','Start with a random relic',H=>H.relikvie()]],
 sam:['Bare walls','The peddler does not sell to you.','Win a run',{v:'bezkramu'},['vyh',1],['Old receipt','One free reroll in every shop and choice',(H,G)=>{G.um.e_sle=(G.um.e_sle||0)+1}]],
 bezlopaty:['Bad back','Shovel strikes cost three times the stamina.','Bury 20 of the dead',{v:'zada'},['pohr',20],['Liniment','Shovel strikes cost no stamina',(H,G)=>{G.volnaL=1}]],
-neklid:['Restless hands','You reach for another weapon every 14 s.','Trigger 60 relays',{kl:['namesicne']},['staf',60],['Second holster','Room for one more weapon',(H,G)=>{G.zmP=(G.zmP||0)+1}]],
+neklid:['Shaking hands','Every 14 s the magazine slips out and you have to reload.','Clear 9 halls',{kl:['namesicne']},['mist',9],['Steady glove','Start with the Spare cylinder',rel('pouzd')]],
 sklon:['Crooked house','The floor slopes toward the largest of the dead.','Defeat 5 guardians',{kl:['sklon']},['straz',5],['Spirit level','+4 armor, +5% move speed',H=>{H.stat('pancir',4);H.stat('pohyb',5)}]],
 ja:['Family likeness','In every third hall you meet yourself.','Defeat yourself twice',{kl:['predchudce']},['predek',2],['Hand mirror','Start with the Second shadow',rel('stinek')]],
 hlub5:['The long way down','Win, then keep digging.','Reach depth 3 of the Long Night',{},['hlub',3],['Miner’s tag','Start each depth with a shield',(H,G)=>{G.stitP=1}]],
@@ -68,7 +68,7 @@ export function vezmiPam(id){z().pam=id&&z().hot[id]?id:null;uloz()}
 // volby běhu podle přijaté zakázky; denní běh zakázky nebere
 export const doBehu=v=>{const id=v.den?null:z().akt;if(!id)return v;const c=ZAK[id][3];return{...v,zak:id,rem:c.rem||v.rem,brem:c.br||(c.rem?null:v.brem),zbrZ:c.zb||null}};
 export function zakazky(C){const j=k=>C.G.zakV==k,A=()=>C.G.zak&&ZAK[C.G.zak];
-const mer={pohr:G=>G.pohr||0,boss:G=>G.bossu||0,bosek:(G,p)=>G.bossK_?.[p]?1:0,cisto:G=>G.cistych||0,mist:G=>(G.mistC||0)+(G.vlnC||0),mince:G=>G.mince,patro:G=>G.patro+1,patroCas:(G,p)=>G.cas<=p?G.patro+1:0,vyh:G=>G.dalsi||G.vyhral?1:0,vyhCas:(G,p)=>(G.dalsi||G.vyhral)&&G.cas<=p?1:0,zab:G=>G.zab,zlm:G=>G.zlm,spec:G=>G.sp,spoj:G=>spoje(G.D).length,mincC:G=>G.mincC,zen:G=>G.max,odr:G=>G.odr,kouz:G=>G.kouz||0,evo:G=>G.evoN||0,relik:G=>G.rel.length,staf:G=>G.staf||0,straz:G=>G.strazu,predek:G=>G.predP||0,hlub:G=>max(0,(G.hlub||1)-1)};
+const mer={pohr:G=>G.pohr||0,boss:G=>G.bossu||0,bosek:(G,p)=>G.bossK_?.[p]?1:0,cisto:G=>G.cistych||0,mist:G=>(G.mistC||0)+(G.vlnC||0),mince:G=>G.mince,patro:G=>G.patro+1,patroCas:(G,p)=>G.cas<=p?G.patro+1:0,vyh:G=>G.dalsi||G.vyhral?1:0,vyhCas:(G,p)=>(G.dalsi||G.vyhral)&&G.cas<=p?1:0,zab:G=>G.zab,zlm:G=>G.zlm,spec:G=>G.sp,spoj:G=>spoje(G.D).length,mincC:G=>G.mincC,zen:G=>G.max,odr:G=>G.odr,kouz:G=>G.kouz||0,evo:G=>G.evoN||0,relik:G=>G.rel.length,straz:G=>G.strazu,predek:G=>G.predP||0,hlub:G=>max(0,(G.hlub||1)-1)};
 // postup: [kolik, z kolika]
 C.zakP=()=>{const a=A();if(!a)return null;const[k,c,p]=a[4];return[min(c,Math.floor(mer[k](C.G,p))),c]};
 function hotovo(){const G=C.G,id=G.zak;G.zakH=1;if(!G.zkus){const Z=z();Z.hot[id]=1;Z.akt=null;if(!Z.pam)Z.pam=id;pric('zakazek');uloz()}ruch('tajna');C.ui.oznam?.('jmeno',`Contract done: ${ZAK[id][0]}`,`Keepsake: ${ZAK[id][5][0]}. ${ZAK[id][5][1]}`)}
@@ -77,7 +77,7 @@ zacatek(){const G=C.G,h=G.h,a=A();
  // památka: účinek na začátku každého běhu mimo denní
  if(!G.den){const p=G.pam!==undefined?G.pam:G.zkus?null:z().pam;if(p&&ZAK[p]){ZAK[p][5][2](C.obch.H,G,C);C.prepocti(true)}}
  if(!a)return;const c=a[3];G.zakV=c.v;if(c.mn)G.mnP={...G.mnP,...c.mn,...(G.mnP?.cena&&c.mn.cena?{cena:G.mnP.cena*c.mn.cena}:{})};for(const k of c.kl||[])C.hlub.pridej(k);
- if(c.v=='lopata'){G.bezPal=1;C.obch.H.stat('lopata',100)}else if(c.v=='bezspec')G.bezSp=1;else if(c.v=='jedna'){h.zbr=h.zbr.slice(0,1);h.iz=0;G.zmP=-20;G.jedna=1}else if(c.v=='dve'){G.zmP=(G.zmP||0)-1;G.jedna=2}
+ if(c.v=='lopata'){G.bezPal=1;C.obch.H.stat('lopata',100)}else if(c.v=='bezspec')G.bezSp=1;else if(c.v=='jedna')G.jedna=1;else if(c.v=='dve')G.jedna=2;
  C.prepocti(true)},
 boj(){const G=C.G;if(j('jamy')&&!G.V?.boss)for(let i=0;i<3;i++){const q=G.rez=='kobka'&&G.mb?C.kob.misto(G.mb,4,G.h,2):C.misto(5,12);if(q&&!G.jamy.some(o=>D(o,{x:q[0],z:q[1]})<3.4))C.jam.otevri({x:q[0],z:q[1]})}if(G.stitP&&G.hlub)G.h.stit=max(1,G.h.stit||0)},
 zabiti(e){const G=C.G;if(e.boss)(G.bossK_||(G.bossK_={}))[e.k]=1;if(e.k=='predek')G.predP=(G.predP||0)+1},
