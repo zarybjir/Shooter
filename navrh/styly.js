@@ -36,7 +36,7 @@ md_str:['Every spirit swallows one enemy shot.','a_stit'],md_omr:['Sent spirits 
 md_obe:['Whoever dies in the burst rises as a spirit.','kl_vude'],md_dva:['One more spirit may follow you, and they arrive quicker.','kl_dvo'],md_nab:['Each spirit that bursts reloads a quarter of the magazine and gives 8% charge.','a_sta']};
 const HACKY='uskok dokonaly dokonale lopata lopN hitLop poprava zabiti nasobek sila tempo beh prebiti prebito vystrel silaS special zraneni obrana pohrbeno kouzlo boj konec krok zasah vabi cenaV'.split(' '),CISLA=new Set('lopN nasobek sila tempo beh prebiti vystrel silaS obrana cenaV'.split(' '));
 // živly vdovce: barva značky
-export const PRVKY={ohen:['Fire','#ff9a5a'],mraz:['Frost','#8fe6ff'],mor:['Plague','#b4f04e'],blesk:['Lightning','#b99cff']};
+export const PRVKY={ohen:['Fire','#ffb07c'],mraz:['Frost','#8fe6ff'],mor:['Plague','#b4f04e'],blesk:['Lightning','#b99cff']};
 // dvojice živlů v abecedním pořadí klíčů: název výbuchu
 export const DVOJE={'mraz+ohen':'Steam','mor+ohen':'Burning plague','blesk+ohen':'Thunderclap','mor+mraz':'Glass rot','blesk+mraz':'Ice chain','blesk+mor':'Convulsion'};
 export const SAZ=[0,5,9,15],DOBA_Z=1.5;

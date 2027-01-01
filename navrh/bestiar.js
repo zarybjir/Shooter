@@ -18,8 +18,8 @@ void main(){vec3 v=normalize(cameraPosition-vW),n=normalize(vN);if(dot(n,v)<-.25
  float jm=max(o.r,max(o.g,o.b));o*=min(1.,2.2/max(jm,1e-4));gl_FragColor=vec4(dalka(o,vW),uOb);}`;
 // duch média: průsvitný, od země mizí, světlý po obrysu. Nejdřív zapíše hloubku, aby nebylo vidět dovnitř.
 const DF=`uniform sampler2D uBarva;uniform vec3 uDu;uniform float uZem,uPru,uCas;centroid varying vec3 vN,vW;varying vec2 vU;
-void main(){vec3 v=normalize(cameraPosition-vW),n=normalize(vN);float f=1.-abs(dot(n,v)),b=dot(texture2D(uBarva,vU).rgb,vec3(.34)),y=vW.y-uZem,s=smoothstep(.02,1.,y)*(.84+.16*sin(vW.y*8.-uCas*4.5+vW.x*3.));vec3 c=uDu*uDu*(uDu*.31+.69);gl_FragColor=vec4(c*uPru*s*(.1+.75*b+1.5*pow(f,2.4)),clamp(uPru*s*(.34+.4*f),0.,1.));}`;
-const DH=new T.ShaderMaterial({vertexShader:VS,fragmentShader:'void main(){gl_FragColor=vec4(0.);}',colorWrite:false,side:T.DoubleSide}),doDucha=v=>{const u={uBarva:v.mesh.material.uniforms.uBarva,uDu:{value:new T.Color('#8ff0d0')},uZem:{value:0},uPru:{value:1},uCas:U.uCas};v.mesh.material=new T.ShaderMaterial({uniforms:u,vertexShader:VS,fragmentShader:DF,side:T.DoubleSide,transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,blendSrcAlpha:T.OneFactor,blendDstAlpha:T.OneFactor});v.mesh.renderOrder=6;const z=new T.SkinnedMesh(v.mesh.geometry,DH);z.bind(v.mesh.skeleton,new T.Matrix4());z.frustumCulled=false;z.renderOrder=5.9;v.root.add(z);v.du=u};
+void main(){vec3 v=normalize(cameraPosition-vW),n=normalize(vN);float f=1.-abs(dot(n,v)),b=dot(texture2D(uBarva,vU).rgb,vec3(.34)),y=vW.y-uZem,s=smoothstep(.02,1.,y)*(.84+.16*sin(vW.y*8.-uCas*4.5+vW.x*3.));vec3 c=uDu*uDu*(uDu*.31+.69);gl_FragColor=vec4(c*uPru*s*(.05+.95*b*b+.35*b+1.25*pow(f,2.6)),clamp(uPru*s*(.42+.3*f),0.,1.));}`;
+const DH=new T.ShaderMaterial({vertexShader:VS,fragmentShader:'void main(){gl_FragColor=vec4(0.);}',colorWrite:false,side:T.DoubleSide}),doDucha=v=>{const u={uBarva:v.mesh.material.uniforms.uBarva,uDu:{value:new T.Color('#aef3e0')},uZem:{value:0},uPru:{value:1},uCas:U.uCas};v.mesh.material=new T.ShaderMaterial({uniforms:u,vertexShader:VS,fragmentShader:DF,side:T.DoubleSide,transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,/* průhlednost neukládá, jinak by závěr obrazu přes hrdinu viděl kód obrysu */blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor});v.mesh.renderOrder=6;const z=new T.SkinnedMesh(v.mesh.geometry,DH);z.bind(v.mesh.skeleton,new T.Matrix4());z.frustumCulled=false;z.renderOrder=5.9;v.root.add(z);v.du=u};
 // obrys postavy (viz OBR v jadro.js)
 const OBA=[.5,.405,.4375,.4525,.475];
 const druhy={kostra:['sermir',1.85],strel:['lovec',1.94],doktor:['doktor',1.88],mnich:['mnich',1.94],zvonik:['zvonik',1.91],pes:['pes',.91],lebka:['lebka',.92],duch:['duch',1.68],
@@ -149,7 +149,7 @@ export function bestiar(scene,stiny,prog){
   vrat(v);v.mix.update(d);v.root.visible=true;v.root.scale.setScalar(s*height/v.h);
   telo(v,e,zk_,s*height/v.h,d,ground,nova)}v.root.visible=true;
   v.root.position.set(e.x,ground+(e.klek>0?0:e.y||0)+(e.vzl||0)-(1-(v.K.hl??1))*v.h*v.root.scale.x*.8+(e.k==='lebka'?-.5*height*s:e.k==='duch'?.16*s:0),e.z);
-  const ob=bl[3]>=1.5?Math.floor(bl[3]*.5+.02):0;v.ob.value=OBA[ob];v.ti.set(bl[0],bl[1],bl[2],Math.max(0,(bl[3]||0)-2*ob));v.stin.visible=!e.duch_;if(v.du){v.du.uZem.value=ground;v.du.uPru.value=e.pru??1;v.du.uDu.value.set(e.barva||'#8ff0d0')}
+  const ob=bl[3]>=1.5?Math.floor(bl[3]*.5+.02):0;v.ob.value=OBA[ob];v.ti.set(bl[0],bl[1],bl[2],Math.max(0,(bl[3]||0)-2*ob));v.stin.visible=!e.duch_;if(v.du){v.du.uZem.value=ground;v.du.uPru.value=e.pru??1;v.du.uDu.value.set(e.barva||'#aef3e0')}
   const weapon=!v.mix&&parts?.zbrN&&e.st==='nap'&&e.t<e.nt*.75?parts.zbrN:parts?.zbr,hand=v.mesh.skeleton.getBoneByName('HandR');
   v.zbr=weapon&&!e.bezZ?weapon:null;
   if(weapon&&hand&&!e.bezZ){

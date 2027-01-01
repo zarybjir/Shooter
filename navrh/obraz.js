@@ -127,7 +127,7 @@ function vzduch(t){const W=po.hw*2+8,H=po.hh*2+12,k=S.T.cast;for(let i=0;i<VZD.l
  ef.mlha(kdt,cx,cz,W,H,S.T.mlha||'#8c98a8',C.G.mn.mlha?2.2:1)}
 // uzavře všechny dávky snímku; hrdinu shora efekty nezakrývají
 C.hao=havranObraz(C,sc,F,X,()=>C.telo?.stin,v=>{try{r.compile(v.mesh,cam,sc)}catch{}});
-C.syO=stylyObraz(C,{sc,X,S,zare,spr,sv,ef,best,P});
+C.syO=stylyObraz(C,{sc,FXT,X,S,zare,sv,ef,best,P});
 const konecDavek=(dt,h,z)=>{S.konec();vsechny(d=>d.konec());for(const k in F)F[k].konec();for(const k in X)X[k].konec?.();ef.cs.u.uHr.value.set(h.x,1.1+vyska(h.z),h.z,z?0:1);ef.kresli(dt);ef.konec();for(const k of[spr,zare,krv,zemE,mlh])k.konec()};
 const UV=C.uv=uvodni({C,sc,cam,post,sv,X,ef,zare,stn,r,hrub,klid,konec:dt=>konecDavek(dt,{x:0,z:0},1)});
 const DV=C.dv=dvur({C,sc,cam,post,sv,X,F,ef,zare,stn,r,hrub,klid,oc});

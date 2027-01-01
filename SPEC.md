@@ -55,6 +55,16 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - Zdi jsou vysoké 6 až 7,5 jednotky s oblouky a branami. Shora se zeď mezi kamerou a hrdinou zasune. Podzemní patra kobky mají z první osoby klenbu.
 - Žeň: série zabití zrychluje hrdinu, na konci dá mince.
 
+## Povolání
+Všech sedm povolání má vlastní strom, kouzla, břemena a svíce a k tomu jednu vlastní mechaniku boje. Musí být vidět v první půlminutě a dávat rozhodnutí každých pár vteřin. Nabídka zbraní a posil se povolání přizpůsobuje vahou, nic nezakazuje.
+- **Gravedigger:** střídání. Zásah lopatou doplní komoru a požehná další rány, střelba zblízka brousí lopatu, pohřeb dá krátké vzepětí. Odpouští chyby, je pro první běhy.
+- **Digger:** bijec. Lopata ho přitáhne k cíli, zásahy zblízka lepí na kabát hlínu, která tlumí rány. Třetí úder v řadě ji celou spotřebuje v drtivou ránu. Odražený zlatý útok řadu doplní.
+- **Messenger:** střelec. Dokonalé přebití a zabití poslední ranou řadí vyšší převod (až pět): rychlejší palba i nohy. Minutí a zranění řadí dolů.
+- **Bell ringer:** rytmus. Sekundární útok doznívá a v době (1,5 s) jde za zlomek ceny vypustit další, až třikrát po sobě. Zasažení nepřátelé znějí a v každé době si rozdělí zranění.
+- **Widower:** mág. Zbraň nese jeden živel, úskok nebo přebití ho změní. Druhý živel na označeném nepříteli značku zažehne, šest dvojic má šest různých účinků. Kouzla má o čtvrtinu dřív.
+- **Peddler:** hazard. Mincemi vsadí na další vteřiny: silnější rány ve třech stupních, každé zabití vrací, zásah sázku zruší. Za dost zabití přijde najatá pomoc.
+- **Medium:** vyvolávač. Kdo poblízku padne, vstane jako duch (nejvýš tři, se stromem pět) a bije toho, koho bije hráč. Povel je pošle na cíl, druhý je rozpustí ve výbuchu. Pohřbený se vrátí silnější.
+
 ## Arzenál
 - Hrdina nese tři zbraně (až pět). Jedna je v ruce, ostatní se vznášejí vedle něj a střílejí samy asi třetinovou silou, kterou zvyšuje vlastnost Haunting.
 - Štafeta: přepnutí z prázdné nebo přebíjené zbraně dá na 1,8 s rychlejší a silnější palbu. Střídat se vyplatí víc než přebíjet.
@@ -147,6 +157,7 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - 30. 12. 2026: aplikace, která si hru stahuje přímo z `main`, místo webu na GitHub Pages. Důvod: přání uživatele, žádná závislost na Pages ani Actions.
 
 - 31. 12. 2026: znovuhratelnost: vlastní hrob, svíce, volba cesty, méně a silnější odměny, deset bossů, vzácná setkání. Důvod: po pěti bězích už nebylo co odemykat, běhy končily se stejnou hromadou věcí a stejnými třemi bossy.
+- 1. 1. 2027: povolání zůstala všechna, každé dostalo vlastní mechaniku boje místo rozdílu v procentech. Důvod: přání uživatele, se všemi se bojovalo stejně.
 - 31. 12. 2026: příběh o provázku a zvonku místo úředních záznamů o přesunu hrobů a omezená barevnost místo plně barevné gotiky. Důvod: uživateli přišel příběh mdlý a vzhled generický.
 - 31. 12. 2026: každá zbraň má sekundární útok s vlastním nabitím a vlastní úrovní (nahradil speciální útok se společným žárem). Nabíjí se po dobu, kdy zbraň zasahuje,  Základní i sekundární útok se vylepšují zvlášť, stupně II až V sekundárního a III a V základního něco konkrétně mění. Vylepšení je u kramáře a vždy jako jedna ze čtyř posil za úroveň. Důvod: výběr zbraní působil nevýrazně a speciální útok nebyl vidět.
 - 31. 12. 2026: každá zbraň má vlastní barvu, ústí, stopu a dopad, závěr obrazu barvu efektů nepřelívá do barev místa. Karta zbraně ukazuje oba útoky živě.

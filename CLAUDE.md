@@ -42,6 +42,7 @@
 - `vedlejsi.js` vedlejší patra (`MIST`: studna, hostinec, cizí hrob, zvonice) a přechod tam i zpět. `tajni.js` tajná místa (provaznická dráha, čekárna, rodinná hrobka) a stopy k nim, `tajniBossi.js` modely a postoje skrytých bossů, `tajniAI.js` jejich pravidla a kresby.
 - `krajina.js` čtvrtě, celky a rozmístění mapy, `svet.js` dlaždice, kolize a hledání cesty. `zdi.js` gotické zdi podle pater, `stavby.js`, `stavby2.js` ostatní modely prostředí, `postavy.js` díly hrdiny, zbraní a nepřátel, `postavy2.js` horda.
 - `podzemi.js` výška terénu (`vyska`), schodiště a výbava katedrály, `katedrala.js` její modely, `ambit.js` brány a okolí nádvoří.
+- `styly.js` styl boje každého povolání: data `STYL` (název, věta do výběru, rada, zbraně a posily nabízené častěji), uzly stromu `SYUM` a pravidla mechanik jako háčky (`C.sy`, stav v `h.sy`). `sbor.js` duchové média (`G.sbor`), `stylyObraz.js` ukazatele na hrdinovi, značky živlů a duchové.
 - `talenty.js` data a pravidla stromu povolání, `magie.js` 18 kouzel a jejich kreslení. `zivel.js` plameny a proud ohně, `vystrel.js` ústí zbraní a stopy střel.
 - Efekty: `castice.js` částice počítané na grafice, kniha ohně a kouře, chvění vzduchu. `efekty.js` skladby (výbuch, jiskry, kouř, ústí, popel, runy), kresby na zemi, blesky a stuhy.
 - `fyzika.js` fyzika světa (`C.fy`): odhození nepřátel (`odhod`, `let_`, jediná část, která je pravidlo), kusy rozbitých věcí (`rozpad`, `zrit`), prach, tlaková vlna (`vlna`), cákání vody a listí. Modely kusů `ku*`, složení předmětu je v `LATKA`.
@@ -120,6 +121,10 @@
 - Nová postava na dvoře: místo v `MISTA_D` a díly v `LIDE` s pohybem v `POHYB`, volby a popisek v `VOLBY` a `SLOVO` (dvurUI.js), kdy je doma v `jeTu`, texty v `HLASY`. Věc bez postavy má v `MISTA_D` `vec:1`.
 - Jednání příběhu: první do tří stránek, druhé od čtvrté, třetí po rozhovoru `n_pravda`. Každý rozhovor zazní jednou, reakce na běh se vrací nejdřív po 15 návštěvách. Třetí konec dovolí `tretiJde` (oba konce a všichni bossové pohřbení).
 - Nový nepřítel, zbraň nebo místo: přidej větu do `hlasyBeh.js`. Bez ní se řekne obecná.
+- Povolání se liší mechanikou ve `styly.js`, procenta v `REM` jsou jen doladění. Háčky mechaniky běží první v `C.Q` a jen pro `G.rem`; číselný háček musí vrátit číslo (`CISLA`). Nové povolání potřebuje záznam v `STYL`, `T`, kresbu v `ST` (stylyObraz.js) a chování robota ve `stylB` (bot.js).
+- Tlačítko havrana (`I.havran`) je u média povel duchům a u kramáře sázka (`C.sy.povel`), s naučeným havranem letí i on. Zvoník má v době dozvuku levnější sekundární útok přes `zarC` (`C.sy.zarK`), strop nabití počítej ze `zarM`.
+- Duch média (`duch_:1`) není v `G.foes`, zraňuje s `{duch:1}` a jeho zabití nového ducha nevzbudí. Bije jen toho, koho zasáhl hrdina, na koho míří, nebo kdo je u hrdiny, takže za hráče nehraje.
+- Záře a čáry přes hrdinu kresli přes `zar` a `cara` ve stylyObraz.js: nezapisují průhlednost. Obyčejné efekty by ji tmavému hrdinovi posunuly do rozsahu kódu obrysu a kreslily by po něm čáry.
 - Zlatá (`zl`) = jde odrazit, červená = jen uskočit. Předzvěst zadávej přes `nap`, `lah`, `pruh` a `pap`, ty čas samy prodlouží (`ZP`). Útočit smí jen ten, komu to dovolí `c.zb`, `c.da` nebo u hordy `c.hz`.
 - Síla roste s pořadím vlny `G.vi`, křivky jsou v pomoc.js (`rust`, `mira`), násobky zranění od bossů tamtéž v `BOSS_U`. Nový boss potřebuje záznam a změření (`plan=bossove`). Počty nepřátel drží `strop` a `nasad` ve vlny.js.
 - `G.boj` je pravdivé jen během vlny nebo souboje v místnosti, `G.mz` jen na obrazovkách (pravidla tehdy stojí). `G.rez` je `kobka` nebo `vlny`, pořadí síly `G.vi` je společné (v kobce patro*6 + vyčištěné síně).
