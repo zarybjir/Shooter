@@ -92,6 +92,8 @@ function souboj(dw){const G=C.G,h=G.h;if(!jede()||!G.boj?.pl||G.boj.kon)return f
  if(!G.akt.length)konec();return true}
 // ---------- krok patra ----------
 function krok(dw){const G=C.G,h=G.h;if(!jede())return;svit(dw);zij(dw);usi();
+ // Splněný úkol otevírá bránu se zpožděním. Kdo mezitím odejde na vedlejší patro nebo uloží běh, o něj přijde, proto se brána otevře i tady.
+ if(G.plU&&G.plU.n>=G.plU.c&&S.brany.some(g=>g.m.typ=='boss'&&g.zam)){if((G.plO=(G.plO||0)+dw)>4){G.plO=0;UKOLY[P().jm]?.obnov?.(G);otevri()}}else G.plO=0;
  const m=G.mist[S.mist(h.x,h.z)];
  if(m&&m!=G.m&&!uzavreno()){for(const b of G.body)if(b.uz&&b.m==m)b.uz=1;G.m=m;if(!m.vid){m.vid=m.zn=1;if(!m.svit)rozsvit(m,h.x,h.z);if(m.mn&&m!=G.mist[0]&&!(G.boj&&!G.boj.kon))C.ui.nadpis(m.mn)}for(const q of m.dv)if(!q.tajna)(q.a==m?q.b:q.a).zn=1;C.ui.mapaK?.()}
  // síň bosse se zavře, až je hrdina dál od brány
