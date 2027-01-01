@@ -13,7 +13,7 @@ export function chovani(C){
 const prach=(e,n=5,s=.5)=>{if(!C.sim)C.kour(e.x,.12,e.z,n,s,['#8a8074','#5d564d'],4)};
 dup.f=(x,z,t,e)=>{if(C.sim||hypot(x-C.G.h.x,z-C.G.h.z)>16)return;C.kour(x,.08,z,e.boss?4:2,t*.62,['#8a8074','#5d564d'],1.6+t)};
 // přeskok: za hrází musí být podlaha bez překážky, po celé dráze nesmí být zeď
-function preskoc(e,a,d){const S=C.S,dl=(x,z)=>S.dl(x/2|0,z/2|0);for(const u of[0,.45,-.45]){const b=a+u,X=sin(b),Z=cos(b);let hr=0,cil=0;for(let l=.5;l<4.6;l+=.25){const q=dl(e.x+X*l,e.z+Z*l);if(q==9){if(l>1.9&&!hr)return false;hr=l}else if(q==1||q==2){if(hr&&l>hr+.8){cil=l;break}}else break}
+function preskoc(e,a,d){const S=C.S,dl=(x,z)=>S.dl(x/2|0,z/2|0);for(const u of[0,.45,-.45,.9,-.9]){const b=a+u,X=sin(b),Z=cos(b);let hr=0,cil=0;for(let l=.5;l<4.6;l+=.25){const q=dl(e.x+X*l,e.z+Z*l);if(q==9){if(l>1.9&&!hr)return false;hr=l}else if(q==1||q==2){if(hr&&l>hr+.8){cil=l;break}}else break}
   if(!cil||cil>d+1.5)continue;const x=e.x+X*cil,z=e.z+Z*cil;if(S.pev(x,z)||S.blizko(x,z).some(o=>!o.plo&&hypot(o.x-x,o.z-z)<o.r+.6)||C.G.jamy?.some(j=>hypot(j.x-x,j.z-z)<2))continue;
   e.st='pres';e.pr=1;e.t=e.nt=.3+cil*.075;e.x0=e.x;e.z0=e.z;e.tx=x;e.tz=z;e.a=b;e.vx=e.vz=0;prach(e,3,.35);if(!C.sim)ruch('uskok',e);return true}return false}
 // let přes hráz: vrátí pravdu, dokud letí
@@ -35,13 +35,13 @@ function styl(e,dt,d,a,c,pred){const G=C.G,k=e.k;
  let m=1;const f=(e.cyk=(e.cyk??R()*3)+dt);
  if(k=='krysa'){/* přískoky: kus proběhne a strne; dál od hrdiny se drží zdi */const q=f%.58;m=q<.4?1.38:.12;if(d>6.5&&q<.4){const S=C.S,b=Math.atan2(e.wx,e.wz);for(const s of[1,-1]){const X=sin(b+s*PI/2),Z=cos(b+s*PI/2);if(S.pev(e.x+X*2.2,e.z+Z*2.2)&&!S.pev(e.x+X*1.1,e.z+Z*1.1)){e.wx+=X*w*.35;e.wz+=Z*w*.35;break}}}}
  else if(k=='drobek'){const q=f%.95;m=d>2.6?q<.7?1.2:.35:1}
- else if(k=='kostra'){/* přešlapování šermíře: krok vpřed, krok zpět, chvilku počká */if(d<6.2){const q=sin(f*5.2);m=.62+.62*max(0,q);const r=sin(f*2.1)*1.3;e.wx+=sin(a)*r;e.wz+=cos(a)*r}}
+ else if(k=='kostra'){/* šermíř se blíží po krocích */if(d<6.2)m=.7+.55*max(0,sin(f*5.2))}
  else if(k=='pavouk'){m=f%.52<.34?1.4:.15}
  else if(k=='mnich'){/* šourá se, občas se najednou rozběhne */const q=f%4.6;m=q>3.7?2.1:.72;e.beh_=q>3.7?1:0}
  else if(k=='zvonik')m=.8+.4*abs(sin(f*2.6));
  else if(k=='doktor')m=.75+.5*max(0,sin(f*6.3));
  e.wx*=m;e.wz*=m;
- if(PRES.has(k)&&(e.prT=(e.prT??R()*.3)-dt)<=0){e.prT=.25;if(d>2.6&&!e.su&&e.vi)preskoc(e,a,d)}}
+ if(PRES.has(k)&&(e.prT=(e.prT??R()*.3)-dt)<=0){e.prT=.25;if(d>2.6&&!e.su&&e.vi&&G.t>(G.prC??0)&&preskoc(e,a,d))G.prC=G.t+.12}}
 // kdo přišel o skok uprostřed letu (omráčení, mráz), spadne na zem
 function pad(e,dt){if(e.y>0&&(SKOK[e.k]||e.pr||e.k=='zvonik'&&e.st!='nap')&&!['utok','pres','drz','let'].includes(e.st)){e.y=max(0,e.y-9*dt);if(!e.y)e.pr=0}}
-return{styl,let_,pad,prach}}
+return{styl,let_,pad,prach,preskoc}}

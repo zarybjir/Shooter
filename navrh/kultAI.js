@@ -2,7 +2,7 @@
 import{sin,cos,atan2,hypot,abs,PI,min,max,R,cl,uh,los}from'./pomoc.js';import{ruch}from'./zvuk.js';
 export const KULTISTI=new Set(['novic','vazac','svicnik']);
 export const KRYT_R=5.4; // dosah svícníkova krytu
-export function kultAI(C,F){const{nepr,toc,jdi,vol,nap,odd,lah,okraj,faze,cara,mist,volno}=F;
+export function kultAI(C,F){const{nepr,toc,jdi,post,cekej,vol,nap,odd,lah,okraj,faze,cara,mist,volno}=F;
 // smyčka: hrdinu táhne k vazači, přetrhne ji úskok, rána lopatou nebo konec vazače
 const pretrhni=e=>{e.vaz=0;ruch('nit');const h=C.G.h;C.jiskry(h.x,1.1,h.z,9,'#d8c08a',9);C.ui.vzal('Rope cut');odd(e,1)};
 // napnuté provázky opata: tětivy přes sál, vždycky zůstane průchod kolem hrdiny
@@ -11,20 +11,20 @@ return{
 // Novic: srpem seká, jednou poklekne k modlitbě. Kdo ho nedorazí, vrátí se mu všechno zdraví.
 novic(e,dt,d,a,c){if(!e.modlil&&e.hp<e.max*.45&&e.st!='utok'&&!e.jam){e.modlil=1;e.st='modl';e.t=e.mt=2.7;ruch('zvonecek2')}
  if(e.st=='modl'){e.a+=0;if(e.t<=0){e.hp=e.max;ruch('leci');C.fx({k:'kruh',x:e.x,z:e.z,r0:.4,r1:2.4,t:.35,m:.35,c:'#ffe2b0'});vol(e,.5)}return}
- if(e.st=='jde'){toc(e,c.vi?a:c.sm,dt);okraj(e,d>2?c.sm:a+PI/2*e.sm);if(e.t<0&&c.zb&&c.vi&&d<3.1)nap(e,.46,3.4,e.n%2==0,'srp');return}
+ if(e.st=='jde'){toc(e,c.vi?a:c.sm,dt);if(d>2.3)jdi(e,c.sm);else cekej(e,a,d,2.1);if(e.t<0&&c.zb&&c.vi&&d<3.1)nap(e,.46,3.4,e.n%2==0,'srp');return}
  if(e.st=='nap'){toc(e,a,dt,e.t>.13?12:0);if(e.t<=0){e.st='utok';e.t=.16;ruch('sek')}return}
  e.wx=sin(e.a)*14;e.wz=cos(e.a)*14;if(!e.zas&&d<1.75){e.zas=1;if(C.uder(e)=='par')return}if(e.t<=0)odd(e,.8)},
 // Vazač: hodí smyčku, koho chytí, toho táhne k háku
 vazac(e,dt,d,a,c){const G=C.G,h=G.h;
  if(e.st=='tah'){toc(e,a,dt,10);e.vaz=1;G.tahT=G.t;if(h.sk>0||h.sek<.1){pretrhni(e);return}const k=min(1,(d-1.5)*.8);if(k>0){h.vx-=sin(a)*96*k*dt;h.vz-=cos(a)*96*k*dt}if(d<2.6){e.vaz=0;nap(e,.42,3.2,true,'hak');return}if(e.t<=0){e.vaz=0;vol(e,1.4)}return}
- if(e.st=='jde'){e.vaz=0;toc(e,c.vi?a:c.sm,dt);okraj(e,!c.vi?c.sm:d<5?a+PI:d>9?c.sm:a+PI/2*e.sm);if(e.t<0&&c.da&&c.vi&&d<10.5){if(d<2.7)nap(e,.42,3.2,true,'hak');else nap(e,.62,11,false,'lano')}return}
+ if(e.st=='jde'){e.vaz=0;toc(e,c.vi?a:c.sm,dt);post(e,d,a,c,4.6,9);if(e.t<0&&c.da&&c.vi&&d<10.5){if(d<2.7)nap(e,.42,3.2,true,'hak');else nap(e,.62,11,false,'lano')}return}
  if(e.st=='nap'){if(e.ut=='hak'){toc(e,a,dt,e.t>.13?12:0);if(e.t<=0){e.st='utok';e.t=.16;ruch('sek')}return}
   toc(e,atan2(h.x+h.vx*.12-e.x,h.z+h.vz*.12-e.z),dt,e.t>.24?9:0);if(e.t>0)return;ruch('retez');const dx=h.x-e.x,dz=h.z-e.z,p=dx*sin(e.a)+dz*cos(e.a),q=abs(dx*cos(e.a)-dz*sin(e.a));
   if(p>0&&p<11.4&&q<.8&&h.sk<=0&&C.rana(e.x,e.z,2)){e.st='tah';e.t=2.6;e.vaz=1;C.ui.vzal('Caught. Dodge or strike')}else{e.hz_=C.G.t;odd(e,1.1)}return}
  e.wx=sin(e.a)*12;e.wz=cos(e.a)*12;if(!e.zas&&d<1.85){e.zas=1;if(C.uder(e)=='par')return}if(e.t<=0)odd(e,.8)},
 // Svícník: kryje ostatní kultisty v kruhu, sám krytý není; shazuje svíčky z paroží
 svicnik(e,dt,d,a,c){const G=C.G,h=G.h;if(e.st!='omr')for(const f of G.foes)if(f!=e&&KULTISTI.has(f.k)&&f.k!='svicnik'&&!f.dead&&hypot(f.x-e.x,f.z-e.z)<KRYT_R)f.kryt=G.t+.12;
- if(e.st=='jde'){toc(e,c.vi?a:c.sm,dt,6);let cx=0,cz=0,n=0;for(const f of G.foes)if(KULTISTI.has(f.k)&&f!=e&&!(f.sn>0)){cx+=f.x;cz+=f.z;n++}const k=n&&d>4.5?atan2(cx/n-e.x,cz/n-e.z):null;okraj(e,!c.vi?c.sm:d<5.5?a+PI:k!=null?k:a+PI/2*e.sm);
+ if(e.st=='jde'){toc(e,c.vi?a:c.sm,dt,6);let cx=0,cz=0,n=0;for(const f of G.foes)if(KULTISTI.has(f.k)&&f!=e&&!(f.sn>0)){cx+=f.x;cz+=f.z;n++}const k=n&&d>4.5?atan2(cx/n-e.x,cz/n-e.z):null;/* ke svým dojde, pak stojí a hlídá kruh */const kl=n?hypot(cx/n-e.x,cz/n-e.z):0;if(c.vol&&k!=null&&kl>KRYT_R*.6&&d<12)jdi(e,k);else post(e,d,a,c,5,10);
   if(e.t<0&&c.da&&c.vi&&d<14)nap(e,.78,0,false,'svice');return}
  if(e.st=='nap'){toc(e,a,dt,5);if(e.t<=0){for(let i=0;i<4;i++)lah('uhli',h.x+h.vx*.14*i+(i?R()*3.4-1.7:0),h.z+h.vz*.14*i+(i?R()*3.4-1.7:0),.62+i*.16,{x0:e.x,z0:e.z,r:1.25});ruch('vyst',e);vol(e,3)}return}
  if(e.t<=0)vol(e,.6)},

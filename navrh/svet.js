@@ -82,13 +82,14 @@ export class Svet{
  pevT(x,z){const q=this.t[this.i(Math.floor(x/TS),Math.floor(z/TS))];return q!=1}
  plna(x,y,j){if(x<0||y<0||x>=MW||y>=MH)return true;const q=this.t[y*MW+x];return q==0||q==5||q==6||q==7||q==9||!!j&&q==8}
  // kruh proti zdem a překážkám: vrací 1 u zdi, překážku, nebo 0
- srazka(o,q,bezOb,jam){const n=this.vytlac(o,q,bezOb,jam);if(jam)return n;
+ srazka(o,q,bezOb,jam){const n=this.vytlac(o,q,bezOb,jam);/* předmět u zdi nesmí tělo zatlačit do ní */if(o.k&&n&&n!==1)this.vytlac(o,q,1,jam);if(jam&&(!o.k||!this.plna(Math.floor(o.x/TS),Math.floor(o.z/TS)))){if(o.k){o.dbx=o.x;o.dbz=o.z}return n}
   // Kdo skončil uvnitř zdi (úskok do kouta, náraz od předmětu), vrátí se, kde naposledy stál volně, jinak na nejbližší volnou dlaždici. Bez toho tam uvízne nebo zdí projde.
   const X=Math.floor(o.x/TS),Y=Math.floor(o.z/TS);if(!this.plna(X,Y)){o.dbx=o.x;o.dbz=o.z;return n}
   if(o.dbx!=null&&Math.hypot(o.x-o.dbx,o.z-o.dbz)<4&&!this.plna(Math.floor(o.dbx/TS),Math.floor(o.dbz/TS))){o.x=o.dbx;o.z=o.dbz;return n||1}
   for(let r=1;r<9;r++){let w=null,d0=1e9;for(let b=-r;b<=r;b++)for(let a=-r;a<=r;a++)if(Math.max(Math.abs(a),Math.abs(b))==r&&!this.plna(X+a,Y+b)&&this.dl(X+a,Y+b)!=8){const d=Math.hypot(a,b);if(d<d0){d0=d;w=[X+a,Y+b]}}if(w){o.x=w[0]*TS+1;o.z=w[1]*TS+1;return 1}}return n}
  vytlac(o,q,bezOb,jam){let n=0;const x0=Math.floor((o.x-q)/TS),x1=Math.floor((o.x+q)/TS),y0=Math.floor((o.z-q)/TS),y1=Math.floor((o.z+q)/TS);for(let f=0;f<2;f++)for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(!this.plna(x,y,jam))continue;const a=x*TS,b=y*TS,ix=o.x>a&&o.x<a+TS,iz=o.z>b&&o.z<b+TS;if(f==0&&!ix&&!iz)continue;if(ix&&iz){const v=[[o.x-a,-1,0],[a+TS-o.x,1,0],[o.z-b,0,-1],[b+TS-o.z,0,1]].filter(c=>!this.plna(x+c[1],y+c[2],jam)).sort((c,d)=>c[0]-d[0])[0]||[0,0,0];if(v[1])o.x=v[1]<0?a-q:a+TS+q;if(v[2])o.z=v[2]<0?b-q:b+TS+q;n=1;continue}const nx=Math.max(a,Math.min(a+TS,o.x)),nz=Math.max(b,Math.min(b+TS,o.z)),dx=o.x-nx,dz=o.z-nz,d=Math.hypot(dx,dz);if(d<q&&d>1e-5){o.x=nx+dx/d*q;o.z=nz+dz/d*q;n=1}}
-  if(!bezOb)for(const p of this.blizko(o.x,o.z)){if(p.plo)continue;const dx=o.x-p.x,dz=o.z-p.z,l=p.r+q;if(dx>l||dx<-l||dz>l||dz<-l)continue;const d=Math.hypot(dx,dz);if(d<l&&d>.001){o.x=p.x+dx/d*l;o.z=p.z+dz/d*l;n=p}}return n}
+  // bezOb 1 = předměty neplatí, 2 = letící: přes nízké přeletí, do velkých naráží
+  if(!bezOb||bezOb===2)for(const p of this.blizko(o.x,o.z)){if(p.plo||bezOb===2&&p.r<.7&&p.hp<1e6)continue;const dx=o.x-p.x,dz=o.z-p.z,l=p.r+q;if(dx>l||dx<-l||dz>l||dz<-l)continue;const d=Math.hypot(dx,dz);if(d<l&&d>.001){o.x=p.x+dx/d*l;o.z=p.z+dz/d*l;n=p}}return n}
  vidi(ax,az,bx,bz){const l=Math.hypot(bx-ax,bz-az),n=Math.ceil(l/.55);for(let i=1;i<n;i++)if(this.pev(ax+(bx-ax)*i/n,az+(bz-az)*i/n))return false;return true}
  // vede přímá cesta mimo propast?
  suse(ax,az,bx,bz){const l=Math.hypot(bx-ax,bz-az),n=Math.ceil(l/.7);for(let i=1;i<n;i++){const q=this.dl((ax+(bx-ax)*i/n)/TS|0,(az+(bz-az)*i/n)/TS|0);if(q==8||q==9)return false};return true}
