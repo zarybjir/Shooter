@@ -4,10 +4,10 @@ const PLAVE=new Set(['plavec','rybar','potap','netopyr','lebka','duch','vdova','
 export const PRILIV={cyklus:27,varuje:2.6,drzi:8.5};
 export function zivly(C){const sc=C.sc;
 // hladina: jedna plocha pod kamerou, tvar podle dlaždic; stoupá z louží až po kolena
-const hl=new T.Mesh(new T.PlaneGeometry(120,120).rotateX(-PI/2),new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uCas:U.uCas,uDet:U.uDet,uMapa:mZeme.uniforms.uMapa,uMS:mZeme.uniforms.uMS,uSv:U.uSv,uSvR:U.uSvR,uV:{value:0},uMl:U.uMl},vertexShader:'varying vec3 w;void main(){vec4 q=modelMatrix*vec4(position,1.);w=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}',
-fragmentShader:`uniform float uCas,uV;uniform sampler2D uDet,uMapa,uSv;uniform vec2 uMS;uniform vec4 uSvR,uMl;varying vec3 w;
+const hl=new T.Mesh(new T.PlaneGeometry(120,120).rotateX(-PI/2),new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uCas:U.uCas,uDet:U.uDet,uMapa:mZeme.uniforms.uMapa,uMS:mZeme.uniforms.uMS,uSv:U.uSv,uSvR:U.uSvR,uV:{value:0},uObd:{value:new T.Vector4(-999,-999,999,999)},uMl:U.uMl},vertexShader:'varying vec3 w;void main(){vec4 q=modelMatrix*vec4(position,1.);w=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}',
+fragmentShader:`uniform float uCas,uV;uniform sampler2D uDet,uMapa,uSv;uniform vec2 uMS;uniform vec4 uSvR,uMl,uObd;varying vec3 w;
  float dl(vec2 t){if(t.x<0.||t.y<0.||t.x>=uMS.x||t.y>=uMS.y)return 0.;vec4 m=texture2D(uMapa,(t+.5)/uMS);float k=floor(m.r*255.+.5);return m.g<.01||k<.5||k>5.5?0.:1.;}
- void main(){vec2 p=w.xz;if(dl(floor(p/2.))<.5)discard;
+ void main(){vec2 p=w.xz;if(p.x<uObd.x||p.y<uObd.y||p.x>uObd.z||p.y>uObd.w||dl(floor(p/2.))<.5)discard;
   float a=texture2D(uDet,p*.055+vec2(uCas*.011,uCas*.007),3.4).r,b=texture2D(uDet,p*.055+.4-vec2(uCas*.009,-uCas*.012),3.4).r,c=texture2D(uDet,p*.13+vec2(-uCas*.02,uCas*.013),3.2).r,d=texture2D(uDet,p*.13+.7+vec2(uCas*.017,-uCas*.021),3.2).r;
   float k=pow(max(0.,1.-abs(a-b)*7.),3.)*.32+pow(max(0.,1.-abs(c-d)*7.),3.)*.3;
   float dno=texture2D(uDet,p*.021+.2).r*.65+texture2D(uDet,p*.06+.6).r*.35,m=smoothstep(.66-uV*1.1,.74-uV*1.1,dno);float okr=m*(1.-smoothstep(.74-uV*1.1,.80-uV*1.1,dno));
@@ -28,12 +28,14 @@ function krok(dw){const G=C.G,S=C.S,P=S.P,h=G.h,boj=G.boj&&!G.boj.kon;
  if(P==3){const T0=PRILIV,p=G.pril||(G.pril={t:T0.cyklus*.45,v:0});if(boj||p.v>.02){p.t+=dw;const f=p.t%T0.cyklus,z=T0.cyklus-T0.drzi;if(f>z-T0.varuje&&!p.va){p.va=1;ruch('voda');C.ui.vzal('The water is rising')}if(f<z-T0.varuje)p.va=0;const c=boj&&f>z?1:f>z-T0.varuje&&boj?.22:0;p.v+=(c-p.v)*min(1,dw*(c>p.v?1.1:.8))}G.voda=p.v;
   if(p.v>.6){h.oh=0;for(const o of G.zle)o.t-=dw*4;for(const o of G.ohne)o.t-=dw*3;for(const e of G.foes)if(e.oh>0)e.oh=max(0,e.oh-dw*6);if(R()<dw*8)C.ef.bublina?.(h.x+(R()-.5)*16,h.z+(R()-.5)*11)}
   for(const e of G.foes)e.brod=p.v>.6&&!PLAVE.has(e.k)&&!e.boss?.68:1;h.brod=p.v>.6?.84:1}
- else{G.voda=0;h.brod=1;if(P!=4)for(const e of G.foes)e.brod=1}
+ else{G.voda=0;h.brod=G.m?.utop?.84:1;if(P!=4)for(const e of G.foes)e.brod=1}
  if(G.sul?.length||P==4){const l=G.sul||[];for(const s of l)s.t-=dw;if(l.length)G.sul=l.filter(s=>s.t>0);for(const e of G.foes){e.brod=1;if(e.dead||e.sn>0||LETI.has(e.k)||e.boss)continue;const s=l.find(s=>hypot(e.x-s.x,e.z-s.z)<s.r);if(s){e.brod=.42;if(!(e.sulT>G.t)){e.sulT=G.t+.5;C.zran(e,.9*sila(),0,0,{past:1,tik:1})}}}}
  if(P==5){if(boj&&G.mb?.typ!='boss'||boj&&G.rez!='kobka'&&!G.boss){G.odT=(G.odT??9)-dw;if(G.odT<=0){G.odT=max(9,17-G.vi*.25)+R()*4;odpich()}}}
  if(G.tav_?.length){for(const v of G.tav_){v.t-=dw;if(!v.te&&v.p.ho){v.te=1;ruch('plamen');v.t=3.4}if(v.te&&boj){for(const e of G.foes)if(!e.dead&&!(e.sn>0)&&!['topic','odlitek','lebka','netopyr'].includes(e.k)&&vRyze(v,e,v.sw||.8)){e.oh=min(8,(e.oh||0)+dw*14);e.ohS=max(e.ohS||1,sila());e.oht=1.4}if(!v.hr&&vRyze(v,h,.72)&&h.sk<=0)C.rana(h.x-h.vx,h.z-h.vz,3)}}G.tav_=G.tav_.filter(v=>v.t>0&&(boj||v.te))}}
 const vRyze=(v,e,w)=>{const dx=e.x-v.x,dz=e.z-v.z,u=dx*sin(v.a)+dz*cos(v.a);return u>0&&u<v.l&&Math.abs(dx*cos(v.a)-dz*sin(v.a))<w};
-function kresli(cx,cz,sv,X,zare,na){const G=C.G,S=C.S,t=C.cas0,v=S.P==3?.14+.86*(G.voda||0):0;hl.visible=S.P==3;if(hl.visible){hl.position.set(cx,.035+.62*(G.voda||0),cz);hl.material.uniforms.uV.value=v}
+function kresli(cx,cz,sv,X,zare,na){const G=C.G,S=C.S,t=C.cas0,ut=G.m?.utop?G.m:null,vo=ut?.72:max(G.voda||0,G.hlad||0),v=S.P==3||ut||G.hlad>0?.14+.86*vo:0;
+ // hladina je v zatopené vsi, v síni, kterou vzala voda (jen v ní), a všude, kde ji zvedne G.hlad
+ hl.visible=v>0;if(hl.visible){hl.position.set(cx,.035+.62*vo,cz);const u=hl.material.uniforms;u.uV.value=v;if(ut&&S.P!=3)u.uObd.value.set(ut.x0*2,ut.y0*2,ut.x1*2+2,ut.y1*2+2);else u.uObd.value.set(-999,-999,999,999)}
  for(const s of G.sul||[])if(na(s.x,s.z,3)){const q=min(1,s.t);X.disk.dej(s.x,.03,s.z,s.r,1,s.r,0,0,0,'#ffd8d0',.16*q);X.kruh.dej(s.x,.04,s.z,s.r,1,s.r,0,0,0,'#fff0ea',.5*q)}
  for(const r of G.tav_||[]){if(!r.te)continue;const q=min(1,r.t*1.2),n=min(1,((r.hr?6.5:3.4)-r.t)*3);br.dej(r.x+sin(r.a)*r.l/2,.05,r.z+cos(r.a)*r.l/2,(v_=>v_?v_*2.1:1.7)(r.sw)*(.4+.6*n),1,r.l,0,r.a,0,'#ffffff',q);for(let u=1;u<r.l;u+=2.6){const x=r.x+sin(r.a)*u,z=r.z+cos(r.a)*u;if(na(x,z,2)&&!S.pev(x,z)){sv.dej(x,z,4.6,'#ff7a20',1.15*q);if(R()<.02)C.ef.kour(x,.3,z,1,.5,'#5a4a44',1)}}}br.konec()}
 return{krok,kresli,krystal}}
