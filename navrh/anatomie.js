@@ -54,18 +54,19 @@ export const sev=(k,c,p,n=5,v=.012)=>{k.h(c,p,.003,.003,0,0,p.length*2,3);for(le
 export const vousy=(k,C,n,f,r=.012,kon=.002)=>{k.mat('srst');for(let i=0;i<n;i++)k.h(C[i%C.length],f(i,i/n),r,kon,0,0,4,3)};
 // ---------- zapečené stíny a opotřebení ----------
 const MK={kost:1,kov:2,latka:3,drevo:4,kuze:5,srst:10},sumn=(x,y,z)=>.5*sin(x*21+y*13+1.3*sin(z*17))+.3*sin(y*37-z*29+2*sin(x*19))+.2*sin(z*61+x*53+y*47);
+const DAL=[1.7,3,4.8],VAH=[1,.75,.5];
 // g hotový tvar, o.blato výška nad spodkem dílu, kam sahá bláto, o.sila stínu
 export function zapec(G,o={}){const p=G.attributes.position.array,nr=G.attributes.normal.array,cl=G.attributes.color.array,ae=G.attributes.ae.array,I=G.index.array,n=p.length/3;if(!n)return G;
  G.computeBoundingBox();const b=G.boundingBox,mi=[b.min.x,b.min.y,b.min.z],D=[b.max.x-mi[0],b.max.y-mi[1],b.max.z-mi[2]],h=min(.05,max(.014,max(...D)/30)),N=D.map(d=>min(96,Math.ceil(d/h)+3)),V=new Float32Array(N[0]*N[1]*N[2]),ix=(x,y,z)=>{const a=floor((x-mi[0])/h+1.5),c=floor((y-mi[1])/h+1.5),d=floor((z-mi[2])/h+1.5);return a<0||c<0||d<0||a>=N[0]||c>=N[1]||d>=N[2]?-1:(d*N[1]+c)*N[0]+a};
  // zaplnění mřížky plochou trojúhelníků
- for(let t=0;t<I.length;t+=3){const a=I[t]*3,c=I[t+1]*3,d=I[t+2]*3,ux=p[c]-p[a],uy=p[c+1]-p[a+1],uz=p[c+2]-p[a+2],vx=p[d]-p[a],vy=p[d+1]-p[a+1],vz=p[d+2]-p[a+2],S=.5*hypot(uy*vz-uz*vy,uz*vx-ux*vz,ux*vy-uy*vx),m=min(9,Math.ceil(sqrt(S)/h*1.2)),q=S/(m*(m+1)/2)/(h*h);for(let i=0;i<m;i++)for(let j=0;j<m-i;j++){const u=(i+.33)/m,v=(j+.33)/m,k=ix(p[a]+ux*u+vx*v,p[a+1]+uy*u+vy*v,p[a+2]+uz*u+vz*v);if(k>=0)V[k]+=q}}
+ for(let t=0;t<I.length;t+=3){const a=I[t]*3,c=I[t+1]*3,d=I[t+2]*3,ux=p[c]-p[a],uy=p[c+1]-p[a+1],uz=p[c+2]-p[a+2],vx=p[d]-p[a],vy=p[d+1]-p[a+1],vz=p[d+2]-p[a+2],X=uy*vz-uz*vy,Y=uz*vx-ux*vz,Z=ux*vy-uy*vx,S=.5*sqrt(X*X+Y*Y+Z*Z),m=min(9,Math.ceil(sqrt(S)/h*1.2)),q=S/(m*(m+1)/2)/(h*h);for(let i=0;i<m;i++)for(let j=0;j<m-i;j++){const u=(i+.33)/m,v=(j+.33)/m,k=ix(p[a]+ux*u+vx*v,p[a+1]+uy*u+vy*v,p[a+2]+uz*u+vz*v);if(k>=0)V[k]+=q}}
  for(let i=0;i<V.length;i++)V[i]=min(1,V[i]*.8);
  // zakřivení: kam leží sousedé proti normále
- const K=new Float32Array(n),W=new Float32Array(n);for(let t=0;t<I.length;t+=3)for(let j=0;j<3;j++){const a=I[t+j],c=I[t+(j+1)%3],x=p[c*3]-p[a*3],y=p[c*3+1]-p[a*3+1],z=p[c*3+2]-p[a*3+2],l=hypot(x,y,z)||1;K[a]+=(x*nr[a*4]+y*nr[a*4+1]+z*nr[a*4+2])/127/l;W[a]++;K[c]-=(x*nr[c*4]+y*nr[c*4+1]+z*nr[c*4+2])/127/l;W[c]++}
+ const K=new Float32Array(n),W=new Float32Array(n);for(let t=0;t<I.length;t+=3)for(let j=0;j<3;j++){const a=I[t+j],c=I[t+(j+1)%3],x=p[c*3]-p[a*3],y=p[c*3+1]-p[a*3+1],z=p[c*3+2]-p[a*3+2],l=sqrt(x*x+y*y+z*z)||1;K[a]+=(x*nr[a*4]+y*nr[a*4+1]+z*nr[a*4+2])/127/l;W[a]++;K[c]-=(x*nr[c*4]+y*nr[c*4+1]+z*nr[c*4+2])/127/l;W[c]++}
  const si=o.sila??1,bl=o.blato||0,dno=mi[1];
  for(let i=0;i<n;i++){const m=ae[i*4+2]>>4,zr=ae[i*4+1];if(zr>90)continue;const x=p[i*3],y=p[i*3+1],z=p[i*3+2],nx=nr[i*4]/127,ny=nr[i*4+1]/127,nz=nr[i*4+2]/127;let a=0;
-  const tx=abs(ny)<.8?nz:0,ty=abs(ny)<.8?0:-nz,tz=abs(ny)<.8?-nx:ny,tl=hypot(tx,ty,tz)||1,sx=(ny*tz-nz*ty)/tl,sy=(nz*tx-nx*tz)/tl,sz=(nx*ty-ny*tx)/tl;
-  for(let s=0;s<5;s++){const e=s?.75:0,ca=s==1?1:s==2?-1:0,cb=s==3?1:s==4?-1:0,dx=nx+e*(ca*tx/tl+cb*sx),dy=ny+e*(ca*ty/tl+cb*sy),dz=nz+e*(ca*tz/tl+cb*sz),l=1/(hypot(dx,dy,dz)||1);let o2=0;for(let r=0;r<3;r++){const d=h*[1.7,3,4.8][r]*l,k=ix(x+dx*d,y+dy*d,z+dz*d);if(k>=0)o2=max(o2,V[k]*[1,.75,.5][r])}a+=o2*(s?.19:.24)}
+  const tx=abs(ny)<.8?nz:0,ty=abs(ny)<.8?0:-nz,tz=abs(ny)<.8?-nx:ny,tl=sqrt(tx*tx+ty*ty+tz*tz)||1,sx=(ny*tz-nz*ty)/tl,sy=(nz*tx-nx*tz)/tl,sz=(nx*ty-ny*tx)/tl;
+  for(let s=0;s<5;s++){const e=s?.75:0,ca=s==1?1:s==2?-1:0,cb=s==3?1:s==4?-1:0,dx=nx+e*(ca*tx/tl+cb*sx),dy=ny+e*(ca*ty/tl+cb*sy),dz=nz+e*(ca*tz/tl+cb*sz),l=1/(sqrt(dx*dx+dy*dy+dz*dz)||1);let o2=0;for(let r=0;r<3;r++){const d=h*DAL[r]*l,k=ix(x+dx*d,y+dy*d,z+dz*d);if(k>=0){const q=V[k]*VAH[r];if(q>o2)o2=q}}a+=o2*(s?.19:.24)}
   const kr=W[i]?K[i]/W[i]:0,ry=min(1,max(0,kr*2.6)),hr=min(1,max(0,-kr*2.2-.12)),su=sumn(x*o.m||x,y,z);
   let st=1-si*(.62*min(1,a)+.36*ry),R=cl[i*4]/255,Gg=cl[i*4+1]/255,B=cl[i*4+2]/255;
   // špína v koutech je teplejší a tmavší, hrany kovu, kosti a dřeva se odřou

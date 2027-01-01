@@ -45,7 +45,9 @@ const ST=hrub?[[KV0,4,0,0,1,0,1,1,1],[min(KV0,1.2),4,0,0,2,0,1,.75,.72],[min(KV0
 const stupen=n=>{kval=n=max(0,min(ST.length-1,n));const q=ST[n],zm=kv!=q[0]||post.vz!=q[1]||post.ao!=!!q[2];kv=q[0];post.vz=q[1];post.ao=!!q[2];post.u.uOs.value=q[3]?OS0:q[1]?0:-1;stN=q[4];U.uLev.value=q[5];post.bezZare=!q[6];document.body.classList.toggle('lev',!!q[5]);ef.urci(q[7]);if(hr!=q[5])hrube(sc,hr=q[5]);if(zm)rozmer()};let hr=0,stN=1;C.kvalN=ST.length;C.kval=stupen;
 C.kvalita=k=>{if(k==kvn)return;kvn=k;cap=0;zmeren=null;stupen(k=='n'?4:0)};
 // programy pro celou hru se přeloží předem na pozadí, jinak by se hra zadrhla při prvním výstřelu nebo novém nepříteli
-C.predem=()=>{const a=r.getRenderTarget();r.setRenderTarget(post.rt);try{r.compile(sc,cam)}catch{}r.setRenderTarget(a)};
+const preloz=()=>{const a=r.getRenderTarget();r.setRenderTarget(post.rt);try{r.compile(sc,cam)}catch{}r.setRenderTarget(a)};
+// hned potom se po kouscích do 5 ms postaví dvůr, aby vstup na něj nezdržel
+C.predem=()=>{preloz();const d=()=>{if(C.dv.predem(5))preloz();else setTimeout(d,12)};setTimeout(d,300)};
 // Kvalita podle skutečné rychlosti. Měří se medián mezer mezi snímky v krátkých oknech, takže jedno zadrhnutí nic nezmění. Z něj se spočítá, který stupeň vyjde pod 18 ms, a skočí se rovnou na něj.
 // Zpátky se jde po jednom, až po delším klidu a mimo souboj; když se návrat nepovede, čeká se dvakrát déle.
 let klidC=0,klidM=12,zved=-99,ok=[],okT=0,vyn=1,cap=0,zmeren=null;

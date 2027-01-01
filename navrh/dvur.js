@@ -22,7 +22,8 @@ const POR=['brez','bvdo','kat','potap','novo','mernik','loutk','marg','sbor','op
 export const kameny=()=>POR.map((k,i)=>({k,x:(i<6?-.7+i*1.22:-.1+(i-6)*1.22),z:i<6?-10.3:-8.7,ma:!!ul.vid.n[k=='novo'?'zenich':k]}));
 export function dvur(o){const{C,sc,cam,post,sv,X,F,ef,zare,r,stn,hrub,oc,klid}=o;let q=null,zap=0,sn_=-1,den=0,t=0,kx=0,kz=0,zab=null,zabT=0,cuk=5,cukT=9,vel=0,uhel=0,blik=0;const hl_=v=>v;
 const oko=new T.Vector3,cil=new T.Vector3,A1=new T.Vector3,A2=new T.Vector3,M=new T.Vector3(),uK=new T.Vector3,V=new T.Vector3,put0=(D0)=>(d,m)=>D0[d]&&D0[d].m4(m,0,0,0,0,0);
-function priprav(){q={o:{},l:{},st:{}};const hu=hrub?.5:.85,S=postavStavby(hu),L=postavLidi(hrub?.5:.75),poc={papir:3,kvet:80,trava:hrub?260:700,listi:hrub?20:46,lampa:4,plot:46,sloupek:12,terc:3,kamen0:4,kamen1:4,kamen2:4,sviZ:20,sviN:20};
+// stavba dvora po kouscích: běží na pozadí titulní obrazovky (predem), a když hráč vejde dřív, dokončí se najednou
+function*stavba(){const Q={o:{},l:{},st:{}},hu=hrub?.5:.85,S=yield*postavStavby(hu),L=yield*postavLidi(hrub?.5:.75);yield;q=Q;const poc={papir:3,kvet:80,trava:hrub?260:700,listi:hrub?20:46,lampa:4,plot:46,sloupek:12,terc:3,kamen0:4,kamen1:4,kamen2:4,sviZ:20,sviN:20};
  for(const n in S)q.o[n]=new Dil(sc,S[n],poc[n]||1,{stavba:0,bezStinu:/trava|listi|sviN|kvet/.test(n)?1:0});for(const p in L){q.l[p]={};for(const d in L[p])q.l[p][d]=new Dil(sc,L[p][d],/ram|pre|ruk|ruka|nad|paze|vicka|bota/.test(d)?2:1,{post:1})}
  q.uM={value:new T.Vector3(-.92,.42,-1).normalize()};q.uDen={value:0};q.nebe=new T.Mesh(new T.SphereGeometry(110,40,24),new T.ShaderMaterial({uniforms:{uDet:U.uDet,uCas:U.uCas,uM:q.uM,uDen:q.uDen},side:T.BackSide,depthWrite:false,vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.);}',fragmentShader:NEBE}));q.nebe.renderOrder=1.5;q.nebe.frustumCulled=false;sc.add(q.nebe);
  q.uL={value:new T.Vector2(X0+4,Z0+5.3)};q.hlad=new T.Mesh(new T.PlaneGeometry(6.6,3.7).rotateX(-PI/2),new T.ShaderMaterial({uniforms:{uDet:U.uDet,uCas:U.uCas,uDen:q.uDen,uL:q.uL},vertexShader:'varying vec3 w;void main(){vec4 p=modelMatrix*vec4(position,1.);w=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',fragmentShader:HLAD}));q.hlad.position.set(X0+VODA[0],-.24,Z0+VODA[1]);sc.add(q.hlad);
@@ -30,7 +31,12 @@ function priprav(){q={o:{},l:{},st:{}};const hu=hrub?.5:.85,S=postavStavby(hu),L
  q.kv=Array.from({length:80},(_,i)=>{const K=kameny()[i%11],a=rn()*6.28,l=.35+rn()*.5;return[K.x+cos(a)*l,K.z+.35+abs(sin(a))*l*.8,.8+rn()*.5,rn()*6.28,i%11]});
  q.lid={};for(const k in MISTA_D){const m=MISTA_D[k];if(m.vec)continue;q.lid[k]={x:X0+m.x,z:Z0+m.z,a:m.a,f:m.x*1.7}}q.lid.prevoz.y=.2;q.vz=Array.from({length:hrub?26:60},()=>[R(),R(),R(),R()])}
 // zem se staví znovu, když napadne sníh
-function zemD(sn){if(sn_==sn)return;sn_=sn;if(q.zem){sc.remove(q.zem.m[0]);q.zem.m[0].geometry.dispose()}q.zem=new Dil(sc,zem(hrub,sn),1,{hlina:1})}
+function snihD(){return!ul.mat.konec2&&(ul.mat.konec0||ul.mat.konec1)?1:0}
+const najednou=g=>{let r;do r=g.next();while(!r.done);return r.value};
+let st_=null,zemP=null;const priprav=()=>{st_=st_||stavba();najednou(st_);st_=null};
+// volá se opakovaně, vrátí pravdu, když je hotovo; ms = kolik času smí zabrat
+function predem(ms){const t0=performance.now();if(!q){st_=st_||stavba()}else if(!st_&&!zemP){if(sn_>=0)return true;zemP={sn:snihD(),g:zem(hrub,snihD())}}while(performance.now()-t0<ms){if(st_){if(st_.next().done){st_=null;schovej();return false}}else{const r=zemP.g.next();if(r.done){const z=zemP;zemP=null;if(sn_<0)zemD(z.sn,r.value);schovej();return true}}}return false}
+function zemD(sn,g){if(sn_==sn)return;sn_=sn;if(q.zem){sc.remove(q.zem.m[0]);q.zem.m[0].geometry.dispose()}q.zem=new Dil(sc,g||najednou(zemP&&zemP.sn==sn?zemP.g:zem(hrub,sn)),1,{hlina:1});zemP=null}
 const akt=()=>C.dv.akt?.()||1;
 // ---------- vstup na dvůr a odchod ----------
 function zapni(G,zb){if(!q)priprav();zap=1;srovnej(true);const S=C.S,h=G.h,s3=!!ul.mat.konec2,sn=!s3&&(ul.mat.konec0||ul.mat.konec1)?1:0;zemD(sn);q.uDen.value=den=s3?1:0;
@@ -106,6 +112,6 @@ let zabP=null;
 function ladeni(u){u.uStin.value.set(den?'#1a2030':'#0c0a1c');u.uSvt.value.set(den?'#fff6ea':'#ffeeda');u.uSlow.value=u.uKrev.value=u.uNeg.value=0;u.uTma.value+=((q.z?.tma||0)*2-u.uTma.value)*.05;u.uB.value=.14;const m=U.uMl.value;den?m.set(.34,.33,.36,.75):m.set(.072,.058,.088,.62)}
 // promítne bod nad postavou na obrazovku (0–1), pro popisky
 function bod(k){const n=k[1]==':'?kameny().find(e=>e.k==k.slice(2)):MISTA_D[k];const y=k[1]==':'?1.35:{nell:2.05,smrt:1.75,kovar:2.65,svickarka:2.75,prevoz:2.95,nastenka:2.4}[k];V.set(X0+n.x,y,Z0+n.z).project(cam);return V.z>1?null:[V.x*.5+.5,.5-V.y*.5]}
-return{get q(){return q},zapni,vypni,vstup,krok,kresli,kamera,ladeni,blizko,bod,vRanu,stred:[X0,Z0],get zab(){return zab},vypni_:vypni,zaber(k){if(k)zabP=k;zab=k;if(k&&klid)zabT=1},
+return{predem,get q(){return q},zapni,vypni,vstup,krok,kresli,kamera,ladeni,blizko,bod,vRanu,stred:[X0,Z0],get zab(){return zab},vypni_:vypni,zaber(k){if(k)zabP=k;zab=k;if(k&&klid)zabT=1},
  // hrdina dojde na místo k rozhovoru
  postav(k){const h=C.G.h,p=MISTA_D[k];if(!p)return;h.x=X0+p.st[0];h.z=Z0+p.st[1];h.vx=h.vz=0;h.a=atan2(X0+p.x-h.x,Z0+p.z-h.z);C.yaw=h.a},get den(){return den},get skryt(){return zabT>.35||!!q?.z&&!q.z.h},smrtTed:()=>q?.sm}}
