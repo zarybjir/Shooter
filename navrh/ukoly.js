@@ -4,9 +4,9 @@ export const UKOL={vycisti:['Clear the room','ukol_boj'],preziti:['Survive','uko
 export function ukoly(C){
 // oblast.misto(od) vrací volné místo aspoň od jednotek od hrdiny, oblast.t = těžší nepřátelé podle tématu
 function zacni(typ,oblast,o={}){const G=C.G,U=G.ukol={typ,p:0,n:0,c:0,t:0,ob:oblast,...o};
- if(typ=='lov'){U.c=3+(G.vi>6);U.cile=[];for(let i=0;i<U.c;i++){const q=oblast.misto(6),k=los(Object.keys(oblast.t).filter(k=>!['varhanik','reznik'].includes(k)))||'kostra',e=C.nepr(k,q[0],q[1],1+i*.3);e.hp=e.max*=1.35;e.cil=1;U.cile.push(e)}}
+ if(typ=='lov'){U.c=4+(G.vi>6);U.cile=[];for(let i=0;i<U.c;i++){const q=oblast.misto(6),k=los(Object.keys(oblast.t).filter(k=>!['varhanik','reznik'].includes(k)))||'kostra',e=C.nepr(k,q[0],q[1],1+i*.3);e.hp=e.max*=2;e.cil=1;U.cile.push(e)}}
  else if(typ=='obrad'){const q=oblast.misto(3);U.x=q[0];U.z=q[1];U.r=3.1;U.d=o.d||15;U.kam=oblast.misto(6)}
- else if(typ=='exhum'){U.c=3;for(let i=0,g=0;i<U.c&&g<60;g++){const q=oblast.misto(4),S=C.S;if(S.ob.some(b=>hypot(b.x-q[0],b.z-q[1])<b.r+2.2)||G.jamy.some(b=>hypot(b.x-q[0],b.z-q[1])<3.4))continue;S.rek({id:0},q[0],q[1],'hrob',{ukol:1});i++}C.S.ob=[...C.S.ob];C.S.hrobM=C.S.ob.filter(o=>o.typ=='hrob');U.c=C.S.ob.filter(o=>o.typ=='hrob'&&o.ukol).length||1}
+ else if(typ=='exhum'){U.c=4+(G.vi>6);for(let i=0,g=0;i<U.c&&g<60;g++){const q=oblast.misto(4),S=C.S;if(S.ob.some(b=>hypot(b.x-q[0],b.z-q[1])<b.r+2.2)||G.jamy.some(b=>hypot(b.x-q[0],b.z-q[1])<3.4))continue;S.rek({id:0},q[0],q[1],'hrob',{ukol:1});i++}C.S.ob=[...C.S.ob];C.S.hrobM=C.S.ob.filter(o=>o.typ=='hrob');U.c=C.S.ob.filter(o=>o.typ=='hrob'&&o.ukol).length||1}
  else if(typ=='preziti')U.d=o.d||26;return U}
 function krok(dw){const G=C.G,h=G.h,U=G.ukol;if(!U)return false;U.t+=dw;
  if(U.typ=='preziti'){U.p=min(1,U.t/U.d);return U.p>=1}
