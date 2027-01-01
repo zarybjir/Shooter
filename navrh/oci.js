@@ -1,3 +1,4 @@
+import {povrch} from './kovani.js';
 import {kuze} from './tlama.js';
 import{usti}from'./vystrel.js';
 import{vyska}from'./podzemi.js';
@@ -51,7 +52,7 @@ const nebe=new T.Mesh(new T.SphereGeometry(110,40,24),new T.ShaderMaterial({unif
   c=mix(c,B*vec3(.6,.9,1.02),(1.-smoothstep(-.03,.15,y))*.94);gl_FragColor=vec4(c,1.);}`}));nebe.renderOrder=1.5;// až po zdech, ať se nepočítá pod nimi
 nebe.frustumCulled=false;nebe.visible=false;sc.add(nebe);
 // zbraň v ruce: vlastní materiál, který se kreslí vždy před scénou
-const bl=m=>new T.ShaderMaterial({uniforms:U,side:m.side,fragmentShader:m.fragmentShader,vertexShader:m.vertexShader.replace(/gl_Position=projectionMatrix\*viewMatrix\*w;/,'gl_Position=projectionMatrix*viewMatrix*w;gl_Position.z=gl_Position.z*.03-gl_Position.w*.97;')}),mt=bl(mPostava),V={},dil=(k,g)=>V[k]||(V[k]=new Dil(sc,g.clone(),3,{mat:k==="lebk"?kuze(mt,.14):mt,bezStinu:1}));
+const bl=m=>new T.ShaderMaterial({uniforms:U,side:m.side,fragmentShader:m.fragmentShader,vertexShader:m.vertexShader.replace(/gl_Position=projectionMatrix\*viewMatrix\*w;/,'gl_Position=projectionMatrix*viewMatrix*w;gl_Position.z=gl_Position.z*.03-gl_Position.w*.97;')}),mt=bl(mPostava),V={},dil=(k,g)=>V[k]||(V[k]=new Dil(sc,g.clone(),3,{mat:k==="lebk"?kuze(mt,.14):(k==="brok"||k==="svice")?povrch(mt,k):mt,bezStinu:1}));
 const M=new T.Matrix4,f=new T.Vector3,u=new T.Vector3,r=new T.Vector3,X=new T.Vector3,Y=new T.Vector3,e=new T.Vector3;let py=0,rce=null;const st={};
 // ruce se zbraní: stejné díly a stejná kostra jako hrdina shora, jen zavěšené na kameru
 let dolu=0;// na dvoře mimo střelnici drží zbraň dole
