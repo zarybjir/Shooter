@@ -45,7 +45,7 @@ class Blesk extends Davka{constructor(sc,n){super(sc,n,['iA','iB','iC'],7.5,VU.r
 // ---------- skladby ----------
 export function efekty(C,sc,r,hrub){
 const cs=new Castice(sc,r,hrub?2200:4800),ch=new Chveni(hrub?24:48),zem=new NaZemi(sc,hrub?60:120),bl=new Blesk(sc,60),st=new Stuha(sc,1300);
-const kv0=hrub?.55:1;let kv=kv0;const N=x=>{const v=x*kv;return v<1?(R()<v?1:0):ceil(v)},p=cs.dej.bind(cs);
+const kv0=hrub?.55:1;let kv=kv0,kvN=1;const N=x=>{const v=x*kv;return v<1?(R()<v?1:0):ceil(v)},p=cs.dej.bind(cs);
 // kresby na zemi, které samy dožijí
 let na=[];const kresba=(ty,x,z,r,m,c,a=1,zp=0)=>{if(C.sim)return;if(na.length>90)na.shift();na.push({ty,x,z,r,m,t:-zp,c,a,f:R()*40|0,ro:R()*6.283})};
 const F1=()=>C.fp;
@@ -107,5 +107,7 @@ function jinovatka(x,y,z,s,dt){if(C.sim||R()>dt*7*kv)return;const a=R()*6.283;p(
 let mt=0;function mlha(dt,cx,cz,w,h,c,sila=1){if(C.sim||(mt-=dt)>0)return;mt=(hrub?.5:.26)/sila;const x=cx+(R()-.5)*w,z=cz+(R()-.5)*h;if(C.S.pev(x,z))return;const v=(R()-.5)*.5;p(D.kour,x,.5+R()*.3,z,.25+v,.03,v,7+R()*4,1.5+R(),3+R()*1.4,c,.1+R()*.06,0,0,.5,0,0,(R()-.5)*.12)}
 let horko=[];
 function kresli(dt){for(const k of horko){k.t+=dt;if(k.t>=0&&k.t<k.m){const u=k.t/k.m;k.ty?ch.dej(1,k.x,k.y,k.z,k.r*(1-(1-u)**2.4)*1.35+.2,k.s*(1-u)):ch.dej(0,k.x,k.y+u*.9,k.z,k.r*(.7+u*.6),k.s*(1-u),k.x)}}horko=horko.filter(k=>k.t<k.m);for(const k of na)k.t+=dt;na=na.filter(k=>k.t<k.m);for(const k of na)if(k.t>=0&&(!C.na||C.na(k.x,k.z,k.r)))zem.dej(k.ty,k.x,k.z,k.r,k.t/k.m,k.c,k.a,k.f,k.ro)}
-return C.ef={cs,ch,zem,bl,st,p,N,kresba,vybuch,jiskry,kour,usti,popel,duse,vlnaPrach,hrom,runa,meteor,mlha,vypar,jinovatka,ohynek:oh,kresli,urci(n){kv=kv0*n},vymaz(){cs.vymaz();na=[];horko=[]},konec(){cs.konec();zem.konec();bl.konec();st.konec();ch.konec()},get kv(){return kv}}}
+// klidné efekty (výchozí): vlastní kruhy, runy, blesky a kouř jsou slabší, předzvěsti nepřátel (červená a zlatá) zůstávají v plné síle
+{const z=zem.dej.bind(zem),b=bl.dej.bind(bl);zem.dej=(ty,x,zz,r,p,c,a=1,f,ro)=>z(ty,x,zz,r,p,c,C.klidE&&c!='#ff3a2a'&&c!='#ffb222'?a*.55:a,f,ro);bl.dej=(ax,ay,az,bx,by,bz,w,c,a,s)=>b(ax,ay,az,bx,by,bz,C.klidE?w*.75:w,c,C.klidE?a*.72:a,s)}
+return C.ef={cs,ch,zem,bl,st,p,N,kresba,vybuch,jiskry,kour,usti,popel,duse,vlnaPrach,hrom,runa,meteor,mlha,vypar,jinovatka,ohynek:oh,kresli,urci(n){kvN=n;kv=kv0*n*(C.klidE?.62:1)},klidne(v){C.klidE=v?1:0;cs.u.uKl.value=v?.7:1;kv=kv0*kvN*(v?.62:1)},vymaz(){cs.vymaz();na=[];horko=[]},konec(){cs.konec();zem.konec();bl.konec();st.konec();ch.konec()},get kv(){return kv}}}
 export{D};

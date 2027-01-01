@@ -289,3 +289,14 @@ body:has(#e:not([hidden])) :is(#hud,#t){visibility:hidden}
 .rems small i{display:block;font-style:normal;color:var(--z);margin-top:2px}.rems button{padding:6px 14px}
 /* nízké okno: karty zbraní bez ukázky, zato s čitelným písmem */
 @media(min-height:481px) and (max-height:610px){#m .kr:has(.zbr_){zoom:1.2;gap:10px}#m .kr .zbr_:not(.vyl) .ukz{display:none}#m .kr:has(.zbr_)>.nah:not(.zbr_){font-size:15px}#m .zah{padding-top:10px}}
+/* ---------- čistá obrazovka (výchozí, nastaveni.js uka) ---------- */
+.cist #ds,.cist #wp button.vo{display:none}
+.cist #vn,.cist #uk,.cist #wn,.cist #r,.cist #tp,.cist #bd{transition:opacity .35s}
+.cist.vboji #st:not(.nov) #vn{opacity:0}.cist.vboji #st:not(.nov) #uk{opacity:.0}.cist.vboji #ukp{opacity:.75}
+.cist:not(.dot) #wn:not(.nov){opacity:0}
+.cist.vboji:not(.dot) #r{opacity:0;pointer-events:none}.cist:not(.dot) #tp{opacity:0;pointer-events:none}
+.cist #k{margin-top:4px}.cist #k b{font-size:30px}.cist #k small{display:none}.cist #k div{width:70px;height:3px}
+.cist:not(.dot):not(.fp) .orb{--v:108px}.cist:not(.dot):not(.fp) .orb b{font-size:33px}.cist:not(.dot):not(.fp) .orb b small{font-size:14px}
+.cist:not(.dot):not(.fp) #wp button{width:50px;height:50px}.cist:not(.dot):not(.fp) #wp button.a{width:76px;height:76px}
+.cist:not(.dot):not(.fp) #epi{bottom:158px;transform:scale(.86);transform-origin:left bottom;opacity:.85}
+.cist #xp{opacity:.8}

@@ -147,6 +147,9 @@
 - Držení zbraně hrdinou: předloha je `dokumentace/drzeni_predloha.jpg`. Zbraň je pro ruku pevné těleso. `nastroje/uchopy.js` přisune dlaň až na povrch, zavírá články prstů po dotyk a výsledek zapíše do `navrh/uchopy_data.js` (neupravovat ručně). Po změně modelu zbraně, ruky, `DRZ` nebo `DLAN` v prohlížeči modelů spusť `(await import('/nastroje/uchopy.js')).spocti(P)`, přitom musí být `UCHOPY` prázdné, a výstup ulož.
 - Tvar prstů dělá `prst` v hrobnik.js z kloubů (`klouby`, `palec` v uchopy.js), při výměně zbraně ho v hotové síti přepíše `tvarRuky` v telo.js. Zbraně držené za krk pažby mají rukojeť s lučíkem z `rukojet` (postavy.js), `DNO` v pohyb.js je spodek zbraně v tom místě.
 - Předloktí musí na dlaň navazovat, ohyb zápěstí do 40°. Dlaň míří po své +Z, předloktí po -Y. Směr loktů je v `RUCE_BOJ` a `RUCE_KLID`, natočení dlaní (`DLAN`) je v klidu, v boji i z první osoby stejné. Po změně změř úhel mezi `pre` a `ruk` u všech zbraní.
+- Obrazovka je ve výchozím stavu čistá (`body.cist`, `uka` v nastaveni.js) a vlastní efekty tlumené (`C.klidE`, `efe`). Nový ukazatel přidávej jen tehdy, když bez něj hráč v boji udělá chybu, a v `cist` mu urči, kdy zmizí.
+- `C.pad` má vlastní pravidla zápisu (vstup.js): pozná zařízení, pamatuje si ho v `ul.vol.posZ` a náhodná klávesa ho hned nepřepne. Při změně pošle událost `zarizeni`.
+- Pohyb po stromu šipkami a ovladačem počítá `stromPohyb.js`. Po změně tvaru stromu ověř, že se z každého uzlu dá dojít na všechny.
 - Nová akce v souboji, která má stát výdrž: `C.vy.smi(k)` a po ní `C.vy.utrat(k)`, doplnění jen přes `C.vy.vrat(n)`. `h.sn` je jen dopočítaný počet úskoků pro robota, nezapisuj do něj.
 - Označené místo ke kopání je `hrob` s `plo:1` (dá se přes něj chodit i střílet), hotový hrob má `prazdny`, vlastní hrob `vlastni`.
 - Obloha se kreslí až po zdech a podlaze (`renderOrder` 1.5), jinak by se počítala i pod nimi. Horní patro zdí a strop nevrhají stín.
