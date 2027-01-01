@@ -5,9 +5,9 @@ export const SVICE=[
 ['The dead are 10% faster.',{v:1.1}],
 ['Rooms and waves heal half as much when cleared.',{klid:.5}],
 ['Guardians come in pairs.',{straz:1}],
-['The dead have 20% more health.',{hp:1.2}],
+['The dead have 15% more health.',{hp:1.15}],
 ['Everything costs a third more.',{cena:1.33}],
-['The dead hit 20% harder.',{dm:1.2}],
+['The dead hit 15% harder.',{dm:1.15}],
 ['Every fight is dark.',{mlha:1}],
 ['Bosses start enraged.',{zur:1}],
 ['The fallen get up sooner.',{vstan:.125}],
@@ -19,7 +19,7 @@ export const SVICE=[
 ['Spells take 40% longer to return.',{kouz:1.4}],
 ['Stamina for one dodge fewer.',{sn:-1}],
 ['Healing is reduced by a third.',{lec:.67}],
-['Bosses have 25% more health.',{boss:1.25}],
+['Bosses have 20% more health.',{boss:1.2}],
 ['The dead hit another 10% harder.',{dm:1.1}],
 ['The shadow of another boss joins every boss fight.',{stin:1}]];
 // nejvyšší stupeň, na kterém smí povolání hrát = počet zhasnutých svic
