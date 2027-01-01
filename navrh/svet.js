@@ -119,7 +119,7 @@ export class Svet{
   for(const o of V(this.pas.kouty,4))if(nb(o.x,o.z,4)){this.d[o.m].dej(o.x,0,o.z,o.s,0,o.a);if(o.r){const b=bl(o.f)*this.rozsvit(o.x,o.z);sv.dej(o.x+Math.sin(o.a)*.5,o.z+Math.cos(o.a)*.5,o.r,o.c,o.i*b,o.y);if(!this.lev)spr.dej(o.x,o.y+.1,o.z+.05,1.5,0,14,o.c,.2*b,1)}}
   {const u=mZeme.uniforms.uMed.value;for(let i=0;i<4;i++)u[i].z=0;let i=0;for(const q of this.moz||[])if(i<4&&nb0(q[0],q[1],q[2]))u[i++].set(...q)}
   for(const l of V(this.pas.sv,5))if(nb(l.x,l.z,5))sv.dej(l.x,l.z,l.r,l.c,l.i*bl(l.x)*this.rozsvit(l.x,l.z));
-  for(const o of V(this.pas.obt,5))if(nb(o.x,o.z,5))(o.sv?this.obS:this.ob_).dej(o.x,.012,o.z,o.s,o.r,o.b,o.c,o.a*(o.b==OB.stin?1:.62),o.sv?1:0,o.p||1);
+  for(const o of V(this.pas.obt,5))if(nb(o.x,o.z,5)&&(!this.plan||this.vis[this.i(o.x/TS|0,o.z/TS|0)]>.9))(o.sv?this.obS:this.ob_).dej(o.x,.012,o.z,o.s,o.r,o.b,o.c,o.a*(o.b==OB.stin?1:.62),o.sv?1:0,o.p||1);
   for(const q of this.ob)if(q.typ!='_'&&nb(q.x,q.z)){const h=q.tres>0?Math.sin(q.tres*90)*.06:0;{if(q.typ=='hrob')kresliHrob(this.C,this,q,sv,bl(q.x));else this.d[q.typ].dej(q.x+h,0,q.z,q.s,0,q.ry,h)}if(q.vyb){
     const l=q.typ=='lampa',y=(l?2.16:q.typ=='svicen'?1.56:1)*q.s,b=bl(q.x);
     sv.dej(q.x,q.z,6.8,l?'#ff8b38':this.S.svit,1.32*b,y);

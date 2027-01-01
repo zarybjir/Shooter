@@ -6,7 +6,7 @@ const{PI,abs,min,max,hypot,sin,cos,atan2,round}=Math;
 export function ves(S){
  const P=new Plan(S,3),zr=rn()<.5,X=x=>zr?184-x:x,p=(x,z)=>[X(x),z],b=l=>hladce(l.map(q=>p(...q)),6),A=a=>zr?-a:a,z_=(t,n,x,z,o)=>P.zona(t,{n,x:X(x),z,...o});
  const el=(x,z,a,c,f=rn()*6)=>(u,v)=>{const q=atan2(u-X(x),v-z);return hypot((u-X(x))/a,(v-z)/c)<1+.06*sin(q*3+f)+.04*sin(q*7+f)},ob=(x,z,w,h)=>(u,v)=>abs(u-X(x))<w&&abs(v-z)<h;
- const st=z_('start','The Ferry Steps',14,102),hi=z_('boj','High Street',48,98),tr=z_('boj','Market Square',98,90,{hlavni:1}),ry=z_('boj','Fishers’ Row',146,104),ml=z_('boj','The Mill Race',156,52,{hlavni:1}),sk=z_('boj','The Schoolyard',32,46,{hlavni:1}),ka=z_('boj','The Stepping Stones',62,62),hb=z_('straz','The Churchyard',38,16,{arena:1}),
+ const st=z_('start','The Ferry Steps',14,102),hi=z_('boj','High Street',48,98),tr=z_('boj','Market Square',98,90,{hlavni:1}),ry=z_('boj','Fishers’ Row',146,104),ml=z_('boj','The Mill Race',156,52,{hlavni:1}),sk=z_('boj','The Schoolyard',32,46,{hlavni:1}),ka=z_('boj','The Stepping Stones',62,62),hb=z_('straz','The Churchyard',38,16,{}),
   ho=z_(rn()<.5?'kram':'udalost','The Lamplighter Inn',52,80),si=z_(ho.typ=='kram'?'udalost':'kram','The Net Loft',130,76),po=z_('poklad','The Bell Cellar',174,82),bo=z_('boss','The Drowned Church',100,33);
  // ---- podlaha: ulice širší než devět jednotek, za nimi domy ----
  const hl=b([[14,102],[30,99],[50,98],[72,101],[92,97],[112,99],[134,100],[150,97],[172,101]]),sev=b([[32,98],[22,82],[22,66],[30,52]]),mly=b([[150,97],[160,82],[158,66],[156,54]]),kam=b([[48,50],[60,58],[70,68],[82,80],[92,88]]);
@@ -25,10 +25,11 @@ export function ves(S){
  const nah=b([[176,38],[168,48],[150,40],[138,44],[130,40]]);for(const[,,k]of P.pruh(nah,3.4))if(S.t[k]==1&&!P.holo.has(k))S.t[k]=3;
  const MOL=[126,143,160,173].map(x=>x+rs(-2,2));P.vloz((u,v)=>v>110&&!MOL.some(x=>abs(u-X(x))<2.8)&&S.rm[P.i(u,v)]==ry.id,3);P.barva((u,v)=>v>108&&S.rm[P.i(u,v)]==ry.id,3);
  // ---- brány ----
- const br=P.brana(bo,X(100),48,'z');P.hraz([p(72,19),p(72,47),p(128,47),p(128,19),p(72,19)],{n:'vesKostelZ',l:2.5,t:6,sir:1.2,otv:[[X(100),47,2.4]]});P.brana(hb,X(34),29,'z');P.brana(po,X(167),83,'x');
+ const br=P.brana(bo,X(100),48,'z');P.hraz([p(72,19),p(72,47),p(128,47),p(128,19),p(72,19)],{n:'vesKostelZ',l:2.5,t:6,sir:1.2,otv:[[X(100),47,2.4]]});P.brana(po,X(167),83,'x');
  // most přes kanál, zábradlí mol, ploty školy
  for(const s of[-1,1])P.hraz(hl.filter(q=>abs(q[0]-X(81))<6).map(q=>[q[0],q[1]+s*4.4]),{n:'vesZabr',l:2,t:9,sir:.9});
  P.hraz(b([[16,56],[24,59],[30,60]]),{n:'vesPlot',l:2,t:9,sir:1});P.hraz(b([[40,59],[46,57],[50,53]]),{n:'vesPlot',l:2,t:9,sir:1});
+ P.zatop(st);
  // ---- obsah ----
  const s=(n,x,z,o={})=>P.st(n,X(x),z,{...o,a:A(o.a||0)}),sv=(x,z,r=8,c='#ffb060',i=1.2,y=2.6)=>P.svetlo(X(x),z,r,c,i,y);
  s('vesLod',9,109,{a:.5,r:1.6});sv(20,97);s('vesLampa',20,96.4,{r:.35});

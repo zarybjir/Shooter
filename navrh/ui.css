@@ -305,3 +305,6 @@ body:has(#e:not([hidden])) :is(#hud,#t){visibility:hidden}
 .nah.zbr_.ak::before{border-color:var(--i3)}.nah.zbr_.ak>svg.lom path:first-child{stroke:var(--i3)}
 /* ukazatel rychlosti */
 #sni{position:fixed;left:50%;bottom:max(4px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;pointer-events:none;font:600 calc(13px*var(--zh,1))/1.2 var(--pis);font-variant-numeric:tabular-nums;color:#dfe8f2;background:#0a0614b0;padding:2px 9px;white-space:nowrap}
+
+/* půdorys přes hru: průhledný, nebere dotyky */
+#mp{position:fixed;inset:0;margin:auto;width:min(82vw,112vh);height:auto;aspect-ratio:92/66;max-height:82vh;opacity:.62;pointer-events:none;z-index:3}#mp[hidden]{display:none}body:has(#mp:not([hidden])) #r{visibility:hidden}

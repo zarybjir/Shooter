@@ -21,7 +21,7 @@ export function krypty(S){
  const JM={chudi:'The Paupers’ Field',jamy:'The Plague Pits',voda:'The Drowned Graves',tisy:'The Yew Maze',dvorek:'The Diggers’ Yard',kaple:'The Fallen Chapel',hrobky:'The Family Vaults'},TYP={dvorek:'kram',kaple:'udalost'};
  const ven=[];for(let i=0;i<7;i++){const d=obs[i],m=P.zona(TYP[d]||'boj',{n:JM[d],druh:d,a:HR[i],b:HR[i+1],...xz(bod((HR[i]+HR[i+1])/2,.86))});ven.push(m)}
  // vnitřní prstenec
- const vn={jih:P.zona('boj',{n:'The Forecourt',...xz([CX,CZ+27])}),vych:P.zona('boj',{n:'The Statue Walk',...xz([CX+44,CZ])}),zap:P.zona('boj',{n:'The Rose Beds',...xz([CX-44,CZ])}),sev:P.zona('straz',{n:'The Bone Court',arena:1,...xz([CX,CZ-29])})};
+ const vn={jih:P.zona('boj',{n:'The Forecourt',...xz([CX,CZ+27])}),vych:P.zona('boj',{n:'The Statue Walk',...xz([CX+44,CZ])}),zap:P.zona('boj',{n:'The Rose Beds',...xz([CX-44,CZ])}),sev:P.zona('straz',{n:'The Bone Court',...xz([CX,CZ-29])})};
  const uP=los([.3,.7]),pk=P.zona('poklad',{n:'The Sealed Vault',...xz(bod(HR[3]+(HR[4]-HR[3])*uP,.935))});
  const bo=P.zona('boss',{n:'The Mausoleum',...xz([CX,CZ-3])});
  // ---- podlaha ----
@@ -40,12 +40,12 @@ export function krypty(S){
  P.cesta(okr,2.9,0);P.cesta(vst,4.2,0);P.cesta(spV,2.7,0);P.cesta(spZ,2.7,0);P.cesta(kratka,2.6,0);P.cesta(vnitr,2.7,0,{jen:1});P.volno(kBr,5);
  // ---- hráze ----
  // obvodová zeď, terasa s plotem mezi prstenci a brány dvora kostí
- P.hraz(oblouk(-PI,PI,.985,150),{n:'hrbZed',l:2.5,t:6,sir:1.5});
+ P.hraz(oblouk(-PI,PI,.985,150),{n:'hrbZed',l:2.5,t:6,sir:1.5,otv:[[...bod(0,.985),4.3]]});
  P.hraz(oblouk(-PI,PI,R1,120),{n:'hrbTeras',l:2.4,t:9,sir:1.25,otv:[...otv,[...bod(0,R1),2.1]],kon:'hrbSloup'});
  const zk=P.brana(vn.jih,...bod(0,R1),'z');zk.zkratka=1;
  const br=P.brana(bo,CX,CZ+13,'z');
- // dvůr kostí za hrobkou se zavře po dobu souboje
- for(const s of[-1,1]){const a=[CX+s*(MX-3),CZ-2-MZ+2],b=bod(PI-s*RO,R1-.01),sx=(a[0]+b[0])/2,sz=(a[1]+b[1])/2;P.hraz([a,b],{n:'hrbTeras',l:2.4,t:6,sir:1.25,otv:[[sx,sz,2.2]],kon:'hrbSloup'});P.brana(vn.sev,sx,sz,'x')}
+ // dvůr kostí za hrobkou má dva vchody
+ for(const s of[-1,1]){const a=[CX+s*(MX-3),CZ-2-MZ+2],b=bod(PI-s*RO,R1-.01),sx=(a[0]+b[0])/2,sz=(a[1]+b[1])/2;P.hraz([a,b],{n:'hrbTeras',l:2.4,t:6,sir:1.25,otv:[[sx,sz,2.2]],kon:'hrbSloup'});P.volno([[sx-3,sz],[sx+3,sz]],2)}
  {const zb=pk.z+4,zu=pk.z-5;P.hraz([[pk.x-6,zu],[pk.x-6,zb],[pk.x+6,zb],[pk.x+6,zu]],{n:'hrbTeras',l:2.4,t:9,sir:1.1,otv:[[pk.x,zb,2.2]],kon:'hrbSloup'});P.brana(pk,pk.x,zb-.5,'z')}
  // přepážky mezi částmi: živý plot nebo zídka od obou krajů, uprostřed průchod s cestou
  const pred=[];for(let i=0;i<8;i++){const a=HR[i],s=los(['tis','zidka','tis']),v=rs(.05,.075);if(i>0&&i<7&&rn()<.2)continue;for(const[f0,f1]of[[R1+.015,.86-v-.02],[.86+v+.02,.97]])if(f1-f0>.03)P.hraz(hladce([bod(a,f0),bod(a+rs(-.02,.02),(f0+f1)/2),bod(a,f1)],4),{n:s=='tis'?'zivyPlot':'hrbZidka',l:s=='tis'?2:2.2,t:s=='tis'?6:9,sir:1.15});pred.push(a)}
