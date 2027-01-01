@@ -159,7 +159,7 @@
 - Zkoušky v prohlížeči: `window.ZKUS=1` před načtením zastaví živou úvodní scénu, `window.hotovo` hlásí načtení.
 - Barvy karet jsou z proměnné `--b`. V `ui.css` drž tři rozvržení: počítač, výška do 480 px (telefon na šířku) a na výšku.
 - Po změně duší, zbraní, vlastností nebo relikvií zavolej `prepocti`. Účinky spojení se ptají na `s.sp.klic`, síla účinků na `s.ur` a `s.zv`.
-- Nový efekt skládej z `C.ef.p(druh,…)` (částice), `C.ef.kresba(Z.…)` (na zemi), `C.ef.bl.dej` (blesk), `C.ef.st.usek` (stuha) a `C.ef.ch.dej` (chvění). Částice se jen vypustí, nic se po snímcích nepočítá. Počty násob přes `C.ef.N`, na telefonu a při pomalém obrazu se samy zmenší.
+- Nový efekt skládej z `C.ef.p(druh,…)` (částice), `C.ef.kresba(Z.…)` (na zemi), `C.ef.bl.dej` (blesk), `C.ef.st.usek` (stuha) a `C.ef.ch.dej` (chvění). Částice se jen vypustí, nic se po snímcích nepočítá. Čtverec protáhlých částic (jiskra, kapka, duch) musí být pravotočivý, jinak ho grafika zahodí a částice se tiše nekreslí. Počty násob přes `C.ef.N`, na telefonu a při pomalém obrazu se samy zmenší.
 - Efekty v `G.fx` se vypouštějí jednou (`f.ef`), blesky a vlny se kreslí po celou dobu. Pozice částic je ve světě, výšku terénu přičítá `dej`.
 - Efekty kolem hrdiny shora samy zprůhlední (`uHr` v castice.js) a ohnivé částice mají strop jasu, jinak se při velké palbě sečtou do bíla.
 - `iT.a` pod nulou u postav znamená rozpad (0 až -1) a `iT.rgb` barvu hrany, u staveb násobek barvy.
