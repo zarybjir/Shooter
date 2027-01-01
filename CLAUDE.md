@@ -49,6 +49,8 @@
 - `malba.js` podlahy, povrchy, obtisky a efekty počítané na grafické kartě při načtení patra.
 - `jadro.js` materiály, stíny, světelná mapa a hromadné kreslení, `post.js` zastínění koutů, záře a filmové ladění barev, `obraz.js` kreslení snímku a kamera shora, `oci.js` pohled z první osoby, `ikony.js` obrázky zbraní a značky, `vstup.js` ovládání, `zvuk.js` hudba a ruchy.
 - `nastroje/bot.js` zkušební hráč. `const b=BOT(A,{re:.4,lid:1})`, pak `A.krok(1/90,b.krok())`, obrazovky a cestu kobkou řeší sám. Režim určuje `A.novy({rez:'kobka'|'vlny',rem,obt})`, `A.G.zkus=1` vypne zápis postupu. Volby jsou popsané v záhlaví souboru. `A.sim=true` vypne částice.
+- `nastroje/turnaj.js` turnaj robota bez kreslení, server musí běžet v kořeni: `node nastroje/turnaj.js plan=zaklad|krivka|povolani|zbrane|sine|bossove|veci|nuda n=10 port=8170 str=3 s=600 do=soubor.jsonl`. `sine` měří zbraň samotnou v síni (nejpřesnější), `veci druh=rel|um|epi|brem|klet` vliv jedné věci, `ukaz=soubor proti=starsi` porovná verze. Běh měří `mereni.js`. Výhry z deseti běhů kolísají o 15 %, závěry dělej aspoň z padesáti.
+- `node nastroje/prechody.cjs <port> <předpona>` projde dvůr, podzemí, schody, vedlejší patra, uložení, smrt a druhý běh a porovná obraz s čerstvě načtenou stránkou. Pusť ho po každé změně v kreslení míst nebo v ukládání.
 - `nastroje/modely.html` prohlížeč modelů. Server spusť z kořene repozitáře, pak v konzoli `arch(['z:revo','n:kat','h:brok','o:truhla'],{w:400,h:400,sl:4})`. Vrací i počty trojúhelníků. S `m:2.3` mají všichni stejné měřítko, `sil:1` ukáže jen obrysy.
 - Zvuk: `zvuk.js` přehrávání, sběrnice a rozhraní pro hru (`zvuk.misto`, `zvuk.zahraj`, `zvuk.hlasitost`, `ruch(k,{x,z})`), `hudbaSkladby.js` noty, místa a skladatel s obměnami, `hudbaNastroje.js` nástroje, zvony, prostředí a dozvuky, `hudbaRuchy.js` recepty ruchů, `hudbaPece.js` jejich výpočet ve vedlejším vlákně po startu. `node nastroje/zvuk.cjs <port> <složka> [scénáře]` změří hlasitost a uloží WAV.
 
@@ -91,7 +93,7 @@
 - Jednání příběhu: první do tří stránek, druhé od čtvrté, třetí po rozhovoru `n_pravda`. Každý rozhovor zazní jednou, reakce na běh se vrací nejdřív po 15 návštěvách. Třetí konec dovolí `tretiJde` (oba konce a všichni bossové pohřbení).
 - Nový nepřítel, zbraň nebo místo: přidej větu do `hlasyBeh.js`. Bez ní se řekne obecná.
 - Zlatá (`zl`) = jde odrazit, červená = jen uskočit. Předzvěst zadávej přes `nap`, `lah`, `pruh` a `pap`, ty čas samy prodlouží (`ZP`). Útočit smí jen ten, komu to dovolí `c.zb`, `c.da` nebo u hordy `c.hz`.
-- Síla roste s pořadím vlny `G.vi`, křivky jsou v pomoc.js (`rust`, `mira`). Počty nepřátel drží `strop` a `nasad` ve vlny.js.
+- Síla roste s pořadím vlny `G.vi`, křivky jsou v pomoc.js (`rust`, `mira`), násobky zranění od bossů tamtéž v `BOSS_U`. Nový boss potřebuje záznam a změření (`plan=bossove`). Počty nepřátel drží `strop` a `nasad` ve vlny.js.
 - `G.boj` je pravdivé jen během vlny nebo souboje v místnosti, `G.mz` jen na obrazovkách (pravidla tehdy stojí). `G.rez` je `kobka` nebo `vlny`, pořadí síly `G.vi` je společné (v kobce patro*6 + vyčištěné síně).
 - Souboj patří místnosti `G.mb`, hrdina stojí v `G.m`. Dlaždice 5 je zavřená mříž, 7 popraskaná zeď, viditelnost je v `S.vid` a `data[1]` mapy.
 - Násobky ze ztížení a znamení se skládají do `G.mn` (`slozMn`), nic jiného je nenásobí.
@@ -103,6 +105,7 @@
 - `C.Q.zasah` běží jen z ran zbraní (střela má `w` a `s`), ne z účinků relikvií. Účinek relikvie proto dávej bez `w`, jinak se spustí sám.
 - Náhoda světa: mapy, odměny, nabídky, setkání a kletby losuj uvnitř `svet(klic,f)` nebo `svetN(druh,f)` (seminko.js), klíč nesmí záviset na průběhu souboje. `R` z pomoc.js čte `Math.random` až při volání, `Math.random` si při načtení neukládej. Shodu ověří dvojí běh se stejným `sem`.
 - Hlubiny: `G.hlub` je 1 po výhře a o jednu víc za každé patro, `G.klet` seznam kleteb. Násobky kleteb jdou přes `G.mnK`, zakázek a břemen přes `G.mnP` (zmeny.js). Počty nepřátel počítej z `tlak_(G.vi)`, sílu z `G.vi`.
+- Co patro losuje podle předchozích pater (`G.siB`), musí mít uložený stav z chvíle před ním (`G.siB0`), jinak pokračování uloženého běhu vytvoří jiné patro.
 - Zkušební běhy robota (`G.zkus`) nic trvalého nezapisují, paměť setkání mají v `G.tvZ`.
 - Nové zbraně, relikvie a povolání musí mít záznam ve skutky.js, jinak jsou odemčené hned. Relikvie je v běhu jen jednou, sílu běžných násobí `SI`, trofeje bossů jsou v `TROFEJ`.
 - Běh má mít kolem deseti relikvií a deseti úrovní. Novou odměnu nedávej další obrazovkou, truhla se otevírá hned (`truhlaHned`).
