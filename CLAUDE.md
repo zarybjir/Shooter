@@ -55,6 +55,7 @@
 - Commit a push jen na pokyn.
 
 # Na co pozor
+- Nell: předloha je `dokumentace/nell_predloha.jpg`, v rozhovoru má portrét `navrh/img/nell.webp` (vyrábí `nastroje/portret.py`). Dokud nemá skenovaný model, kamera ji ukazuje jen zezadu nebo z dálky. Lidskou tvář složenou ručně z tvarů neukazuj zblízka.
 - Co je v `main`, dostanou hráči samo při spuštění nebo do 15 minut. Aplikace bere jen složku `navrh/`. Do `main` jen vyzkoušenou verzi. Změna tvaru uloženého postupu musí umět načíst starý (`ulozeni.js`).
 - Nové místo nebo vedlejší patro: záznam v `MISTO` (mista.js), čtyři témata v `TEMATA2` a paleta v `SV2` (prostredi.js), případně nová podlaha: číslo v `PORADI`, výška ve `VYSKY` a barva v `BARVY` (malba.js, 12 × 12 jednotek), kaluže v `MOKRO`. Hlavní světlo má být chladné proti teplým lampám, jinak obraz splyne do jedné barvy.
 - Kapaliny, kaluže, propasti a mozaiky kreslí shader podlahy (`mZeme` v jadro.js). Druh jezírka je `uKap` (0 voda, 1 jed, 2 tavenina, 3 solanka), vzor mozaiky větev ve funkci `mozaika`. Příliv je zvlášť v zivly.js.
