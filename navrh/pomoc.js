@@ -15,7 +15,8 @@ export const rust=v=>v<=KON?r0(v):r0(KON)*1.04**hl_(v,70);
 // Zranění hrdiny začíná pod jednou a roste strměji: první patro je mírné kvůli jedné zbrani na začátku a dražší výdrži, závěr běhu ne.
 // pořadí vlny pro počty nepřátel, rychlosti a souběh útoků: ty už za koncem běhu nerostou
 export const tlak_=v=>Math.min(v,17);
-export const mira=(k,v)=>k=='spec'?1.5*(1+.03*v):k=='rana'?(q=>(.82+.13*q+.044*q*q)*1.025**hl_(v,30))(Math.min(v,KON)):({hp:1+.022*Math.min(v,KON),boss:.95*(1+.035*Math.min(v,KON)),lop:1.7,rel:1.5*.965**Math.max(0,v-KON)}[k])*rust(v);
+// První patro (v < 6) je mírné: souvislé patro má všechny houfy na místě od začátku a hrdina teprve sbírá výbavu.
+export const mira=(k,v)=>k=='spec'?1.5*(1+.03*v):k=='rana'?(q=>(.82+.13*q+.044*q*q)*(q<6?.72+.047*q:1)*1.025**hl_(v,30))(Math.min(v,KON)):({hp:1+.022*Math.min(v,KON),boss:(v<6?.82:.95)*(1+.035*Math.min(v,KON)),lop:1.7,rel:1.5*.965**Math.max(0,v-KON)}[k])*rust(v);
 // násobek zranění v souboji s bossem, srovnává je na jejich patře (měřeno: node nastroje/turnaj.js plan=bossove)
 export const BOSS_U={kat:.55,loutk:.65,mernik:.5,marg:.55,opat:.65,prvni:.7,sbor:.85,bvdo:.8,brez:1,novo:1.6,provaz:1.7,hrobar:1.5};
 export const cl=(v,a,b)=>v<a?a:v>b?b:v,uh=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,los=a=>a[R()*a.length|0],D=(a,b)=>hypot(a.x-b.x,a.z-b.z),mich=a=>{for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -23,6 +24,6 @@ export const cl=(v,a,b)=>v<a?a:v>b?b:v,uh=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,los=
 export const vaha=o=>{let s=0;for(const k in o)s+=o[k];s*=R();for(const k in o)if((s-=o[k])<0)return k;return Object.keys(o)[0]};
 
 // Síla jediné zbraně: nahrazuje to, co dřív přidávaly létající zbraně (na konci prvního patra asi polovinu). Roste s pořadím síně, protože i jich přibývalo.
-export const RUKA=(v=0)=>1.2+.6*(1-Math.exp(-Math.min(v||0,18)/4));
+export const RUKA=(v=0)=>1.37+.15*(1-Math.exp(-Math.min(v||0,18)/4));
 // přebití je kratší, není čím střílet mezitím
 export const PREB=.72;
