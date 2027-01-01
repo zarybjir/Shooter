@@ -81,7 +81,7 @@ const blizko=(cil,ml,l=2.7)=>ml||cil&&cil[2]<l;
 const natoc=(x,y,z,rx,rz,t)=>{const c=cos(rz),s=sin(rz),X=-s*t,Y=c*t;return[x+X,y+Y*cos(rx),z+Y*sin(rx)]};
 POHYB.kovar=(o,t,dt,cil,ml,put)=>{const s=1.36,d=sin(t*1.1),st=blizko(cil,ml),ku=prace(o,dt,st),c=(o.pt||0)%9.2;
  // tři přítlaky, potom zvedne čepel k uchu, přejede prstem a odfoukne prach
- const tl=ku*(c<1.7?hl(0,.25,c)*(1-hl(1.45,1.7,c)):c<3.7?hl(2,2.25,c)*(1-hl(3.45,3.7,c)):c<5.9?hl(4,4.25,c)*(1-hl(5.6,5.9,c)):0),zv=ku*hl(5.95,6.5,c)*(1-hl(8.6,9.1,c)),fo=ku*hl(7.9,8.0,c)*(1-hl(8.15,8.35,c)),pr=hl(6.6,7.8,c);zvuk1(o,'brus',tl>.55);zvuk1(o,'foukni',fo>.5);o.tlak=tl;
+ const tl=ku*(c<1.7?hl(0,.25,c)*(1-hl(1.45,1.7,c)):c<3.7?hl(2,2.25,c)*(1-hl(3.45,3.7,c)):c<5.9?hl(4,4.25,c)*(1-hl(5.6,5.9,c)):0),zv=ku*hl(5.95,6.5,c)*(1-hl(8.6,9.1,c)),fo=ku*hl(7.9,8.0,c)*(1-hl(8.15,8.35,c)),pr=hl(6.6,7.8,c);zvuk1(o,'brus',tl>.55);zvuk1(o,'foukni',fo>.5);o.tlak=tl;o.klid=ku<.5||c>5.9;
  o.kv=(o.kv??5)+((ku>.3&&c<5.9?9-2.6*tl:2.5)*ku-(o.kv??5))*min(1,dt*.9);o.ko=(o.ko||0)+o.kv*dt;
  const sl=ku>.3?sin(c*3.1)*.09*tl:0,skl=.2*(1-zv)*ku+.05,r=kost(null,o.x,0,o.z,0,o.a,0,s),b=kost(r,0,0,0,skl+.05*tl-.05*zv+.008*d,.05*sl,0);put('telo',b);hlavaK(o,t,dt,cil&&st?cil:null,.9);
  const h=kost(b,0,1.53,.02,(.16+.12*tl)*ku*(1-zv)+o.hx*.4+.34*fo-.12*zv+(ml?.03*sin(t*4.7)*sin(t*1.7):0),o.hy*(1-ku*.8)+.42*zv,.1*(1-ku)*sin(t*.4)+.16*zv);for(const q of['hlava','vlasy','klob'])put(q,h);
@@ -89,21 +89,21 @@ POHYB.kovar=(o,t,dt,cil,ml,put)=>{const s=1.36,d=sin(t*1.1),st=blizko(cil,ml),ku
  const A=natoc(hx,hy,hz,rx,rz,.31),B=natoc(hx,hy,hz,rx,rz,mix(-.27,mix(.05,-.3,pr),zv));paze(put,b,[-.27,1.4,0],[A[0],A[1]+.02,A[2]-.03],.27,.3,[-1,-.5,-.6],'ruk',[-.9,.2,-.4]);paze(put,b,[.27,1.4,0],[B[0],B[1]+.03,B[2]-.02],.27,.3,[1,-.5,-.6],'ruk',[-1.0,-.2,.5]);return{h,b}};
 POHYB.jeptiska=(o,t,dt,cil,ml,put)=>{const s=1.3,d=sin(t*1.15),st=blizko(cil,ml,2.5),ku=prace(o,dt,st),T=(o.pt||0),n=floor(T/2.6)%7,c=T%2.6;
  // steh: jehla dolů látkou, nit se protáhne vysoko do strany, po šesti stezích uhladí šev dlaní a naslouchá
- const sev=n<6?ku:0,hlad=n==6?ku:0,dolu=sev*hl(.15,.5,c)*(1-hl(.62,.85,c)),nahoru=sev*hl(.85,1.65,c)*(1-hl(2.05,2.5,c));zvuk1(o,'nit',nahoru>.25&&c<1.6);zvuk1(o,'latka',hlad>.4&&c>.5&&c<1.6);
+ const sev=n<6?ku:0,hlad=n==6?ku:0,dolu=sev*hl(.15,.5,c)*(1-hl(.62,.85,c)),nahoru=sev*hl(.85,1.65,c)*(1-hl(2.05,2.5,c));zvuk1(o,'nit',nahoru>.25&&c<1.6);o.klid=n>5;zvuk1(o,'latka',hlad>.4&&c>.5&&c<1.6);
  const r=kost(null,o.x,0,o.z,0,o.a,0,s),b=kost(r,0,0,0,.05+.012*d+.03*ku,0,0);put('telo',r);hlavaK(o,t,dt,st?cil:null,1);const h=kost(b,0,1.03,.03,(.34*(1-hlad)+.02*hlad)*ku+.06*(1-ku)+o.hx*.4+.05*nahoru+(ml?.03*sin(t*4)*sin(t*1.6):0),o.hy*(1-ku*.85)+hlad*.5*sin(c*1.3),(st?.13:0)+hlad*.18+.03*sin(t*.5));put('hlava',h);put('klob',h);put('rubas'+(o.rub||0),r);
  const ix=-.07+.02*(n%3),iz=.27,P=[mix(ix,-.33,nahoru),.75-.09*dolu+.36*nahoru,mix(iz,.24,nahoru)+.02*dolu],hx=hlad*(.1*sin(c*3.4));const e=paze(put,b,[-.17,.93,.0],hlad>.3?[-.06+hx,.72,.3]:P,.24,.25,[-1,-.5,-.2],'ruk',hlad>.3?[-1.5,0,0]:[-1.0+.5*nahoru,.2,-.2]);
  paze(put,b,[.17,.93,.0],[.11+.01*d-.04*hlad,.71,.3],.24,.25,[1,-.5,-.2],'ruk',[-1.35,-.3,.2]);put('jehla',kost(e,.02,-.1,.045,1.9-.4*nahoru,0,.35));
  V.set(.02,-.1,.045).applyMatrix4(e);o.jeh=[V.x,V.y,V.z];V.set(ix+.05,.69,iz+.02).applyMatrix4(r);o.sev=[V.x,V.y,V.z];o.nit=sev>.3;return{h,b}};
 POHYB.obchodnik=(o,t,dt,cil,ml,put)=>{const s=1.3,d=sin(t*.95),st=blizko(cil,ml,2.6),ku=prace(o,dt,st),T=o.pt||0,cy=T%19,i=floor(cy/1.55),c=cy-i*1.55,po=i<8;
  // z levé dlaně bere minci po minci a skládá na sloupec; po osmé se zarazí, zavrtí hlavou a začne znovu
- const vz=po?ku*hl(.1,.4,c)*(1-hl(1.3,1.55,c)):0,ne=po?0:ku*hl(12.4,13,cy)*(1-hl(17.6,18.6,cy)),u=hl(.4,.95,c);zvuk1(o,'mince1',po&&ku>.5&&c>.95&&c<1.3);zvuk1(o,'shrabne',ne>.5&&cy>15.4&&cy<16.4);
+ const vz=po?ku*hl(.1,.4,c)*(1-hl(1.3,1.55,c)):0,ne=po?0:ku*hl(12.4,13,cy)*(1-hl(17.6,18.6,cy)),u=hl(.4,.95,c);zvuk1(o,'mince1',po&&ku>.5&&c>.95&&c<1.3);o.klid=!po;zvuk1(o,'shrabne',ne>.5&&cy>15.4&&cy<16.4);
  const r=kost(null,o.x,0,o.z,0,o.a,0,s),b=kost(r,0,.0,0,.1+.01*d+.05*vz,.06*vz*(u-.5),0);put('telo',r);hlavaK(o,t,dt,st?cil:null,.9);const h=kost(r,0,1.05,.13,(po?.26-.06*u:.12)*ku+o.hx*.5+(ml?.03*sin(t*4.4)*sin(t*1.5):0),o.hy*(1-ku*.85)+(po?mix(.16,-.16,u)*ku:0)+ne*.2*sin(cy*5)*hl(13,13.3,cy)*(1-hl(14.6,15,cy)),.05*sin(t*.4)-.1*ne);put('hlava',h);put('klob',h);
  // mince: dlaň vlevo, sloupec vpravo (pro hrdinu naopak)
  const L=[.15,.72+.01*d,.33],S0=[-.2,.66+.012*i,.5],sh=ne*hl(15.2,15.8,cy)*(1-hl(16.3,16.9,cy)),P=po?[mix(L[0]-.02,S0[0],u*vz),mix(L[1]+.07,S0[1]+.07,u*vz)+.07*sin(u*PI)*vz,mix(L[2],S0[2],u*vz)]:[mix(-.1,-.25,sh)+.2*sh*hl(15.9,16.3,cy),.76-.06*sh,mix(.36,.5,sh)];
  const e=paze(put,r,[-.2,.95,.08],P,.25,.26,[-1,-.5,-.3],'ruk',[-1.2,.2,0]);paze(put,r,[.2,.95,.08],L,.25,.26,[1,-.6,-.3],'ruk',[-1.5,-.5,1.4]);put('hrst',kost(r,L[0]-.05,L[1]-.005,L[2]+.07,.1,.5,0));if(po&&ku>.3&&c<1.15){put('mince',kost(e,.02,-.1,.02,.9,0,0))}V.set(S0[0],S0[1],S0[2]).applyMatrix4(r);o.slo=[V.x,V.y,V.z];return{h,b}};
 POHYB.alchymista=(o,t,dt,cil,ml,put)=>{const s=1.33,d=sin(t*1.0),st=blizko(cil,ml),ku=prace(o,dt,st),T=o.pt||0,cy=T%14,
  // míchá, potom přisype z ampule, uskočí před obláčkem a mávne si před zobákem
- ly=ku*hl(8.4,9,cy)*(1-hl(10.1,10.5,cy)),uh_=ku*hl(10.3,10.5,cy)*(1-hl(12.6,13.4,cy)),mi=ku*(1-hl(8,8.4,cy)+hl(13.2,13.8,cy)),a=T*2.1,na=ly*hl(9.1,9.5,cy);zvuk1(o,'puf',cy>10.25&&cy<11&&ku>.5);zvuk1(o,'bubla',mi>.5&&sin(a*.5)>.9);o.mi=mi;
+ ly=ku*hl(8.4,9,cy)*(1-hl(10.1,10.5,cy)),uh_=ku*hl(10.3,10.5,cy)*(1-hl(12.6,13.4,cy)),mi=ku*(1-hl(8,8.4,cy)+hl(13.2,13.8,cy)),a=T*2.1,na=ly*hl(9.1,9.5,cy);zvuk1(o,'puf',cy>10.25&&cy<11&&ku>.5);zvuk1(o,'bubla',mi>.5&&sin(a*.5)>.9);o.mi=mi;o.klid=mi<.5;
  const r=kost(null,o.x,0,o.z,0,o.a,0,s),b=kost(r,0,0,-.05*uh_,.2*(.3+.7*ku)*(1-uh_*1.4)+.012*d+.05*na,.06*mi*sin(a),.045*sin(t*.5)+.03*mi*cos(a));put('telo',b);hlavaK(o,t,dt,st?cil:null,.95);const h=kost(b,0,1.53,.03,.22*ku*(1-uh_)+o.hx*.5-.16*uh_+(ml?.035*sin(t*4.1)*sin(t*1.4):0),o.hy*(1-ku*.8)-.5*uh_+.1*ly,.07*sin(t*.37)+.12*uh_);put('hlava',h);put('klob',h);
  // lžíce krouží v kotli, pravá ruka ji drží nahoře
  const kx=.07*sin(a)*mi,kz=.07*cos(a)*mi,Lz=[-.08+kx*.5,1.16,.42+kz*.5];put('lzice',kost(r,-.02+kx,1.02,.56+kz,-.16-kz*.9,.3*sin(a)*mi,.12+kx*.9));paze(put,b,[-.19,1.4,0],[-.1+kx*.6,1.2,.36+kz*.5],.3,.28,[-1,-.5,-.3],'ruk',[-.7,0,-.2]);
@@ -111,10 +111,10 @@ POHYB.alchymista=(o,t,dt,cil,ml,put)=>{const s=1.33,d=sin(t*1.0),st=blizko(cil,m
 const V=new T.Vector3;
 // ---------- hotové modely s kostrou ----------
 // Soubor modely/dvur_<kdo>.glb s klipy Idle, Work a Talk se použije, jakmile je v modely/seznam.json. Do té doby kreslí díly výš.
-export const VYSKA_G={kovar:2.5,jeptiska:2.1,obchodnik:2.1,alchymista:2.55,svickarka:2.4,prevoz:2.5};
+export const VYSKA_G={kovar:2.5,jeptiska:2,obchodnik:2.3,alchymista:2.5,svickarka:2.4,prevoz:2.5,brus:1.35};
 export function postavyGlb(sc,stiny,prog){const M={};let sez=null,ptal=0;const bez=new URLSearchParams(location.search).get('modely')=='classic',
  priprav=()=>{if(ptal||bez)return;ptal=1;fetch(new URL('./modely/seznam.json',import.meta.url)).then(r=>r.ok?r.json():null).then(q=>{sez=new Set((q?.soubory||[]).map(s=>s.split('/').pop().replace(/\.glb$/,'')));for(const k in VYSKA_G)if(sez.has('dvur_'+k))nacti('dvur_'+k).then(f=>{const v=f();v.root.visible=v.stin.visible=false;sc.add(v.root);stiny?.()?.add(v.stin);M[k]=v;prog?.(v)}).catch(e=>console.warn('Původní postava',k,e.message||e))}).catch(()=>{})};
- return{priprav,
+ return{priprav,ma:k=>!!M[k],
  // vrátí pravdu, když postavu nakreslil model
- kresli(k,p,dt,stoji,ml){const v=M[k];if(!v)return false;const A=v.actions,a=(ml?A.Talk:stoji?A.Idle:A.Work)||A.Idle||Object.values(A)[0];if(a!=v.akce){v.akce?.fadeOut(.3);a?.reset().fadeIn(v.akce?.3:.001).play();v.akce=a}v.mix.update(min(.06,dt));v.root.visible=v.stin.visible=true;v.vid=1;v.root.scale.setScalar(VYSKA_G[k]/v.h);v.root.position.set(p.x,p.y||0,p.z);v.root.rotation.y=p.a;v.root.updateMatrixWorld(true);return true},
+ kresli(k,p,dt,stoji,ml){const v=M[k];if(!v)return false;const A=v.actions,a=(ml?A.Talk:stoji||p.klid?A.Idle:A.Work)||A.Idle||Object.values(A)[0];if(a!=v.akce){v.akce?.fadeOut(.3);a?.reset().fadeIn(v.akce?.3:.001).play();v.akce=a}v.mix.update(min(.06,dt));v.root.visible=v.stin.visible=true;v.vid=1;v.root.scale.setScalar(VYSKA_G[k]/v.h);v.root.position.set(p.x,p.y||0,p.z);v.root.rotation.y=p.a;v.root.updateMatrixWorld(true);return true},
  konec(){for(const k in M){const v=M[k];if(!v.vid)v.root.visible=v.stin.visible=false;v.vid=0}},schovej(){for(const k in M)M[k].root.visible=M[k].stin.visible=false}}}
