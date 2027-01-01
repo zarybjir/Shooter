@@ -1,6 +1,6 @@
 // Skutky: cíle přes všechny běhy. Splněný skutek odemkne povolání, zbraň, relikvii nebo znamení a vždy dá kosti. KAPLE = trvalá vylepšení za kosti.
 import{ul,uloz,pric,nejv,videl,dnes,kostka}from'./ulozeni.js';import{ZB,EVO,SP,spoje}from'./zbrane.js';import{ZNAM,ZNAM1,vahaZ}from'./zmeny.js';import{PRIBEH,KONCE,strana}from'./farnost.js';import{uroven,SVICE,nejvic}from'./svice.js';import{pohrbi}from'./hrob.js';
-const E_B=new Set(['brez','bvdo','kat','potap','zenich','nevesta','mernik','loutk','marg','sbor','opat','prvni']);
+const E_B=new Set(['brez','bvdo','kat','potap','zenich','nevesta','mernik','loutk','marg','sbor','opat','prvni','provaz','hrobar']);
 const REMS={hrobnik:1,kopac:1,posel:1,zvonik:1,vdovec:1,kramar:1,medium:1};
 // id: [název, popis, počitadlo, cíl, odměna {rem|zb|re|zn|kosti}, skupina]
 export const SK={

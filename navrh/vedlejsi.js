@@ -63,14 +63,14 @@ vez:{n:'The Belfry',v:'Four storeys. The pot grows on each one. When the bell to
 const nepr=(C,m,k,o={},q=0,sn=.7)=>{const p=q||C.kob.misto(m,5.5),n=C.G.foes.length,e=C.nepr(k,p[0],p[1],sn,o)||C.G.foes[n];return e};
 export{nepr};
 // souboj bez zavírání mříží (zav = zavřít) a jeho konec
-export function souboj(C,m,zav,boss){const G=C.G,S=C.S;G.mb=m;m.stav='boj';if(!G.boj||G.boj.kon){G.boj={zas:0};C.Q.boj();C.vy.vrat(999)}G.V={n:'',boss:boss?1:0,h:{},tt:{},t:0,ko:0,d:30};G.konV=0;G.ukol=null;zvuk.klid=false;zvuk.hraje=true;zvuk.tempo=1.03;if(zav)for(const g of S.brany)if(g.m==m){g.zav=1;C.kob.zav(g,1)}S.pole(G.h.x,G.h.z,1);C.ui.hud(G)}
+export function souboj(C,m,zav,boss){const G=C.G,S=C.S;G.mb=m;m.stav='boj';if(!G.boj||G.boj.kon){G.boj={zas:0,vl:1};C.Q.boj();C.vy.vrat(999)}G.V={n:'',boss:boss?1:0,h:{},tt:{},t:0,ko:0,d:30};G.konV=0;G.ukol=null;zvuk.klid=false;zvuk.hraje=true;zvuk.tempo=1.03;if(zav)for(const g of S.brany)if(g.m==m){g.zav=1;C.kob.zav(g,1)}S.pole(G.h.x,G.h.z,1);C.ui.hud(G)}
 export function klid(C){const G=C.G;if(G.boj&&!G.boj.kon)C.kob.uklid(G.mb||G.m);if(G.mb)G.mb.stav='klid';C.ui.hud(G)}
 function zpetKruh(C,v,m,mod,n,t,q){const p=q||[m.x-min(5,m.w*.34),m.z-m.h*.4],b={typ:'zvl',n,t,c:'#8fd8c0',mod,x:p[0],z:p[1],m,p:0,ik:'schody',uz:1,zp:1,f:()=>C.ve.zpet()};C.G.body.push(b);return b}
 export{zpetKruh};
 const VYN=['moje','mraky','kosti','tela','jis','kou','fx','vlny','ohne','stiny','nabk','svet','lah','pap','pruhy','zle','site','tlak','casy','vez','prst','seky','dest','kul','foes','minc','veci','sut','cary','sul','tav_','hrudy','mrt','eSv','eDy','eSit','skv'],
- ULOZ=['kde','bossK','mist','hrany','body','jamy','m','mb','vyc','bud','trof','snura','snP','snT','zv','V','mapO','hrobH','skv','noc','pril','ukol','bossZ','siV'];
+ ULOZ=['kde','bossK','mist','hrany','body','jamy','m','mb','vyc','bud','trof','taj','snura','snP','snT','zv','V','mapO','hrobH','skv','noc','pril','ukol','bossZ','siV'];
 export function vedlejsi(C){
-const S=C.S;tajna(C,MIST,{osnova,kulata,nepr,souboj,klid,zpetKruh,ulozMisto});
+const S=C.S,TJ=tajna(C,MIST,{osnova,kulata,nepr,souboj,klid,zpetKruh,ulozMisto});
 const dil=(n,f,p=2)=>{const k=new Kus;f(k);S.d[n]=new Dil(S.sc,k.hotovo(),p,{stavba:1})},DR=['#7a5a3c','#6a4c32','#8a6848','#5e442e'],ko=(k,w,h,d,y,c='#6a4c32')=>k.q(c,[0,y,0],[w,h,d]);
 // ---------- modely ----------
 dil('studnaV',k=>{k.mat('kamen');for(let y=0;y<3;y++)for(let i=0;i<12;i++){const a=(i+y%2*.5)/12*T2;k.q(['#8c8880','#7c7870','#9a958a'][(i*5+y)%3],[sin(a)*1.05,.15+y*.28,cos(a)*1.05],[.27,.13,.17],[0,a,0])}k.c('#04060a',.92,.92,.04,[0,.5,0],0,0,0,24);k.mat('drevo');for(const s of[-1,1])k.q('#5e442e',[s*1.15,1.35,0],[.08,1.35,.1]);k.c('#7a5a3c',.11,.11,2.4,[0,2.1,0],[0,0,PI/2],0,0,10);for(const s of[-1,1])k.q('#6a4c32',[0,2.95,s*.42],[1.5,.05,.5],[s*.62,0,0]);k.mat('latka');k.h('#c8b890',[[0,2.1,0],[.03,1.2,.02],[0,.5,0]],.035,.035,0,0,6,5)});
@@ -92,14 +92,14 @@ dil('znHlahev',k=>{k.mat('sklo');k.o('#8a2a3a',[[.2,0],[.22,.1],[.22,.55],[.08,.
 dil('znHruce',k=>{k.mat('drevo').q('#7a5a3c',[0,.06,0],[.7,.06,.45]);k.mat('kost');for(const s of[-1,1]){k.h('#efe2c4',[[s*.55,.12,0],[s*.35,.5,0],[s*.05,.9,0]],.07,.05,0,0,8,6);k.b('#e8dab8',[s*.05,.95,.02*s],[.12,.13,.1])}});
 // ---------- vchody na patře ----------
 const DRUHY=['studna','hostinec','cizi','vez'];
-function osad(){const G=C.G;if(G.vedl||G.kde==6||G.patro>2&&R()<.4)return;const zb=DRUHY.filter(k=>!(G.veB||(G.veB=[])).includes(k)),id=window.VEDL_||(zb.length&&R()<.72?los(zb):null);if(!id)return;const l=G.mist.filter(m=>m.typ=='boj'&&m.dal>0&&!m.vst),m=los(l);if(!m)return;G.veB.push(id);vchod(m,id)}
+function osad(){const G=C.G;TJ.osad();if(G.vedl||G.kde==6||G.patro>2&&R()<.4)return;const zb=DRUHY.filter(k=>!(G.veB||(G.veB=[])).includes(k)),id=window.VEDL_||(zb.length&&R()<.72?los(zb):null);if(!id)return;const l=G.mist.filter(m=>m.typ=='boj'&&m.dal>0&&!m.vst),m=los(l);if(!m)return;G.veB.push(id);vchod(m,id)}
 // kruh vede na vedlejší patro; q = pevné místo
 function vchod(m,id,o={}){const W=MIST[id];m.vst=id;const b=C.zv.kruh(m,{n:W.n,t:W.v,c:W.c,mod:W.mod,ik:o.ik||{studna:'m_studna',hostinec:'srdce',cizi:'ukol_hrob',vez:'ep_zvonik'}[id]||'hvezda',bot:.55,f:b=>{b.pryc=1;vstup(id,b)},...o});return b}
-function vstup(id,b){const G=C.G,h=G.h,W=MIST[id],g={};for(const k of ULOZ)g[k]=G[k];const obn=S.odloz();G.minc.forEach(c=>{G.mince+=c.n||1});for(const k of VYN)G[k]=[];C.ef?.vymaz();const v=G.vedl={id,W,g,obn,x:b?.x??h.x,z:b?.z??h.z,mod:b?.mod,m:b?.m};G.navs=(G.navs||0)+1;G.kde=W.kde;G.zv=null;G.boj=null;G.boss=null;G.snura=null;G.noc=0;G.hlad=0;G.ukol=null;G.klon=null;G.vir=null;G.pril=null;
+function vstup(id,b){const G=C.G,h=G.h,W=MIST[id],g={};for(const k of ULOZ)g[k]=G[k];const obn=S.odloz();G.minc.forEach(c=>{G.mince+=c.n||1});for(const k of VYN)G[k]=[];C.ef?.vymaz();const v=G.vedl={id,W,g,obn,x:b?.x??h.x,z:b?.z??h.z,mod:b?.mod,m:b?.m};G.navs=(G.navs||0)+1;G.kde=W.kde;G.zv=null;G.taj=null;G.boj=null;G.boss=null;G.snura=null;G.noc=0;G.hlad=0;G.ukol=null;G.klon=null;G.vir=null;G.pril=null;
  const O=W.plan();O.tt=W.tt?W.tt(TEMATA[W.kde]):null;S.generuj(G.patro,'kobka',W.kde,O);G.mist=S.K.mist;G.hrany=S.K.hrany;G.body=[];G.jamy=[];G.m=G.mb=null;G.vyc=0;G.bud=0;G.V={n:'',t:0,tr:0,pu:0,ko:0,d:1e9};for(const m of G.mist){m.stav='klid';m.vid=m.zn=0;m.n=W.n}
  const s=G.mist[0];h.x=s.x;h.z=s.z;postav();zvuk.klid=true;zvuk.tempo=1;W.zacni(v,C);S.ob=[...S.ob];S.pole(h.x,h.z,1);C.kob.vstup(s);W.vstup?.(v,s,C);C.ui.inkoust?.();C.ui.nadpis(W.n);if(!C.sim)G.casy.push({t:1.6,f:()=>C.ui.epitaf?.(W.n,W.v)});C.ui.hud(G);ruch('hrob')}
 function postav(){const G=C.G,h=G.h;h.vx=h.vz=0;h.y=0;h.sk=0;h.kop=null;h.a=PI;C.yaw=PI;h.bx=h.x;h.bz2=h.z;h.nez=1;for(const w of h.zbr)w.dx=null;C.skok=1;C.ui.propad();C.ef?.vymaz()}
 function zpet(){const G=C.G,h=G.h,v=G.vedl;if(!v)return;G.minc.forEach(c=>{G.mince+=c.n||1});for(const k of VYN)if(k!='skv')G[k]=[];v.obn();Object.assign(G,v.g);G.vedl=null;G.boj=null;G.boss=null;C.ui.boss(G,null);G.bezLop=0;G.hlad=0;h.x=v.x;h.z=v.z+1.9;if(S.srazka(h,.38)==1){h.x=v.x;h.z=v.z}postav();if(v.mod)G.body.push({typ:'deko',mod:v.mod,x:v.x,z:v.z,m:v.m,p:0});S.pole(h.x,h.z,1);zvuk.klid=true;zvuk.tempo=1;C.zmn?.();C.ui.inkoust?.();C.ui.mapaK?.();C.ui.hud(G);ruch('zlomek');v.W.po?.(v,C)}
 let mp=null;
-function krok(dw){const G=C.G,v=G.vedl;if(!v)return;v.t=(v.t||0)+dw;if(G.m!=v.mp){v.mp=G.m;v.W.vstup?.(v,G.m,C)}v.W.krok?.(v,dw,C)}
-return{osad,vchod,vstup,zpet,krok,zlost(){const v=C.G.vedl;v?.W.zlost?.(v,C)},kresli(sv,X,zare,c0){const v=C.G.vedl;v?.W.kresli?.(v,C,sv,X,zare,c0)},lopata:(h,uv,ds,sh)=>C.G.vedl?.W.lopata?.(C.G.vedl,C,h,uv,ds,sh),MIST}}
+function krok(dw){const G=C.G,v=G.vedl;if(!v){TJ.krok(dw);return}v.t=(v.t||0)+dw;if(G.m!=v.mp){v.mp=G.m;v.W.vstup?.(v,G.m,C)}v.W.krok?.(v,dw,C)}
+return{osad,vchod,vstup,zpet,krok,zlost(){const v=C.G.vedl;v?.W.zlost?.(v,C)},kresli(sv,X,zare,c0,na){if(!C.G.vedl)TJ.kresli(X,sv,na,c0);const v=C.G.vedl;v?.W.kresli?.(v,C,sv,X,zare,c0)},lopata(h,uv,ds,sh){if(C.G.boss?.k=='provaz'&&!sh.has('prov')&&C.presekni(h))sh.add('prov');C.sraz(h);if(!C.G.vedl)TJ.lopata(h,uv,ds,sh)},tajne:TJ,MIST}}

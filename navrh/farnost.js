@@ -22,6 +22,8 @@ mernik:['The Surveyor','He is measuring a grave for the living.'],
 loutk:['The Puppeteer','She pulls, and the dead dance.'],
 marg:['The Great Bell','It wakes whoever hears it.'],
 sbor:['The Congregation','They prayed for eternal life. This is how they got it.'],
+provaz:['The Ropemaker','The other end was always his.'],
+hrobar:['The Undertaker','He measured you on the way in.'],
 opat:['The Elder','He tied the first knot.'],
 prvni:['Death','It wears the face of whoever comes for it.']};
 // náhodná jména strážců a posílených nepřátel

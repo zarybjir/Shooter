@@ -88,8 +88,8 @@ function krok(dw){const G=C.G,h=G.h,S=C.S;if(G.snura&&(G.snT-=dw)<=0){G.snT=G.bo
  // zamčené mříže
  if(G.up.mapa&&!G.mapO){G.mapO=1;mapa()}
  for(const g of S.brany)if(g.zam&&hypot(g.x-h.x,g.z-h.z)<2.9){if(g.m.typ=='poklad'&&G.klice>0){G.klice--;g.zam=0;zav(g,0);ruch('klic');ruch('mriz');C.ui.vzal('Treasury unlocked');C.ui.mapaK?.()}else if(g.m.typ=='boss'&&C.zv.otevreno()){g.zam=0;zav(g,0);ruch('mriz');C.otres(.6)}else if(!(tKl>G.t)){tKl=G.t+3;C.ui.vzal(g.m.typ=='poklad'?'Locked. The guardian holds the key':C.zv.proc())}}
- if(G.vedl)C.ve.krok(dw);
- if(G.boj&&!G.boj.kon){if(G.vedl)return;const M=G.mb;nasad(M,dw);let hot;if(G.V.boss){hot=!G.boss||G.boss.dead;if(hot&&G.kde==6&&G.bossK=='opat')hot=vstane(M,dw)}else if(G.ukol?.typ=='vycisti'){const zb=G.foes.filter(e=>!e.klam&&e.k!='lihen').length,b=M.b,sp=b.H<=0&&b.T<3;G.ukol.p=max(0,min(1,1-(max(0,b.H)+zb)/max(8,(27+11*tlak_(G.vi)))));G.ukol.zb=zb;hot=(b.H<=.5)&&b.kolo>1&&!zb}else hot=C.uk.krok(dw);if(hot)hotovoBoj(M)}
+ C.ve.krok(dw);
+ if(G.boj&&!G.boj.kon){if(G.boj.vl)return;const M=G.mb;nasad(M,dw);let hot;if(G.V.boss){hot=!G.boss||G.boss.dead;if(hot&&G.kde==6&&G.bossK=='opat')hot=vstane(M,dw)}else if(G.ukol?.typ=='vycisti'){const zb=G.foes.filter(e=>!e.klam&&e.k!='lihen').length,b=M.b,sp=b.H<=0&&b.T<3;G.ukol.p=max(0,min(1,1-(max(0,b.H)+zb)/max(8,(27+11*tlak_(G.vi)))));G.ukol.zb=zb;hot=(b.H<=.5)&&b.kolo>1&&!zb}else hot=C.uk.krok(dw);if(hot)hotovoBoj(M)}
  else if(G.boj?.kon&&(G.konV-=dw)<=0){G.boj=null;G.zmena=null;slozMn(G);C.beh?.();if(G.zlC)G.zl=0;C.obch.fronta()}
  else if(!G.boj&&!G.mz&&(G.urov>0||G.truhly.length||G.fronta?.length)&&!(G.minc.some(c=>c.sber))&&(G.fr=(G.fr||0)+dw)>.45){G.fr=0;C.obch.fronta()}}
 // pole: po pádu opata se hrob otevře a za chvíli vstane Smrt. Vrací, jestli souboj skončil.
