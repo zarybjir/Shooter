@@ -26,7 +26,7 @@ void main(){float t=uT-a0.w,L=a1.w,p=t/L;if(t<0.||p>=1.){gl_Position=vec4(2.,2.,
  else{x.y-=.5*g*t*t;v.y-=g*t;x.y=max(x.y,ze+.02);}
  float tu=a4.z*(1.-exp(-t*2.5));x+=tu*vec3(sin(t*3.1+rn*40.)+.5*sin(t*7.3+rn*91.),.5*sin(t*2.3+rn*70.),cos(t*2.7+rn*55.)+.5*cos(t*6.1+rn*33.));
  float s=mix(a3.x,a3.y,1.-(1.-p)*(1.-p));vec2 q=position.xy,o;vec3 vc=(viewMatrix*vec4(x,1.)).xyz;
- if(ty==2.||ty==5.||ty==7.){vec2 d=(viewMatrix*vec4(v,0.)).xy;float l=length(d);d=l>.001?d/l:vec2(0.,1.);if(ty==7.){l*=smoothstep(0.,.25,p);d=normalize(d+vec2(d.y,-d.x)*.35*sin(t*5.+rn*30.));}o=d*q.y*(s+l*a5.y)+vec2(-d.y,d.x)*q.x*s;}
+ if(ty==2.||ty==5.||ty==7.){vec2 d=(viewMatrix*vec4(v,0.)).xy;float l=length(d);d=l>.001?d/l:vec2(0.,1.);if(ty==7.){l*=smoothstep(0.,.25,p);d=normalize(d+vec2(d.y,-d.x)*.35*sin(t*5.+rn*30.));}o=d*q.y*(s+l*a5.y)+vec2(d.y,-d.x)*q.x*s;/* pravotočivě, zrcadlený čtverec by grafika zahodila */}
  else{float a=rn*6.2832+a5.z*t,c=cos(a),n=sin(a);o=mat2(c,n,-n,c)*(ty==8.||ty==4.?q*vec2(.5,1.):q)*s;}
  vW=x+vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0])*o.x+vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1])*o.y;vK=vec3(ze,s,rn);vc.xy+=o;vH=vc.xy-(viewMatrix*vec4(uHr.xyz,1.)).xy;vQ=q;vC=vec4(a2.rgb*a2.rgb*(a2.rgb*.31+.69),a4.w);vI=vec4(ty,p,a2.w,length(vc));gl_Position=projectionMatrix*vec4(vc,1.);}`;
 const FS=LIT+`uniform float uZt;uniform sampler2D uKn;uniform vec4 uHr;varying vec2 vQ,vH;varying vec4 vC,vI;varying vec3 vW,vK;

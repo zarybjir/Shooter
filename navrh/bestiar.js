@@ -86,7 +86,7 @@ export async function nacti(jmeno){
   return {root,mesh,stin,ti:u.uTi.value,ob:u.uOb,mix,actions,h:g.boundingBox.max.y-g.boundingBox.min.y}
  }
 }
-const JAS={havran:.42},ZB_=new T.Matrix4,ZM=new T.Matrix4,ZQ=new T.Quaternion,ZI=new T.Quaternion,Z1=new T.Vector3,Z2=new T.Vector3;
+const JAS={dvur_kovar:1,dvur_brus:.72,dvur_jeptiska:1,dvur_obchodnik:.72,dvur_alchymista:.95,havran:.42},ZB_=new T.Matrix4,ZM=new T.Matrix4,ZQ=new T.Quaternion,ZI=new T.Quaternion,Z1=new T.Vector3,Z2=new T.Vector3;
 
 const STIN=new T.ShaderMaterial({vertexShader:KOSTI+`void main(){mat4 s=skinWeight.x*getBoneMatrix(skinIndex.x)+skinWeight.y*getBoneMatrix(skinIndex.y)+skinWeight.z*getBoneMatrix(skinIndex.z)+skinWeight.w*getBoneMatrix(skinIndex.w);gl_Position=projectionMatrix*viewMatrix*s*vec4(position,1.);}`,fragmentShader:'void main(){gl_FragColor=vec4(1.);}',side:T.DoubleSide,colorWrite:false});
 export function bestiar(scene,stiny,prog){
