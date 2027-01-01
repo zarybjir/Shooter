@@ -1,5 +1,5 @@
 // Havran (větev Raven ve stromu, uzly 65 až 72): sedí na rameni a na povel hráče střemhlav zaútočí na zaměřeného nepřítele. Sám od sebe nikdy.
-// Tady jsou jen pravidla a dráha letu, kreslí ho havranObraz.js. Stav je v G.vr: {cd, cdM, l: letící ptáci}; prázdné l = sedí na rameni a dá se poslat.
+// Tady jsou jen pravidla a dráha letu, kreslí ho havranObraz.js. Relikvie Raven (letHavrana.js) je tentýž pták: klove sám dál a povel ho na chvíli převezme. Stav je v G.vr: {cd, cdM, l: letící ptáci}; prázdné l = sedí na rameni a dá se poslat.
 // Pták: st vzlet (z ramene) → strem (střemhlav na cíl) → odlet (stoupá od cíle) → navrat (ke hrdinovi, krouží nad ním) → sed (dosedá). Mrchožrout má navíc hod (hostina u padlého).
 import{sin,cos,atan2,hypot,min,max,PI,R,D,uh,abs,mira}from'./pomoc.js';import{ruch}from'./zvuk.js';
 export const CDH=7,KROUZ=3.3;const ZV=1.3;
@@ -15,7 +15,7 @@ const faze=(b,s,T=0)=>{b.st=s;b.t=0;b.T=T;b.x0=b.x;b.y0=b.y;b.z0=b.z};
 const strem=b=>{const c=b.c;faze(b,'strem',max(.24,hypot(c.x-b.x,c.z-b.z)/(b.hl?21:19)))};
 function posli(){const G=C.G,h=G.h,V=st();if(!um('h_let')||G.stav!='hra')return false;if(!G.boj||G.boj.kon)return false;if(V.l.length||V.cd>0){ruch('prazdno');return false}
  const c=koho(h);if(!c){C.ui.vzal('No target in range');return false}
- V.cd=V.cdM=CDH*(um('m_rych')?.8:1);V.l=[ptak(rameno(h),c,1)];V.zab=0;ruch('havran');G.vrN=(G.vrN||0)+1;
+ V.cd=V.cdM=CDH*(um('m_rych')?.8:1);V.l=[ptak(G.up.havran&&G.hav?{x:G.hav.x,y:G.hav.y??2.48,z:G.hav.z}:rameno(h),c,1)];V.zab=0;ruch('havran');G.vrN=(G.vrN||0)+1;
  if(um('kl_hej')){const u=new Set([c]);for(let i=0;i<5;i++){let e=koho(h,u);if(e)u.add(e);else e=[...u][i%u.size];const a=i*2*PI/5+R()*.8,b=ptak({x:h.x+sin(a)*7,y:6.5+R()*1.5,z:h.z+cos(a)*7},e,0);b.T=.12+i*.07;b.a=a+PI;V.l.push(b)}}
  return true}
 // zásah: rána a účinek podle větve
@@ -43,7 +43,7 @@ function krok(I,dh,dw){const G=C.G,h=G.h;if(!um('h_let')){if(G.vr)G.vr.l=[];retu
   else if(b.st=='hod'){const q=min(1,b.t/b.T),s=q*(2-q);b.x=b.x0+(b.m.x-b.x0)*s;b.z=b.z0+(b.m.z-b.z0)*s;b.y=b.y0+(.25-b.y0)*q*q;if(b.t>=b.T+.55){C.vy.vrat(30);G.vrJ=(G.vrJ||0)+1;if(G.vrJ%3==0)C.lec(1);C.fx({k:'duse',x:b.x,z:b.z,y:.2,t:.6,m:.6,s:.7});ruch('leci');b.vy=6;faze(b,'navrat')}}
   else if(b.st=='navrat'){// krouží nad hrdinou, dokud není zase připravený
    if(!b.hl){b.vy+=(6-b.vy)*min(1,dh*3);const u=atan2(b.x-h.x,b.z-h.z);b.vx+=(sin(u)*13-b.vx)*min(1,dh*3);b.vz+=(cos(u)*13-b.vz)*min(1,dh*3);if(b.t>1.1)b.pryc=1}
-   else{const u=G.cas*2.1,tx=h.x+sin(u)*2.3,tz=h.z+cos(u)*2.3,l=hypot(tx-b.x,tz-b.z),v=min(l*4.5,15),q=min(1,dh*7);b.vx+=((tx-b.x)/(l||1)*v-b.vx)*q;b.vz+=((tz-b.z)/(l||1)*v-b.vz)*q;b.vy+=(max(-6,min(6,(KROUZ-b.y)*4))-b.vy)*q;if(b.ko&&hypot(b.x-h.x,b.z-h.z)<3){C.hodM(h.x,h.z,b.ko);ruch('mince');b.ko=0}if((V.cd<=.3||klid)&&hypot(b.x-h.x,b.z-h.z)<3.4)faze(b,'sed',.3)}
+   else{const u=G.cas*2.1,tx=h.x+sin(u)*2.3,tz=h.z+cos(u)*2.3,l=hypot(tx-b.x,tz-b.z),v=min(l*4.5,15),q=min(1,dh*7);b.vx+=((tx-b.x)/(l||1)*v-b.vx)*q;b.vz+=((tz-b.z)/(l||1)*v-b.vz)*q;b.vy+=(max(-6,min(6,(KROUZ-b.y)*4))-b.vy)*q;if(b.ko&&hypot(b.x-h.x,b.z-h.z)<3){C.hodM(h.x,h.z,b.ko);ruch('mince');b.ko=0}if(G.up.havran&&b.t>.25){/* má i relikvii: dál klove sám */Object.assign(G.hav||(G.hav={}),{x:b.x,y:b.y,z:b.z,a:b.a,cd:.8,let:1,ponor:0});b.pryc=1}else if((V.cd<=.3||klid)&&hypot(b.x-h.x,b.z-h.z)<3.4)faze(b,'sed',.3)}
    b.x+=b.vx*dh;b.y+=b.vy*dh;b.z+=b.vz*dh}
   else if(b.st=='sed'){const r=rameno(h),q=min(1,b.t/b.T),s=q*q*(3-2*q);b.x=b.x0+(r.x-b.x0)*s;b.y=b.y0+(r.y-b.y0)*s+sin(q*PI)*.25;b.z=b.z0+(r.z-b.z0)*s;if(q>=1){b.pryc=1;if(klid)V.cd=0;if(!C.sim)C.hao?.dosed(r)}}
   // zloděj: cestou bere nepřátelům střely ze vzduchu, za každou přinese minci

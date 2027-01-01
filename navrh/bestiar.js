@@ -45,10 +45,10 @@ export async function nacti(jmeno){
  const tex=new T.Texture(await createImageBitmap(new Blob([new Uint8Array(buf,off+(b.byteOffset||0),b.byteLength)],{type:img.mimeType})));
  tex.flipY=false;tex.generateMipmaps=true;tex.minFilter=T.LinearMipmapLinearFilter;tex.anisotropy=4;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.needsUpdate=true;
  const obr=async i=>{const q=d.bufferViews[d.images[d.textures[i].source].bufferView],x=new T.Texture(await createImageBitmap(new Blob([new Uint8Array(buf,off+(q.byteOffset||0),q.byteLength)],{type:d.images[d.textures[i].source].mimeType})));x.flipY=false;x.wrapS=x.wrapT=T.RepeatWrapping;x.minFilter=T.LinearMipmapLinearFilter;x.needsUpdate=true;return x};
- const nor=d.materials[0].normalTexture?await obr(d.materials[0].normalTexture.index):tex;
+ const nor=d.materials[0].normalTexture?await obr(d.materials[0].normalTexture.index):jmeno==='havran'?new T.DataTexture(new Uint8Array([128,128,255,255]),1,1):tex;nor.needsUpdate=true;
  const clips=d.animations.map(a=>new T.AnimationClip(a.name,-1,a.channels.map(c=>{
   const s=a.samplers[c.sampler],t=c.target,Track=t.path==='rotation'?T.QuaternionKeyframeTrack:T.VectorKeyframeTrack;
-  return new Track(d.nodes[t.node].name+(t.path==='rotation'?'.quaternion':'.position'),data(s.input),data(s.output))
+  return new Track(d.nodes[t.node].name+(t.path==='rotation'?'.quaternion':t.path==='scale'?'.scale':'.position'),data(s.input),data(s.output))
  })));
  const inv=data(d.skins[0].inverseBindMatrices),nodes=d.nodes;
  return function instance(){
@@ -63,7 +63,7 @@ export async function nacti(jmeno){
   return {root,mesh,stin,ti:u.uTi.value,ob:u.uOb,mix,actions,h:g.boundingBox.max.y-g.boundingBox.min.y}
  }
 }
-const JAS={};
+const JAS={havran:.62};
 const STIN=new T.ShaderMaterial({vertexShader:KOSTI+`void main(){mat4 s=skinWeight.x*getBoneMatrix(skinIndex.x)+skinWeight.y*getBoneMatrix(skinIndex.y)+skinWeight.z*getBoneMatrix(skinIndex.z)+skinWeight.w*getBoneMatrix(skinIndex.w);gl_Position=projectionMatrix*viewMatrix*s*vec4(position,1.);}`,fragmentShader:'void main(){gl_FragColor=vec4(1.);}',side:T.DoubleSide,colorWrite:false});
 export function bestiar(scene,stiny,prog){
  const cache=new Map(),slib=new Map(),pool=new Map(),active=new Map(),disabled=new URLSearchParams(location.search).get('modely')==='classic';

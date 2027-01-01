@@ -9,7 +9,7 @@ const klicJ=k=>KLICE.includes(k);
 export const KOREN=[['Firm grip','sila',6],['Heavy hand','w_ruka'],['Loose grip','w_duch'],['Slow burn','zar',12],['Held note','s_sil'],['Short fuse','s_lev'],['Callus','zivot',5],['Deep breath','h_dech'],['Thick skin','h_kuze']],ROUB=[['Shared sap','g_l'],['Shared shade','g_p']];
 const CKOR='#d8c49a',CROUB='#c9d2dc',CHAV='#9fb4e8';
 // havran: [název, schopnost, ikona]; pravidla jsou v havran.js, společné všem povoláním
-export const HAVRAN=[['Raven','h_let','r_havran'],['Go for the eyes','h_oci','oko_p'],['Open wound','h_trh','kapka'],['No rest','h_rych','r_stridani'],['Pickpocket','h_kra','mince'],['Carrion','h_mrc','kosti'],['Second pass','h_dva','evoluce'],['An Unkindness','kl_hej','r_mouchy']];
+export const HAVRAN=[['Raven','h_let','r_havran'],['Go for the eyes','h_oci','oko_p'],['Open wound','h_trh','kapka'],['No rest','h_rych','kl_beh'],['Pickpocket','h_kra','mince'],['Carrion','h_mrc','kosti'],['Second pass','h_dva','l_kruh'],['An Unkindness','kl_hej','ptak']];
 export const stromy={
 hrobnik:[
  v('hrob','Death knell','#a9ecc2',12,'Drains up to four targets. Each restores 1 health.',['Steady hand','sila',5],['Grave soil','zivot',3],['Second toll','ozv'],['Mass funeral','sir'],['Final breath','z_slab'],['Ledger of the dead','k_ser'],'Double healing','kl_zen',[['Cold hands','krit',6],['Long watch','regen',3],['led'],['leb'],[['Last mourner','z_sam'],['Full churchyard','z_dav']],[['Tithe of life','k_lec'],['Reaping pace','k_rych']],'kl_sber']),

@@ -1,4 +1,5 @@
 // Relikvie: platí pro celý běh. [název, popis, vzácnost]; vzácnost 1 běžná, 2 vzácná, 3 prokletá (silná, ale s cenou)
+import {letHavrana} from './letHavrana.js';
 import{mira,sin,cos,atan2,hypot,PI,min,max,R,los,D}from'./pomoc.js';import{ruch}from'./zvuk.js';import{ZB}from'./zbrane.js';import{RE2,relikvie2}from'./relikvie2.js';import'./ikony_znovu.js';
 export const RE={
 uskok:['Pipe','Stamina for one extra dodge',2],popel:['Ashes','Dodging leaves a burning trail',1],stin:['Mirror shard','Dodging leaves a shadow that explodes',1],zlom:['Hourglass','Longer slow motion after a perfect dodge',2],mysi:['Mouse hide','Grazing a shot gives double charge',1],jehly:['Pincushion','Grazing a shot fires a needle',1],vyboj:['Lightning rod','Dodging through an enemy strikes it with lightning',1],vitr:['Tailwind','Faster fire for a moment after dodging',1],rubas:['Shroud','A perfect dodge hides you for two seconds',2],
@@ -43,4 +44,4 @@ krok(dt,dw){const G=C.G,h=G.h;if(u('zubz')&&G.mince>(G.zubM??G.mince)){G.zubN=(G
 
  if(u('strazna')){const n=u('strazna');h.str=(h.str||0)+dt*3.4;for(let i=0;i<n;i++){const a=h.str+i*6.283/n,x=h.x+sin(a)*1.7,z=h.z+cos(a)*1.7;for(const k of G.kul)if(k.t>0&&!k.sekera&&hypot(k.x-x,k.z-z)<k.r+.42&&!(h.strC>G.t)){k.t=0;h.strC=G.t+.35;ruch('cink');C.jiskry(x,1.2,z,6,'#ffe9a0',12)}for(const e of G.foes)if(!e.dead&&!(e.sn>0)&&hypot(e.x-x,e.z-z)<e.r+.4&&!(e.strT>G.t)){e.strT=G.t+.5;C.zran(e,2.2*sil(),a+PI/2,5)}}}
  if(u('bludicka')){h.blu=(h.blu||0)-dw;if(h.blu<=0){h.blu=.5;for(const e of G.foes)if(!e.dead&&!(e.sn>0)&&D(e,h)<4.4){e.oh=max(e.oh||0,2+2*u('bludicka'));e.ohS=max(e.ohS||1,sil());e.oht=1.6}}}
- if(u('havran')){const v=G.hav||(G.hav={x:h.x,z:h.z,cd:0,a:0});v.cd-=dw;const c=G.boj&&v.cd<.35?C.cilOd(h.x,h.z,11):null,tx=c?c.x:h.x+sin(G.cas*1.6)*1.8,tz=c?c.z:h.z+cos(G.cas*1.6)*1.8,a=atan2(tx-v.x,tz-v.z),d=hypot(tx-v.x,tz-v.z),s=min(d*5,c?21:9);v.x+=sin(a)*s*dw;v.z+=cos(a)*s*dw;v.a=a;v.let=c?.5:1;if(c&&d<.8&&v.cd<=0){v.cd=1.5;C.zran(c,(4+2*u('havran'))*sil(),a,5);if(R()<.3)C.hodM(c.x,c.z,1)}}}}}
+ /* na povel ze stromu letí tentýž havran, relikvie zatím čeká */if(u('havran')&&!C.ha.leti())letHavrana(C,dw,u('havran'),sil,R)}}}
