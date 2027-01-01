@@ -8,7 +8,7 @@ const KOSTI=`#include <common>
 const VS=KOSTI+`centroid varying vec3 vN,vW;varying vec2 vU;
 void main(){mat4 s=skinWeight.x*getBoneMatrix(skinIndex.x)+skinWeight.y*getBoneMatrix(skinIndex.y)+skinWeight.z*getBoneMatrix(skinIndex.z)+skinWeight.w*getBoneMatrix(skinIndex.w);vec4 p=s*vec4(position,1.);vN=mat3(s)*normal;vW=p.xyz;vU=uv;gl_Position=projectionMatrix*viewMatrix*p;}`;
 const FS=LIT+`uniform sampler2D uBarva,uNormaly;uniform vec4 uTi;uniform float uJas,uOb,uZh;uniform vec4 uTon;centroid varying vec3 vN,vW;varying vec2 vU;
-void main(){vec3 v=normalize(cameraPosition-vW),n=normalize(vN);if(dot(n,v)<-.25)n=-n;vec3 ba=texture2D(uBarva,vU).rgb;/* sjednocení s barvami první podoby: sytost, odstín a zbarvení tmavých míst */if(uTon.x<1.){float lu=dot(ba,vec3(.3,.59,.11));ba=mix(vec3(lu),ba,uTon.x)*uTon.yzw;ba*=mix(vec3(1.3,.82,.78),vec3(1.),smoothstep(.06,.24,lu));}vec3 al=li(ba)*uJas;/* rozžhavená místa: sytě červená v textuře */vec3 zh=vec3(0.);if(uZh>0.){float zm=smoothstep(.14,.42,ba.r-max(ba.g,ba.b)*1.15);zh=li(vec3(1.,.36,.1))*zm*uZh*(1.3+1.6*ba.r);}float nl=1.-abs(dot(n,v));
+void main(){vec3 v=normalize(cameraPosition-vW),n=normalize(vN);if(dot(n,v)<-.25)n=-n;vec3 ba=texture2D(uBarva,vU).rgb;/* sjednocení s barvami první podoby: sytost, odstín a zbarvení tmavých míst */if(uTon.x<1.){float lu=dot(ba,vec3(.3,.59,.11)),sy=max(ba.r,ba.g)-min(ba.g,ba.b);ba=mix(vec3(lu),ba,uTon.x)*uTon.yzw;ba*=mix(vec3(1.5,.66,.64),vec3(1.),max(smoothstep(.1,.28,lu),smoothstep(.05,.12,sy)));}vec3 al=li(ba)*uJas;/* rozžhavená místa: sytě červená v textuře */vec3 zh=vec3(0.);if(uZh>0.){float zm=smoothstep(.14,.42,ba.r-max(ba.g,ba.b)*1.15);zh=li(vec3(1.,.36,.1))*zm*uZh*(1.3+1.6*ba.r);}float nl=1.-abs(dot(n,v));
  if(uLev>.5){vec3 o=lacine(al,vW,n)+al*.14+zh;if(uPosv.x>0.)o+=scena(al,n,nl*.85,.2);if(uTi.a>0.){vec3 t=li(uTi.rgb);o=mix(o,t*(.3+.5*nl),uTi.a*.45)+t*pow(nl,2.2)*uTi.a*1.6;}gl_FragColor=vec4(dalkaL(min(o,vec3(2.6)),vW),uOb);return;}
  vec3 dx=dFdx(vW),dy=dFdy(vW);vec2 ux=dFdx(vU),uy=dFdy(vU);vec3 tx=dx*uy.y-dy*ux.y,ty=dy*ux.x-dx*uy.x;float q=inversesqrt(max(max(dot(tx,tx),dot(ty,ty)),1e-12));vec2 h=texture2D(uNormaly,vU).rg*2.-1.;n=normalize(n+(tx*h.x+ty*h.y)*q*.8);
  float ro=.66+min(.3,length(fwidth(n))*.6),s=stin(vW,normalize(vN));vec3 o=okoli(al,0.,ro,n,v)*1.2+brdf(al,0.,ro,n,v,uKey,li(uKeyC)*uKeyT*1.05*s*mesic(vW))+lampy(al,0.,ro,vW,n,v,.45)+al*(vec3(.1,.09,.085)+.3*li(uAmb));
@@ -67,7 +67,7 @@ export async function nacti(jmeno){
   return {root,mesh,stin,ti:u.uTi.value,ob:u.uOb,mix,actions,h:g.boundingBox.max.y-g.boundingBox.min.y}
  }
 }
-const JAS={havran:.42},TON={brez2:[.3,.98,.95,.87]},ZB_=new T.Matrix4,ZM=new T.Matrix4,ZQ=new T.Quaternion,ZI=new T.Quaternion,Z1=new T.Vector3,Z2=new T.Vector3;
+const JAS={havran:.42,zvonik_boss2:2.3},TON={brez2:[.3,.98,.95,.87]},ZB_=new T.Matrix4,ZM=new T.Matrix4,ZQ=new T.Quaternion,ZI=new T.Quaternion,Z1=new T.Vector3,Z2=new T.Vector3;
 
 const STIN=new T.ShaderMaterial({vertexShader:KOSTI+`void main(){mat4 s=skinWeight.x*getBoneMatrix(skinIndex.x)+skinWeight.y*getBoneMatrix(skinIndex.y)+skinWeight.z*getBoneMatrix(skinIndex.z)+skinWeight.w*getBoneMatrix(skinIndex.w);gl_Position=projectionMatrix*viewMatrix*s*vec4(position,1.);}`,fragmentShader:'void main(){gl_FragColor=vec4(1.);}',side:T.DoubleSide,colorWrite:false});
 export function bestiar(scene,stiny,prog){

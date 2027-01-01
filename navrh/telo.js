@@ -296,6 +296,8 @@ float lom(vec3 p){return .67*smog(p*9.)+.24*smog(p*23.)+.09*smog(p*58.);}
    te.obrVid=false;
    for(const a of sady.values())if(a){a.telo.visible=a.stin.visible=false;for(const q of a.kusy||[])q.telo.visible=q.stin.visible=false}
   },
+  // klidové polohy kloubů obra, pro srovnání velikosti s druhou podobou
+  klouby:k=>sady.get(k)?.O,
   // Kusy strhané z původního těla při proměně (promenaObraz.js): část sítě se společnými body a texturou, ale s vlastní tuhou polohou.
   // vyber(kost,x,y,z,O) dostane hlavní kost a klidovou polohu středu trojúhelníku, vrátí číslo kusu, nebo -1. Vrací null, dokud se síť nenačte.
   rozeber(k,vyber,n){

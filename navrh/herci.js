@@ -15,7 +15,7 @@ const POV={
  zvonik:{klid:'klid',chuze:'nese',beh:'beh',kr:KR({L:1.4,zd:.16,dos:.4,S:[.68,.5]}),ot:3.6,tu:8,drz:0,na:[.14,0]}};
 // Druhé podoby bossů (modely brez2, bvdo2, kat2, zvonik_boss, zvonik_boss2): kreslí je bestiar.js, když má nepřítel e.mdl. tez = jak ztěžka šlape, ryc = rychlost postoje.
 Object.assign(POV,{
- brez2:{klid:'klid',chuze:'nese',beh:'beh',kr:KR({L:1.5,zd:.14,dos:.42,S:[.7,.5]}),ot:3.4,tu:8,drz:0,na:[.1,0],tez:1,ryc:.6},
+ brez2:{klid:'klid',chuze:'nese',beh:'beh',kr:KR({L:1.5,zd:.14,dos:.42,S:[.7,.5]}),ot:3.4,tu:8,drz:0,na:[.36,-.32]/* shrbený jako v první fázi, jinak by proměnou povyrostl */,tez:1,ryc:.6},
  bvdo2:{klid:'klid',chuze:'kracej',beh:'chuze',kr:KR({L:1.1,zd:.05,dos:.34,S:[.66,.5]}),ot:4.4,tu:9,drz:0,na:[.04,-.04],tez:0,ryc:.55},
  kat2:{klid:'shrb',chuze:'chuze',beh:'beh',kr:KR({L:1.8,zd:.12,dos:.46,S:[.66,.44]}),ot:4,tu:9,drz:0,na:[-.18,.02],tez:.6,ryc:.6},
  zvonik_boss:{klid:'klid',chuze:'nese',beh:'beh',kr:KR({L:1.1,zd:.13,dos:.36,S:[.72,.54]}),ot:3,tu:7,drz:0,na:[.06,0],tez:1.3,ryc:.5},
@@ -118,8 +118,8 @@ const QP=new T.Quaternion,QS=new T.Quaternion,VP=new T.Vector3,VQ=new T.Vector3;
 function navic(K,e,t,d){const nap=q_.nap?E(q_.nap*1.5):0,ut=q_.ut?min(1,K.ul*3):q_.nap&&K.ut?.hned?hl(.86,1,q_.nap):0,mr=e.dead||e.klek>0?1:0;for(const o of K.nav){const b=o.b;
  if(o.vis){/* závěs v soustavě postavy */QP.identity();VP.copy(b.position);for(let r=b.parent;r&&r.isBone;r=r.parent){VP.applyQuaternion(r.quaternion).add(r.position);QP.premultiply(r.quaternion)}if(o.p&&d>0){const ax=(VP.x-o.p[0])/d,az=(VP.z-o.p[2])/d;o.vx+=(ax-(o.lx||0))*-1.5;o.vz+=(az-(o.lz||0))*1.5;o.lx=ax;o.lz=az}o.p=[VP.x,VP.y,VP.z];const w=K.v*.05*K.lz;if(d>0){const n=Math.ceil(d*120),h=d/n;for(let i=0;i<n;i++){o.vx+=(-o.x*46-o.vx*3.2)*h;o.vz+=((w-o.z)*46-o.vz*3.2)*h;o.x=cl(o.x+o.vx*h,-1.1,1.1);o.z=cl(o.z+o.vz*h,-1.1,1.1)}}
   QS.setFromEuler(eu.set(o.z-(o.b.name==='Srdce'?.16:0),0,o.x));b.quaternion.copy(QP.invert()).multiply(QS);continue}
-  const no_=(o.dru==='A'?0:2)+(o.q>0?0:1);if(o.rad===1){const p=e.pr,z=e.noz>>no_&1?0:p?cl((p.t-NOHY[no_])/.2,0,1):1,zo=p&&z>0&&z<=1?1+.32*sin(PI*min(1,(p.t-NOHY[no_])/.38)):1;o.sc=(o.sc??z)+(z-(o.sc??z))*min(1,d*(z?22:60)+(p?.5:0));b.scale.setScalar(max(.001,o.sc*zo))}
- const tn=mr?-.55:nap*(1-ut)+.06*sin(t*1.4+o.i*1.9),tu=ut;if(d>0){const n=Math.ceil(d*120),h=d/n;for(let i=0;i<n;i++){o.vn+=((tn-o.n)*190-o.vn*20)*h;o.n+=o.vn*h;o.vu+=((tu-o.u)*420-o.vu*32)*h;o.u+=o.vu*h}}
+  const no_=(o.dru==='A'?0:2)+(o.q>0?0:1);if(o.rad===1){const p=e.pr,z=e.noz>>no_&1?0:p?cl((p.t-NOHY[no_])/.2,0,1):1,zo=p&&z>0&&z<=1?1+.32*sin(PI*min(1,(p.t-NOHY[no_])/.38)):1;o.sc=(o.sc??z)+(z-(o.sc??z))*min(1,d*(z?22:60)+(p?.5:0));b.scale.setScalar(max(.001,o.sc*zo*1.22))/* o pětinu větší než v modelu, aby byly čitelné shora */}
+ const tn=mr?-.55:e.pr&&e.pr.t>e.pr.uder?1.15:/* při proměně se nohy rozevřou naplno */nap*(1-ut)+.06*sin(t*1.4+o.i*1.9),tu=ut;if(d>0){const n=Math.ceil(d*120),h=d/n;for(let i=0;i<n;i++){o.vn+=((tn-o.n)*190-o.vn*20)*h;o.n+=o.vn*h;o.vu+=((tu-o.u)*420-o.vu*32)*h;o.u+=o.vu*h}}
  if(nohaDo(K,e,o,no_,d))continue;
  const r=o.rad,q=o.q,f=o.dru==='A'?1:.7,k=K.jde*.07*sin(K.p*2*PI+(o.dru==='A'?0:PI)+(q>0?0:PI));/* články: kořen zvedá a otáčí dopředu, další se rozevírají */
  if(r===1)b.quaternion.setFromEuler(eu.set(.1*o.n-.25*o.u,-q*(.95*o.u*f-.2*o.n)+k,q*(.38*o.n*f-.3*o.u)));else if(r===2)b.quaternion.setFromEuler(eu.set(-.35*o.u,-q*.35*o.u,q*(.5*o.n-.25*o.u)+k));else if(r===3)b.quaternion.setFromEuler(eu.set(-.5*o.u,0,q*(.45*o.n-.1*o.u)));else b.quaternion.setFromEuler(eu.set(-.35*o.u,0,q*(.3*o.n)))}}
@@ -140,7 +140,7 @@ function nohaDo(K,e,o,i,d){let g=e.uv&&e.uv.i===i&&e.st==='uvizla'?{x:e.uv.x,z:e
  const c=K.noh4||(K.noh4=[{w:0},{w:0},{w:0},{w:0}]),s=c[i];if(o.rad===1){s.w+=((g?1:0)-s.w)*min(1,d*(g?16:7));if(g)s.g={x:g.x,z:g.z,u:min(1,g.t/g.m)};s.q=null}if(s.w<.02||!s.g)return 0;const b=o.b;
  if(o.rad===1){const S=K.mS,a=K.sa,u=s.g.u,y=u<.62?mix(1.1,2.3,u/.62):mix(2.3,0,((u-.62)/.38)**2)-.05;
   QP.identity();VP.copy(b.position);for(let r=b.parent;r&&r.isBone;r=r.parent){VP.applyQuaternion(r.quaternion).add(r.position);QP.premultiply(r.quaternion)}
-  const dx=(s.g.x-e.x)/S,dz=(s.g.z-e.z)/S;CI.set(dx*cos(a)-dz*sin(a),y-K.zm,dx*sin(a)+dz*cos(a));const k=[b,b.children[0],b.children[0]?.children[0],b.children[0]?.children[0]?.children[0]].filter(Boolean),l=k.slice(1).map(x=>x.position.length());l.push(l[l.length-1]*1.15);const L1=l[0]+(l[1]||0),L2=(l[2]||0)+(l[3]||0);
+  const dx=(s.g.x-e.x)/S,dz=(s.g.z-e.z)/S;CI.set(dx*cos(a)-dz*sin(a),y-K.zm,dx*sin(a)+dz*cos(a));const k=[b,b.children[0],b.children[0]?.children[0],b.children[0]?.children[0]?.children[0]].filter(Boolean),l=k.slice(1).map(x=>x.position.length()*1.22);l.push(l[l.length-1]*1.15);const L1=l[0]+(l[1]||0),L2=(l[2]||0)+(l[3]||0);
   SM.copy(CI).sub(VP);let D0=SM.length();SM.divideScalar(D0);D0=min(D0,(L1+L2)*.995);const h=(L1*L1-L2*L2+D0*D0)/(2*D0),v=sqrt(max(0,L1*L1-h*h));KN.set(0,1,0).addScaledVector(SM,-SM.y).normalize().multiplyScalar(v).addScaledVector(SM,h);s.d1=KN.clone().normalize();s.d2=SM.multiplyScalar(D0).sub(KN).clone().normalize();s.qp=QP.clone()}
  const dir=o.rad<3?s.d1:s.d2,ch=b.children.find(x=>x.isBone);VQ.copy(ch?ch.position:b.position).normalize();QS.setFromUnitVectors(VQ,dir);Q4.copy(s.qp).invert().multiply(QS);/* s vahou, ať se noha ze země vrací plynule */b.quaternion.slerp(Q4,o.rad===1?1:1);if(s.w<.98&&!g)b.quaternion.slerp(Q0.identity(),1-s.w);s.qp=QS.clone();return 1}
 const PR=[],KG0={m:[],f:[],L:2,vb:3,S:[.6,.4],zd:0,dos:1,prah:9};

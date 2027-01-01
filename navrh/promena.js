@@ -26,12 +26,12 @@ const DEJ={
 brez(e,p,t0,t){zvuky([[.4,'retez'],[.62,'retez'],[.84,'retez']],t0,t);if(t>.35&&t<1.05&&R()<.3)C.otres(.1);
  if(t0<p.uder&&t>=p.uder){ruch('lustr');ruch('boss');C.stopni(.09);C.otres(1.5);zem(e,2.6);C.jiskry(e.x+sin(e.a),5,e.z+cos(e.a),18,'#ffdfae',15);
   // krev z řemínků, které držely v kůži, a střepy klece
-  C.jiskry(e.x+sin(e.a)*.8,4.8,e.z+cos(e.a)*.8,34,C.S.S.krev,13,e.a,1.5);for(let i=0;i<5;i++)C.skvrna(e.x+sin(e.a)*(1+i*.8)+(R()-.5)*2,e.z+cos(e.a)*(1+i*.8)+(R()-.5)*2,.5+R()*.8,'#4a0a10');rozlet(e,5,9,kus('kuStrep',.13,5));
+  C.jiskry(e.x+sin(e.a)*.8,4.8,e.z+cos(e.a)*.8,34,C.S.S.krev,13,e.a,1.5);for(let i=0;i<5;i++)C.skvrna(e.x+sin(e.a)*(1+i*.8)+(R()-.5)*2,e.z+cos(e.a)*(1+i*.8)+(R()-.5)*2,.5+R()*.8,'#4a0a10');C.kour(e.x+sin(e.a),4.6,e.z+cos(e.a),12,.9,['#6a1016','#3e0a0e'],5);rozlet(e,5,9,kus('kuStrep',.13,5));
   // maska dopadne před něj a zůstane tam po celý souboj
   const b=e.a+.5*e.sm,q=C.vArene(e.x+sin(b)*4.6,e.z+cos(b)*4.6);e.msk={st:'zem',x:q[0],z:q[1],t:0}}
  if(t0<1.5&&t>=1.5){ruch('vrceni');ruch('boss');C.otres(1.2);zem(e,1.8)}if(t>1.5&&t<2&&R()<.35)C.otres(.35)},
 bvdo(e,p,t0,t){zvuky([[.36,'nit'],[.58,'nit'],[.74,'nit'],[.86,'nit']],t0,t);
- if(t0<p.uder&&t>=p.uder){ruch('sykot');ruch('sek');C.stopni(.07);C.otres(.9);/* cáry závoje se snášejí kolem ní */rozlet(e,5,16,kus('kuCar',.34,4.2,24))}
+ if(t0<p.uder&&t>=p.uder){ruch('sykot');ruch('sek');C.stopni(.07);C.otres(.9);/* cáry závoje se snášejí kolem ní */rozlet(e,5,16,kus('kuCar',.52,4.6,24))}
  NOHY.forEach((q,i)=>{if(t0<q&&t>=q){ruch('kosti');ruch('zabod');C.otres(.55);const b=e.a+(i%2?-1:1)*(1.2+.5*(i>>1));C.jiskry(e.x+sin(b)*1.6,4.6,e.z+cos(b)*1.6,9,'#efe6d0',13,b);if(!C.sim)for(let j=0;j<4;j++)kus('kuStrep',.16,5)(b,sin(b+(R()-.5)),cos(b+(R()-.5)),e.x,4.4,e.z)}});
  if(t0<1.8&&t>=1.8){ruch('umir');ruch('sykot');C.otres(1);zem(e,2)}},
 kat(e,p,t0,t){PLATY.forEach((q,i)=>{if(t0<q&&t>=q){ruch(i%2?'cink':'lustr');C.otres(.32);const b=i*2.1;C.jiskry(e.x+sin(b)*.9,2+i%4,e.z+cos(b)*.9,8,'#ffd9a0',11,b)}});
@@ -66,7 +66,7 @@ brez(e,dt,d,a,c){const G=C.G,h=G.h,m=e.msk,nas=m?.st=='nas';
 bvdo(e,dt,d,a,c){const G=C.G,h=G.h,n=4-pocet(e.noz||0);
  if(e.st=='jde'&&e.t<0&&(e.novy2||R()<.5)){e.i=0;e.ak=e.novy2||e.ak!='bodani'&&R()<.6?'bodani':'klec';if(e.ak=='bodani'&&n<1)e.ak='klec';e.novy2=0;nap(e,e.ak=='klec'?.6:.5,0,false,e.ak);return true}
  if(e.ak=='bodani'){if(e.st=='nap'){toc(e,a,dt,6);if(d>6.5)jdi(e,a,7);if(e.t<=0){e.st='boda';e.t=9;e.vk=0;e.bod=[]}return true}
-  if(e.st=='boda'){toc(e,a,dt,4);if(d>6)jdi(e,a,6);else if(d<2.5)jdi(e,a+PI,4);e.vk-=dt;const l=volne(e.noz||0);if(e.vk<=0&&e.bod.length<n+1){e.vk=.36;const i=l[e.bod.length%l.length],k=.34,q=[h.x+h.vx*k*.8,h.z+h.vz*k*.8],b=atan2(q[0]-e.x,q[1]-e.z),v=min(7.2,hypot(q[0]-e.x,q[1]-e.z)),x=e.x+sin(b)*v,z=e.z+cos(b)*v;lah('bodn',x,z,.34,{r:1.3});e.bod.push({i,x,z,t:0,m:.34*1.6});ruch('nap',e)}
+  if(e.st=='boda'){toc(e,a,dt,4);if(d>6)jdi(e,a,6);else if(d<2.5)jdi(e,a+PI,4);e.vk-=dt;const l=volne(e.noz||0);if(e.vk<=0&&e.bod.length<n+1){e.vk=.42;const i=l[e.bod.length%l.length],k=.44,q=[h.x+h.vx*k*.8,h.z+h.vz*k*.8],b=atan2(q[0]-e.x,q[1]-e.z),v=min(7.2,hypot(q[0]-e.x,q[1]-e.z)),x=e.x+sin(b)*v,z=e.z+cos(b)*v;lah('bodn',x,z,.44,{r:1.6});e.bod.push({i,x,z,t:0,m:.44*1.6});ruch('nap',e)}
    for(const q of e.bod)q.t+=dt;const q=e.bod.at(-1);if(e.bod.length>n&&q.t>q.m){e.st='uvizla';e.t=2.1;e.uv={i:q.i,x:q.x,z:q.z,hp:e.hp};ruch('sykot')}return true}
   if(e.st=='uvizla'){/* zabodnutá noha drží: úder lopatou nebo souvislá palba ji odsekne */const u=e.uv;if(u&&u.hp-e.hp>e.max*.055)usekni(e);else if(e.t<=0){e.uv=null;odd(e,.5)}return true}}
  if(e.ak=='klec'){if(e.st=='nap'&&!e.sev){toc(e,a,dt,8);if(e.t<=0){e.st='let';e.t=e.nt=.9;e.x0=e.x;e.z0=e.z;[e.tx,e.tz]=C.vArene(h.x+h.vx*.25,h.z+h.vz*.25,1.4);lah('skok',e.tx,e.tz,.9/1.6,{r:2.7,nic:1});ruch('uskok')}return true}
