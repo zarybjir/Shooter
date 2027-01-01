@@ -68,11 +68,11 @@ bic(x,y,z,a,c,k){sek(x,y,z,a+PI/2,.8,c,.12);p(D.zasah,x,y,z,0,0,0,.11,.4*k,.8*k,
 zalm(x,y,z,a,c,k){rozstrik(D.ulomek,x,y,z,a,2.4,4,5,'#f2ecd8',.09,.07,6,.7);p(D.zar,x,y,z,0,0,0,.09,.35*k,.7*k,c,.7)},
 ladi(x,y,z,a,c,k){E().kresba(Z.vlna,x,z,1.4,.26,c,.8);p(D.zar,x,y,z,0,0,0,.1,.4*k,.75*k,c,.7)},
 // nablízko: krátký řez přes tělo a krev po směru seku, palice tupě rozhodí úlomky
-mec(x,y,z,a,c,k,kr){sek(x,y,z,a+(R()-.5)*.9,kr?1.1:.75,c,.07);rozstrik(D.kapka,x,y,z,a,1.1,kr?11:6,9,C.S.S.krev,.05,.035,20,.5);rozstrik(D.jiskra,x,y,z,a+PI/2,.5,kr?6:2,14,c,.022,.008,14,.2)},
-srpy(x,y,z,a,c,k,kr){sek(x,y,z,a+(R()<.5?.8:-.8),.5,c,.05);rozstrik(D.kapka,x,y,z,a,1.5,kr?8:3,7,C.S.S.krev,.04,.03,20,.45)},
+mec(x,y,z,a,c,k,kr){sek(x,y,z,a+(R()-.5)*.9,kr?1.1:.75,c,.07);rozstrik(D.kapka,x,y,z,a,1.1,(kr?8:4)*(k<1?.5:1),8,C.S.S.krev,.042,.03,20,.45);rozstrik(D.jiskra,x,y,z,a+PI/2,.5,kr?6:2,14,c,.022,.008,14,.2)},
+srpy(x,y,z,a,c,k,kr){sek(x,y,z,a+(R()<.5?.8:-.8),.5,c,.05);rozstrik(D.kapka,x,y,z,a,1.5,(kr?5:2)*(k<1?.6:1),6.5,C.S.S.krev,.034,.026,20,.4)},
 palc(x,y,z,a,c,k,kr){rozstrik(D.ulomek,x,y*.8,z,a,1.6,kr?9:5,8,'#cfc6b2',.07,.045,22,.55);rozstrik(D.kour,x,y*.7,z,a,1.4,3,3,'#9a9286',.18*k,.6*k,0,.5)},
 kosa(x,y,z,a,c,k){sek(x,y,z,a+(R()-.5)*1.2,1.5,c,.22);rozstrik(D.jiskra,x,y,z,a+PI/2,.6,6,15,c,.035,.01,14,.3)}};
 function dopad(w,x,y,z,a,kr){if(C.sim||C.ef.cs.t-tD<.012&&C.ef.cs.t>=tD)return;tD=C.ef.cs.t;DOPAD[w.id](x,y,z,a,w.s.bar,F1()?.4:1,kr,w.s.bar2)}
 // ---------- nástup sekundárního útoku ----------
-function nastup(w,x,z){if(C.sim)return;const c=w.s.bar,k=F1()?.35:1;E().kresba(Z.runa,x,z,2.3,.7,c,1);E().kresba(Z.vlna,x,z,3.2,.34,c,1);p(D.zar,x,1.2,z,0,0,0,.16,1.4*k,2.6*k,c,.8);for(let i=N(16);i--;){const a=i*.393+R()*.3;p(D.jiskra,x+sin(a)*2.2,.4+R()*1.4,z+cos(a)*2.2,-sin(a)*9,1,-cos(a)*9,.22,.035,.01,c,1,0,1,0,0,.04)}for(let i=N(12);i--;){const a=R()*6.283;p(D.uhlik,x+sin(a)*1.1,.2,z+cos(a)*1.1,sin(a)*.6,2+R()*3,cos(a)*.6,.6+R()*.5,.06,.02,c,1,0,.8,.4)}}
+function nastup(w,x,z){if(C.sim)return;if(w.s.mel){/* nablízko: nádech prachu a odlesk čepele místo run a kruhů */C.nabO.lesk(C.G.h,w,16);for(let i=N(10);i--;){const a=R()*6.283;p(D.kour,x+sin(a)*1.3,.15,z+cos(a)*1.3,-sin(a)*3,.5+R(),-cos(a)*3,.35+R()*.3,.12,.42,'#a59b8a',.28,0,2,.1,0,0,2)}E().ch.dej(1,x,.8,z,1.6,.6);return}const c=w.s.bar,k=F1()?.35:1;E().kresba(Z.runa,x,z,2.3,.7,c,1);E().kresba(Z.vlna,x,z,3.2,.34,c,1);p(D.zar,x,1.2,z,0,0,0,.16,1.4*k,2.6*k,c,.8);for(let i=N(16);i--;){const a=i*.393+R()*.3;p(D.jiskra,x+sin(a)*2.2,.4+R()*1.4,z+cos(a)*2.2,-sin(a)*9,1,-cos(a)*9,.22,.035,.01,c,1,0,1,0,0,.04)}for(let i=N(12);i--;){const a=R()*6.283;p(D.uhlik,x+sin(a)*1.1,.2,z+cos(a)*1.1,sin(a)*.6,2+R()*3,cos(a)*.6,.6+R()*.5,.06,.02,c,1,0,.8,.4)}}
 return{usti,stopa,dopad,nastup,rozstrik}}

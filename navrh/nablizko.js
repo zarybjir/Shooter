@@ -143,4 +143,6 @@ srpy(w,s,h,L,c){h.vir_={t:L>1?2:1.5,m:L>1?2:1.5,k:0,w,s,L}}});
 // točení srpů běží jako trvalý účinek
 function viri(dt){const h=C.G.h,v=h.vir_;if(!v)return;v.t-=dt;v.k-=dt;h.nez=max(h.nez,.06);h.mel=null;const r=v.w.s.dos+1;if(C.zb()!=v.w){h.vir_=null;return}if(v.k<=0){v.k=.15;ruch('srpy');for(const e of[...C.G.foes])if(ziva(e)&&D(e,h)<r+e.r&&S_vidi(h,e)){const a=atan2(e.x-h.x,e.z-h.z);C.zran(e,3.5*v.s.ur,a,3,{sp:v.s.sp,mel:1});if(!C.sim)C.ruk.dopad(v.w,e.x,1.1,e.z,a+1.3);if(!e.dead){C.ucinky(e,v.w,v.s,.25,a);krvacej(e,v.w,v.s,v.L>2?2:1)}}}
  if(v.t<=0){h.vir_=null;if(v.L>4){ruch('srpy_t');C.stopni(.05);for(const e of[...C.G.foes])if(ziva(e)&&D(e,h)<9)roztrhni(e,v.w,v.s)}}}
-return{serie,je,stisk,krok,brzda,pohyb,smer,kryje,odraz,salva,haky,druhe,viri,roztrhni,RYT}}
+// plné nabití sekundárního útoku: po čepeli přejede světlo, žádný kruh na zemi
+const nabito=w=>{const h=C.G.h;C.svetlo(h.x+sin(h.a)*.6,1.3,h.z+cos(h.a)*.6,5,w.s.bar,.35);if(!C.sim)C.nabO.lesk(h,w)};
+return{serie,nabito,je,stisk,krok,brzda,pohyb,smer,kryje,odraz,salva,haky,druhe,viri,roztrhni,RYT}}
