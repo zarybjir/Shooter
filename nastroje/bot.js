@@ -5,7 +5,7 @@
 // fp:1 = hraje z první osoby: otáčí se omezenou rychlostí, střílí jen tam, kam se dívá, a co je za zády, pozná pozdě;
 // lid:1 = lidštější hráč: míří s chybou, část hrozeb přehlédne, občas nestřílí;
 // oba režimy: v kobce prochází místnosti (kram a události bere, zamčené a boss podle pravidel), ve vlnách volí na křižovatce; talent:false = neučí se dovednosti;
-// sek:false = nepoužívá sekundární útoky; posily: 'mix', 'utok', 'obrana'; mista:false = nechodí pro truhly; kope:false = nekope hroby a nezasypává jámy; kouzla:false = nesesílá kouzlo povolání. Obrazovky mezi vlnami řeší b.mezi().
+// sty:0 = nepoužívá mechaniku povolání; sek:false = nepoužívá sekundární útoky; posily: 'mix', 'utok', 'obrana'; mista:false = nechodí pro truhly; kope:false = nekope hroby a nezasypává jámy; kouzla:false = nesesílá kouzlo povolání. Obrazovky mezi vlnami řeší b.mezi().
 window.BOT=(A,o={})=>{const H=Math.hypot,re=o.re??.3,DT=1/90,styl=o.styl||'chytre',pos=o.posily||'mix';let vid=new Map,ted=0,P=null,tP=0,cil=null,tC=0,sm=[0,0],tS=0,hr=0,zl=null,px=0,pz=0,tz=0,zkr=0,za=0,tM=0,chM=0,pau=false;const sam=o.mod=='neuhyba';
 const lid=!!o.lid,fp=!!o.fp,uh=a=>((a+Math.PI)%6.2832+6.2832)%6.2832-Math.PI,znam=k=>{if(sam)return false;if(!vid.has(k))vid.set(k,lid&&Math.random()<(o.prehl??.22)?1e9:ted+re*(.8+Math.random()*.6)+(fp&&zad(k)?.22:0));return ted>=vid.get(k)};
 const zle=(x,z)=>{const q=A.S.dl(x/2|0,z/2|0);return q==0||q==6||q==8?2:q==3||q==4?1:A.S.blizko(x,z).some(b=>H(b.x-x,b.z-z)<b.r+.3)||A.G.boj&&A.G.jamy.some(b=>H(b.x-x,b.z-z)<1.4)?1.5:0};
@@ -50,9 +50,9 @@ let tK=0,kI={},vK='',vT=0;const vZ=new Set,vz=(x,z)=>(x|0)+','+(z|0);let tL=0,uv
  // věc za vodou nebo propastí: po pěti vteřinách marné cesty ji nechá být
  if(cil&&!cil.m&&!cil.hr&&G.boj){const k=vz(cil.x,cil.z);if(k!=vK){vK=k;vT=0}else if((vT+=1/30)>5){vZ.add(k);cil=null;vT=0}}
  if(cil){const d=H(cil.x-h.x,cil.z-h.z);go=cil.m&&d<1.2||cil.hr&&d<(cil.hr.klek>0?cil.hr.r+1.4:2.1)?[0,0]:kCili(cil.x,cil.z);gv=cil.v}
- if(dl_&&G.boj&&!(cil&&(cil.hr||cil.m)))go=null;const e=nejbl()||G.boj&&zivy();if(!go&&e){const d=H(e.x-h.x,e.z-h.z),dos=G.brem=='ruce'&&A.zb().pre>0?2:A.zb().s.dos;if(d>Math.min(dos*.85,lid?13:99)||!S.vidi(h.x,h.z,e.x,e.z)){go=kCili(e.x,e.z);gv=1}else{const s=Math.sin(ted*.7)>0?1:-1;go=[-(e.z-h.z)/d*s,(e.x-h.x)/d*s];gv=.4}}
+ if(dl_&&G.boj&&!(cil&&(cil.hr||cil.m)))go=null;const e=nejbl()||G.boj&&zivy();if(!go&&e){const d=H(e.x-h.x,e.z-h.z),dos=G.brem=='ruce'&&A.zb().pre>0?2:G.rem=='kopac'&&o.sty!==0?Math.min(4,A.zb().s.dos):A.zb().s.dos;if(d>Math.min(dos*.85,lid?13:99)||!S.vidi(h.x,h.z,e.x,e.z)){go=kCili(e.x,e.z);gv=1}else{const s=Math.sin(ted*.7)>0?1:-1;go=[-(e.z-h.z)/d*s,(e.x-h.x)/d*s];gv=.4}}
  let naj=null,nq=1e9;const bl=G.foes.filter(f=>!(f.sn>0)&&!(f.nehm>.5)&&Math.abs(f.x-h.x)<8&&Math.abs(f.z-h.z)<8),tdH=hrozi(h.x,h.z,0);
- for(let i=-1;i<16;i++){const a=i*.3927,dx=i<0?0:Math.sin(a),dz=i<0?0:Math.cos(a);let c=i<0?.3:0;for(const[l,w]of[[1.1,1],[2.6,.5]]){const x=h.x+dx*l,z=h.z+dz*l,b=zle(x,z);if(b)c+=b*(l<2?22:5);c+=hrozi(x,z)*w;for(const f of bl){const d=H(f.x-x,f.z-z),R=(f.boss?4.4:f.mala?2.6:3.3)*(G.brem=='ruce'&&A.zb().pre>0?.45:1);if(d<R)c+=(R-d)**2*(f.st=='omr'||f.st=='kleci'||f.klek>0?.05:.55)*w}if(i<0)break}if(go)c-=(dx*go[0]+dz*go[1])*gv*2.2;if(i>=0&&sm)c-=(dx*sm[0]+dz*sm[1])*.35;if(c<nq){nq=c;naj=[dx,dz]}}
+ for(let i=-1;i<16;i++){const a=i*.3927,dx=i<0?0:Math.sin(a),dz=i<0?0:Math.cos(a);let c=i<0?.3:0;for(const[l,w]of[[1.1,1],[2.6,.5]]){const x=h.x+dx*l,z=h.z+dz*l,b=zle(x,z);if(b)c+=b*(l<2?22:5);c+=hrozi(x,z)*w;for(const f of bl){const d=H(f.x-x,f.z-z),R=(f.boss?4.4:f.mala?2.6:3.3)*(G.brem=='ruce'&&A.zb().pre>0||G.rem=='kopac'&&o.sty!==0&&h.hp>h.mhp*.3?.5:1);if(d<R)c+=(R-d)**2*(f.st=='omr'||f.st=='kleci'||f.klek>0?.05:.55)*w}if(i<0)break}if(go)c-=(dx*go[0]+dz*go[1])*gv*2.2;if(i>=0&&sm)c-=(dx*sm[0]+dz*sm[1])*.35;if(c<nq){nq=c;naj=[dx,dz]}}
  if(!naj)window.__n=JSON.stringify({go,gv,sm,cil,x:h.x,z:h.z,kul:G.kul.map(k=>[k.typ,k.x,k.z,k.vx,k.vz,k.r]),lah:G.lah,foes:bl.map(f=>[f.k,f.st,f.x,f.z,f.a])});sm=!G.boj&&S.plan&&go&&H(go[0],go[1])>.1&&hrozi(h.x+go[0],h.z+go[1])<1?go:naj||[0,0];hr=(tdH>=5||vlna()||G.cary?.length)&&hned()}
 const vlna=()=>A.G.vlny.some(v=>{const h=A.G.h,l=H(h.x-v.x,h.z-v.z)-v.r;return v.r>0&&l>-.2&&l<1&&znam(v)});
 // je zásah opravdu blízko? jen tehdy má cenu úskok
@@ -79,6 +79,15 @@ function mezi(){const G=A.G,O=A.obch;let n=0;talenty();while(G.mz&&n++<260){cons
  {const w=A.zb(),kd=w.ur<O.maxU()&&w.u2>=w.ur-1?'ur':w.u2<O.maxU()?'u2':w.ur<O.maxU()?'ur':null;if(kd&&G.mince>=O.cenaK(w,kd)){O.kovat(0,kd);continue}}
  if(M.pre<2&&G.mince>O.cenaP()+28){O.prehod();continue}
  if(M.b)byl.set(M.b,G.mince);O.hotovo()}}
+// mechanika povolání: lopata hrobníka a kopáče, sázka kramáře, duchové média, dozvuk zvoníka, střídání živlů vdovce a převody posla
+let stT=0,stD=0;function stylB(G,h,e,w,d,I){const s=h.sy||{},r=G.rem,P=p=>Math.random()<p;
+ if(r=='hrobnik'){if(h.scd<=0&&d<e.r+2.3&&((s.n||0)<.35||(s.o||0)>.9)&&P(.12))I.sek=1}
+ else if(r=='kopac'){if(h.scd<=0&&d<e.r+4.4&&A.S.suse(h.x,h.z,e.x,e.z)&&!(h.vyd<16)&&P(.16))I.sek=1}
+ else if(r=='zvonik'){if(A.sy.zni()&&w.zar>=A.zarC()&&d<11&&P(.05))I.spec=1}
+ else if(r=='vdovec'){if((stT-=DT)<=0){stT=.5;const b=G.foes.filter(f=>!(f.sn>0)&&H(f.x-h.x,f.z-h.z)<9),n=b.filter(f=>f.zn==s.z&&f.znT>G.t).length;if(b.length&&n/b.length>.6&&h.sn>1&&P(.6))I.skok=1}}
+ else if(r=='kramar'){if((stT-=DT)<=0){stT=.4;const n=s.st||0,c=A.sy.cenaS(n+1);if(n<3&&d<9&&h.hp>h.mhp*.45&&G.mince>c*(2+n)&&G.foes.length>2&&P(.35-.08*n))I.havran=1}}
+ else if(r=='medium'){if((stT-=DT)<=0){stT=.4;const n=G.sbor?.length||0;if(n&&!(s.roz>0)&&(n>2||e.boss||e.elit)&&P(.3))I.havran=1;else if(s.roz>0&&s.roz<3.4&&(n>2||G.sbor?.some(q=>q.T<3))&&P(.3))I.havran=1}}
+ else if(r=='posel'&&A.poc){/* dokonalé přebití: pustí spoušť a v okně ji stiskne, asi v polovině případů */if(w.pre>0){const p=1-w.pre/w.s.pre;if(p<.1)stD=P(.55)?.02:P(.5)?-.3:9;const[a]=A.poc.okno(w);I.str=p>a+.02+stD*(stD<1?1:9)&&p<.98&&stD<1}}}
 // stejnou zbraň spojí, jinou vezme, když po převzetí stupňů vyjde znatelně silnější (nebo pro změnu), jinak ji roztaví kvůli duši
 const jakZ=w=>{const G=A.G,s=A.zb(),z=G.h.zbr;if(s.id==w.id)return'vzit';/* druhá zbraň do brašny: dve:0 ji nebere, plná brašna vymění slabší schovanou */if(o.dve!==0&&!G.jedna&&!/^(jedna|drzi|taveni)$/.test(styl)){if(z.some(q=>q.id==w.id)||z.length<2)return'vzit';if(w.ur+w.u2>z[1].ur+z[1].u2&&Math.random()<.6)return'b'}else if(z.length<2&&styl!='jedna'&&styl!='taveni'&&styl!='drzi'){const tav=(G.D[A.ZB[w.id].e]||0)<A.MAXE?'tav':null;return styl=='nove'||!s.evo&&(w.ur>s.ur||!tav||Math.random()<.4)?'r':tav}const tav=(G.D[A.ZB[w.id].e]||0)<A.MAXE?'tav':null;if(styl=='jedna')return null;if(styl=='taveni'||styl=='drzi')return'tav';if(styl=='nove')return'vzit';if(s.evo)return tav;return w.ur>s.ur||!tav||Math.random()<.4?'vzit':tav};
 return{get cil(){return cil},mezi,krok(){ted+=DT;if(fp&&!A.fp){A.fp=true}const G=A.G,S=A.S,h=G.h,I={mx:0,mz:0,ax:0,az:0,str:false,skok:0,sek:0,spec:0};if(G.mz){mezi();return I}if(G.stav!='hra'||!G.boj&&G.rez!='kobka')return I;
@@ -86,6 +95,8 @@ return{get cil(){return cil},mezi,krok(){ted+=DT;if(fp&&!A.fp){A.fp=true}const G
  // úplný začátečník jako nastroje/hrac.cjs: osm směrů, rozhoduje po 0,16 s, jde na dostřel, couvá až z těsné blízkosti, střílí; neuhýbá, nekope, nesesílá
  if(o.mod=='klavesy'&&G.boj&&!G.boj.kon){if((tK-=DT)<=0){tK=.16;let e=null,b=1e9;for(const f of G.foes)if(!(f.sn>0)){const d=H(f.x-h.x,f.z-h.z);if(d<b){b=d;e=f}}if(!e)kI={mx:0,mz:0,ax:0,az:1,str:false};else{const d=b||1,x=(e.x-h.x)/d,z=(e.z-h.z)/d,s=A.zb().s.dos,k=d<2.4?-1:d>s*.8?1:0,r=v=>v*d>.4?1:v*d<-.4?-1:0;kI={mx:r(x)*k,mz:r(z)*k,ax:x,az:z,str:d<s+1}}}return Object.assign(I,kI)}
  const e=nejbl(),w=A.zb(),dos=w.s.dos;let d=99;if(e){I.ax=e.x-h.x;I.az=e.z-h.z;if(lid){if((tM-=DT)<=0){tM=.25+Math.random()*.3;chM=(Math.random()+Math.random()-1)*.22*(o.mir??1);pau=Math.random()<.1}const c=Math.cos(chM),s=Math.sin(chM),a=I.ax;I.ax=a*c+I.az*s;I.az=I.az*c-a*s}d=H(I.ax,I.az);const vi=!pau&&S.vidi(h.x,h.z,e.x,e.z);I.str=vi&&d<dos+e.r+.5&&o.mod!='lopata';if(o.sek!==false&&(G.brem!='puklina'||h.hp>h.mhp*.6)&&w.zar>=A.zarC()&&d<9&&vi&&(G.foes.filter(f=>!(f.sn>0)&&H(f.x-h.x,f.z-h.z)<11).length>3||e.boss||e.elit)&&Math.random()<.05)I.spec=1;if(o.mod=='lopata'||h.scd<=0&&d<e.r+2.2&&(e.st=='omr'||w.pre>0))I.sek=1}
+ // styl povolání (styly.js): robot mechaniku používá přiměřeně, ne dokonale; styl:0 ji vypne
+ if(o.sty!==0&&e&&G.boj&&o.mod!='stoji'&&o.mod!='klavesy')stylB(G,h,e,w,d,I);
  // prohodí, když se dlouho nabíjí a druhá má náboje, nebo když druhá dostřelí a tahle ne
  if(h.zbr[1]&&!(h.vym>0)&&e){const q=h.zbr[1];if(w.pre>.55&&q.nab>q.s.nab*.4||d>dos+2&&q.s.dos>d&&q.nab>0&&Math.random()<.05||q.zar>=A.zarC()&&w.zar<A.zarC()*.5&&q.nab>0&&Math.random()<.02)I.vym=1}
  if(o.kouzla!==false)I.mag=I.mag2=1;if(A.ha?.ma()&&!A.ha.leti()&&!(A.ha.zbyva()>0)&&e&&d<14&&Math.random()<.04)I.havran=1;if(cil?.hr&&h.scd<=0&&H(cil.x-h.x,cil.z-h.z)<(cil.hr.klek>0?cil.hr.r+2.6:2.9)){const z=Math.hypot(I.ax,I.az);if(!(e&&z<1.6)||cil.hr.p||cil.hr.klek>0){I.ax=cil.x-h.x;I.az=cil.z-h.z;I.sek=1;if(fp)I.str=false}}

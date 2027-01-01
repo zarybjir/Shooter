@@ -1,4 +1,4 @@
-import {bestiar} from './bestiar.js';import{havranObraz}from'./havranObraz.js';
+import {bestiar} from './bestiar.js';import{havranObraz}from'./havranObraz.js';import{stylyObraz}from'./stylyObraz.js';
 import {obriTela} from './telo.js';
 import{pecet}from'./obri.js';
 import{ohen,svicen,proud,ocas}from'./zivel.js';
@@ -127,6 +127,7 @@ function vzduch(t){const W=po.hw*2+8,H=po.hh*2+12,k=S.T.cast;for(let i=0;i<VZD.l
  ef.mlha(kdt,cx,cz,W,H,S.T.mlha||'#8c98a8',C.G.mn.mlha?2.2:1)}
 // uzavře všechny dávky snímku; hrdinu shora efekty nezakrývají
 C.hao=havranObraz(C,sc,F,X,()=>C.telo?.stin,v=>{try{r.compile(v.mesh,cam,sc)}catch{}});
+C.syO=stylyObraz(C,{sc,X,S,zare,spr,sv,ef,best,P});
 const konecDavek=(dt,h,z)=>{S.konec();vsechny(d=>d.konec());for(const k in F)F[k].konec();for(const k in X)X[k].konec?.();ef.cs.u.uHr.value.set(h.x,1.1+vyska(h.z),h.z,z?0:1);ef.kresli(dt);ef.konec();for(const k of[spr,zare,krv,zemE,mlh])k.konec()};
 const UV=C.uv=uvodni({C,sc,cam,post,sv,X,ef,zare,stn,r,hrub,klid,konec:dt=>konecDavek(dt,{x:0,z:0},1)});
 const DV=C.dv=dvur({C,sc,cam,post,sv,X,F,ef,zare,stn,r,hrub,klid,oc});
@@ -164,7 +165,7 @@ C.kresli=dt=>{best.reset(dt,C.G);velci.reset();const G=C.G;if(!G)return;post.u.u
   const k=h.klec;if(k)for(let i=0;i<k.n;i++){const a=k.a+i/k.n*6.283,x=h.x+sin(a)*2.6,z=h.z+cos(a)*2.6,b=a-.42;P.hrob.zebro.dej(x,1.1,z,1.7,PI/2,a*3,0);ef.st.usek(h.x+sin(b)*2.6,1.1,h.z+cos(b)*2.6,x,1.1,z,.16,k.s.bar,.8);if(i%2)sv.dej(x,z,2.4,k.s.bar,.45)}
   // střílna: zbraň na třech žebrech
   for(const v of G.vez||[]){v.zp=(v.zp||0)*exp(-dt*14);const y=1.3,u=min(1,v.t*4);for(let i=0;i<3;i++)P.hrob.zebro.dej(v.x+sin(v.a+i*2.09)*.45,.62*u,v.z+cos(v.a+i*2.09)*.45,2.1,.5,v.a+i*2.09,0);P.hrob.samo.dej(v.x-sin(v.a)*v.zp*.2,y*u,v.z-cos(v.a)*v.zp*.2,2.1,-PI/2,v.a,0);P.hrob.samo.it?.setXYZW(P.hrob.samo.i-1,.55,1,.85,.3);sv.dej(v.x,v.z,3.4,v.s.bar,.5);ef.zem.dej(0,v.x,v.z,1.6,.45+.1*sin(t*5),v.s.bar,.5,v.x)}
-  const c=G.klon;if(c){const q=(d,m)=>P.hrob[d]&&P.hrob[d].m4(m,.7,.25,.4,.5);c.an=c.an||an({});c.zp=h.zp;c.hp=1;c.mhp=1;c.sek=9;hrdina(C,c,c.an,{w:c.w,klon:1,sk:false,se:9},dt,q);sv.dej(c.x,c.z,4,'#c05a80',.6)}
+  const c=G.klon;if(c){const q=(d,m)=>P.hrob[d]&&P.hrob[d].m4(m,...(c.ba||[.7,.25,.4,.5]));c.an=c.an||an({});c.zp=h.zp;c.hp=1;c.mhp=1;c.sek=9;hrdina(C,c,c.an,{w:c.w,klon:1,sk:false,se:9},dt,q);sv.dej(c.x,c.z,4,c.ba?'#efdcae':'#c05a80',.6)}C.syO.kresli(dt,t,c0,F1,na);
   const q=G.vir;if(q){for(let i=0;i<4;i++)spr.dej(q.x,.3+i*.55,q.z,(2.6-i*.45)*(1.1-q.t*.4),t*(7+i*2)+i,6,i%2?'#e8f4ff':q.c||'#3fa0ff',.7,1,1);sv.dej(q.x,q.z,8,q.c||'#3fa0ff',1.2)}}
  // nebezpečná místa na zemi
  for(const o of G.site){const a=min(1,o.t);for(const[u,v,r]of[[1,1,0],[1,-1,PI/2],[-1,-1,PI],[-1,1,-PI/2]])S.ob_.dej(o.x+u*o.r/2,.018,o.z+v*o.r/2,o.r/2,r,7,'#ffffff',a*.95,1)}

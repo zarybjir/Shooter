@@ -16,11 +16,17 @@ void main(){vec3 v=normalize(cameraPosition-vW),n=normalize(vN);if(dot(n,v)<-.25
  if(uPosv.x>0.){vec3 lp=sv(vW.xz);o+=scena(al,n,nl*.85,dot(lp*lp*1.6+li(uKeyC)*uKeyT*s*.6,vec3(.3,.5,.2)));}
  if(uTi.a>0.){vec3 t=li(uTi.rgb);o=mix(o,t*(.25+.5*nl),uTi.a*.45)+t*pow(nl,3.)*uTi.a*1.6;}
  float jm=max(o.r,max(o.g,o.b));o*=min(1.,2.2/max(jm,1e-4));gl_FragColor=vec4(dalka(o,vW),uOb);}`;
+// duch média: průsvitný, od země mizí, světlý po obrysu. Nejdřív zapíše hloubku, aby nebylo vidět dovnitř.
+const DF=`uniform sampler2D uBarva;uniform vec3 uDu;uniform float uZem,uPru,uCas;centroid varying vec3 vN,vW;varying vec2 vU;
+void main(){vec3 v=normalize(cameraPosition-vW),n=normalize(vN);float f=1.-abs(dot(n,v)),b=dot(texture2D(uBarva,vU).rgb,vec3(.34)),y=vW.y-uZem,s=smoothstep(.02,1.,y)*(.84+.16*sin(vW.y*8.-uCas*4.5+vW.x*3.));vec3 c=uDu*uDu*(uDu*.31+.69);gl_FragColor=vec4(c*uPru*s*(.1+.75*b+1.5*pow(f,2.4)),clamp(uPru*s*(.34+.4*f),0.,1.));}`;
+const DH=new T.ShaderMaterial({vertexShader:VS,fragmentShader:'void main(){gl_FragColor=vec4(0.);}',colorWrite:false,side:T.DoubleSide}),doDucha=v=>{const u={uBarva:v.mesh.material.uniforms.uBarva,uDu:{value:new T.Color('#8ff0d0')},uZem:{value:0},uPru:{value:1},uCas:U.uCas};v.mesh.material=new T.ShaderMaterial({uniforms:u,vertexShader:VS,fragmentShader:DF,side:T.DoubleSide,transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,blendSrcAlpha:T.OneFactor,blendDstAlpha:T.OneFactor});v.mesh.renderOrder=6;const z=new T.SkinnedMesh(v.mesh.geometry,DH);z.bind(v.mesh.skeleton,new T.Matrix4());z.frustumCulled=false;z.renderOrder=5.9;v.root.add(z);v.du=u};
 // obrys postavy (viz OBR v jadro.js)
 const OBA=[.5,.405,.4375,.4525,.475];
 const druhy={kostra:['sermir',1.85],strel:['lovec',1.94],doktor:['doktor',1.88],mnich:['mnich',1.94],zvonik:['zvonik',1.91],pes:['pes',.91],lebka:['lebka',.92],duch:['duch',1.68],
  // druhé podoby bossů: nepřítel s e.mdl se kreslí jimi (výška podle původních obrů), načtou se až při potřebě
- brez2:['brez2',1.83],bvdo2:['bvdo2',1.9],kat2:['kat2',2.02],zvonik_boss:['zvonik_boss',1.72],zvonik_boss2:['zvonik_boss2',1.72]},PREDEM=['kostra','strel','doktor','mnich','zvonik','pes','lebka','duch'];
+ brez2:['brez2',1.83],bvdo2:['bvdo2',1.9],kat2:['kat2',2.02],zvonik_boss:['zvonik_boss',1.72],zvonik_boss2:['zvonik_boss2',1.72],
+ // duchové média (sbor.js)
+ sb_kostra:['sermir',1.85],sb_strel:['lovec',1.94],sb_zvonik:['zvonik',1.91],sb_pes:['pes',.91]},PREDEM=['kostra','strel','doktor','mnich','zvonik','pes','lebka','duch'];
 
 // Čte pouze jednosíťové GLB této sady, včetně prokládaných atributů.
 export async function nacti(jmeno){
@@ -74,7 +80,7 @@ export function bestiar(scene,stiny,prog){
  const cache=new Map(),slib=new Map(),pool=new Map(),active=new Map(),disabled=new URLSearchParams(location.search).get('modely')==='classic';
  let frame=0;
  // načte druh, vyrobí první postavu a přeloží shader, ať se při prvním spatření nic nezasekne
- function priprav(k){const name=druhy[k][0];if(slib.has(name))return slib.get(name);cache.set(name,null);pool.set(k,[]);const s=(HERCI.has(k)?Promise.all([nacti(name),klipy()]).then(q=>q[0]):nacti(name)).then(make=>{cache.set(name,make);const v=make();scene.add(v.root);stiny?.()?.add(v.stin);v.root.visible=v.stin.visible=false;pool.get(k).push(v);prog?.(v)}).catch(err=>console.warn('Původní model',name,err));slib.set(name,s);return s}
+ function priprav(k){const name=druhy[k][0];if(slib.has(name))return slib.get(name);cache.set(name,null);pool.set(k,[]);const s=(HERCI.has(k.replace('sb_',''))?Promise.all([nacti(name),klipy()]).then(q=>q[0]):nacti(name)).then(make=>{cache.set(name,make);const v=make();if(k.startsWith('sb_'))doDucha(v);scene.add(v.root);stiny?.()?.add(v.stin);v.root.visible=v.stin.visible=false;pool.get(k).push(v);prog?.(v)}).catch(err=>console.warn('Původní model',name,err));slib.set(name,s);return s}
  const predem=()=>disabled?null:Promise.all(PREDEM.map(priprav));
  function smrt(e,world){
   const v=active.get(e);
@@ -109,13 +115,13 @@ export function bestiar(scene,stiny,prog){
   }
  }
  function draw(e,dt,scale,ground,bl,parts){
-  const k=e.mdl||e.k;if(disabled||!Object.hasOwn(druhy,k)||e.st==='pod'||e.klek>0&&!e.mdl||e.klam)return false;
+  const zk_=e.mdl||e.k,k=e.duch_?'sb_'+e.k:zk_;if(disabled||!Object.hasOwn(druhy,k)||e.st==='pod'||e.klek>0&&!e.mdl||e.klam)return false;
   const [name,height]=druhy[k];
   if(!cache.has(name))priprav(k);
   const make=cache.get(name);if(!make)return false;
   let v=active.get(e);if(v&&v.dr!==k){/* boss změnil podobu */v.root.visible=v.stin.visible=false;pool.get(v.dr).push(v);active.delete(e);v=null}const nova=!v;
   if(!v){
-   v=pool.get(k).pop()||make();v.dr=k;active.set(e,v);
+   v=(pool.get(k)||pool.set(k,[]).get(k)).pop();if(!v){v=make();if(e.duch_)doDucha(v)}v.dr=k;active.set(e,v);
    if(!v.root.parent){scene.add(v.root);stiny?.()?.add(v.stin)}
    v.x=e.x;v.z=e.z;v.speed=0;v.hit=0;v.rN=e.rN||0;v.zkN=e.zkN||0;v.nad=0
   }
@@ -123,7 +129,7 @@ export function bestiar(scene,stiny,prog){
   const s=scale*e.s,d=e.zm>0?0:Math.min(dt,.06),dist=Math.hypot(e.x-v.x,e.z-v.z);
   if(d>0)v.speed+=(Math.min(8,dist/d/s)-v.speed)*(1-Math.exp(-14*d));
   v.x=e.x;v.z=e.z;
-  if(!v.mix)v.root.scale.setScalar(s*height/v.h),herec(v,e,k,s*height/v.h,d,ground,nova);else{
+  if(!v.mix)v.root.scale.setScalar(s*height/v.h),herec(v,e,zk_,s*height/v.h,d,ground,nova);else{
   const attack=e.st==='nap'||e.st==='utok'||e.st==='beh'||v.action===v.actions.Attack&&v.action.time<v.action.getClip().duration*.96&&e.st!=='omr'&&!(v.hit>0);
   v.hit-=d;const zk=(e.zkN||0)!==(v.zkN||0);if((e.rN||0)!==(v.rN||0)&&(zk||v.hit<.1)){v.hit=zk?.42:.2;v.znovu=zk?2:1;v.zkN=e.zkN||0}v.rN=e.rN||0;
   const hit=v.hit>0||e.st==='omr';
@@ -141,9 +147,9 @@ export function bestiar(scene,stiny,prog){
   if(key==='Hit'&&v.znovu){a.time=v.znovu===2?0:.06;v.druh=v.znovu;v.znovu=0}
   if(key==='Hit'&&e.st!=='omr')a.timeScale=v.druh===2?1.15:1.9;
   vrat(v);v.mix.update(d);v.root.visible=true;v.root.scale.setScalar(s*height/v.h);
-  telo(v,e,k,s*height/v.h,d,ground,nova)}v.root.visible=true;
+  telo(v,e,zk_,s*height/v.h,d,ground,nova)}v.root.visible=true;
   v.root.position.set(e.x,ground+(e.klek>0?0:e.y||0)+(e.vzl||0)-(1-(v.K.hl??1))*v.h*v.root.scale.x*.8+(e.k==='lebka'?-.5*height*s:e.k==='duch'?.16*s:0),e.z);
-  const ob=bl[3]>=1.5?Math.floor(bl[3]*.5+.02):0;v.ob.value=OBA[ob];v.ti.set(bl[0],bl[1],bl[2],Math.max(0,(bl[3]||0)-2*ob));v.stin.visible=true;
+  const ob=bl[3]>=1.5?Math.floor(bl[3]*.5+.02):0;v.ob.value=OBA[ob];v.ti.set(bl[0],bl[1],bl[2],Math.max(0,(bl[3]||0)-2*ob));v.stin.visible=!e.duch_;if(v.du){v.du.uZem.value=ground;v.du.uPru.value=e.pru??1;v.du.uDu.value.set(e.barva||'#8ff0d0')}
   const weapon=!v.mix&&parts?.zbrN&&e.st==='nap'&&e.t<e.nt*.75?parts.zbrN:parts?.zbr,hand=v.mesh.skeleton.getBoneByName('HandR');
   v.zbr=weapon&&!e.bezZ?weapon:null;
   if(weapon&&hand&&!e.bezZ){

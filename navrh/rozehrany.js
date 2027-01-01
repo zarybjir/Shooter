@@ -3,7 +3,7 @@
 import{ul,uloz,pric,ulozBeh,nactiBeh}from'./ulozeni.js';import{ZB,nova}from'./zbrane.js';import{UD}from'./udalosti.js';import{kostiBehu}from'./skutky.js';import{citace,nastav}from'./seminko.js';import{KUSY}from'./farnost.js';import{REM}from'./posily.js';
 const VERZE=4;
 // co vzniká s patrem nebo jen na obrazovku, se do uložení nedává
-const VEN=new Set('zjev spi skup akt hlad h mz V boj boss ob mn D mist hrany body m mb snura snP foes kul moje mraky vlny lah pap pruhy zle site tlak casy klon vir vez prst seky dest minc veci ohne fx sut hrudy kosti tela skv jis kou stiny nabk svet epi_ eSv eDy eSit mrt cary sul tav_ pril hrobM ukol nasl novSk novMat obn pred vedl zkus smT posk hav vr vrM zmena sala jamy drz'.split(' '));
+const VEN=new Set('zjev spi skup akt hlad h mz V boj boss ob mn D mist hrany body m mb snura snP foes kul moje mraky vlny lah pap pruhy zle site tlak casy klon vir vez prst seky dest minc veci ohne fx sut hrudy kosti tela skv jis kou stiny nabk svet epi_ eSv eDy eSit mrt cary sul tav_ pril hrobM ukol nasl novSk novMat obn pred vedl zkus smT posk hav vr vrM zmena sala jamy drz sbor'.split(' '));
 const prosty=o=>{const p=Object.getPrototypeOf(o);return p===Object.prototype||p===null};
 // zápis hodnoty: zbraň zkráceně, místnost číslem, množina jako pole; funkce a modely se vynechají
 function zap(v,M,hl=0){if(v===null||typeof v=='string'||typeof v=='boolean')return v;if(typeof v=='number')return Number.isFinite(v)?v:undefined;if(typeof v!='object'||hl>7)return undefined;if(v instanceof Set)return{_s:[...v].map(q=>zap(q,M,hl+1))};if(Array.isArray(v))return v.map(q=>zap(q,M,hl+1)??null);if(!prosty(v))return undefined;if(M&&M.includes(v))return{_m:v.id};
@@ -13,7 +13,7 @@ export function rozehrany(C){let otisk='';
 const jde=G=>G&&!G.zkus&&(!C.sim||C.simUloz)&&!G.dvur&&(G.stav=='hra'||G.stav=='mezi')&&G.h.hp>0&&!G.konecP;
 // uložit se dá jen v klidu: bez souboje, bez nevyřízené odměny a bez otevřené obrazovky
 function klid(G){return G.vedl?false:G.rez=='kobka'?G.stav=='hra'&&!G.mz&&!G.boj&&!(G.urov>0)&&!G.truhly.length&&!G.fronta?.length&&!G.foes.length&&!!G.m:!!G.krizN}
-function sber(){const G=C.G,S=C.S,M=G.mist||[],kb=G.rez=='kobka',g={},h={};for(const k in G)if(!VEN.has(k)){const q=zap(G[k],kb?M:null);if(q!==undefined)g[k]=q}for(const k in G.h)if(!['sh','usk','kop','an','mgM'].includes(k)){const q=zap(G.h[k]);if(q!==undefined)h[k]=q}
+function sber(){const G=C.G,S=C.S,M=G.mist||[],kb=G.rez=='kobka',g={},h={};for(const k in G)if(!VEN.has(k)){const q=zap(G[k],kb?M:null);if(q!==undefined)g[k]=q}for(const k in G.h)if(!['sh','usk','kop','an','mgM','sy'].includes(k)){const q=zap(G.h[k]);if(q!==undefined)h[k]=q}
  const o={v:VERZE,pred:G.pred||null,kdy:Date.now(),rem:G.rem,rez:G.rez,kde:G.kde,patro:G.patro,cas:G.cas,kosti:kostiBehu(G),poc:citace(),G:g,h,nasl:(G.nasl||[]).filter(q=>q.u).map(q=>({za:q.za,u:q.u,i:q.i}))};
  if(kb){o.mi=M.map(m=>{const q={};for(const k in m)if(k!='id'&&(m[k]===null||/^(string|number|boolean)$/.test(typeof m[k])))q[k]=m[k];if(q.stav=='boj')q.stav='nova';return q});o.m=G.m.id;o.nit=G.snura?1:0;o.ud=G.udP||[];o.br=S.brany.map(b=>b.zam?1:0);o.ta=G.hrany.map(q=>q.zed&&q.vid?1:0);o.hr=(S.hrobM||[]).map(q=>q.prazdny||!S.ob.includes(q)?1:0);o.ja=G.jamy.filter(j=>!j.p?.length).map(j=>zap(j,M));if((S.hrobM||[]).some(q=>q.vlastni&&!q.prazdny))o.G.hrobH=0}
  o.te=G.body.filter(b=>!b.pryc).map(b=>zap(b,M));return o}
