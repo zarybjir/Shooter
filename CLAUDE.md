@@ -106,6 +106,7 @@
 - Zkušební běhy robota (`G.zkus`) nic trvalého nezapisují, paměť setkání mají v `G.tvZ`.
 - Nové zbraně, relikvie a povolání musí mít záznam ve skutky.js, jinak jsou odemčené hned. Relikvie je v běhu jen jednou, sílu běžných násobí `SI`, trofeje bossů jsou v `TROFEJ`.
 - Běh má mít kolem deseti relikvií a deseti úrovní. Novou odměnu nedávej další obrazovkou, truhla se otevírá hned (`truhlaHned`).
+- Před vydáním projdi první běh skutečnými klávesami (`node nastroje/hrac.cjs <port> <šířka> <výška> <předpona snímků>`): úvod, dvůr, volba zbraně, boj, smrt, návrat. Robot jde rovnou do podzemí a chyby na přechodech neuvidí.
 - Kvalita obrazu má šest stupňů (`ST` v obraz.js), `C.mer` podle mediánu mezer mezi snímky skočí rovnou na ten, který vyjde. Od stupně 3 platí `uLev`: každý shader s `LIT` má na začátku levnou větev, kterou musí mít i nový materiál. Po změně vzhledu zkontroluj i stupeň 5 (`A.kval(5)`).
 - Do rozehraného běhu se ukládají obyčejné hodnoty z `G` a `h`. Nový údaj, který drží funkci, model nebo odkaz na nepřítele, přidej do `VEN` v rozehrany.js. Co losuje patro, nesmí záviset na tom, jestli se obnovuje (`G.obn`).
 - Nabídky se novému hráči otevírají postupně (`zna` v menu.js), první běh má `G.prvni` (jedna zbraň, slabší první síň, body do stromu až po druhé síni). Rada k nové věci je jedna věta v `RADY` nebo `poprve` (obrazovky.js).
