@@ -3,7 +3,7 @@
 import{T,U,LIT}from'./jadro.js';import{vyska}from'./podzemi.js';
 const{min,max,random:R}=Math,K=new T.Color;
 // od 20 výš jde o plochu natočenou ke kameře kolem bodu A, směr k B jí dá jen otočení; ostatní se táhnou od A k B
-export const O={jazyk:0,vejir:1,stopa:2,dym:3,duse:4,vzduch:5,rez:6,jiskra:7,paprsek:8,svetlo:9,hvezda:20,zasah:21,roj:22,puk:23};
+export const O={jazyk:0,vejir:1,stopa:2,dym:3,duse:4,vzduch:5,rez:6,jiskra:7,paprsek:8,svetlo:9,ohen:10,hvezda:20,zasah:21,roj:22,puk:23};
 const VS=`attribute vec4 iA,iB,iC,iD;varying vec3 q;varying vec4 c,d;varying vec2 e;varying vec3 vW;
 void main(){vec3 a=(viewMatrix*vec4(iA.xyz,1.)).xyz,b=(viewMatrix*vec4(iB.xyz,1.)).xyz,s=b-a,m;c=vec4(iC.rgb*iC.rgb*(iC.rgb*.31+.69),iC.a);d=iD;float L=length(s);vW=mix(iA.xyz,iB.xyz,position.y*.5+.5);
  if(iD.x<19.5){s/=max(L,1e-4);float y=position.y*.5+.5,w=mix(iA.w,iB.w,y);m=mix(a,b,y);vec3 o=cross(s,normalize(m));o/=max(length(o),1e-4);m+=o*position.x*w;q=vec3(position.x*w,y,w);}
@@ -34,6 +34,8 @@ void main(){float ty=d.x,p=d.y,s=d.z*37.,k=d.w,x=q.x/max(q.z,1e-4),y=q.y,A=0.;ve
   float z=n(vec2(x*2.+s,y*e.x*.9-uCas*9.)),z2=n(vec2(x*5.+s,y*e.x*2.3)),W=pow(1.-p,.8)*(.55+.5*z),D=W-abs(x);D=min(D,(z2-p*1.05+.12)*1.5);A=hr(min(D,min(y*e.x/e.y,(1.-y)*e.x/e.y)*.8+.02));o=mix(c.rgb*1.5,vec3(1.,.97,.92)*6.,smoothstep(.16,.42,D*(1.1-p*.7)));}
  else if(ty<9.5){// světelný kužel lucerny: měkký, prach v něm probleskuje
   float z=n(vec2(x*1.5+s*3.,y*e.x*.7-uCas*.8)),a=(1.-x*x);a*=a;float m=smoothstep(.93,1.,n(vec2(x*9.+uCas*.7,y*e.x*6.-uCas*.5)));A=0.;o=c.rgb*(a*(.3+.35*z)*smoothstep(0.,.08,y)*mix(1.5,.55,y)+m*a*1.2)*c.a*(1.6+1.4*k);gl_FragColor=vec4(o,min(.25,a*c.a*.12));return;}
+ else if(ty<10.5){// proud ohně: valící se jazyky, u zbraně bílé, dál oranžové, na konci dohasínají do kouře
+  float t0=uCas*7.,a=n(vec2(x*1.5+s,y*2.3-t0)),b=n(vec2(x*3.4-s,y*5.2-t0*1.7)),m=a*.62+b*.38,W=mix(.45,1.,smoothstep(0.,.5,y))*smoothstep(1.02,.7,y+.25*(m-.5))*(.5+.85*m),D=W-abs(x+.3*(a-.5)*y);D=min(D,(y-.1*m)*3.);float f=clamp(D*1.25+.5*(m-.45)+.42-p*.95,0.,1.);A=smoothstep(.02,.2,D)*smoothstep(.0,.16,f)*(1.-smoothstep(.72,1.,p));o=mix(c.rgb*.5,mix(c.rgb,vec3(1.,.62,.24),.5)*2.1,smoothstep(.1,.42,f));o=mix(o,vec3(1.,.9,.66)*5.,smoothstep(.5,.85,f));A*=mix(.8,.95,f);}
  else if(ty<20.5){// hvězdice u ústí: nestejné hroty, nejdelší dopředu
   float r=length(q.xy),an=atan(x,q.y),D=.17*(1.-p)-r,t=0.;for(int i=0;i<7;i++){if(float(i)>=k)break;float a0=(float(i)+.34*(h(vec2(float(i),s))-.5))/k*6.2832,l=(.4+.45*h(vec2(float(i)+7.,s)))*(.72+.5*cos(a0))*(i==0?1.25:1.),w=.13+.12*h(vec2(float(i)+3.,s)),u=abs(mod(an-a0+3.14159,6.2832)-3.14159);D=max(D,(l*pow(max(0.,1.-u/(w*3.2)),2.6)-r)*.8);}
   D=min(D,(r-p*p*.5)*2.);A=hr(D);o=zar(clamp(D*3.2+.5-r*.85-p*.3,0.,1.));}

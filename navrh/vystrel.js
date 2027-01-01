@@ -8,7 +8,8 @@ const delky=new Map;
 export function usti(C,id,m,g){
  if(id=="svice")knoty(C,m);if(!delky.has(id)){
   if(!g.boundingBox)g.computeBoundingBox();
-  delky.set(id,Math.min(-.17,g.boundingBox.min.y));
+  // provaz vybíhá z objímky držadla, ne ze smyček pod ním
+  delky.set(id,id=='bic'?-.13:Math.min(-.17,g.boundingBox.min.y));
  }
  const p=new T.Vector3(0,delky.get(id),id=='brok'?.03:id=='puska'?.025:0).applyMatrix4(m);
  if(C.fp)p.y-=vyska(p.z);

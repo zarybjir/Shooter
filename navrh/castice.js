@@ -32,7 +32,7 @@ void main(){float t=uT-a0.w,L=a1.w,p=t/L;if(t<0.||p>=1.){gl_Position=vec4(2.,2.,
 const FS=LIT+`uniform float uZt;uniform sampler2D uKn;uniform vec4 uHr;varying vec2 vQ,vH;varying vec4 vC,vI;varying vec3 vW,vK;
 vec4 snim(float z,float p){float f=clamp(p,0.,1.)*30.99,i=floor(f);vec2 q=vQ*.485+.5;q.y=1.-q.y;vec2 a=vec2(mod(i,8.),floor(i/8.)+z),b=vec2(mod(i+1.,8.),floor((i+1.)/8.)+z);vec2 A=(a+q)/8.,B=(b+q)/8.;return mix(texture2D(uKn,vec2(A.x,1.-A.y)),texture2D(uKn,vec2(B.x,1.-B.y)),f-i);}
 // barva žáru podle tepla: od tmavé přes sytou k bílé, základ dává barva částice
-vec3 zar(float t,vec3 c){vec3 s=c/max(.001,max(c.r,max(c.g,c.b)));vec3 n=s*s*vec3(1.,.8,.8);return n*smoothstep(.04,.45,t)*.5+s*s*smoothstep(.3,.8,t)*1.25+(s+(1.-s)*vec3(.85,.62,.28))*smoothstep(.7,1.05,t)*3.2;}
+vec3 zar(float t,vec3 c){vec3 s=c/max(.001,max(c.r,max(c.g,c.b)));vec3 n=s*s*vec3(1.,.8,.8);return n*smoothstep(.04,.45,t)*.16+mix(s*s,s,.4)*smoothstep(.34,.82,t)*1.2+(s+(1.-s)*vec3(.85,.62,.28))*smoothstep(.7,1.05,t)*3.2;}
 vec3 svet(vec4 k){vec2 z=vW.xz;return li(uAmb)*1.7*(.35+.8*k.g)+li(uKeyC)*(k.g*.75+k.b*.35)*.85+sv(z)*(.55+.9*k.g+.5*k.b)*1.25;}
 void main(){float ty=vI.x,p=vI.y,s=vK.y,rn=vK.z,a=vC.a;vec3 c=vC.rgb,o=vec3(0.);float A=0.,r=length(vQ);float bl=smoothstep(.5,3.8,vI.w)*mix(1.,.3,uHr.w*smoothstep(2.1,.5,length(vH))),so=smoothstep(0.,max(.04,s*.45),vW.y-vK.x+.03);
  if(ty<.5){vec4 k=snim(4.,.08+p*.9);float f=smoothstep(0.,.1,p)*(1.-smoothstep(.45,1.,p));A=pow(k.a,mix(2.4,1.15,smoothstep(.2,1.2,s)))*a*f*so;o=c*svet(k)*A;o+=zar(clamp(k.r*vI.z*1.6-p*1.5,0.,1.),vec3(1.,.42,.12))*A*1.3;}

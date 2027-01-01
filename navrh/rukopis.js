@@ -65,7 +65,7 @@ let strana=0;function vystrel(w,h){if(C.sim)return;const q=KOP[w.id],a=h.a,s=str
 // ---------- dopad ----------
 // co odletí z těla po směru rány; d = síla rány
 function zasazen(e,a,d,k,o={}){if(C.sim)return;const t=C.ef.cs.t,tik=o.tik||d<.25;if(t<(e.zsT||0))e.zsT=0;if(tik&&t-(e.zsT||-9)<.25)return;if(t-(e.zsT||-9)<.03&&!o.krit)return;e.zsT=t;const s=e.s||1,x=e.x-sin(a||0)*e.r*.3,z=e.z-cos(a||0)*e.r*.3,y=(e.mala?.55:1.3)*(F1()?.95:1.1)*s+(e.y||0)*.5,f=F1()?.6:1,q=min(1,.3+d*.13)*(o.krit?1.9:1)*(tik?.35:1),b=Number.isFinite(a)?a:R()*6.28,m=latka(e),v=7+min(10,k*.9)+(o.krit?5:0);
- if(m=='kost'){rozstrik(D.ulomek,x,y,z,b,1.3,5+9*q,v*1.1,R()<.5?'#f0e4ca':'#d6c59c',.1*f,.07,20,.8);if(!tik)puf({x,y,z},b,3+3*q,7,.55*f,'#d6c9ac',1,.5,.9,0)}
+ if(m=='kost'){rozstrik(D.ulomek,x,y,z,b,1.3,5+9*q,v*1.1,R()<.5?'#f0e4ca':'#d6c59c',.1*f,.07,20,.8);if(!tik)puf({x,y,z},b,2+2*q,7,.42*f,'#9c8f76',1,.38,.9,0)}
  else if(m=='kov'){rozstrik(D.jiskra,x,y,z,b+PI,1.9,4+8*q,15,BILA,.03*f,.008,22,.34);if(!tik)puf({x,y,z},b,1,3,.3*f,'#8d8c8a',1,.24,1,0)}
  else if(m=='kamen'){rozstrik(D.ulomek,x,y,z,b+PI,2,4+6*q,8,'#cfc8c4',.08*f,.05,22,.7);puf({x,y,z},b+PI,2+q*2,4,.5*f,'#c8c2bc',1,.38,1.6,0)}
  else if(m=='duch'){if(!tik)for(let i=0;i<2;i++){const c=b+(R()-.5)*1.2,l=.8+R()*.7;os(O.duse,x+sin(c)*l,y+.2,z+cos(c)*l,.05,x,y,z,.17*f,'#a8d4ee',.2+R()*.1,{v:-.8})}rozstrik(D.uhlik,x,y,z,b,1.6,2+4*q,6,'#cfe8f8',.035*f,.01,-1,.6)}
@@ -79,7 +79,7 @@ const stopaZ=(ty,x,z,r,a,m,c,k=1)=>{if(C.sim||C.S.dl(x/2|0,z/2|0)==8)return;E().
 const bod=(x,y,z,a,r,n,c,m=.06)=>hvezda({x,y:y+(F1()?0:.28),z},a,r,n,c,m,F1()?.34:1,O.zasah,0);
 // řez přes cíl: b = směr čepele, l = půl délky
 const rez=(x,y,z,b,l,w,c,m)=>{const q=F1()?.5:1;y+=.25*q;l*=q;w*=q;os(O.rez,x-sin(b)*l,y,z-cos(b)*l,w,x+sin(b)*l,y,z+cos(b)*l,w,c,m)};
-const DOPAD={
+let rezT=-9;const DOPAD={
 brok(x,y,z,a){bod(x,y,z,a,.42,5,TEP,.05)},
 revo(x,y,z,a){bod(x,y,z,a,.72,7,TEP,.06);rozstrik(D.jiskra,x,y+.2,z,a+PI,1.6,4,13,BILA,.024,.008,16,.24)},
 samo(x,y,z,a,c){bod(x,y,z,a,.34,4,c,.04)},dvoj(x,y,z,a,c,kr,c2){bod(x,y,z,a,.4,5,R()<.5?c:c2,.045)},flin(x,y,z,a,c){bod(x,y,z,a,.36,5,c,.045)},
@@ -100,7 +100,7 @@ ladi(x,y,z,a,c){bod(x,y,z,a,.42,8,c,.06);ohyb(x,y,z,1.1*(F1()?.4:1),1.1,.18)},
 lucr(x,y,z,a){if(R()<.4)rozstrik(D.uhlik,x,y+.2,z,a+PI,1.6,1.4,4,'#ffe6c4',.032,.01,-.5,.5);if(R()<.25)puf({x,y,z},a,1,2,.3,'#8a8480',1,.2,1,.6)},
 bic(x,y,z,a){bod(x,y,z,a,.5,6,TEP,.055)},
 zalm(x,y,z,a,c){bod(x,y,z,a,.34,5,c,.05);rozstrik(D.ulomek,x,y,z,a,2.4,3,5,'#f2ecd8',.07,.05,5,.7)},
-kosa(x,y,z,a,c){rez(x,y,z,a+PI/2+(R()-.5)*.7,.95,.085,'#ffe2f6',.06);rozstrik(D.jiskra,x,y+.2,z,a+PI/2,.5,4,13,BILA,.026,.008,14,.24)},
+kosa(x,y,z,a,c){const t=C.ef.cs.t;if(abs(t-rezT)>.09){rezT=t;rez(x,y,z,a+PI/2+(R()-.5)*.7,.95,.085,'#ffe2f6',.06)}rozstrik(D.jiskra,x,y+.2,z,a+PI/2,.5,4,13,BILA,.026,.008,14,.24)},
 zvek(){},flas(){},mozd(){},cibu(){},svice(){},hromn(){}};
 function dopad(w,x,y,z,a,kr){if(C.sim||C.ef.cs.t-tD<.012&&C.ef.cs.t>=tD)return;tD=C.ef.cs.t;DOPAD[w.id](x,y,z,a,w.s.bar,kr,w.s.bar2)}
 // led: krátké ostré úlomky po směru rány, dopadnou o kousek dál a roztají na zemi
@@ -124,7 +124,7 @@ function zabodni(d,x,y,z,a,s,e,rx=0){if(C.sim)return;if(zab.length>26)zab.shift(
 function kresliStopy(dt,na){const X=C.X;for(const q of diry){q.t-=dt;if(na(q.x,q.z,1))X.dira.dej(q.x,q.y,q.z,q.r,q.r,1,0,q.a,q.f,'#15110e',min(.95,q.t*.5))}if(diry.length&&diry[0].t<=0)diry=diry.filter(q=>q.t>0);
  for(const q of zab){q.t-=dt;q.k*=exp(-9*dt);if(q.e&&(q.e.dead||q.e.jam)){q.t=0;continue}const x=q.e?q.e.x+q.x:q.x,z=q.e?q.e.z+q.z:q.z;if(na(x,z,1))C.F[q.d].dej(x,q.y+(q.e?.y||0),z,q.s*max(0,min(1,q.t*3)),q.rx+sin(C.cas0*70)*.12*q.k,q.a+sin(C.cas0*83)*.1*q.k,0)}if(zab.some(q=>q.t<=0))zab=zab.filter(q=>q.t>0)}
 // ---------- nástup sekundárního útoku: nádech dovnitř, krátký bílý záblesk, prach od nohou ----------
-function nastup(w,x,z){if(C.sim)return;const c=w.s.bar,f=F1(),k=f?.35:1,a=C.G.h.a;hvezda({x,y:1.5,z},a,1.25,9,c,.08,k,O.zasah,0);for(let i=0;i<7;i++){const b=i*.9+R()*.5,l=(1.9+R()*.7)*(f?.7:1);os(O.jiskra,x+sin(b)*l,.5+R()*1.6,z+cos(b)*l,.012,x+sin(b)*l*.45,1.3,z+cos(b)*l*.45,.035*(f?.5:1),c,.11,{v:1.1})}
+function nastup(w,x,z){if(C.sim)return;const c=w.s.bar,f=F1(),k=f?.35:1,a=C.G.h.a;hvezda({x,y:1.5,z},a,.95,9,c,.06,k,O.zasah,0);for(let i=0;i<7;i++){const b=i*.9+R()*.5,l=(1.9+R()*.7)*(f?.7:1);os(O.jiskra,x+sin(b)*l,.5+R()*1.6,z+cos(b)*l,.012,x+sin(b)*l*.45,1.3,z+cos(b)*l*.45,.035*(f?.5:1),c,.11,{v:1.1})}
  ohyb(x,1.1,z,2.2*k,1.3,.2);prachP(x,z,a,6.3,12,6)}
 // každý snímek: kouř, nábojnice, stopy; přebití revolveru vysype vystřílené nábojnice najednou
 let pre0=0;function kresli(dt,na=()=>true){if(C.sim)return;const w=C.zb();if(w.id=='revo'){const q=w.pre>0?1-w.pre/w.s.pre:0;if(q>.2&&pre0<=.2){const h=C.G.h,u=C.usti?.id=='revo'&&C.usti.fp==C.fp?C.usti:{x:h.x,y:1.3,z:h.z};for(let i=0;i<min(8,w.s.nab);i++)vyhod('dvoj',u.x-sin(h.a)*.3+(R()-.5)*.1,u.y-.1,u.z-cos(h.a)*.3+(R()-.5)*.1,h.a+(R()-.5)*3,.45)}pre0=q}kresliDym(dt);kresliNab(dt);kresliStopy(dt,na)}
