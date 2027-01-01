@@ -1,6 +1,6 @@
 // Obyvatelé dvora: Nell v křesle, slepý kovář, svíčkářka, převozník a Smrt ve studni. Modely po dílech a jejich klidový pohyb. Kde stojí a co říkají, je v dvur.js a hlasy.js.
 // Tvář je jedna plocha posunutá podle rysů (jako u hrobníka v hrobnik.js), barvu dostane po bodech až hotová síť.
-import{T,Kus,kost}from'./jadro.js';import{latka,vl,rukav,bota,pest,prsty}from'./postavy.js';import{ik}from'./kostra.js';import{hlavaL,vlasyNell,naTvari,vous,stazene,volne,prameny,salNell}from'./lice.js';
+import{T,Kus,kost}from'./jadro.js';import{latka,vl,rukav,bota,pest,prsty}from'./postavy.js';import{ik}from'./kostra.js';import{hlavaL,vlasyNell,naTvari,vous,stazene,volne,prameny,salNell,kabatNell}from'./vlasy.js';
 const{sin,cos,PI,abs,min,max,exp,hypot}=Math,T2=2*PI,SV=[-1,1],CE='#0a0807';let sm=23;const R=()=>(sm=(sm*16807)%2147483647)/2147483647,j=v=>(R()-.5)*v,cl=(x,a,b)=>x<a?a:x>b?b:x,hl=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 // ruka: dlaň a prsty sevřené kolem svislé tyče nebo šálku
 const ruka=(k,c,v=.9)=>{k.mat('kuze');k.znak=0;pest(k,c,v)};
@@ -8,14 +8,10 @@ const svicka=(k,x,y,z,h=.06,r=.014,hori=1)=>{k.mat('kost');k.c('#e8dbb8',r,r*1.1
 // pramen vlasů: plochý, zužuje se
 const pramen=(k,c,P,r0,r1,n=8)=>k.h(c,P,r0,r1,0,0,n,4);
 // ---------- Nell ----------
-// tváře pro rozhovor (lice.js)
-const LN={w:.985,nos:.9,nosS:.94,rty:1.06,brada:.92,usm:.28,unava:.75,licni:1.05,otv:.9,oko:1.02,pihy:.6,plet:[.765,.605,.515],lic:[.76,.455,.39],kru:[.50,.355,.36],rtyB:[.69,.40,.37],vic:[.70,.49,.43],duh:[.27,.30,.26],duh2:[.46,.44,.28],obB:[.38,.25,.165],obS:1.25,obl:.0062,vlB:[[.24,.145,.085],[.33,.205,.12],[.40,.26,.155],[.19,.115,.07],[.47,.32,.20]]};
-const LK={muz:1,w:1.05,nos:1.22,nosS:1.28,hrb:1,rty:.72,brada:1.15,vek:.75,unava:.6,licni:1,usi:1,krk:1.18,plet:[.66,.475,.375],lic:[.68,.36,.29],kru:[.40,.28,.24],rtyB:[.52,.30,.26],vic:[.5,.34,.28],obB:[.42,.38,.33],obN:130,obS:1.5};
-const LS={w:.95,nos:1.12,nosS:1.05,hrb:.5,rty:.6,brada:1.15,vek:1,unava:.8,usm:.35,otv:.82,licni:.9,plet:[.66,.53,.445],lic:[.65,.40,.34],kru:[.53,.40,.37],rtyB:[.60,.37,.34],vic:[.62,.46,.40],duh:[.36,.28,.13],duh2:[.58,.46,.22],obB:[.66,.63,.58],ras:[.30,.25,.22],rasy:.5,obN:60};
-const LP={muz:1,w:1,nos:1.35,nosS:1.15,hrb:1.2,rty:.6,vek:1,unava:1,otv:.78,licni:.8,brada:1,plet:[.50,.415,.36],lic:[.48,.33,.28],kru:[.24,.19,.18],rtyB:[.38,.26,.24],vic:[.34,.27,.24],duh:[.34,.40,.44],duh2:[.58,.64,.66],obB:[.66,.64,.60],rasy:0,obN:150,obS:1.9};
-const LM={muz:1,w:1.0,nos:1.12,nosS:1.1,hrb:.9,rty:.75,vek:.72,unava:1,otv:.92,licni:.9,brada:1,plet:[.56,.575,.61],lic:[.48,.49,.54],kru:[.34,.37,.46],rtyB:[.50,.50,.56],vic:[.46,.49,.57],duh:[.50,.56,.60],duh2:[.80,.85,.86],obB:[.30,.30,.33],obN:150,obS:1.6,ras:[.2,.2,.23]};
+// Hlavy jsou jen obrys (vlasy.js). Skládaná tvář zblízka nevydrží, proto ji nikdo neukazuje: Nell je vidět zezadu a z dálky, kovář má pásek přes oči i nos, svíčkářka závoj, převozník a Smrt stín pod kloboukem.
+const LN={plet:[.70,.55,.47],w:.96,nos:.8,vlB:[[.24,.145,.085],[.33,.205,.12],[.40,.26,.155],[.19,.115,.07],[.47,.32,.20]]},LK={plet:[.50,.36,.285],w:1.05,nos:1.3,krk:1.3,stin:.35},LS={plet:[.34,.27,.235],w:.95,nos:1.1,stin:.6},LP={plet:[.17,.145,.135],nos:1.3,krk:1.1,stin:.72},LM={plet:[.19,.20,.225],nos:1.15,krk:1.1,stin:.62};
 const SED=[[.50,.475,.43],[.62,.60,.56],[.38,.35,.315],[.27,.245,.22]],BIL=[[.80,.79,.76],[.66,.645,.61],[.90,.89,.87],[.52,.50,.475]],TMA=[[.25,.235,.24],[.17,.16,.17],[.40,.39,.40],[.58,.58,.60]];
-export const LICE={nell:hu=>({hlava:hlavaL(LN,hu),vlasy:vlasyNell(LN,hu),sal:salNell(hu)}),kovar:hu=>({hlava:hlavaL(LK,hu*.85),vlasy:prameny(vous(LK,SED,{l:.17,hust:1100,hu,spic:.55,pred:.07}))}),svickarka:hu=>({hlava:hlavaL(LS,hu*.9),vlasy:prameny(stazene(BIL,{hu,hust:700}))}),prevoz:hu=>({hlava:hlavaL(LP,hu*.85),vlasy:prameny(vous(LP,BIL,{l:.36,hust:1000,hu,spic:.55,pred:.2}))}),smrt:hu=>({tvar:hlavaL(LM,hu*.9),vlasy:prameny([...vous(LM,TMA,{l:.12,hust:1200,hu,spic:.45}),...volne(TMA,{hu,hust:600,l:.19})])})};
+export const LICE={nell:hu=>({hlava:hlavaL(LN,hu),vlasy:vlasyNell(LN,hu),sal:salNell(hu),kabat:kabatNell(hu)}),kovar:hu=>({hlava:hlavaL(LK,hu),vlasy:prameny(vous(LK,SED,{l:.17,hust:1300,hu,spic:.55,pred:.07}))}),svickarka:hu=>({hlava:hlavaL(LS,hu),vlasy:prameny(stazene(BIL,{hu,hust:600}))}),prevoz:hu=>({hlava:hlavaL(LP,hu),vlasy:prameny(vous(LP,BIL,{l:.36,hust:1100,hu,spic:.55,pred:.2}))}),smrt:hu=>({tvar:hlavaL(LM,hu),vlasy:prameny([...vous(LM,TMA,{l:.13,hust:1400,hu,spic:.45}),...volne(TMA,{hu,hust:600,l:.19})])})};
 const nell={
 // tělo v křesle, počátek je pánev; nohy natažené dopředu pod dekou, chodidla na kameni
 telo(k){k.mat('latka');
@@ -25,8 +21,6 @@ telo(k){k.mat('latka');
 },
 // otcovy pracovní boty, o tři čísla větší
 bota(k){bota(k,'#4a3222',1.28);k.mat('kuze');k.c('#3d2a1c',.062,.07,.2,[0,.11,-.02],[.06,0,0],0,0,12);k.mat('latka');for(let i=0;i<4;i++)k.h('#b9ab90',[[-.035,.02+i*.035,.05-i*.022],[.0,.03+i*.035,.066-i*.022],[.035,.02+i*.035,.05-i*.022]],.005,.005,0,0,5,4);k.h('#b9ab90',[[.03,.13,-.0],[.075,.09,.03],[.07,.03,.06]],.004,.003,0,0,5,3);k.t('#b9ab90',.058,.012,[0,.21,-.02],[PI/2,0,0],T2,0,0,14)},
-// kabát pro cestu k brance: stojí, ruce v kapsách
-kabat(k){k.mat('latka');latka(k,'#4a5561',{r:v=>.13+.125*v**.8,h:.86,y:.93,n:38,m:10,ra:.06,rn:7,trh:.02,sz:.82});vl(k,'#4a5561',[[.135,-.9],[.13,-1.02],[.15,-1.2],[.155,-1.3],[.1,-1.37],[.05,-1.41]],[1,1,.74],0,0,20);k.t('#5d6b78',.066,.026,[0,1.385,-.005],[PI/2-.15,0,0],T2,0,0,16);for(let i=0;i<4;i++)k.b('#b0a68e',[.02,1.2-i*.13,.118+.012*i],[.012,.012,.006],0,.3,0,3);for(const s of SV){k.h('#4a5561',[[s*.15,1.3,-.01],[s*.215,1.08,.0],[s*.2,.9,.06],[s*.135,.83,.135]],.052,.045,0,0,10,8);k.q('#414b56',[s*.14,.8,.15],[.055,.012,.012],[0,s*.3,s*.1])}k.mat('kuze');for(const s of SV)k.c('#3d2a1c',.05,.055,.14,[s*.075,.1,0],0,0,0,10)},
 // paže s hrnkem v obou dlaních, počátek v lokti
 paze(k){k.mat('latka');rukav(k,'#8b8172',.2,.043,.036);ruka2(k,'#caa793')},
 nad(k){k.mat('latka');vl(k,'#7d7466',[[0,-.03],[.036,-.015],[.043,.03],[.043,.2],[.03,.215]],[1,1,1],0,0,12)},
@@ -42,7 +36,7 @@ telo(k){k.mat('latka');for(const s of SV){vl(k,'#3d3a38',[[.0,-1.0],[.1,-.98],[.
  k.h('#7d8086',[[.2,.95,.16],[.215,.8,.18],[.21,.62,.19]],.012,.009,.9,0,5,5);k.q('#6b6e74',[.21,.6,.19],[.022,.035,.016],0,.9)},
 klob(k){const f=naTvari(LK).bod;k.mat('kuze');
  // zavázané oči: dva pruhy plátna s uzlem vzadu
- k.mat('latka');for(let r=0;r<3;r++)k.pl(['#a3967c','#8d8068','#b0a48a'][r],(u,v)=>{const a=u*T2,y=.097+r*.013+v*.02+.004*sin(a*3+r)+.006*cos(a),p=f(sin(a)*.079,y),q=.0905+.003*sin(a*14+r*2);return cos(a)>.0?[sin(a)*q*1.0,y,max(p[2]+.007,cos(a)*.094)]:[sin(a)*q,y,cos(a)*.105]},44,3);k.b('#a3967c',[0,.118,-.112],[.022,.018,.016],0,0,0,4);for(const s of SV)k.h('#8d8068',[[s*.01,.112,-.115],[s*.035,.05,-.13],[s*.03,-.03,-.12]],.011,.006,0,0,7,5);
+ k.mat('latka');for(let r=0;r<6;r++)k.pl(['#8d8068','#a3967c','#7c705a','#978a70','#84785f','#a3967c'][r],(v,u)=>{const a=u*T2,y=.063+r*.0165+v*.021+.004*sin(a*3+r)+.006*cos(a),p=f(sin(a)*.079,y),q=.091+.003*sin(a*14+r*2)+.0015*(r%2);return cos(a)>0?[sin(a)*q,y,Math.max(p[2]+.006+.0015*(r%2),cos(a)*.095)]:[sin(a)*q,y,cos(a)*.107]},3,44);k.b('#a3967c',[0,.118,-.112],[.022,.018,.016],0,0,0,4);for(const s of SV)k.h('#8d8068',[[s*.01,.112,-.115],[s*.035,.05,-.13],[s*.03,-.03,-.12]],.011,.006,0,0,7,5);
  k.mat('kuze').h('#9c6a5a',[[.03,.24,.05],[.045,.2,.075],[.05,.165,.08]],.003,.002,0,0,6,3)},
 ram(k){k.mat('latka');rukav(k,'#6f675a',.24,.088,.072)},pre(k){k.mat('kuze');vl(k,'#8a6550',[[0,-.03],[.06,-.01],[.064,.08],[.045,.22],[.04,.29]],[1,1,.95],0,0,14);k.mat('latka');k.t('#6f675a',.063,.016,[0,-.01,0],[PI/2,0,0],T2,0,0,14);k.mat('kuze');k.c('#3c2718',.047,.05,.09,[0,-.22,0],0,0,0,12)},
 ruk(k){k.mat('kuze');pest(k,'#7d5a46',1.25)},
@@ -51,7 +45,7 @@ kleste(k){k.mat('kov');for(const s of SV)k.h('#4d5056',[[s*.03,.18,0],[s*.012,-.
 // ---------- svíčkářka ----------
 const svickarka={
 telo(k){k.mat('latka');latka(k,'#3f3640',{r:v=>.15+.24*v**.85,h:1.02,y:1.0,n:44,m:12,ra:.09,rn:9,trh:.03,sz:.9});latka(k,'#8d8270',{r:v=>.158+.19*v**.8,h:.8,y:.99,a0:-.75,a1:.75,n:16,m:9,ra:.03,trh:.05,sz:.96});k.mat('latka');vl(k,'#4c414c',[[.15,-.94],[.128,-1.06],[.15,-1.24],[.162,-1.33],[.115,-1.4],[.05,-1.45]],[1,1,.74],0,0,20);latka(k,'#5d4d56',{r:v=>.07+.16*v**.6,h:.24,y:1.43,n:34,m:6,ra:.06,rn:8,trh:.04,sx:1.15,sz:.9,z:-.015});k.mat('kost');for(let i=0;i<16;i++){const a=(R()-.5)*1.5,v=R(),r=.17+.17*v;k.h('#e2d6b4',[[sin(a)*r,.92-v*.6,cos(a)*r*.98],[sin(a)*(r+.012),.86-v*.62,cos(a)*(r+.012)]],.011,.006,0,.03,3,5)}k.mat('kov');k.h('#8a6c3c',[[-.1,.96,.13],[-.13,.82,.17],[-.12,.7,.19]],.005,.004,.9,0,6,4);k.t('#8a6c3c',.03,.006,[-.12,.66,.195],[0,.3,0],T2,.9,0,12)},
-klob(k){k.mat('srst');k.pl('#a8a196',(u,v)=>{const a=(u-.5)*T2,g=v*PI*.55;return[sin(a)*sin(g)*.09,.14+cos(g)*.12+(cos(a)>0?hl(.5,1,cos(a))*hl(.6,1,v)*.05:0),cos(a)*sin(g)*.1-.014]},36,12);k.b('#a8a196',[0,.1,-.115],[.05,.045,.04],0,0,0,6);
+klob(k){k.mat('srst');k.pl('#a8a196',(u,v)=>{const a=(u-.5)*T2,g=v*PI*.55;return[sin(a)*sin(g)*.09,.14+cos(g)*.12+(cos(a)>0?hl(.5,1,cos(a))*hl(.6,1,v)*.05:0),cos(a)*sin(g)*.1-.014]},36,12);k.b('#a8a196',[0,.1,-.115],[.05,.045,.04],0,0,0,6);k.mat('latka');for(const o of[1,-1])k.pl(o>0?'#3a3038':'#1a151b',(v,u)=>{const a=(o*(u-.5))*4.1,r=.118+.03*v+.006*sin(a*9)*(.4+v);return[sin(a)*r,.225-.25*v+.012*sin(a*5),cos(a)*r*1.02-.012-o*-.001]},9,34);
  // klobouk se širokou krempou, na krempě svíce a stékající vosk
  k.mat('latka');const kr=(u,v,o)=>{const a=u*T2,r=.09+.235*v;return[sin(a)*r*1.05,.205+.02*sin(a*2+.6)*v-.035*v*v+.012*sin(a*5)*v*v+o,cos(a)*r-.012]};k.pl('#2f2830',(u,v)=>kr(u,v,.004),54,7);k.pl('#231d24',(u,v)=>kr(1-u,v,-.004),54,5);k.o('#2f2830',[[.098,.0],[.1,.05],[.088,.11],[.05,.128],[0,.13]],[0,.205,-.012],0,[1,1,1.08],0,0,26);k.t('#5d4d56',.1,.011,[0,.222,-.012],[PI/2,0,0],T2,0,0,24);
  for(const[a,q,h]of[[-2.5,.78,.09],[-1.75,.86,.06],[-1.05,.8,.11],[1.0,.84,.07],[1.6,.78,.12],[2.35,.86,.08],[3.1,.76,.1]]){const p=kr(((a/T2)+1)%1,q,.004);svicka(k,p[0],p[1],p[2],h,.0175);const e=kr(((a/T2)+1)%1,1,0);k.mat('kost').h('#e2d6b4',[[p[0]*1.05,p[1]+.004,p[2]*1.05],[e[0],e[1],e[2]],[e[0]*1.01,e[1]-.02-R()*.03,e[2]*1.01]],.0105,.0045,0,.04,7,5)}svicka(k,.02,.332,-.01,.13,.021)},
@@ -80,9 +74,6 @@ const V=new T.Vector3,Mi=new T.Matrix4,uh=a=>((a+PI)%T2+T2)%T2-PI;
 const paze=(put,r,a,b,l1,l2,p,ru='ruk',h=[0,0,0])=>{const[m,n]=ik(r,...a,...b,l1,l2,...p,1);put('ram',m);put('pre',n);const e=kost(n,0,-l2,0,...h);if(ru)put(ru,e);return e};
 // stav hlavy: otáčí se za tím, kdo je blízko; mrk = zavřená víčka
 const hlavaK=(o,t,dt,cil,mez=1)=>{o.hy??=0;o.hx??=0;o.mr??=2;const y=cil?cl(uh(cil[0]),-mez,mez):.22*sin(t*.31+o.f)*mez,x=cil?cl(cil[1],-.35,.35):.04*sin(t*.43+o.f);o.hy+=(y-o.hy)*min(1,dt*3.4);o.hx+=(x-o.hx)*min(1,dt*3.4);if((o.mr-=dt)<0)o.mr=2.2+3.4*Math.random();return o.mr<.13};
-// mimika: řeč po slabikách, mrkání, pohled na toho, kdo je blízko, a drobné těkání. o.radek = {n pořadí řádku, d jak dlouho se říká}
-export function mimika(o,t,dt,cil,ml,r,S={}){const k=(n,c,v)=>o[n]=(o[n]||0)+(c-(o[n]||0))*min(1,dt*v);if(r&&r.n!=o.rn){o.rn=r.n;o.rt=0}o.rt=(o.rt||0)+dt;const re=ml&&o.rt<(r?.d||2.5),sl=re&&sin(t*2.3+o.f)+sin(t*3.7)>-1.1?max(0,.34+.42*sin(t*12.7+1.6*sin(t*4.1))+.24*sin(t*19.3)):0;k('us',sl*(S.us??1),22);k('sm',(S.sm??0)+(re?.3+.3*sin(t*.9+o.f):ml?.45:.12*sin(t*.23+o.f)),4);k('ob',re?max(0,sin(t*1.7+o.f))*.7*(o.rt<.9?1.6:1):S.ob||0,7);
- if((o.tk=(o.tk??0)-dt)<0){o.tk=.5+2.2*Math.random();o.tx=(Math.random()-.5)*(cil?.22:1);o.ty=(Math.random()-.5)*(cil?.14:.5)}k('px',cl((cil?uh(cil[0])-o.hy:0)*2.2,-.9,.9)+o.tx,26);k('py',o.ty+(cil?0:-.25),26);const m=o.mr<.17?sin(PI*cl(o.mr/.17,0,1))**.55:0;return{us:o.us,sm:cl(o.sm,-.4,1),mr:max(m,S.mr||0),ob:cl(o.ob,0,1),px:o.px,py:o.py}}
 // o: {x,z,a,f,...} místo; cil: [úhel, sklon] k hráči; ml = právě mluví. put(díl, matice)
 export const POHYB={
 nell(o,t,dt,cil,ml,put){const s=1.27,d=sin(t*1.25),r=kost(null,o.x,.58,o.z,0,o.a,0,s),b=kost(r,0,0,-.13,-.16+.012*d,0,0);put('telo',kost(r,0,0,-.05,0,0,0));put('sal',kost(b,0,0,.0,0,0,0,1+.004*d));const mr=hlavaK(o,t,dt,cil,1.15),h=kost(b,0,.452+.004*d,-.006,.11+o.hx+(ml?.03*sin(t*3.1)*sin(t*1.9):0)+.02*sin(t*.5),o.hy*.8,.07*sin(t*.37)+o.hy*.1);put('hlava',h);put('vlasy',h);put('klob',h);

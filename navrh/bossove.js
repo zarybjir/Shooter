@@ -38,7 +38,7 @@ const potap={
 // ---------- Novomanželé ----------
 const cylindr=k=>{k.mat('latka');k.pl('#17171c',(u,v)=>{const a=(1-u)*T2,r=.108+.088*v;return[sin(a)*r,.222-.01*v-.018*v*cos(a*2),cos(a)*r*1.06-.02]},26,3);k.pl('#101014',(u,v)=>{const a=u*T2,r=.108+.088*v;return[sin(a)*r,.216-.01*v-.018*v*cos(a*2),cos(a)*r*1.06-.02]},26,3);loft(k,'#1b1b21',[[-.5,.0],[-.498,.06],[-.494,.118],[-.44,.112],[-.34,.108],[-.26,.109],[-.215,.114]].map(([a,b])=>[a,b,b,0,-.02]),{n:24,m:12});k.t('#6a4a86',.114,.016,[0,.252,-.02],[PI/2,0,0],T2,0,0,24);k.e('#6a4a86',[[-.03,.02],[0,.004],[.03,.02],[.03,-.02],[0,-.004],[-.03,-.02]],.01,[.11,.255,.01],[0,1.4,0],1)},bila='#efe8e0';
 const zenich={cel(){},
- hlava(k){tvar(k,bila,{vek:.55,nos:1.1,brada:1.1,usta:.05,oci:'#d9d2cc',zor:'#16121c',vic:'#b9a8b4',sir:.95});k.mat('srst');for(const s of SV)k.h('#15131a',[[s*.008,.072,.096],[s*.03,.066,.092],[s*.052,.076,.08]],.0055,.0015,0,0,6,3);
+ hlava(k){tvar(k,bila,{vek:.55,nos:1.1,brada:1.1,usta:0,mat:'kost',kk:.25,us:0,sir:.95});k.mat('kost');for(const s of SV)k.b('#07060a',[s*.0335,.1205,.07],[.0165,.0085,.014],[0,0,s*.25],0,0,3);k.mat('srst');for(const s of SV)k.h('#15131a',[[s*.008,.072,.096],[s*.03,.066,.092],[s*.052,.076,.08]],.0055,.0015,0,0,6,3);
   // líčidlo a prasklina v pudru, uhlazené vlasy
   k.mat('kuze');for(const s of SV)k.b('#c98a92',[s*.052,.082,.06],[.016,.014,.012],[0,s*.7,0],0,0,2);k.h('#6e6068',[[.03,.19,.082],[.038,.16,.084],[.03,.14,.083],[.044,.115,.075]],.0018,.001,0,0,6,3);k.mat('srst');loft(k,'#15131a',[[-.235,.02,.02,0,-.02],[-.225,.07,.07,0,-.022],[-.2,.088,.1,0,-.022],[-.15,.09,.1,0,-.03],[-.1,.078,.07,0,-.055],[-.07,.03,.03,0,-.06]],{n:18,m:10});cylindr(k)},
  // polovina tváře odpadla jako porcelán, pod ní je lebka a zuby; cylindr je pryč
@@ -57,7 +57,9 @@ function sukneN(k,f){const r=v=>.1+.5*(1-(1-min(1,v))**1.75),C=f?'#cdc4c8':'#f0e
  // hlína z hrobu na lemu
  k.mat('latka').pl(f?'#33291f':'#6c5c4a',(v,u)=>{const q=1-u,a=q*T2,t=1.0-(f?.2:.07)*(1-v)*(1+.6*sin(a*9)),w=.045*sin(a*13+t*3)+.02*sin(a*5+t*7);return[sin(a)*(r(t)+.008+w),.078-1.07*t*tr[Math.round(u*52)],cos(a)*(r(t)+.008+w)*.95]},2,52)}
 const nevesta={cel(){},
- hlava(k){tvar(k,bila,{vek:.35,nos:.75,brada:.75,sir:.93,oci:'#d9d2cc',zor:'#2a1c34',vic:'#a892b0',us:0});k.mat('kuze').b('#7c3c54',[0,.037,.084],[.017,.0075,.006],0,.2,0,2);slzy(k,1);vlasy(k);for(let i=0;i<11;i++){const a=(i-5)*.33;kvitek(k,sin(a)*.1,.212+.014*cos(a*2),cos(a)*.088-.015,1.15-.1*abs(i-5)/5,i%2?'#f8f2f4':'#cfa8dc')}},
+ hlava(k){tvar(k,bila,{vek:.35,nos:.75,brada:.75,sir:.93,oci:'#d9d2cc',zor:'#2a1c34',vic:'#a892b0',us:0});k.mat('kuze').b('#7c3c54',[0,.037,.084],[.017,.0075,.006],0,.2,0,2);slzy(k,1);vlasy(k);for(let i=0;i<11;i++){const a=(i-5)*.33;kvitek(k,sin(a)*.1,.212+.014*cos(a*2),cos(a)*.088-.015,1.15-.1*abs(i-5)/5,i%2?'#f8f2f4':'#cfa8dc')}
+  // závoj přes obličej: tvář je pod ním jen tušit
+  k.mat('latka');for(const o of[1,-1])k.pl(o>0?'#e6dfe6':'#a89fae',(v,u)=>{const a=o*(u-.5)*3.3,r=.112+.05*v+.006*sin(a*10)*v;return[sin(a)*r,.21-.36*v+.012*sin(a*6)*v,cos(a)*r*1.06-.012-.03*v]},8,26)},
  // oči vyplakané do černa, ústa dokořán
  hlava2(k){tvar(k,'#e6dcdc',{vek:.95,nos:.7,brada:.75,sir:.9,usta:1,vic:'#4a3a54',us:0});k.mat('kuze');for(const s of SV)k.b('#0a070c',[s*.032,.12,.071],[.019,.016,.013],0,0,0,3);slzy(k,4);vlasy(k,1);k.mat('rostl');for(let i=0;i<9;i++){const a=(i-4)*.4;k.h('#3a3226',[[sin(a)*.09,.205,cos(a)*.085-.015],[sin(a)*.12,.24+j(.03),cos(a)*.1]],.006,.003,0,0,3,3)}},
  vlas(k){zavoj(k,0)},vlas2(k){zavoj(k,1)},suk(k){sukneN(k,0)},suk2(k){sukneN(k,1)}};

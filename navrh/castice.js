@@ -29,7 +29,7 @@ void main(){float t=uT-a0.w,L=a1.w,p=t/L;if(t<0.||p>=1.){gl_Position=vec4(2.,2.,
  if(ty==2.||ty==5.||ty==7.){vec2 d=(viewMatrix*vec4(v,0.)).xy;float l=length(d);d=l>.001?d/l:vec2(0.,1.);if(ty==7.){l*=smoothstep(0.,.25,p);d=normalize(d+vec2(d.y,-d.x)*.35*sin(t*5.+rn*30.));}o=d*q.y*(s+l*a5.y)+vec2(-d.y,d.x)*q.x*s;}
  else{float a=rn*6.2832+a5.z*t,c=cos(a),n=sin(a);o=mat2(c,n,-n,c)*(ty==8.||ty==4.?q*vec2(.5,1.):q)*s;}
  vW=x+vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0])*o.x+vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1])*o.y;vK=vec3(ze,s,rn);vc.xy+=o;vH=vc.xy-(viewMatrix*vec4(uHr.xyz,1.)).xy;vQ=q;vC=vec4(a2.rgb*a2.rgb*(a2.rgb*.31+.69),a4.w);vI=vec4(ty,p,a2.w,length(vc));gl_Position=projectionMatrix*vec4(vc,1.);}`;
-const FS=LIT+`uniform sampler2D uKn;uniform vec4 uHr;varying vec2 vQ,vH;varying vec4 vC,vI;varying vec3 vW,vK;
+const FS=LIT+`uniform float uZt;uniform sampler2D uKn;uniform vec4 uHr;varying vec2 vQ,vH;varying vec4 vC,vI;varying vec3 vW,vK;
 vec4 snim(float z,float p){float f=clamp(p,0.,1.)*30.99,i=floor(f);vec2 q=vQ*.485+.5;q.y=1.-q.y;vec2 a=vec2(mod(i,8.),floor(i/8.)+z),b=vec2(mod(i+1.,8.),floor((i+1.)/8.)+z);vec2 A=(a+q)/8.,B=(b+q)/8.;return mix(texture2D(uKn,vec2(A.x,1.-A.y)),texture2D(uKn,vec2(B.x,1.-B.y)),f-i);}
 // barva žáru podle tepla: od tmavé přes sytou k bílé, základ dává barva částice
 vec3 zar(float t,vec3 c){vec3 s=c/max(.001,max(c.r,max(c.g,c.b)));vec3 n=s*s*vec3(1.,.8,.8);return n*smoothstep(.04,.45,t)*.5+s*s*smoothstep(.3,.8,t)*1.25+(s+(1.-s)*vec3(.85,.62,.28))*smoothstep(.7,1.05,t)*3.2;}
@@ -45,21 +45,22 @@ void main(){float ty=vI.x,p=vI.y,s=vK.y,rn=vK.z,a=vC.a;vec3 c=vC.rgb,o=vec3(0.);
  else if(ty<7.5){float y=vQ.y*.5+.5,x=vQ.x+.38*sin(y*7.-p*9.+rn*40.)*(1.-y),w=mix(.12,.62,y*y)*smoothstep(1.,.78,y),d=abs(x)/max(w,.01),h=smoothstep(1.,.0,d)*smoothstep(0.,.35,y);float e=smoothstep(0.,.15,p)*(1.-p);o=(c*h*1.3+mix(c,vec3(1.),.6)*pow(h,4.)*1.8*y)*e*a;A=h*e*a*.1;}
  else if(ty<8.5){float d=abs(vQ.x)*1.35+abs(vQ.y);if(d>1.)discard;float f=.5+.5*sin(vQ.x*9.+vQ.y*4.+rn*30.),q=1.-smoothstep(.7,1.,p),e=smoothstep(.55,1.,d);A=.5*a*q;o=(c*svet(vec4(0.,.9,.8,1.))*(.6+.6*f)+c*(e*1.7+step(.93,f)*2.4))*a*q;}
  else{float an=atan(vQ.y,vQ.x),b=0.;for(int i=0;i<3;i++){float n=5.+float(i)*4.,z=an/6.2832*n+rn*17.*float(i+1),q=fract(sin(floor(z)*91.7+rn*300.)*4375.5),w=abs(fract(z)-.5)*2.;b+=smoothstep(.3+.1*r,0.,w)*step(.45,q)*smoothstep(.1+.75*q*q,.05*q,abs(r-p*.8)*1.25);}float g=exp(-r*r*16.)*(1.-p);o=(mix(c,vec3(1.),.2)*b*1.7+mix(c,vec3(1.),.6)*g*2.2)*smoothstep(1.,.75,r)*(1.-p)*a*2.;}
- o*=bl;A*=bl;if(uMl.a>0.){float f=1.-exp(-pow(vI.w*.032,1.6));o=mix(o,uMl.rgb*A,f*uMl.a);}
+ bl*=ty<1.5?uZt:mix(1.,uZt,.45);o*=bl;A*=bl;if(uMl.a>0.){float f=1.-exp(-pow(vI.w*.032,1.6));o=mix(o,uMl.rgb*A,f*uMl.a);}
  // svítící částice trochu zakryjí pozadí, jejich barva pak nezávisí na podlaze a závěr obrazu ji pozná
  if(ty>1.5&&A<.02)A=min(.55,max(o.r,max(o.g,o.b))*.5);
  gl_FragColor=vec4(min(o,vec3(ty>.5&&ty<1.5?3.2:9.)),clamp(A,0.,1.));}`;
 const K=new T.Color,P=24;
 export class Castice{constructor(sc,r,n){this.n=n;this.i=0;this.t=0;this.konecT=0;this.lo=1e9;this.hi=-1;this.pl=0;const g=new T.InstancedBufferGeometry;g.setAttribute('position',new T.BufferAttribute(new Float32Array([-1,-1,0,1,-1,0,1,1,0,-1,1,0]),3));g.setIndex([0,1,2,0,2,3]);
   this.f=new Float32Array(n*P);for(let i=0;i<n;i++)this.f[i*P+3]=-1e6;const b=this.b=new T.InstancedInterleavedBuffer(this.f,P);b.setUsage(T.DynamicDrawUsage);for(let i=0;i<6;i++)g.setAttribute('a'+i,new T.InterleavedBufferAttribute(b,4,i*4));g.instanceCount=n;
-  this.u={uT:{value:0},uHr:{value:new T.Vector4},uKn:{value:kniha(r)}};this.m=new T.Mesh(g,new T.ShaderMaterial({uniforms:{...U,...this.u},vertexShader:VS,fragmentShader:FS,transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,blendSrcAlpha:T.OneFactor,blendDstAlpha:T.OneFactor}));this.m.frustumCulled=false;this.m.renderOrder=7.6;this.m.visible=false;sc.add(this.m)}
+  this.u={uT:{value:0},uHr:{value:new T.Vector4},uKn:{value:kniha(r)},uZt:{value:1}};this.zt=0;this.m=new T.Mesh(g,new T.ShaderMaterial({uniforms:{...U,...this.u},vertexShader:VS,fragmentShader:FS,transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,blendSrcAlpha:T.OneFactor,blendDstAlpha:T.OneFactor}));this.m.frustumCulled=false;this.m.renderOrder=7.6;this.m.visible=false;sc.add(this.m)}
  // druh, poloha, rychlost, život, velikost na začátku a na konci, barva, krytí; o: g tíha, k odpor, tu víření, zp zpoždění, st protažení, ro otáčení, te teplo
  dej(ty,x,y,z,vx,vy,vz,L,s0,s1,c,a=1,g=0,k=0,tu=0,zp=0,st=.05,ro=0,te=0){const i=this.i,q=i*P,f=this.f,v=vyska(z);this.i=(i+1)%this.n;K.set(c);
   f[q]=x;f[q+1]=y+v;f[q+2]=z;f[q+3]=this.t+zp;f[q+4]=vx;f[q+5]=vy;f[q+6]=vz;f[q+7]=L;f[q+8]=K.r;f[q+9]=K.g;f[q+10]=K.b;f[q+11]=te;f[q+12]=s0;f[q+13]=s1;f[q+14]=ty+.001+Math.random()*.99;f[q+15]=0;f[q+16]=g;f[q+17]=k;f[q+18]=tu;f[q+19]=a;f[q+20]=v;f[q+21]=st;f[q+22]=ro;f[q+23]=0;
-  if(i<this.hi-this.n/2)this.pl=1;if(i<this.lo)this.lo=i;if(i>this.hi)this.hi=i;const e=this.t+zp+L;if(e>this.konecT)this.konecT=e}
+  if(i<this.hi-this.n/2)this.pl=1;if(i<this.lo)this.lo=i;if(i>this.hi)this.hi=i;if(ty<1.5)this.zt+=L*s1*s1*a;const e=this.t+zp+L;if(e>this.konecT)this.konecT=e}
  vymaz(){for(let i=0;i<this.n;i++)this.f[i*P+3]=-1e6;this.pl=1;this.lo=0;this.hi=this.n-1;this.konecT=0}
- posun(dt){this.t+=dt}
- konec(){this.m.visible=this.t<this.konecT;this.u.uT.value=this.t;if(this.hi>=0){const b=this.b;b.clearUpdateRanges();if(!this.pl)b.addUpdateRange(this.lo*P,(this.hi-this.lo+1)*P);b.needsUpdate=true;this.lo=1e9;this.hi=-1;this.pl=0}}}
+ // zt = kolik plochy právě zabírá kouř a oheň: když je ho moc naráz (velká palba), zprůhlední, aby pod ním zůstal vidět boj
+ posun(dt){this.t+=dt;this.zt*=Math.exp(-dt*2)}
+ konec(){this.m.visible=this.t<this.konecT;this.u.uT.value=this.t;this.u.uZt.value=Math.max(.24,1/(1+Math.max(0,this.zt-70)/60));if(this.hi>=0){const b=this.b;b.clearUpdateRanges();if(!this.pl)b.addUpdateRange(this.lo*P,(this.hi-this.lo+1)*P);b.needsUpdate=true;this.lo=1e9;this.hi=-1;this.pl=0}}}
 // ---------- chvění vzduchu: malý obraz s posuny, podle kterého se závěrečný obraz ohne ----------
 export class Chveni{constructor(n=48){this.n=n;this.i=0;const g=new T.InstancedBufferGeometry;g.setAttribute('position',new T.BufferAttribute(new Float32Array([-1,-1,0,1,-1,0,1,1,0,-1,1,0]),3));g.setIndex([0,1,2,0,2,3]);this.a=['iP','iR'].map(k=>{const b=new T.InstancedBufferAttribute(new Float32Array(n*4),4);b.setUsage(T.DynamicDrawUsage);g.setAttribute(k,b);return b});
   this.m=new T.Mesh(g,new T.ShaderMaterial({uniforms:{uCas:U.uCas},transparent:true,depthTest:false,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneFactor,vertexShader:'attribute vec4 iP,iR;varying vec2 q;varying vec4 r;void main(){q=position.xy;r=iR;vec4 v=viewMatrix*vec4(iP.xyz,1.);v.xy+=q*iP.w*vec2(1.,iR.z);r.w*=smoothstep(.5,3.,-v.z);gl_Position=projectionMatrix*v;}',

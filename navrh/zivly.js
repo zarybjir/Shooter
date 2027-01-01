@@ -4,16 +4,21 @@ const PLAVE=new Set(['plavec','rybar','potap','netopyr','lebka','duch','vdova','
 export const PRILIV={cyklus:27,varuje:2.6,drzi:8.5};
 export function zivly(C){const sc=C.sc;
 // hladina: jedna plocha pod kamerou, tvar podle dlaždic; stoupá z louží až po kolena
-const hl=new T.Mesh(new T.PlaneGeometry(120,120).rotateX(-PI/2),new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uCas:U.uCas,uDet:U.uDet,uMapa:mZeme.uniforms.uMapa,uMS:mZeme.uniforms.uMS,uSv:U.uSv,uSvR:U.uSvR,uV:{value:0},uMl:U.uMl},vertexShader:'varying vec3 w;void main(){vec4 q=modelMatrix*vec4(position,1.);w=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}',
-fragmentShader:`uniform float uCas,uV;uniform sampler2D uDet,uMapa,uSv;uniform vec2 uMS;uniform vec4 uSvR,uMl;varying vec3 w;
+const hl=new T.Mesh(new T.PlaneGeometry(120,120).rotateX(-PI/2),new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uCas:U.uCas,uDet:U.uDet,uMapa:mZeme.uniforms.uMapa,uMS:mZeme.uniforms.uMS,uSv:U.uSv,uSvR:U.uSvR,uV:{value:0},uMl:U.uMl,uKey:U.uKey,uKeyC:U.uKeyC,uKeyT:U.uKeyT,uAmb:U.uAmb},vertexShader:'varying vec3 w;void main(){vec4 q=modelMatrix*vec4(position,1.);w=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}',
+fragmentShader:`uniform float uCas,uV;uniform sampler2D uDet,uMapa,uSv;uniform vec2 uMS;uniform vec4 uSvR,uMl;uniform vec3 uKey,uKeyC,uKeyT,uAmb;varying vec3 w;
  float dl(vec2 t){if(t.x<0.||t.y<0.||t.x>=uMS.x||t.y>=uMS.y)return 0.;vec4 m=texture2D(uMapa,(t+.5)/uMS);float k=floor(m.r*255.+.5);return m.g<.01||k<.5||k>5.5?0.:1.;}
+ vec3 li(vec3 c){return c*c*(c*.31+.69);}
  void main(){vec2 p=w.xz;if(dl(floor(p/2.))<.5)discard;
-  float a=texture2D(uDet,p*.055+vec2(uCas*.011,uCas*.007),3.4).r,b=texture2D(uDet,p*.055+.4-vec2(uCas*.009,-uCas*.012),3.4).r,c=texture2D(uDet,p*.13+vec2(-uCas*.02,uCas*.013),3.2).r,d=texture2D(uDet,p*.13+.7+vec2(uCas*.017,-uCas*.021),3.2).r;
-  float k=pow(max(0.,1.-abs(a-b)*7.),3.)*.32+pow(max(0.,1.-abs(c-d)*7.),3.)*.3;
-  float dno=texture2D(uDet,p*.021+.2).r*.65+texture2D(uDet,p*.06+.6).r*.35,m=smoothstep(.66-uV*1.1,.74-uV*1.1,dno);float okr=m*(1.-smoothstep(.74-uV*1.1,.80-uV*1.1,dno));
-  vec3 l=texture2D(uSv,(p-uSvR.xy)/uSvR.zw+.5).rgb;vec3 v=normalize(cameraPosition-w);float f=pow(1.-max(v.y,0.),3.);
-  vec3 o=vec3(.008,.055,.058)+vec3(.07,.2,.18)*k*.35*(.35+.65*uV)+l*(.06+.16*k)+vec3(.05,.13,.14)*f+vec3(.12,.2,.18)*okr*.16;
-  float al=m*(.42+.26*uV+.1*k+.2*f+.1*okr);gl_FragColor=vec4(o,min(.94,al));
+  // tvar louží je pevný, příliv jen zvedá mez; k okraji voda mělčí a u břehu se láme tenká vlnka
+  float dno=texture2D(uDet,p*.021+.2).r*.62+texture2D(uDet,p*.06+.6).r*.28+texture2D(uDet,p*.2).a*.1,mz=.62-uV*1.08+.006*sin(uCas*.8+p.x*.4),hlo=dno-mz;if(hlo<0.)discard;float m=smoothstep(0.,.035,hlo),hl=smoothstep(.02,.3,hlo);
+  vec2 a=texture2D(uDet,p*.06+vec2(uCas*.012,uCas*.008)).rg-.5,b=texture2D(uDet,p*.17-vec2(uCas*.02,-uCas*.017)).rg-.5,c=texture2D(uDet,p*.41+vec2(-uCas*.03,uCas*.022)).rg-.5;vec2 g=a*.5+b*.42+c*.2;
+  vec3 v=normalize(cameraPosition-w),n=normalize(vec3(g.x*.5,1.,g.y*.5));float f=.03+.97*pow(1.-max(dot(n,v),0.),5.);
+  vec3 l=texture2D(uSv,(p-uSvR.xy)/uSvR.zw+.5).rgb,od=texture2D(uSv,(p-v.xz*min(6.,2.4/max(.2,v.y))+g*4.-uSvR.xy)/uSvR.zw+.5).rgb,mes=li(uKeyC)*uKeyT;
+  float kau=pow(max(0.,1.-abs(a.x-b.y)*6.),4.);
+  vec3 o=vec3(.016,.045,.05)*(li(uAmb)*5.+mes*.28+l*l*1.5)*(.7+1.1*hl)+vec3(.05,.12,.11)*kau*(.12+l*.5)*(1.-hl*.6);
+  vec2 dr=texture2D(uDet,p*.47+uCas*vec2(.035,-.02)).ar-.5;o+=mes*pow(max(dot(normalize(vec3(g.x*.45+dr.x*.75,1.,g.y*.45+dr.y*.75)),normalize(v+uKey)),0.),260.)*.5*smoothstep(.5,.72,texture2D(uDet,p*.05-uCas*.006).g)+od*od*(.03+f*1.4)+(li(uAmb)*1.3+mes*.06)*(f+.07*smoothstep(-.1,.35,g.x+g.y));
+  float pen=smoothstep(.03,.012,abs(hlo-.02))*smoothstep(.42,.62,texture2D(uDet,p*.31+uCas*.012).r);o+=vec3(.16,.2,.19)*pen*(.35+l);
+  float al=m*(.3+.42*hl+.12*uV)+pen*.25+f*.4;gl_FragColor=vec4(o,min(.93,al));
   if(uMl.a>0.){float q=1.-exp(-pow(distance(w,cameraPosition)*.032,1.6));gl_FragColor.rgb=mix(gl_FragColor.rgb,uMl.rgb,q);}}`}));
 hl.frustumCulled=false;hl.renderOrder=3.6;hl.visible=false;sc.add(hl);
 // roztavený bronz: žhavý proud s tmavou kůrou na okrajích, teče podél rýhy
