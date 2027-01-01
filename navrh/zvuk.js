@@ -120,3 +120,16 @@ export const zvuk={nove:false,int:0,hraje:false,klid:false,tempo:1,hudba:1,ruchy
 export function ruch(k,misto){if(!A||A.state!='running'||ticho||zvuk.ruchy<=0)return;const n=A.currentTime;if(n-(po[k]??-9)<.028)return;po[k]=n;S.hraj(k,misto)}
 // Zkouška bez reproduktorů: přehraje scénář do pole. scenar(t, S) se volá po 45 ms a mění zvuk.zk, zvuk.int nebo hraje ruchy.
 export async function zkouska(d,scenar,sr=44100){pec(sr);while(!hotovo)await new Promise(r=>setTimeout(r,50));const O=new OfflineAudioContext(2,d*sr,sr),s=new Stroj(O);let uz=0;const krok=()=>{const t=O.currentTime;scenar(t,s);s.plan();s.doplnAm();uz=max(uz,s.hlasy.filter(h=>!h.x&&h.t<=t&&h.ko>t).length+s.hlasyR.filter(h=>!h.x&&h.t<=t&&h.ko>t).length)};krok();const po=[];for(let i=1;i*.045<d;i++)po.push(O.suspend(i*.045).then(()=>{krok();O.resume()}));const b=await O.startRendering();stroje.delete(s);return{l:b.getChannelData(0),r:b.getChannelData(1),uz}}
+
+export function tlukot(){
+ if(!S||!A||A.state!='running'||ticho||zvuk.ruchy<=0)return;
+ const t=A.currentTime;
+ if(t-(po.tlukot??-1)<.82)return;
+ po.tlukot=t;
+ for(const [od,hl] of [[0,.16],[.155,.085]]){
+  const n=t+od,o=A.createOscillator(),g=A.createGain();
+  o.frequency.setValueAtTime(92,n);o.frequency.exponentialRampToValueAtTime(42,n+.12);
+  g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(hl,n+.013);g.gain.exponentialRampToValueAtTime(.0001,n+.16);
+  o.connect(g).connect(S.ruchy);o.start(n);o.stop(n+.17)
+ }
+}

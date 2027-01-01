@@ -27,6 +27,17 @@ void main(){vec3 n=normalize(d);float y=n.y,a=atan(n.x,-n.z);vec3 c=mix(vec3(.03
  vec3 r=normalize(cross(uM,vec3(0.,1.,0.))),v=cross(r,uM);vec2 q=vec2(dot(n,r),dot(n,v));float l=length(q),R=.15;
  c+=vec3(.20,.26,.36)*exp(-max(0.,l-R)*7.5)*.42+vec3(.34,.38,.44)*exp(-max(0.,l-R)*30.)*.5;
  if(l<R+.004&&dot(n,uM)>0.){vec2 m=q/R;float z=sqrt(max(0.,1.-dot(m,m)));vec2 s=m/(1.+z*.35);float mo=mr(s*.21+vec2(.13,.41)),kr=mr(s*.62+.2),e=texture2D(uDet,s*.62+.2+.006).r-texture2D(uDet,s*.62+.2-.006).r;vec3 b=vec3(.98,1.,1.02)*(.42+.62*smoothstep(.3,.62,mo)+.28*(kr-.5)+e*1.1);b*=.62+.38*z;c=mix(c,b*1.12,smoothstep(R+.004,R-.003,l));}
+ // Vzdálené věže v měsíční mlze, v úhlových souřadnicích oblohy.
+ float ax=abs(a-.335);
+ if(ax<.21 && y>.0){
+  float tx=abs(ax-.086),pil=abs(fract(ax/.026)-.5);
+  float lin=max(.192-ax*.78,.153-ax*.25+.043*max(0.,1.-pil*6.));
+  if(tx<.033)lin=max(lin,.233+.148*max(0.,1.-tx/.023)+.047*step(.027,tx));
+  if(tx<.0014||abs(y-.386)<.0015&&tx<.009)lin=max(lin,.397);
+  float okno=(1.-smoothstep(.09,.16,pil))*step(.118,y)*step(y,lin-.042)*step(.25,fract(y*35.));
+  vec3 kamen=vec3(.009,.013,.024)+vec3(.42,.134,.034)*okno;
+  c=mix(c,kamen,(1.-smoothstep(lin-.001,lin+.001,y))*smoothstep(.034,.18,y)*.92);
+ }
  if(uLev>.5){c+=vec3(.05,.06,.08)*smoothstep(.5,.75,texture2D(uDet,vec2(a*.23,y*2.2)).r)*smoothstep(.0,.15,y);gl_FragColor=vec4(mix(c,vec3(.03,.042,.066),1.-smoothstep(-.06,.09,y)),1.);return;}
  vec2 w=vec2(a*.42,y*1.5);float o=mr(w*vec2(.55,1.5)+vec2(uCas*.0022,0.)),o2=mr(w*vec2(.55,1.5)+vec2(uCas*.0022,0.)+vec2(.012,.03)),ob=smoothstep(.46,.72,o)*smoothstep(-.02,.1,y);c=mix(c,vec3(.03,.042,.066)+vec3(.42,.5,.64)*(.03+.55*exp(-l*4.2))*(.45+max(0.,o-o2)*5.),ob*mix(.86,.5,smoothstep(.3,.1,l)));
  // tři řady lesa, každá dál a světlejší
@@ -61,6 +72,7 @@ export function uvodni(o){const{C,sc,cam,post,sv,X,ef,zare,stn,r,hrub,klid,konec
   // náhrobky, stromy, kříže
   for(const[k,x,z,s,ry,rz]of ROZM)d[k]?.dej(x,vyskaZ(x,z)-.06,z,s,0,ry,rz);
   const TE=C.telo;TE.zacni();TE.svetla(0,.35,.25,-.35,3.6,'#ffb27a',.85*(1+.1*sin(t*7.1)));TE.svetla(1,q.h.x-2.2,2.6,q.h.z+.6,4,'#a9c0ff',.35);
+  if(!klid){const ticho=t%13;q.A.pohled=ticho>7?mix(q.A.hav?.k||0,1.18,hl(7,7.36,ticho)*(1-hl(9,9.7,ticho))):null}
   hrdina(C,q.h,q.A,{w:G.h.zbr[0],klid:{h:[.02-.1*hl(0,.5,cukT)*(1-hl(2.6,3.6,cukT)),-.02+.55*hl(0,.5,cukT)*(1-hl(2.6,3.6,cukT)),.03]},sk:false,se:9},dt,(k,m)=>{if(!TE.put(k,m))P.hrob[k]?.m4(m,0,0,0,0,0)});TE.kresli(dt,q.h.z,[0,0,0,0],hrub?.5:.95);
   for(const e2 of q.kult){e2.t=9;kresliNepr(e2,dt,[0,0,0,0],null,G);const v=e2.k=='opat'?4.6:e2.k=='svicnik'?3.9:2.98,b=.8+.2*sin(t*7+e2.x*3)*sin(t*4.3+e2.z);sv.dej(e2.x,e2.z,e2.k=='novic'?3.4:5,'#ffa24a',.6*b,v);zare.dej(e2.x,v,e2.z,(e2.k=='novic'?.32:.6)*b,0,14,'#ff9a3c',.2,1)}
   // světlo z hrobu: zdola, teplé, dýchá
@@ -71,7 +83,7 @@ export function uvodni(o){const{C,sc,cam,post,sv,X,ef,zare,stn,r,hrub,klid,konec
   if(R()<dt*(hrub?5:8))ef.p(D.duch,(R()-.5)*2,-.5,(R()-.5)*1,(R()-.5)*.2,.55+R()*.6,(R()-.5)*.2,2.6+R()*1.4,.05,.12,'#ff9a48',.13,0,.1,.5,0,.6);
   if(R()<dt*1.4)ef.p(D.kour,(R()-.5)*2,-.3,(R()-.5)*.9,(R()-.5)*.25,.34+R()*.25,-.05,4.5+R()*2,.35,1.5,'#7a6a62',.06,0,.05,.3,0,0,(R()-.5)*.3);
   if(R()<dt*(hrub?1.1:2.2)){const x=(R()-.5)*18,z=-3.4-R()*9;ef.p(D.kour,x,.35+R()*.3,z,.22,.02,.05,9+R()*4,1.4+R(),3.2+R()*1.6,'#7f93b8',.085,0,0,.4,0,0,(R()-.5)*.1)}
-  for(let i=0;i<q.sn.length;i++){const[a,b,c,g]=q.sn[i],v=.3+g*.35,y=5.4-((c*5.6+t*v)%5.6),x=((a*15+t*(.22+.1*g)+.35*sin(t*.7+i))%15)-7.5,z=2.3-b*11;zare.dej(x,y,z,.018+g*.022,0,14,'#dfe8f6',.75*hl(0,.5,y),1)}
+  for(let i=0;i<q.sn.length;i++){const[a,b,c,g]=q.sn[i],v=klid?0:i%3===0?4.7+g: .3+g*.35,y=5.4-((c*5.6+t*v)%5.6),x=((a*15+t*(.22+.1*g)+.35*sin(t*.7+i))%15)-7.5,z=2.3-b*11;if(i%3===0&&!klid)X.jisk.usek(x,y,z,x+.014,y-.15,z,.004,'#8596a7',.36);else zare.dej(x,y,z,.018+g*.022,0,14,'#dfe8f6',.75*hl(0,.5,y),1)}
   q.zem.konec();q.kul.konec();q.zvon.konec();konec(dt);const u=post.u;u.uStin.value.set('#04070e');u.uSvt.value.set('#fff1de');u.uSlow.value=u.uKrev.value=u.uNeg.value=u.uChr.value=u.uTma.value=0;u.uCas.value=t;u.uB.value=.12;for(let i=0;i<4;i++)u.uV.value[i].set(0,0,9,0);
   sv.konec(r);stn.kresli(r,sc,0,-3.5,11);post.kresli(sc,cam)}
  return{snimek,

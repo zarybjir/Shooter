@@ -212,7 +212,7 @@ const VEL=1.0,ZN=new T.Matrix4,LO=new T.Matrix4;
 // Havran na levém rameni: rozhlíží se po krocích, při běhu balancuje křídly, při úskoku vzlétne nad hrdinu a zase dosedne.
 function havran(A,j,h,a,s,t,run,fl,y,dt,put){const H=A.hav||(A.hav={v:0,k:0,c:0,n:0});H.v+=((fl?1:0)-H.v)*min(1,dt*(fl?13:4.5));H.n-=dt;if(H.n<0){H.n=.7+R()*2.2;H.c=(R()-.35)*1.7}H.k+=(H.c-H.k)*min(1,dt*13);
  const e=j.tr.elements,px=.253,py=.428,pz=-.086,v=H.v,X=e[12]+e[0]*px+e[4]*py+e[8]*pz,Y=e[13]+e[1]*px+e[5]*py+e[9]*pz,Z=e[14]+e[2]*px+e[6]*py+e[10]*pz,b=.5+.5*sin(A.f*4*PI),m=kost(null,mix(X,h.x-sin(a)*.2,v),mix(Y,(h.y||0)+2.35*s+.1*sin(t*13),v),mix(Z,h.z-cos(a)*.2,v),.12*run+.25*v,a+.42,-.05-.06*run*b,s*.84);
- put('hav',m);put('havH',kost(m,0,.178,.052,.05-.12*run*b,H.k*(1-v),0));const kr=v*(1.25+.75*sin(t*30))+run*(.16+.2*b)*(1-v);for(const q of[-1,1])put(q<0?'havP':'havL',kost(m,q*.036,.15,.03,-.1*kr,-q*.75*min(1,kr),q*kr))}
+ put('hav',m);put('havH',kost(m,0,.178,.052,.05-.12*run*b,(A.pohled??H.k)*(1-v),0));const kr=v*(1.25+.75*sin(t*30))+run*(.16+.2*b)*(1-v);for(const q of[-1,1])put(q<0?'havP':'havL',kost(m,q*.036,.15,.03,-.1*kr,-q*.75*min(1,kr),q*kr))}
 export function hrdina(C,h,A,o,dt,put){const s=1.18*ZV,G=C.G,w=o.w||C.zb(),id=w.id,D0=DRZ[id]||DLO,t=A.t,run=A.w,S=P.hrob,R0=MIRY.hrob,v=hypot(A.vx,A.vz);dt=min(.05,dt);
  // výstřel: zpětný ráz do paží, ramen i boků
  const zp=h.zp||0;if(zp>(A.zp0||0)+.3){const q=min(1.6,.25+(w.s.ot||.2)*2.1)*(zp>1.5?1.5:1);A.v[38]-=4.2*q;A.v[39]-=(id=='brok'?6.8:9)*q;A.v[7]-=2.2*q;A.v[6]-=2.4*q;A.v[2]-=.55*q;A.v[9]-=1.4*q;A.v[41]+=(R()-.5)*3*q}A.zp0=zp;

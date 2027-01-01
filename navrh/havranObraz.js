@@ -16,6 +16,8 @@ const stary=(v,t,rychle)=>{F.hav.dej(v.x,v.y-.1,v.z,1.25,0,v.a,0);for(const s of
 const put=(v,dt,klid,i,t)=>sp.kresli(v,dt,klid,i)||stary({...v,y:v.y??2.5},t,v.klip&&v.klip!='Fly'||v.let<1);
 // F1 = první osoba, vid = hrdina je vidět
 function kresli(dt,t,F1,vid){const G=C.G,h=G.h,V=G.vr;sp.skryj();
+ // přílet nad padlého hrobníka (od Astry)
+ if(G.stav=='smrt'&&!G.dvur){const u=min(1,h.mrt/1.62),q=(1-u)**2,x=h.x+.16*sin(h.a),z=h.z+.16*cos(h.a);sp.kresli({x:x-3*q,z:z-2*q,y:.52+3.1*q,a:.98,rameno:[x,.32,z,h.a+1.4]},dt,h.mrt>.95);return}
  // oslepeného obletuje peří
  if(G.um?.h_oci)for(const e of G.foes)if(e.slep>G.t&&!e.dead&&!(e.sn>0)){const a=t*7+e.x,y=e.mala?.75:e.boss?2.6:1.75;if((e.slT=(e.slT||0)-dt)<=0){e.slT=.07;ef().p(D.ulomek,e.x+sin(a)*.45,y,e.z+cos(a)*.45,cos(a)*3,.3,-sin(a)*3,.42,.07,.05,'#1a2030',1,.6,1.2,0,0,.05,9)}}
  if(V?.l.length){let i=1;for(const b of V.l){let q=dr.get(b);if(!q)dr.set(b,q=[]);const klip=b.st=='strem'?(b.T-b.t<.11?'Attack':'Dive'):b.st=='hod'?(b.t>b.T?'Attack':'Dive'):KLIP[b.st],na=C.havR&&!F1;
