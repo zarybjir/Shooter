@@ -1,6 +1,6 @@
 // Skenovaní nepřátelé z Meshy (osm druhů): vlastní kostra a klipy, herní světlo a stín. Načtou se předem, do té doby a při chybě kreslí původní díly (?modely=classic).
 import * as T from './lib/three.module.min.js';
-import{U,LIT}from'./jadro.js';import{telo,casKlipu,casUtoku,zapamatuj,prolni}from'./kosti.js';
+import{U,LIT}from'./jadro.js';import{telo,casKlipu,casUtoku,zapamatuj,prolni,vrat}from'./kosti.js';
 // vrcholy rovnou ve světě: matice kostí už obsahují polohu postavy
 const KOSTI=`#include <common>
 #include <skinning_pars_vertex>
@@ -75,7 +75,7 @@ export function bestiar(scene,stiny,prog){
  function smrt(e,world){
   const v=active.get(e);
   if(!v||!v.root.visible)return false;
-  v.action.fadeOut(.1);zapamatuj(v);
+  v.action.fadeOut(.1);zapamatuj(v);vrat(v);
   v.action=v.actions.Death.reset().setLoop(T.LoopOnce,1).fadeIn(.1).play();
   v.action.clampWhenFinished=true;
   v.ti.w=0;v.ob.value=.5;
@@ -133,7 +133,7 @@ export function bestiar(scene,stiny,prog){
   if(v.K&&!nova&&(key==='Walk'||key==='Run')){a.time=casKlipu(v,a);a.timeScale=0}
   if(key==='Hit'&&v.znovu){a.time=v.znovu===2?0:.06;v.druh=v.znovu;v.znovu=0}
   if(key==='Hit'&&e.st!=='omr')a.timeScale=v.druh===2?1.15:1.9;
-  v.mix.update(d);v.root.visible=true;v.root.scale.setScalar(s*height/v.h);
+  vrat(v);v.mix.update(d);v.root.visible=true;v.root.scale.setScalar(s*height/v.h);
   telo(v,e,e.k,s*height/v.h,d,ground,nova);
   v.root.position.set(e.x,ground+(e.y||0)-(1-(v.K.hl??1))*v.h*v.root.scale.x*.8+(e.k==='lebka'?-.5*height*s:e.k==='duch'?.16*s:0),e.z);
   const ob=bl[3]>=1.5?Math.floor(bl[3]*.5+.02):0;v.ob.value=OBA[ob];v.ti.set(bl[0],bl[1],bl[2],Math.max(0,(bl[3]||0)-2*ob));v.stin.visible=true;

@@ -88,6 +88,9 @@ lebka(e,q,K,c,t){const s=K.sd;st(c,{3:.1+.16*sin(t*4+s),4:.16*sin(t*3+s),5:.3*si
 // 0 schoulený na zemi, 1 stojí: nejdřív se zvedne hlava, pak se vzepře a narovná
 const vstava=(K,c,p,t,k)=>{const d=.012*sin(t*1.6),u=1-hl(.25,1,p),h=1-hl(0,.4,p);if(k==='pes'){nohy(K,[-.05*u,.2*u],[.05*u,.2*u],[-.06*u,.16*u],[.06*u,.16*u]);st(c,{1:-.42*u+d,3:.04,6:.1*u,9:.55*h-.2*(1-h)*u,10:.5*h});return{tv:120,tl:17}}
  nohy(K,[-.04,-.34*u],[.05,.2*u]);st(c,{1:-.46*u+d,2:-.06*u,3:.35*u,6:.62*u+d,9:.55*h-.3*(1-h)*u,8:.1*u+.05*sin(t*19)*(1-h)*u});return{tv:110,tl:16}};
+// Klip zapíše kost jen tehdy, když se její hodnota změní. Náklon přidaný nad klip se proto před dalším klipem musí vrátit, jinak se při stojícím nápřahu sčítá.
+const uchovej=v=>{for(const[b,q]of v.cis||(v.cis=[v.sp,v.hd].filter(Boolean).map(b=>[b,new T.Quaternion])))q.copy(b.quaternion)};
+export const vrat=v=>{if(v.cis)for(const[b,q]of v.cis)b.quaternion.copy(q)};
 // ---------- celé tělo ----------
 const q_={nap:0,ut:0,odd:0,om:0};
 export function telo(v,e,k,s,d,ground,zmena){const K=v.K||priprav(v,k),g=K.g,c=K.c;CH=CHODY[k];
@@ -108,11 +111,11 @@ if(e.kl&&!e.vzb&&!(e.sn>0)){const w=1-.6*K.jde,g1=sin(K.cas*.6+K.sd),g2=sin(K.ca
  if(d>0){const tv=o.tv||130,tl=o.tl||18,n=Math.ceil(d*130),h=d/n;for(let j=0;j<n;j++)for(let i=0;i<N;i++){K.vp[i]+=((c[i]-K.x[i])*tv-K.vp[i]*tl)*h;K.x[i]+=K.vp[i]*h}}
  const x=K.x;if(g.m.length)krokuj(K,g,e.x,e.z,a,s,d,vz);else krokuj(K,g,e.x,e.z,a,s,d);if(d>0)dopady(e,K);
  v.root.rotation.y=a;
- const hp=v.hips||v.hd,z0=v.zem;qe(x[3],x[4],x[5],q1);if(v.hips){qi.copy(hp.quaternion);hp.quaternion.copy(q1)}else hp.quaternion.multiply(q1);
+ const hp=v.hips||v.hd,z0=v.zem;qe(x[3],x[4],x[5],q1);if(v.hips){hp.quaternion.copy(q1)}
  const nz=K.noh.length,be=K.jde;
  // pohup: nejvýš je tělo nad stojící nohou; klip chůze pánví nehýbe, jinak by se pohup sečetl
  hp.position.copy(v.hp0);hp.position.x+=x[0];hp.position.z+=x[2];hp.position.y+=x[1]+(nz===2?be*(-.03-.02*K.beh+(.016+.022*K.beh)*-cos(K.p*4*PI-K.S*2*PI)*(1-2*K.beh)):0);
- if(v.sp)v.sp.quaternion.multiply(qe(x[6],x[7],x[8],q2));if(v.hips)v.hd.quaternion.multiply(qe(x[9]-(x[3]+x[6])*.45,x[10]-x[4]*.6,x[11]-(x[5]+x[8])*.4,q2));
+ uchovej(v);if(v.sp)v.sp.quaternion.multiply(qe(x[6],x[7],x[8],q2));if(v.hips)v.hd.quaternion.multiply(qe(x[9]-(x[3]+x[6])*.45,x[10]-x[4]*.6,x[11]-(x[5]+x[8])*.4,q2));else v.hd.quaternion.multiply(q1);
  if(!nz)return;
  const Ca=cos(a),Sa=sin(a),S=v.root.scale.x;
  // kotník v soustavě modelu
