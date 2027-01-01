@@ -40,7 +40,7 @@ pohrbeno(n,c){const G=C.G,h=G.h;if(!c)return;if(j('kamen')){G.brN=(G.brN||0)+n;w
  if(j('matrika')){const t=c.jama?(c.p||[]).filter(e=>!e.mala).length:1;for(let i=0;i<t;i++)if((G.brN=(G.brN||0)+1)%2==0)C.ui.vzal('Trait: '+C.obch.H.nahS(),true)}},
 zabiti(e,a,o){if(j('kamen')&&o.lop)this.pohrbeno(1,e)},
 lopata(){const G=C.G,h=G.h;if(!j('krtek')||!G.boj||(G.brN=(G.brN||0)+1)%8)return;const x=h.x+sin(h.a)*2.3,z=h.z+cos(h.a)*2.3,S=C.S;if(S.dl(x/2|0,z/2|0)!=1||G.jamy.some(q=>hypot(q.x-x,q.z-z)<2.6)||S.blizko(x,z).some(o=>hypot(o.x-x,o.z-z)<o.r+1)){G.brN--;return}C.jam.otevri({x,z});ruch('hrob');C.otres(.5);C.kour(x,.3,z,10,1,['#4a3c2e','#3a3028'],6)},
-dokonaly(){const G=C.G,h=G.h;if(!j('dopisy')||!G.boj)return;for(const w of h.zbr){const n=min(16,max(6,w.nab));for(let i=0;i<n;i++)G.casy.push({t:i*.03,f:()=>C.salva(w,h.a+(R()-.5)*.4,1)})}},
+dokonaly(){const G=C.G,h=G.h;if(!j('dopisy')||!G.boj)return;{const w=h.zbr[0],n=min(16,max(6,w.nab));for(let i=0;i<n;i++)G.casy.push({t:i*.03,f:()=>C.salva(w,h.a+(R()-.5)*.4,1)})}},
 zraneni(d){const G=C.G,h=G.h;if(j('papir'))h.hp-=max(0,Math.ceil(h.mhp/3)-d)},
 uhrad(k){const G=C.G;if(!j('zuby'))return false;const c=max(2,round(k*mira('rana',G.vi)*1.1));if(G.mince<c)return false;G.mince-=c;G.h.inv=.6;ruch('mince');C.jiskry(G.h.x,1.2,G.h.z,12,'#e8d8a8',12);C.ui.mince(G);return true},
 special(){const G=C.G,h=G.h;if(j('puklina')){const n=Math.ceil(h.mhp*.1);h.hp=max(1,h.hp-n);h.crT=G.t+1.6;ztr(n);C.ui.zdravi(G)}},

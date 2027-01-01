@@ -1,4 +1,4 @@
-import {nesZbran} from './dilna.js';
+import{dole}from'./brasna.js';import {nesZbran} from './dilna.js';
 import{pozaKopani,pozaOci,naLzici}from'./kopani.js';import{vyska}from'./podzemi.js';import{FPOZY,FZVL,trojnozka}from'./farnici.js';import{NPOZY}from'./pozy.js';import{KPOZY}from'./kult.js';import{TPOZY}from'./tajniBossi.js';
 // Pohyb: jak se která postava drží, chodí, napřahuje, bije, schytává rány, vylézá z hrobu a padá. Nic zde nemění pravidla.
 // Každý druh má funkci v POZY, která podle stavu e.st vrátí cílovou pózu. K té se kostra dopruží (kostra.js).
@@ -215,6 +215,7 @@ export function hrdina(C,h,A,o,dt,put){const s=1.18*ZV,G=C.G,w=o.w||C.zb(),id=w.
  }
  if(D0.j){O.lFK=1;po.l=[.25-.35*run,0,.34,-1.15]}
  // přebíjení: zbraň dolů a na bok, levá ruka k opasku pro náboje a zpátky, přiražení
+ {const d=o.klon?0:dole(h);if(d>0){/* výměna zbraně: ruka sjede k boku */z[1]-=.34*d;z[2]-=.16*d;z[3]+=.75*d;po.t[0]+=.1*d;po.h[0]+=.14*d}}
  const pr=w.pre>0?1-w.pre/w.s.pre:-1;if(pr>=0&&!o.klon){const n=hl(0,.16,pr)*(1-hl(.86,1,pr)),u=hl(.12,.34,pr),r=hl(.42,.62,pr),pu=hl(.57,.64,pr)*(1-hl(.66,.77,pr));z[1]-=.1*n;z[2]-=.03*n-.03*pu;z[3]+=.42*n-.1*pu;z[4]+=.42*n;z[5]+=.55*n;po.h[0]+=.3*n;po.h[1]+=.18*n;po.t[0]+=.06*n;if(!D0.gL){O.lFK=0;const vz=[mix(.13,.05,r),mix(-.08,.16,r),mix(.12,.3,r)],q=u*(1-hl(.72,.86,pr));O.pust=q;O.nabiti=id=='brok'?r:0;O.vL=q>0?vz:null}if(pr>.62&&!(A.prd>.62)){A.v[39]-=3;A.v[6]+=1.2}}A.prd=pr;
  if(id!='kosa')z[3]-=A.x[3]+A.x[6];
  // lopata: krátký nápřah, švih celým trupem a dojezd; mimo ránu visí na zádech
@@ -257,7 +258,7 @@ const gB=[0,0,0],gl=(A,g)=>{const x=A.x,m=kost(null,x[36],x[37],x[38],x[39],x[40
 export function rukyFP(C,h,A,k,dt,oto,put){const w=C.zb(),id=w.id,D0=DRZ[id]||DLO,t=A.t,G=C.G,v=hypot(h.vx,h.vz);dt=min(.05,dt);A.t+=dt;A.f=(A.f+dt*v*.27)%1;A.w+=((v>.6?1:0)-A.w)*min(1,dt*9);A.oto=(A.oto||0)+(cl(oto*.05,-.16,.16)-(A.oto||0))*min(1,dt*9);const f=A.f*2*PI,W=A.w,zp=h.zp||0;
  if(zp>(A.zp0||0)+.3){const q=min(1.7,.3+(w.s.ot||.2)*2.1)*(zp>1.5?1.4:1);A.v[38]-=2.1*q;A.v[39]-=4.6*q;A.v[37]+=.5*q;A.v[41]+=(R()-.5)*3*q;A.v[40]+=(R()-.5)*1.4*q}A.zp0=zp;if(A.id!=id){A.id=id;A.x[37]=-.75;A.x[39]=-.6}
  const j=D0.j,z=D0.fz?[...D0.fz]:j?[-.2,-.235,.58,-1.52,.04,0]:id=='dvoj'?[0,-.24,.6,-1.55,0,0]:id=='kosa'?[-.1,-.3,.5,-1.1,.6,.2]:[-.185,-.245,.47,-1.55,.045,0],pr=w.pre>0?1-w.pre/w.s.pre:-1;let vL=null,lFK=j,pust=0;
- z[0]+=.011*sin(f)*W+A.oto*.35;z[1]+=.004*sin(t*1.8)-.013*abs(cos(f))*W;z[4]+=A.oto*1.1+.012*sin(f)*W;z[5]+=-A.oto*.8;z[3]+=cl(h.vz*0,-.1,.1);if(h.sk>0){z[1]-=.16;z[3]+=.7;z[5]+=.5;z[2]-=.08}
+ z[0]+=.011*sin(f)*W+A.oto*.35;z[1]+=.004*sin(t*1.8)-.013*abs(cos(f))*W;z[4]+=A.oto*1.1+.012*sin(f)*W;z[5]+=-A.oto*.8;z[3]+=cl(h.vz*0,-.1,.1);if(h.sk>0){z[1]-=.16;z[3]+=.7;z[5]+=.5;z[2]-=.08}{const d=dole(h);z[1]-=.42*d;z[3]+=.9*d}
  if(pr>=0){const n=hl(0,.16,pr)*(1-hl(.86,1,pr)),u=hl(.12,.34,pr),q2=hl(.42,.62,pr);z[1]-=.05*n;z[3]+=.34*n-.12*hl(.57,.64,pr)*(1-hl(.66,.77,pr));z[4]+=.38*n;z[5]+=.6*n;if(!D0.gL){lFK=0;const q=u*(1-hl(.72,.86,pr));pust=q;if(q>0)vL=[mix(.12,.03,q2),mix(-.55,-.2,q2),mix(.2,.36,q2)]}if(pr>.62&&!(A.prd>.62))A.v[39]-=3}A.prd=pr;
  const kp=h.sk>0?null:h.kop,se=h.sek<.42&&!kp?h.sek:9,lop=se<.42;if(kp){z[1]-=.75;z[3]+=.9}if(lop){z[1]-=.3;z[3]+=.7}
  pruz(A,{z},dt,lop?420:240,lop?30:20);const x=A.x,s=1.12,zb=kost(k,x[36],x[37],x[38],x[39],x[40],x[41],s);if(!kp)nesZbran(w,zb,G.t,put,C.klid);
