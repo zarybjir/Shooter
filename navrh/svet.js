@@ -1,6 +1,6 @@
 import{stupne,vybava,podzemi,srovnej}from'./podzemi.js';import{kobka}from'./kobka.js';
 // Patro: dlaždice, zdi, výzdoba, kolize a hledání cesty. Rozvržení dělá krajina.js.
-import{ambit,nadvori,okoli}from'./ambit.js';import{modelyHrobu,kresliHrob}from'./hlina.js';
+import{ambit,nadvori,okoli}from'./ambit.js';import{modelyHrobu,kresliHrob}from'./hlina.js';import{modelyFyziky}from'./fyzika.js';
 import{T,Kus,Dil,Kresby,U,mZeme}from'./jadro.js';import{Venku}from'./venku.js';import{REK}from'./stavby.js';import{ZDI,VAR,VYS}from'./zdi.js';import{vrchy,VYV,STROP,strop,druh,vyskaV,vnitr}from'./vrch.js';import{REK2}from'./stavby2.js';import{PRED}from'./predmety.js';import{podlahy,struktura,obtisky,OB}from'./malba.js';import{MISTO,MOKRO,KOUTY,osadMisto}from'./mista.js';import{krajina,TEMATA,CELKY}from'./krajina.js';import{REKV,SV2,TEMATA2,ZDI2,VYS2,REK3,REKP,REKHP,CELKY2}from'./prostredi.js';
 const PI=Math.PI,rn=()=>Math.random(),ri=(a,b)=>a+(rn()*(b-a+1)|0),los=a=>a[rn()*a.length|0],mich=a=>{for(let i=a.length-1;i>0;i--){const j=rn()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 export const TS=2,MW=92,MH=66;const VB=1.75;const BA=new T.Color,SVIT={houba:[3.6,'#c88ad0',.6],houbaV:[5,'#7ac8b0',.8],knihy:[2,'#ffbc5a',.2],fontana:[6,'#8ab0c0',.5],krystalV:[3.6,'#ffc0b8',.42],krystal:[2,'#ffc8c0',.2],forma:[2.4,'#ff9a50',.25]};
@@ -15,7 +15,7 @@ export class Svet{
  // lev = levnější telefon: méně zátiší a bez září kolem svíček
  constructor(sc,C,lev=false){this.sc=sc;this.C=C;this.lev=lev;this.d={};U.uDet.value=struktura();const velke=/^(lustr|zvon|delo|vozik|kolej|portal|zrcadlo|sloup|podst|kovadl|oltar|strom|stalag|zebraV|vez|hrob|jama|patnik|nahrob|krizek|vyzva|rsvice|plot|police|bedny|skala|fontana|sarkofag|socha|rakevO|klec|knihy|stromN|ker|houba|hostina|telefon|divadlo|pesak|k[A-Z])/;
   const RK={...REK,...REK2,...PRED,...REKV,...KOUTY};for(const n in RK){const k=new Kus({v:0});RK[n](k);this.d[n]=new Dil(sc,k.hotovo(),{mince:160,zk:260,hrot:90,kolej:70,patnik:4,retez:70,mriz:26,mrizK:8,trhl:6,kramar:2,schody:2,lucerna:2,plot:160,police:160,bedny:160,skala:160,nahrob:110,bedna:90,zem:90,pracka:90,hostina:2,telefon:2,pesak:2,divadlo:2,kopecS_:2}[n]||44,{bezStinu:/mince|^zk$|retez|kolej|pilaK|^k[A-Z]/.test(n),stavba:velke.test(n)})}
-  modelyHrobu(sc,this.d,matchMedia('(pointer:coarse)').matches&&!window.aplikace);ambit(sc,this.d);vybava(this.d,(n,f,p)=>{const k=new Kus;f(k);this.d[n]=new Dil(sc,k.hotovo(),p,{bezStinu:1})});this.ob_=new Kresby(sc,obtisky(),420,{zem:1,barva:1,ro:1});this.obS=new Kresby(sc,this.ob_.m.material.uniforms.tA.value,40,{zem:1,barva:1,svit:1,ro:3});
+  modelyFyziky(sc,this.d);modelyHrobu(sc,this.d,matchMedia('(pointer:coarse)').matches&&!window.aplikace);ambit(sc,this.d);vybava(this.d,(n,f,p)=>{const k=new Kus;f(k);this.d[n]=new Dil(sc,k.hotovo(),p,{bezStinu:1})});this.ob_=new Kresby(sc,obtisky(),420,{zem:1,barva:1,ro:1});this.obS=new Kresby(sc,this.ob_.m.material.uniforms.tA.value,40,{zem:1,barva:1,svit:1,ro:3});
   this.venku=new Venku(sc);
   this.data=new Uint8Array(MW*MH*4);this.mapT=new T.DataTexture(this.data,MW,MH);this.mapT.magFilter=this.mapT.minFilter=T.NearestFilter;mZeme.uniforms.uMapa.value=this.mapT;mZeme.uniforms.uMS.value.set(MW,MH);
   this.zem=new T.Mesh(stupne(T),mZeme);this.zem.frustumCulled=false;this.zem.renderOrder=1.2;sc.add(this.zem);this.t=new Uint8Array(MW*MH);this.tem=new Uint8Array(MW*MH);this.rm=new Int16Array(MW*MH)}
@@ -94,7 +94,7 @@ export class Svet{
  cas(){return U.uCas.value}
  krok(dt){U.uCas.value+=dt}
  // sv = světelná mapa, F = spraje pro plameny
- kresli(cx,cz,hw,hh,sv,spr,naF){this.zem.position.set(cx,0,0);const t=U.uCas.value,p=this.P,nb0=naF||((x,z,o=3)=>Math.abs(x-cx)<hw+o&&z>cz-hh-7-o&&z<cz+hh+o+1),vi=this.vid,nb=vi?(x,z,o)=>nb0(x,z,o)&&vi[(z/TS|0)*MW+(x/TS|0)]:nb0,bl=x=>.86+.14*Math.sin(t*11+x*3)*Math.sin(t*7.3+x),V=(a,o=3)=>this.vPasu(a,cz,hh+o+1,hh+7+o);
+ kresli(cx,cz,hw,hh,sv,spr,naF){const FY=this.C.fy;this.zem.position.set(cx,0,0);const t=U.uCas.value,p=this.P,nb0=naF||((x,z,o=3)=>Math.abs(x-cx)<hw+o&&z>cz-hh-7-o&&z<cz+hh+o+1),vi=this.vid,nb=vi?(x,z,o)=>nb0(x,z,o)&&vi[(z/TS|0)*MW+(x/TS|0)]:nb0,bl=x=>.86+.14*Math.sin(t*11+x*3)*Math.sin(t*7.3+x),V=(a,o=3)=>this.vPasu(a,cz,hh+o+1,hh+7+o);
   if(this.kb)this.kobkaK(nb,sv,t,naF);else{podzemi(this,naF,nb,sv,cx);nadvori(this,naF,nb,sv,t,spr)}okoli(this,naF,nb,cx,cz);
   for(const k of this.schranky)if(this.t[k]==6){
    const x=k%MW*2+1,z=(k/MW|0)*2+1;
@@ -112,12 +112,12 @@ export class Svet{
   this.venku.kresli(this,naF,nb0,sv,spr,t,p);
   for(const o of V(this.pas.deko))if(nb(o.x,o.z))this.d[o.n].dej(o.x,o.y,o.z,o.s,0,o.a);
   // zátiší u zdí a nejbližší mozaiky
-  for(const o of V(this.pas.kouty,4))if(nb(o.x,o.z,4)){this.d[o.m].dej(o.x,0,o.z,o.s,0,o.a);if(o.r){const b=bl(o.f)*this.rozsvit(o.x,o.z);sv.dej(o.x+Math.sin(o.a)*.5,o.z+Math.cos(o.a)*.5,o.r,o.c,o.i*b,o.y);if(!this.lev)spr.dej(o.x,o.y+.1,o.z+.05,1.5,0,14,o.c,.2*b,1)}}
+  for(const o of V(this.pas.kouty,4))if(nb(o.x,o.z,4)){this.d[o.m].dej(o.x,0,o.z,o.s,0,o.a);if(o.r){const b=bl(o.f)*this.rozsvit(o.x,o.z)*FY.jas(o.x,o.z);sv.dej(o.x+Math.sin(o.a)*.5,o.z+Math.cos(o.a)*.5,o.r,o.c,o.i*b,o.y);if(!this.lev)spr.dej(o.x,o.y+.1,o.z+.05,1.5,0,14,o.c,.2*b,1)}}
   {const u=mZeme.uniforms.uMed.value;for(let i=0;i<4;i++)u[i].z=0;let i=0;for(const q of this.moz||[])if(i<4&&nb0(q[0],q[1],q[2]))u[i++].set(...q)}
-  for(const l of V(this.pas.sv,5))if(nb(l.x,l.z,5))sv.dej(l.x,l.z,l.r,l.c,l.i*bl(l.x)*this.rozsvit(l.x,l.z));
+  for(const l of V(this.pas.sv,5))if(nb(l.x,l.z,5))sv.dej(l.x,l.z,l.r,l.c,l.i*bl(l.x)*this.rozsvit(l.x,l.z)*FY.jas(l.x,l.z));
   for(const o of V(this.pas.obt,5))if(nb(o.x,o.z,5))(o.sv?this.obS:this.ob_).dej(o.x,.012,o.z,o.s,o.r,o.b,o.c,o.a*(o.b==OB.stin?1:.62),o.sv?1:0,o.p||1);
-  for(const q of this.ob)if(q.typ!='_'&&nb(q.x,q.z)){const h=q.tres>0?Math.sin(q.tres*90)*.06:0;{if(q.typ=='hrob')kresliHrob(this.C,this,q,sv,bl(q.x));else this.d[q.typ].dej(q.x+h,0,q.z,q.s,0,q.ry,h)}if(q.vyb){
-    const l=q.typ=='lampa',y=(l?2.16:q.typ=='svicen'?1.56:1)*q.s,b=bl(q.x);
+  for(const q of this.ob)if(q.typ!='_'&&nb(q.x,q.z)){const h=q.tres>0?Math.sin(q.tres*90)*.06:0;{if(q.typ=='hrob')kresliHrob(this.C,this,q,sv,bl(q.x));else this.d[q.typ].dej(q.x+h,0,q.z,q.s,0,q.ry,h+FY.kyv(q.x,q.z))}if(q.vyb){
+    const l=q.typ=='lampa',y=(l?2.16:q.typ=='svicen'?1.56:1)*q.s,b=bl(q.x)*FY.jas(q.x,q.z);
     sv.dej(q.x,q.z,6.8,l?'#ff8b38':this.S.svit,1.32*b,y);
     if(l)spr.dej(q.x,y,q.z,1.66*q.s,0,14,'#ff832a',.19*b,1);
    }else if(SVIT[q.typ])sv.dej(q.x,q.z+.3,SVIT[q.typ][0],SVIT[q.typ][1],SVIT[q.typ][2]*bl(q.x))}
