@@ -5,8 +5,8 @@ export function rukopis(C){let tD=0;const E=()=>C.ef,F1=()=>C.fp,p=(...a)=>C.ef.
 const rozstrik=(ty,x,y,z,a,sir,n,v,c,s0,s1,g=14,L=.35)=>{for(let i=N(n);i--;){const b=a+(R()-.5)*sir,q=v*(.4+R()*.8);p(ty,x,y,z,sin(b)*q,R()*v*.32,cos(b)*q,L*(.6+R()*.8),s0*(.7+R()*.6),s1,c,1,g,1.3,0,0,.034,(R()-.5)*14)}};
 // ---------- ústí ----------
 const USTI={
-brok(u,a,c,k){E().usti(u,a,1.5,c,0);rozstrik(D.jiskra,u.x,u.y,u.z,a,1.1,14,20,c,.03,.01);for(let i=N(4);i--;){const b=a+(R()-.5)*.9,v=3+R()*3;p(D.kour,u.x,u.y,u.z,sin(b)*v,.6,cos(b)*v,.6+R()*.4,.25*k,1.1*k,'#a59a90',.34*k,-.3,2.6,.1,0,0,2)}},
-revo(u,a,c,k){p(D.zar,u.x+sin(a)*.2,u.y,u.z+cos(a)*.2,0,0,0,.09,.9*k,1.5*k,c,.8);p(D.ohen,u.x+sin(a)*.4*k,u.y,u.z+cos(a)*.4*k,sin(a)*9,0,cos(a)*9,.13,.3*k,.5*k,'#ffb06a',.9,0,3);p(D.kour,u.x,u.y,u.z,sin(a)*1.2,1.5,cos(a)*1.2,.9,.1*k,.5*k,'#b8b0ac',.4*k,-.5,1.5,.5)},
+brok(u,a,c,k){E().usti(u,a,1.1,c,0);rozstrik(D.jiskra,u.x,u.y,u.z,a,1.1,14,20,c,.03,.01);for(let i=N(4);i--;){const b=a+(R()-.5)*.9,v=3+R()*3;p(D.kour,u.x,u.y,u.z,sin(b)*v,.6,cos(b)*v,.6+R()*.4,.25*k,1.1*k,'#a59a90',.34*k,-.3,2.6,.1,0,0,2)}},
+revo(u,a,c,k){p(D.zar,u.x+sin(a)*.2,u.y,u.z+cos(a)*.2,0,0,0,.07,.6*k,1*k,c,.8);p(D.ohen,u.x+sin(a)*.4*k,u.y,u.z+cos(a)*.4*k,sin(a)*9,0,cos(a)*9,.13,.3*k,.5*k,'#ffb06a',.9,0,3);p(D.kour,u.x,u.y,u.z,sin(a)*1.2,1.5,cos(a)*1.2,.9,.1*k,.5*k,'#b8b0ac',.4*k,-.5,1.5,.5)},
 samo(u,a,c,k){p(D.zar,u.x+sin(a)*.1,u.y,u.z+cos(a)*.1,0,0,0,.05,.5*k,.8*k,c,.8);if(R()<.4)p(D.jiskra,u.x,u.y,u.z,sin(a)*14,1,cos(a)*14,.16,.02,.01,c,1,10,1,0,0,.03)},
 kuse(u,a,c){rozstrik(D.ulomek,u.x,u.y,u.z,a+PI,2.4,4,4,'#8a6a48',.05,.04,18,.5);E().kresba(Z.vlna,u.x,u.z,.9,.16,c,.5)},
 kadi(u,a,c,k){for(let i=N(5);i--;)p(D.kour,u.x,u.y,u.z,sin(a)*2+(R()-.5)*2,.6+R(),cos(a)*2+(R()-.5)*2,.7+R()*.4,.2*k,.9*k,'#8a5aa0',.5*k,-.4,2.4,.3,0,0,2);p(D.zar,u.x,u.y,u.z,0,0,0,.12,.6*k,1*k,c,.7)},
@@ -42,7 +42,7 @@ function stopa(b,X,zare){const l=b.m-b.t;if(!(l>=0)||b.zp)return;const id=b.w?.i
 const sek=(x,y,z,a,l,c,r=.14)=>{const u=a+PI/2;C.fx({k:'sek_',x:x-sin(u)*l,z:z-cos(u)*l,x2:x+sin(u)*l,z2:z+cos(u)*l,y,t:.16,m:.16,c,w:r})};
 const DOPAD={
 brok(x,y,z,a,c,k){p(D.zasah,x,y,z,0,0,0,.12,.4*k,.75*k,c,.8);rozstrik(D.jiskra,x,y,z,a+PI,1.8,4,10,c,.03,.01)},
-revo(x,y,z,a,c,k,kr){p(D.zasah,x,y,z,0,0,0,.16,.6*k,(kr?1.9:1.2)*k,c,1);rozstrik(D.jiskra,x,y,z,a,.5,kr?12:6,20,c,.035,.01,16,.28);if(kr)E().kresba(Z.paprsky,x,z,1.9,.26,c,.9)},
+revo(x,y,z,a,c,k,kr){p(D.zasah,x,y,z,0,0,0,.16,.6*k,(kr?1.3:.95)*k,c,1);rozstrik(D.jiskra,x,y,z,a,.5,kr?12:6,20,c,.035,.01,16,.28);if(kr)E().kresba(Z.paprsky,x,z,1.25,.18,c,.8)},
 samo(x,y,z,a,c,k){p(D.zar,x,y,z,0,0,0,.07,.35*k,.6*k,c,.9);if(R()<.5)rozstrik(D.jiskra,x,y,z,a+PI,1.6,2,9,c,.025,.01)},
 kuse(x,y,z,a,c,k){C.fx({k:'sek_',x:x-sin(a)*.6,z:z-cos(a)*.6,x2:x+sin(a)*2.4,z2:z+cos(a)*2.4,y,t:.2,m:.2,c,w:.16});rozstrik(D.ulomek,x,y,z,a,.7,5,9,'#d8c8a4',.07,.05,20,.5)},
 kadi(x,y,z,a,c,k){p(D.zar,x,y,z,0,0,0,.1,.6*k,k,c,.8)},

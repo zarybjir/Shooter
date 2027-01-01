@@ -20,8 +20,8 @@ function kresli(sv,X,na,t){const dtK=min(.05,max(0,t-(tK??t)));tK=t;PO.kresli(sv
  // vstávajícího táhne nit za hruď, potom mu zůstane jen tenká
  for(const e of C.G.foes)if(e.vst&&!e.dead&&!e.jam&&na(e.x,e.z,2)){const p=e.sn>0?1-e.sn/e.sn0:1,y=1.05*e.s*(.35+.65*min(1,p*1.6)),w=e.sn>0?.05*sin(t*60):.05*sin(t*2+e.x);X.jisk.usek(e.x,y,e.z,e.x+w,y+(e.sn>0?9:3.4),e.z,e.sn>0?.036:.014,'#e8dfc4',e.sn>0?1:.4);if(e.sn>0)sv.dej(e.x,e.z,3.4,ZEL,.7*(1-p))}
  for(const c of C.G.mrt||[]){if(!na(c.x,c.z,3))continue;const p=max(0,c.t/c.m),k=c.t<2.2?.6+.4*sin(t*16):.8;
-  X.kruh.dej(c.x,.05,c.z,1.15,1,1.15,0,0,0,ZEL,.28*k);for(let i=0;i<12;i++)if(i/12<p){const a=i/12*2*PI;X.pip.dej(c.x+sin(a)*1.15,.055,c.z+cos(a)*1.15,.2,1,.2,0,a,0,ZEL,.95*k)}
+  
   // nit, za kterou je mrtvý tažen vzhůru
   let ax=c.x,ay=.35,az=c.z;for(let i=1;i<7;i++){const y=.35+i*1.1,x=c.x+sin(t*1.7+i*.9+c.m)*.1*i*p,z=c.z+cos(t*1.3+i)*.07*i*p;X.jisk.usek(ax,ay,az,x,y,z,.02+.02*(1-p),'#e8dfc4',.85-i*.11);ax=x;ay=y;az=z}
-  sv.dej(c.x,c.z,2.6,ZEL,.35*k)}}
+  /* nit sílí a světlo bliká, čím blíž je vstávání */sv.dej(c.x,c.z,2.8,ZEL,(.4+.35*(1-p))*k)}}
 return{padl,pohrbi,lopata,krok,kresli,nablizku}}
