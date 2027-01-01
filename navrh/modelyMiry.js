@@ -1,12 +1,13 @@
 // Modely světa: složka, cílová velikost ve hře a půdorys. Jen data, běží i v node. Jména jsou podle dokumentace/MODELY_SEZNAM.md.
 // sl složka v navrh/modely, v výška (w = místo výšky se měří šířka, d = délka), r poloměr překážky, px a pz polovina půdorysu (kolize, stín a kdy model zprůhlední),
 // dl delší strana ('x' nebo 'z'), podle ní se soubor sám otočí; casti jména částí, které se otáčejí zvlášť; zare = jak moc svítí syté barvy (sklo, uhlíky); n = kolik kusů naráz
-const s=(v,o={})=>({sl:'svet',v,r:1,px:1,pz:1,n:16,...o}),t=(v,o={})=>({sl:'trofeje',v,r:.6,px:.6,pz:.6,n:4,...o}),z=o=>({sl:'zbrane',r:0,px:.5,pz:.5,n:4,al:.35,...o});
+// kod = tvar jen z kódu (planModely.js), soubor se nehledá; je tu proto, aby se vysoká věc uměla shora zprůhlednit
+const kod=(v_,px,n=12)=>({sl:'svet',v:0,v_,r:px,px,pz:px,n,kod:1}),s=(v,o={})=>({sl:'svet',v,r:1,px:1,pz:1,n:16,...o}),t=(v,o={})=>({sl:'trofeje',v,r:.6,px:.6,pz:.6,n:4,...o}),z=o=>({sl:'zbrane',r:0,px:.5,pz:.5,n:4,al:.35,...o});
 export const MIRY_SV={
 // 1. monumentální architektura
 andel_placici:s(7.4,{r:1.5,px:1.7,pz:1.5,n:20}),
 andel_otoceny:s(7.4,{r:1.5,px:1.9,pz:1.7,n:12}),
-obr_ukrizovany:s(13,{r:1.7,px:5,pz:1.6,dl:'x',n:2}),
+obr_ukrizovany:s(9,{r:1.4,px:3.6,pz:1.2,dl:'x',n:2}),
 oltar_goticky:s(5.4,{r:2.2,px:2.4,pz:1.2,dl:'x',n:4}),
 kostnice_stena:s(4,{r:1,px:2,pz:.5,dl:'x',n:70}),
 kostnice_oblouk:s(5.6,{r:0,px:2.9,pz:.6,dl:'x',n:10}),
@@ -21,6 +22,7 @@ chrlic:s(2.2,{r:.9,px:.9,pz:.9,casti:['head'],n:16}),
 lavice:s(0,{w:3.9,v_:1.4,r:.8,px:1.95,pz:.5,dl:'x',n:30}),
 zpovednice:s(3.8,{r:1.6,px:1.8,pz:.9,dl:'x',n:6}),
 viselec:s(3.4,{r:0,px:.5,pz:.5,n:12}),
+chrPilir:kod(8.6,1.5,24),chrPilirV:kod(10.4,2.1,6),sulPilir0:kod(5.2,1.9),sulPilir1:kod(4.6,2.1),sulSloup:kod(15,4,2),hutPec:kod(17,5.5,2),katSloup:kod(14.4,3,2),hrbTisN:kod(6.4,.9),
 // 6. síň trofejí
 trofej_podstavec:t(1,{r:.7,px:.7,pz:.7,n:16}),trofej_brez:t(.9),trofej_bvdo:t(1.5),trofej_kat:t(1.1),trofej_potap:t(1.2),trofej_novo:t(1.2),trofej_mernik:t(1.6),trofej_loutk:t(1.3),trofej_marg:t(1.1),trofej_sbor:t(.7),trofej_opat:t(1.5),trofej_prvni:t(1.7),
 // 3. zbraně a výbava (hlaveň míří na -Y), velikost dorovná ten, kdo je kreslí

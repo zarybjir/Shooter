@@ -72,7 +72,7 @@ function dejDusi(k,n=1){const G=C.G;if(G.bezDusi)return;if(!G.duse[k]&&Object.ke
 // truhla se otevře hned: mince a jedna duše, bez obrazovky
 function truhlaHned(){const G=C.G,n=round(9+zd()*1.5),k=svetN('truhlaH',()=>los(Object.keys(EF).filter(k=>(G.D[k]||0)<MAXE)));H.mince(n);if(k)dejDusi(k,1);ruch('rakev');C.ui.vzal(`Chest: ${n} coins${k?`, soul of ${EF[k][0].replace('+','')}`:''}`,true);C.ui.mince(G)}
 // události
-const H={stat:(k,n)=>pridejS(k,n),zvyk:k=>dejZvyk(k),lec:n=>{const h=C.G.h;h.hp=min(h.mhp,h.hp+round(n*C.G.mn.lec))},zran:n=>{const h=C.G.h;h.hp=max(1,h.hp-n)},mince:n=>{C.G.mince+=n;C.G.mincC=(C.G.mincC||0)+n},prepocti:()=>C.prepocti(true),
+const H={kletba:k=>C.hlub.pridej(k),stat:(k,n)=>pridejS(k,n),zvyk:k=>dejZvyk(k),lec:n=>{const h=C.G.h;h.hp=min(h.mhp,h.hp+round(n*C.G.mn.lec))},zran:n=>{const h=C.G.h;h.hp=max(1,h.hp-n)},mince:n=>{C.G.mince+=n;C.G.mincC=(C.G.mincC||0)+n},prepocti:()=>C.prepocti(true),
  duse(){const G=C.G,k=los(Object.keys(EF).filter(k=>(G.D[k]||0)<MAXE));dejDusi(k,1);return EF[k][0].replace('+','')},
  relikvie(v){const G=C.G;let k=relikvie();if(v)k=los(Object.keys(RE).filter(q=>RE[q][2]==v&&!RE[q][3]&&(v==3||maRe(q))&&!G.up[q])) ||k;this.dejRel(k);return RE[k][0]},
  dejRel(k){vezmi({typ:'relikv',k})},

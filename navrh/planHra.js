@@ -12,7 +12,7 @@ const S=C.S,P=()=>S.plan,G_=()=>C.G,KB=()=>C.kob,jede=()=>!!S.plan&&!C.G.vedl;
 function bod(x,z,r,m){for(let i=0;i<40;i++){const a=R()*6.283,l=Math.sqrt(R())*r*(1+i*.03),X=x+sin(a)*l,Z=z+cos(a)*l;if(S.dl(X/TS|0,Z/TS|0)==1&&S.mist(X,Z)==m.id&&!S.blizko(X,Z).some(o=>!o.plo&&hypot(o.x-X,o.z-Z)<o.r+.7))return[X,Z]}return null}
 // kolik nepřátel má zóna unést, aby se vešlo celé patro; první běh je mírný
 const MIRA=.25,MIRA1=.2,HOUF=7;
-function osad(){const G=C.G;G.spi=[];G.skup=[];G.akt=[];G.plU=null;if(!jede())return;const p=P();if(p.houfy)return osadPlan(p);const pod=new Map;for(const g of p.skup)pod.set(g.m,(pod.get(g.m)||0)+g.pod);
+function osad(){const G=C.G;C.dom.obnov();G.spi=[];G.skup=[];G.akt=[];G.plU=null;if(!jede())return;const p=P();if(p.houfy)return osadPlan(p);const pod=new Map;for(const g of p.skup)pod.set(g.m,(pod.get(g.m)||0)+g.pod);
  const L=[];for(const g of p.skup)L.push({...g,q:g.pod/(pod.get(g.m)||1)});
  // zóny s větším počtem se rozdělí na víc houfů na volných místech, aby se souboj přeléval prostorem
  // hluboko by jich bylo přes tři sta: počet na patře má strop, sílu dožene výdrž a rány
@@ -41,7 +41,7 @@ function daleko(m,Z,l){const k=dlazd(m);let b=null,q=l;for(let i=0;i<50;i++){con
 // ---------- odměny rozložené po patře ----------
 function odmeny(){const G=C.G,p=P(),b=(typ,m,x,z,o={})=>{const q={typ,x,z,p:0,m,...o};G.body.push(q);return q},s=G.patro+'.p',blizko=(m,x,z)=>{for(let i=0;i<60;i++){const a=i*2.4,l=i*.22,X=x+sin(a)*l,Z=z+cos(a)*l;if(volna(X,Z,1.3)&&S.mist(X,Z)==m.id&&!G.body.some(q=>hypot(q.x-X,q.z-Z)<3.5))return[X,Z]}return[x,z]};
  for(const m of G.mist)if(m.typ=='boj'&&m.hlavni){const[x,z]=blizko(m,m.x,m.z);b('odmena',m,x,z,{odm:m.odm,s:s+m.id})}
- if(p.veci){for(const v of p.veci){if(v.typ=='studna')S.rek({id:0},v.x,v.z,'fontana');else if(v.typ=='oltar')S.rek({id:0},v.x,v.z,'oltar');b(v.typ,v.m,v.x,v.z,{f:R()*6})}S.ob=[...S.ob];return}
+ if(p.veci){for(const v of p.veci){if(v.typ=='studna')S.rek({id:0},v.x,v.z,'fontana');else if(v.typ=='oltar'&&!v.obet)S.rek({id:0},v.x,v.z,'oltar');b(v.typ,v.m,v.x,v.z,{f:R()*6,...(v.obet?{u:'obet'}:{})})}S.ob=[...S.ob];return}
  // odbočky: nejdál od cest a od sebe
  const mi=[],C_=G.mist.filter(m=>['boj','straz'].includes(m.typ)&&m.dal>0),vyb=()=>{let w=null,q=-1;for(let i=0;i<70;i++){const m=los(C_),k=los(m.dk||(m.dk=dlazd(m))),x=k%92*TS+1,z=(k/92|0)*TS+1;if(!volna(x,z)||p.holo.has(k))continue;let d=min(9,S._vz?.(x,z)??9);for(const a of mi)d=min(d,hypot(a[0]-x,a[1]-z)/3.2);for(const a of G.body)d=min(d,hypot(a.x-x,a.z-z)/2);for(let u=1;u<5;u++)for(const[e,f]of[[u,0],[-u,0],[0,u],[0,-u]])if(p.holo.has(k+e+f*92))d=min(d,2+u);if(d>q){q=d;w=[x,z,m]}}if(w)mi.push(w);return w};
  for(const typ of['truhla','studna','truhla','oltar','truhla','truhla']){const w=vyb();if(!w)continue;const[x,z,m]=w;if(typ=='studna')S.rek({id:0},x,z,'fontana');else if(typ=='oltar')S.rek({id:0},x,z,'oltar');b(typ,m,x,z,{f:R()*6})}for(const m of C_)delete m.dk;S.ob=[...S.ob]}
@@ -71,7 +71,7 @@ function vzbud(g){const G=C.G;if(!g||g.st!='klid'||!g.l.length||uzavreno())retur
  const s=new Set(g.l);G.spi=G.spi.filter(e=>!s.has(e));if(!G.akt.includes(m))zacni(m);if(!C.sim)hluk(g.l[0].x,g.l[0].z,3.5)}
 const uzavreno=()=>{const G=C.G;return!!G.boj&&!G.boj.kon&&!G.boj.pl};
 // ---------- otevřený souboj ----------
-function zacni(m){const G=C.G,h=G.h,prv=!G.boj||G.boj.kon;m.stav='boj';G.akt.push(m);m.klT=0;
+function zacni(m){const G=C.G,h=G.h,prv=!G.boj||G.boj.kon;if(m.stav=='hotovo')m.znovu=1;/* něco vylezlo na už vyčištěném místě */m.stav='boj';G.akt.push(m);m.klT=0;
  if(prv){G.mb=m;G.zmena=G.pristi||null;G.pristi=null;slozMn(G);G.V={n:m.n,boss:false,h:m.tm.h,tt:m.tm.t,t:0,ko:0,d:30};G.boj={zas:0,pl:1};G.konV=0;zvuk.klid=false;zvuk.hraje=true;zvuk.tempo=1+min(.14,tlak_(G.vi)*.008);h.inv=max(h.inv,.25);G.ukol=null;C.Q.boj();C.ui.hud(G)}}
 const zivi=m=>C.G.foes.filter(e=>!e.dead&&!e.klam&&e.k!='lihen'&&(e.zon??C.G.mb?.id)==m.id);
 // houf, kterému hrdina utekl, se vrátí na své místo
@@ -81,7 +81,7 @@ function uspi(m){const G=C.G,l=zivi(m),s=new Set(l);G.foes=G.foes.filter(e=>!s.h
 // pobitý houf: vůdce nechá odměnu, kde padl; první houf prvního patra druhou zbraň
 function pobit(g){const G=C.G,m=g.m,x=g.px??g.x,z=g.pz??g.z;g.st='hotovo';m.pob=(m.pob?m.pob+',':'')+g.id;const b=KB().polozky(G.mist[max(0,S.mist(x,z))]),s=G.patro+'.h'+g.id;/* odměna patří místu, kde vůdce padl, ne kde stál */if(!G.patro&&!G.zbrP){G.zbrP=1;b('odmena',{odm:'zbran',x,z,s})}if(g.vud)b('odmena',{odm:G.patro?los(['posila','duse','bod']):los(['posila','bod']),x,z,s:s+'v'});if(g.stz){b('odmena',{odm:'relikvie',x,z,s:s+'s'});if(G.mist.some(q=>q.typ=='poklad'))b('odmena',{odm:'klic',x:x-2.6,z})}
  C.lec(round(G.h.mhp*.05*G.mn.klid));UKOLY[P().jm]?.houf?.(G,g);C.ui.mapaK?.()}
-function hotovoZ(m){const G=C.G;m.stav='hotovo';G.mistC=(G.mistC||0)+1;C.obch.vynos();
+function hotovoZ(m){const G=C.G;m.stav='hotovo';if(m.znovu)return;G.mistC=(G.mistC||0)+1;C.obch.vynos();
  G.vyc++;/* mrtví se budí až za úplným vyčištěním, zón je víc než bývalo síní */G.bud=max(0,min(2,G.vyc-7));G.vi=min(G.vi+1,G.patro*6+5);C.lec(round(G.h.mhp*.12*G.mn.klid));UKOLY[P().jm]?.zona?.(G,m);C.ui.mapaK?.();C.ui.hud(G)}
 function konec(){const G=C.G;G.boj.kon=1;G.konV=.25;G.ukol=null;for(const c of G.minc)c.sber=1;C.Q.konec(!G.boj.zas);for(const e of G.foes)e.dead=1;G.foes=[];G.kul=[];G.vlny=[];G.cary=[];G.lah=[];G.pap=[];G.pruhy=[];G.zle=[];G.site=[];zvuk.klid=true;zvuk.tempo=1;C.vln.zenKonec()}
 // jeden krok otevřeného souboje; vrací pravdu, když se o něj postaral
@@ -138,4 +138,4 @@ function klika(G){const p=P(),k=p.klika;G.body.push({typ:'zvl',klika:1,n:'Sluice
 // brána k bossovi se otevře sama, jakmile je úkol hotový
 function otevri(){const G=C.G;for(const g of S.brany)if(g.m.typ=='boss'&&g.zam){g.zam=0;KB().zav(g,0);ruch('mriz')}C.ui.mapaK?.();G.casy.push({t:3.2,f:()=>C.ui.hlas?.('sal')})}
 const U_=()=>jede()?UKOLY[P().jm]:null;
-return{osad,obnov,krok,souboj,jede,hluk,vzbud,uspi,rozsvit,uzavreno,otevri,otevreno:()=>{const G=C.G;return!!G.plU&&G.plU.n>=G.plU.c},text:()=>{const u=U_(),G=C.G;return u&&G.plU&&G.plU.n<G.plU.c?{t:u.text(G),ik:u.ik}:null},proc:()=>U_()?.proc(C.G)||'Sealed',cile:()=>{const u=U_();return u&&C.G.plU&&C.G.plU.n<C.G.plU.c?u.cile(C.G):[]}}}
+return{osad,obnov,krok,souboj,zacniZ:m=>{if(!uzavreno()&&!C.G.akt.includes(m))zacni(m)},jede,hluk,vzbud,uspi,rozsvit,uzavreno,otevri,otevreno:()=>{const G=C.G;return!!G.plU&&G.plU.n>=G.plU.c},text:()=>{const u=U_(),G=C.G;return u&&G.plU&&G.plU.n<G.plU.c?{t:u.text(G),ik:u.ik}:null},proc:()=>U_()?.proc(C.G)||'Sealed',cile:()=>{const u=U_();return u&&C.G.plU&&C.G.plU.n<C.G.plU.c?u.cile(C.G):[]}}}
