@@ -49,12 +49,12 @@ uniform sampler2D uBarva,uNormaly;
 #endif
 uniform sampler2DArray uTe;uniform vec4 uTi,uBp[2];uniform vec3 uBc[2];uniform float uMok;centroid varying vec3 vN,vW,vC;centroid varying vec2 vU;centroid varying vec4 vM;
  void main(){int m=int(vM.x+.5);vec3 v=normalize(cameraPosition-vW),n=normalize(vN),al=li(vC);float ao=vM.w,ro=.8,met=0.,h=.5;bool vl=m==7;
+  // skenované tělo má plné světlo i na nízkých stupních: zabírá málo obrazu a bez směru světla by z něj byla silueta bez tváře
+  #ifndef NOVY_KABAT
   if(uLev>.5){if(!gl_FrontFacing)n=-n;if(vl)n=v;
-   #ifdef NOVY_KABAT
-   al=li(texture(uBarva,vU).rgb)*1.24;
-   #endif
    float nl=1.-abs(dot(n,v));vec3 o=lacine(al,vW,n)*mix(.3,.62,ao)+al*.05;for(int i=0;i<2;i++)if(uBp[i].w>0.){vec3 d=uBp[i].xyz-vW;float l=length(d);o+=al*li(uBc[i])*max(0.,dot(n,d/l))*.12/(1.+l*l/(uBp[i].w*uBp[i].w));}
    if(uPosv.x>0.)o+=.55*scena(al*(uLev>1.5?1.5:.15),n,nl*.8,.3)*ao;o=mix(o,li(vC)*(1.6+vM.y*2.6),vM.y);if(uTi.a>0.){vec3 t=li(uTi.rgb);o=mix(o,t*(.3+.5*nl),uTi.a*.45)+t*pow(nl,2.2)*uTi.a*2.6;}gl_FragColor=vec4(dalkaL(min(o,vec3(2.6)),vW),.35);return;}
+  #endif
   if(vl){// vlas: lesk běží podél pramene
    vec3 t=n;float sh=.62+.38*(1.-abs(vU.y));al*=sh*(.6+.7*vU.x);n=normalize(v-t*dot(v,t));ro=.42;}
   else{if(!gl_FrontFacing)n=-n;
@@ -100,6 +100,7 @@ uniform sampler2DArray uTe;uniform vec4 uTi,uBp[2];uniform vec3 uBc[2];uniform f
   if(vl){vec3 t=normalize(vN),L=normalize(uKey+v);float q=dot(t,L);o+=(al*.6+.02)*pow(sqrt(max(0.,1.-q*q)),38.)*kc*.7*ao;}
   if(met>.1){vec3 od=reflect(-v,n);o+=met*(.035+al)*vec3(.33,.42,.55)*(.09+smoothstep(.1,.6,od.y)*.8+1.4*pow(max(0.,dot(od,uKey)),14.))*ao;}
   o+=li(uRimC)*pow(nv,2.6)*max(dot(n,normalize(vec3(.55,.6,-.78))),0.)*(m==10?.17:1.7)*ao*(met>.1?1.:.7);
+  if(uLev>.5&&uPosv.x<=0.)o*=mix(.34,.8,smoothstep(.05,.9,dot(o,vec3(.3,.5,.2))));// úvod bez zastínění koutů z post.js
   if(uPosv.x>0.){vec3 lp=sv(vW.xz);vec3 ng=normalize(mix(n,normalize(vN),.7));o+=vec3(1.5,1.35,1.2)*scena(al*.15,ng,.85*(1.-abs(dot(ng,v)))*(1.-.75*smoothstep(.25,1.,drob)),dot(lp*lp*1.6+li(uKeyC)*uKeyT*s*.6,vec3(.3,.5,.2)))*ao;}
   o=mix(o,li(vC)*(1.6+vM.y*2.6),vM.y);if(uTi.a>0.){vec3 t=li(uTi.rgb);o=mix(o,t*(.3+.5*nv),uTi.a*.45)+t*pow(nv,2.2)*uTi.a*2.6;}
   #ifdef OBR
