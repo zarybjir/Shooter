@@ -57,7 +57,7 @@ const sMerenim=f=>dt=>{if(!EXT||mereno||dot.length>3||gk++%3){f(dt);return}ctiGr
 // Kvalita podle skutečné rychlosti. Měří se medián mezer mezi snímky v krátkých oknech, takže jedno zadrhnutí nic nezmění. Z něj se spočítá, který stupeň vyjde pod 18 ms, a skočí se rovnou na něj.
 // Zpátky se jde po jednom, až po delším klidu a mimo souboj; když se návrat nepovede, čeká se dvakrát déle.
 let klidC=0,klidM=12,zved=-99,ok=[],okT=0,vyn=1,cap=0,zmeren=null;
-C.mer=d=>{if(d>4||d<=0)return;if(vyn>0){vyn--;return}ok.push(d*1000);okT+=d;const r=C.rychle>0;if(okT<(r?.3:.8)||ok.length<(okT>.9?r?1:2:r?4:7))return;C.rychle=max(0,(C.rychle||0)-1);const l=ok.sort((a,b)=>a-b),m=l[l.length>>1],dl=okT;ok=[];okT=0;C.ms=m;if(kvn)return;
+C.mer=d=>{if(d>4||d<=0)return;if(vyn>0){vyn--;return}ok.push(d*1000);okT+=d;const r=C.rychle>0;if(okT<(r?.3:.8)||ok.length<(okT>.9?r?1:2:r?4:7))return;C.rychle=max(0,(C.rychle||0)-1);const l=ok.sort((a,b)=>a-b),m=l[l.length>>1],dl=okT;ok=[];okT=0;C.msS=m;if(kvn)return;
  // obrazovka nebo úsporný režim drží pevně 30 snímků: ubírání nepomohlo, kvalita se vrátí a dál se nehlídá
  if(zmeren&&kval-zmeren.z>1&&(C.casG()?C.casG()<m*.6:kval>2)&&m>zmeren.m*.93&&m>31&&m<35){const z=zmeren.z;zmeren=null;cap=m*1.15;stupen(z);return}
  const cil=cap||21.5;if(m>cil){klidC=0;const vraceno=C.cas0-zved<45;if(vraceno)klidM=min(200,klidM*2);zved=-99;if(kval<ST.length-1){const c0=ST[kval][8],g=C.casG();let n=kval+1;
