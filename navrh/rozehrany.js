@@ -23,9 +23,9 @@ const predem=()=>{const G=C.G;if(G.zkus||G.dvur||C.sim&&!C.simUloz)return null;c
 const dopln=(n,s,M)=>{if(!n||!s)return n;for(const k in s){const v=s[k],r=v&&typeof v=='object';if(!r||'_m'in v||Array.isArray(v)&&v.every(q=>q&&typeof q=='object'&&'_m'in q))n[k]=cti(v,M)}return n};
 // kruhy na zemi: nové patro má tytéž i s účinkem, uložené jim jen přepíšou stav
 const tela=(te,M)=>{const st=[...C.G.body];C.G.body=te.map(b=>{const q=cti(b,M),i=st.findIndex(n=>n.typ==q.typ&&Math.hypot(n.x-q.x,n.z-q.z)<.3);return i<0?q:Object.assign(st.splice(i,1)[0],q)}).filter(b=>b.typ!='zvl'||b.f)};
-function uloz_(){const G=C.G;if(!jde(G)||!klid(G))return false;try{ulozBeh(sber());return true}catch(e){console.warn('běh se neuložil',e);return false}}
+function uloz_(zac){const G=C.G;if(!jde(G)||!(zac===1)&&!klid(G))return false;try{const o=sber();if(zac===1)o.zac=1;ulozBeh(o);return true}catch(e){console.warn('běh se neuložil',e);return false}}
 // v klidu stačí uložit při změně: jiná místnost, sebraná věc, vydané mince
-let t=0;function krok(dt){const G=C.G;if((t-=dt)>0)return;t=1.2;if(!jde(G)||!klid(G)||G.minc.some(c=>!c.kl))return;const o=[G.sem,G.patro,G.m?.id,G.vyc,G.body.length,G.mince,G.h.hp,G.h.zbr.length,G.tal&&Object.keys(G.tal.uzly).length,G.pohr].join();if(o==otisk)return;if(uloz_())otisk=o}
+let t=0;function krok(dt){const G=C.G;if((t-=dt)>0)return;t=.7;if(!jde(G)||!klid(G)||G.minc.some(c=>!c.kl))return;const o=[G.sem,G.patro,G.m?.id,G.vyc,G.body.length,G.mince,G.h.hp,G.h.zbr.length,G.tal&&Object.keys(G.tal.uzly).length,G.pohr].join();if(o==otisk)return;if(uloz_())otisk=o}
 const zahod=()=>{ulozBeh(null);otisk=''};
 // slib z události (udalosti2.js) drží funkci: znovu ji vydá stejná volba puštěná naprázdno na kopii běhu
 function slib(q,G){try{const v=UD[q.u]?.vol[q.i];if(!v)return null;let f=null;const H=new Proxy({},{get:(_,k)=>k=='pozdeji'?(n,g)=>{f=g}:()=>''});const kop={...cti(JSON.parse(JSON.stringify(zap(Object.fromEntries(Object.entries(G).filter(([k])=>!VEN.has(k)))))))};kop.h={...G.h};kop.mist=G.mist;v[3](H,kop);return f?{za:q.za,f,u:q.u,i:q.i}:null}catch{return null}}
@@ -33,7 +33,7 @@ function obnov(o){const kb=o.rez=='kobka';C.dv.vypni();C.novy({},1);const G=C.G;
  nastav(o.G.sem);if(o.pred){Object.assign(G,cti(o.pred));Object.assign(G.h,cti(o.h))}else dej();G.ob=C.OBT[G.obt][1];C.slozMn(G);G.obn={kde:o.kde,boss:o.G.bossK,ud:o.ud?[...o.ud]:null,kudR:o.G.kudR};C.patro(o.patro,undefined);const po={x:o.h.x,z:o.h.z},zv=G.zv,taj=G.taj;dej();G.zv=dopln(zv,o.G.zv,G.mist);G.taj=dopln(taj,o.G.taj,G.mist);G.obn=null;G.pred=o.pred;nastav(o.G.sem);citace(o.poc);G.h.sh=new Set;G.h.usk=new Set;G.h.kop=null;G.casy=[];G.nasl=(o.nasl||[]).map(q=>slib(q,G)).filter(Boolean);C.slozMn(G);
  if(kb){const S=C.S,M=G.mist;o.ta?.forEach((v,i)=>{const q=G.hrany[i];if(v&&q?.zed)C.kob.tajna(q.zed[0],1)});o.mi.forEach((q,i)=>{const m=M[i];if(!m)return;const vid=q.vid;Object.assign(m,q);m.vid=0;if(vid)C.kob.odkryj(m);m.zn=q.zn});S.brany.forEach((g,i)=>{g.zav=0;g.zam=o.br[i];C.kob.zav(g,g.zam)});o.hr?.forEach((v,i)=>{const q=S.hrobM[i];if(v&&q)q.prazdny=1});S.odk=null;
   if(!o.nit)G.snura=null;G.jamy=(o.ja||[]).map(j=>cti(j,M));Object.assign(G.h,po,{vx:0,vz:0,y:0});G.h.bx=po.x;G.h.bz2=po.z;S.pole(po.x,po.z,1);C.skok=1;G.m=M[o.m];C.kob.provaz?.()}
- tela(o.te||[],G.mist);C.prepocti(true);G.h.hp=Math.min(G.h.mhp,o.h.hp);C.ui.mapaK?.();C.ui.hud(G);if(!kb){G.krizN=0;C.obch.otevri()}else if(o.G.hlub&&G.mz){G.mz=null;G.stav='hra'}G.casy=[];return G}
+ tela(o.te||[],G.mist);C.prepocti(true);G.h.hp=Math.min(G.h.mhp,o.h.hp);C.ui.mapaK?.();C.ui.hud(G);if(!kb){G.krizN=0;o.zac?C.vln.zacni():C.obch.otevri()}else if(o.G.hlub&&G.mz){G.mz=null;G.stav='hra'}G.casy=[];return G}
 return{predem,uloz:uloz_,krok,zahod,obnov}}
 // pro nabídku: co je uložené, jednou větou; poškozené nebo ze starší verze se uzavře a kosti z něj zůstanou
 export function ulozeny(){const o=nactiBeh();if(!o)return null;if(o.v!==VERZE||!o.G||!o.h||!REM[o.rem]){opust();return null}return{o,t:`${REM[o.rem][0]}, ${o.rez=='kobka'?`${KUSY[o.kde][0]}, floor ${o.patro+1}`:`wave ${(o.G.vi||0)+1}`}, ${Math.max(1,Math.round(o.cas/60))} min`}}
