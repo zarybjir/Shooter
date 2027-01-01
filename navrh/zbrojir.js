@@ -7,7 +7,7 @@ const zivy=e=>!e.dead&&!(e.sn>0)&&!(e.nehm>0),kr=(...a)=>{if(!C.sim)C.ef.kresba(
  // zásah bez střely: stejné násobky a účinky jako u střely
  uder=(e,w,s,d,a,k,pc=s.pc)=>{const kn=w.prvK||R()<s.krit||C.G.h.krit>0,zm=e.zm>0;w.zasT=C.G.t;const st0=C.strz;C.strz={w,du:w!=C.zb()};C.zran(e,d*(kn?C.kritS(s):1)*C.Q.nasobek(e)*C.nasS(e,s),a,k,{krit:kn,sp:s.sp});C.strz=st0;C.poZasahu(e,s,w,kn,zm);if(!C.sim)C.ruk.dopad(w,e.x,1.2,e.z,a,kn);if(!e.dead)C.ucinky(e,w,s,pc,a);return kn},
  // cíl ve směru míření; zdi ho nezakryjí, když pres
- vyber=(x,z,a,dos,sir,pres,krom)=>{let b=null,q=1e9;for(const e of C.G.foes){if(!zivy(e)||krom?.has(e))continue;const d=hypot(e.x-x,e.z-z),u=abs(uh(atan2(e.x-x,e.z-z)-a));if(d>dos+e.r||u>sir)continue;const v=d+u*5;if(v<q&&(pres||C.S.vidi(x,z,e.x,e.z))){q=v;b=e}}return b},
+ vyber=(x,z,a,dos,sir,pres,krom)=>{let b=null,q=1e9;for(const e of C.G.foes){if(!zivy(e)||krom?.has(e))continue;const d=hypot(e.x-x,e.z-z),u=abs(uh(atan2(e.x-x,e.z-z)-a));if(d>dos+e.r||u>sir)continue;const v=d+u*5-(e==C.zm?.cil?20:0);if(v<q&&(pres||C.S.vidi(x,z,e.x,e.z))){q=v;b=e}}return b},
  // délka paprsku ke zdi
  delka=(x,z,a,l)=>{let t=.4;while(t<l&&!C.S.pev(x+sin(a)*t,z+cos(a)*t))t+=.35;return min(t,l)},
  stred=b=>b.vl?.dx!=null?{x:b.vl.dx,z:b.vl.dz}:C.G.h;

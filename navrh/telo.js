@@ -238,7 +238,7 @@ export function obriTela(te){
   const u={...UN,uK:{value:K},uO:{value:O.map(o=>V(...o))},uTi:{value:ti},uVy:{value:0},
     uBarva:{value:albedo},uNormaly:{value:normaly}};
   // Rozpad je v souřadnicích klidové pózy, drží na kůži i ve stínové mapě.
-  u.uLatka={value:new T.Vector2};u.uPovrch={value:povrch};u.uPrach={value:0};u.uFaze={value:0};
+  u.uLatka={value:new T.Vector2};u.uPovrch={value:povrch};u.uOb={value:.35};u.uPrach={value:0};u.uFaze={value:0};
   u.uZar={value:new T.Color({brez:'#ff4b23',kat:'#ffae53',bvdo:'#6bdfff'}[k])};
   // Při pokrčení kolen potřebuje látka současně pánev, stehno i bérec.
   // Stejná deformace slouží pro osvětlené tělo i pro jeho stín.
@@ -286,7 +286,7 @@ float smog(vec3 p){
 }
 float lom(vec3 p){return .67*smog(p*9.)+.24*smog(p*23.)+.09*smog(p*58.);}
 `+src.replace('void main(){','void main(){if(uPrach>0. && lom(vKlid)<uPrach)discard;');
-  const telo=new T.Mesh(g,mt(vs,'#define NOVY_KABAT\n#define OBR\n'+prach(FS),u)),stin=new T.Mesh(g,mt(vs,prach(HL),u));
+  const telo=new T.Mesh(g,mt(vs,'#define NOVY_KABAT\n#define OBR\nuniform float uOb;'+prach(FS).replaceAll('vW),.35)','vW),uOb)'),u)),stin=new T.Mesh(g,mt(vs,prach(HL),u));
   for(const a of [telo,stin])a.visible=a.frustumCulled=false;
   te.sc.add(telo);te.stin.add(stin);
   sady.set(k,{telo,stin,K,u,ti});
@@ -309,7 +309,7 @@ float lom(vec3 p){return .67*smog(p*9.)+.24*smog(p*23.)+.09*smog(p*58.);}
    if(!a||a.telo.visible)return;
    a.telo.visible=a.stin.visible=te.obrVid=true;
    a.u.uPrach.value=prach;a.u.uFaze.value=e.f2?1:0;
-   a.u.uVy.value=vyska(e.z);a.ti.set(...bl);
+   a.u.uVy.value=vyska(e.z);{const ob=bl[3]>=1.5?Math.floor(bl[3]*.5+.02):0;a.u.uOb.value=[.35,.405,.4375,.4525,.475][ob];a.ti.set(bl[0],bl[1],bl[2],ob?Math.max(0,bl[3]-2*ob):bl[3])}
    if(k==='bvdo'){
     const t=e.an?.t||0,dt=a.an===e.an?cl(t-(a.cas??t),0,.05):0;
     const rychlost=e.st==='spir'?11:0;
