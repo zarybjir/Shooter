@@ -72,6 +72,7 @@ export function uvodni(o){const{C,sc,cam,post,sv,X,ef,zare,stn,r,hrub,klid,konec
   // náhrobky, stromy, kříže
   for(const[k,x,z,s,ry,rz]of ROZM)d[k]?.dej(x,vyskaZ(x,z)-.06,z,s,0,ry,rz);
   const TE=C.telo;TE.zacni();TE.svetla(0,.35,.25,-.35,3.6,'#ffb27a',.85*(1+.1*sin(t*7.1)));TE.svetla(1,q.h.x-2.2,2.6,q.h.z+.6,4,'#a9c0ff',.35);
+  if(!klid){const ticho=t%13;q.A.pohled=ticho>7?mix(q.A.hav?.k||0,1.18,hl(7,7.36,ticho)*(1-hl(9,9.7,ticho))):null}
   hrdina(C,q.h,q.A,{w:G.h.zbr[0],klid:{h:[.02-.1*hl(0,.5,cukT)*(1-hl(2.6,3.6,cukT)),-.02+.55*hl(0,.5,cukT)*(1-hl(2.6,3.6,cukT)),.03]},sk:false,se:9},dt,(k,m)=>{if(!TE.put(k,m))P.hrob[k]?.m4(m,0,0,0,0,0)});TE.kresli(dt,q.h.z,[0,0,0,0],hrub?.5:.95);
   for(const e2 of q.kult){e2.t=9;kresliNepr(e2,dt,[0,0,0,0],null,G);const v=e2.k=='opat'?4.6:e2.k=='svicnik'?3.9:2.98,b=.8+.2*sin(t*7+e2.x*3)*sin(t*4.3+e2.z);sv.dej(e2.x,e2.z,e2.k=='novic'?3.4:5,'#ffa24a',.6*b,v);zare.dej(e2.x,v,e2.z,(e2.k=='novic'?.32:.6)*b,0,14,'#ff9a3c',.2,1)}
   // světlo z hrobu: zdola, teplé, dýchá

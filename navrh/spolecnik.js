@@ -2,9 +2,7 @@ import {nacti} from './bestiar.js';
 import {vyska} from './podzemi.js';
 export function spolecnik(sc){
  let sed=0,ptak,klip,cekam=false;
- return {
-  skryj(){if(ptak)ptak.root.visible=false},
-  kresli(v,dt,klid){
+ function priprav(){
    if(!cekam){
     cekam=true;
     nacti('havran').then(make=>{
@@ -12,6 +10,11 @@ export function spolecnik(sc){
      for(const id of ['Dive','Attack','Land']){const a=ptak.actions[id];a.setLoop(2200,1);a.clampWhenFinished=true}
     }).catch(e=>console.warn('Havran GLB',e))
    }
+ }
+ return {
+  skryj(){if(ptak)ptak.root.visible=false;else priprav()},
+  kresli(v,dt,klid){
+   priprav();
    if(!ptak)return false;
    const {root,actions,mix}=ptak;
    root.visible=true;

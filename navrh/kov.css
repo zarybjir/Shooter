@@ -30,7 +30,7 @@ body:not(.dot) #vy:after{border-radius:0;background:repeating-linear-gradient(10
 #wp .naboje.malo{border-color:#e35e36;color:#ffa486}
 #hud #b div{background:#160b0a;box-shadow:0 0 0 1px #110c09,0 0 0 3px #796040,0 5px 12px #000}
 #hud #b div s{background:linear-gradient(#ce6140,#8d201b 40%,#4c0908)}
-#hud #b b:before,#hud #b b:after{content:var(--erb);margin:0 .55em;color:#d9b477;font:normal .78em Georgia,serif}
+#hud #b b svg{height:1.28em;width:1.2em;vertical-align:middle;fill:none;stroke:#d6b173;stroke-width:2;margin:0 .4em;filter:drop-shadow(0 2px 3px #000)}
 #kz .kz{box-shadow:0 0 0 1px #9a7b53,0 0 0 4px #141012,inset 0 0 15px #000}
 @media(prefers-reduced-motion:no-preference){body.vboji:has(#hud:not([hidden]) #hp.ma):not(:has(#m:not([hidden]),#e:not([hidden]))) #h{filter:saturate(.67)}}
 
@@ -70,3 +70,6 @@ body:not(.dot) #vy:after{border-radius:0;background:repeating-linear-gradient(10
  #e.nahrobek .kon section:nth-child(3){animation-delay:.26s}
  @keyframes tesani{from{opacity:.1;transform:translateY(7px)}to{opacity:1;transform:none}}
 }
+@media(max-width:520px){#u .men .dvoj button.pr.dru b{font-size:clamp(23px,7vw,32px)}#u .men .dvoj button.pr.dru{padding:14px 12px 14px 19px}}
+@media(max-height:360px){#u .men .hak{display:none}}
+@media(prefers-reduced-motion:reduce){#u .men button.pr{transition:none;transform:none}#hp.ma u{animation:none}}
