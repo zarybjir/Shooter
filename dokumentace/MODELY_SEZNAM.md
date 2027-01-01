@@ -1,0 +1,346 @@
+# Modely pro příběh a atmosféru
+
+Zadání od uživatele z 1. 1. 2027. Každý prompt je hotový, stačí ho zkopírovat do Meshy (nebo do Gemini na obrázek a ten do Meshy). Hra model použije sama, jakmile se soubor objeví v `main` pod uvedeným jménem. Dokud chybí, kreslí se náhradní tvar z kódu.
+
+Společné: formát GLB, osa Y nahoru, čelem k +Z, počátek na zemi uprostřed podstavy, žádné světlo ani kamera v souboru. Jiné soubory hry neměnit, zapojení dělá Claude.
+
+Pořadí: nejdřív část 1, pak 6 a 2. Ostatní podle času.
+
+## 1. Monumentální architektura
+
+Složka `navrh/modely/svet/`, do 15 tisíc trojúhelníků, textury 1024, do 1,5 MB, bez kostry.
+
+### `andel_placici.glb`
+Plačící kamenný anděl: obří sochy podél chrámové lodi.
+
+```text
+Monumental weeping stone angel statue, four times human height, folded broken wings, head bowed, face buried in both hands, long carved robe with deep folds, cracked grey stone with dark water stains like tears running down the arms, moss in the cracks, standing on a square gothic pedestal. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+### `andel_otoceny.glb`
+Druhá póza téhož anděla (pro sochy, které se pohnou, když se hráč nedívá).
+
+```text
+The same monumental weeping stone angel statue on the same square gothic pedestal, but now the hands are lowered and reaching forward, the head is raised and turned to the side, the eyes are hollow black sockets, wings half opened, cracked grey stone with dark tear stains. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+### `obr_ukrizovany.glb`
+Ukřižovaný obr: dominanta arény bosse.
+
+```text
+Gigantic dead giant crucified on a massive rough timber cross, five times human height, skeletal and mummified, wrapped in ragged burial cloth, iron chains and thick ropes around the arms, a rusted iron crown covering the face, hundreds of small candles melted at the base of the cross. Solemn, not gory. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+### `oltar_goticky.glb`
+Gotický oltář: oběti, relikvie, interakce.
+
+```text
+Gothic stone altar with a carved triptych of saints with worn-away faces behind it, pointed arches and small pinnacles, black cloth over the stone table, bone relics in small glass cases, an empty shallow offering bowl in the middle, dripping candles on both sides. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+### `kostnice_stena.glb`
+Kostnice: díl stěny z lebek, opakovatelný vedle sebe.
+
+```text
+Modular ossuary wall segment, four metres wide and four metres tall, made of thousands of neatly stacked human skulls and long bones in decorative rows, framed by dark stone pillars on the left and right edge so the segments can repeat side by side, flat back side. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+### `kostnice_oblouk.glb`
+Kostnice: oblouk nad průchodem.
+
+```text
+Ossuary archway, a tall pointed gothic arch built from stacked human skulls and crossed thigh bones, dark stone keystone with a carved hourglass, open walkable passage in the middle, flat on both sides. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+### `varhany.glb`
+Monumentální varhany (tělo bez píšťal, píšťaly zvlášť).
+
+```text
+Monumental gothic pipe organ case, five times human height, black carved oak with pointed arches, skull and ivy carvings, a large keyboard console with yellowed keys at the bottom, empty round sockets on top where the pipes stand, brass bellows on the sides. No pipes in the sockets. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+### `varhany_pistala.glb`
+Jedna píšťala varhan (hra je poskládá a rozhýbe).
+
+```text
+Single tall organ pipe, tarnished tin and brass, round body with a pointed mouth opening near the bottom, small verdigris stains, slightly dented, standing upright. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+### `rozeta_rozbita.glb`
+Rozbitá rozeta: barevné paprsky měsíčního světla.
+
+```text
+Huge broken gothic rose window, circular stone tracery frame, half of the coloured glass is missing, remaining shards in deep blue, violet, green and amber, cracked stone ribs, flat circular object seen from the front. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+### `kadidelnice_obri.glb`
+Obří kadidelnice: houpe se nad hráčem.
+
+```text
+Giant swinging church censer, twice human height, blackened silver with pierced gothic windows, glowing embers visible inside, three short chains joined by one large ring at the top, soot stains. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+### `sarkofag.glb`
+Sarkofág zavřený.
+
+```text
+Closed gothic stone sarcophagus with a lying carved knight effigy on the lid, face worn smooth, carved mourners along the sides, cracked corner, dust and candle wax. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+### `sarkofag_rozbity.glb`
+Sarkofág po rozbití.
+
+```text
+The same gothic stone sarcophagus broken open, the lid with the carved knight split in two and slid to the side, dark empty inside with torn burial cloth, loose stone chunks resting against the sides. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+## 2. Druhá podoba bossů
+
+Složka `navrh/modely/`, do 20 tisíc trojúhelníků, textury 1024 až 2048, stejná kostra a póza jako první podoba.
+
+### `brez2.glb`
+Řezník: prasklá železná maska, pod ní zdeformovaná tvář.
+
+```text
+The Butcher, second form: a huge hunched butcher in a blood-dark leather apron, his riveted iron mask is cracked and half fallen away, underneath is a monstrous swollen non-human face of scar tissue and bone, broken mask straps hanging, chains around the shoulders, one giant cleaver arm. Dark gothic graveyard world, realistic, weathered cloth, worn leather and bone. Single full-body character in a neutral A-pose, arms slightly away from the body, facing forward, game-ready PBR, clean silhouette from above, no ground plane, no background, no text.
+```
+
+### `bvdo2.glb`
+Vdova: roztržený závoj a kostěné končetiny ze zad.
+
+```text
+The Widow, second form: a tall thin woman in a torn black mourning dress, the long veil is ripped open and trailing, six long jointed bone limbs like spider legs grow out of her back and arch over her shoulders, the face is an empty dark hollow with a cracked porcelain mask, silver wedding rings on bone fingers. Dark gothic graveyard world, realistic, weathered cloth, worn leather and bone. Single full-body character in a neutral A-pose, arms slightly away from the body, facing forward, game-ready PBR, clean silhouette from above, no ground plane, no background, no text. The face is hidden by a mask, veil, hood or deep shadow.
+```
+
+### `kat2.glb`
+Kat: odpadlá zbroj, rozpálená kostra.
+
+```text
+The Hangman, second form: a giant executioner whose black plate armour has fallen off, only a few burnt straps and one shoulder plate remain, a massive glowing red-hot skeleton with cracked charcoal bones and embers between the ribs, a scorched hood hanging over the skull, thick rope around one arm. Dark gothic graveyard world, realistic, weathered cloth, worn leather and bone. Single full-body character in a neutral A-pose, arms slightly away from the body, facing forward, game-ready PBR, clean silhouette from above, no ground plane, no background, no text. The face is hidden by a mask, veil, hood or deep shadow.
+```
+
+### `zvonik_boss.glb`
+Nový boss Zvoník, první podoba.
+
+```text
+The Ringer, colossal boss: a gigantic swollen church bell-ringer, four times human size, a huge cracked bronze church bell is overgrown into his chest and belly with flesh, rope and iron bands around it, thick bell ropes hang from his arms, a small head under a rough sackcloth hood, bare heavy feet, verdigris running down the skin. Dark gothic graveyard world, realistic, weathered cloth, worn leather and bone. Single full-body character in a neutral A-pose, arms slightly away from the body, facing forward, game-ready PBR, clean silhouette from above, no ground plane, no background, no text. The face is hidden by a mask, veil, hood or deep shadow.
+```
+
+### `zvonik_boss2.glb`
+Zvoník, druhá podoba.
+
+```text
+The Ringer, second form: the same gigantic bell-ringer, the bronze bell in his chest has burst open and glows inside, an iron clapper on a chain swings out of it like a tongue, the sackcloth hood is gone and the head is a smooth bronze bell with no face, ropes whip around the arms. Dark gothic graveyard world, realistic, weathered cloth, worn leather and bone. Single full-body character in a neutral A-pose, arms slightly away from the body, facing forward, game-ready PBR, clean silhouette from above, no ground plane, no background, no text. The face is hidden by a mask, veil, hood or deep shadow.
+```
+
+## 3. Evoluce zbraní a výbava hrobníka
+
+Složka `navrh/modely/zbrane/`, do 7 tisíc trojúhelníků, textura 1024, hlaveň míří na -Y jako u brokData.js.
+
+### `brok_posvecena.glb`
+Brokovnice posvěcená.
+
+```text
+Double-barrelled shotgun, consecrated version: dark walnut stock, polished silver engravings of angels and gothic tracery on the receiver and barrels, a small silver cross inlaid in the stock, a strip of white prayer cloth tied around the forend. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+### `brok_prokleta.glb`
+Brokovnice prokletá, organická proměna.
+
+```text
+Double-barrelled shotgun, cursed version: the wooden stock is turning into bone and dark sinew, the two barrels are grown together with ribs, small teeth around the muzzles, black thorns along the top, a dim sickly green glow in the cracks. Still clearly readable as a shotgun. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+### `vybava_koruna.glb`
+Nasazená relikvie: trnová koruna na klobouk.
+
+```text
+Crown of iron thorns shaped to sit around the brim of a wide gravedigger hat, rusted iron, one dried red rose. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+### `vybava_lampa.glb`
+Nasazená relikvie: lucerna na opasek.
+
+```text
+Small old mining lantern on a leather belt loop, soot-stained glass, brass frame, warm candle inside. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+### `vybava_prsteny.glb`
+Nasazená relikvie: řetízek s prsteny na hruď.
+
+```text
+Short tarnished silver chain holding seven old wedding rings, meant to hang across a coat chest. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+### `vybava_zvon.glb`
+Nasazená relikvie: zvonek na rameno.
+
+```text
+Small cracked bronze hand bell with a leather strap, meant to hang from a coat shoulder. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+## 4. Živý dvůr
+
+Složka `navrh/modely/`, do 15 tisíc trojúhelníků, textura 1024, kostra a klipy Idle, Work, Talk.
+
+### `dvur_kovar.glb`
+Kovář brousící zbraně.
+
+```text
+Old blacksmith, broad shoulders, heavy leather apron, rolled sleeves, a dark iron welding-like visor of riveted plates covering the face, burn scars on the forearms, holding an axe blade against an invisible grindstone. Animations: Idle, Work (grinding the blade), Talk. Dark gothic graveyard world, realistic, weathered cloth, worn leather and bone. Single full-body character in a neutral A-pose, arms slightly away from the body, facing forward, game-ready PBR, clean silhouette from above, no ground plane, no background, no text. The face is hidden by a mask, veil, hood or deep shadow.
+```
+
+### `dvur_brus.glb`
+Brus ke kováři.
+
+```text
+Foot-powered grindstone, large round sandstone wheel in a heavy oak frame, iron crank and pedal, small water trough, metal dust. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+### `dvur_jeptiska.glb`
+Slepá jeptiška sešívající rubáše.
+
+```text
+Blind nun, elderly and thin, black habit, a white linen bandage wrapped over the eyes and a deep hood keeping the rest of the face in shadow, sitting on a low stool, sewing a long grey burial shroud on her lap with a bone needle. Animations: Idle, Work (sewing), Talk. Dark gothic graveyard world, realistic, weathered cloth, worn leather and bone. Single full-body character in a neutral A-pose, arms slightly away from the body, facing forward, game-ready PBR, clean silhouette from above, no ground plane, no background, no text. The face is hidden by a mask, veil, hood or deep shadow.
+```
+
+### `dvur_obchodnik.glb`
+Obchodník přepočítávající mince.
+
+```text
+Travelling merchant, hunched and wrapped in many layered coats, wide scarf up to the eyes and a low brimmed hat, pouches and small bones on strings, slowly counting old coins from one palm into the other. Animations: Idle, Work (counting coins), Talk. Dark gothic graveyard world, realistic, weathered cloth, worn leather and bone. Single full-body character in a neutral A-pose, arms slightly away from the body, facing forward, game-ready PBR, clean silhouette from above, no ground plane, no background, no text. The face is hidden by a mask, veil, hood or deep shadow.
+```
+
+### `dvur_alchymista.glb`
+Alchymista s pochybnými lektvary.
+
+```text
+Alchemist, tall and crooked, long stained coat, leather plague mask with round dark glass eyes, belt full of vials, stirring a small steaming cauldron with a long spoon. Animations: Idle, Work (stirring), Talk. Dark gothic graveyard world, realistic, weathered cloth, worn leather and bone. Single full-body character in a neutral A-pose, arms slightly away from the body, facing forward, game-ready PBR, clean silhouette from above, no ground plane, no background, no text. The face is hidden by a mask, veil, hood or deep shadow.
+```
+
+### `dvur_stul.glb`
+Alchymistův stůl.
+
+```text
+Alchemist work table, dark wood, crooked glass retorts and tubes with green and amber liquid, small cauldron on an iron stand, jars with roots and bones, open book with unreadable marks, candle stubs. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+## 5. Prostředí, které reaguje
+
+Složka `navrh/modely/svet/`, do 6 tisíc trojúhelníků, textura 1024, bez kostry, není-li uvedeno jinak.
+
+### `chrlic.glb`
+Chrlič: tělo a hlava zvlášť, hlava se otáčí za hráčem.
+
+```text
+Crouching stone gargoyle on a ledge, folded bat wings, long claws, cracked dark stone with rain streaks. The head is a separate mesh named head with its pivot at the neck so it can rotate. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+### `lavice.glb`
+Kostelní lavice celá.
+
+```text
+Old gothic church pew, dark worn oak, carved ends with pointed arches, dust and wax drops. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+### `zpovednice.glb`
+Zpovědnice celá.
+
+```text
+Gothic wooden confessional booth, three parts with a dark curtain in the middle, carved pinnacles, small iron grille, cracked boards. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+### `viselec.glb`
+Zavinuté tělo na provaze (houpe se).
+
+```text
+Human-shaped bundle fully wrapped in grey burial cloth and tied with ropes, hanging from a long rope, no face and no skin visible, a small paper tag tied to the feet. Solemn, not gory. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+## 6. Síň trofejí
+
+Složka `navrh/modely/trofeje/`, do 5 tisíc trojúhelníků, textura 1024, bez kostry, bez podstavce.
+
+### `trofej_podstavec.glb`
+Podstavec společný pro všechny trofeje.
+
+```text
+Low gothic stone plinth for a trophy, square, carved pointed arches on the sides, empty brass name plate in front, flat top. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+### `trofej_brez.glb`
+Řezník: prasklá železná maska.
+
+```text
+The Butcher's cracked riveted iron mask with a broken leather strap and a rusty meat hook lying through it. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+### `trofej_bvdo.glb`
+Vdova: závoj s prsteny.
+
+```text
+Torn black mourning veil draped over an iron stand, four silver wedding rings sewn into the lace. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+### `trofej_kat.glb`
+Kat: kápě a smyčka.
+
+```text
+Scorched executioner hood on a wooden stump, a thick burnt noose coiled around it. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+### `trofej_potap.glb`
+Potápěč: přilba a kotva.
+
+```text
+Dented old brass diving helmet with a cracked round window, small rusted anchor leaning against it, dried seaweed. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+### `trofej_novo.glb`
+Novomanželé: svatební dort pod sklem.
+
+```text
+Rotten wedding cake under a dusty glass dome, two small porcelain figures on top holding hands, one without a head. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+### `trofej_mernik.glb`
+Zeměměřič: teodolit a řetěz.
+
+```text
+Old brass surveyor theodolite on a broken wooden tripod, measuring chain wrapped around the legs. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+### `trofej_loutk.glb`
+Loutkář: kříž s nitěmi.
+
+```text
+Large wooden marionette control cross with many snapped strings, one wooden puppet hand still hanging from it. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+### `trofej_marg.glb`
+Velký zvon: puklý kus bronzu se srdcem.
+
+```text
+Large broken piece of a bronze church bell with its iron clapper lying across it, verdigris, hairline cracks. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+### `trofej_sbor.glb`
+Shromáždění: zpěvník a svíce.
+
+```text
+Thick charred hymn book lying open, thirteen burnt-down candles melted together around it. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+### `trofej_opat.glb`
+Stařešina: koruna ze svící a hůl.
+
+```text
+The Elder's crown made of melted candles on a bone ring, leaning against a broken wooden crozier. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+### `trofej_prvni.glb`
+Smrt: kosa bez ostří a lopata.
+
+```text
+Ancient black scythe handle without a blade crossed with a worn gravedigger shovel, tied together with one white thread. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
