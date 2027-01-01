@@ -1,4 +1,4 @@
-import {bestiar} from './bestiar.js';
+import {bestiar} from './bestiar.js';import{havranObraz,havranDily}from'./havranObraz.js';
 import {obriTela} from './telo.js';
 import{pecet}from'./obri.js';
 import{ohen,svicen,proud,ocas}from'./zivel.js';
@@ -126,6 +126,7 @@ function vzduch(t){const W=po.hw*2+8,H=po.hh*2+12,k=S.T.cast;for(let i=0;i<VZD.l
  for(const q of S.papr)if(C.na(q.x,q.z,5)&&(!S.plan||S.vis[S.i(q.x/2|0,q.z/2|0)]>.9)){const m=.8+.2*sin(t*.5+q.f);C.fp?X.papr.dej(q.x,0,q.z,q.w,12,1,0,C.yaw+PI,.25,q.c,.055*m):X.papr.dej(q.x,0,q.z,q.w,12,1,-.42,0,.32,q.c,.15*m);sv.dej(q.x,q.z,q.w*1.15,q.c,.21*m,3.8)}
  ef.mlha(kdt,cx,cz,W,H,S.T.mlha||'#8c98a8',C.G.mn.mlha?2.2:1)}
 // uzavře všechny dávky snímku; hrdinu shora efekty nezakrývají
+C.hao=havranObraz(C,sc,Object.assign(F,havranDily(sc)),X,()=>C.telo?.stin,v=>{try{r.compile(v.mesh,cam,sc)}catch{}});C.vyska_=vyska;
 const konecDavek=(dt,h,z)=>{S.konec();vsechny(d=>d.konec());for(const k in F)F[k].konec();for(const k in X)X[k].konec?.();ef.cs.u.uHr.value.set(h.x,1.1+vyska(h.z),h.z,z?0:1);ef.kresli(dt);ef.konec();for(const k of[spr,zare,krv,zemE,mlh])k.konec()};
 const UV=C.uv=uvodni({C,sc,cam,post,sv,X,ef,zare,stn,r,hrub,klid,konec:dt=>konecDavek(dt,{x:0,z:0},1)});
 const DV=C.dv=dvur({C,sc,cam,post,sv,X,F,ef,zare,stn,r,hrub,klid,oc});
@@ -157,6 +158,7 @@ C.kresli=dt=>{best.reset(dt,C.G);velci.reset();const G=C.G;if(!G)return;post.u.u
   if(G.stav=='hra'&&!F1&&(!dv||G.boj)){const nm=w.s.nab,k=min(nm,14),sir=min(.2,2.4/k),pl=w.pre>0?1-w.pre/w.s.pre:w.nab/nm,uk=G.boj&&(w.pre>0||w.nab<=max(1,nm*.3));HU.m+=((uk?1:0)-HU.m)*min(1,dt*9);if(HU.m>.04)for(let i=0;i<k;i++){const b=(i-(k-1)/2)*sir+PI,on=i<Math.ceil(pl*k-.001);X.pip.dej(h.x+sin(b)*1.12,.05,h.z-cos(b)*1.12+.05,sir*.6,1,.15,0,-b,0,on?(w.pre>0?'#fff':w.s.bar):'#0a0614',(on?.85:.4)*HU.m)}
    if(G.boj){const v=(h.vyd??1)/C.vy.plna();HU.v+=((v<.55||h.zad?1:0)-HU.v)*min(1,dt*9);if(HU.v>.04)for(let i=0;i<12;i++){const b=(i-5.5)*.11,on=i/12<v;X.pip.dej(h.x+sin(b+PI)*1.4,.05,h.z+cos(b)*1.4+.05,.14,1,.09,0,-b,0,on?h.zad?'#8d99a6':'#a8d8f4':'#0a0614',(on?.8:.4)*HU.v)}
     if(w.zar>=C.zarC())zare.dej(h.x+sin(h.a)*.75,1.15,h.z+cos(h.a)*.75,.55+.12*sin(c0*5),0,14,w.s.bar,.5,1)}}}
+ C.hao.kresli(dt,c0);
  // společníci a trvalé účinky
  {const n=G.up.strazna||0;for(let i=0;i<n;i++){const a=(h.str||0)+i*6.283/n,x=h.x+sin(a)*1.7,z=h.z+cos(a)*1.7;P.lebka.telo.dej(x,1.15,z,.8,0,a+PI/2,0);sv.dej(x,z,2.5,'#ffb04a',.5)}if(G.up.bludicka){const x=h.x+cos(c0*1.7)*1.3,z=h.z+sin(c0*2.3)*1.1;spr.dej(x,2.1+sin(c0*4)*.15,z,.42,0,2,'#6fe0ff',1,1,.8);zare.dej(x,2.1,z,1,0,14,'#6fe0ff',.6,1);sv.dej(x,z,5,'#6fe0ff',.7);X.kruh.dej(h.x,.03,h.z,4.4,1,4.4,0,0,0,'#6fe0ff',.12)}const v=G.hav;if(v&&G.up.havran){const y=v.let<1?1.1:2.5+sin(c0*3)*.15;F.hav.dej(v.x,y,v.z,1.25,0,v.a,0);for(const s of[-1,1]){const m=kost(null,v.x,y+.03,v.z,0,v.a+(s>0?0:PI),sin(c0*(v.let<1?26:15))*.7,1.3);F.kri.m4(m)}}
   const k=h.klec;if(k)for(let i=0;i<k.n;i++){const a=k.a+i/k.n*6.283,x=h.x+sin(a)*2.6,z=h.z+cos(a)*2.6,b=a-.42;P.hrob.zebro.dej(x,1.1,z,1.7,PI/2,a*3,0);ef.st.usek(h.x+sin(b)*2.6,1.1,h.z+cos(b)*2.6,x,1.1,z,.16,k.s.bar,.8);if(i%2)sv.dej(x,z,2.4,k.s.bar,.45)}

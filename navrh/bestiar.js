@@ -21,7 +21,7 @@ const OBA=[.5,.405,.4375,.4525,.475];
 const druhy={kostra:['sermir',1.85],strel:['lovec',1.94],doktor:['doktor',1.88],mnich:['mnich',1.94],zvonik:['zvonik',1.91],pes:['pes',.91],lebka:['lebka',.92],duch:['duch',1.68]};
 
 // Čte pouze jednosíťové GLB této sady, včetně prokládaných atributů.
-async function nacti(jmeno){
+export async function nacti(jmeno){
  const url=new URL('./modely/'+jmeno+'.glb',import.meta.url);
  const res=await fetch(url);
  if(!res.ok)throw Error(res.status);
