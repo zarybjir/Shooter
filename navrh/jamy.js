@@ -53,7 +53,7 @@ function zasyp(j){
  const G=C.G,S=C.S,p=j.p.filter(e=>!e.dead),n=p.length,v=plno(j);if(!n)return;
  j.pryc=1;G.jamy=G.jamy.filter(q=>q!=j);
  for(const e of p){e.jam=null;e.sn=0;C.smrt(e,0,{pad:1,hrob:1,past:1})}
- S.rek({id:0},j.x,j.z,'hrob',{prazdny:1});S.ob=[...S.ob];G.pohr=(G.pohr||0)+n;C.Q.pohrbeno(n,{x:j.x,z:j.z,jama:1,dr:j.dr,p});
+ S.rek({id:0},j.x,j.z,'hrob',{prazdny:1,plo:S.uzko(j.x,j.z,.9)?1:0});S.ob=[...S.ob];G.pohr=(G.pohr||0)+n;C.Q.pohrbeno(n,{x:j.x,z:j.z,jama:1,dr:j.dr,p});
  // kdo šel do země zaživa, nechá po sobě silnější epitaf
  for(const e of p)if(!e.mala&&!e.vst)C.ep.dej(e.k,1);
  C.zar(min(60,8*v));C.vy.vrat(8*v);C.hodM(j.x,j.z,n+(v>3?2:0));
