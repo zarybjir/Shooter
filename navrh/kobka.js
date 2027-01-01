@@ -48,7 +48,7 @@ function jedna(S,MW,MH,patro,kde,O0){
  const t=S.t.fill(0),tem=S.tem.fill(0),rm=S.rm.fill(-1),P=kde,TT=TEMATA[P],i=(x,y)=>y*MW+x;S.pilire=new Set;S.opory=new Set;S.schranky=new Set;S.ob_t=[];S.port=null;S.m=[{id:0,x0:0,y0:0,x1:MW-1,y1:MH-1,typ:'boj'}];
  let O=O0||(kde==6?pole():null);while(!O)O=osnova(8+(rn()<.5?1:0));const{M,H}=O;let tm=mich([0,1,2,3]);
  // velké síně: na patře se půdorys neopakuje, zkouška se světlem nesmí mít díry v podlaze
- S.jamy0=[];{const l=M.filter(m=>BOJ.includes(m.typ)&&m.typ!='boss'),v=vyberSine(kde,l.length,mich,S.C.G&&(S.C.G.siB||(S.C.G.siB=[])));if(kde!=6&&!O0)for(const m of mich(l.slice()).sort((a,b)=>(b.typ=='ukol')-(a.typ=='ukol'))){let i=m.typ=='ukol'?v.findIndex(q=>!SINE[q].vod):0;if(i<0)i=0;m.si=v.splice(i,1)[0];m.zx=rn()<.5;m.zz=!SINE[m.si].zz0&&rn()<.5}}
+ S.jamy0=[];{const l=M.filter(m=>BOJ.includes(m.typ)&&m.typ!='boss'),v=vyberSine(kde,l.length,mich,S.C.G&&(S.C.G.siB||(S.C.G.siB=[])));if(kde!=6&&!O0)for(const m of mich(l.slice()).sort((a,b)=>(b.typ=='ukol')-(a.typ=='ukol'))){let i=m.typ=='ukol'?v.findIndex(q=>!SINE[q].vod):0;if(i<0){i=0;v[0]='hrbitov'}m.si=v.splice(i,1)[0];m.zx=rn()<.5;m.zz=!SINE[m.si].zz0&&rn()<.5}}
  for(const m of M){
   const[a,b,c,d]=ROZ[m.typ]||ROZ.boj,w=m.roz?m.roz[0]:m.sir>1&&m.typ!='boss'?ri(35,40):ri(a,b),h=m.roz?m.roz[1]:m.sir>1&&m.typ!='boss'?15:ri(c,d),X=BW*m.bx+(BW*m.sir-w)/2,Y=BH*m.by+(BH-h)/2,vx=Math.max(0,(BW*m.sir-w)/2-2),vy=Math.max(0,(BH-h)/2-2);
   m.x0=Math.min(MW-w-1,Math.max(1,Math.round(X+(rn()-.5)*2*Math.min(1.4,vx))));m.y0=Math.min(MH-h-1,Math.max(1,Math.round(Y+(rn()-.5)*2*Math.min(1.2,vy))));m.x1=m.x0+w-1;m.y1=m.y0+h-1;m.w=w;m.h=h;if(!tm.length)tm=mich([0,1,2,3]);m.tem=m.temN??(kde==6?1:tm.pop());
