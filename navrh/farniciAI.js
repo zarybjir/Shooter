@@ -62,7 +62,7 @@ plavec(e,dt,d,a,c){const G=C.G,h=G.h,vod=G.voda>.6;if(e.st=='jde'){if(vod){e.neh
  else if(e.st=='nap'){if(e.ut=='vynor'){e.nehm=.1;e.x+=(h.x-e.x)*0;if(e.t<=0){e.pon=0;e.nehm=0;ruch('voda');odd(e,.8)}return}toc(e,a,dt,e.t>.12?13:0);if(e.t<=0){e.st='utok';e.t=.21;ruch('sek')}}
  else{e.wx=sin(e.a)*14.5;e.wz=cos(e.a)*14.5;if(!e.zas&&d<1.45){e.zas=1;if(C.uder(e)=='par')return}if(e.t<=0){if(++e.i<(e.elit?5:3))nap(e,.26,4.4,R()<.4,'zaber');else odd(e,.9)}}},
 // Solná žena: hýbe se jen tehdy, když se na ni hrdina nedívá
-solna(e,dt,d,a,c){const G=C.G,h=G.h,u=abs(uh(atan2(e.x-h.x,e.z-h.z)-(C.fp?C.yaw:h.a))),vid=c.vi&&u<(C.fp?.78:.72)&&!(h.skryt>0);e.vid=vid;if(!vid&&e.pv&&!(G.solT>G.t)){G.solT=G.t+1.5;ruch('kamen')}e.pv=vid;
+solna(e,dt,d,a,c){const G=C.G,h=G.h,u=abs(uh(atan2(e.x-h.x,e.z-h.z)-(C.fp?C.yaw:h.a))),vid=c.vi&&u<(C.fp?.78:.72)&&!(h.skryt>0);e.vid=vid;/* pod upřeným pohledem sůl puká a rány ji berou čím dál víc, jinak by stála a boj s ní neskončil */e.puk_=vid?min(3,(e.puk_||0)+dt*.25):max(0,(e.puk_||0)-dt*.5);if(!C.sim&&vid&&e.puk_>.6&&R()<dt*e.puk_*3)C.jiskry(e.x+(R()-.5)*.7,.6+R()*1.2,e.z+.3,2,'#f4e4e0',4);if(!vid&&e.pv&&!(G.solT>G.t)){G.solT=G.t+1.5;ruch('kamen')}e.pv=vid;
  if(e.st=='jde'){if(vid){e.wx=e.wz=0;e.vx*=.6;e.vz*=.6;e.t=max(e.t,.12);return}toc(e,c.sm,dt,18);jdi(e,c.sm,e.v*(1+(e.elit?.25:0)));if(e.t<0&&d<2.2&&c.zb)nap(e,.38,2.3,false,'objeti')}
  else if(e.st=='nap'){if(vid&&!((e.zdr||0)>1.6)){e.t+=dt;e.zdr=(e.zdr||0)+dt;return}toc(e,a,dt,10);if(e.t<=0){e.zdr=0;e.st='utok';e.t=.16;ruch('sek')}}
  else{e.wx=sin(e.a)*11;e.wz=cos(e.a)*11;if(!e.zas&&d<1.5){e.zas=1;C.uder(e)}if(e.t<=0)odd(e,1)}},
