@@ -31,7 +31,7 @@ cibu(u,a,c){rozstrik(D.kapka,u.x,u.y,u.z,a,1.2,4,5,'#5a4634',.05,.04,18,.5)},
 sekr(){},bic(){},
 zalm(u,a,c,k){p(D.zar,u.x,u.y,u.z,0,0,0,.1,.5*k,.9*k,c,.6)},
 ladi(u,a,c,k){for(let i=0;i<2;i++)E().kresba(Z.vlna,u.x+sin(a)*i*.6,u.z+cos(a)*i*.6,.9+i*.5,.2,c,.7,i*.03);p(D.zar,u.x,u.y,u.z,0,0,0,.08,.5*k,.9*k,c,.7)},
-kosa(){},svice(){},hromn(u,a,c,k){p(D.zar,u.x,u.y,u.z,0,0,0,.08,.7*k,1.2*k,c,.9);rozstrik(D.jiskra,u.x,u.y,u.z,a,2.4,6,12,c,.03,.01,4,.2)}};
+mec(){},palc(){},srpy(){},kosa(){},svice(){},hromn(u,a,c,k){p(D.zar,u.x,u.y,u.z,0,0,0,.08,.7*k,1.2*k,c,.9);rozstrik(D.jiskra,u.x,u.y,u.z,a,2.4,6,12,c,.03,.01,4,.2)}};
 function usti(w,u,a){if(C.sim)return;USTI[w.id](u,a,w.s.bar,F1()?.3:1,w.s.bar2)}
 // ---------- stopa jednoduchých střel ----------
 // dl délka, r šířka, k krytí; ostatní zbraně mají vlastní tvar střely
@@ -67,6 +67,10 @@ sekr(x,y,z,a,c,k){sek(x,y,z,a+(R()-.5),1.1,c,.18);rozstrik(D.jiskra,x,y,z,a+PI,1
 bic(x,y,z,a,c,k){sek(x,y,z,a+PI/2,.8,c,.12);p(D.zasah,x,y,z,0,0,0,.11,.4*k,.8*k,c,.8)},
 zalm(x,y,z,a,c,k){rozstrik(D.ulomek,x,y,z,a,2.4,4,5,'#f2ecd8',.09,.07,6,.7);p(D.zar,x,y,z,0,0,0,.09,.35*k,.7*k,c,.7)},
 ladi(x,y,z,a,c,k){E().kresba(Z.vlna,x,z,1.4,.26,c,.8);p(D.zar,x,y,z,0,0,0,.1,.4*k,.75*k,c,.7)},
+// nablízko: krátký řez přes tělo a krev po směru seku, palice tupě rozhodí úlomky
+mec(x,y,z,a,c,k,kr){sek(x,y,z,a+(R()-.5)*.9,kr?1.1:.75,c,.07);rozstrik(D.kapka,x,y,z,a,1.1,kr?11:6,9,C.S.S.krev,.05,.035,20,.5);rozstrik(D.jiskra,x,y,z,a+PI/2,.5,kr?6:2,14,c,.022,.008,14,.2)},
+srpy(x,y,z,a,c,k,kr){sek(x,y,z,a+(R()<.5?.8:-.8),.5,c,.05);rozstrik(D.kapka,x,y,z,a,1.5,kr?8:3,7,C.S.S.krev,.04,.03,20,.45)},
+palc(x,y,z,a,c,k,kr){rozstrik(D.ulomek,x,y*.8,z,a,1.6,kr?9:5,8,'#cfc6b2',.07,.045,22,.55);rozstrik(D.kour,x,y*.7,z,a,1.4,2,3,'#9a9286',.16*k,.5*k,0,.45);p(D.zasah,x,y*.8,z,0,0,0,.1,.3*k,.7*k,c,.55)},
 kosa(x,y,z,a,c,k){sek(x,y,z,a+(R()-.5)*1.2,1.5,c,.22);rozstrik(D.jiskra,x,y,z,a+PI/2,.6,6,15,c,.035,.01,14,.3)}};
 function dopad(w,x,y,z,a,kr){if(C.sim||C.ef.cs.t-tD<.012&&C.ef.cs.t>=tD)return;tD=C.ef.cs.t;DOPAD[w.id](x,y,z,a,w.s.bar,F1()?.4:1,kr,w.s.bar2)}
 // ---------- nástup sekundárního útoku ----------

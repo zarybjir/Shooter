@@ -114,7 +114,10 @@ cibu:['You are planting bulbs in people. I have thought about it all morning, an
 sekr:['One of the hatchets came back with a different handle. I am not going to ask.'],
 bic:['That is my bell rope. That is off my bell. Well. It was only hanging there.'],
 zalm:['It bit me. I held it by the cover, as one does, and it bit me. Page forty.'],
-ladi:['A tuning fork. Hit it. Again. Oh, that is lovely. Take it away, I have work to do.']};
+ladi:['A tuning fork. Hit it. Again. Oh, that is lovely. Take it away, I have work to do.'],
+mec:['That is a headsman’s sword. It has no point, you notice. It was never meant to persuade anybody.','Three holes near the end, so that it whistles. Somebody thought that they would like a warning.'],
+palc:['You have put a handle on a headstone. I have read the other side. He was a baker.','It is heavy, and it is honest. Lift it all the way, Digger, or do not lift it.'],
+srpy:['Sickles. My mother had one. She was faster than you, and she only ever did the barley.','A pair, and the left one is sharper. You are favouring the right. They talk, you know.']};
 
 // převozník a svíčkářka o místě, kde běh skončil (0 až 6 podle KUSY)
 export const KDE_PREVOZ={

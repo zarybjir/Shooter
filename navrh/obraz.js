@@ -2,7 +2,7 @@ import {bestiar} from './bestiar.js';import{havranObraz}from'./havranObraz.js';
 import {obriTela} from './telo.js';
 import{pecet}from'./obri.js';
 import{ohen,svicen,proud,ocas}from'./zivel.js';
-import{usti,vyboj}from'./vystrel.js';import{rukopis}from'./rukopis.js';import{Telo}from'./telo.js';import{uvodni}from'./uvodni.js';import{dvur}from'./dvur.js';
+import{usti,vyboj}from'./vystrel.js';import{rukopis}from'./rukopis.js';import{nablizkoObraz}from'./nablizkoObraz.js';import{Telo}from'./telo.js';import{uvodni}from'./uvodni.js';import{dvur}from'./dvur.js';
 import{kresliMagii}from'./magie.js';import{kresliJamy}from'./jamy.js';import{farniciObraz}from'./farniciObraz.js';
 import{MISTO}from'./mista.js';
 import{vyska}from'./podzemi.js';
@@ -27,7 +27,7 @@ const X={plamen:ohen(sc),skvr:new Plocha(sc,tv(17,(q=>i=>{const a=i/17*6.283,l=.
 X.stop=new Plocha(sc,new T.BoxGeometry(1,1,1),1300,{svit:1,ro:7.4,f:'float t=vP.z+.5;gl_FragColor=vec4(mix(vT.rgb,vec3(1.,.95,.85),t*t*.7)*(1.+2.5*t*t),vT.a*t*t);'});
 const PF='float m=1.-2.*min(abs(vP.x),abs(vP.Q));m*=m;gl_FragColor=vec4(mix(vT.rgb,vec3(1.,.96,.9),m*m*.6)*(1.+m*2.),vT.a*m*(.8+.2*sin(vP.L*60.+uCas*40.)));';X.pab=new Plocha(sc,new T.BoxGeometry(1,1,1),260,{svit:1,ro:7.4,f:PF.replace('Q','y').replace('L','z')});X.usk=new Plocha(sc,new T.BoxGeometry(1,1,1),420,{svit:1,ro:7.4,f:PF.replace('Q','z').replace('L','y')});
 // stopy a paprsky kreslí efekty.js, volání zůstává stejné
-const TE=C.telo=new Telo(sc,hrub),velci=C.velci=obriTela(TE),ef=vytvorEf(C,sc,r,hrub);C.ruk=rukopis(C);X.usk={usek:(ax,ay,az,bx,by,bz,r,c,a)=>ef.st.usek(ax,ay,az,bx,by,bz,r*1.15,c,a),konec(){}};post.chv=ef.ch;
+const TE=C.telo=new Telo(sc,hrub),velci=C.velci=obriTela(TE),ef=vytvorEf(C,sc,r,hrub);C.ruk=rukopis(C);C.nabO=nablizkoObraz(C,sc);X.usk={usek:(ax,ay,az,bx,by,bz,r,c,a)=>ef.st.usek(ax,ay,az,bx,by,bz,r*1.15,c,a),konec(){}};post.chv=ef.ch;
 // živý plamen: stejné volání pro svíčky, ohně i duše
 let kdt=.016,cen0=0;S.plam=(spr,x,y,z,v,f,c='#ff8a2a')=>{const u=v*(.94+.12*sin(U.uCas.value*9+f*3));X.plamen.dej(x,y+v*.5,z,v*1.25,u*2,1,C.fp||uvod?0:-.62,C.fp||uvod?C.yaw:0,0,c,1);if(v>.3)ef.ohynek(x,y,z,v,kdt,c);if(v>.42&&cen0++%2==0)ef.ch.dej(0,x,y+v*1.3,z,v*1.1,.7,f,1.5)};C.ohen=(x,y,z,v,uh,f,c,a=1)=>{X.plamen.dej(x,y+v*.35,z,v*1.3,v*2,1,C.fp?0:-.62,C.fp?C.yaw:0,uh,c,a);ef.ohynek(x,y,z,v,kdt,c)};
 X.papr=new Plocha(sc,new T.PlaneGeometry(1,1).translate(0,.5,0),14,{svit:1,ro:7.5,f:'float u=abs(vU.x-.5)*2.;float a=smoothstep(1.,.25,u)*smoothstep(1.,.35,vU.y)*smoothstep(0.,.08,vU.y)*(.7+.3*sin(vU.x*17.+uCas*.3)*sin(vU.x*41.-uCas*.2));gl_FragColor=vec4(vT.rgb,vT.a*a*.7);'});
@@ -155,10 +155,10 @@ C.kresli=dt=>{best.reset(dt,C.G);velci.reset();const G=C.G;if(!G)return;post.u.u
   if(h.sk>0&&!C.sim){const v=hypot(h.vx,h.vz)||1,ux=h.vx/v,uz=h.vz/v;for(let i=ef.N(dt*70);i--;){const b=(R()-.5)*1.1;ef.p(D.duch,h.x-uz*b*.6,.3+R()*1.5,h.z+ux*b*.6,-ux*2.4,.1,-uz*2.4,.28+R()*.2,.07,.05,'#bfe4ff',F1?.25:.6,0,1,0,0,.3)}if(R()<dt*26)ef.p(D.kour,h.x,.2,h.z,-ux*1.5+(R()-.5),.4,-uz*1.5+(R()-.5),.5+R()*.4,.2,.8,'#9a8f80',.26,0,2.4,.1,0,0,2)}
   // zásobník, přebíjení, úskoky, lopata a žár v kruhu kolem hrdiny
   // u hrdiny jen to, co je právě potřeba: dochází zásobník nebo se přebíjí, ubývá výdrž. Plné nabití sekundárního útoku prozradí světlo u zbraně.
-  if(G.stav=='hra'&&!F1&&(!dv||G.boj)){const nm=w.s.nab,k=min(nm,14),sir=min(.2,2.4/k),pl=w.pre>0?1-w.pre/w.s.pre:w.nab/nm,uk=G.boj&&(w.pre>0||w.nab<=max(1,nm*.3));HU.m+=((uk?1:0)-HU.m)*min(1,dt*9);if(HU.m>.04)for(let i=0;i<k;i++){const b=(i-(k-1)/2)*sir+PI,on=i<Math.ceil(pl*k-.001);X.pip.dej(h.x+sin(b)*1.12,.05,h.z-cos(b)*1.12+.05,sir*.6,1,.15,0,-b,0,on?(w.pre>0?'#fff':w.s.bar):'#0a0614',(on?.85:.4)*HU.m)}
+  if(G.stav=='hra'&&!F1&&(!dv||G.boj)){const me=w.s.mel,nm=me?10:w.s.nab,k=min(nm,14),sir=min(.2,2.4/k),pl=me?(w.ryt||0)/10:w.pre>0?1-w.pre/w.s.pre:w.nab/nm,uk=G.boj&&(me?w.ryt>=4:w.pre>0||w.nab<=max(1,nm*.3));/* nablízko: místo nábojů série, plná znamená silný závěr */HU.m+=((uk?1:0)-HU.m)*min(1,dt*9);if(HU.m>.04)for(let i=0;i<k;i++){const b=(i-(k-1)/2)*sir+PI,on=i<Math.ceil(pl*k-.001);X.pip.dej(h.x+sin(b)*1.12,.05,h.z-cos(b)*1.12+.05,sir*.6,1,.15,0,-b,0,on?(!me&&w.pre>0||me&&w.ryt>=10?'#fff':w.s.bar):'#0a0614',(on?.85:.4)*HU.m)}
    if(G.boj){const v=(h.vyd??1)/C.vy.plna();HU.v+=((v<.55||h.zad?1:0)-HU.v)*min(1,dt*9);if(HU.v>.04)for(let i=0;i<12;i++){const b=(i-5.5)*.11,on=i/12<v;X.pip.dej(h.x+sin(b+PI)*1.4,.05,h.z+cos(b)*1.4+.05,.14,1,.09,0,-b,0,on?h.zad?'#8d99a6':'#a8d8f4':'#0a0614',(on?.8:.4)*HU.v)}
     if(w.zar>=C.zarC())zare.dej(h.x+sin(h.a)*.75,1.15,h.z+cos(h.a)*.75,.55+.12*sin(c0*5),0,14,w.s.bar,.5,1)}}}
- C.hao.kresli(dt,c0,F1,!(h.inv>0&&(c0*22|0)%2&&h.sk<=0&&h.inv<1.2)&&G.stav!='smrt'&&!(dv&&DV.skryt));
+ C.nabO.kresli(dt,sv);C.hao.kresli(dt,c0,F1,!(h.inv>0&&(c0*22|0)%2&&h.sk<=0&&h.inv<1.2)&&G.stav!='smrt'&&!(dv&&DV.skryt));
  // společníci a trvalé účinky
  {const n=G.up.strazna||0;for(let i=0;i<n;i++){const a=(h.str||0)+i*6.283/n,x=h.x+sin(a)*1.7,z=h.z+cos(a)*1.7;P.lebka.telo.dej(x,1.15,z,.8,0,a+PI/2,0);sv.dej(x,z,2.5,'#ffb04a',.5)}if(G.up.bludicka){const x=h.x+cos(c0*1.7)*1.3,z=h.z+sin(c0*2.3)*1.1;spr.dej(x,2.1+sin(c0*4)*.15,z,.42,0,2,'#6fe0ff',1,1,.8);zare.dej(x,2.1,z,1,0,14,'#6fe0ff',.6,1);sv.dej(x,z,5,'#6fe0ff',.7);X.kruh.dej(h.x,.03,h.z,4.4,1,4.4,0,0,0,'#6fe0ff',.12)}
   const k=h.klec;if(k)for(let i=0;i<k.n;i++){const a=k.a+i/k.n*6.283,x=h.x+sin(a)*2.6,z=h.z+cos(a)*2.6,b=a-.42;P.hrob.zebro.dej(x,1.1,z,1.7,PI/2,a*3,0);ef.st.usek(h.x+sin(b)*2.6,1.1,h.z+cos(b)*2.6,x,1.1,z,.16,k.s.bar,.8);if(i%2)sv.dej(x,z,2.4,k.s.bar,.45)}

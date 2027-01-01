@@ -73,7 +73,7 @@ ladi(w,s,h,L,c){const G=C.G,l=zive();ruch('zvonek');kr(Z.vlna,h.x,h.z,10,.5,c);f
 // ---------- kreslení ----------
 const tvar=new Set(['hreb','cep','mina','cibule','list','sekr','ton']);
 // vrací true, když střelu nakreslil
-function kresliS(b,t,X,F,P,sv,zare){if(!tvar.has(b.typ))return false;const a=atan2(b.vx,b.vz),s=b.s,c=s.bar,p=1-b.t/(b.m||1);
+function kresliS(b,t,X,F,P,sv,zare){if(b.typ=='rez')return C.nabO.rez(b,sv);if(!tvar.has(b.typ))return false;const a=atan2(b.vx,b.vz),s=b.s,c=s.bar,p=1-b.t/(b.m||1);
  if(b.typ=='hreb'){F.hrebik.dej(b.x,b.y,b.z,1.1,0,a,t*20);C.ef.st.usek(b.x-sin(a)*1.1,b.y,b.z-cos(a)*1.1,b.x,b.y,b.z,.1,c,.6,1)}
  else if(b.typ=='cep'){const m=stred(b),q=b.obr?1:.42,y=b.obr?1.3:1.15;F.kadi2.dej(b.x,y,b.z,q,t*5,b.orb,0);const x0=m.x+sin(b.orb)*.5,z0=m.z+cos(b.orb)*.5,n=b.obr?9:7;for(let i=0;i<n;i++){const u=(i+.5)/n,v=(i+1)/n-.02;X.usk.usek(x0+(b.x-x0)*(u-.5/n),1.2+(y-1.2)*u,z0+(b.z-z0)*(u-.5/n),x0+(b.x-x0)*v,1.2+(y-1.2)*v,z0+(b.z-z0)*v,i%2?.05:.09,'#9a9488',.8)}
   const o=b.orb-.5,r=hypot(b.x-m.x,b.z-m.z);C.ef.st.usek(m.x+sin(o)*r,y,m.z+cos(o)*r,b.x,y,b.z,b.obr?.7:.3,c,.45,1);X.zar.dej(b.x,.05,b.z,b.obr?3:1.6,1,b.obr?3:1.6,0,0,0,c,.5);sv.dej(b.x,b.z,b.obr?6:3.6,c,.5);if(R()<.5)C.kour(b.x,y,b.z,1,b.obr?.5:.24,'#b8a8b0',1)}

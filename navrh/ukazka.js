@@ -4,7 +4,7 @@ import{R,sin,cos,atan2,hypot,PI,min,max,uh}from'./pomoc.js';import{nova,spocti}f
 const T1=2.5,T2=3.1,T3=5.6,HX=2.4,W0=15,DT=1/40;
 const TER=[[6.2,-1.1],[7,1],[8.6,-.2],[9.8,1.7],[10.4,-1.8],[12.2,.4]];
 class Ukazka{constructor(cv,w,rez,D){this.cv=cv;this.rez=rez;this.w=w;spocti(w,{},D||{},{});this.t=rez=='u2'?T1:0;this.nuluj()}
- nuluj(){this.b=[];this.f=[];this.po=[];this.ter=TER.map(([x,y])=>({x,y,x0:x,y0:y,b:0}));this.kad=.1;this.a=0;this.hx=HX;this.hy=0;this.sek=0;this.vez=null;this.klon=null;this.toc=0;this.nb_=0}
+ nuluj(){this.b=[];this.f=[];this.po=[];this.ter=TER.map(([x,y])=>({x,y,x0:x,y0:y,b:0}));this.kad=.1;this.a=0;this.hx=HX;this.hy=0;this.sek=0;this.vez=null;this.klon=null;this.toc=0;this.nb_=0;this.zved=0}
  dej(a,o={}){const s=this.w.s,v=o.v||s.v;this.b.push({x:this.hx+cos(a)*.6,y:this.hy+sin(a)*.6,vx:cos(a)*v,vy:sin(a)*v,t:s.t,m:s.t,r:s.r,typ:s.typ||'',od:s.od||0,ret:s.ret||0,nav:s.nav||0,pr:s.pr||0,bum:s.bum||0,mrak:s.mrak||0,rust:s.rust,h:new Set,...o});const b=this.b.at(-1);b.m=b.t}
  kruh(x,y,r,m=.35,pl=0){this.f.push({k:'k',x,y,r,t:m,m,pl})}
  cara(x,y,x2,y2,w=2,m=.2,kl=0){this.f.push({k:'c',x,y,x2,y2,w,t:m,m,kl})}
@@ -16,7 +16,7 @@ class Ukazka{constructor(cv,w,rez,D){this.cv=cv;this.rez=rez;this.w=w;spocti(w,{
   // samopal: poslední třetina zásobníku je silnější
   if(id=='samo'&&(this.sm_=((this.sm_||0)+1)%s.nab)>s.nab*.67)for(const b of this.b.slice(n0))b.r*=1.8}
  // základní útok zbraní se zvláštní střelbou
- nove(s){const H=this,x=this.hx,y=this.hy,z=(i=0)=>this.ter[(i+(R()*3|0))%6],n=this.nb_=(this.nb_||0)+1;switch(s.typ){
+ nove(s){if(s.typ=='cepel'){this.sek_(s);return 1}const H=this,x=this.hx,y=this.hy,z=(i=0)=>this.ter[(i+(R()*3|0))%6],n=this.nb_=(this.nb_||0)+1;switch(s.typ){
   case'cep':for(let i=0;i<s.ks;i++)this.dej(0,{typ:'cep',orb:-1+i*2*PI/s.ks,R:min(s.dos,3.8),t:s.t,pr:99,od:0,ret:0,nav:0});return 1;
   case'kruh':for(let i=0;i<s.ks;i++)this.za(i*.13,()=>H.prsten(x,y,min(5.2,s.dos)*(n%s.nab?1:1.3)));return 1;
   case'mina':for(let i=0;i<s.ks;i++)this.hod(z(i),s.bum);return 1;
@@ -24,6 +24,14 @@ class Ukazka{constructor(cv,w,rez,D){this.cv=cv;this.rez=rez;this.w=w;spocti(w,{
   case'cibule':for(let i=0;i<s.ks;i++)this.dej(0,{typ:'cibule',x:0,cx:x+2+R()*3.6,cy:(R()-.5)*3.4,od:0,ret:0,nav:0,pr:0,t:1.1+R()*.5,bum:s.bum});return 1;
   case'list':for(let i=0;i<s.ks;i++)this.dej(n*2.4,{typ:'list',cek:.35,orb:n*2.4,od:0,ret:0,bum:0,t:2.2});return 1;
   case'bic':for(let i=0;i<s.ks;i++){const a=(s.ks>1?((i+.5)/s.ks-.5)*s.roz:(R()-.5)*.5),l=min(7,s.dos);this.cara(x+.6,y,x+cos(a)*l,y+sin(a)*l,2.2,.18);this.kruh(x+cos(a)*l,y+sin(a)*l,.6,.2,1);for(const q of this.ter)if(hypot(q.x-x,q.y-y)<l+.4&&Math.abs((q.x-x)*sin(a)-(q.y-y)*cos(a))<s.r+.5)this.zas(q,a,.3)}return 1}return 0}
+ // zbraně nablízko: hrdina přiskočí k terči a sekne, po závěru řady se vrátí na místo
+ oblouk(x,y,a,sir,r,q=1,m=.2,w=.14){this.f.push({k:'o',x,y,a,sir,r,q,t:m,m,w})}
+ sekni(e,r,sir,q,k,o={}){const a=atan2(e.y-this.hy,e.x-this.hx),l=max(0,hypot(e.x-this.hx,e.y-this.hy)-r*.62);this.hx+=cos(a)*l;this.hy+=sin(a)*l;this.oblouk(this.hx,this.hy,a,sir,r,q,o.m||.2,o.w||.14);for(const t of this.ter){const d=hypot(t.x-this.hx,t.y-this.hy);if(d<r+.4&&(sir>3||Math.abs(uh(atan2(t.y-this.hy,t.x-this.hx)-a))<sir+.25)){this.zas(t,a,k);if(o.krv)t.krv=min(6,(t.krv||0)+o.krv)}}return a}
+ dopad_(x,y,r,k=.6){this.f.push({k:'p',x,y,r,t:.45,m:.45});for(const t of this.ter)if(hypot(t.x-x,t.y-y)<r+.35)this.zas(t,atan2(t.y-y,t.x-x),k)}
+ sek_(s){const n=this.nb_=(this.nb_||0)+1,i=(n-1)%s.nab,zav=i==s.nab-1,id=this.w.id,c=this.ter[(n/s.nab|0)%3],r=min(3.6,s.dos)*.62;if(!i){this.hx=HX;this.hy=0}
+  if(id=='palc'){const a=atan2(c.y-this.hy,c.x-this.hx),l=max(0,hypot(c.x-this.hx,c.y-this.hy)-2);this.hx+=cos(a)*l;this.hy+=sin(a)*l;this.zved=.5;const X=this.hx+cos(a)*1.5,Y=this.hy+sin(a)*1.5,R0=2.2*(s.vln||1);this.za(.45,()=>{this.zved=0;this.dopad_(X,Y,R0);for(let i=1;i<=(s.otr||0);i++)this.za(.16*i,()=>this.dopad_(X,Y,R0*(1+.25*i),.25))});return}
+  if(id=='mec'){this.sekni(c,zav?r*1.25:r,zav?(s.kruh?3.1:1.6):1.1+(s.sirP||0),i%2?-1:1,zav?.9:.25,{m:zav?.28:.18,w:zav?.24:.13});if(zav&&s.rezN)this.dej(atan2(c.y-this.hy,c.x-this.hx),{typ:'kosa',r:.9,v:24,t:.34,pr:99,od:0,ret:0,nav:0});return}
+  const e=this.ter[(i+(n/s.nab|0))%3];this.sekni(e,zav?r*1.2:r,1.1,i%2?-1:1,zav?.5:.1,{m:.15,krv:1});if(zav||s.dvoj)this.oblouk(this.hx,this.hy,atan2(e.y-this.hy,e.x-this.hx),1.1,r,i%2?1:-1,.15)}
  prsten(x,y,r){this.kruh(x,y,r,.35);for(const e of this.ter){const d=hypot(e.x-x,e.y-y);if(d<r)this.za(d*.05,()=>this.zas(e,atan2(e.y-y,e.x-x),.5))}}
  hod(e,r,o={}){const x0=this.hx,y0=this.hy,tx=e.x+(R()-.5)*.8,ty=e.y+(R()-.5)*.8,T=.55;this.b.push({x:x0,y:y0,vx:(tx-x0)/T,vy:(ty-y0)/T,t:T,m:T,r:.3,typ:'mina',od:0,ret:0,nav:0,pr:0,bum:r,let:1,h:new Set,...o})}
  za(t,f){this.po.push({t,f})}
@@ -57,11 +65,14 @@ class Ukazka{constructor(cv,w,rez,D){this.cv=cv;this.rez=rez;this.w=w;spocti(w,{
   sekr(){const n=L>1?14:10;for(let v=0;v<(L>4?2:1);v++)H.za(v*.6,()=>{for(let i=0;i<n;i++)H.dej(i/n*6.283+v*.2,{t:.34,ret:1,pr:99,od:0,nav:0})})},
   bic(){for(const e of H.ter){H.cara(x,y,e.x,e.y,1.6,.3);H.zas(e,PI,0);e.x+=(x+1.8-e.x)*.7;e.y*=.6;e.led=.6}H.kruh(x,y,6,.35);if(L>4)H.za(.5,()=>H.vyb(x,y,2.8))},
   zalm(){for(let i=0;i<(L>1?30:20);i++)H.dej(i,{typ:'list',cek:.7+i*.03,orb:i*.6,od:0,ret:0,bum:0,t:2.6})},
-  ladi(){const f=()=>{H.kruh(x,y,11,.4);for(const e of H.ter){H.vyb(e.x,e.y,.8);if(L>4)e.led=.8}};for(const e of H.ter)H.cara(x,y,e.x,e.y,1.5,.4,1);H.za(.5,f);if(L>1)H.za(.95,f)}})[w.id]()}
+  ladi(){const f=()=>{H.kruh(x,y,11,.4);for(const e of H.ter){H.vyb(e.x,e.y,.8);if(L>4)e.led=.8}};for(const e of H.ter)H.cara(x,y,e.x,e.y,1.5,.4,1);H.za(.5,f);if(L>1)H.za(.95,f)},
+  mec(){const f=i=>{const e=H.ter[i],x0=H.hx,y0=H.hy,a=atan2(e.y-y0,e.x-x0),l=hypot(e.x-x0,e.y-y0)-.8;H.hx+=cos(a)*l;H.hy+=sin(a)*l;H.cara(x0,y0,H.hx,H.hy,2,.3);H.za(.16,()=>{H.dopad_(e.x,e.y,L>1?2:1.5,.8);H.oblouk(H.hx,H.hy,a,1.3,2,1,.3,.3)})};f(1);if(L>4)H.za(.75,()=>f(4))},
+  palc(){const n=L>1?5:3;for(const o of L>4?[0,-.5,.5]:[0])for(let i=0;i<n;i++)H.za(.1+i*.12,()=>H.dopad_(x+cos(o)*(1.7+i*1.9),y+sin(o)*(1.7+i*1.9),L>3?1.8:1.4,.7))},
+  srpy(){H.hx=7.6;H.hy=0;const n=L>1?13:10;for(let i=0;i<n;i++)H.za(i*.15,()=>{H.oblouk(H.hx,H.hy,i*2.1,2.2,2.3,1,.2,.12);for(const e of H.ter)if(hypot(e.x-H.hx,e.y-H.hy)<3.2){H.zas(e,atan2(e.y-H.hy,e.x-H.hx),.08);e.krv=min(6,(e.krv||0)+(L>2?2:1))}});if(L>4)H.za(n*.15+.1,()=>{for(const e of H.ter)if(e.krv){H.vyb(e.x,e.y,.9);e.krv=0}})}})[w.id]()}
  krok(dt){const w=this.w,s=w.s;this.t+=dt;if(this.t>T3||this.rez=='ur'&&this.t>T1){this.t=this.rez=='u2'?T1:0;this.nuluj()}const F=this.t<T1?1:this.t<T2?2:3;
   if(F==1&&s.toc)this.toc=min(1,this.toc+dt/2);if(F==1&&(this.kad-=dt)<=0){this.kad=max(s.kad*(s.toc?1-.7*this.toc:1),.05);this.pal()}if(F==3&&!this.sek){this.sek=1;this.druhy()}
   for(const q of this.po){q.t-=dt;if(q.t<=0&&!q.h){q.h=1;q.f()}}this.po=this.po.filter(q=>!q.h);
-  for(const e of this.ter){e.b=max(0,e.b-dt*6);e.led=max(0,(e.led||0)-dt);e.jed=max(0,(e.jed||0)-dt);e.x+=(e.x0-e.x)*dt*1.6;e.y+=(e.y0-e.y)*dt*1.6}
+  for(const e of this.ter){e.b=max(0,e.b-dt*6);e.led=max(0,(e.led||0)-dt);e.jed=max(0,(e.jed||0)-dt);if(e.krv>0)e.krv=max(0,e.krv-dt*1.2);e.x+=(e.x0-e.x)*dt*1.6;e.y+=(e.y0-e.y)*dt*1.6}
   const V=this.vez;if(V){V.t-=dt;V.k-=dt;if(V.k<=0){V.k=.09;const e=this.ter[R()*6|0],a=atan2(e.y-V.y,e.x-V.x);this.b.push({x:V.x,y:V.y,vx:cos(a)*30,vy:sin(a)*30,t:.4,m:.4,r:.2,typ:'',od:0,ret:0,nav:0,pr:w.u2>2?2:0,bum:0,h:new Set})}if(V.t<=0){if(w.u2>4)this.vyb(V.x,V.y,2.4);this.vez=null}}
   const Q=this.klon;if(Q){Q.t-=dt;Q.k-=dt;if(Q.k<=0){Q.k=w.u2>2?.1:.14;const y0=this.hy;for(const y of[1.7,0]){this.hy=y;this.dej((R()-.5)*.06)}this.hy=y0}if(Q.t<=0){if(w.u2>4)this.vyb(this.hx,1.7,2.4);this.klon=null}}
   const G=this.vir;if(G){G.t-=dt;for(const e of this.ter){e.x+=(G.x-e.x)*dt*5;e.y+=(G.y-e.y)*dt*5}if(G.t<=0){this.vyb(G.x,G.y,G.r);this.vir=null}}
@@ -75,9 +86,11 @@ class Ukazka{constructor(cv,w,rez,D){this.cv=cv;this.rez=rez;this.w=w;spocti(w,{
   c.strokeStyle='#ffffff12';c.lineWidth=.03;c.beginPath();for(let x=.5;x<W0;x+=1.5){c.moveTo(x,-5);c.lineTo(x,5)}for(let y=-4.5;y<5;y+=1.5){c.moveTo(0,y);c.lineTo(W0,y)}c.stroke();
   for(const f of this.f)if(f.k=='m'){c.globalAlpha=.3*min(1,f.t*2);c.fillStyle=ba;c.beginPath();c.arc(f.x,f.y,f.r,0,7);c.fill()}c.globalAlpha=1;
   // terče: papírové hlavy s rameny
-  for(const e of this.ter){c.fillStyle=e.b>.3?'#fff':e.led>0?'#9fe4ff':e.jed>0?'#b9e86a':'#cfc2a4';c.beginPath();c.ellipse(e.x+.12,e.y,.24,.5,0,0,7);c.fill();c.fillStyle=e.b>.3?'#fff':'#f2e8d0';c.beginPath();c.arc(e.x,e.y,.26,0,7);c.fill()}
+  for(const e of this.ter){c.fillStyle=e.b>.3?'#fff':e.led>0?'#9fe4ff':e.jed>0?'#b9e86a':e.krv>.5?'#a86a5c':'#cfc2a4';c.beginPath();c.ellipse(e.x+.12,e.y,.24,.5,0,0,7);c.fill();c.fillStyle=e.b>.3?'#fff':'#f2e8d0';c.beginPath();c.arc(e.x,e.y,.26,0,7);c.fill()}
   c.globalCompositeOperation='lighter';c.strokeStyle=c.fillStyle=ba;
   for(const f of this.f){const p=1-f.t/f.m;if(f.k=='k'){c.globalAlpha=(1-p)*(1-p);const r=f.r*(1-(1-p)**2.4);if(f.pl){c.globalAlpha*=.5;c.beginPath();c.arc(f.x,f.y,r,0,7);c.fill();c.globalAlpha*=2}c.lineWidth=f.pl==2?.5:.16;c.beginPath();c.arc(f.x,f.y,max(.05,r),0,7);c.stroke()}
+   else if(f.k=='o'){/* stopa ostří: tenká čára, která dojíždí za hrotem */const u=min(1,p*2.2),a0=f.a+f.q*(-f.sir+2*f.sir*max(0,u-.75)),a1=f.a+f.q*(-f.sir+2*f.sir*u);c.globalAlpha=min(1,(1-p)*1.6);c.lineWidth=f.w;c.beginPath();c.arc(f.x,f.y,f.r,a0,a1,f.q<0);c.stroke();c.globalAlpha*=.18;c.lineWidth=f.r*.5;c.beginPath();c.arc(f.x,f.y,f.r*.75,a0,a1,f.q<0);c.stroke()}
+   else if(f.k=='p'){/* dopad palice: prach a otřes, ne kruh */const r=f.r*(1-(1-p)**2.4);for(let i=0;i<12;i++){const q=i*.5236+f.x;c.globalAlpha=.3*(1-p);c.beginPath();c.arc(f.x+cos(q)*r,f.y+sin(q)*r,.16+.34*p,0,7);c.fill()}c.globalAlpha=.25*(1-p);c.beginPath();c.arc(f.x,f.y,r*.8,0,7);c.fill()}
    else if(f.k=='c'){c.globalAlpha=1-p;const u=()=>{c.beginPath();c.moveTo(f.x,f.y);if(f.kl)for(let i=1;i<5;i++)c.lineTo(f.x+(f.x2-f.x)*i/5+(R()-.5)*.7,f.y+(f.y2-f.y)*i/5+(R()-.5)*.7);c.lineTo(f.x2,f.y2);c.stroke()};c.lineWidth=f.w*.07*(1-p*.6);u();if(!f.kl&&f.w>6){c.strokeStyle='#fff';c.lineWidth*=.35;u();c.strokeStyle=ba}}}
   for(const b of this.b){const v=hypot(b.vx,b.vy)||1,ux=b.vx/v,uy=b.vy/v,a=atan2(uy,ux),l=min(v*(b.m-b.t),{'':this.w.id=='revo'?3.4:1.1,sip:1.7,harp:1.4,hreb:.9,led:.8,paprsek:5}[b.typ]??.6);c.globalAlpha=1;
    if(b.typ=='vlna'||b.typ=='kosa'){c.lineWidth=.22;c.beginPath();c.arc(b.x-ux*b.r*.7,b.y-uy*b.r*.7,b.r*1.15,a-.95,a+.95);c.stroke();c.globalAlpha=.4;c.lineWidth=.6;c.stroke()}
@@ -95,7 +108,7 @@ class Ukazka{constructor(cv,w,rez,D){this.cv=cv;this.rez=rez;this.w=w;spocti(w,{
   const G=this.vir;if(G)for(let i=0;i<5;i++){c.globalAlpha=.8;c.lineWidth=.12;c.beginPath();const a=this.t*9+i*1.257;c.arc(G.x,G.y,.5+i*.42,a,a+1.8);c.stroke()}
   c.globalAlpha=1;c.globalCompositeOperation='source-over';
   // hrdina: klobouk, zbraň a nabití sekundárního útoku
-  const hl=(x,y,al)=>{c.globalAlpha=al;c.strokeStyle='#f2e8d0';c.lineWidth=.17;c.beginPath();c.moveTo(x+.2,y+.24);c.lineTo(x+1,y+.12);c.stroke();c.fillStyle='#0b0908';c.beginPath();c.arc(x,y,.62,0,7);c.fill();c.strokeStyle='#f2e8d0';c.lineWidth=.08;c.stroke();c.fillStyle='#3a2f28';c.beginPath();c.arc(x,y,.33,0,7);c.fill();c.globalAlpha=1};
+  const hl=(x,y,al)=>{c.globalAlpha=al;c.strokeStyle='#f2e8d0';c.lineWidth=.17;c.beginPath();c.moveTo(x+.2,y+.24);if(this.zved)c.lineTo(x-.6,y+.5);else c.lineTo(x+1,y+.12);if(this.w.id=='srpy'){c.moveTo(x+.2,y-.24);c.lineTo(x+.8,y-.3)}c.stroke();c.fillStyle='#0b0908';c.beginPath();c.arc(x,y,.62,0,7);c.fill();c.strokeStyle='#f2e8d0';c.lineWidth=.08;c.stroke();c.fillStyle='#3a2f28';c.beginPath();c.arc(x,y,.33,0,7);c.fill();c.globalAlpha=1};
   if(this.klon)hl(this.hx,this.hy+1.7,.55);if(this.vez){c.fillStyle=ba;c.beginPath();c.moveTo(this.vez.x+.6,0);c.lineTo(this.vez.x-.4,-.45);c.lineTo(this.vez.x-.4,.45);c.fill()}hl(this.hx,this.hy,1);
   const nb=F==1?this.t/T1*.8:F==2?.8+(this.t-T1)/(T2-T1)*.2:max(0,1-(this.t-T2)*5);if(this.rez!='ur'){c.strokeStyle=ba;c.lineWidth=.13;c.beginPath();c.arc(this.hx,this.hy,.95,-PI/2,-PI/2+nb*6.283);c.stroke()}
   const k=F<3?1:2;if(this.k!=k){this.k=k;const n=cv.closest('.nah');n?.classList.toggle('u1',k==1&&this.rez!='u2');n?.classList.toggle('u2',k==2||this.rez=='u2')}}}
