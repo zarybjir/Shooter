@@ -41,6 +41,23 @@ r('n_hrob',0,`
 I picked this spot myself. Evening sun, no roots, and nobody boring on either side.
 - You do not need a grave, Nell.
 Everybody keeps telling me that. As if it was good news.`),
+r('n_sin',x=>x.behu>0&&x.pohB<1,`
+Have you seen the old chapel behind the garden? There are twelve stands in it.
+- What is on them?
+Nothing. Somebody lights the lamp in there, and it is not me.
+Bring something home, Dad. It looks like a party nobody came to.`,{v:28}),
+r('n_sin1',x=>x.pohB==1,`
+You have put something in the chapel.
+- It seemed the right place.
+One down. It looks lonelier than before, if you ask me. You will have to go on now.`,{v:32}),
+r('n_sin6',x=>x.pohB>=6,`
+I had my tea in the chapel. It is good company, now that none of them can talk.
+- You should not sit in there alone.
+I do not. I have half the parish on shelves.`,{v:26}),
+r('n_sin11',x=>x.pohB>=11,`
+There is no room left in the chapel. Well, one. The one without a plate.
+- I have noticed.
+I put a flower on it, so that it does not feel left out.`,{v:34}),
 r('n_kasel',0,`
 I coughed for an hour while you were gone.
 Then I got bored of it and stopped.
@@ -792,6 +809,25 @@ smrt:['I am still here.','Three knocks. That was me.','Take your time.','There i
 kovar:['The straw men are ready when you are.','Mind the iron. It is the one that glows.','Hit something. You will feel better.','I am listening. I am also working.','You are in my light. That was a joke.','Pass me the small one. No. The other small one.','It is hot. That is how you know that it is ready. It is the same with soup.','Gideon says good evening. He does not. He is straw.','You are breathing on the steel.','If it rattles, it is loose. If it does not rattle, it is lost.'],
 svickarka:['Do not lean on that.','I have wax on. Speak quickly.','Everything is still burning.','Bones on the left, please.','Nobody is out tonight. I mean, nobody has gone out.','That one is not for sale. Neither is that one.','Stir this for a moment. Slower. You are good at slow.','I am not lonely. I have two hundred people here.','You are making a draught.'],
 prevoz:['Whenever you like.','The boat is not going anywhere. It is waiting for you to.','Middle of the boat.','It is high water. It is always high water.','Good evening. That was all.','I had a thought earlier. It has gone across.','Watch the plank.','Nothing is biting. Something was, but I spoke to it.','I am listening to the water. It is not saying anything. I keep hoping.','You again. Good.']};
+
+// ==================== SÍŇ TROFEJÍ ====================
+// n = co leží na podstavci, uk = věta při prvním ukázání, nell a smrt = co k tomu řeknou (střídají se)
+export const TROFEJE={
+brez:{n:'The Butcher’s mask.',uk:'He will not need it where he is lying.',nell:'It has teeth marks in it. They are on the inside.',smrt:'He was a good butcher once. Then he was only hungry.'},
+bvdo:{n:'The Widow’s veil.',uk:'Somebody ought to keep it dry.',nell:'There are four rings sewn into it. I have decided not to ask.',smrt:'He came when I called him. It was she who would not stop calling.'},
+kat:{n:'The Hangman’s hood.',uk:'The rope came with it. It would not let go.',nell:'You are not to hang your coat on that rope. I thought about it too.',smrt:'He sent me a great many people. He was always on time. I liked that about him.'},
+potap:{n:'The Diver’s helmet.',uk:'There was still some sea in it.',nell:'I poured the water out. There was a small fish. It is in the good bowl now.',smrt:'He went so deep that I never found him. I am sorry about that one.'},
+novo:{n:'The wedding cake.',uk:'Nobody ever cut it.',nell:'I tried a bit. It was dry. What? It has been under glass.',smrt:'They kept a chair for me at the wedding. I was on my way.'},
+mernik:{n:'The Surveyor’s glass.',uk:'It turned to look at the house.',nell:'It was pointing at my window this morning. I turned it round again.',smrt:'He measured me as well. He said that I was a difficult shape.'},
+loutk:{n:'The Puppeteer’s cross.',uk:'The strings are cut. The hand has not heard yet.',nell:'It waved at me. I waved back. It seemed rude not to.',smrt:'She let them dance when they were tired. I only ever let them stop.'},
+marg:{n:'A piece of the Great Bell.',uk:'It hums when nobody is near it.',nell:'It hums at night. I hum back. We nearly have a song.',smrt:'They rang it over me until I could not hear myself knock.'},
+sbor:{n:'The hymn book.',uk:'Thirteen candles, and every one is still warm.',nell:'All the songs are about living for ever. Not one of them has an ending.',smrt:'They sang while they nailed the lid down. They were quite good.'},
+opat:{n:'The Elder’s crown.',uk:'He tied the first knot. This is what it was worth.',nell:'It is candle ends on a ring of bone. He must have looked very silly.',smrt:'He was so afraid of me. I had only come to ask the way.'},
+prvni:{n:'A handle and a spade.',uk:'They are tied together with one white thread.',nell:'One of those is yours, Dad. I would like to know which.',smrt:'You may look after it for now. I know where you live.'},
+provaz:{n:'The Ropemaker’s reel.',uk:'It is all one piece of string.',nell:'I looked for the other end. Do not look for the other end.',smrt:'So that is who was holding it.'},
+hrobar:{n:'The Undertaker’s hat.',uk:'His tape is still warm.',nell:'Your name is written on the tape. It is only in pencil.',smrt:'He never once guessed my size.'}};
+// prázdný podstavec a místo bez štítku
+export const PRAZDNE=['The plate is blank. There is room here for something heavy.','Somebody has dusted it. Nobody has put anything on it.','A clean square in the dust. Something is supposed to stand here.','Nothing yet. The candle has never been lit.'],BEZ_JMENA='This one never had a plate. Somebody built it anyway.';
 
 // ==================== SMRT BĚHEM SESTUPU ====================
 // [věta, podmínka]; vybírá se nejdéle neřečená
