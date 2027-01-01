@@ -1,7 +1,7 @@
 // Výpočet úchopů. V prohlížeči modelů: (await import('/nastroje/uchopy.js')).spocti(P) vrátí text souboru navrh/uchopy_data.js. Spusť po změně modelu zbraně, ruky nebo DRZ.
-import{T,Kus,novySnimek}from'../navrh/jadro.js';import{rukojet}from'../navrh/postavy.js';import{uchop}from'../navrh/kostra.js';import{UCHY}from'../navrh/pohyb.js';import{klouby,palec,KOR,CL}from'../navrh/uchopy.js';
+import{T,Kus,novySnimek}from'../navrh/jadro.js';import{rukojet}from'../navrh/postavy.js';import{uchop}from'../navrh/kostra.js';import{UCHY}from'../navrh/pohyb.js';import{klouby,palec,KOR,CL,VR}from'../navrh/uchopy.js';
 const{hypot,max,min,abs}=Math,V=(x,y,z)=>new T.Vector3(x,y,z);
-const RP=[.0125,.0108,.0098],XD=-.0075;// poloměry článků i s rukavicí, vnitřní plocha dlaně
+const RP=[.0125,.0108,.0098].map(r=>r*VR*1.14),XD=-.0075*VR;// poloměry článků i s rukavicí, vnitřní plocha dlaně
 function blizko(p,A,o){// vzdálenost bodu od trojúhelníku
  const[ax,ay,az,bx,by,bz,cx,cy,cz]=[A[o],A[o+1],A[o+2],A[o+3],A[o+4],A[o+5],A[o+6],A[o+7],A[o+8]],abx=bx-ax,aby=by-ay,abz=bz-az,acx=cx-ax,acy=cy-ay,acz=cz-az,px=p[0],py=p[1],pz=p[2],D=(x,y,z,u,v,w)=>x*u+y*v+z*w,di=(x,y,z)=>hypot(px-x,py-y,pz-z);
  const d1=D(abx,aby,abz,px-ax,py-ay,pz-az),d2=D(acx,acy,acz,px-ax,py-ay,pz-az);if(d1<=0&&d2<=0)return di(ax,ay,az);
@@ -33,7 +33,7 @@ export function ruka(g,u,q,d){novySnimek();
  for(let n=0;n<3;n++)for(let i=0;i<4;i++){const s=[f[i-1],f[i+1]].filter((v,k)=>v&&!(u.sp&&q<0&&i==1&&k==0));if(u.sp&&q<0&&i==0||!s.length)continue;for(let j=0;j<3;j++){const p=s.reduce((a,b)=>a+b[j],0)/s.length;if(!f[i].dot)f[i][j]=p+4*(i-1.5);else if(f[i][j]>p+20)f[i][j]=p+20}}
  const dotyku=f.filter(a=>a.dot).length;for(let i=0;i<4;i++)f[i]=f[i].map(x=>Math.round(x));
  // palec: z otevřené polohy za zbraní dopředu k jejímu druhému boku
- const bok=u.sp&&q<0&&u.palecBok,a=bok?[-30,-30]:[118,112],kr=bok?1.5:-1.5,kon=bok?[28,34]:[8,-10],mzP=l0=>{const J=palec(a,q>0,bok);let m=9;for(let l=l0;l<2;l++)m=min(m,mez(J,l+1,l?.0112:.0125));return m};
+ const bok=u.sp&&q<0&&u.palecBok,a=bok?[-30,-30]:[118,112],kr=bok?1.5:-1.5,kon=bok?[28,34]:[8,-10],mzP=l0=>{const J=palec(a,q>0,bok);let m=9;for(let l=l0;l<2;l++)m=min(m,mez(J,l+1,l?.0143:.0155));return m};
  while(!bok&&a[0]>40&&mzP(0)<.0004){a[0]-=1.5;a[1]=min(a[1],a[0])}// začátek nesmí být ve zbrani
  for(let j=0;j<2;j++)while(kr>0?a[j]<kon[j]:a[j]>kon[j]){a[j]+=kr;if(!j)a[1]=bok?max(a[1],a[0]):min(a[1],a[0]);if(mzP(j)<.0004){a[j]-=kr;break}}
  return{o:[+dx.toFixed(4),0],f,dotyku,p:a.map(x=>Math.round(x)),...(u.sp&&q<0?{u:1,...(u.palecBok?{}:{t:1})}:{})}}
@@ -43,7 +43,7 @@ const spoj=(a,b)=>{const p=[...a.attributes.position.array],q=[...(a.index?a.ind
 // uf = jiné držení z první osoby, má vlastní záznam s příponou F
 export function spocti(P,jen){const out={};for(const id0 in UCHY)for(const fp of[0,1]){const id=id0;if(jen&&!jen.includes(id)||fp&&!UCHY[id].uf)continue;const{j,gL}=UCHY[id],uc0=fp?UCHY[id].uf:UCHY[id].uch,uch=uc0?.g0?{...uc0,g:uc0.g0}:uc0,uP=UCHY[id].uP0??UCHY[id].uP??0,uL=UCHY[id].uL0??UCHY[id].uL??0,d=P.hrob[id];if(!d||!uch||gL)continue;const g=d.m[0].geometry,r={P:null,L:null},ruk=uch.sp&&!['revo','brok','puska','lebk'].includes(id);// tyhle mají rukojeť ve vlastním modelu
   // pistolová rukojeť smí sjet i níž (dz), aby se ukazovák vešel pod zbraň
-  const hledej=(q,d0,L)=>{let b=9,v=null;for(const dz of ruk&&q<0?[0,-.012,-.024,-.036]:[0])for(const o of L){const dd=d0+o;let G=g,uc=uch;if(ruk&&q<0){uc={...uch,g:[[uch.g[0][0],uch.g[0][1]+dz],uch.g[1]]};const k=new Kus({hu:1});rukojet(k,{uch:uc,uP:dd});G=spoj(g,k.hotovo())}const t=ruka(G,uc,q,dd);if(!t)continue;const s=znamka(t,abs(o)+abs(dz)*1.5);if(s<b-1e-6){b=s;v={...t,d:+dd.toFixed(3),...(dz?{dz}:{})}}}if(v)v.z=+b.toFixed(2);return v};
-  r.P=hledej(-1,uP,id=='lopata'||uch.oba||uch.pev?[0]:ruk?[0,.02,-.02,-.04,-.055,-.075]:[0,.015,-.015,.03,-.03,.045,-.045,.06,-.06,.08,-.08,.1,-.1,.13,-.13]);
+  const hledej=(q,d0,L)=>{let b=9,v=null;for(const dz of ruk&&q<0?[0,-.012,-.024,-.036,-.05,-.065]:[0])for(const o of L){const dd=d0+o;let G=g,uc=uch;if(ruk&&q<0){uc={...uch,g:[[uch.g[0][0],uch.g[0][1]+dz],uch.g[1]]};const k=new Kus({hu:1});rukojet(k,{uch:uc,uP:dd});G=spoj(g,k.hotovo())}const t=ruka(G,uc,q,dd);if(!t)continue;const s=znamka(t,abs(o)+abs(dz)*1.5);if(s<b-1e-6){b=s;v={...t,d:+dd.toFixed(3),...(dz?{dz}:{})}}}if(v)v.z=+b.toFixed(2);return v};
+  r.P=hledej(-1,uP,id=='lopata'||uch.oba||uch.pev?[0]:ruk?[0,.02,.04,-.02,-.04,-.055,-.075,-.1]:[0,.015,-.015,.03,-.03,.045,-.045,.06,-.06,.08,-.08,.1,-.1,.13,-.13]);
   if(!j)r.L=hledej(1,uL,id=='lopata'||uch.oba||uch.typ?[0]:[0,.02,-.02,.04,-.04,.06,-.06,.08,-.08,.11,.14]);for(const q of[r.P,r.L])if(q)delete q.dotyku;out[id+(fp?'F':'')]=r}
  return'// vytváří nastroje/uchopy.js (d = místo podél zbraně, z = známka, menší je lepší)\nexport const UCHOPY={\n'+Object.entries(out).map(([k,v])=>` ${k}:${JSON.stringify(v).replace(/"/g,'')}`).join(',\n')+'};\n'}

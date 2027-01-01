@@ -178,9 +178,9 @@ const DLAN={sk:1.4,bo:.58,palec:.5,dlan:.07};
 const drz=(x,y,z,ty,o={})=>({z:[x*cos(ty)-z*sin(ty),y,x*sin(ty)+z*cos(ty),o.rx??-1.57,(o.ry||0)-ty,o.rz||0],ty,uP:.02,uL:.29,hl:o.hl??1,uch:{sp:1,...DLAN,g:[[-.004,-.03],[0,-.022]]},...o});
 // dlouhá zbraň: pažba v pravém rameni, levý bok vpřed, tvář u pažby
 const RUK1={sk:1.4,bo:.42,pev:1,g:[[0,-.055]]},NASA={j:1,uP:0,uch:{typ:1}};
-const DLO=drz(-.125,.425,.3,-.62),DRZ={brok:drz(-.121,.443,.285,-.56,{uP:-.035,uL:.285,hl:.78,uch:{sp:1,...DLAN,g:[[0,-.044],[0,-.017]]}}),samo:drz(-.12,.42,.27,-.6,{uL:.27}),kuse:drz(-.12,.42,.29,-.62,{uL:.27}),puska:drz(-.125,.43,.3,-.66,{uL:.28}),kadi:drz(-.13,.4,.28,-.5,{uL:.17}),lebk:drz(-.13,.36,.24,-.5,{uL:.2,hl:.5}),harp:drz(-.125,.42,.29,-.62,{uL:.28}),pila:drz(-.14,.16,.24,-.45,{uL:.2,hl:0}),pist:drz(-.02,.24,.27,-.2,{hl:0,uP:.08,uL:.08,uch:{oba:1,sk:1.2,bo:-.3,g:[[-.11,-.04],[.11,-.04]]}}),hromn:drz(-.13,.24,.26,-.45,{uL:.17,hl:.2,rx:-1.45,uch:{typ:1}}),
+const DLO=drz(-.125,.425,.3,-.62),DRZ={brok:drz(-.121,.443,.285,-.56,{uP:-.035,uL:.285,hl:.78,uch:{sp:1,...DLAN,g:[[0,-.044],[0,-.017]]}}),samo:drz(-.12,.42,.27,-.6,{uL:.27}),kuse:drz(-.12,.42,.29,-.62,{uL:.27}),puska:drz(-.125,.43,.3,-.66,{uL:.28}),kadi:drz(-.13,.4,.28,-.5,{uL:.17}),lebk:drz(-.13,.36,.24,-.5,{uL:.2,hl:.5}),harp:drz(-.125,.42,.29,-.62,{uL:.28}),pila:drz(-.14,.16,.24,-.45,{uL:.2,hl:0}),pist:drz(-.02,.24,.27,-.2,{hl:0,uP:.08,uL:.08,uch:{oba:1,sk:1.57,bo:-.3,g:[[-.11,-.04],[.11,-.04]]}}),hromn:drz(-.13,.24,.26,-.45,{uL:.17,hl:.2,rx:-2.1,uch:{typ:1}}),
  // jednou rukou: pravé rameno vpřed, paže skoro natažená ve výšce očí, levá ruka vzadu u pasu
- revo:drz(-.1,.45,.54,.5,{j:1,uch:{sp:1,sk:1.5,bo:.25,g:[[0,-.05]]}}),svice:drz(-.14,.32,.44,.35,{j:1,uch:{typ:1},rx:-1.35}),zebro:drz(-.17,.3,.4,.35,{...NASA,rx:-2.3,fz:[-.22,-.2,.5,-2.15,.1,0]}),roj:drz(-.14,.32,.44,.35,{j:1,uch:{typ:1},rx:-1.45}),slzy:drz(-.13,.36,.46,.4,{j:1,uch:{typ:1},rx:-1.4}),flas:drz(-.12,.32,.42,.35,{j:1,uch:{typ:1}}),dvoj:{z:[0,.38,.46,-1.57,0,0],ty:0,hl:.4,uP:.02,uL:.02,uch:{oba:1,sk:1.2,bo:.3,g:[[-.2,-.09],[.2,-.09]]}},kosa:{z:[-.06,.12,.26,-1.05,.75,0],ty:-.2,hl:0,uP:-.22,uL:.2,uch:{typ:1}},
+ revo:drz(-.1,.45,.54,.5,{j:1,uch:{sp:1,sk:1.5,bo:.25,g:[[0,-.05]]}}),svice:drz(-.14,.32,.44,.35,{j:1,uch:{typ:1},rx:-2.15}),zebro:drz(-.17,.3,.4,.35,{...NASA,rx:-2.3,fz:[-.22,-.2,.5,-2.15,.1,0]}),roj:drz(-.14,.32,.44,.35,{j:1,uch:{typ:1},rx:-2.15}),slzy:drz(-.13,.36,.46,.4,{j:1,uch:{typ:1},rx:-2.15}),flas:drz(-.12,.32,.42,.35,{j:1,uP:.03,uch:{pest:1,sk:1.5,bo:.3,g:[[0,-.08]]}}),dvoj:{z:[0,.38,.46,-1.57,0,0],ty:0,hl:.4,uP:.02,uL:.02,uch:{oba:1,sk:1.2,bo:.3,g:[[-.2,-.09],[.2,-.09]]}},kosa:{z:[-.06,.12,.26,-1.6,.75,0],ty:-.2,hl:0,uP:-.22,uL:.2,uch:{typ:1}},
  // druhá zbrojnice: dlouhé zbraně s pistolovou rukojetí
  hreb:drz(-.121,.43,.285,-.58,{uL:.27}),mozd:drz(-.135,.35,.26,-.5,{uL:.17,hl:.5,uch:{sp:1,...DLAN,g:[[-.004,-.03],[0,-.05]]}}),flin:drz(-.13,.36,.26,-.52,{uL:.3,hl:.6}),
  // luk: obě pěsti kolem svislé osy, levá na středu luku, pravá u tětivy
@@ -198,8 +198,8 @@ const DNO={brok:-0.028,samo:-0.03,kuse:-0.03,puska:-0.028,kadi:-0.03,lebk:-0.036
 const sevreni={sk:1.25,bo:.6,palec:.5,dlan:.07},noveUchopy={
 brok:{uP:-.06,uL:.285,uch:{sp:1,...sevreni,g:[[-.02,-.05],[0,-.002]]}},
 puska:{uP:-.06,uL:.28,uch:{sp:1,...sevreni,g:[[-.02,-.05],[0,-.005]]}},
-hromn:{uP:.02,uL:.17,uch:{sk:.08,bo:2.98,pest:1,g:[[0,0],[0,0]]}},
-svice:{j:1,uP:.02,uch:{sk:.08,bo:2.98,pest:1,g:[[0,0]]}}};
+hromn:{uP:.02,uL:.2,uch:{typ:1}},
+svice:{j:1,uP:.02,uch:{typ:1}}};
 for(const [id,n] of Object.entries(noveUchopy)){Object.assign(DRZ[id],n);delete DRZ[id].uf}
 
 // čelist je široká a skousává, obě ruce proto drží krk za ní: pravá vzadu u pažby, levá těsně za obručí
@@ -285,7 +285,7 @@ export function rukyFP(C,h,A,k,dt,oto,put){const w=C.zb(),id=w.id,D0=DRZ[id]||DL
   /* předloktí navazuje na dlaň: od přirozeného směru k lokti se odchýlí jen tak, aby zápěstí mělo nejvýš 24 stupňů; rameno není vidět, přisune se */
   const mE=U.m.elements,Ya=new T.Vector3(-mE[8],-mE[9],-mE[10]).transformDirection(I)/* dlaň míří po +Z, k lokti tedy po -Z */,n=new T.Vector3(q*.36,-.66,-.1).sub(w).normalize(),uh_=Ya.angleTo(n),MX=.42;
   if(uh_>MX){const s=sin(uh_)||1;n.multiplyScalar(sin(MX)/s).addScaledVector(Ya,sin(uh_-MX)/s).normalize()}const el=w.clone().addScaledVector(n,.302),ra=new T.Vector3(q*.24,-.5,-.55).sub(el).setLength(.33).add(el);if(C.mer_)C.mer_[q]=uh_*57.3;
-  const pl=el.clone().sub(ra.clone().add(w).multiplyScalar(.5)),H=ik(k,ra.x,ra.y,ra.z,w.x,w.y,w.z,.336,.302,pl.x,pl.y,pl.z,-1),z1=new T.Vector3(1.12,1.12,1.12);put('ram',H[0].scale(z1));put('pre',H[1].scale(z1));put('ruk',U.m);return}
+  const pl=el.clone().sub(ra.clone().add(w).multiplyScalar(.5)),H=ik(k,ra.x,ra.y,ra.z,w.x,w.y,w.z,.336,.302,pl.x,pl.y,pl.z,-1),z1=new T.Vector3(1.34,1.12,1.34);put('ram',H[0].scale(z1));put('pre',H[1].scale(z1));put('ruk',U.m);return}
   const H=ik(k,q*.23,-.4,-.12,p.x,p.y,p.z,.33,.31,q*.8,-1,-.2,-1);put('ram',H[0]);put('pre',H[1]);if(m){const n=matice().copy(m),g=p.clone().applyMatrix4(k),e=n.elements;e[12]=g.x;e[13]=g.y;e[14]=g.z;n.pest=1;put('ruk',n)}else put('ruk',volna(H[1],.27,q,-.25))};
  if(kp){// rýč v obou rukou: pravá dole na násadě, levá na rukojeti
   const v=pozaOci(kp),m=kost(k,v[0],v[1]+.004*sin(t*30),v[2],v[3],v[4],v[5],1.05),e=m.elements,na=d=>new T.Vector3(e[12]-e[4]*d,e[13]-e[5]*d,e[14]-e[6]*d).applyMatrix4(I);put('lopata',m);naLzici(C,m,kp,1);ruka(-1,na(.34),m,.34,{typ:1});ruka(1,na(-.37),m,-.37,{typ:1});return}
