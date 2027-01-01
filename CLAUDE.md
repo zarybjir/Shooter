@@ -40,6 +40,8 @@
 - `nemrtvi.js` modely postav s vlastním obrysem (šermíř `kostra`, lovec `strel`, doktor, kajícník `mnich`, zvoník, přízrak `duch`, vdova, plazivec `drobek`, bezhlavý jezdec, řezník, kat) i jejich míry, `pozy.js` jejich postoje. Na tyto díly se nepoužijí ozdoby z des, zrudy a rubas.
 - `rezba.js`, `rubas.js`, `des.js` doplňky postav přidávané do dílů kloubů. `atlas.js` textury jako data URI (1,9 MB, nečíst celé).
 - `kostra.js` pružiny kloubů, chůze s oporou nohou, dosah rukou, pád těla. `pohyb.js` pózy a pohyb všech postav, hrdina (`hrdina`), ruce v první osobě (`rukyFP`), smrt (`umri`).
+- `mista.js` tvář míst jako data: odstín hlavního světla, voda v podlaze, čím jsou plná jezírka, mlha v propasti, mozaika síně, zátiší u zdí (modely `KOUTY`) a jejich rozmístění.
+- `nastroje/podlahy.html` prohlížeč podlah: `podl(['sul','cihly'],{m:16})`, rychlá kontrola povrchu bez hry.
 - `malba.js` podlahy, povrchy, obtisky a efekty počítané na grafické kartě při načtení patra.
 - `jadro.js` materiály, stíny, světelná mapa a hromadné kreslení, `post.js` zastínění koutů, záře a filmové ladění barev, `obraz.js` kreslení snímku a kamera shora, `oci.js` pohled z první osoby, `ikony.js` obrázky zbraní a značky, `vstup.js` ovládání, `zvuk.js` hudba a ruchy.
 - `nastroje/bot.js` zkušební hráč. `const b=BOT(A,{re:.4,lid:1})`, pak `A.krok(1/90,b.krok())`, obrazovky a cestu kobkou řeší sám. Režim určuje `A.novy({rez:'kobka'|'vlny',rem,obt})`, `A.G.zkus=1` vypne zápis postupu. Volby jsou popsané v záhlaví souboru. `A.sim=true` vypne částice.
@@ -54,6 +56,11 @@
 
 # Na co pozor
 - Co je v `main`, dostanou hráči samo při spuštění nebo do 15 minut. Aplikace bere jen složku `navrh/`. Do `main` jen vyzkoušenou verzi. Změna tvaru uloženého postupu musí umět načíst starý (`ulozeni.js`).
+- Nové místo nebo vedlejší patro: záznam v `MISTO` (mista.js), čtyři témata v `TEMATA2` a paleta v `SV2` (prostredi.js), případně nová podlaha: číslo v `PORADI`, výška ve `VYSKY` a barva v `BARVY` (malba.js, 12 × 12 jednotek), kaluže v `MOKRO`. Hlavní světlo má být chladné proti teplým lampám, jinak obraz splyne do jedné barvy.
+- Kapaliny, kaluže, propasti a mozaiky kreslí shader podlahy (`mZeme` v jadro.js). Druh jezírka je `uKap` (0 voda, 1 jed, 2 tavenina, 3 solanka), vzor mozaiky větev ve funkci `mozaika`. Příliv je zvlášť v zivly.js.
+- Postavy od podlahy odděluje `scena` v jadro.js (`uPosv`: x zepředu, y hrana), ve tmě přidá, na světle ustoupí. V úvodu je vypnutá. Cíl shora je rozdíl jasu postavy a okolí aspoň 20 (L*). Hrobník zůstává tmavý ve svém světle a má jen hranu, nepřátelé jsou světlí.
+- Předzvěsti nepřátel kresli přes `X.kruh`, `X.disk`, `X.pas` nebo `X.cara` červenou `#ff3a2a` či zlatou `#ffb222`: `varuj` je po efektech nakreslí ještě jednou, takže je palba nepřekryje. Vlastní značky v těch barvách proto nekresli. Kouř a oheň při velké palbě zprůhlední samy (`zt` v castice.js).
+- Zátiší u zdí nekoliduje a náhodu hry neposouvá, rozmísťuje ho vlastní rozptyl v `osadMisto`.
 - Barvy se zapisují jako na obrazovce, shader je převádí přes `li()` na světlo a `post.js` zpět (ColorManagement je vypnutý). Sytá žlutá a zelená se po zesílení přepálí, proto zlatá útoků je `#ffb222`.
 - Materiál dílu určuje `k.mat('kost')` a platí pro další části. Obrysy ani šrafury se nekreslí.
 - Díly končetin i zbraně míří po ose -Y, dopředu je +Z. Úhel je `atan2(x,z)`.

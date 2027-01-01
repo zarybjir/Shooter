@@ -93,6 +93,8 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - Efekty mají objem a světlo: výbuch se valí, dýmá a nechá žhavé praskliny, oheň chvěje vzduchem, blesk se větví, kouzla kreslí runy, zabití nepřátelé se rozpadnou na popel, led nebo jed podle toho, co je zabilo. Hrdina a předzvěsti útoků musí zůstat vždy čitelné.
 - Když je obraz pomalý, sám postupně ubere rozlišení a jemné efekty.
 
+- Každá část farnosti má vlastní podlahy, mozaiku uprostřed síní, zátiší u zdí a barvu mlhy v propastech. Hlavní světlo je chladné, lampy a svíčky teplé. Postavy mají vlastní světlo, aby se od podlahy oddělily na první pohled, a předzvěsti nepřátel jsou vidět i skrz efekty.
+
 ## Hotovo znamená
 - [x] Běh jde dohrát od výběru zbraně po posledního bosse v obou režimech (robot).
 - [x] Obrazovky jdou projít klávesnicí, myší, ovladačem i dotykem.
@@ -166,3 +168,4 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - 31. 12. 2026: epitafy, dorážka bosse lopatou, povahy bossů a budík patra. Důvod: pohřbívání bylo jen povinnost, teď je to volba, koho pohřbít, jak a kdy. Mrtví spolu hrají: šermíř kryje kouzelníky, doktor budí ležící, zvoník jim zkracuje čas, vazač chyceného nabídne šermíři.
 - 31. 12. 2026: síla v hlubinách (nad patrem 3) roste o 28 % za patro místo kubicky. Důvod: na třicátém patře čísla přestala dávat smysl.
 - 31. 12. 2026: dvůr jako domov mezi běhy a konec běhu vrací na dvůr místo na úvod. Důvod: hráč má mít kvůli komu se vracet a příběh má jít dál i po prohře.
+- 31. 12. 2026: nové podlahy, kapaliny, propasti a světlo na postavách. Důvod: shora byl obraz tmavý a zmačkaný, nepřátelé v něm mizeli.
