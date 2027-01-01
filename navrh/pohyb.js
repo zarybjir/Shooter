@@ -25,6 +25,38 @@ rakvar(e,q,A){const t=A.t;if(e.st=='saje')return{krok:.2,tv:180,st:[.0,.08,.5,-.
 hrac(e,q,A){const t=A.t,r=q.nap?14:6;return{krok:0,po:{pan:[0,-.42,0],n:[.12],t:[.18+.08*sin(t*r*.5),.15*sin(t*r*.35),0],p:[-1.0+.2*sin(t*r),.15*sin(t*r*.6),-.1,-.55],l:[-1.0+.2*sin(t*r+2),.15*sin(t*r*.5+1),.1,-.55],h:[.1+.2*sin(t*r*.5),0,.1*sin(t*r*.3)],np:[0,.08,.2],nl:[0,.08,.2],c:q.nap?.6:.1}}}};
 Object.assign(POZY,NPOZY,FPOZY,KPOZY);
 const omracen=(A,o)=>{const t=A.t;return{...o,krok:.4,tv:45,tl:8,po:{...o.po,pan:[.03*sin(t*4),-.12,0],n:[.12,0,.06*sin(t*4)],t:[.3+.1*sin(t*3.1),.12*sin(t*2.3),.14*sin(t*4)],h:[.35,.35*sin(t*3.3),.35*sin(t*4)],p:[-.05+.1*sin(t*3),0,-.18,-.2],l:[-.05+.1*sin(t*3+1),0,.18,-.2],c:.35,...(o.zb?{z:[-.05,-.05,.22,-.35,.5,0]}:{})}}};
+// Chůze, podle které se druh pozná i z výšky: přičítá se k postoji podle kroku f, w = jak moc jde. [pánev, naklonění, trup, hlava]
+const CHU={
+ // brodí se ve vysokých botách: houpe se v bocích, trup drží vzadu
+ rybar:(s,c)=>[[.05*s,.02*c*c,0],[-.05,0,.1*s],[-.06,.1*s,-.12*s],[.05,0,.05*s]],
+ // vlní se jako ve vodě, hlava zůstává nad hladinou
+ plavec:(s,c,t)=>[[.06*s,-.05,0],[.1,0,.14*s],[.12,.22*c,.16*s],[-.28,-.2*c,-.18*s+.05*sin(t*2)]],
+ // kulhá na levou nohu a opře se do ní celou vahou
+ havir:(s,c)=>[[-.05*max(0,c),-.09*max(0,c)**2,0],[.05,0,-.1*max(0,c)],[.1*max(0,c),.06*s,.12*max(0,c)],[-.08*max(0,c),0,-.1*max(0,c)]],
+ // kolébá se ze strany na stranu, břicho jde první
+ topic:(s,c)=>[[.08*s,.02*abs(c),.03],[-.07,.05*c,.13*s],[-.05,.1*c,-.07*s],[.08,-.1*c,-.05*s]],
+ // trhaně: kloub se vždycky zasekne a pak doskočí
+ odlitek:(s,c)=>{const r=Math.sign(s)*abs(s)**.25,q=Math.sign(c)*abs(c)**.25;return[[.03*r,-.03,0],[.04,.07*q,.05*r],[.05,-.14*q,-.06*r],[.0,.2*q,.16*r]]},
+ // kolo na zádech ho stahuje dozadu a do stran
+ mnich:(s,c)=>[[.03*s,0,0],[.03,0,.07*s],[.1+.05*abs(c),.06*c,.1*s],[.16,0,-.16*s]],
+ // zvon se houpe o půl doby později než nohy
+ zvonik:(s,c)=>[[.07*s,0,.02*c],[.09*c,0,.16*s],[.04*c,0,-.05*s],[-.08*c,0,0]],
+ // plíží se nízko, hlava hledá
+ vazac:(s,c,t)=>[[0,-.13+.03*abs(s),0],[.12,.08*c,0],[.16,-.12*c,.05*s],[-.22,.4*sin(t*1.3),.1*sin(t*.9)]],
+ // ptačí krok: hlava zůstane na místě a pak poskočí dopředu
+ doktor:(s,c)=>[[0,.03*abs(c),0],[.04,0,.03*s],[.05*c*c,.05*c,0],[.2*s*c,0,.06*s]],
+ // rozvrzaná kostra: všechno se trochu opozdí
+ kostra:(s,c)=>[[.03*s,0,0],[.02,.06*c,.06*s],[.04,-.14*c,-.12*s],[-.05,.1*c,.2*s]],
+ strel:(s,c)=>[[0,-.06,0],[.06,.08*c,0],[.05,-.06*c,.03*s],[-.08,0,0]],
+ novic:(s,c)=>[[.02*s,.02*abs(s),0],[.06,0,.05*s],[.1,0,-.08*s],[-.05,0,.1*s]],
+ svicnik:(s,c)=>[[0,0,0],[0,0,.03*s],[.04*abs(s),0,0],[.1*abs(c),0,0]],
+ rakvar:(s,c)=>[[.03*s,-.06*max(0,-c),0],[.1*max(0,-c),0,.04*s],[.1*max(0,-c),0,0],[-.12*max(0,-c),0,0]],
+ zenich:(s,c,t,f)=>[[.06*sin(f*2/3),.03*abs(c),0],[-.04,.1*sin(f*2/3),0],[-.06,.14*sin(f*2/3),.04*s],[.02,-.12*sin(f*2/3),.06]],
+ nevesta:(s,c,t)=>[[.05*sin(t*1.7),0,0],[0,0,.05*sin(t*1.7)],[0,.08*sin(t*1.1),-.06*sin(t*1.7)],[.08,0,.12*sin(t*1.3)]],
+ // olověné boty: dlouhé zvednutí, těžký dopad
+ potap:(s,c)=>[[.07*s,.05*(1-abs(c)**.4),0],[.05*abs(c),0,.1*s],[.05,0,-.05*s],[.1*abs(c),0,0]],
+ opat:(s,c)=>[[0,.01*abs(c),0],[0,0,.03*s],[.03,.05*c,0],[-.02,-.04*c,.03*s]]};
+const jdi=(k0,A,o)=>{const g=CHU[k0],w=min(1,A.w||0);if(!g||w<.03)return o;const f=A.f*2*PI,q=g(sin(f),cos(f),A.t,f),p={...o.po};['pan','n','t','h'].forEach((k,i)=>{const a=p[k]||[0];p[k]=[0,1,2].map(j=>(a[j]||0)+q[i][j]*w)});return{...o,po:p}};
 // Poražený boss klečí a čeká na lopatu: koleno na zemi, zbraň zapíchnutá, těžký dech. Ke konci lhůty ho nit začne zvedat.
 const klekPoza=(k0,e,A,o,s)=>{const t=A.t,R0=MIRY[k0],p=1-e.klek/e.klekM,ch=.035*sin(t*3.1),zv=hl(.72,1,p),tr=zv*.05*sin(t*46),pd=(R0.s1+R0.s2)*.46*(1-.45*zv),bez=!P[k0].ste;return{...o,oto:0,bezNoh:bez?1:o.bezNoh,krok:0,y:-(e.y||0)/s-(bez?.42*(1-.5*zv):0),tv:80,tl:13,zb:0,po:{pan:[tr,bez?0:-pd,.02],n:[.12-.3*zv],t:[.5+ch-.75*zv,.1+tr,.05],h:[.5-1.0*zv+ch,.08*sin(t*1.3),.06],p:[-.62-.5*zv,0,-.2-.5*zv,-.42+ch,-.2],l:[-.3-.7*zv,0,.28+.5*zv,-.75],np:[-.02,.0,-.42],nl:[.03,0,.3],c:.35+.1*sin(t*3.1),lat:[.1,0]}}};
 // klopýtnutí po silné ráně: krok ve směru odhozu, trup se opozdí a paže vyletí
@@ -79,7 +111,7 @@ export function kresliNepr(e,dt,bl,sb,G,obr){const A=an(e),k0=RK(e.k),s=e.s*ZV;d
    if(r){p.p=[.15,.07,-.49,-.46,-.27,-1.03,-.19];p.l=[-.52,.11,.44,-.69];p.h=[-.08,.09,-.24]}
    if(m){p.p=[-1.6-.28*sin(t*6+u),0,-.52,-.43];p.l=[-.84,.18,.4,-.23]}
   }
-  if(e.klek>0)o=klekPoza(k0,e,A,o,s);else if(q.om)o=omracen(A,o);if(A.zak>0){A.zak-=dt;if(!q.nap&&!q.ut&&sn>=1)o=zakopnuti(A,o)}let y=(o.y||0)*s+(e.y||0);if(sn<1&&k0!='vdova'){const l=e.vst?vstPoza(sn,A.t+seed(e)):lezPoza(sn,A.t+seed(e));o={...o,po:{...o.po,...l.po},krok:.2,tv:220,tl:18,zb:0};if(o.zb===0)delete o.zb;y=l.y*s*(k0=='drobek'?.62:1)-(e.jam?.38:0)}else if(sn<1)y=-1.4*(1-E(sn));
+  if(e.klek>0)o=klekPoza(k0,e,A,o,s);else if(q.om)o=omracen(A,o);else if(!q.nap&&!q.ut&&!q.odd&&sn>=1)o=jdi(k0,A,o);if(A.zak>0){A.zak-=dt;if(!q.nap&&!q.ut&&sn>=1)o=zakopnuti(A,o)}let y=(o.y||0)*s+(e.y||0);if(sn<1&&k0!='vdova'){const l=e.vst?vstPoza(sn,A.t+seed(e)):lezPoza(sn,A.t+seed(e));o={...o,po:{...o.po,...l.po},krok:.2,tv:220,tl:18,zb:0};if(o.zb===0)delete o.zb;y=l.y*s*(k0=='drobek'?.62:1)-(e.jam?.38:0)}else if(sn<1)y=-1.4*(1-E(sn));
   const j=postava(S,MIRY[k0],A,{...o,x:e.x,y,z:e.z,a:e.a+(o.oto||0),s},dt,pu);if(k0=='mernik')trojnozka(e,A,j.k,j.pan,dt,pu,s);if(k0=='rakvar'){const c=o.st||[.06,0,.4,0],z=A.sti||(A.sti=[...c]);for(let i=0;i<4;i++)z[i]+=(c[i]-z[i])*(1-exp(-dt*(q.ut?30:10)));pu('stit',kost(j.tr,z[0],z[1],z[2],z[3]-A.x[6]*.7,.08,0))}return j}
  if(e.k=='jezdec'){const y=sn<1?-2.3*(1-E(sn)):0;chuze(A,e.x,e.z,e.a,s,dt,MIRY.kun);const k=kost(null,e.x,y,e.z,0,e.a,0,s),j=kresKun(e,q,A,k,dt,put(P.kun));const B=A.jz||(A.jz=an({}));B.t+=dt;const w=A.w*sin(A.f*6.28+1)*.05,r=kost(k,0,.47+w+A.x[1],-.06+A.x[2],A.x[3]*.7,0,0),o=POZY.jezd(e,q,B);B.vyst=A.vyst;const pj=put(P.jezd),jz=postava(P.jezd,MIRY.jezd,B,{...o,k:r,s:1},dt,pj);if(!(e.bezL>G?.t)){const m=kost(k,0,0,0,.15*sin(A.t*3),0,.1*sin(A.t*2.3)),H=jz.hL.elements;for(let i=12;i<15;i++)m.elements[i]=H[i];pj('lamp',m)}return j}
  if(e.k=='varhanik'){const y=sn<1?-3*(1-E(sn)):0;A.t+=dt;const k=kost(null,e.x,y,e.z,0,0,sin(A.t*34)*.008*q.nap,s);P.varhan.telo.m4(k,...bl);sb&&sb.push([P.varhan.telo,k,'telo']);const B=A.jz||(A.jz=an({}));B.t+=dt;postava(P.hrac,MIRY.hrac,B,{...POZY.hrac(e,q,B),k:kost(k,0,.0,1.0,0,PI,0),s:1},dt,put(P.hrac));return}
