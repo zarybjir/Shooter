@@ -6,8 +6,8 @@ let sm=31;const R=()=>(sm=(sm*16807)%2147483647)/2147483647,j=v=>(R()-.5)*v;
 const hl=(a,b,x)=>{x=min(1,max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 const svicka=(k,x,y,z,h=.1,r=.022)=>{k.mat('kost');k.c(VO,r,r*1.15,h,[x,y+h/2,z],0,0,.03,8);for(let i=0;i<2;i++){const a=i*2.6+x*30;k.h('#d8c89c',[[x+cos(a)*r,y+h*.8,z+sin(a)*r],[x+cos(a)*r*1.5,y-.004,z+sin(a)*r*1.5]],r*.32,r*.5,0,.02,2,3)}k.c('#17110d',.003,.003,.02,[x,y+h+.008,z],0,0,0,4)};
 // ---------- síň ----------
-// poloměr podstavců a zdi, počet polí; pole a podstavec mají stejný úhel
-export const RP=3.95,RZ=4.72,POLI=12,UH=i=>(-82+i*164/(POLI-1))*PI/180,KRAJ=90*PI/180;
+// poloměr podstavců (liché stojí vzadu a výš) a zdi, počet polí; pole a podstavec mají stejný úhel
+export const RP=i=>i%2?4.12:3.5,RZ=4.72,POLI=12,UH=i=>(-82+i*164/(POLI-1))*PI/180,KRAJ=90*PI/180;
 const bodK=(r,u,y)=>[sin(u)*r,y,-cos(u)*r];
 export const SIN={
 // zeď s lomenými okny mezi sloupky, římsa a žebra klenby; vpravo je klenba spadlá
@@ -59,7 +59,8 @@ bvdo(k){k.mat('kov');k.c(OT,.15,.17,.035,[0,.02,0],0,.8,0,16);k.c(OT,.018,.018,.
  k.mat('kost');for(let i=0;i<5;i++)k.b('#a8a0a8',[sin(i*1.25)*.105,.845+.01*(i%2),cos(i*1.25)*.11],[.032,.028,.032],0,0,0,3)},
 // kápě na špalku, kolem ní spálená oprátka
 kat(k){k.mat('drevo');k.c('#5d4633',.27,.3,.26,[0,.13,0],0,0,0,16);k.c('#8a6c4c',.245,.245,.012,[0,.263,0],0,0,0,16);for(let i=1;i<4;i++)k.t('#5d4633',.06*i,.004,[0,.27,0],[PI/2,0,0],T2,0,0,16);k.h('#1c1410',[[.16,.27,.15],[.05,.272,.05],[-.02,.272,-.02]],.01,.004,0,0,4,4);
- const ka=(a,v,o=0)=>{const c=cos(a),r=(.185-.055*v)*(1-hl(.62,1,v)*.86)+.018*sin(a*6+v*6)*(1-v)+.03*(1-hl(0,.2,v))+o;return[sin(a)*r+.06*hl(.6,1,v)**2,.27+.56*v-.05*hl(.75,1,v),c*r*.95-.13*hl(.55,1,v)**2]};lat(k,'#33231f',(a,v)=>ka(a,1-v),40,20);for(const s of SV){const p=ka(s*.42,.46);k.b(CE,[p[0],p[1],p[2]-.004],[.038,.024,.016],[0,s*.4,s*.12],0,0,3)}k.h('#8a7a5c',[ka(-.5,.28,.006),ka(-.2,.25,.008),ka(.15,.27,.008),ka(.5,.24,.006)],.006,.006,0,0,8,3);for(let i=0;i<5;i++)k.h('#8a7a5c',[ka(-.42+i*.21,.3,.008),ka(-.4+i*.21,.21,.008)],.005,.005,0,0,2,3);
+ // prázdná kápě: sesedlá do záhybů, špička přepadlá na stranu, dvě vypálené díry, každá jinak vysoko; ústa nemá
+ const ka=(a,v,o=0)=>{const c=cos(a),n=sin(a),r=(.235-.06*v)*(1-hl(.55,1,v)*.9)+.022*sin(a*5+v*9)*(1-.5*v)+.035*(1-hl(0,.16,v))+o,z=.016*sin(v*34+a*2)*(1-v);return[n*(r+z)+.24*hl(.52,1,v)**1.5,.27+.56*v-.27*hl(.6,1,v)**1.3+.02*sin(a*3+1)*(1-v),c*(r+z)*.92-.05*hl(.5,1,v)]};lat(k,'#33231f',(a,v)=>ka(a,1-v),44,24);for(const[a,v,b]of[[-.42,.43,.1],[.46,.36,-.22]]){const p=ka(a,v,-.004);k.b(CE,p,[.05,.036,.02],[-.2,a,b],0,0,4);for(let i=0;i<7;i++){const q=i*.9;k.b('#1a100d',[p[0]+cos(q)*.056*cos(a),p[1]+sin(q)*.042,p[2]-cos(q)*.056*sin(a)+.002],[.012,.01,.006],[0,a,0],0,0,1)}}k.h('#8a7a5c',[ka(-1.2,.1,.01),ka(-.5,.06,.012),ka(.2,.09,.012),ka(1.1,.06,.01)],.009,.008,0,0,12,4);
  k.mat('latka');for(let i=0;i<3;i++)k.t(i==1?'#3a2c20':'#6f5a3c',.325-.012*i,.033,[0,.045+i*.058,0],[PI/2+j(.05),0,0],T2,0,0,26);k.h('#6f5a3c',[[.2,.16,.27],[.3,.08,.33],[.34,.03,.2]],.03,.03,0,0,8,6);
  for(let i=0;i<5;i++)k.t(i%2?'#5a4630':'#7a6442',.042,.018,[-.2-.03*i,.1+.012*i,.32-.012*i],[0,PI/2+.3,0],T2,0,0,10);k.t('#6f5a3c',.095,.022,[-.41,.13,.25],[.5,.5,0],T2,0,0,18)},
 // potápěčská přilba a kotva

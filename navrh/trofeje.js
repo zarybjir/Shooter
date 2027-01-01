@@ -1,11 +1,11 @@
 // Síň trofejí: co se pamatuje o pohřbených bossech (ul.tro), rozmístění podstavců na dvoře, ukázka nové trofeje a texty u podstavců. Modely jsou v trofejeModely.js, věty v hlasy.js.
-import{ul,uloz}from'./ulozeni.js';import{ZB,EVO}from'./zbrane.js';import{OSOBY}from'./farnost.js';import{TROFEJE,PRAZDNE,BEZ_JMENA}from'./hlasy.js';import{RP,UH}from'./trofejeModely.js';import{sin,cos,atan2}from'./pomoc.js';
+import{ul,uloz}from'./ulozeni.js';import{ZB,EVO}from'./zbrane.js';import{OSOBY}from'./farnost.js';import{TROFEJE,PRAZDNE,BEZ_JMENA}from'./hlasy.js';import{RP,UH}from'./trofejeModely.js';import{MIRY_SV}from'./modelyMiry.js';import{sin,cos,atan2}from'./pomoc.js';
 // pořadí zleva doprava; poslední místo nemá štítek a patří tajným bossům
 export const PORT=['brez','bvdo','kat','potap','prvni','novo','mernik','loutk','marg','sbor','opat'],TAJNI=['provaz','hrobar'];
 const klic=k=>k=='zenich'||k=='nevesta'?'novo':k;
 // střed síně na dvoře a místa podstavců: [x, z, natočení, klíč]; stojí v oblouku a koukají doprostřed před síň
 export const SIN_S=[3.4,-12.6];
-export const MISTA_T=[...PORT,'x'].map((k,i)=>{const u=UH(i),x=sin(u)*RP,z=-cos(u)*RP;return{k,x:SIN_S[0]+x,z:SIN_S[1]+z,a:atan2(-x,3.4-z),u}});
+export const MISTA_T=[...PORT,'x'].map((k,i)=>{const u=UH(i),r=RP(i),x=sin(u)*r,z=-cos(u)*r;return{k,x:SIN_S[0]+x,z:SIN_S[1]+z,a:atan2(-x,3.4-z),vy:i%2?1.52:1}});
 // co na místě leží: seznam klíčů, u tajného místa nula až dva
 export const lezi=k=>(k=='x'?TAJNI:[k]).filter(q=>ul.tro?.[q]?.n>0);
 // zápis po pohřbení bosse: počet, nejlepší čas souboje a zbraň, kterou padl naposled
@@ -14,11 +14,14 @@ export function zapisTr(G,e){if(G.zkus||G.dvur)return;const k=klic(e.k);if(!TROF
 export const nove=()=>[...PORT,...TAJNI].filter(k=>ul.tro?.[k]?.n>0&&!ul.tro[k].uk);
 export const ukazane=k=>{if(ul.tro?.[k]){ul.tro[k].uk=1;uloz()}};
 export const mistoT=k=>MISTA_T.find(m=>m.k==(TAJNI.includes(k)?'x':k));
+const vyskaT=k=>MIRY_SV['trofej_'+k]?.v||1;
 // záběr na podstavec: kamera stojí uvnitř síně kousek před ním
+// výška desky podstavce
+export const deska=m=>.14+.72*m.vy;
 const pred=(m,d,y)=>[m.x+sin(m.a)*d,y,m.z+cos(m.a)*d];
-export const zaberT=m=>{const p=pred(m,2.55,1.72);return{x:m.x,z:m.z,kam:[p[0]-m.x+.5*cos(m.a),1.72,p[2]-m.z-.5*sin(m.a)],cil:[0,1.13,0],f:36}};
+export const zaberT=m=>{const v=deska(m),h=vyskaT(lezi(m.k)[0]||'brez'),za=m.vy>1,b=za?.08:.55/* vzadu se dívá rovně mezi předními podstavci */,p=pred(m,2.3+h*.95,0);return{x:m.x,z:m.z,kam:[p[0]-m.x+b*cos(m.a),v+.5+h*.45+(za?.25:0),p[2]-m.z-b*sin(m.a)],cil:[0,v+.16+h*.42,0],f:36}};
 // krátká scéna s novými trofejemi: každá má jeden záběr, první je delší (příchod k síni)
-export const scenaT=l=>l.map((k,i)=>{const m=mistoT(k),a=pred(m,i?3.3:5.2,i?1.9:2.5),b=pred(m,2.5,1.62);return{d:i?3.2:4.4,kam:a,kam2:b,cil:[m.x,1.1,m.z],cil2:[m.x,1.06,m.z],t:`<b>${TROFEJE[k].n}</b> ${TROFEJE[k].uk}`,h:0,trof:k}});
+export const scenaT=l=>l.map((k,i)=>{const m=mistoT(k),v=deska(m),h=vyskaT(k),a=pred(m,i?3.9:5.4,v+(i?1.1:1.6)),b=pred(m,2.5+h*.9,v+.45+h*.35);return{d:i?3.2:4.4,kam:a,kam2:b,cil:[m.x,v+.25,m.z],cil2:[m.x,v+h*.36,m.z],t:`<b>${TROFEJE[k].n}</b> ${TROFEJE[k].uk}`,h:0,trof:k}});
 const cas=t=>`${t/60|0}:${String(t%60).padStart(2,'0')}`,krat=n=>n==1?'once':n==2?'twice':n+' times';
 // obsah okna u podstavce: nadpis, údaje a věta; kdo mluví, se střídá
 let st=0;
