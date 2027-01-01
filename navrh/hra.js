@@ -152,7 +152,10 @@ function hrac(dt,I){C.bra.krok(dt,I.vym);const h=G.h,w=zb(),ml=hypot(I.mx,I.mz),
   // o předmět se nezastaví: při čelním nárazu ho sám obejde po kratší straně
   if(p&&p.r&&h.sk<=0){const x=h.x-p.x,z=h.z-p.z,l=hypot(x,z)||1,v=hypot(h.vx,h.vz)||1,c=-(x*h.vx+z*h.vz)/l/v;if(c>.7&&v>1){const s=(x*h.vz-z*h.vx)>0?1:-1;h.x+=z/l*-s*c*5*dt;h.z+=x/l*s*c*5*dt;S.srazka(h,.38)}}
   // okraj propasti drží při chůzi jako zábradlí, přes ni jde jen úskokem
-  if(h.sk<=0&&!(h.zen>0)&&!(h.nez>0))S.srazka(h,.12,1,1)}J.kraj(h,dt);if(G.boss?.lod&&!G.boss.dead)hranice(h,.38);
+  if(h.sk<=0&&!(h.zen>0)&&!(h.nez>0))S.srazka(h,.12,1,1)}J.kraj(h,dt);
+  // pojistka: kdo se ocitne uvnitř zdi nebo mimo patro (odhození, výpad, přenesení), vrátí se po čtvrt vteřině na poslední dobré místo
+  if(!G.dvur){const kde=G.patro+(G.vedl?.id||'');if(S.pev(h.x,h.z)){if((h.veZdi=(h.veZdi||0)+dt)>.25&&h.dobP===kde){h.x=h.dobX;h.z=h.dobZ;h.vx=h.vz=0;h.veZdi=0}}else{h.veZdi=0;h.dobP=kde;h.dobX=h.x;h.dobZ=h.z}}
+if(G.boss?.lod&&!G.boss.dead)hranice(h,.38);
  // propast: spadne ten, kdo nad ní skončí bez úskoku
  if(S.dl(h.x/TS|0,h.z/TS|0)==8){if(h.sk<=0&&!(h.zen>0)&&(h.nadP=(h.nadP||0)+dt)>.07){h.nadP=0;kour(h.x,.2,h.z,8,.7,'#4a3c2e',4);const pod=S.dl(h.bx/TS|0,h.bz2/TS|0)==8;if(pod)pevna(h);h.x=h.bx;h.z=h.bz2;h.vx=h.vz=0;h.nez=0;ruch('pad');if(G.boj)rana(h.x,h.z,pod?2:4);h.inv=max(h.inv,1)}}else{h.nadP=0;if(h.sk<=0){h.bx=h.x;h.bz2=h.z}}
  if(h.bs>0&&G.bezLop){h.bs=0;if(!(G.bzT>G.t)){G.bzT=G.t+2.5;ruch('prazdno');ui.vzal('No shovel')}}if(h.bs>0&&h.scd<=0&&h.sk<=.05&&C.vy.smi('lopata')){h.bs=0;sekni()}
