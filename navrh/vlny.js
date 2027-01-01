@@ -55,7 +55,7 @@ function hotovo(b){const G=C.G,h=G.h;if(G.rez=='kobka'&&C.kob.kruh(b))return;b.p
  else{const k=los([['reznik','pavouk','zvonik'],['rakvar','doktor','duch'],['jezdec','vdova','reznik']][G.patro%3]),e=C.nepr(k,b.x,b.z+1.6,.9,{elit:1,straz:1});e.hp=e.max*=1.35;ruch('boss');C.ui.vzal('Tomb guardian')}C.ui.hud(G)}
 // ---------- dočasná posílení a žeň ----------
 function moc(k){const G=C.G,h=G.h,z=[...G.foes].filter(e=>!e.dead&&!(e.sn>0)),bl=e=>D(e,h)<17;ruch(k=='srdce'?'leci':'special');C.fx({k:'kruh',x:h.x,z:h.z,r0:.5,r1:k=='bomba'||k=='led'?15:4,t:.45,m:.45,c:MOC[k][1]});
- if(k=='srdce')C.lec(max(3,round(h.mhp*.16)));else if(k=='zbesil')h.zbes=7;else if(k=='stit')h.stit=(h.stit||0)+2;else if(k=='magnet'){for(const m of G.minc)m.sber=1}else if(k=='bomba'){C.otres(1);C.tlak(h.x,1,h.z,1.4);for(const e of z)if(bl(e))C.zran(e,9*mira('hp',G.vi),atan2(e.x-h.x,e.z-h.z),14,{past:1})}else for(const e of z)if(bl(e)){if(e.boss)e.mr=.9,e.mrt=3;else{e.zm=3.2;e.st='jde';e.t=.6}}
+ if(k=='srdce')C.lec(max(3,round(h.mhp*.16)));else if(k=='zbesil')h.zbes=7;else if(k=='stit')h.stit=max(h.stit||0,min(3,(h.stit||0)+2));else if(k=='magnet'){for(const m of G.minc)m.sber=1}else if(k=='bomba'){C.otres(1);C.tlak(h.x,1,h.z,1.4);for(const e of z)if(bl(e))C.zran(e,9*mira('hp',G.vi),atan2(e.x-h.x,e.z-h.z),14,{past:1})}else for(const e of z)if(bl(e)){if(e.boss)e.mr=.9,e.mrt=3;else{e.zm=3.2;e.st='jde';e.t=.6}}
  if(k!='srdce')C.ui.vzal(MOC[k][0])}
 const zeny=()=>{const n=C.G.komb;let i=0;while(i<ZEN.length&&n>=ZEN[i])i++;return i};
 function zenPlus(n=1){const G=C.G,a=G.zen||0;G.komb+=n;G.kombT=3;G.max=max(G.max,G.komb);const b=G.zen=zeny();if(b>a){ruch('nabitoS');C.fx({k:'kruh',x:G.h.x,z:G.h.z,r0:.5,r1:5+b,t:.4,m:.4,c:'#ffc928'});C.ui.zen(G,1)}else C.ui.zen(G)}
