@@ -1,14 +1,14 @@
 // Modely světa: složka, cílová velikost ve hře a půdorys. Jen data, běží i v node. Jména jsou podle dokumentace/MODELY_SEZNAM.md.
 // sl složka v navrh/modely, v výška (w = místo výšky se měří šířka, d = délka), r poloměr překážky, px a pz polovina půdorysu (kolize, stín a kdy model zprůhlední),
-// dl delší strana ('x' nebo 'z'), podle ní se soubor sám otočí; casti jména částí, které se otáčejí zvlášť; zare = jak moc svítí syté barvy (sklo, uhlíky); n = kolik kusů naráz
+// dl delší strana ('x' nebo 'z'), podle ní se soubor sám otočí; nat natočení souboru, který nekouká k +Z, a rov = podstavec srovnat s dlažbou; casti jména částí, které se otáčejí zvlášť; zare = jak moc svítí syté barvy (sklo, uhlíky); n = kolik kusů naráz
 // kod = tvar jen z kódu (planModely.js), soubor se nehledá; je tu proto, aby se vysoká věc uměla shora zprůhlednit
 const kod=(v_,px,n=12)=>({sl:'svet',v:0,v_,r:px,px,pz:px,n,kod:1}),s=(v,o={})=>({sl:'svet',v,r:1,px:1,pz:1,n:16,...o}),t=(v,o={})=>({sl:'trofeje',v,r:.6,px:.6,pz:.6,n:4,...o}),z=o=>({sl:'zbrane',r:0,px:.5,pz:.5,n:4,al:.35,...o});
 export const MIRY_SV={
 // 1. monumentální architektura
-andel_placici:s(10.4,{r:2,px:2.5,pz:2,n:20}),
-andel_otoceny:s(10.4,{r:2,px:3.2,pz:2.1,n:12}),
-obr_ukrizovany:s(12.4,{r:1.8,px:5,pz:1.6,dl:'x',n:2}),
-oltar_goticky:s(5.4,{r:2.2,px:2.4,pz:1.2,dl:'x',n:4}),
+andel_placici:s(10.4,{jas:1.5,nat:-.785,rov:1,r:1.9,px:2,pz:2,n:20}),
+andel_otoceny:s(10.4,{jas:1.5,nat:.5,rov:1,r:1.9,px:2.5,pz:2.5,n:12}),
+obr_ukrizovany:s(12.4,{r:2.3,px:5.6,pz:1.6,dl:'x',n:2}),
+oltar_goticky:s(5.4,{jas:.75,r:2.2,px:2.4,pz:1.2,dl:'x',n:4}),
 kostnice_stena:s(4.3,{r:1,px:2,pz:.5,dl:'x',n:70}),
 kostnice_oblouk:s(5.6,{r:0,px:2.9,pz:.6,dl:'x',n:10}),
 varhany:s(8.6,{r:3,px:5,pz:1.5,dl:'x',n:2}),

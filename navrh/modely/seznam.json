@@ -6,6 +6,14 @@
  "lovec.glb",
  "mnich.glb",
  "pes.glb",
+ "ruka_pazba.glb",
+ "ruka_pest.glb",
+ "ruka_pistole.glb",
+ "ruka_predpazbi.glb",
  "sermir.glb",
- "zvonik.glb"
+ "zvonik.glb",
+ "svet/andel_otoceny.glb",
+ "svet/andel_placici.glb",
+ "svet/obr_ukrizovany.glb",
+ "svet/oltar_goticky.glb"
 ]}
