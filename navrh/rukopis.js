@@ -32,7 +32,20 @@ sekr(){},bic(){},
 zalm(u,a,c,k){p(D.zar,u.x,u.y,u.z,0,0,0,.1,.5*k,.9*k,c,.6)},
 ladi(u,a,c,k){for(let i=0;i<2;i++)E().kresba(Z.vlna,u.x+sin(a)*i*.6,u.z+cos(a)*i*.6,.9+i*.5,.2,c,.7,i*.03);p(D.zar,u.x,u.y,u.z,0,0,0,.08,.5*k,.9*k,c,.7)},
 kosa(){},svice(){},hromn(u,a,c,k){p(D.zar,u.x,u.y,u.z,0,0,0,.08,.7*k,1.2*k,c,.9);rozstrik(D.jiskra,u.x,u.y,u.z,a,2.4,6,12,c,.03,.01,4,.2)}};
-function usti(w,u,a){if(C.sim)return;USTI[w.id](u,a,w.s.bar,F1()?.3:1,w.s.bar2)}
+function usti(w,u,a){if(C.sim)return;USTI[w.id](u,a,w.s.bar,F1()?.3:1,w.s.bar2);
+ const id=w.id,brok=id=='brok',samo=id=='samo',puska=id=='puska';
+ if(!(brok||samo||puska||id=='revo'))return;
+ const fp=F1(),dx=sin(a),dz=cos(a),k=fp?.34:1,klid=C.klidE?.58:1;
+ // Krátké jádro záblesku a pomalejší proužek kouře po dohoření.
+ if(!samo||!C.klidE){
+  const r=k*(brok?.25:puska?.19:samo?.10:.14);
+  p(D.zar,u.x,u.y,u.z,dx*2,0,dz*2,.046,r,r*.44,'#fff2cd',.62*klid);
+  if(!samo||R()<.32)p(D.kour,u.x,u.y,u.z,dx*.32,.42,dz*.32,.61,.09*k,.43*k,'#aaa9a4',(fp?.14:.24)*klid,-.2,1.3,.07,.07,0,.7)
+ }
+ // Revolver si ponechá nábojnice v bubínku.
+ if(id=='revo'||!u.zaver)return;
+ const b=u.zaver,v=1.65+R()*.85,l=(fp?.029:.061)*(brok?1.18:samo?.8:1);
+ p(D.nabojnice,b.x,b.y,b.z,-dz*v-dx*.48,1.2+R()*.75,dx*v-dz*.48,1.32,l,l,brok?'#943728':'#e6b458',.96,12,2.4,0,samo?0:brok?.13:.095,0,17+R()*14)}
 // ---------- stopa jednoduchých střel ----------
 // dl délka, r šířka, k krytí; ostatní zbraně mají vlastní tvar střely
 const STOPA={brok:[1.5,.17],revo:[6.5,.2],samo:[1.5,.13],dvoj:[2.6,.16]};

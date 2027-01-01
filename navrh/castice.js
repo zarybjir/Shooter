@@ -1,7 +1,7 @@
 // Částice počítané na grafické kartě. Procesor je jen vypustí (poloha, rychlost, život), dráhu, odraz od země, vychladnutí i tvar počítá shader.
 // Všechny druhy jdou jedním kreslicím příkazem: barva je předem vynásobená krytím, svítící částice mají krytí nula.
 import{T,U,LIT}from'./jadro.js';import{vyska}from'./podzemi.js';
-export const D={kour:0,ohen:1,jiskra:2,uhlik:3,ulomek:4,kapka:5,zar:6,duch:7,led:8,zasah:9};
+export const D={kour:0,ohen:1,jiskra:2,uhlik:3,ulomek:4,kapka:5,zar:6,duch:7,led:8,zasah:9,nabojnice:10};
 // ---------- kniha oblaků: 32 snímků ohnivé koule a 32 snímků kouře, spočtené jednou při startu průchodem objemem ----------
 // R teplo, G světlo shora, B světlo ze strany, A krytí
 const KN=`precision highp float;varying vec2 u;
@@ -20,14 +20,14 @@ export function kniha(r){const N=1024,rt=new T.WebGLRenderTarget(N,N,{depthBuffe
  // po řádcích, aby jeden dlouhý příkaz nezdržel slabší kartu
  rt.scissorTest=true;for(let i=0;i<8;i++){rt.scissor.set(0,i*N/8,N,N/8);r.setRenderTarget(rt);r.render(s,c)}rt.scissorTest=false;r.setRenderTarget(p);g.dispose();m.material.dispose();return rt.texture}
 const VS=`attribute vec4 a0,a1,a2,a3,a4,a5;uniform float uT;uniform vec4 uHr;varying vec2 vQ,vH;varying vec4 vC,vI;varying vec3 vW,vK;
-void main(){float t=uT-a0.w,L=a1.w,p=t/L;if(t<0.||p>=1.){gl_Position=vec4(2.,2.,2.,1.);return;}float ty=floor(a3.z+.0001),rn=fract(a3.z),g=a4.x,k=a4.y,ze=a5.x;bool sk=ty==2.||ty==4.||ty==5.||ty==8.;
+void main(){float t=uT-a0.w,L=a1.w,p=t/L;if(t<0.||p>=1.){gl_Position=vec4(2.,2.,2.,1.);return;}float ty=floor(a3.z+.0001),rn=fract(a3.z),g=a4.x,k=a4.y,ze=a5.x;bool sk=ty==2.||ty==4.||ty==5.||ty==8.||ty==10.;
  float e=k>.01?exp(-k*t):1.;vec3 v=a1.xyz*e,x=a0.xyz+a1.xyz*(k>.01?(1.-e)/k:t);
  if(sk){float h=max(.02,a0.y-ze),vy=a1.y,tH=g>.1?(vy+sqrt(max(0.,vy*vy+2.*g*h)))/g:99.;x.y=a0.y+vy*t-.5*g*t*t;v.y=vy-g*t;if(t>tH){float q=t-tH,w=(ty==5.?0.:.36)*(g*tH-vy),y=w*q-.5*g*q*q;x.y=ze+max(.025,y);v.y=y>0.?w-g*q:0.;if(ty==5.)v*=.02;}}
  else{x.y-=.5*g*t*t;v.y-=g*t;x.y=max(x.y,ze+.02);}
  float tu=a4.z*(1.-exp(-t*2.5));x+=tu*vec3(sin(t*3.1+rn*40.)+.5*sin(t*7.3+rn*91.),.5*sin(t*2.3+rn*70.),cos(t*2.7+rn*55.)+.5*cos(t*6.1+rn*33.));
  float s=mix(a3.x,a3.y,1.-(1.-p)*(1.-p));vec2 q=position.xy,o;vec3 vc=(viewMatrix*vec4(x,1.)).xyz;
  if(ty==2.||ty==5.||ty==7.){vec2 d=(viewMatrix*vec4(v,0.)).xy;float l=length(d);d=l>.001?d/l:vec2(0.,1.);if(ty==7.){l*=smoothstep(0.,.25,p);d=normalize(d+vec2(d.y,-d.x)*.35*sin(t*5.+rn*30.));}o=d*q.y*(s+l*a5.y)+vec2(-d.y,d.x)*q.x*s;}
- else{float a=rn*6.2832+a5.z*t,c=cos(a),n=sin(a);o=mat2(c,n,-n,c)*(ty==8.||ty==4.?q*vec2(.5,1.):q)*s;}
+ else{float a=rn*6.2832+a5.z*(ty==10.?min(t,.72):t),c=cos(a),n=sin(a);o=mat2(c,n,-n,c)*(ty==10.?q*vec2(.39,1.):ty==8.||ty==4.?q*vec2(.5,1.):q)*s;}
  vW=x+vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0])*o.x+vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1])*o.y;vK=vec3(ze,s,rn);vc.xy+=o;vH=vc.xy-(viewMatrix*vec4(uHr.xyz,1.)).xy;vQ=q;vC=vec4(a2.rgb*a2.rgb*(a2.rgb*.31+.69),a4.w);vI=vec4(ty,p,a2.w,length(vc));gl_Position=projectionMatrix*vec4(vc,1.);}`;
 const FS=LIT+`uniform float uZt;uniform sampler2D uKn;uniform vec4 uHr;varying vec2 vQ,vH;varying vec4 vC,vI;varying vec3 vW,vK;
 vec4 snim(float z,float p){float f=clamp(p,0.,1.)*30.99,i=floor(f);vec2 q=vQ*.485+.5;q.y=1.-q.y;vec2 a=vec2(mod(i,8.),floor(i/8.)+z),b=vec2(mod(i+1.,8.),floor((i+1.)/8.)+z);vec2 A=(a+q)/8.,B=(b+q)/8.;return mix(texture2D(uKn,vec2(A.x,1.-A.y)),texture2D(uKn,vec2(B.x,1.-B.y)),f-i);}
@@ -44,6 +44,16 @@ void main(){float ty=vI.x,p=vI.y,s=vK.y,rn=vK.z,a=vC.a;vec3 c=vC.rgb,o=vec3(0.);
  else if(ty<6.5){float g=exp(-r*r*7.),x=abs(vQ.x),y=abs(vQ.y),q=1.-smoothstep(.3,1.,r);float st=max(exp(-x*26.)*exp(-y*2.2),exp(-y*26.)*exp(-x*2.2));vec2 d=vec2(vQ.x+vQ.y,vQ.x-vQ.y)*.707;st+=.6*max(exp(-abs(d.x)*34.)*exp(-abs(d.y)*3.6),exp(-abs(d.y)*34.)*exp(-abs(d.x)*3.6));o=(c*(g*1.6+st*1.8)+vec3(1.)*(pow(g,3.)*2.6+st*st*1.6))*q*a*(1.-p)*2.4;}
  else if(ty<7.5){float y=vQ.y*.5+.5,x=vQ.x+.38*sin(y*7.-p*9.+rn*40.)*(1.-y),w=mix(.12,.62,y*y)*smoothstep(1.,.78,y),d=abs(x)/max(w,.01),h=smoothstep(1.,.0,d)*smoothstep(0.,.35,y);float e=smoothstep(0.,.15,p)*(1.-p);o=(c*h*1.3+mix(c,vec3(1.),.6)*pow(h,4.)*1.8*y)*e*a;A=h*e*a*.1;}
  else if(ty<8.5){float d=abs(vQ.x)*1.35+abs(vQ.y);if(d>1.)discard;float f=.5+.5*sin(vQ.x*9.+vQ.y*4.+rn*30.),q=1.-smoothstep(.7,1.,p),e=smoothstep(.55,1.,d);A=.5*a*q;o=(c*svet(vec4(0.,.9,.8,1.))*(.6+.6*f)+c*(e*1.7+step(.93,f)*2.4))*a*q;}
+ else if(ty>9.5){
+  // Mosazný lem a odlesk na otáčejícím se válci.
+  float lem=1.-smoothstep(-.8,-.67,vQ.y);
+  float sirka=.79+.2*lem;
+  if(abs(vQ.x)>sirka)discard;
+  float odlesk=1.-smoothstep(.0,.32,abs(vQ.x-.24*sin(min(p,.56)*25.+rn*6.28)));
+  A=a*(1.-smoothstep(.66,1.,p));
+  o=(mix(c,vec3(.86,.56,.18),lem)*(.68+.32*(1.-abs(vQ.x)))+vec3(.48,.37,.21)*odlesk)*A;
+  bl=smoothstep(.15,.43,vI.w);
+ }
  else{float an=atan(vQ.y,vQ.x),b=0.;for(int i=0;i<3;i++){float n=5.+float(i)*4.,z=an/6.2832*n+rn*17.*float(i+1),q=fract(sin(floor(z)*91.7+rn*300.)*4375.5),w=abs(fract(z)-.5)*2.;b+=smoothstep(.3+.1*r,0.,w)*step(.45,q)*smoothstep(.1+.75*q*q,.05*q,abs(r-p*.8)*1.25);}float g=exp(-r*r*16.)*(1.-p);o=(mix(c,vec3(1.),.2)*b*1.7+mix(c,vec3(1.),.6)*g*2.2)*smoothstep(1.,.75,r)*(1.-p)*a*2.;}
  bl*=ty<1.5?uZt:mix(1.,uZt,.45);o*=bl;A*=bl;if(uMl.a>0.){float f=1.-exp(-pow(vI.w*.032,1.6));o=mix(o,uMl.rgb*A,f*uMl.a);}
  // svítící částice trochu zakryjí pozadí, jejich barva pak nezávisí na podlaze a závěr obrazu ji pozná
