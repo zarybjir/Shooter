@@ -16,9 +16,9 @@ const KOLIK=[[16,24,5,0,6],[9,20,8,6,0],[8,22,6,5,11],[14,20,3,3,6],[4,14,3,7,0]
 // stromy, na které se věší [kolik, jak daleko od kmene], a stavby s místem pro chrliče [dx,dz]
 const STROM={hrbVrba:[2,2.5],vesStrom:[1,1.5]},CHR={hrobkaF0:[[-2.15,1.2],[2.15,1.2]],hrobkaF1:[[-2.15,1.2],[2.15,1.2]],hrobkaF2:[[-2.15,1.2],[2.15,1.2]]};
 // sochy s druhou pózou; null = jen se otočí
-const SOCHY={hrbAndel:'zsAndel',hrbSocha:'zsSocha',andel_placici:'andel_otoceny',socha:null};
-// co se umí rozpadat: [polovina délky, výška, hloubka, trosky, 1 = kámen, zvětšení trosek]
-const NABYTEK={lavice:[1,1.1,.7,'zsVrakD',0],chrLavice:[1.95,1.25,.8,'zsVrakD',0],vesLavice:[2.1,1.1,1,'zsVrakD',0],chrZpoved:[1.85,2.7,1.5,'zsVrakZ',0],hrbRakve:[1.1,1.2,1.5,'zsVrakR',0],katRakve:[.6,1.9,1.6,'zsVrakR',0],rakevO:[.6,.7,1.2,'zsVrakR',0],bedna:[.6,.8,1,'zsVrakD',0,.62],stolek:[.7,.8,.9,'zsVrakD',0,.6],clun:[1.1,.7,1,'zsVrakD',0],plotek:[.9,.9,.5,'zsVrakD',0,.7],nahrob:[.5,1.1,.5,'zsVrakK',1,.9],krizek:[.4,1.1,.4,'zsVrakK',1,.7]};
+const SOCHY={hrbAndel:'zsAndel',hrbSocha:'zsSocha',andel_placici:'andel_otoceny',andel_otoceny:'andel_placici',socha:null};
+// co se umí rozpadat: [polovina délky, výška, hloubka, trosky (null = má vlastní), 1 = kámen, zvětšení trosek]
+const NABYTEK={lavice:[1,1.1,.7,'zsVrakD',0],chrLavice:[1.95,1.25,.8,'zsVrakD',0],vesLavice:[2.1,1.1,1,'zsVrakD',0],chrZpoved:[1.85,2.7,1.5,'zsVrakZ',0],hrbRakve:[1.1,1.2,1.5,'zsVrakR',0],katRakve:[.6,1.9,1.6,'zsVrakR',0],rakevO:[.6,.7,1.2,'zsVrakR',0],bedna:[.6,.8,1,'zsVrakD',0,.62],stolek:[.7,.8,.9,'zsVrakD',0,.6],clun:[1.1,.7,1,'zsVrakD',0],plotek:[.9,.9,.5,'zsVrakD',0,.7],sarkofagV:[1,1.5,2,null,1],nahrob:[.5,1.1,.5,'zsVrakK',1,.9],krizek:[.4,1.1,.4,'zsVrakK',1,.7]};
 const POC={zsHavS:24,zsHavL:24,zsKri:48,zsKrysa:60,zsDira:16,zsLano:24,zsRetez:16,zsRam:24,zsKonz:16,zsAndel:3,zsSocha:3,zsTris1:24,zsTris2:24,zsPuk:24,zsVrakD:24,zsVrakR:12,zsVrakZ:6,zsVrakK:20};
 const MNOZ=[1,1,.8,.6,.45,.3],HT=3.4/* výška modelu viselec i s provazem */,ST=.95,SC=.86;
 export function zivysvet(C){const S=C.S,patra=new WeakMap;let F=null,nab=0,wId=null,t=0;
@@ -49,7 +49,7 @@ function zaloz(){let s=7;for(let i=0;i<S.t.length;i+=3)s=(s*31+S.t[i]+S.tem[i])%
   if(te>0||re>0){const k=[];for(let y=4;y<60;y++)for(let x=3;x<MW-3;x++)if(S.dl(x,y)==8&&S.dl(x+1,y)==8&&S.dl(x-1,y)==8&&([1,2,3].some(b=>S.dl(x,y+b)==1)||S.dl(x+2,y)==1||S.dl(x-2,y)==1))k.push({x:x*2+1,z:y*2+1});for(const q of mich(k)){if(te<=0&&re<=0)break;if(!volno(q,8))continue;uz.push(q);const tl=te>0&&(re<=0||r()<.6);if(tl)te--;else re--;kyv(tl?'telo':'retez',q.x,11.5,q.z,tl?8:6.4,{dal:1})}}}
  // lustry se houpou taky
  for(const v of st)if(v.n=='chrLustr'){v.zs=1;kyv('lustr',v.x,11*(v.s||1),v.z,11,{v,a:v.a||0})}
- for(const v of V)if(v.n in SOCHY)f.soc.push({v,ob:v.ob||null,x:v.x,z:v.z,vid:0,mimo:0});
+ for(const v of V)if(v.n in SOCHY&&!v.rx&&!(v.y<0))f.soc.push({v,ob:v.ob||null,x:v.x,z:v.z,vid:0,mimo:0});
  if(f.hav.length)['zsHavS','zsHavL','zsKri'].forEach(dil);if(f.dir.length)['zsKrysa','zsDira'].forEach(dil);if(f.kyv.length)['zsLano','zsRetez','zsRam'].forEach(dil);if(f.chr.length)dil('zsKonz');C.ms.predem([...(f.chr.length?['chrlic']:[]),...(f.kyv.some(q=>q.typ=='telo')?['viselec']:[])]);
  return f}
 const stav=()=>{const K=S.K;if(!K)return null;let f=patra.get(K);if(!f)patra.set(K,f=zaloz());return f},jde=()=>!C.sim&&C.G&&!C.G.dvur&&S.K;
@@ -66,7 +66,7 @@ function rana(o,u,a){if(!jde())return;const v=o.st||o,N=NABYTEK[o.st?o.st.n:o.ty
  for(let i=E.N(q*4+2);i--;){const b=a+PI+(R()-.5)*2.4,w=1.5+R()*3;E.p(C_.ulomek,o.x+(R()-.5)*N[0],.5+R()*.6,o.z+(R()-.5)*.6,sin(b)*w,1.5+R()*3,cos(b)*w,.7+R()*.5,.07+R()*.08,.06,kam?'#a29e98':i%3?'#b08a5c':'#5a4430',1,9,.8,0,0,.05,(R()-.5)*14)}
  C.fy.prach(o.x,o.z,.4,a+PI);for(let i=0;i<q;i++){const b=a+(R()-.5)*1.6,w=1.5+R()*2;C.fy.kus(kam?'kuKamen':'kuPrkno',o.x+(R()-.5)*N[0],.7,o.z,sin(b)*w,2+R()*1.5,cos(b)*w,.12+R()*.06,30)}if(!kam)ruch('praskot',o)}
 // předmět se rozpadl: trosky zůstanou ležet
-function trosky(o){if(!jde())return;const v=o.st||o,N=NABYTEK[o.st?o.st.n:o.typ];if(!N)return;const f=F=stav();f.posk=f.posk.filter(q=>q!=v);f.vraky.push({x:v.x,z:v.z,a:(o.st?v.a:o.ry)||0,n:N[3],s:(N[5]||(N[3]=='zsVrakD'?N[0]/1.35:1))*(v.s||1)});if(f.vraky.length>60)f.vraky.shift();for(const p of f.bid)if(p.v==o.st||p.v.ob==o){p.pryc=1;if(p.h?.st=='sed'){p.h.st='lek';p.h.t=0;p.h.od=[v.x,v.z]}}}
+function trosky(o){if(!jde())return;const v=o.st||o,N=NABYTEK[o.st?o.st.n:o.typ];if(!N)return;const f=F=stav();f.posk=f.posk.filter(q=>q!=v);if(N[3])f.vraky.push({x:v.x,z:v.z,a:(o.st?v.a:o.ry)||0,n:N[3],s:(N[5]||(N[3]=='zsVrakD'?N[0]/1.35:1))*(v.s||1)});if(f.vraky.length>60)f.vraky.shift();for(const p of f.bid)if(p.v==o.st||p.v.ob==o){p.pryc=1;if(p.h?.st=='sed'){p.h.st='lek';p.h.t=0;p.h.od=[v.x,v.z]}}}
 // ---------- havrani ----------
 function bidlo(h,hr,od){let b=null,q=-1e9;for(const p of F.bid){if(p.h||p.pryc)continue;const d=hypot(p.x-h.x,p.z-h.z),dh=hypot(p.x-hr.x,p.z-hr.z);if(d<7||d>42||dh<(C.G.boj?13:8)||od&&hypot(p.x-od[0],p.z-od[1])<12)continue;let v=-abs(d-17)*.25-max(0,dh-22)*.3+R()*7;for(const e of C.G.foes)if(!e.dead&&hypot(e.x-p.x,e.z-p.z)<7)v-=9;if(v>q){q=v;b=p}}return b}
 function vzlet(h){const hr=C.G.h,od=h.od||[h.x,h.z],a=atan2(h.x-od[0],h.z-od[1])+(R()-.5)*1.2,s=h.hlas;if(h.b)h.b.h=null;h.b=null;h.hlas=null;h.st='let';h.spech=7.6;h.t=0;h.kr=2.2+R()*1.9;h.vx=sin(a)*3;h.vz=cos(a)*3;h.vy=4.6;h.sm=R()<.5?-1:1;
@@ -109,7 +109,7 @@ function krokC(f,dt,na){const hr=C.G.h;if((f.chT-=dt)<0){/* vybere se jeden, kte
 // ---------- sochy ----------
 // Pohne se nejvýš jedna za patro a jen mimo záběr: hrdina ji nejdřív viděl zblízka, pak od ní na chvíli odešel. Kolize je kruh, takže se průchodnost nemění.
 function krokS(f,dt,na){const hr=C.G.h;f.soT-=dt;for(const s of f.soc){const d=hypot(s.x-hr.x,s.z-hr.z);if(na(s.x,s.z,2.5)){s.mimo=0;if(d<12&&vid(s.x,s.z))s.vid+=dt}else if(s.vid>1.2)s.mimo+=dt;
-  if(!f.pohnuto&&f.soT<0&&s.mimo>2.5&&d<38){f.pohnuto=1;const a=atan2(hr.x-s.x,hr.z-s.z),n=SOCHY[s.v.n];if(s.ob)s.ob.ry=a;else{s.v.a=a;if(n){if(MODELY_Z[n])dil(n);s.v.n=n}}s.zm=1}}}
+  if(!f.pohnuto&&f.soT<0&&s.mimo>2.5&&d<38){f.pohnuto=1;const a=atan2(hr.x-s.x,hr.z-s.z),n=SOCHY[s.v.n];if(s.ob)s.ob.ry=a;else{/* velký anděl se na podstavci jen pootočí, ať nezajede do pilíře */s.v.a=/^andel/.test(n)?s.v.a+max(-.4,min(.4,uh(a-s.v.a))):a;if(n){if(MODELY_Z[n])dil(n);s.v.n=n}}s.zm=1}}}
 // ---------- krok a kreslení ----------
 function krok(dt){if(!jde())return;const G=C.G,hr=G.h,f=F=stav(),na=C.na,w=C.zb?.();dt=min(.05,dt)*(G.zl>0?.35:1);t+=dt;if(dt<=0||!na)return;
  if(w){if(w!==wId||w.nab>nab)wId=w;else if(w.nab<nab)hluk(hr.x,hr.z,15);nab=w.nab;if((f.vT=(f.vT||0)-dt)<0){f.vT=.22;varuj();if((f.prT=(f.prT||0)-.22)<0){f.prT=C.G.boj&&!C.G.boj.kon?8:3;presun(na)}}}
