@@ -326,3 +326,5 @@ body:has(#e:not([hidden])) :is(#hud,#t){visibility:hidden}
 .ovp{padding:12px 18px;border-left:3px solid #8d7a5e;background:#0c090966}.ovp h3{font-size:19px;margin-bottom:6px}.ovp ol{margin:0;padding-left:22px;font-size:17px;line-height:1.35}.ovb{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.ovb small{font:500 16px/1.25 var(--pis);color:var(--k2)}.ovd{white-space:pre-wrap;overflow-wrap:anywhere;font:600 14px/1.4 ui-monospace,monospace;padding:12px 14px;background:#060405;border:1px solid #4a3f36;color:#f1e6cf;margin:0}
 .ovv{display:grid;gap:12px;justify-items:start;padding:6vh 0}.ovv h3{font-size:38px;line-height:1.15}.ovv h3 b{color:#ffcf70}.ovv .kol{color:var(--k2);font-weight:700}
 @media(max-width:760px),(max-height:480px){.ovr{grid-template-columns:minmax(0,1fr)}.vyz{font-size:20px}.ovv h3{font-size:25px}.ovv{padding:0}}
+/* pauza s ovladačem: pět tlačítek se vejde vedle popisků */
+.pad #mv .pat{gap:6px}.pad #mv .pat button{padding-inline:15px;font-size:18px}
