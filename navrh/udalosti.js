@@ -1,5 +1,5 @@
 // Události: krátká setkání s volbou. vol = [popis, důsledek, podmínka(G) nebo 0, akce(H,G)], akce vrací větu, která se ukáže jako výsledek. H jsou pomocné funkce z posily.js.
-import{R,los,mich,min,max,round}from'./pomoc.js';import{RE,TROFEJ}from'./relikvie.js';import{EF,ZB,jmZ}from'./zbrane.js';import{UD2,nasledky}from'./udalosti2.js';import{svet}from'./seminko.js';
+import{R,los,mich,min,max,round}from'./pomoc.js';import{RE,TROFEJ}from'./relikvie.js';import{EF,ZB,jmZ}from'./zbrane.js';import{UD2,nasledky}from'./udalosti2.js';import{svet}from'./seminko.js';import{tretiJde}from'./hlasyVyber.js';
 const jm=k=>EF[k][0].replace('+','');
 export const UD={
 prevoz:{n:'The Ferryman',ik:'prevoz',m:'socha',t:'A ferryman waits beside a dry riverbed and holds out an open hand.',vol:[
@@ -77,9 +77,12 @@ snih_:{vz:1,n:'Snow',ik:'snih_',m:'kopecS_',t:'It is snowing in one corner of th
  ['Leave a coin','−10 coins. A guardian angel for this floor',G=>G.mince>=10,(H,G)=>{G.mince-=10;G.andel=(G.andel||0)+1;return 'The coin sinks without a sound.'}],
  ['Lie down','+20 health, the next fight is freezing',0,(H,G)=>{H.stat('zivot',20);G.pristi='mraz';return 'It is exactly your size. You get up again.'}]]}});
 // konec na poli: volba, která rozhodne, kdo zůstane dole
-UD.konec_={skr:1,n:'Death',ik:'r_hrobnik',m:'hrob',t:'It has your face, and the string is tied to its hand. “Let me up,” it says. “They could not hold me without you.”',vol:[
+UD.konec_={skr:1,n:'Death',ik:'r_hrobnik',m:'hrob',t:'It has your face, and the string is tied to its hand. “Let me up,” it says. “They could not hold me without you.”',get vol(){return tretiJde()?KON:KON.slice(0,2)}};
+const KON=[
  ['Let Death out','People will die again. The dead will rest',0,(H,G)=>{G.konecV=0;return 'You take its hand. All over the world, the dead stop walking.'}],
- ['Cut the string','Nobody will ever die. Nobody will ever rest',0,(H,G)=>{G.konecV=1;return '“Then it is your world,” it says. You fill in the grave.'}]]};
+ ['Cut the string','Nobody will ever die. Nobody will ever rest',0,(H,G)=>{G.konecV=1;return '“Then it is your world,” it says. You fill in the grave.'}],
+ // skrytý konec: jen pro toho, kdo viděl oba a pohřbil každého bosse
+ ['Take its place','It has had your face long enough',0,(H,G)=>{G.konecV=2;return '“You are never late,” it says, and it gives you the list. It is very long. Your own street is at the top.'}]];
 Object.assign(UD,UD2);export{nasledky};
 // pokračování z minulých běhů má přednost (nejvýš jedno na patro), pak vzácné, pak běžná bez opakování
 export const dalsiUd=G=>{const jde=k=>!UD[k].kdy||UD[k].kdy(G),p=Object.keys(UD).filter(k=>UD[k].ret&&jde(k)&&!(G.udB||(G.udB=[])).includes(k)).sort((a,b)=>UD[b].ret-UD[a].ret);

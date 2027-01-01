@@ -1,5 +1,5 @@
 // Hlubiny (The Long Night): po výhře jde sestupovat bez konce. Před každým patrem si hráč vybere jednu ze tří kleteb, kletby se sčítají a ke každé patří odměna.
-// Síla mrtvých roste s G.vi (pomoc.js: rust, mira, pocV), růst je napsaný tak, aby vydržel i stovky pater. Kletby používají i zakázky: stačí je dát do G.klet.
+// Síla mrtvých roste s G.vi (pomoc.js: rust, mira, tlak_), růst je napsaný tak, aby vydržel i stovky pater. Kletby používají i zakázky: stačí je dát do G.klet.
 // kletba: [název, pravidlo, násobky pro slozMn]
 import{mira,sin,cos,atan2,hypot,min,max,R,los,D,mich,round}from'./pomoc.js';import{ruch}from'./zvuk.js';import{slozMn}from'./zmeny.js';import{ul,uloz,nejv}from'./ulozeni.js';import{svet}from'./seminko.js';
 export const KLETBY={
