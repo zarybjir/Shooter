@@ -219,7 +219,12 @@ C.kresli=dt=>{best.reset(dt,C.G);velci.reset();const G=C.G;if(!G)return;post.u.u
  C.kul.kresli(sv,spr,na);
  for(const s of G.stiny){X.duch.dej(s.x,1.2,s.z,1,1,1,0,0,0,(c0*20|0)%2?'#0a0614':'#ff2a3a',.8);sv.dej(s.x,s.z,4,'#ff2a3a',.7)}
  for(const k of G.kosti)if(na(k.x,k.z)){kreslKost(k);if(k.t<.9&&R()<dt*3.5)ef.p(D.uhlik,k.x,k.y+.05,k.z,0,.8+R(),0,.7+R()*.7,.05,.02,'#a8e4ff',1,-.2,.8,.5)}for(const n of G.nabk)F.nabojnice.dej(n.x,n.y,n.z,1,n.r,0,1.2);
- for(const f of G.fx){const p=1-f.t/f.m;if(f.k=='trist'){
+ for(const f of G.fx){const p=1-f.t/f.m;
+ if(f.k=='obrPrichod'||f.k=='obrZmena'||f.k=='obrKonec'){
+  if(na(f.x,f.z,5))ef.obrad(f,p,sv);
+  continue
+ }
+ if(f.k=='trist'){
   for(let i=0;i<f.n;i++){
    const a=f.a+sin(i*7.4+f.x)*.92,r=.42+.17*(i%6),dx=sin(a)*r,dz=cos(a)*r,v=.32+.27*(i%5),y=f.y+p*(v-3*p);
    if(y<.03)continue;
