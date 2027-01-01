@@ -43,5 +43,5 @@ function styl(e,dt,d,a,c,pred){const G=C.G,k=e.k;
  e.wx*=m;e.wz*=m;
  if(PRES.has(k)&&(e.prT=(e.prT??R()*.3)-dt)<=0){e.prT=.25;if(d>2.6&&!e.su&&e.vi)preskoc(e,a,d)}}
 // kdo přišel o skok uprostřed letu (omráčení, mráz), spadne na zem
-function pad(e,dt){if(e.y>0&&(SKOK[e.k]||e.pr)&&!['utok','pres','drz','let'].includes(e.st)){e.y=max(0,e.y-9*dt);if(!e.y)e.pr=0}}
+function pad(e,dt){if(e.y>0&&(SKOK[e.k]||e.pr||e.k=='zvonik'&&e.st!='nap')&&!['utok','pres','drz','let'].includes(e.st)){e.y=max(0,e.y-9*dt);if(!e.y)e.pr=0}}
 return{styl,let_,pad,prach}}
