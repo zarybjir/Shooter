@@ -66,6 +66,7 @@ export const U={uLev:{value:0},uPrizemi:{value:0},uHmota:{value:obrazek(hmota)},
 export const LIT=`precision highp sampler2DShadow;uniform float uLev,uVidZ;uniform sampler2D uSv,uDet,uHmota,uVzor,uVid;
  // souvislé patro: co hráč nezná, se ztrácí ve tmě; hodnoty po dlaždicích prolíná textura sama (svet.js, visT)
  float znam(vec3 w){return uVidZ<.5?1.:smoothstep(.06,.94,texture2D(uVid,w.xz/vec2(184.,132.)).r);}
+ // kde je úplná tma (tmave), povrch se nepočítá; v první osobě ji zakryje mlha, tam to neplatí
  vec3 povrch(vec2 p,vec2 roh){
   vec2 du=dFdx(p),dv=dFdy(p);
   return textureGrad(uHmota,roh+.004+.492*fract(p),du*.492,dv*.492).rgb;
@@ -75,8 +76,10 @@ export const LIT=`precision highp sampler2DShadow;uniform float uLev,uVidZ;unifo
  // Otevřená jáma: podlaha a kresby na ní se v jejím obrysu nekreslí. Stejný obrys počítá hlina.js.
  bool vJame(vec2 p){for(int i=0;i<uJamN;i++){vec2 q=(p-uJam[i])/vec2(.92,1.4);q*=q;if(dot(q,q)<1.)return true;}return false;}uniform mat4 uStM;uniform vec4 uSvR,uMl;uniform vec2 uPosv;uniform vec3 uKey,uKeyC,uKeyT,uAmb,uInk,uRimC;uniform float uPx,uCas,uStP;
  // nad kolenem se světlo zploští, aby stěna těsně u několika lamp nevypálila do bíla
- vec3 sv(vec2 p){vec3 c=texture2D(uSv,(p-uSvR.xy)/uSvR.zw+.5).rgb;float m=max(c.r,max(c.g,c.b))-1.9;return m>0.?c*(1.9+m/(1.+m*.55))/(m+1.9):c;}
+ vec3 svz(vec3 c){float m=max(c.r,max(c.g,c.b))-1.9;return m>0.?c*(1.9+m/(1.+m*.55))/(m+1.9):c;}
+ vec3 sv(vec2 p){return svz(texture2D(uSv,(p-uSvR.xy)/uSvR.zw+.5).rgb);}
  vec3 li(vec3 c){return c*c*(c*.31+.69);}
+ bool tmave(vec3 w){return uVidZ>.5&&uMl.a<=0.&&texture2D(uVid,w.xz/vec2(184.,132.)).r<.075;}
  float sum(vec2 p){return fract(52.98*fract(dot(p,vec2(.0671,.00584))));}
  float stin(vec3 w,vec3 n){vec4 q=uStM*vec4(w+n*.05,1.);vec3 s=q.xyz*.5+.5;vec2 k=abs(q.xy);if(max(k.x,k.y)>.985||s.z>1.)return 1.;float a=sum(gl_FragCoord.xy)*6.283,r=uStP*1.7,o=0.;for(int i=0;i<5;i++){float b=a+float(i)*2.4,l=r*sqrt((float(i)+.5)/5.)*1.7;o+=texture(uSt,vec3(s.xy+vec2(cos(b),sin(b))*l,s.z-.0011));}return mix(o/5.,1.,smoothstep(.85,.985,max(k.x,k.y)));}
  // odraz od nerovného povrchu (GGX), met = kov, ro = hrubost
@@ -91,7 +94,7 @@ export const LIT=`precision highp sampler2DShadow;uniform float uLev,uVidZ;unifo
   return .16+1.36*smoothstep(.33,.67,a)*mix(.53,1.,okno);
  }
  // světlo svíček a střel: směr se odhadne ze sklonu světelné mapy
- vec3 lampy(vec3 al,float met,float ro,vec3 w,vec3 n,vec3 v,float vy){vec2 p=w.xz+n.xz*.35;vec4 lm=texture2D(uSv,(p-uSvR.xy)/uSvR.zw+.5);vec3 a=sv(p);const vec3 k=vec3(.35,.5,.15);const float e=.9;vec2 g=vec2(dot(sv(p+vec2(e,0.))-sv(p-vec2(e,0.)),k),dot(sv(p+vec2(0.,e))-sv(p-vec2(0.,e)),k));float m=dot(lm.rgb,k)+1e-4;float dy=clamp(lm.a/m,.05,6.)-w.y;
+ vec3 lampy(vec3 al,float met,float ro,vec3 w,vec3 n,vec3 v,float vy){vec2 p=w.xz+n.xz*.35;vec4 lm=texture2D(uSv,(p-uSvR.xy)/uSvR.zw+.5);vec3 a=svz(lm.rgb);const vec3 k=vec3(.35,.5,.15);const float e=.9;vec2 g=vec2(dot(sv(p+vec2(e,0.))-sv(p-vec2(e,0.)),k),dot(sv(p+vec2(0.,e))-sv(p-vec2(0.,e)),k));float m=dot(lm.rgb,k)+1e-4;float dy=clamp(lm.a/m,.05,6.)-w.y;
  vec3 l=normalize(vec3(g.x/m*1.35,dy*vy+(dy<0.?-.045:.045),g.y/m*1.35));
  float utlum=1./(1.+.45*pow(max(0.,-dy),2.));{float x=max(max(a.r,a.g),a.b),y=x/(1.+x*.24);y/=pow(1.+pow(y/1.9,4.),.25);a*=y/max(x,1e-4);}vec3 c=(a*a*2.15+a*.42)*utlum;return brdf(al,met,ro,n,v,l,c*1.65)+al*(1.-met*.7)*c*.18;}
  vec3 okoli(vec3 al,float met,float ro,vec3 n,vec3 v){vec3 s=li(uAmb)*vec3(.69,.94,1.35),z=s*vec3(.5,.42,.4);vec3 a=mix(z,s,n.y*.5+.5);float f=1.-max(dot(n,v),0.);f=pow(f,4.)*(1.-ro*.75)*(1.-smoothstep(.82,1.,f)*.8);return a*(al*(1.-met)+mix(vec3(.04),al,met)*(1.1-ro)+f*.6);}
@@ -110,7 +113,7 @@ export const LIT=`precision highp sampler2DShadow;uniform float uLev,uVidZ;unifo
  vec3 dalkaL(vec3 o,vec3 w){o*=znam(w);if(uMl.a<=0.)return o;float b=max(0.,distance(w,cameraPosition)-2.);return mix(o,uMl.rgb*vec3(.64,.94,1.04),(1.-exp(-b*.017-b*b*.00083))*uMl.a);}`;
 const Mv=`attribute vec4 ae;varying float vZnak;attribute vec4 iT;attribute vec4 color;varying vec3 vN,vW,vC,vP,vL;varying vec3 vA;varying vec4 vT;void main(){vec4 w=modelMatrix*instanceMatrix*vec4(position,1.);vN=mat3(instanceMatrix)*normal.xyz;vZnak=ae.w*255.;vL=normal.xyz;vP=position;vW=w.xyz;vC=color.rgb;vA=vec3(ae.xy,ae.z*255./16.);vT=iT;gl_Position=projectionMatrix*viewMatrix*w;}`;
 const ROZPAD=`float rh(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}float rn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(rh(i),rh(i+vec3(1,0,0)),f.x),mix(rh(i+vec3(0,1,0)),rh(i+vec3(1,1,0)),f.x),f.y),mix(mix(rh(i+vec3(0,0,1)),rh(i+vec3(1,0,1)),f.x),mix(rh(i+vec3(0,1,1)),rh(i+1.),f.x),f.y),f.z);}`;
-const Mf=st=>LIT+(st?'':ROZPAD)+`varying float vZnak;varying vec3 vN,vW,vC,vP,vL,vA;varying vec4 vT;void main(){vec3 n=normalize(vN),v=normalize(cameraPosition-vW);if(!gl_FrontFacing)n=-n;vec3 al=li(vC);${st?'if(vT.a<0.)al*=vT.rgb;':'float rz=9.;if(vT.a<0.){rz=rn(vP*7.)*.62+rn(vP*19.)*.38+vT.a*1.12+.06;if(rz<0.)discard;al*=smoothstep(.0,.3,rz);}'}int m=int(vA.z+.5);
+const Mf=st=>LIT+(st?'':ROZPAD)+`varying float vZnak;varying vec3 vN,vW,vC,vP,vL,vA;varying vec4 vT;void main(){${st?'if(tmave(vW)){gl_FragColor=vec4(0.,0.,0.,1.);return;}':''}vec3 n=normalize(vN),v=normalize(cameraPosition-vW);if(!gl_FrontFacing)n=-n;vec3 al=li(vC);${st?'if(vT.a<0.)al*=vT.rgb;':'float rz=9.;if(vT.a<0.){rz=rn(vP*7.)*.62+rn(vP*19.)*.38+vT.a*1.12+.06;if(rz<0.)discard;al*=smoothstep(.0,.3,rz);}'}int m=int(vA.z+.5);
  if(uLev>.5){float nl=1.-max(dot(n,v),0.);// jeden vzorek povrchu: bez něj jsou zdi holé plochy a tvar se ztrácí
   {vec3 ${st?'q=vW,g=abs(n)':'q=vP,g=abs(normalize(vL))'};float me=m==0?.62:m==4?.8:m==3?${st?'2.6':'6.2'}:m==1?1.5:m==10?${st?'2.2':'4.5'}:m==5?${st?'2.8':'5.2'}:m>7?.5:1.7;vec2 u=g.y>g.x&&g.y>g.z?q.xz:g.x>g.z?q.zy:q.xy;vec4 d=texture(uD,vec3(u*me,float(m)));${st?'vec3 tx=normalize(abs(n.y)>.9?vec3(1.,0.,0.):cross(vec3(0.,1.,0.),n));n=normalize(n+tx*(d.x-.5)*1.6+cross(n,tx)*(d.y-.5)*1.6);al*=mix(.55,1.,smoothstep(-.1,.9,vW.y));':''}al*=.34+1.3*d.z;}
   vec3 o=lacine(al*(m==2?.75:.95),vW,n);if(int(vZnak+.5)==3)o=li(vC)*1.8;o=mix(o,li(vC)*(1.6+vA.y*2.6),vA.y);if(vT.a>0.){vec3 t=li(vT.rgb);o=mix(o,t*(.3+.5*nl),vT.a*.45)+t*pow(nl,2.2)*vT.a*2.6;}${st?'':'if(rz<.2){float q=1.-rz/.2;o+=li(vT.rgb)*q*q*3.2;}o+=al*.1;if(uPosv.x>0.)o+=scena(al,n,nl*.85,.2);'}gl_FragColor=vec4(dalkaL(o,vW),${st?'1.':'.5'});return;}
@@ -191,7 +194,8 @@ ${st?'':` }else if(znak==9){// pleť: hladká, jen jemné skvrny, bez rýh kůž
 // shader ho vydá jako vlastní hodnotu pod .5 a post.js podle ní dokreslí hranu siluety. Hodnoty se vyhýbají směsím z vyhlazení hran (.35, .5, 1).
 export const OBR=`float obA(float k){return k<.5?.5:k<1.5?.405:k<2.5?.4375:k<3.5?.4525:.475;}`;
 const MvP='varying float vOb;'+OBR+Mv.replace('vT=iT;','vT=iT;vOb=.5;if(iT.a>=1.5){float k=floor(iT.a*.5+.02);vT.a=max(0.,iT.a-k*2.);vOb=obA(k);}');
-export const mTvar=new T.ShaderMaterial({uniforms:U,vertexShader:Mv,fragmentShader:Mf(0),side:T.DoubleSide}),mPostava=new T.ShaderMaterial({uniforms:U,vertexShader:MvP,fragmentShader:'varying float vOb;'+Mf(0).replace('gl_FragColor=vec4(dalka(o,vW),1.)','if(uPosv.x>0.){vec3 lp=sv(vW.xz);o+=scena(al,n,nv,dot(lp*lp*1.6+li(uKeyC)*uKeyT*s*.6,vec3(.3,.5,.2)));}gl_FragColor=vec4(dalka(o,vW),.5)').replace('gl_FragColor=vec4(dalkaL(o,vW),1.)','if(uPosv.x>0.){vec3 lp=sv(vW.xz);o+=scena(al,n,nl,dot(lp*lp*1.6+li(uKeyC)*uKeyT*.3,vec3(.3,.5,.2)));}gl_FragColor=vec4(dalkaL(o,vW),.5)').replaceAll('vW),.5)','vW),vOb)'),side:T.DoubleSide}),mStavba=new T.ShaderMaterial({uniforms:U,vertexShader:Mv,fragmentShader:Mf(1),side:T.DoubleSide}),
+export const mTvar=new T.ShaderMaterial({uniforms:U,vertexShader:Mv,fragmentShader:Mf(0),side:T.DoubleSide}),mPostava=new T.ShaderMaterial({uniforms:U,vertexShader:MvP,fragmentShader:'varying float vOb;'+Mf(0).replace('gl_FragColor=vec4(dalka(o,vW),1.)','if(uPosv.x>0.){vec3 lp=sv(vW.xz);o+=scena(al,n,nv,dot(lp*lp*1.6+li(uKeyC)*uKeyT*s*.6,vec3(.3,.5,.2)));}gl_FragColor=vec4(dalka(o,vW),.5)').replace('gl_FragColor=vec4(dalkaL(o,vW),1.)','if(uPosv.x>0.){vec3 lp=sv(vW.xz);o+=scena(al,n,nl,dot(lp*lp*1.6+li(uKeyC)*uKeyT*.3,vec3(.3,.5,.2)));}gl_FragColor=vec4(dalkaL(o,vW),.5)').replaceAll('vW),.5)','vW),vOb)'),side:T.DoubleSide}),// plocha odvrácená od měsíce je ve vlastním stínu, stínová mapa se pro ni nečte (shora je to většina čel zdí)
+mStavba=new T.ShaderMaterial({uniforms:U,vertexShader:Mv,fragmentShader:Mf(1).replace('float s=stin(vW,normalize(vN));','vec3 gn=normalize(vN);if(!gl_FrontFacing)gn=-gn;float s=dot(gn,uKey)>0.?stin(vW,gn)*mesic(vW):0.;').replace('1.12*s*mesic(vW)','1.12*s'),side:T.DoubleSide}),
 // horní patro zdí: tak vysoko žádný stín nesahá, jeho počítání se vynechá
 mVrch=new T.ShaderMaterial({uniforms:U,vertexShader:Mv,fragmentShader:Mf(1).replace('if(vA.y<.01&&znak!=3&&m!=7&&m!=11){','if(false){').replace('float s=stin(vW,normalize(vN));','float s=.85;').replace('lampy(al,met,ro,vW,','lampy(al,met,ro,vW*vec3(1.,.62,1.),'),side:T.DoubleSide}),
 // strop: světlo lamp na něj dosáhne, měsíc ne
@@ -308,14 +312,14 @@ export const mZeme=new T.ShaderMaterial({uniforms:{...U,uStred:{value:new T.Vect
   float kr_=smoothstep(5.98,5.9,rq),li_=(1.-smoothstep(0.,f,vz)),op=smoothstep(.12,.42,vys+.25*mk);float lem=(1.-smoothstep(.03,.07+f,vz))*(1.-li_);
   al=mix(al,al*mix(.78,.62,step(5.45,rq)),kr_);al*=1.-.62*lem*kr_;kov=li_*op*kr_*(uMedT>5.5?0.:1.);if(uMedT>5.5)al*=1.-.5*li_*kr_;else al=mix(al,li(uMedC)*(.8+.7*mk)*(.75+.5*vys),kov*.5);ro=mix(ro,.36,kov*.5);nx*=1.-.4*kov;break;}
  // kaluže: voda stojí v prohlubních tam, kde je místo níž
- float x0=te(p),mok=x0<.5?uMok.x:x0<1.5?uMok.y:x0<2.5?uMok.z:uMok.w,niz=texture2D(uDet,p*.033+.7).r*.7+texture2D(uDet,p*.11+.2).r*.3,hla=(niz-.62+mok*.3)*1.9,vl=mok>.01?smoothstep(-.03,.07,hla-(vys-.28)*.8)*(1.-kov):0.,vlh=mok>.01?smoothstep(-.35,.06,hla-(vys-.28)*.8):0.;
+ float x0=te(p),mok=x0<.5?uMok.x:x0<1.5?uMok.y:x0<2.5?uMok.z:uMok.w,niz=mok>.01?texture2D(uDet,p*.033+.7).r*.7+texture2D(uDet,p*.11+.2).r*.3:0.,hla=(niz-.62+mok*.3)*1.9,vl=mok>.01?smoothstep(-.03,.07,hla-(vys-.28)*.8)*(1.-kov):0.,vlh=mok>.01?smoothstep(-.35,.06,hla-(vys-.28)*.8):0.;
  if(mok<0.){float q=.02,e2=.02;vec2 g1=vec2(texture2D(uDet,p*q+vec2(e2,0.)).r-texture2D(uDet,p*q-vec2(e2,0.)).r,texture2D(uDet,p*q+vec2(0.,e2)).r-texture2D(uDet,p*q-vec2(0.,e2)).r);nx-=g1*.42;al*=.94+.14*texture2D(uDet,p*q).r;}
  al*=1.-.42*vlh;ro=mix(ro,max(.28,ro*.62),vlh);nx*=1.-.93*vl;ro=mix(ro,.1,vl);al*=1.-.45*vl;ao=mix(ao,1.,vl*.7);
  // břeh: vlhký pás, u žhavého kovu ohořelý a zevnitř osvícený
  float breh=te_>-8.?smoothstep(-.75,.0,te_):0.;al*=1.-.55*breh;ro=mix(ro,uKap>1.5&&uKap<2.5?.8:.3,breh);
  vec3 n=normalize(vec3(nx.x,1.,nx.y));
  // kde je povrch drobnější než obrazový bod, odlesk se rozptýlí místo třpytu
- ro=min(1.,ro+min(.4,length(fwidth(n))*1.1));float st=stin(vW,vec3(0.,1.,0.));
+ ro=min(1.,ro+min(.4,length(fwidth(n))*1.1));float luna=mesic(vW),st=1.;{vec3 q=li(uKeyC)*uKeyT*luna;if(max(q.r,max(q.g,q.b))*uKey.y>.012)st=stin(vW,vec3(0.,1.,0.));}
  if(m.x>3.5&&m.x<4.5){vec2 g=fract(p*1.5)-.5;float l=length(g);al=mix(al,vec3(.055,.055,.062),.85);ro=.42;ao*=smoothstep(.13,.2,l);al*=mix(.1,1.,smoothstep(.15,.2,l));if(l<.27&&l>.17)n=normalize(vec3(-g.x*2.,1.,-g.y*2.));}
  float d=9.;if(!ven){if(pev(s.x)>.5)d=min(d,r.x);if(pev(s.y)>.5)d=min(d,r.y);if(pev(s.z)>.5)d=min(d,r.z*.8);if(pev(s.w)>.5)d=min(d,r.w*1.1);}else{// venku: vyšlapaná cesta mezi budovami, míry má i venku.js
   vec2 ce=abs(mod(p+vec2(23.,22.),vec2(46.,44.))-vec2(23.,22.));float cx=min(ce.x,ce.y)+(mk-.5)*1.8+(de.z-.5)*.5,cs=smoothstep(1.9,1.2,cx);al=mix(al,vec3(.20,.165,.12)*(.35+de.z*.9),cs*.85);ro=mix(ro,.9,cs);}
@@ -323,7 +327,6 @@ export const mZeme=new T.ShaderMaterial({uniforms:{...U,uStred:{value:new T.Vect
   // ulomený okraj propasti chytá světlo
   float ok=smoothstep(-.16,.04,la)*(1.-smoothstep(.13,.21,la));al=mix(al,al*2.1+.02,ok*.8);ao=mix(ao,1.,ok);}
  ao*=mix(.38,1.,smoothstep(.0,1.25,d));if(d<1.)ro=mix(ro,.9,.5);
- float luna=mesic(vW);
  // prach a popel u paty zdí
  float usady=(1.-smoothstep(.02,1.36,d))*(1.-smoothstep(.24,.72,de.z));
  al*=mix(vec3(1.),vec3(.69,.61,.53),usady*(1.-kov));ro=mix(ro,.93,usady*.68);
@@ -353,7 +356,7 @@ export const mZeme=new T.ShaderMaterial({uniforms:{...U,uStred:{value:new T.Vect
  if(rad<6.35)o+=kov*vec3(.02,.12,.15)*smoothstep(.2,.99,pruh)*smoothstep(1.75,4.8,rad);
  if(ven){vec2 g=p/2.-.5,i=floor(g),q=fract(g);float vi=mix(mix(dl(i).y,dl(i+vec2(1,0)).y,q.x),mix(dl(i+vec2(0,1)).y,dl(i+1.).y,q.x),q.y);o=mix(mlha(p)*.6,o,smoothstep(.02,.55,vi));}
  gl_FragColor=vec4(o,1.);}
- void main(){if(uJamN>0&&vJame(vW.xz))discard;hl();gl_FragColor.rgb=uLev>.5?dalkaL(gl_FragColor.rgb,vW):dalka(gl_FragColor.rgb,vW);}`});
+ void main(){if(uJamN>0&&vJame(vW.xz))discard;if(tmave(vW)){gl_FragColor=vec4(0.,0.,0.,1.);return;}hl();gl_FragColor.rgb=uLev>.5?dalkaL(gl_FragColor.rgb,vW):dalka(gl_FragColor.rgb,vW);}`});
 // hrubší tvar pro slabou grafiku: blízké body se slijí do jednoho, zbylé trojúhelníky kreslí jen jiný seznam čísel nad stejnými body
 function shluk(g,n){const p=g.attributes.position,i=g.index.array,c=g.index.count;g.boundingBox||g.computeBoundingBox();const b=g.boundingBox,K=g.attributes.aK,s=K?.016:Math.max(b.max.x-b.min.x,b.max.y-b.min.y,b.max.z-b.min.z)/n||1,M=new Map,k=new Int32Array(p.count).fill(-1),o=[];const z=v=>{if(k[v]>=0)return k[v];const q=((p.getX(v)-b.min.x)/s|0)*1048576+((p.getY(v)-b.min.y)/s|0)*1024+((p.getZ(v)-b.min.z)/s|0)+(K?K.getX(v)*1099511627776:0);let r=M.get(q);if(r===undefined)M.set(q,r=v);return k[v]=r};
  for(let t=0;t<c;t+=3){const a=z(i[t]),e=z(i[t+1]),f=z(i[t+2]);if(a!=e&&e!=f&&a!=f)o.push(a,e,f)}return new T.BufferAttribute(p.count<65536?new Uint16Array(o):new Uint32Array(o),1)}

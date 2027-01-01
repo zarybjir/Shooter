@@ -132,7 +132,7 @@ export function nesZbran(w,m,t,put,klid=false){
  }else if(id==='svice'){
   // Průběžný proud plamene roztáčí rozetu, po uvolnění dobíhá.
   const pohyb=1-ease(cas/.48),zbytek=w.nab/Math.max(1,w.s.nab);
-  dil('ruzice',-.208,.03,'z',klid?0:t*1.1+2*PI*(1-zbytek+ease(p)),0,.012*pohyb*v)
+  dil('ruzice',-.208,.03,'z',klid?0:t*1.1+2*PI*(1-zbytek+ease(p)),.075,.009+.012*pohyb*v)
  }else{
   const raz=tep(cas,0,.052,.23),u=klid?0:1.75*t+PI*(ease(p)+.31*raz);
   dil('orbitaA',-.518,0,'y',u);

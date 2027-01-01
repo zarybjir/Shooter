@@ -1,21 +1,13 @@
 import * as T from './lib/three.module.min.js';
+import {obrazek,barvy,pripoj} from './zbranModel.js';
 import {vrcholy,indexy,mapa} from './tlamaData.js';
 const pole=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0)).buffer;
 const stav={value:new T.Vector3()};
 let tex;
-// textura se načte předem: shader ji má hned a obrázky zbraní, které čtou jen barvy vrcholů, dostanou barvu z ní
-const obr=typeof Image=='undefined'?null:new Image;if(obr)obr.src=mapa;
-export const tlamaHotova=obr?obr.decode().catch(()=>{}):Promise.resolve();
-function barvy(a,n){
- const c=new Uint8Array(4*n).fill(165);if(!obr?.complete||!obr.naturalWidth)return c;
- const N=256,p=document.createElement('canvas');p.width=p.height=N;const x=p.getContext('2d',{willReadFrequently:true});x.drawImage(obr,0,0,N,N);const d=x.getImageData(0,0,N,N).data,w=q=>Math.min(N-1,Math.max(0,Math.floor((q-Math.floor(q))*N)));
- for(let i=0;i<n;i++){const k=(w(a[i*9+7])*N+w(a[i*9+6]))*4;for(let j=0;j<3;j++)c[4*i+j]=Math.min(255,d[k+j]*1.12);c[4*i+3]=255}return c
-}
+const obr=obrazek(mapa);
 // prid: rukojeť s lučíkem z postavy.js, obarví se tmavým místem textury
 export function tlama(prid){
- let a=new Float32Array(pole(vrcholy)),ix=new Uint16Array(pole(indexy));const g=new T.BufferGeometry();
- if(prid?.attributes?.position?.count){const P=prid.attributes.position,N=prid.attributes.normal,m=P.count,n0=a.length/9,c=barvy(a,n0),I=prid.index;let t=0,b=1e9;for(let i=0;i<n0;i++){const d=Math.abs(c[4*i]-62)+Math.abs(c[4*i+1]-46)+Math.abs(c[4*i+2]-38);if(d<b){b=d;t=i}}
-  const q=new Float32Array((n0+m)*9);q.set(a);for(let i=0;i<m;i++)q.set([P.getX(i),P.getY(i),P.getZ(i),N.getX(i),N.getY(i),N.getZ(i),a[t*9+6],a[t*9+7],0],(n0+i)*9);const j=new Uint16Array(ix.length+(I?I.count:m));j.set(ix);for(let i=0;i<(I?I.count:m);i++)j[ix.length+i]=n0+(I?I.getX(i):i);a=q;ix=j}
+ const g=new T.BufferGeometry(),[a,ix]=pripoj(obr,new Float32Array(pole(vrcholy)),new Uint16Array(pole(indexy)),9,prid);
  const n=a.length/9;
  for(const [name,size,off] of [['position',3,0],['normal',3,3],['uv',2,6],['vaha',1,8]]){
   const b=new Float32Array(n*size);
@@ -23,7 +15,7 @@ export function tlama(prid){
   g.setAttribute(name,new T.BufferAttribute(b,size))
  }
  g.setIndex(new T.BufferAttribute(ix,1));
- g.setAttribute('color',new T.BufferAttribute(barvy(a,n),4,true));
+ g.setAttribute('color',new T.BufferAttribute(barvy(obr,a,9),4,true));
  const ae=new Uint8Array(n*4);
  for(let i=0;i<n;i++){ae[4*i]=42;ae[4*i+2]=a[9*i+1]<-.1?16:64}
  g.setAttribute('ae',new T.BufferAttribute(ae,4,true));g.computeBoundingBox();return g

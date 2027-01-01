@@ -212,7 +212,7 @@ export function okoli(S,fp,nb,cx,cz){
   if(n!=1||!S.kb&&Math.hypot(x-93,z-31)<11)continue;
   const a=Math.hypot(x-S.K.cx,z-S.K.cz);
   if(!S.kb&&a<6.45)continue;
-  if(!S.kb&&a<8.7&&v<.65||v<.064*(MISTO[S.P]?.trsy??1)||v<.27&&S.P==0&&S.tem[S.i(i,j)]==1)
+  if(!S.kb&&a<8.7&&v<.65||v<.064*(MISTO[S.P]?.trsy??1)||v<(S.plan?.16:.27)&&S.P==0&&S.tem[S.i(i,j)]==1)
    d.housti.dej(x,0,z,.54+v,0,i+j,0,fp?1:.64,.84);
  }
 }

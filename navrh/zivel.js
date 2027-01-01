@@ -18,7 +18,7 @@ export function ohen(sc){
 }
 export function knoty(C,m){
  C.knoty=[-1,0,1].map(s=>{
-  const p=new T.Vector3(s*.12,s?-.473:-.463,0).applyMatrix4(m);
+  const p=new T.Vector3(s*.115,s?-.452:-.474,0).applyMatrix4(m);
   p.y+=(C.fp?0:vyska(C.G.h.z))-vyska(p.z);return p;
  });
 }

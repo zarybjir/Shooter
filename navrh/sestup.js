@@ -90,7 +90,7 @@ function schody(G){const n=G.patro+1;if(n%3||G.hlub)return kusy(n).filter(k=>maK
 function dolu(kam){const G=C.G;if(kam>=0)G.kam=kam;if(G.patro%3==2&&!G.dalsi&&!G.hlub&&kam!=6){G.dalsi=1;G.stav='vitez';G.vit=.8;zvuk.hraje=false;return}G.stav='propad';G.pt=.7;ruch('zlomek');C.ui.propad()}
 // prasklá zeď padla: chodba za ní se odkryje
 function tajna(k,ticho){const G=C.G,S=C.S,h=G.hrany.find(h=>h.zed?.includes(k));if(!h)return;for(const q of h.zed)if(S.t[q]==7){S.t[q]=2;S.data[q*4]=2;S.bourano.add(q)}h.vid=1;const xs=h.k.map(k=>k%92),ys=h.k.map(k=>k/92|0);S.odkryj(h.k,min(...xs),min(...ys),max(...xs),max(...ys));(h.a.typ=='tajna'?h.a:h.b).zn=1;if(ticho)return;ruch('tajna');C.ui.vzal('A hidden passage',true);C.ui.mapaK?.()}
-function mapa(t){for(const m of C.G.mist)if(!t||m.typ==t)m.zn=1;C.ui.mapaK?.()}
+function mapa(t){for(const m of C.G.mist)if(t?m.typ==t:m.typ!='tajna')m.zn=1;C.ui.mapaK?.()}
 let tKl=0;
 function krok(dw){const G=C.G,h=G.h,S=C.S;if(G.snura&&(G.snT-=dw)<=0){G.snT=G.boj?9:6.5-Math.min(2.5,G.patro*.9);G.snZ=0;if(!G.boj)ruch('zvonecek'+min(3,G.patro))}G.snZ=(G.snZ??9)+dw;G.V.t+=dw;rozsvitPred();const id=S.mist(h.x,h.z),m=m_(id);if(C.pl.jede()){C.pl.krok(dw);if(G.mz)return}else
  if(m&&m!=G.m&&(!G.boj||m==G.mb||m.typ=='tajna')&&h.x>m.x0*TS+.7&&h.x<(m.x1+1)*TS-.7&&h.z>m.y0*TS+.7&&h.z<(m.y1+1)*TS-.7){for(const b of G.body)if(b.uz&&b.m==m)b.uz=1;vstup(m);if(G.mz)return}
