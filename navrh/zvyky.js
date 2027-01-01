@@ -32,7 +32,7 @@ uskok(){const G=C.G,h=G.h;if(!u('rozlouc')||!boj())return;const c=C.cilOd(h.x,h.
 prebytek(n){const h=C.G.h;if(!u('cise')||!boj()||h.stit>0)return;if((h.zCi=(h.zCi||0)+n)<4-u('cise'))return;h.zCi=0;h.stit=1;ruch('nabitoS');C.fx({k:'kruh',x:h.x,z:h.z,r0:3,r1:.8,t:.35,m:.35,c:'#a9d8ff'})},
 zraneni(d=1,sx,sz){const G=C.G,h=G.h;if(!boj())return;
  if(u('zast')&&sx!=null){const e=G.foes.filter(ziv).sort((a,b)=>hypot(a.x-sx,a.z-sz)-hypot(b.x-sx,b.z-sz))[0];if(e&&hypot(e.x-sx,e.z-sz)<9){e.zvM=G.t+8;e.zvH=(e.zvH||0)+d;ruch('klep')}}
- if(u('dech')&&!G.boj.zvD&&h.hp>0&&h.hp*3<h.mhp){G.boj.zvD=1;G.zl=max(G.zl,2);for(const w of h.zbr){w.nab=w.s.nab;w.pre=0}C.vy.vrat(999);if(u('dech')>1)C.lec(5);ruch('zlomek');C.fx({k:'kruh',x:h.x,z:h.z,r0:.5,r1:8,t:.5,m:.5,c:'#6eeaff'});C.ui.vzal('Second wind',true)}},
+ if(u('dech')&&!G.boj.zvD&&h.hp>0&&h.hp*3<h.mhp){G.boj.zvD=1;G.zl=max(G.zl,2);{const w=h.zbr[0];w.nab=w.s.nab;w.pre=0}C.vy.vrat(999);if(u('dech')>1)C.lec(5);ruch('zlomek');C.fx({k:'kruh',x:h.x,z:h.z,r0:.5,r1:8,t:.5,m:.5,c:'#6eeaff'});C.ui.vzal('Second wind',true)}},
 nasobek(e){return u('zast')>1&&e.zvM>C.G.t?2:1},
 zabiti(e,a,o){const G=C.G,h=G.h;
  if(e.zvM>G.t&&e.zvH>0){const n=e.zvH;e.zvH=0;C.lec(n,1);C.fx({k:'kruh',x:h.x,z:h.z,r0:2.4,r1:.5,t:.3,m:.3,c:'#a9ecc2'});C.fx({k:'blesk',x:e.x,z:e.z,x2:h.x,z2:h.z,t:.2,m:.2,c:'#ff9ad0'});ruch('vezmi')}

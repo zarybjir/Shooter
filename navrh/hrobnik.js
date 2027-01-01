@@ -1,4 +1,4 @@
-import{odstin}from'./patina.js';import{klouby,palec,VOLNA}from'./uchopy.js';
+import{odstin}from'./patina.js';import{klouby,palec,VOLNA,VR}from'./uchopy.js';
 export const portret=new URLSearchParams(globalThis.location?.search).get('model')!=='classic';
 // Hrobník: vlastní model hrdiny podle předlohy v dokumentace/hrobnik_predloha.jpg. Kožený kabát s krátkým pláštěm, bandalír s kolíky a náboji, stříbrný kříž,
 // šedý plnovous, klobouk, lopata na zádech a havran na rameni. Díly přepisují D.hrob, zbraně zůstávají v zbrojnice.js. Počátky jsou v kloubech, končetiny míří po -Y, dopředu je +Z.
@@ -168,13 +168,13 @@ function prst(k,J,r0,r1,ru,pal=0){const m=J.length-1,B=[J[0]];for(let i=0;i<m;i+
  k.pl(k.vl?nf:'#b9958a',(u,v)=>{const x=(u-.5)*2,t=1-.62/m+(.62/m-sp*.3)*v,w=.118*(1-.18*v);return G(t,.5+x*w,1,(1-x*x)*.0009+(v<.12?-.0008:.0003)-.0011*x*x)},7,8);
  // prst rukavice s roztřepeným zahnutým lemem
  k.znak=0;k.pl(k.vl?kozR((u,v)=>v*ru):RUK,(u,v)=>G(v*ru*(1-.02*sin(u*31)*hl(.8,1,v)),u,(1.15+.02*sin(v*19))*(v>.92?1-.12*((v-.92)/.08)**2:1)),16,14)}
-function ruk(k){const v=1.12,P=(x,y,z)=>[x*v,y*v,z*v];
+function ruk(k){const v=1.12*VR,P=(x,y,z)=>[x*v,y*v,z*v];
  // dlaň od zápěstí ke kloubům: hřbet míří na -X, polštář palce je nahoře na vnitřní straně
- const ob=(a,z,o=0)=>{const t=(z+.108)/.128,s=sin(a),c=cos(a),hy=tab([[0,.0255],[.2,.0265],[.45,.037],[.8,.0425],[1,.0405]],t)[1]+o,hx=tab([[0,.0185],[.2,.0175],[.5,.0175],[.85,.0135],[1,.0125]],t)[1]+o,pal=.0095*max(0,c)*G2(s-.55,z+.045,.5,.03)+.005*max(0,c)*G2(s+.6,z+.04,.45,.03),sl=.0016*max(0,-c)*max(0,cos(s*7.2))**4*hl(.3,.7,t);return[-.0225+c*hx+pal-sl,-.0405-.002*(1-t)+s*hy,z]};
+ const ob=(a,z,o=0)=>{const t=(z+.108)/.128,s=sin(a),c=cos(a),hy=tab([[0,.0255],[.2,.0265],[.45,.037],[.8,.0425],[1,.0405]],t)[1]+o,hx=tab([[0,.0185],[.2,.0175],[.5,.0175],[.85,.0135],[1,.0125]],t)[1]+o,pal=.0095*max(0,c)*G2(s-.55,z+.045,.5,.03)+.005*max(0,c)*G2(s+.6,z+.04,.45,.03),sl=.0016*max(0,-c)*max(0,cos(s*7.2))**4*hl(.3,.7,t);/* hřbet silnější, vnitřní plocha dlaně zůstává, kde byla */return[-.0225+c*hx*(c<0?1.34:1)+pal-sl,-.0405-.002*(1-t)+s*hy,z]};
  k.mat('kuze');k.pl(RUK,(u,v)=>{const q=Math.sqrt(max(0,1-hl(.9,1,v)**2)),p=ob(u*2*PI,-.108+.128*v);return P(-.0225+(p[0]+.0225)*q,-.0405+(p[1]+.0405)*(.3+.7*q),p[2])},26,20);
  // tvar podle zbraně: Telo a Ruce sem dají spočítaný úchop, jinak je ruka volně pokrčená
- const U=k.uch||VOLNA;for(let i=0;i<4;i++){const r=[.0113,.0117,.0113,.0101][i];prst(k,klouby(i,U.f[i],U.u&&k.zrc<0),r,r*.84,i==0?.44:.4)}
- prst(k,palec(U.p,k.zrc>0&&!k.pesQ,U.u&&!(k.zrc>0&&!k.pesQ)),.0145,.0112,.58,1);k.mat('kuze');
+ const U=k.uch||VOLNA;for(let i=0;i<4;i++){const r=[.0113,.0117,.0113,.0101][i]*VR*1.14;prst(k,klouby(i,U.f[i],U.u&&k.zrc<0),r,r*.84,i==0?.44:.4)}
+ prst(k,palec(U.p,k.zrc>0&&!k.pesQ,U.u&&!U.t&&!(k.zrc>0&&!k.pesQ)),.0145*VR*1.1,.0112*VR*1.14,.58,1);k.mat('kuze');
  // řemínek a obvaz přes dlaň
  k.mat('kuze');
  // šikmý obvaz od palce k hraně dlaně, řemínek na zápěstí a holé zápěstí

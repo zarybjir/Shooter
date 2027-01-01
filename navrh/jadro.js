@@ -257,8 +257,8 @@ export const mZeme=new T.ShaderMaterial({uniforms:{...U,uStred:{value:new T.Vect
   gl_FragColor=vec4(tm,1.);return;}
  if(uLev>.5){vec4 s=vec4(dl(t+vec2(-1,0)).x,dl(t+vec2(1,0)).x,dl(t+vec2(0,-1)).x,dl(t+vec2(0,1)).x),r=vec4(f.x,2.-f.x,f.y,2.-f.y);vec2 wp=p+(texture2D(uDet,p*.05).rg-.5)*4.5+(texture2D(uDet,p*.21).rg-.5)*1.4;vec4 a=texture(uPa,vec3(p/12.,te(wp)));vec3 al=a.rgb*a.rgb*1.05;/* hranice povrchů zvlněná i na nízkém stupni, jinak jsou z cest schody */float d=9.;
   bool pr=m.x>7.5,ka=m.x>2.5&&m.x<3.5;
-  if(pr||ka){float k=pr?8.:3.;vec2 kr=vec2(1.5);if(abs(s.x-k)>.5)kr.x=min(kr.x,r.x);if(abs(s.y-k)>.5)kr.x=min(kr.x,r.y);if(abs(s.z-k)>.5)kr.y=min(kr.y,r.z);if(abs(s.w-k)>.5)kr.y=min(kr.y,r.w);float e=1.5-length(1.5-kr)-.3;
-   if(e>0.){float z=texture2D(uDet,p*.08+uCas*.01).r;vec3 o;if(pr)o=li(uDno)*(.012+.05*z);else if(uKap>1.5&&uKap<2.5)o=mix(vec3(.09,.03,.015),vec3(1.7,.5,.07),smoothstep(.35,.75,z));else{vec3 l=sv(p);o=mix(li(uTox2)*.4,li(uTox)*.42,z)*(.5+l*l*.9+li(uKeyC)*.5);}if(e<.12)o=o*1.8+.02;gl_FragColor=vec4(o,1.);return;}
+  if(pr||ka){float k=pr?8.:3.;vec2 kr=vec2(1.5);if(abs(s.x-k)>.5)kr.x=min(kr.x,r.x);if(abs(s.y-k)>.5)kr.x=min(kr.x,r.y);if(abs(s.z-k)>.5)kr.y=min(kr.y,r.z);if(abs(s.w-k)>.5)kr.y=min(kr.y,r.w);float e=1.5-length(1.5-kr)-.3;/* břeh zvlněný jako na vyšších stupních */if(ka)e+=(texture2D(uDet,p*.071+.4).r-.5)*.8+(texture2D(uDet,p*.17).g-.5)*.5;
+   if(e>0.){float z=texture2D(uDet,p*.08+uCas*.01).r;vec3 o;if(pr)o=li(uDno)*(.012+.05*z);else if(uKap>1.5&&uKap<2.5)o=mix(vec3(.09,.03,.015),vec3(1.7,.5,.07),smoothstep(.35,.75,z));else{vec3 l=sv(p);o=mix(li(uTox2)*.4,li(uTox)*.42,z)*(.3+l*l*.7+li(uKeyC)*.28);}if(e<.1)o=o*1.5+.008;gl_FragColor=vec4(o,1.);return;}
    al*=.55;}
   if(!ven){if(pev(s.x)>.5)d=min(d,r.x);if(pev(s.y)>.5)d=min(d,r.y);if(pev(s.z)>.5)d=min(d,r.z*.8);if(pev(s.w)>.5)d=min(d,r.w*1.1);}al*=mix(.42,1.,smoothstep(0.,1.25,d));
   if(m.x>3.5&&m.x<4.5)al*=mix(.12,.5,smoothstep(.15,.2,length(fract(p*1.5)-.5)));

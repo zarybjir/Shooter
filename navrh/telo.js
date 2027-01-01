@@ -164,7 +164,7 @@ function sestav(hu,vybava=false){const O=klid(),k=new Sit(hu),R=MIRY.hrob,dil=(n
 // pravá ruka má dvě podoby: ukazovák u spouště, nebo sevřenou pěst (lopata, volná ruka); druhá se schová
 const pest=(K,m)=>{K[m.pest?KB.rukP:KB.rukQ].makeScale(0,0,0);return m.pest?'rukQ':'rukP'};
 // skenovaný model má rukávy moc hubené, hlavně levý; kosti paží je rozšíří do stran
-const SILA={ramP:1.14,preP:1.1,ramL:1.36,preL:1.2};
+const SILA={ramP:1.3,preP:1.3,ramL:1.52,preL:1.42};
 // Prsty podle zbraně: při změně zbraně se v hotové síti přepíše jen tvar rukou (uchopy.js), počet bodů i barvy zůstávají. Hotové tvary se pamatují.
 const TVARY=new Map;function tvarRuky(g,q,uk){const R=g?.userData.ruce;if(!R)return;const A=R.akt||(R.akt={P:null,L:null});uk=UCHOPY[uk]?.[q]?uk:null;if(A[q]===uk)return;A[q]=uk;const kl=R.hu+q+uk;let t=TVARY.get(kl);
  if(!t){const k=new Sit(R.hu);k.vaz=()=>[0,0,0];k.lt='vlna';k.mt='latka';k.uch=uk?UCHOPY[uk][q]:null;k.zrc=q=='P'?-1:1;TELO_D.ruk(k);if(q=='L')k.zrcadli(0,0);else{k.zrc=1;k.pesQ=1;TELO_D.ruk(k)}t={p:new Float32Array(k._p),n:new Int16Array(k._n.map(x=>x*32767))};TVARY.set(kl,t)}
