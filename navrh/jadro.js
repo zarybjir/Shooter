@@ -96,18 +96,25 @@ export const LIT=`precision highp sampler2DShadow;uniform float uLev,uVidZ;unifo
  // světlo svíček a střel: směr se odhadne ze sklonu světelné mapy
  vec3 lampy(vec3 al,float met,float ro,vec3 w,vec3 n,vec3 v,float vy){vec2 p=w.xz+n.xz*.35;vec4 lm=texture2D(uSv,(p-uSvR.xy)/uSvR.zw+.5);vec3 a=svz(lm.rgb);const vec3 k=vec3(.35,.5,.15);const float e=.9;vec2 g=vec2(dot(sv(p+vec2(e,0.))-sv(p-vec2(e,0.)),k),dot(sv(p+vec2(0.,e))-sv(p-vec2(0.,e)),k));float m=dot(lm.rgb,k)+1e-4;float dy=clamp(lm.a/m,.05,6.)-w.y;
  vec3 l=normalize(vec3(g.x/m*1.35,dy*vy+(dy<0.?-.045:.045),g.y/m*1.35));
- float utlum=1./(1.+.45*pow(max(0.,-dy),2.));{float x=max(max(a.r,a.g),a.b),y=x/(1.+x*.24);y/=pow(1.+pow(y/1.9,4.),.25);a*=y/max(x,1e-4);}vec3 c=(a*a*2.15+a*.42)*utlum;return brdf(al,met,ro,n,v,l,c*1.65)+al*(1.-met*.7)*c*.18;}
+ float utlum=1./(1.+.45*pow(max(0.,-dy),2.));{float x=max(max(a.r,a.g),a.b),y=x/(1.+x*.24);y/=pow(1.+pow(y/1.9,4.),.25);a*=y/max(x,1e-4);}vec3 c=(a*a*2.15+a*.42)*utlum;
+ // U ohně zesílit osvětlenou stranu, zachovat odstín kouzel.
+ float ohen=smoothstep(.04,.44,c.r-max(c.g,c.b));
+ return brdf(al,met,ro,n,v,l,c*(1.65+.24*ohen))+al*(1.-met*.7)*c*(.18-.045*ohen);}
  vec3 okoli(vec3 al,float met,float ro,vec3 n,vec3 v){vec3 s=li(uAmb)*vec3(.69,.94,1.35),z=s*vec3(.5,.42,.4);vec3 a=mix(z,s,n.y*.5+.5);float f=1.-max(dot(n,v),0.);f=pow(f,4.)*(1.-ro*.75)*(1.-smoothstep(.82,1.,f)*.8);return a*(al*(1.-met)+mix(vec3(.04),al,met)*(1.1-ro)+f*.6);}
  // Scénické světlo jen na postavy: zepředu shora je zvedne z podlahy, zezadu jim obkreslí hranu. V jasném místě ustoupí, L = světlo, které na postavu už dopadá.
  vec3 scena(vec3 al,vec3 n,float nv,float L){float k=mix(1.,.16,smoothstep(.05,.75,L)),hr=1.-smoothstep(.86,1.,nv);
   al=max(mix(vec3(dot(al,vec3(.3,.5,.2))),al,1.7),0.);// sytější, aby přisvětlení nevybělilo poznávací barvu
-  return (al+.012)*uPosv.x*k*(.16+max(dot(n,vec3(-.36,.74,.57)),0.))*vec3(.94,1.,1.09)+(li(uRimC)*.6+vec3(.22,.27,.34))*uPosv.y*mix(1.,.35,smoothstep(.1,1.,L))*pow(nv,2.6)*hr*(.35+.65*smoothstep(-.3,.7,n.y-n.z*.4));}
+  return (al+.012)*uPosv.x*k*(.16+max(dot(n,vec3(-.36,.74,.57)),0.))*vec3(.94,1.,1.09)+(li(uRimC)*.68+vec3(.195,.295,.415))*uPosv.y*mix(1.,.35,smoothstep(.1,1.,L))*pow(clamp(nv,0.,1.),2.32)*hr*(.35+.65*smoothstep(-.3,.7,n.y-n.z*.4));}
  vec3 dalka(vec3 o,vec3 w){o*=znam(w);if(uMl.a<=0.)return o;float d=distance(w,cameraPosition);float ml=texture2D(uDet,w.xz*.032+vec2(.005,-.003)*uCas).r;
  // Mlha sleduje podlahu i po schodech. Blízké cíle si podrží kontrast.
  float y=w.y-uPrizemi*sign(w.z-66.)*clamp((abs(w.z-66.)-10.)*.4,0.,3.2);
  float b=max(0.,d-2.);
  float f=1.-exp(-b*(.008+.044*smoothstep(.29,.7,ml)*exp(-max(0.,y)*1.12))-b*b*.00083);
- return mix(o,uMl.rgb*vec3(.64,.94,1.04)*mix(.35,1.,znam(w)),f*uMl.a);}
+ // Studená vrstva za postavami. V popředí zachovat původní kontrast.
+ float hloubka=smoothstep(7.,23.,d);
+ vec3 mlha=uMl.rgb*mix(vec3(.64,.94,1.04),vec3(.54,.91,1.18),hloubka);
+ float zaves=f+(1.-f)*hloubka*(.035+.055*ml);
+ return mix(o,mlha*mix(.35,1.,znam(w)),zaves*uMl.a);}
  // nejlevnější kreslení pro slabou grafiku (uLev): jedno světlo, světelná mapa, rovná mlha, bez stínů a textur povrchu
  vec3 lacine(vec3 al,vec3 w,vec3 n){vec3 l=sv(w.xz+n.xz*.35);l=(l*l*2.15+l*.42)*.66;l/=1.+.3*max(l.r,max(l.g,l.b));return al*(li(uAmb)*(1.5+.6*n.y)+li(uKeyC)*uKeyT*max(dot(n,uKey),0.)*.78+l);}
  vec3 dalkaL(vec3 o,vec3 w){o*=znam(w);if(uMl.a<=0.)return o;float b=max(0.,distance(w,cameraPosition)-2.);return mix(o,uMl.rgb*vec3(.64,.94,1.04),(1.-exp(-b*.017-b*b*.00083))*uMl.a);}`;
@@ -334,7 +341,7 @@ export const mZeme=new T.ShaderMaterial({uniforms:{...U,uStred:{value:new T.Vect
  vec3 o=okoli(al,0.,ro,n,v)*ao+brdf(al,0.,ro,n,v,uKey,mes*mix(1.,ao,.6))+lampy(al,0.,ro,vW,n,v,.5)*mix(1.,ao,.7);
  float fres=pow(1.-clamp(dot(n,v),0.,1.),3.);
  // v kaluži se zrcadlí nebe a vzdálenější světla
- if(vl+vlh>.02){vec3 lesk=sv(p-v.xz*min(5.,1.65/max(.2,v.y)));o+=(vl+.25*vlh)*ao*((li(uAmb)*.55+li(uKeyC)*uKeyT*.05)*(.3+.35*mk)*(.2+fres*1.4)+lesk*lesk*(.05+.32*fres));}
+ if(vl+vlh>.02){vec3 lesk=sv(p-v.xz*min(5.,1.65/max(.2,v.y)));o+=(vl+.25*vlh)*ao*((li(uAmb)*.55+li(uKeyC)*uKeyT*.05)*(.3+.35*mk)*(.2+fres*1.4)+lesk*lesk*(.055+.42*fres));}
  o+=kov*li(uKeyC)*uKeyT*.022*(.3+luna*st);
  if(te_>-8.){
   if(uKap>1.5&&uKap<2.5)o+=al*vec3(3.4,1.05,.2)*pow(breh,2.)*(.8+.2*sin(uCas*1.3))+vec3(.5,.09,.01)*smoothstep(-.12,.0,te_)*.5;
