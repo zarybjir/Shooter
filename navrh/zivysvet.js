@@ -115,7 +115,7 @@ function krok(dt){if(!jde())return;const G=C.G,hr=G.h,f=F=stav(),na=C.na,w=C.zb?
  if(w){if(w!==wId||w.nab>nab)wId=w;else if(w.nab<nab)hluk(hr.x,hr.z,15);nab=w.nab;if((f.vT=(f.vT||0)-dt)<0){f.vT=.22;varuj();if((f.prT=(f.prT||0)-.22)<0){f.prT=C.G.boj&&!C.G.boj.kon?8:3;presun(na)}}}
  for(const h of f.hav)krokH(h,dt);for(const d of f.dir)if(abs(d.x-hr.x)<26&&abs(d.z-hr.z)<22)krokD(d,dt,na);else if(d.st!='klid')d.kl-=dt;for(const q of f.kyv)if(abs(q.vx)+abs(q.vz)>.05||na(q.x,q.z,7))krokK(q,dt);if(f.chr.length)krokC(f,dt,na);if(f.soc.length)krokS(f,dt,na)}
 function kresli(dt,c0,sv,X,na){if(!jde())return;krok(dt);const f=F,hr=C.G.h,m=mnoz();
- for(let i=ceil(f.hav.length*m);i--;){const h=f.hav[i];if(h.st!='pryc'&&na(h.x,h.z-h.y*.5,2+h.y*.4)&&(h.st=='let'||vid(h.x,h.z)))kresliH(h,X,c0)}
+ for(let i=ceil(f.hav.length*m);i--;){const h=f.hav[i];if(h.st!='pryc'&&na(h.x,h.z-h.y*.5,2+h.y*.4)&&(vid(h.x,h.z)||h.st=='let'&&!S.dl(h.x/2|0,h.z/2|0)))kresliH(h,X,c0)}
  for(const d of f.dir){if(!na(d.x,d.z,4)||!vid(d.x,d.z+1))continue;S.d.zsDira.dej(d.x,0,d.z,1);if(d.st=='pryc')continue;for(let i=ceil(d.l.length*max(.5,m));i--;){const k=d.l[i];if(k.pryc)continue;const b=k.v>2;S.d.zsKrysa.dej(k.x,b?abs(sin(c0*17+k.f))*.07:0,k.z,1.35,b?sin(c0*17+k.f)*.16:k.v?0:.03*sin(c0*11+k.f),k.a,0)}}
  for(const q of f.kyv)if(na(q.x,q.z,q.dal?7:4)&&(q.dal?!S.plan||S.vis[floor(q.z/2)*MW+floor(q.x/2)]>.2:vid(q.x,q.z)))kresliK(q);
  for(const c of f.chr){if(!na(c.x,c.z,4)||!vid(c.x,c.z+1))continue;if(c.zed){if(!C.fp&&vyskaV({...c.zed,a:0,v:1},hr)<.75)continue;S.d.zsKonz.dej(c.x,c.y,c.z-.68,1.3)}sv.dej(c.x+sin(c.a)*1.1,c.z+cos(c.a)*1.1,3.6,'#b4c6ea',.55,c.y+1.2);C.ms.dej('chrlic',c.x,c.y,c.z,{a:c.a,s:c.s,c:[2,2,2.1],cast:{head:[c.nh,c.h,c.h*.14]}})}
