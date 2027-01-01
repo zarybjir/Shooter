@@ -1,53 +1,53 @@
-// Utopená ves: ulice, náměstí, kanál a kostel v laguně. Některé domy se dají projít a zkracují cestu, střechy domů, za kterými hrdina stojí, klesnou (plan.domy).
-// Úkol patra: ve školním dvoře leží klika od stavidla, u mlýna se jí stavidlo zvedne, voda opadne a dveře kostela povolí.
-import{Plan,rn,rs,ri,los,mich,hladce,kroky,odCary}from'./plan.js';
-const{PI,abs,min,max,hypot,sin,cos,atan2,round}=Math;
-// témata: 0 dlážděná ulice, 1 bláto, 2 dlaždice kostela, 3 prkna (domy a mola)
-export function ves(S){
- const P=new Plan(S,3),zr=rn()<.5,X=x=>zr?184-x:x,p=(x,z)=>[X(x),z],b=l=>hladce(l.map(q=>p(...q)),6),A=a=>zr?-a:a,z_=(t,n,x,z,o)=>P.zona(t,{n,x:X(x),z,...o});
- const el=(x,z,a,c,f=rn()*6)=>(u,v)=>{const q=atan2(u-X(x),v-z);return hypot((u-X(x))/a,(v-z)/c)<1+.06*sin(q*3+f)+.04*sin(q*7+f)},ob=(x,z,w,h)=>(u,v)=>abs(u-X(x))<w&&abs(v-z)<h;
- const st=z_('start','The Ferry Steps',14,102),hi=z_('boj','High Street',48,98),tr=z_('boj','Market Square',98,90,{hlavni:1}),ry=z_('boj','Fishers’ Row',146,104),ml=z_('boj','The Mill Race',156,52,{hlavni:1}),sk=z_('boj','The Schoolyard',32,46,{hlavni:1}),ka=z_('boj','The Stepping Stones',62,62),hb=z_('straz','The Churchyard',38,16,{}),
-  ho=z_(rn()<.5?'kram':'udalost','The Lamplighter Inn',52,80),si=z_(ho.typ=='kram'?'udalost':'kram','The Net Loft',130,76),po=z_('poklad','The Bell Cellar',174,82),bo=z_('boss','The Drowned Church',100,33);
- // ---- podlaha: ulice širší než devět jednotek, za nimi domy ----
- const hl=b([[14,102],[30,99],[50,98],[72,101],[92,97],[112,99],[134,100],[150,97],[172,101]]),sev=b([[32,98],[22,82],[22,66],[30,52]]),mly=b([[150,97],[160,82],[158,66],[156,54]]),kam=b([[48,50],[60,58],[70,68],[82,80],[92,88]]);
- P.ulice(hi,sev,4.6,0);P.pln(sk,el(32,46,20,15),1);P.ulice(ka,kam,7.5,1);P.pln(tr,el(98,92,24,13),0);P.ulice(ry,hl.filter(q=>abs(q[0]-X(0))>118),6,0);P.ulice(tr,hl.filter(q=>{const u=abs(q[0]-X(0));return u>74&&u<121}),6,0);P.ulice(hi,hl.filter(q=>{const u=abs(q[0]-X(0));return u>24&&u<77}),5.6,0);P.pln(st,el(14,102,11,9),0);
- P.pln(ry,(u,v)=>{const q=zr?184-u:u;return q>118&&q<178&&v>100&&v<126},3);P.ulice(ml,mly,4.8,0);P.pln(ml,el(156,50,19,15),1);
- // laguna s kostelem, hráz k jeho dveřím vede z náměstí
- const lag=(u,v)=>{const q=max(abs(u-X(100))-29,abs(v-33)-14);return q<8+2*sin(u*.21)+1.5*cos(v*.33)&&q>=0};P.pln(tr,(u,v)=>lag(u,v)&&!S.t[P.i(u,v)],0);P.ulice(tr,[p(100,92),p(100,48)],5,0);P.pln(bo,ob(100,33,28,14),2);
- P.pln(hb,el(38,16,19,9.5),1);P.ulice(hb,[p(34,22),p(34,28)],2.6,1);P.ulice(sk,[p(34,30),p(34,36)],2.6,1);
- // domy s průchodem: prkenná podlaha, dveře do dvou ulic
- P.pln(ho,ob(52,80,9,6),3);P.ulice(ho,[p(52,84),p(52,90)],1.9,3);P.ulice(hi,[p(52,90),p(52,96)],2.4,0);P.ulice(ho,[p(58,76),p(66,70)],1.9,3);
- P.pln(si,ob(130,76,9,6),3);P.ulice(si,[p(128,80),p(128,88)],1.9,3);P.ulice(ry,[p(128,88),p(128,98)],2.4,0);P.ulice(si,[p(137,74),p(150,72)],1.9,3);P.ulice(ml,[p(150,72),p(157,72)],2.4,0);
- P.pln(po,ob(174,82,5,5),3);P.ulice(po,[p(170,83),p(165,83)],1.9,3);P.ulice(ml,[p(166,83),p(159,83)],2.4,0);
- // ---- voda: laguna, kanál přes náměstí do přístavu, moře u mol ----
- P.volno(hl,3.4);P.volno([p(100,92),p(100,48)],3.4);P.volno(mly,2.8);P.volno(sev,2.8);P.volno(kam,2.6);P.vloz((u,v)=>lag(u,v)&&S.rm[P.i(u,v)]!=bo.id,3);
- const kan=b([[72,46],[78,62],[82,78],[80,92],[84,108]]);for(const[,,k]of P.pruh(kan,3.6))if(S.t[k]==1&&!P.holo.has(k))S.t[k]=3;
- const nah=b([[176,38],[168,48],[150,40],[138,44],[130,40]]);for(const[,,k]of P.pruh(nah,3.4))if(S.t[k]==1&&!P.holo.has(k))S.t[k]=3;
- const MOL=[126,143,160,173].map(x=>x+rs(-2,2));P.vloz((u,v)=>v>110&&!MOL.some(x=>abs(u-X(x))<2.8)&&S.rm[P.i(u,v)]==ry.id,3);P.barva((u,v)=>v>108&&S.rm[P.i(u,v)]==ry.id,3);
- // ---- brány ----
- const br=P.brana(bo,X(100),48,'z');P.hraz([p(72,19),p(72,47),p(128,47),p(128,19),p(72,19)],{n:'vesKostelZ',l:2.5,t:6,sir:1.2,otv:[[X(100),47,2.4]]});P.brana(po,X(167),83,'x');
- // most přes kanál, zábradlí mol, ploty školy
- for(const s of[-1,1])P.hraz(hl.filter(q=>abs(q[0]-X(81))<6).map(q=>[q[0],q[1]+s*4.4]),{n:'vesZabr',l:2,t:9,sir:.9});
- P.hraz(b([[16,56],[24,59],[30,60]]),{n:'vesPlot',l:2,t:9,sir:1});P.hraz(b([[40,59],[46,57],[50,53]]),{n:'vesPlot',l:2,t:9,sir:1});
- P.zatop(st);
- // ---- obsah ----
- const s=(n,x,z,o={})=>P.st(n,X(x),z,{...o,a:A(o.a||0)}),sv=(x,z,r=8,c='#ffb060',i=1.2,y=2.6)=>P.svetlo(X(x),z,r,c,i,y);
- s('vesLod',9,109,{a:.5,r:1.6});sv(20,97);s('vesLampa',20,96.4,{r:.35});
- s('pumpaV',98,90,{r:1.1});tr.z=94;tr.x=X(106);s('vesStan',84,86,{a:.3,r:1.6});s('vesStan',112,86,{a:-.35,r:1.6});s('vesStrom',115,97,{r:.9});for(const[x,z]of[[91,104],[74,95],[108,105]]){s('vesLampa',x,z,{r:.35,a:rs(-.5,.5)});sv(x,z-.6)}
- s('kolotocV',28,42,{r:1.9});s('vesHoup',40,44,{a:.5,r:.9});s('vesStrom',18,48,{r:.9});for(const[x,z]of[[44,38],[24,56]]){s('vesLampa',x,z,{r:.35});sv(x,z)}
- s('vesMlyn',172,44,{r:3.2,a:-PI/2});s('vesStavidlo',154,40,{rr:[[-2,0,.8],[2,0,.8]]});sv(154,43,9,'#ffb060',1.3);s('vesLampa',146,58,{r:.35});sv(146,58);
- for(const x of[130,152]){s('vesSite',x+rs(-3,3),106.5,{a:rs(-.3,.3),r:.9});}for(const[i,x]of[134,151,167].entries()){const k=P.i(X(x),118);if(S.t[k]==3)P.stav.push({n:'vesLodka',x:X(x),z:117+i*2-2,a:A(rs(-.5,.5)),s:1,sy:1,dal:4})}for(const x of MOL){s('vesKul',x-2.2,123,{r:.3});sv(x,121,6.5,'#ffc070',.9,1.6);s('vesLampa',x+1.8,122,{r:.3,s:.8})}
- s('vesKriz',30,12,{r:.8});s('vesKriz',48,14,{r:.8,a:.3});for(let i=0;i<9;i++){const q=p(rs(24,54),rs(9,22));if(P.volne(...q,1)&&abs(q[0]-X(34))>4)P.st('hrbNahrob'+ri(0,3),q[0],q[1],{r:.45,a:rs(-.3,.3)})}sv(38,10,8,'#a8e0d0',.9);
- for(const[x,z]of[[50,98],[156,70],[62,66],[24,78]]){s('vesLampa',x+4.2,z-4,{r:.35,a:rs(-.6,.6)});if(P.tile(X(x+4.2),z-4)!=1){P.stav.pop();S.ob.pop()}else sv(x+4.2,z-3.4)}
- sv(52,78,8,'#ffb060',1.3,2);sv(130,74,8,'#ffb060',1.3,2);s('vesStul',46,77,{r:1,a:.3});s('vesStul',124,73,{r:1,a:-.2});
- for(const[x,z]of[[82,38],[82,28],[118,38],[118,28]])s('vesLavice',x,z,{a:(x<100?1:-1)*.12,rr:[[-1.3,0,.7],[1.3,0,.7]]});s('vesOltar',100,23,{r:1.6});sv(100,25,10,'#b8f0e0',1.2,2);sv(76,42,7,'#ffb060',.9,1.6);sv(124,42,7,'#ffb060',.9,1.6);
- for(const q of[-1,1]){s('vesLampa',100+q*4.4,55,{r:.35});sv(100+q*4.4,53,9,'#ffb060',1.4,2.4)}for(const[x,z]of[[62,93],[38,94],[126,95],[142,96],[168,97],[88,82],[108,82]])sv(x,z,7.5,'#ffb868',1,2);
- // vraky a chaluhy ve vodě, trosky kostela v laguně
- for(let g=0,n=0;g<300&&n<46;g++){const x=rs(6,178),z=rs(6,126);if(S.t[P.i(x,z)]!=3)continue;P.stav.push({n:'vesRakos'+(n%2),x,z,a:rn()*6.3,s:rs(.8,1.3),sy:rs(.8,1.3)});n++}
- // ---- nepřátelé ----
- const g=(m,x,z,o={})=>P.skupina(m,X(x),z,{...o,cesta:o.cesta?.map(q=>p(...q))});
- g(hi,46,98,{rez:'hlidka',cesta:[[36,98],[66,100]],r:3});g(hi,23,74,{rez:'spi',r:3.4,pod:.8});g(tr,106,94,{r:5,pod:1.1});g(tr,100,68,{rez:'hlidka',cesta:[[100,60],[100,80]],r:2.6,pod:.7});g(ry,140,102,{r:4});g(ry,160,104,{rez:'spi',r:4,pod:.8});g(sk,33,46,{r:5,pod:1.5});g(ka,64,62,{rez:'spi',r:3.5,pod:.9});g(ml,154,50,{rez:'stoji',r:5,pod:1.4});
- P.domy();P.zvonice=null;P.strZ=(x,z)=>abs(x-X(100))<31&&z<22&&z>8;P.kostel={x:X(100),z:33};
- P.st('vesKostel',X(100),33,{strecha:bo.id,dal:34});
- P.mody=['vesKlika'];P.skola=sk;P.klika=[X(36),49];P.stav_=[X(154),45];
- const K=P.hotovo(st,{jm:'ves',tt:T=>[T[0],{...T[1],zem:'louka'},T[2],{...T[3],zem:'prkna',vz:null}],boss:bo,brana:br,zkratka:null,zona0:tr});P.chyba=P.souvisla(st,[P.klika,P.stav_,[br.x,br.z+3]]);return K}
+// Utopená ves: náměstí, dvory a mola propojené uličkami mezi domy, kostel v laguně a kanál napříč vsí. Půdorys vymýšlí generátor pokaždé znovu.
+// Úkol patra: ve škole leží klika od stavidla, u mlýna se jí stavidlo zvedne, voda opadne a dveře kostela povolí.
+import{rn,rs,ri,los,mich,hladce,kroky,odCary}from'./plan.js';import{postavPatro}from'./kostraPatra.js';
+const{PI,abs,min,max,hypot,sin,cos,atan2,round}=Math,MW=92;
+// témata: 0 dlážděná ulice, 1 zarostlý dvůr, 2 dlaždice kostela, 3 prkna (domy a mola)
+const DRUHY={
+ skola:{n:['The Schoolyard','The Playground'],r:[17,13],tem:1,rezy:['stoji']},
+ mlyn:{n:['The Mill Race','The Tide Mill'],r:[17,13],tem:1,rezy:['stoji']},
+ trh:{n:['Market Square','The Fish Market'],r:[20,13],tem:0,rezy:['stoji','hlidka']},
+ mola:{n:['Fishers’ Row','The Landing','The Net Wharf'],r:[21,13],tem:3,rezy:['stoji','spi']},
+ dvur:{n:['Tanners’ Yard','Coopers’ Yard','The Wash House'],r:[14,11],tem:0,rezy:['stoji','spi']},
+ zahrada:{n:['The Allotments','The Parson’s Garden'],r:[16,12],tem:1,rezy:['spi','stoji']},
+ kameny:{n:['The Stepping Stones','The Ford'],r:[17,12],tem:1,rezy:['spi','stoji']},
+ studna_:{n:['The Pump Green','The Crossroads'],r:[14,11],tem:0,rezy:['hlidka','stoji']}};
+const sv=(P,x,z,r=8,c='#ffb060',i=1.15,y=2.6)=>P.svetlo(x,z,r,c,i,y),lam=(P,x,z)=>{P.st('vesLampa',x,z,{r:.35,a:rs(-.6,.6)});sv(P,x,z+.5)};
+const kus=(P,m,n,r,o={},J)=>{const q=P.misto(m,r,{cesta:0,od:J,l:o.l??5,kraj:o.kraj,ukraje:o.ukraje});if(!q)return null;J?.push({x:q[0],z:q[1]});if(n)P.st(n,q[0],q[1],{r,...o.st,a:o.st?.a??rs(-.5,.5)});return q};
+const STYL={kde:3,jm:'ves',boss:{w:28,h:14,pas:10,druh:3,brana:15,hraz:4,n:'The Drowned Church',tem:2},druhy:DRUHY,nutne:['skola','mlyn'],nBoj:[6,8],
+ predpoli:{n:['The Church Steps','The Causeway Green'],druh:'predpoli',rx:18,rz:10,tem:0},straz:{n:['The Churchyard','The Drowned Plot'],druh:'hrbitov',rx:15,rz:11,tem:1},kram:{n:['The Lamplighter Inn','The Ferry Inn'],druh:'hostinec',rx:10,rz:8,tem:3},udalost:{n:['The Net Loft','The Rope Loft'],druh:'puda',rx:10,rz:8,tem:3},zakouti:{n:['The Back Step','The Blind Alley'],druh:'zakouti',rx:9,rz:7.5,tem:0},start:{n:'The Ferry Steps',druh:'prevoz',rx:11,rz:9,tem:0},
+ rozloz:{tem:0,temUl:0,mezera:1.27,okraj:1.02,vlny:3.2,dalUl:13,sirUl:4.7},cesty:[2.6,2.2,0],poklad:{n:'The Bell Cellar',ven:1,tem:3},
+ tt:T=>[T[0],{...T[1],zem:'louka'},T[2],{...T[3],zem:'prkna',vz:null}],
+ // kanál od kraje ke kraji a voda u mol; cesty zůstanou suché a vznikne na nich most
+ voda(P,L){const{S}=P,a=rn()<.5,A=a?[[rs(30,150),2],[rs(40,144),66],[rs(30,150),130]]:[[2,rs(30,100)],[92,rs(30,104)],[182,rs(30,100)]],c=hladce([A[0],[(A[0][0]+A[1][0])/2+rs(-16,16),(A[0][1]+A[1][1])/2+rs(-10,10)],A[1],[(A[1][0]+A[2][0])/2+rs(-16,16),(A[1][1]+A[2][1])/2+rs(-10,10)],A[2]],8);P.kanal=c;
+  for(const[,,k]of P.pruh(c,3.5))if(S.t[k]==1&&!P.holo.has(k)&&S.rm[k]!=P.zmb.id)S.t[k]=3;
+  for(const l of L)if(l.druh=='mola'){const d=P.dlazdice(l.m),z0=l.m.z+1,n=rs(0,7);for(const k of d){const x=k%MW*2+1,z=(k/MW|0)*2+1;if(z>z0+1&&((x+n)%15+15)%15>5.4&&!P.holo.has(k)&&S.t[k]==1)S.t[k]=3}}
+  for(const l of L)if(l.druh=='kameny'){const u=rs(.16,.24),n=rn()*9;for(const k of P.dlazdice(l.m)){const x=k%MW*2+1,z=(k/MW|0)*2+1;if(S.t[k]==1&&!P.holo.has(k)&&sin(x*u+n)+cos(z*u*1.3+n)>.55)S.t[k]=3}}},
+ deli(P,L){},
+ bossObsah(P,m,bo){const{S}=P,x=bo.x,z=bo.z;P.hraz([[x-28,z-14],[x-28,z+14],[x+28,z+14],[x+28,z-14],[x-28,z-14]],{n:'vesKostelZ',l:2.5,t:6,sir:1.2,otv:[[x,z+14,2.4]]});for(const[a,b]of[[-18,5],[-18,-5],[18,5],[18,-5]])P.st('vesLavice',x+a,z+b,{a:(a<0?1:-1)*.12,rr:[[-1.3,0,.7],[1.3,0,.7]]});P.st('vesOltar',x,z-10,{r:1.6});sv(P,x,z-8,10,'#b8f0e0',1.2,2);sv(P,x-24,z+9,7,'#ffb060',.9,1.6);sv(P,x+24,z+9,7,'#ffb060',.9,1.6);P.st('vesKostel',x,z,{strecha:m.id,dal:34});
+  for(const q of[-1,1]){P.st('vesLampa',x+q*3.4,z+21.5,{r:.35});sv(P,x+q*3.4,z+20,9,'#ffb060',1.4,2.4)}},
+ zaver(P,L){// most: zábradlí tam, kde cesta kříží kanál
+  const{S}=P;for(const e of P.hrany_)for(const[x,z,a]of kroky(e.cara,2))for(const s of[-1,1]){const d=(e.hl?2.6:2.2)+1,X=x+cos(a)*d*s,Z=z-sin(a)*d*s;if(P.tile(X,Z)==3&&P.tile(x,z)==1&&odCary(x,z,P.kanal)[0]<5&&!P.stav.some(v=>v.n=='vesZabr'&&hypot(v.x-X,v.z-Z)<1.6)&&!P.cesty.some(c=>c!=e.cara&&odCary(X,Z,c)[0]<2.2))P.hraz([[X-sin(a)*1,Z-cos(a)*1],[X+sin(a)*1,Z+cos(a)*1]],{n:'vesZabr',l:2,t:9,sir:.8})}
+  P.domy()},
+ ukol(P,L){const f=d=>L.find(l=>l.druh==d).m,sk=f('skola'),ml=f('mlyn'),q=P.misto(sk,1.8,{cesta:0,kraj:2}),w=ml.stav||P.misto(ml,1.8,{cesta:0});if(!q||!w)return'úkol';sk.hlavni=ml.hlavni=1;P.skola=sk;P.klika=q;P.stav_=w;P.mody=['vesKlika'];P.ukolMista.push({x:q[0],z:q[1]},{x:w[0],z:w[1]})},
+ ozdoby(P,L){const{S}=P;let i=0;for(const e of P.hrany_)for(const[x,z,a]of kroky(e.cara,e.hl?14:18)){const s=i++%2?1:-1,d=(e.hl?2.6:2.2)+1.2,X=x+cos(a)*d*s,Z=z-sin(a)*d*s;if(!P.volne(X,Z,.6)||P.cesty.some(c=>odCary(X,Z,c)[0]<2.4)||[...P.ukolMista,...P.veci].some(v=>hypot(v.x-X,v.z-Z)<3.5)||P.stav.some(v=>v.n=='vesLampa'&&hypot(v.x-X,v.z-Z)<9))continue;lam(P,X,Z)}
+  for(let g=0,n=0;g<900&&n<70;g++){const x=rs(4,180),z=rs(4,128),k=P.i(x,z);if(S.t[k]!=3)continue;n++;P.stav.push({n:'vesRakos'+(n%2),x,z,a:rn()*6.3,s:rs(.8,1.3),sy:rs(.8,1.3)})}
+  for(let g=0,n=0;g<500&&n<70;g++){const x=rs(4,180),z=rs(4,128),k=P.i(x,z);if(S.t[k]!=1||S.tem[k]!=1||P.holo.has(k))continue;n++;P.stav.push({n:'hrbTrava'+(n%2),x,z,a:rn()*6.3,s:rs(.8,1.3),sy:rs(.8,1.3)})}},
+ K:(P,bo)=>({kostel:{x:bo.x,z:bo.z},strZ:(x,z)=>abs(x-bo.x)<31&&z<bo.z-11&&z>bo.z-25}),
+ obsah:{
+ prevoz(P,m){const q=kus(P,m,'vesLod',1.6,{ukraje:3,st:{a:rn()*6}});sv(P,m.x,m.z-2,8);},
+ predpoli(P,m){const J=[];kus(P,m,'vesKriz',.8,{},J);kus(P,m,'vesStrom',.9,{kraj:2},J)},
+ skola(P,m){const J=[];kus(P,m,'kolotocV',1.9,{kraj:2},J);kus(P,m,'vesHoup',.9,{kraj:1,st:{r:.9}},J);kus(P,m,'vesStrom',.9,{},J);sv(P,m.x,m.z,9)},
+ // mlýn: kolo u kraje, stavidlo přes náhon; náhon je pruh vody za ním
+ mlyn(P,m){const{S}=P,J=[],q=P.misto(m,2.6,{cesta:0,kraj:3,n:200})||P.misto(m,1.8,{cesta:0,kraj:2});if(!q)return;for(const[,,k]of P.pruh([[q[0]-16,q[1]-4],[q[0]+16,q[1]-4]],2.2))if(S.rm[k]==m.id&&S.t[k]==1&&!P.holo.has(k))S.t[k]=3;P.st('vesStavidlo',q[0],q[1]-3.4,{rr:[[-2,0,.8],[2,0,.8]]});m.stav=[q[0],q[1]-.2];J.push({x:q[0],z:q[1]});sv(P,q[0],q[1],9,'#ffb060',1.3);const w=P.misto(m,1.8,{cesta:0,od:J,l:7,ukraje:2});if(w)P.st('vesMlyn',w[0],w[1],{r:2.6,a:rn()<.5?PI/2:-PI/2})},
+ trh(P,m){const J=[];kus(P,m,'pumpaV',1.1,{kraj:3},J);for(let i=0;i<3;i++)kus(P,m,'vesStan',1.6,{l:7},J);kus(P,m,'vesStrom',.9,{},J)},
+ mola(P,m){const J=[];for(let i=0;i<2;i++)kus(P,m,'vesSite',.9,{l:7},J);const d=P.dlazdice(m).filter(k=>P.S.t[k]==3);for(let i=0;i<3&&d.length;i++){const k=los(d),x=k%MW*2+1,z=(k/MW|0)*2+1;if(J.some(q=>hypot(q.x-x,q.z-z)<6))continue;J.push({x,z});P.stav.push({n:'vesLodka',x,z,a:rn()*6,s:1,sy:1,dal:4})}for(let i=0;i<4;i++)kus(P,m,'vesKul',.3,{l:3,ukraje:1},J);sv(P,m.x,m.z+3,9)},
+ dvur(P,m){const J=[];kus(P,m,'vesStan',1.6,{},J);kus(P,m,'vesStul',1,{},J);for(let i=0;i<2;i++){const q=P.misto(m,1,{cesta:0,od:J,l:4});if(q)P.rek(los(['bedna','lahve','sud0']),q[0],q[1])}sv(P,m.x,m.z-2,8)},
+ zahrada(P,m){const J=[];kus(P,m,'vesStrom',.9,{kraj:2},J);kus(P,m,'vesStrom',.9,{l:7},J);for(let i=0;i<4;i++){const q=P.misto(m,2,{cesta:0,kraj:1,od:J,l:5});if(!q)break;J.push({x:q[0],z:q[1]});P.hraz(rn()<.5?[[q[0]-3,q[1]],[q[0]+3,q[1]]]:[[q[0],q[1]-3],[q[0],q[1]+3]],{n:'vesPlot',l:2,t:9,sir:.9})}},
+ kameny(P,m){const J=[];kus(P,m,'vesKriz',.8,{},J);kus(P,m,'vesStrom',.9,{l:7},J)},
+ studna_(P,m){const J=[];kus(P,m,'pumpaV',1.1,{kraj:2},J);kus(P,m,'vesStrom',.9,{l:6},J);kus(P,m,'vesKriz',.8,{l:5},J)},
+ hrbitov(P,m){const J=[];kus(P,m,'vesKriz',.8,{kraj:1},J);for(let i=0;i<10;i++){const q=P.misto(m,1,{cesta:0,od:J,l:3});if(!q)break;J.push({x:q[0],z:q[1]});P.st('hrbNahrob'+ri(0,3),q[0],q[1],{r:.45,a:rs(-.3,.3)})}sv(P,m.x,m.z-2,9,'#a8e0d0',.9)},
+ hostinec(P,m){const J=[{x:m.x,z:m.z}];kus(P,m,'vesStul',1,{},J);kus(P,m,'vesStul',1,{},J);sv(P,m.x,m.z-1,8,'#ffb060',1.3,2)},
+ puda(P,m){const J=[{x:m.x,z:m.z}];kus(P,m,'vesSite',.9,{},J);kus(P,m,'vesStul',1,{},J);sv(P,m.x,m.z-1,8,'#ffb060',1.3,2)},
+ zakouti(P,m){kus(P,m,'vesKriz',.8);sv(P,m.x,m.z,7)}}};
+export const ves=S=>postavPatro(S,STYL);
