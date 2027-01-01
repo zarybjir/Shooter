@@ -3,7 +3,7 @@
 import{ul,uloz,pric,ulozBeh,nactiBeh}from'./ulozeni.js';import{ZB,nova}from'./zbrane.js';import{UD}from'./udalosti.js';import{kostiBehu}from'./skutky.js';import{citace,nastav}from'./seminko.js';import{KUSY}from'./farnost.js';import{REM}from'./posily.js';
 const VERZE=4;
 // co vzniká s patrem nebo jen na obrazovku, se do uložení nedává
-const VEN=new Set('spi skup akt hlad h mz V boj boss ob mn D mist hrany body m mb snura snP foes kul moje mraky vlny lah pap pruhy zle site tlak casy klon vir vez prst seky dest minc veci ohne fx sut hrudy kosti tela skv jis kou stiny nabk svet epi_ eSv eDy eSit mrt cary sul tav_ pril hrobM ukol nasl novSk novMat obn pred vedl zkus smT posk hav vr vrM zmena sala jamy drz'.split(' '));
+const VEN=new Set('zjev spi skup akt hlad h mz V boj boss ob mn D mist hrany body m mb snura snP foes kul moje mraky vlny lah pap pruhy zle site tlak casy klon vir vez prst seky dest minc veci ohne fx sut hrudy kosti tela skv jis kou stiny nabk svet epi_ eSv eDy eSit mrt cary sul tav_ pril hrobM ukol nasl novSk novMat obn pred vedl zkus smT posk hav vr vrM zmena sala jamy drz'.split(' '));
 const prosty=o=>{const p=Object.getPrototypeOf(o);return p===Object.prototype||p===null};
 // zápis hodnoty: zbraň zkráceně, místnost číslem, množina jako pole; funkce a modely se vynechají
 function zap(v,M,hl=0){if(v===null||typeof v=='string'||typeof v=='boolean')return v;if(typeof v=='number')return Number.isFinite(v)?v:undefined;if(typeof v!='object'||hl>7)return undefined;if(v instanceof Set)return{_s:[...v].map(q=>zap(q,M,hl+1))};if(Array.isArray(v))return v.map(q=>zap(q,M,hl+1)??null);if(!prosty(v))return undefined;if(M&&M.includes(v))return{_m:v.id};

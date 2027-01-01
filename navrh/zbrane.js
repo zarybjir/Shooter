@@ -24,7 +24,7 @@ kosa:{n:'Blood scythe',c:'#ff52e0',p:'Wide arc at close range',e:'upir',kad:.4,n
 // zbraně se zvláštní střelbou, pravidla jsou ve zbrojir.js: dlk = dosah, hr = po kolika hřebech se vytrhnou, tah = natahuje se, toc = roztáčí se, rez = podíl poškození pro označené
 hreb:{n:'Coffin nailer',c:'#c2cfda',p:'Nails stay in. The sixth tears them all out',e:'prur',kad:.15,nab:18,pre:.85,ks:1,roz:.07,v:48,d:1.4,t:.5,r:.22,k:2,pc:.45,ot:.16,typ:'hreb',hr:6},
 cep:{n:'Thurible',c:'#ecd2b4',p:'Swings a heavy censer around you',e:'vel',kad:.6,nab:6,pre:.6,ks:1,roz:0,v:28,d:4.4,t:.62,r:.66,k:8,pr:99,pc:.8,ot:.22,typ:'cep',dlk:3},
-zvek:{n:'Handbell',c:'#9be0d0',p:'Rings hit everyone around. The last toll stuns',e:'zpet',kad:.56,nab:4,pre:.8,ks:1,roz:0,v:17,d:3,t:.3,r:.5,k:7,pc:.7,ot:.3,typ:'kruh',dlk:4.8},
+zvek:{n:'Handbell',c:'#9be0d0',p:'Each toll rings louder. The last one throws everyone around you',e:'zpet',kad:.56,nab:4,pre:.8,ks:1,roz:0,v:17,d:3,t:.3,r:.5,k:7,pc:.7,ot:.3,typ:'kruh',dlk:4.8},
 mozd:{n:'Grave mortar',c:'#c3d488',p:'Lobs shells over walls',e:'vyb',kad:.78,nab:3,pre:1,ks:1,roz:0,v:18,d:7.8,t:.6,r:.4,k:0,bum:2.7,pc:.8,ot:.5,typ:'mina',dlk:12},
 luk:{n:'Longbow',c:'#d6f0a0',p:'The longer the draw, the harder the hit',e:'krit',kad:.8,nab:8,pre:.6,ks:1,roz:0,v:62,d:11,t:.55,r:.3,k:10,pr:3,krit:.15,ot:.3,typ:'sip',tah:1},
 lucr:{n:'Miner’s lantern',c:'#fff0c8',p:'A beam that burns hotter the longer it stays on a target',e:'blesk',kad:.09,nab:55,pre:.9,ks:1,roz:0,v:40,d:.583,t:.3,r:.32,k:.3,pc:.14,pr:2,ot:.04,typ:'svit',dlk:8.5},
@@ -56,7 +56,7 @@ flas:{n:'Pandemic',p:'Three flasks with larger clouds',s:'vyb',z:{ks:3,roz:.7,mr
 kosa:{n:'Harvest Moon',p:'Vast arc that flies back',s:'sila',z:{r:2.2,t:.2,ret:1,d:5}},
 hreb:{n:'Undertaker’s Due',p:'Four nails are enough and the magazine is larger',s:'sila',z:{hr:4,nab:28,d:1.9}},
 cep:{n:'High Mass',p:'Two burning censers on longer chains',s:'ohen',z:{ks:2,dlk:3.7,vl:{ohen:2},d:3.6}},
-zvek:{n:'Passing Bell',p:'Six tolls that carry much farther',s:'vel',z:{dlk:6.4,nab:6,d:3.7}},
+zvek:{n:'Passing Bell',p:'Six tolls that carry much farther, each louder than the last',s:'vel',z:{dlk:6.4,nab:6,d:3.7}},
 mozd:{n:'Last Battery',p:'Three shells with every shot',s:'broky',z:{ks:3,d:6}},
 luk:{n:'Hunter’s Moon',p:'Three arrows through the whole crowd',s:'prur',z:{ks:3,roz:.2,pr:9,d:7.6}},
 lucr:{n:'Lighthouse',p:'Three beams at once',s:'broky',z:{ks:3,roz:.55}},
