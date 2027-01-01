@@ -39,7 +39,7 @@ zabiti(e,a,o){const G=C.G,h=G.h;
  if(u('zbytek')&&!o.past&&!o.hrob&&!o.pohreb&&!o.tik){const n=o.zvN||0,z=min(-e.hp,e.max*1.5+2);if(z>.8&&n<(u('zbytek')>1?3:1)){const c=C.cilOd(e.x,e.z,8,e);if(c){C.fx({k:'blesk',x:e.x,z:e.z,x2:c.x,z2:c.z,t:.16,m:.16,c:'#cfe6ff'});G.casy.push({t:.05,f:()=>{if(ziv(c))C.zran(c,z,atan2(c.x-e.x,c.z-e.z),4,{ret:1,zvN:n+1})}})}}}},
 kouzlo(){if(u('amen'))C.G.h.zvA=4*u('amen')},
 special(){if(u('sbor'))C.G.h.dRy=max(C.G.h.dRy||0,4*u('sbor'))},
-lopata(){const h=C.G.h;if(!u('dokonci')||!boj())return;let n=0;for(const e of kol(h,2.6))if(!e.boss&&!e.elit&&!e.klam&&e.st!='drz'&&e.hp<e.max*.34&&cos(atan2(e.x-h.x,e.z-h.z)-h.ska)>.2){n++;C.fx({k:'hvez',x:e.x,z:e.z,y:1.3,r:1.6,t:.12,m:.12,c:'#fff3d8',a:R()});C.zran(e,e.max*3,atan2(e.x-h.x,e.z-h.z),12,{lop:1,hrob:0})}if(n){ruch('udus');C.stopni(.05);if(u('dokonci')>1){const w=C.zb();w.nab=w.s.nab;w.pre=0}}},
+lopata(){const h=C.G.h;if(!u('dokonci')||!boj())return;let n=0;for(const e of kol(h,2.6))if(!e.boss&&!e.elit&&!e.klam&&e.st!='drz'&&e.hp<e.max*.34&&cos(atan2(e.x-h.x,e.z-h.z)-h.ska)>.2){n++;C.fx({k:'hvez',x:e.x,z:e.z,y:1.3,r:.9,t:.1,m:.1,c:'#fff3d8',a:R()});C.zran(e,e.max*3,atan2(e.x-h.x,e.z-h.z),12,{lop:1,hrob:0})}if(n){ruch('udus');C.stopni(.05);if(u('dokonci')>1){const w=C.zb();w.nab=w.s.nab;w.pre=0}}},
 boj(){const h=C.G.h;h.hor=0;h.zvA=0;h.zCi=0},
 krok(dt){const G=C.G,h=G.h;
  if(u('hlaven')){const w=C.zb(),p=G.t-(h.hvT??-9)<max(.35,(w.s.kad||.2)*1.7)&&!(w.pre>0);h.hor=p?min(3,(h.hor||0)+dt):0;if(h.hor>=3-u('hlaven')&&!C.sim&&R()<dt*16)C.jiskry(h.x+sin(h.a)*1.1,1.25,h.z+cos(h.a)*1.1,1,'#ff9a4a',5,h.a,.9)}

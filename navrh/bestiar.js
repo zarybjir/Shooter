@@ -78,15 +78,20 @@ export function bestiar(scene,stiny,prog){
   v.action=v.actions.Death.reset().setLoop(T.LoopOnce,1).fadeIn(.1).play();
   v.action.clampWhenFinished=true;
   v.ti.w=0;v.ob.value=.5;
-  v.death=0;v.world=world;v.floor=v.root.position.y;
+  v.death=0;v.world=world;v.floor=v.root.position.y;v.px=v.root.position.x;v.pz=v.root.position.z;v.pa=v.root.rotation.y;
   return true
  }
  function reset(dt=0,world){
-  frame++;
+  frame++;let lezi=0;
   for(const [e,v] of active){
    if(v.death!=null&&v.world===world&&v.death<1.8&&!world?.dvur){
+    // tělo čekající na pohřbení leží, dokud ho hra vede v seznamu mrtvých (nejvýš sedm naráz)
+    const ceka=e.cr&&!e.cr.pryc&&world.mrt?.includes(e.cr)&&lezi<7;
+    if(ceka&&v.death>=1.4){lezi++;continue}
     v.death+=Math.min(.06,dt);v.mix.update(Math.min(.06,dt));
-    v.root.position.y=v.floor-v.h*v.root.scale.x*Math.max(0,v.death-1.42)*2.8;
+    // odlet po směru rány: posun, natočení zády k zemi a nadskok u silné
+    const p=e.pd;if(p){const q=1-Math.exp(-6.5*v.death),n=Math.min(1,v.death*7),h=Math.min(1,v.death/.42);v.root.position.x=v.px+p.dx*q;v.root.position.z=v.pz+p.dz*q;v.root.rotation.y=v.pa+p.da*n*(2-n);v.nad=p.v*4*h*(1-h)}
+    v.root.position.y=v.floor-v.h*v.root.scale.x*Math.max(0,v.death-1.42)*2.8+(v.nad||0);
     continue
    }
    v.root.visible=v.stin.visible=false;
@@ -105,25 +110,27 @@ export function bestiar(scene,stiny,prog){
   if(!v){
    v=pool.get(e.k).pop()||make();active.set(e,v);
    if(!v.root.parent){scene.add(v.root);stiny?.()?.add(v.stin)}
-   v.x=e.x;v.z=e.z;v.speed=0;v.hit=0
+   v.x=e.x;v.z=e.z;v.speed=0;v.hit=0;v.rN=e.rN||0;v.zkN=e.zkN||0;v.nad=0
   }
   v.frame=frame;
   const s=scale*e.s,d=e.zm>0?0:Math.min(dt,.06),dist=Math.hypot(e.x-v.x,e.z-v.z);
   if(d>0)v.speed+=(Math.min(8,dist/d/s)-v.speed)*(1-Math.exp(-14*d));
   v.x=e.x;v.z=e.z;
   const attack=e.st==='nap'||e.st==='utok'||e.st==='beh';
-  if(e.bl>0&&!v.flash)v.hit=.26;v.flash=e.bl>0;v.hit-=d;
+  v.hit-=d;const zk=(e.zkN||0)!==(v.zkN||0);if((e.rN||0)!==(v.rN||0)&&(zk||v.hit<.1)){v.hit=zk?.42:.2;v.znovu=zk?2:1;v.zkN=e.zkN||0}v.rN=e.rN||0;
   const hit=v.hit>0||e.st==='omr';
   const key=attack?'Attack':hit?'Hit':v.speed>2.2?'Run':v.speed>.1?'Walk':'Idle';
   const a=v.actions[key];
   if(a!==v.action){
-   v.action?.fadeOut(.11);a.reset().fadeIn(v.action ? .11 : .001).play();v.action=a;
+   const f=key==='Hit'?.045:.11;v.action?.fadeOut(f);a.reset().fadeIn(v.action ? f : .001).play();v.action=a;
    if(key==='Attack'||key==='Hit'){a.setLoop(T.LoopOnce,1);a.clampWhenFinished=true}
    else a.time=(Math.abs(e.f||e.x*13+e.z)%1)*a.getClip().duration;
    if(key==='Attack'&&e.st==='utok')a.time=a.getClip().duration*.5
   }
   a.timeScale=key==='Walk'||key==='Run'?T.MathUtils.clamp(v.speed*a.getClip().duration/(key==='Run'?2.35:1.26),.56,1.8):1;
   if(e.st==='nap'&&e.nt>0){a.time=a.getClip().duration*.5*T.MathUtils.clamp(1-e.t/e.nt,0,1);a.timeScale=0}
+  if(key==='Hit'&&v.znovu){a.time=v.znovu===2?0:.06;v.druh=v.znovu;v.znovu=0}
+  if(key==='Hit'&&e.st!=='omr')a.timeScale=v.druh===2?1.15:1.9;
   v.mix.update(d);v.root.visible=true;v.root.scale.setScalar(s*height/v.h);
   v.root.rotation.y=e.a||0;
   v.root.position.set(e.x,ground+(e.y||0)+(e.k==='lebka'?-.5*height*s:e.k==='duch'?.16*s:0),e.z);
