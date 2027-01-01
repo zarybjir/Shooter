@@ -7,15 +7,15 @@ let sem=7;const R=()=>(sem=(sem*16807+11)%2147483647)/2147483647;
 const STOJI=new Set(['lihen','plivac','varhanik','loutk','loutl','sbor','odlitek','solna','brez','bvdo','kat','prvni']),TEZKY=new Set(['reznik','rakvar','zvonik','mimik','bezhl','jezdec']),VZDUCH=new Set(['lebka','duch','vdova','netopyr']);
 // ---------- modely kusů ----------
 export function modelyFyziky(sc,d){const m=(n,f,p,o)=>{const k=new Kus({v:0,hu:.7});f(k);d[n]=new Dil(sc,k.hotovo(),p,o)};
- m('kuKamen',k=>{k.mat('kamen');k.r('#8c857b',[0,0,0],[1,.72,.84],[.3,.5,.1],0,0,0,.4)},120);
- m('kuCihla',k=>{k.mat('kamen');k.q('#938a7e',[0,0,0],[1.7,.7,.95],[.05,0,.04],0,0,.93);k.r('#7d756b',[.62,.12,.1],[.34,.3,.42],0,0,0,0,.5)},90);
- m('kuPrkno',k=>{k.mat('drevo');k.q('#6b4a30',[0,0,0],[.5,.16,2.5],[0,.05,0],0,0,.96);k.q('#8a6844',[.08,.02,1.28],[.2,.1,.36],[.1,.3,0],0,0,.5)},90);
- m('kuStrep',k=>{k.mat('kamen');k.o('#a8937a',[[.72,-.5],[.95,-.1],[.9,.3],[.6,.62]],[-.6,0,0],0,1,0,0,7,-.55,.62)},80);
+ m('kuKamen',k=>{k.mat('kamen');k.r('#b0a899',[0,0,0],[1,.72,.84],[.3,.5,.1],0,0,0,.4)},120);
+ m('kuCihla',k=>{k.mat('kamen');k.q('#b8ad9c',[0,0,0],[1.7,.7,.95],[.05,0,.04],0,0,.93);k.r('#9c9284',[.62,.12,.1],[.34,.3,.42],0,0,0,0,.5)},90);
+ m('kuPrkno',k=>{k.mat('drevo');k.q('#93673f',[0,0,0],[.5,.16,2.5],[0,.05,0],0,0,.96);k.q('#b08a5c',[.08,.02,1.28],[.2,.1,.36],[.1,.3,0],0,0,.5)},90);
+ m('kuStrep',k=>{k.mat('kamen');k.o('#cbb391',[[.72,-.5],[.95,-.1],[.9,.3],[.6,.62]],[-.6,0,0],0,1,0,0,7,-.55,.62)},80);
  m('kuList',k=>{k.mat('latka');k.l(['#7a5228','#63401f'],2,()=>[0,0,0,1],1)},60,{bezStinu:1});
  m('kuPapir',k=>{k.mat('latka');k.q('#d9cba6',[0,0,0],[1.3,.03,1.7],[0,0,.12])},60,{bezStinu:1})}
 // z čeho je předmět: druh kusu, počet, velikost
-const Z_=(t,n,r)=>({t,n,r}),DREVO=Z_('kuPrkno',8,.17),KAMEN=Z_('kuKamen',9,.16),HLINA=Z_('kuStrep',9,.17);
-const LATKA={urna:HLINA,sud:DREVO,bedna:DREVO,lavice:Z_('kuPrkno',10,.2),stolek:DREVO,plotek:DREVO,knihy:Z_('kuPapir',12,.17),klec:DREVO,clun:DREVO,lahve:Z_('kuStrep',8,.1),sarkofag:Z_('kuCihla',12,.2),nahrob:Z_('kuCihla',9,.17),krizek:Z_('kuCihla',7,.15),socha:Z_('kuKamen',11,.19)};
+const Z_=(t,n,r)=>({t,n,r}),DREVO=Z_('kuPrkno',8,.25),HLINA=Z_('kuStrep',9,.26);
+const LATKA={urna:HLINA,sud:DREVO,bedna:DREVO,lavice:Z_('kuPrkno',10,.28),stolek:DREVO,plotek:DREVO,knihy:Z_('kuPapir',12,.2),klec:DREVO,clun:DREVO,lahve:Z_('kuStrep',8,.16),sarkofag:Z_('kuCihla',12,.21),nahrob:Z_('kuCihla',9,.19),krizek:Z_('kuCihla',7,.17),socha:Z_('kuKamen',11,.26)};
 export function fyzika(C){
 let kusy=[],vlny=[];const q0=()=>U.uLev.value>.5,strop=()=>C.hrub?60:q0()?70:150,cas=()=>U.uCas.value;
 // ---------- pravidla: odhození ----------
@@ -38,17 +38,17 @@ function let_(e,dt,hranice){const S=C.S,G=C.G;if(!e.le)return false;e.leT+=dt;e.
   if(v>6&&e.dom<2)for(const o of G.foes){if(o==e||o.dead||o.jam||o.sn>0||o.nehm>0||o.le||o.mir||o.klam||abs(o.x-e.x)>2.4||D(o,e)>o.r+e.r+.1)continue;const b=atan2(o.x-e.x,o.z-e.z);if(cos(uh(b-a))<.1)continue;ruch('kosti',o);const q=v;e.kx*=.5;e.kz*=.5;v*=.5;if(odhod(o,a+uh(b-a)*.5,max(5,(q-4)*1.1),e.dom+1)||vaha(o)>0)C.zran(o,(.7+q*.06)*mira('hp',G.vi),b,0,{past:1});break}}
  if(!e.dead&&(zem&&v<2||e.leT>1.5)){e.le=0;e.vzl=0;e.kx*=.3;e.kz*=.3;e.t=max(e.t,.3)}return true}
 // ---------- kusy: letí, kutálejí se a zůstanou ležet ----------
-function kus(t,x,y,z,vx,vy,vz,r,m=16){if(C.sim)return;const l=strop();if(kusy.length>=l)kusy.splice(0,kusy.length-l+1);kusy.push({t,x,y,z,vx,vy,vz,r,u:R()*6.28,w:(R()-.5)*16,ry:R()*6.28,m:m*(.8+R()*.4),lez:0})}
+function kus(t,x,y,z,vx,vy,vz,r,m=40){if(C.sim)return;const l=strop();if(kusy.length>=l)kusy.splice(0,kusy.length-l+1);kusy.push({t,x,y,z,vx,vy,vz,r,u:R()*6.28,w:(R()-.5)*16,ry:R()*6.28,m:m*(.8+R()*.4),lez:0})}
 const lehky=t=>t=='kuList'||t=='kuPapir';
 function krokKusu(dt){const S=C.S,G=C.G,h=G.h,hv=hypot(h.vx||0,h.vz||0);for(const k of kusy){k.m-=dt;if(k.lez){if(hv>2&&abs(k.x-h.x)<.55&&abs(k.z-h.z)<.55){const a=atan2(k.x-h.x,k.z-h.z);k.lez=0;k.vx=sin(a)*hv*.35+h.vx*.25;k.vz=cos(a)*hv*.35+h.vz*.25;k.vy=lehky(k.t)?1.4:.9+R();k.w=(R()-.5)*12}continue}
   const leh=lehky(k.t),px=k.x,pz=k.z;k.vy-=(leh?3.4:G0)*dt;if(leh){const f=exp(-2.2*dt);k.vx*=f;k.vz*=f;k.vy=max(k.vy,-1.1);k.x+=sin(k.m*5+k.ry)*.5*dt}k.x+=k.vx*dt;k.z+=k.vz*dt;k.y+=k.vy*dt;k.u+=k.w*dt;
-  if(S.pev(k.x,k.z)){k.x=px;k.z=pz;k.vx*=-.35;k.vz*=-.35;k.w*=-.6}const q=S.dl(k.x/2|0,k.z/2|0),dno=k.r*(leh?.12:.42);if(q==8){if(k.y<-5)k.m=0;continue}
+  if(S.pev(k.x,k.z)&&!S.pev(px,pz)){k.x=px;k.z=pz;k.vx*=-.35;k.vz*=-.35;k.w*=-.6}const q=S.dl(k.x/2|0,k.z/2|0),dno=k.r*(leh?.12:.42);if(q==8){if(k.y<-5)k.m=0;continue}
   if(k.y<dno){if(q==3){if(!leh)caka(k.x,k.z,.5);k.m=0;continue}k.y=dno;if(k.vy>-1.6||leh){k.vy=0;const f=exp(-(k.t=='kuKamen'?3:7)*dt);k.vx*=f;k.vz*=f;k.w=hypot(k.vx,k.vz)/max(.12,k.r)*.7*Math.sign(k.w||1);if(hypot(k.vx,k.vz)<.25){k.lez=1;k.w=0;k.u=leh?0:Math.round(k.u/(PI/2))*PI/2}}else{k.vy*=-.32;k.vx*=.62;k.vz*=.62;k.w*=.7}}}
  if(kusy.length&&kusy.some(k=>k.m<=0))kusy=kusy.filter(k=>k.m>0)}
 // rozpad předmětu ve směru rány
-function rozpad(o,a){if(C.sim)return;const L=LATKA[o.typ]||Z_('kuKamen',8,.14),s=o.s||1,n=Math.ceil(L.n*(q0()?.5:1)),le=lehky(L.t);for(let i=0;i<n;i++){const b=a+(R()-.5)*1.9,v=(2.2+R()*5.5)*(le?.8:1),c=R()*6.28,q=R()*(o.r||.5)*.8;kus(L.t,o.x+sin(c)*q,.25+R()*.9*s,o.z+cos(c)*q,sin(b)*v,2+R()*4,cos(b)*v,L.r*(.6+R()*.75)*s)}prach(o.x,o.z,.8,a)}
+function rozpad(o,a){if(C.sim)return;const L=LATKA[o.typ]||Z_('kuKamen',8,.2),s=o.s||1,n=Math.ceil(L.n*(q0()?.5:1)),le=lehky(L.t);for(let i=0;i<n;i++){const b=a+(R()-.5)*1.9,v=(2.2+R()*5.5)*(le?.8:1),c=R()*6.28,q=R()*(o.r||.5)*.8;kus(L.t,o.x+sin(c)*q,.25+R()*.9*s,o.z+cos(c)*q,sin(b)*v,2+R()*4,cos(b)*v,L.r*(.6+R()*.75)*s)}prach(o.x,o.z,.5,a)}
 // zřícená zeď: kusy zdiva do obou stran a valící se prach
-function zrit(x,z){if(C.sim)return;const n=q0()?9:18;for(let i=0;i<n;i++){const b=R()*6.28,v=1.5+R()*4.6;kus(i%3?'kuCihla':'kuKamen',x+(R()-.5)*1.5,.4+R()*2.6,z+(R()-.5)*1.5,sin(b)*v,1+R()*3,cos(b)*v,.13+R()*R()*.3,24)}prach(x,z,3.4);vlna(x,z,6,.7)}
+function zrit(x,z){if(C.sim)return;const n=q0()?9:18;for(let i=0;i<n;i++){const b=R()*6.28,v=1.5+R()*4.6;kus(i%3?'kuCihla':'kuKamen',x+(R()-.5)*1.5,.4+R()*2.6,z+(R()-.5)*1.5,sin(b)*v,1+R()*3,cos(b)*v,.14+R()*R()*.27,60)}prach(x,z,3.4);vlna(x,z,6,.7)}
 // prach: nízký kotouč, který se rozvalí a pomalu sedá, a u velkých věcí sloupec nad ním
 function prach(x,z,r,a=null){if(C.sim)return;const E=C.ef,c=['#a3978a','#b3a694','#8f857a'];for(let i=E.N(7+r*9);i--;){const b=a==null?R()*6.28:a+(R()-.5)*2.4,v=(1.1+R()*1.7)*(.7+r*.75),q=R()*.5*r;E.p(C_.kour,x+sin(b)*q*.6,.25+R()*.3,z+cos(b)*q*.6,sin(b)*v,.15+R()*.35,cos(b)*v,1.1+r*.5+R()*1.1,.28+r*.12,.75+r*.38,c[i%3],.26,.12,1.7,.16,R()*.08,0,(R()-.5)*1.2)}
  if(r>2)for(let i=E.N(13);i--;){const b=R()*6.28,q=R()*1.1;E.p(C_.kour,x+sin(b)*q,.6+R()*2,z+cos(b)*q,sin(b)*.7,.5+R()*.9,cos(b)*.7,2.2+R()*1.8,.7,1.9+R()*.8,c[i%3],.3,.3,.9,.2,R()*.25,0,(R()-.5)*.8)}}
