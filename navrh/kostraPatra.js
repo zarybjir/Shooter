@@ -26,7 +26,7 @@ export function postavPatro(S,Y){const zle=t=>({plan:{chyba:[t]}}),G=S.C?.G,patr
  if(P.obejdi(st),!P.dojde(br.x,br.z+3,2))return zle('brána');P.hotovo(st);
  // ---- úkol, truhly, studna, oltář ----
  P.veci=[];P.zvonky=P.zvonky||[];P.ukolMista=[];const ch=Y.ukol(P,L);if(ch)return zle(ch);pre.hlavni=1;P.obejdi(st);const ru=()=>[...P.veci,...P.zvonky,...P.ukolMista];
- const dej=(typ,l,o={})=>{for(const m of l){const q=P.misto(m,1.6,{cesta:0,kraj:1,od:ru(),l:16,...o});if(q){P.veci.push({typ,x:q[0],z:q[1],m,mimo:!m.cesta});return 1}}return 0},vse=mich(P.M.filter(m=>['boj','straz'].includes(m.typ))),sta=vse.filter(m=>!m.cesta);for(let i=0;i<4;i++)dej('truhla',mich(i<2?sta:vse));for(const t of rn()<.6?['studna','oltar']:[los(['studna','oltar'])])dej(t,mich(vse),{l:12});
+ const dej=(typ,l,o={})=>{for(const m of l){const q=P.misto(m,1.6,{cesta:0,kraj:1,od:ru(),l:16,...o});if(q){P.veci.push({typ,x:q[0],z:q[1],m,mimo:!m.cesta});return 1}}return 0},vse=mich(P.M.filter(m=>['boj','straz'].includes(m.typ))),sta=vse.filter(m=>!m.cesta);for(let i=0;i<4;i++)dej('truhla',mich(i<2?sta:vse));if(P.obet)P.veci.push({typ:'oltar',obet:1,x:P.obet.x,z:P.obet.z,m:P.obet.m,mimo:!P.obet.m.cesta});for(const t of rn()<.6?['studna','oltar']:[los(['studna','oltar'])])if(t!='oltar'||!P.obet)dej(t,mich(vse),{l:12});
  Y.ozdoby?.(P,L);
  // ---- tajemství, houfy, kontrola ----
  P.obejdi(st);const ta=dejTajemstvi(P,Y.kde,patro,S.nechciTaj?.()||[],S.pevnyTaj?.());Object.assign(P,Y.K?.(P,bo)||{});

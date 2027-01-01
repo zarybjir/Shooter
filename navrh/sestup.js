@@ -77,7 +77,7 @@ function hotovoBoj(m){const G=C.G,S=C.S;uklid(m);C.obch.vynos();const u=[m.x,m.z
  G.ukol=null;C.ui.mapaK?.();C.ui.hud(G)}
 // co se stane, když hrdina dokončí stání v kruhu
 function kruh(b){const G=C.G,h=G.h,m=b.m;if(b.typ=='kram'){b.uz=1;b.p=0;ruch('paka');C.obch.otevriKram(b);return true}
- if(b.typ=='udalost'){b.uz=1;b.p=0;C.obch.otevriUd(b);return true}
+ if(b.typ=='udalost'||b.typ=='oltar'&&b.u){b.uz=1;b.p=0;C.obch.otevriUd(b);return true}
  if(b.typ=='zvl'){b.p=0;b.uz=1;ruch('paka');b.f?.(b);return true}
  if(b.typ=='deko')return true;
  if(b.typ=='sestup'){b.pryc=1;dolu(b.kam);return true}

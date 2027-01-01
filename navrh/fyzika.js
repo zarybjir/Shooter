@@ -15,7 +15,7 @@ export function modelyFyziky(sc,d){const m=(n,f,p,o)=>{const k=new Kus({v:0,hu:.
  m('kuPapir',k=>{k.mat('latka');k.q('#d9cba6',[0,0,0],[1.3,.03,1.7],[0,0,.12])},60,{bezStinu:1})}
 // z čeho je předmět: druh kusu, počet, velikost
 const Z_=(t,n,r)=>({t,n,r}),DREVO=Z_('kuPrkno',8,.25),HLINA=Z_('kuStrep',9,.26);
-const LATKA={urna:HLINA,sud:DREVO,bedna:DREVO,lavice:Z_('kuPrkno',10,.28),stolek:DREVO,plotek:DREVO,knihy:Z_('kuPapir',12,.2),klec:DREVO,clun:DREVO,lahve:Z_('kuStrep',8,.16),sarkofag:Z_('kuCihla',12,.21),nahrob:Z_('kuCihla',9,.19),krizek:Z_('kuCihla',7,.17),socha:Z_('kuKamen',11,.26)};
+const LATKA={urna:HLINA,sud:DREVO,bedna:DREVO,lavice:Z_('kuPrkno',10,.28),stolek:DREVO,plotek:DREVO,knihy:Z_('kuPapir',12,.2),klec:DREVO,clun:DREVO,lahve:Z_('kuStrep',8,.16),sarkofag:Z_('kuCihla',12,.21),sarkofagV:Z_('kuKamen',16,.3),nahrob:Z_('kuCihla',9,.19),krizek:Z_('kuCihla',7,.17),socha:Z_('kuKamen',11,.26)};
 export function fyzika(C){
 let kusy=[],vlny=[];const q0=()=>U.uLev.value>.5,strop=()=>C.hrub?60:q0()?70:150,cas=()=>U.uCas.value;
 // ---------- pravidla: odhození ----------
