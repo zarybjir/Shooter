@@ -10,6 +10,10 @@ export const PLATY=[.36,.58,.76,.9,1.0,1.08,1.14,1.2],NOHY=[1.04,1.2,1.34,1.46];
 const VETA={brez:'His mask is on the floor. Strike it back at him',bvdo:'Her legs stick in the floor. Cut them off',kat:'His cuts stay in the floor until he strikes the ground',zvoboss:'The bell is in him now. Ring it back three times'};
 export function promena(C,F){const{toc,jdi,vol,nap,odd,lah,pruh,kul,zmiz,misto,trhliny}=F;
 const zvuky=(l,t0,t)=>{for(const[q,k]of l)if(t0<q&&t>=q)ruch(k)},
+ // rozlet: čím boss při proměně zaplní okolí (kusy, krev, cáry, kosti); kupole vzduchu patří jen Zvoníkovi
+ rozlet=(e,y,n,f)=>{if(C.sim)return;for(let i=0;i<n;i++){const a=i/n*6.283+R()*.7;f(a,sin(a),cos(a),e.x+sin(a)*.8,y*(.7+R()*.5),e.z+cos(a)*.8)}},
+ kus=(k,r0,v,m=30)=>(a,s,c,x,y,z)=>C.fy.kus(k,x,y,z,s*v*(.6+R()*.7),2+R()*4,c*v*(.6+R()*.7),r0*(.7+R()*.6),m),
+ zem=(e,r)=>{if(!C.sim){C.fy.prach(e.x,e.z,r);C.fy.vlna(e.x,e.z,r*3,1)}},
  // vzduch: viditelná tlaková vlna bez účinku na hrdinu
  vzduch=C.vzduch=(x,z,r,s=1,v=15)=>{if(C.sim)return;(C.G.vzd||(C.G.vzd=[])).push({x,z,r:.5,m:r,v,s});C.fy.vlna(x,z,r,.5+.5*s);C.tlak(x,1.4,z,.9*s);C.otres(.9*s)};
 // ---------- průběh ----------
@@ -20,17 +24,19 @@ function zacni(e){const G=C.G,K=CAS[e.k];e.f2=1;if(e.k!='zvoboss')e.mdl=MDL[e.k]
 // co se v kterém okamžiku stane (t0 minulý krok, t tento)
 const DEJ={
 brez(e,p,t0,t){zvuky([[.4,'retez'],[.62,'retez'],[.84,'retez']],t0,t);if(t>.35&&t<1.05&&R()<.3)C.otres(.1);
- if(t0<p.uder&&t>=p.uder){ruch('lustr');ruch('boss');C.stopni(.09);C.otres(1.5);vzduch(e.x,e.z,13,1);C.jiskry(e.x+sin(e.a),5,e.z+cos(e.a),26,'#ffdfae',16);
+ if(t0<p.uder&&t>=p.uder){ruch('lustr');ruch('boss');C.stopni(.09);C.otres(1.5);zem(e,2.6);C.jiskry(e.x+sin(e.a),5,e.z+cos(e.a),18,'#ffdfae',15);
+  // krev z řemínků, které držely v kůži, a střepy klece
+  C.jiskry(e.x+sin(e.a)*.8,4.8,e.z+cos(e.a)*.8,34,C.S.S.krev,13,e.a,1.5);for(let i=0;i<5;i++)C.skvrna(e.x+sin(e.a)*(1+i*.8)+(R()-.5)*2,e.z+cos(e.a)*(1+i*.8)+(R()-.5)*2,.5+R()*.8,'#4a0a10');rozlet(e,5,9,kus('kuStrep',.13,5));
   // maska dopadne před něj a zůstane tam po celý souboj
   const b=e.a+.5*e.sm,q=C.vArene(e.x+sin(b)*4.6,e.z+cos(b)*4.6);e.msk={st:'zem',x:q[0],z:q[1],t:0}}
- if(t0<1.5&&t>=1.5){ruch('vrceni');C.otres(.8);vzduch(e.x,e.z,9,.5)}},
+ if(t0<1.5&&t>=1.5){ruch('vrceni');ruch('boss');C.otres(1.2);zem(e,1.8)}if(t>1.5&&t<2&&R()<.35)C.otres(.35)},
 bvdo(e,p,t0,t){zvuky([[.36,'nit'],[.58,'nit'],[.74,'nit'],[.86,'nit']],t0,t);
- if(t0<p.uder&&t>=p.uder){ruch('sykot');ruch('sek');C.stopni(.07);C.otres(.9);if(!C.sim)C.ef.p(9,e.x,4.6,e.z,0,0,0,.18,1,3,'#dff3ff',.7)}
- NOHY.forEach((q,i)=>{if(t0<q&&t>=q){ruch('kosti');ruch('zabod');C.otres(.55);const b=e.a+(i%2?-1:1)*(1.2+.5*(i>>1));C.jiskry(e.x+sin(b)*1.6,4.6,e.z+cos(b)*1.6,9,'#efe6d0',13,b)}});
- if(t0<1.8&&t>=1.8){ruch('umir');ruch('sykot');vzduch(e.x,e.z,13,.9)}},
+ if(t0<p.uder&&t>=p.uder){ruch('sykot');ruch('sek');C.stopni(.07);C.otres(.9);/* cáry závoje se snášejí kolem ní */rozlet(e,5,16,kus('kuCar',.34,4.2,24))}
+ NOHY.forEach((q,i)=>{if(t0<q&&t>=q){ruch('kosti');ruch('zabod');C.otres(.55);const b=e.a+(i%2?-1:1)*(1.2+.5*(i>>1));C.jiskry(e.x+sin(b)*1.6,4.6,e.z+cos(b)*1.6,9,'#efe6d0',13,b);if(!C.sim)for(let j=0;j<4;j++)kus('kuStrep',.16,5)(b,sin(b+(R()-.5)),cos(b+(R()-.5)),e.x,4.4,e.z)}});
+ if(t0<1.8&&t>=1.8){ruch('umir');ruch('sykot');C.otres(1);zem(e,2)}},
 kat(e,p,t0,t){PLATY.forEach((q,i)=>{if(t0<q&&t>=q){ruch(i%2?'cink':'lustr');C.otres(.32);const b=i*2.1;C.jiskry(e.x+sin(b)*.9,2+i%4,e.z+cos(b)*.9,8,'#ffd9a0',11,b)}});
  // ticho, pak se rozhoří
- if(t0<p.uder&&t>=p.uder){ruch('vybuch');ruch('plamen');C.stopni(.08);C.otres(1.5);vzduch(e.x,e.z,13,1);if(!C.sim){C.ef.p(1,e.x,3.4,e.z,0,2.4,0,.7,1.6,3.6,'#ff6a2a',1,0,2);for(let i=0;i<30;i++){const a=R()*6.283,v=2+R()*5;C.ef.p(3,e.x+sin(a)*.6,2+R()*3,e.z+cos(a)*.6,sin(a)*v,2+R()*4,cos(a)*v,1+R()*1.4,.07,.02,'#ff8a3a',1,-.6,1.4,.6,R()*.2)}}}
+ if(t0<p.uder&&t>=p.uder){ruch('vybuch');ruch('plamen');C.stopni(.08);C.otres(1.5);zem(e,2.4);C.svetlo(e.x,3.5,e.z,16,'#ff8a3a',.55);if(!C.sim){C.ef.p(1,e.x,3.4,e.z,0,2.4,0,.7,1.6,3.6,'#ff6a2a',1,0,2);for(let i=0;i<54;i++){const a=R()*6.283,v=2+R()*8;C.ef.p(3,e.x+sin(a)*.6,2+R()*3,e.z+cos(a)*.6,sin(a)*v,2+R()*4,cos(a)*v,1+R()*1.4,.07,.02,'#ff8a3a',1,-.6,1.4,.6,R()*.2)}}}
  if(t>p.uder&&!C.sim&&R()<.5)C.ef.p(3,e.x+(R()-.5)*1.6,1+R()*4,e.z+(R()-.5)*1.2,0,1.6,0,1.1,.05,.02,'#ff9a4a',1,-.5,.8,.6)},
 zvoboss(e,p,t0,t){if(t0<.3&&t>=.3){ruch('sek');ruch('nit')}
  if(t0<.95&&t>=.95){ruch('zvon');ruch('vybuch');C.stopni(.12);C.otres(1.9);vzduch(e.x,e.z,15,1);C.kour(e.x,.3,e.z,26,1.3,['#a3978a','#8f857a'],11);e.skr=1}

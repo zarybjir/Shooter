@@ -17,9 +17,11 @@ let L=[],zk=null;
 function naKosti(v,q,bn){const b=v.mesh.skeleton,i=b.bones.findIndex(x=>x.name==bn),o=b.bones[i],k=q.mer,pa=PR.find(p=>p[1]==bn);M.copy(o.matrixWorld);
  if(pa){/* paže původního těla visí dolů, nová kostra je má v klidu rozpažené */const O=q.d.O[pa[0]];M.multiply(S_.makeScale(k,k,k)).multiply(N.makeRotationZ(pa[2]*PI/2)).multiply(N.makeTranslation(q.d.c[0]-O[0],q.d.c[1]-O[1],q.d.c[2]-O[2]));return M}
  return M.multiply(b.boneInverses[i]).multiply(N.makeTranslation(0,v.mesh.geometry.boundingBox.min.y,0)).multiply(S_.makeScale(k,k,k)).multiply(N.makeTranslation(...q.d.c))}
+// Katovy pláty: výbuch žáru je odhodí do kruhu kolem něj, aby pod ním zůstalo volno a byl vidět postoj
+function rozhod(e){const l=L.filter(q=>q.e==e);l.forEach((q,i)=>{const a=e.a+.4+i/l.length*6.283,r=(q.st==0?6.2:7)+i%2*1.5,t=.62;if(q.st==0)pust(q,e);let x=e.x+sin(a)*r,z=e.z+cos(a)*r;for(let n=0;n<6&&C.S.pev(x,z);n++){x+=(e.x-x)*.2;z+=(e.z-z)*.2}q.st=1;q.pol=q.dop=q.kl=0;q.v.set((x-q.p.x)/t,(vyska(z)+.3-q.p.y)/t+9*t,(z-q.p.z)/t);q.w.set((R()-.5)*12,(R()-.5)*8,(R()-.5)*12)})}
 // začátek proměny: kusy se posadí na novou postavu
 function nasad(e){const K=KUSY[e.k];zk=e;L=L.filter(q=>q.e!=e);if(!K)return;const d=velci.rozeber(e.k,K.vyber,K.n);if(!d)return;const v=best.ziv.get(e);if(!v||v.dr!=e.mdl)return;const mer=v.h/best.vyska(e.mdl);d.forEach((q,i)=>L.push({e,d:q,i,...K.k[i],mer,st:0,p:new T.Vector3,v:new T.Vector3,q:new T.Quaternion,s:1,w:new T.Vector3}))}
-function pust(q,e){q.st=1;M.decompose(q.p,q.q,V);q.s=V.x;const a=e.a+(q.i*2.4)%6.28,v=q.lat?2.2:3+R()*2.5;q.v.set(sin(a)*v,q.lat?2.2:3.4+R()*2,cos(a)*v);q.w.set((R()-.5)*7,(R()-.5)*5,(R()-.5)*7);if(q.lat)q.w.multiplyScalar(.3);
+function pust(q,e){q.st=1;M.decompose(q.p,q.q,V);q.s=V.x;const a=e.a+(q.i*2.4)%6.28,v=q.lat?3.6:4+R()*2.5;q.v.set(sin(a)*v,q.lat?2.2:3.4+R()*2,cos(a)*v);q.w.set((R()-.5)*7,(R()-.5)*5,(R()-.5)*7);if(q.lat)q.w.multiplyScalar(.3);
  /* maska letí přesně tam, kde ji drží pravidla */if(q.mask&&e.msk){const t=.72;q.v.set((e.msk.x-q.p.x)/t,(vyska(e.msk.z)+.4-q.p.y)/t+9*t,(e.msk.z-q.p.z)/t);q.w.set(-7,2,3)}
  q.osa=q.d.ext.indexOf(min(...q.d.ext));q.dno=q.d.ext[q.osa]*q.s*(q.lat?.3:.8)}
 function let_(q,dt){if(q.st!=1)return;const g=q.lat?4.2:18;q.v.y-=g*dt;if(q.lat){const f=exp(-1.6*dt);q.v.x*=f;q.v.z*=f;q.v.y=max(q.v.y,-2.1);q.p.x+=sin(C.cas0*3+q.i*2)*.9*dt}
@@ -27,6 +29,7 @@ function let_(q,dt){if(q.st!=1)return;const g=q.lat?4.2:18;q.v.y-=g*dt;if(q.lat)
  const zem=vyska(q.p.z)+q.dno;if(q.p.y<zem+.6||q.pol){/* dosedá nejtenčí stranou k zemi */q.pol=1;V.set(0,0,0).setComponent(q.osa,1).applyQuaternion(q.q);if(V.y<0)V.negate();Q2.setFromUnitVectors(V,X1.set(0,1,0));Q.identity().slerp(Q2,min(1,dt*(q.lat?5:13)));q.q.premultiply(Q);q.w.multiplyScalar(exp(-dt*6))}
  if(q.p.y<zem){q.p.y=zem;if(q.v.y<-3&&!q.lat){q.v.y*=-.26;q.v.x*=.5;q.v.z*=.5;if(!q.dop){q.dop=1;ruch('kamen');C.otres(.25);C.kour(q.p.x,.15,q.p.z,7,.7,'#a3978a',5);C.jiskry(q.p.x,.3,q.p.z,6,'#ffd9a0',9)}}else{q.v.set(0,0,0);q.kl=(q.kl||0)+dt;if(q.kl>.7)q.st=2}}}
 function kresli(dt,t){const G=C.G,e=G.prom,b=G.boss;if(e&&zk!=e&&best.ziv.get(e)?.dr==e.mdl)nasad(e);
+ if(e?.k=='kat'&&e.pr&&e.pr.t>=e.pr.uder&&!e.pr.roz&&L.some(q=>q.e==e)){e.pr.roz=1;rozhod(e)}
  for(const q of L){const B=q.e,m=q.mask&&B.msk;
   if(q.st==0){const v=best.ziv.get(B);if(!v||!v.root.visible)continue;v.root.updateMatrixWorld(true);naKosti(v,q,q.b);q.d.dej(M);if(!B.pr||B.pr.t>=q.t)pust(q,B);continue}
   if(m&&q.st==2&&m.st!='zem'){/* maska letí zpátky nebo sedí na tváři */if(m.st=='let'){q.p.set(m.x,vyska(m.z)+1.2+min(3.4,m.t*9),m.z);q.q.premultiply(Q.setFromAxisAngle(V.set(1,0,0),dt*14))}else{const v=best.ziv.get(B);if(v){v.root.updateMatrixWorld(true);q.d.dej(naKosti(v,q,q.b));q.nas=1;continue}}}

@@ -28,4 +28,4 @@ export const vaha=o=>{let s=0;for(const k in o)s+=o[k];s*=R();for(const k in o)i
 // Síla jediné zbraně: nahrazuje to, co dřív přidávaly létající zbraně (na konci prvního patra asi polovinu). Roste s pořadím síně, protože i jich přibývalo.
 export const RUKA=(v=0)=>1.37+.15*(1-Math.exp(-Math.min(v||0,18)/4));
 // přebití je kratší, není čím střílet mezitím
-export const PREB=.72;
+export const PREB=.95;

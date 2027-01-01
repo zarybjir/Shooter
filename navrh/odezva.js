@@ -4,7 +4,7 @@
 import{ruch}from'./zvuk.js';import{sin,cos,atan2,hypot,min,max,exp,uh,PI,mira}from'./pomoc.js';
 const TUHY=new Set(['reznik','rakvar','mimik','bezhl','jezdec','zvonik']),NEUTNE=new Set(['utok','beh','let','skok','drz','uhyb','ustup','pres','omr','odd','kleci','tuhne']);
 // práh zakolísání (podíl zdraví), jak dlouho trvá a za jak dlouho smí přijít další
-const PRAH=e=>e.boss?9:e.elit?.3:TUHY.has(e.k)?.34:e.mala?.3:.38,OKNO=.07;
+const PRAH=e=>e.boss?9:e.elit?.3:TUHY.has(e.k)?.28:e.mala?.18:.2,OKNO=.07;
 export function odezva(C){
 // konec rány, kterou nepřítel přežil. d je skutečně ubrané zdraví, k odhoz, o.tik jsou účinky bez rány.
 function rana(e,d,a,k,o){const G=C.G;if(o.tik||e.dead)return;const q=d/e.max,t=G.t;
@@ -12,14 +12,15 @@ function rana(e,d,a,k,o){const G=C.G;if(o.tik||e.dead)return;const q=d/e.max,t=G
  e.rN=(e.rN||0)+1;e.rA=a;e.rS=min(1,.16+q*2.4+k*.03)*(e.boss?.12:e.elit||TUHY.has(e.k)?.6:1);
  // součet jedné rány (broky, víc střel naráz)
  if(!(e.rT>t)){e.rT=t+OKNO;e.rD=0;e.rV=0}e.rD+=q;
+ C.po.zasah(e,q,a,o.krit,o);
  const tezka=e.rD>=.24||k>=8&&q>.05;
  // krátké zastavení jen u opravdu těžké rány a nejvýš čtyřikrát za vteřinu
  if(tezka&&!e.rV){e.rV=1;if(!o.past&&!(G.rzT>t)){G.rzT=t+.24;C.stopni(.02+min(.022,e.rD*.05))}}
  if(e.boss||e.klam||e.le||e.sn>0||e.zm>0)return;
  // zakolísání: nastřádaná síla pomalu vyprchá
- e.poi=max(0,(e.poi||0)-(t-(e.poT??t))*.42)+q*(o.lop?1.5:1);e.poT=t;if(e.poi<PRAH(e)||e.zkC>t)return;
+ e.poi=max(0,(e.poi||0)-(t-(e.poT??t))*.28)+q*(o.lop?1.5:1);e.poT=t;if(e.poi<PRAH(e)||e.zkC>t)return;
  if(NEUTNE.has(e.st)||e.st=='nap'&&e.zl)return;
- e.poi=0;e.zkC=t+(e.elit?2.6:1.5);zakolis(e,a)}
+ e.poi=0;e.zkC=t+(e.elit?2.4:.9);zakolis(e,a)}
 function zakolis(e,a){const G=C.G,nap=e.st=='nap';e.st='odd';e.t=e.elit||TUHY.has(e.k)?.26:.36;e.zkN=(e.zkN||0)+1;e.rS=1;e.rA=a;
  if(!e.le){const v=e.elit?3:5;e.kx+=sin(a)*v;e.kz+=cos(a)*v}
  if(nap){// přerušený útok: zmizí i jeho předzvěsti
