@@ -64,7 +64,7 @@ function vyber(typ,vz=0,co){if(typ=='dedictvi')return C.hrob.vyber(co.d);if(typ=
  else if(typ=='duse')bez(()=>({typ,k:R()<.35&&chybi()||los(Object.keys(EF).filter(k=>(G.D[k]||0)<MAXE)),n:1+(R()<.12+.03*zd())}),q=>q.k);
  else if(typ=='posila'){const l=losPosil(1).map(p=>{const v=min(4,p.v+1);return{typ,k:p.k,v,n:ST[p.k][2][v-1]}}),q=losZvyk(2).map(p=>({typ,...p}));return[...q,...l.slice(q.length)]}
  return o}
-function odmena(i){const G=C.G,o=G.mz.l[i];if(!o)return;if(o.typ=='duse'){dejDusi(o.k,o.n);ruch('tav')}else if(o.typ=='posila'){o.k=='zv'?dejZvyk(o.z):pridejS(o.k,o.n);ruch('vezmi')}else vezmi(o);dalsi()}
+function odmena(i,jak){const G=C.G,o=G.mz.l[i];if(!o)return;if(o.typ=='duse'){dejDusi(o.k,o.n);ruch('tav')}else if(o.typ=='posila'){o.k=='zv'?dejZvyk(o.z):pridejS(o.k,o.n);ruch('vezmi')}else vezmi(o,jak);dalsi()}
 function odmenaTav(i){const o=C.G.mz.l[i];if(o?.typ=='zbran'){vezmi(o,'tav');dalsi()}}
 const nahrada=()=>round(8+zd()*1.6);
 function nechat(){const G=C.G,n=nahrada();if(G.mz.odm=='dedictvi'){G.andel=(G.andel||0)+1;G.tajV=(G.tajV||0)+1;if(!G.zkus)pric('tj_klid');C.ui.epitaf?.('It lies down again','It will watch over you on this floor.')}G.mince+=n;G.mincC=(G.mincC||0)+n;ruch('mince');dalsi()}
@@ -91,13 +91,14 @@ function prehod(){const G=C.G,M=G.mz,c=cenaP();if(G.mince<c){ruch('prazdno');ret
 function posila(i){const G=C.G,p=G.mz.pos[i];if(p.k=='zb')zvedni(G.h.zbr[p.i],p.d);else if(p.k=='zv')dejZvyk(p.z);else pridejS(p.k,p.n);G.urov--;ruch('vezmi');dalsi()}
 const dejZvyk=k=>{const z=C.G.zvyk||(C.G.zvyk={});z[k]=min(2,(z[k]||0)+1)};
 function pridejS(k,n){const G=C.G,h=G.h;G.st[k]=(G.st[k]||0)+n;C.prepocti();if(k=='zivot'){if(n>0)h.hp+=n;h.hp=min(h.hp,h.mhp)}}
-// vzít zbraň: stejná se spojí (vyšší úroveň a duše), jiná nahradí tu v ruce. Nová převezme stupně staré a stará dá duši.
-const kam=w=>C.zb().id==w.id?'spoj':'vymen';
+// vzít zbraň: stejná se spojí (vyšší úroveň a duše), jiná jde do brašny nebo nahradí nesenou. Nahrazující převezme stupně staré a stará dá duši.
+// Do volné brašny jde nová se svými stupni a nic nezmizí, při plných rukou se volí, kterou nahradí (r v ruce, b v brašně)
+const kam=w=>C.G.h.zbr.some(z=>z.id==w.id)?'spoj':C.G.h.zbr.length<2&&C.G.jedna!=1?'brasna':'vymen';
 const bras=()=>min(BRAS,C.G.mn?.bras||9);
 // brašna unese šest druhů duší; nový druh vytlačí nejslabší (nejnižší stupeň, nejmíň spojení)
 const vytlaci=q=>{const G=C.G,D=G.duse,n=Object.keys(duseZ(q)).filter(k=>!D[k]),m=Object.keys(D).length+n.length-bras();if(m<=0)return[];return Object.keys(D).map(k=>[k,D[k]*10+spoje(G.D).filter(s=>SP[s][0].includes(k)).length]).sort((a,b)=>a[1]-b[1]).slice(0,m).map(a=>a[0])};
 function pust(q){const G=C.G;if(G.bezDusi)return;for(const k of vytlaci(q))delete G.duse[k];pridej(G.duse,duseZ(q));if(G.up.zlab){const l=Object.keys(EF).filter(e=>G.D[e]>0&&(G.duse[e]||0)<MAXE);if(l.length)pridej(G.duse,{[los(l)]:G.up.zlab})}G.tav++}
-function vezmi(o,jak){const G=C.G,h=G.h,pred=spoje(G.D);if(o.typ=='relikv'){videl('r',o.k);G.up[o.k]=(G.up[o.k]||0)+(SI[o.k]||1);G.rel.push(o.k);C.Q.vzato(o.k);C.prepocti();ruch('vezmi')}else if(jak=='tav'||(G.jedna==1&&C.zb().id!=o.w.id||G.jedna==2&&!G.dveZ?.includes(o.w.id))){pust(o.w);ruch('tav')}else{videl('z',o.w.id);const s=C.zb(),q=poVzeti(s,o.w);if(kam(o.w)=='spoj'){s.ur=q.ur;s.u2=q.u2;pust(o.w);ruch('tav')}else{o.w.ur=q.ur;o.w.u2=q.u2;o.w.zar=s.zar;pust(s);h.zbr[0]=o.w;ruch('vezmi')}}C.prepocti(true);const n=spoje(G.D).filter(k=>!pred.includes(k));if(G.mz)G.mz.nove=n;return n}
+function vezmi(o,jak){const G=C.G,h=G.h,pred=spoje(G.D);if(o.typ=='relikv'){videl('r',o.k);G.up[o.k]=(G.up[o.k]||0)+(SI[o.k]||1);G.rel.push(o.k);C.Q.vzato(o.k);C.prepocti();ruch('vezmi')}else if(jak=='tav'||(G.jedna==1&&C.zb().id!=o.w.id||G.jedna==2&&!G.dveZ?.includes(o.w.id))){pust(o.w);ruch('tav')}else{videl('z',o.w.id);const kd=kam(o.w),i=kd=='spoj'?h.zbr.findIndex(z=>z.id==o.w.id):jak=='b'&&h.zbr[1]?1:0,s=h.zbr[i],q=poVzeti(s,o.w);if(kd=='spoj'){s.ur=q.ur;s.u2=q.u2;pust(o.w);ruch('tav')}else if(kd=='brasna'&&jak!='r'){h.zbr.push(o.w);ruch('vezmi')}else{o.w.ur=q.ur;o.w.u2=q.u2;o.w.zar=s.zar;pust(s);h.zbr[i]=o.w;ruch('vezmi')}}C.prepocti(true);const n=spoje(G.D).filter(k=>!pred.includes(k));if(G.mz)G.mz.nove=n;return n}
 function truhla(jak){const G=C.G,o=G.mz.truh;if(!o)return;if(jak=='prodat'){G.mince+=prodej(o);ruch('mince')}else vezmi(o,jak);G.mz.truh=null;dalsi()}
 // klíčový uzel Blood money: chybějící mince jde doplatit zdravím
 const dost=c=>C.G.mince>=c||!!C.G.um.kl_dlu&&C.G.h.hp>Math.ceil((c-C.G.mince)/4);
@@ -114,7 +115,8 @@ function start(v){const G=C.G,n=3+kap('vyber');G.stav='mezi';const zn=Object.key
 function vezmiZ(id){const M=C.G.mz,i=M.ma.indexOf(id);if(M.den)return;M.ma=i>=0?[]:[id];ruch('vym');C.ui.mezi(C.G)}
 function zacni(){const G=C.G,M=G.mz,r=REM[M.rem];if(!M.ma.length)return false;G.prvni=M.prvni?1:0;G.rem=M.rem;G.rez=M.rez;G.obt=M.obt;G.den=M.den||0;G.svic=M.svic||0;G.znam=[...(M.znam||[])];G.ob=OBT[M.obt][1];G.zmena=null;G.dveZ=M.zbrZ||null;slozMn(G);if(!G.tal)zaloz(G);svet('vyprava',()=>vyprav(M,r));G.h.hp=G.h.mhp;ruch('vezmi');G.mz=null;C.patro(0);return true}
 function vyprav(M,r){const G=C.G;
- G.h.zbr=M.ma.slice(0,1).map(id=>nova(id,1+(G.den?0:kap('slot')),{},1+(G.den?0:kap('slot'))));videl('z',M.ma[0]);for(const k in r[3])G.st[k]=(G.st[k]||0)+r[3][k];const pl=(k,n)=>{if(n)G.st[k]=(G.st[k]||0)+n};
+ // zakázka na dvě určené zbraně začíná s oběma
+ G.h.zbr=[M.ma[0],...(M.zbrZ||[]).filter(k=>k!=M.ma[0])].slice(0,2).map(id=>nova(id,1+(G.den?0:kap('slot')),{},1+(G.den?0:kap('slot'))));videl('z',M.ma[0]);for(const k in r[3])G.st[k]=(G.st[k]||0)+r[3][k];const pl=(k,n)=>{if(n)G.st[k]=(G.st[k]||0)+n};
  if(!G.den){pl('zivot',3*kap('zdravi'));pl('lopata',12*kap('lopata'));G.mince+=10*kap('mince');G.bodN=2+kap('bod')}else G.bodN=2;if(G.prvni)G.bodN=-1;
  const vl=M.ma.map(id=>ZB[id].e);for(const k of mich(Object.keys(EF).filter(q=>!vl.includes(q))).slice(0,(r[4]||0)+(G.den?0:kap('duse'))))G.duse[k]=1;
  C.prepocti(true);if(M.relV)vezmi({typ:'relikv',k:M.relV});slozMn(G);C.Q.zacatek();if(G.mz)G.mz.nove=null;slozMn(G);C.prepocti(true)}
