@@ -127,4 +127,4 @@ andel_placici:k=>andel(k,0),andel_otoceny:k=>andel(k,1),obr_ukrizovany:obr,oltar
 chrlic:{telo:chrlicT,head:chrlicH,piv:{head:[0,1.6,.42]}},lavice:k=>MODELY_J.chrLavice(k),zpovednice:k=>MODELY_J.chrZpoved(k),viselec};
 // síň trofejí a práce na dvoře (tvary v trofejeModely.js a dvurVeci.js)
 NAHRADY.dvur_brus={telo:VECI_J.brusR,kolo:VECI_J.brusK,piv:{kolo:[0,.8,0]}};NAHRADY.dvur_stul=VECI_J.stulA;
-NAHRADY.trofej_podstavec=podstavecT;for(const k in TROF)NAHRADY['trofej_'+k]=q=>{q.hu*=.6;TROF[k](q)};// je jich v síni až dvanáct naráz
+NAHRADY.trofej_podstavec=podstavecT;for(const k in TROF)NAHRADY['trofej_'+k]=q=>{q.hu*=.55;TROF[k](q)};// je jich v síni až dvanáct naráz
