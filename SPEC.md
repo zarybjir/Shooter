@@ -31,7 +31,7 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 
 ## Průběh běhu
 - Začátek: režim, povolání (7), stupeň svic, jedna zbraň ze tří.
-- Každá hloubka má dvě podoby a na schodech se mezi nimi volí: hřbitov nebo zatopená ves (příliv), katakomby nebo solný důl (sůl z krystalů zpomaluje a zraňuje mrtvé), kostnice nebo zvonařská huť (odpich bronzu). Bossů je deset, na každé podobě se střídají dva.
+- Každá hloubka má dvě podoby a na schodech se mezi nimi volí: hřbitov nebo zatopená ves (příliv), katakomby nebo solný důl (sůl z krystalů zpomaluje a zraňuje mrtvé), kostnice nebo zvonařská huť (odpich bronzu). Bossů je jedenáct, na každé podobě se střídají dva, ve zvonařské huti a v kostnici tři.
 - Kde hrdina zemře, tam v dalším běhu najde vlastní hrob. Kdo ho vykope, bojuje se svým předchůdcem a vybere si jednu z jeho věcí.
 - Běh má kolem deseti úrovní, deseti až třinácti relikvií a čtyřiceti výběrů (dřív 25, 32 a 63). Každá věc je výrazně silnější. Boss dává na výběr vlastní trofej.
 - Patra a jejich úkoly: Krypty (hřbitov kolem mauzolea, rozeznít tři hrobní zvonky), Utopená ves (ulice a kostel v laguně, najít kliku a zvednout stavidlo), Katakomby (ochozy kolem šachty, třemi rumpály spustit most na ostrov), Solný důl (jeskyně se solným sloupem, dotlačit vozík s prachem k zátce), Katedrála (loď, ambit a krypta, zhasnout čtyři zastavení), Huť (pec a kanály kovu, odlít srdce zvonu a donést ho na dvůr).
@@ -66,7 +66,7 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - Dvě kouzla zároveň (E a R), z libovolných větví.
 - 17 vlastností, posily ve čtyřech vzácnostech. Zelené krystaly jsou zkušenosti, mince platí u kramáře.
 - Brašna unese šest druhů duší do stupně 4, další druh vytlačí nejslabší. Dvojice a trojice duší tvoří 42 spojení.
-- 107 relikvií, z toho 9 prokletých a 9 trofejí bossů. V jednom běhu je každá nejvýš jednou. Nové mění pravidla a spouštějí se navzájem (`dokumentace/KOMBINACE.md`).
+- 108 relikvií, z toho 9 prokletých a 10 trofejí bossů. V jednom běhu je každá nejvýš jednou. Nové mění pravidla a spouštějí se navzájem (`dokumentace/KOMBINACE.md`).
 
 ## Postup mezi běhy
 - Skutky (133) odemykají povolání, zbraně, relikvie a kusy farnosti. Konec běhu ukáže splněné a nejbližší.
@@ -95,7 +95,7 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - První osoba je zkušební.
 
 ## Vzhled
-- Na severu mapy vede schodiště do katedrály. Ve Vigil se tu Řezník, Vdova a Kat utkají s hrdinou uvnitř pečeti o poloměru 14. V Descent zůstávají ve svých síních a jsou o pětinu menší. Při nástupu a pod polovinou zdraví používají vějíř trhlin, ledové kruhy nebo otáčivou mříž. Kamera shora plynule rozšíří záběr (obri.js, obraz.js). Vnitřní zdi a čtyři zlaté schránky jdou rozbít, nosné pilíře a okraj mapy ne.
+- Na severu mapy vede schodiště do katedrály. Ve Vigil se tu Řezník, Vdova a Kat utkají s hrdinou uvnitř pečeti o poloměru 14. V Descent zůstávají ve svých síních a jsou o pětinu menší. Při nástupu používají vějíř trhlin, ledové kruhy nebo otáčivou mříž, v polovině zdraví se promění. Kamera shora plynule rozšíří záběr (obri.js, obraz.js). Vnitřní zdi a čtyři zlaté schránky jdou rozbít, nosné pilíře a okraj mapy ne.
 - Omezená barevnost jako u tištěného plakátu: každý kus farnosti má jen čtyři vlastní barvy (hřbitov indigo, ves modrá s mořskou zelenou, sůl vínová s růžovou, huť ocelová s oranžovou, pole bílé a modré). Postavy vystupují v papírové a černé, sytá zůstává jen červená a zlatá u útoků a oheň. Rozhraní přebírá barvy místa.
 - Modely a světlo jsou dál realistické: opotřebený kámen, kost, železo, látka, svíčky a měsíc.
 - Hřbitov s hrobkami a mlhou, katakomby s kostmi ve zdech, kostnice s vitrážemi.
@@ -217,3 +217,7 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - 1. 1. 2027: havran z ramene útočí na povel (klávesa G, stisk pravé páčky, na dotyku tlačítko). Má vlastní větev stromu společnou všem povoláním: základ, oslepení nebo otevřená rána, bez oddechu, krádež střel nebo hostina na mrtvých, druhý nálet a klíčový uzel s hejnem. Připravenost je vidět na něm: dokud krouží, čeká, když sedne na rameno, jde poslat. Kdo má i relikvii Raven, má pořád jednoho havrana: klove sám a povel ho na chvíli převezme.
 - 1. 1. 2027: druhá zbraň smí být v brašně, prohazuje se tlačítkem (Y, klávesa Q). V ruce a ve hře je vždy jen jedna. Duše schované zbraně neplatí, aby druhá zbraň nebyla povinnost, a nezaostává o víc než jeden stupeň, aby nebyla zbytečná. Ovladač: nově připojený se vybere sám, jde zvolit i ručně, rozložení písmen Xbox nebo Nintendo a nastavení si hra pamatuje pro každý ovladač.
 - 1. 1. 2027: pohyby nepřátel a hrdiny z knihovny Universal Animation Library (CC0) místo ohýbaných klipů z Meshy. Skenovaní lidé a druhé podoby bossů dostali společnou kostru s 21 kostmi a nové váhy, tvar a textury beze změny. Žádná placená služba.
+- 1. 1. 2027: čtyři velcí bossové se v polovině souboje promění (do 2,75 s, hrdina je v bezpečí, opakovanou proměnu přeskočí úskok). Model vypráví příběh: Řezník si strhne klec z hlavy, Vdově se roztrhne závoj a ze zad vyrostou kostěné nohy, Kat ztratí pláty a rozžhne se, na Zvoníka spadne zvon a sroste s ním. Co odpadlo, zůstane ležet.
+  - Druhá fáze má každá jedno pravidlo a dva nové útoky. Řezník: maska na zemi, lopata mu ji vrátí na tvář; skok a zlaté kousnutí. Vdova: poslední bodnutá noha uvízne a jde useknout; bodání a skok se sevřením. Kat: seky zůstávají v podlaze a úder do země je otevře; trojitý výpad a zlatá poprava, která po odražení podlahu zhasí. Vdovin manžel vstává už v první fázi.
+  - Nový boss Zvoník (The Toller, huť a kostnice): zvon bije v pevném rytmu, tři klepnutí a úder. Před úderem se jde schovat za žok vlny, proskočit ho, nebo ho v dobu odrazit lopatou. Ve druhé fázi tři vrácené údery otevřou zvon v jeho hrudi. Trofej Bell rope.
+  - Oprava: bossové v sestupu začínali omylem vždy s polovinou zdraví, takže první fázi nikdo neviděl. Teď začínají s celým, které je o třetinu menší, souboj trvá o málo déle než dřív.
