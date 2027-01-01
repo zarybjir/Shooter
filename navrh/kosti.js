@@ -44,7 +44,7 @@ const STYL={
 // šermíř: stojí bokem na špičkách, přešlapuje, před výpadem si sedne na zadní nohu a pak celé tělo natáhne
 kostra(e,q,K,c,t){const s=K.sd;
  if(q.nap){const n=E(q.nap*1.35),kl=e.ut==='klam';nohy(K,[-.03,-.3*n],[.02,.2*n]);st(c,{1:-.1-.16*n,2:-.16*n,3:-.06*n,4:-.55*n,6:.02-.1*n,7:.3*n,8:kl?.1*sin(t*22)*n:0,9:.08*n,10:.25*n});return{tv:190,tl:20}}
- if(q.ut){st(c,{1:-.34,2:.2,3:.3,4:.5,6:.28,7:-.1,9:-.5,10:-.4});return{tv:900,tl:44,v:[[-.03,.06,-.62,.9],[.02,.02,.72,-.1]]}}
+ if(q.ut){st(c,{1:-.32,2:.2,3:.2,4:.5,6:.06,7:-.1,9:-.25,10:-.4});return{tv:900,tl:52,v:[[-.03,.06,-.62,.9],[.02,.02,.72,-.1]]}}
  if(e.st==='uhyb'||e.st==='ustup'){const b=e.st==='uhyb'?Math.sign(sin((e.ua||0)-e.a)||1):0;st(c,{1:-.12,3:b?.05:-.16,5:-.28*b,6:b?0:-.1,8:.2*b,9:.1});return{tv:420,tl:30,v:b?[[-.14,.16,-.05],[.14,.16,-.05]]:[[-.04,.18,.22,-.4],[.04,.12,-.14,.3]]}}
  if(q.odd){nohy(K,[-.05,-.3],[.03,.3]);st(c,{1:-.24,2:.06,3:.2,4:.15,6:.3+.03*sin(t*7),9:.15});return{tv:70,tl:12}}
  nohy(K,[-.02,-.14],[.02,.14]);const w=K.jde,pl=K.pl,h=abs(sin(t*3.1+s))*.022*(1-w);st(c,{1:-.085+h-.15*pl,3:.04+.12*pl,4:-.42,6:.05,7:.12,10:.26,8:.02*sin(t*1.7+s)})},
@@ -112,7 +112,7 @@ if(e.kl&&!e.vzb&&!(e.sn>0)){const w=1-.6*K.jde,g1=sin(K.cas*.6+K.sd),g2=sin(K.ca
  const nz=K.noh.length,be=K.jde;
  // pohup: nejvýš je tělo nad stojící nohou; klip chůze pánví nehýbe, jinak by se pohup sečetl
  hp.position.copy(v.hp0);hp.position.x+=x[0];hp.position.z+=x[2];hp.position.y+=x[1]+(nz===2?be*(-.03-.02*K.beh+(.016+.022*K.beh)*-cos(K.p*4*PI-K.S*2*PI)*(1-2*K.beh)):0);
- v.sp.quaternion&&v.sp.quaternion.multiply(qe(x[6],x[7],x[8],q2));if(v.hips)v.hd.quaternion.multiply(qe(x[9]-(x[3]+x[6])*.45,x[10]-x[4]*.6,x[11]-(x[5]+x[8])*.4,q2));
+ if(v.sp)v.sp.quaternion.multiply(qe(x[6],x[7],x[8],q2));if(v.hips)v.hd.quaternion.multiply(qe(x[9]-(x[3]+x[6])*.45,x[10]-x[4]*.6,x[11]-(x[5]+x[8])*.4,q2));
  if(!nz)return;
  const Ca=cos(a),Sa=sin(a),S=v.root.scale.x;
  // kotník v soustavě modelu
