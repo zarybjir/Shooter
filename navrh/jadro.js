@@ -189,8 +189,9 @@ mStrop=new T.ShaderMaterial({uniforms:U,vertexShader:Mv,fragmentShader:Mf(1).rep
 export const mHlina=new T.ShaderMaterial({uniforms:U,vertexShader:`attribute vec4 ae,iT,color;varying vec3 vN,vW,vC,vP,vL;varying vec4 vA;void main(){vec4 w=modelMatrix*instanceMatrix*vec4(position,1.);vN=mat3(instanceMatrix)*normal;vL=normal;vP=position*length(instanceMatrix[0].xyz);vW=w.xyz;vC=color.rgb;vA=ae;gl_Position=projectionMatrix*viewMatrix*w;}`,
  fragmentShader:LIT+`varying vec3 vN,vW,vC,vP,vL;varying vec4 vA;
  void main(){vec3 v=normalize(cameraPosition-vW),g=abs(vL),n=normalize(vN);if(!gl_FrontFacing)n=-n;
-  if(uLev>.5){gl_FragColor=vec4(dalkaL(lacine(li(vC)*.3*vA.z,vW,n),vW),1.);return;}
-  vec2 q=g.y>g.x&&g.y>g.z?vP.xz:g.x>g.z?vP.zy:vP.xy;vec4 a=texture(uHl,vec3(q*2.,0.)),b=texture(uHl,vec3(q*2.,1.));
+  vec2 q=g.y>g.x&&g.y>g.z?vP.xz:g.x>g.z?vP.zy:vP.xy;
+  if(uLev>.5){vec3 c=texture(uHl,vec3(q*2.,0.)).rgb;c*=c;vec3 al=mix(c*li(vC)*4.7,li(vC)*(.38+dot(c,vec3(2.))),vA.y)*mix(1.12,.45,vA.x);gl_FragColor=vec4(dalkaL(lacine(al,vW,n)*vA.z,vW),1.);return;}
+  vec4 a=texture(uHl,vec3(q*2.,0.)),b=texture(uHl,vec3(q*2.,1.));
   vec3 tx=normalize(abs(n.y)>.9?cross(n,vec3(0.,0.,1.)):cross(vec3(0.,1.,0.),n)),ty=cross(n,tx);n=normalize(n+(tx*(b.x-.5)+ty*(b.y-.5))*mix(1.9,.5,vA.y));
   vec3 c=a.rgb*a.rgb,al=mix(c*li(vC)*4.7,li(vC)*(.38+dot(c,vec3(2.))),vA.y)*mix(1.12,.45,vA.x);float ro=mix(b.z,.42,vA.x*.5),ao=mix(b.w,1.,.12)*vA.z;
   vec3 o=okoli(al,0.,ro,n,v)*ao*1.15+brdf(al,0.,ro,n,v,uKey,li(uKeyC)*vec3(.89,1.4,2.05)*stin(vW,normalize(vN))*mesic(vW))*mix(ao,1.,.35)+lampy(al,0.,ro,vW,n,v,.55)*ao;
