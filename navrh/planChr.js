@@ -8,7 +8,7 @@ export function chr(S){
  const st=z_('start','The West Door',92,122),lo=z_('boj','The Nave',92,92,{hlavni:1}),kz=z_('boj','The Crossing',92,54),tz=z_('boj','The Pilgrims’ Arm',46,54),tv=z_('boj','The Silent Arm',138,54,{hlavni:1}),dv=z_('boj','The Cloister',36,104,{hlavni:1}),kp=z_('boj','The Undercroft',150,100,{hlavni:1}),kn=z_('straz','The Chained Library',156,20),
   sa=z_(rn()<.5?'kram':'udalost','The Sacristy',46,24),zv=z_(sa.typ=='kram'?'udalost':'kram','The Bell Ringers’ Room',16,54),pk=z_('poklad','The Reliquary',174,54),bo=z_('boss','The High Altar',92,19);
  // ---- prostory ----
- P.pln(st,ob(92,122,12,7,3),0);P.pln(lo,ob(92,91,24,25),0);P.pln(kz,ob(92,54,24,12),0);P.pln(tz,ob(48,54,20,10),0);P.pln(tv,ob(136,54,20,10),0);P.pln(bo,ob(92,19,29,13,6),0);P.ulice(bo,[p(92,34),p(92,30)],4,0);P.ulice(kz,[p(92,44),p(92,38)],4,0);
+ P.pln(st,ob(92,122,12,7,3),0);P.pln(lo,ob(92,91,24,25),0);P.pln(kz,ob(92,54,24,12),0);P.pln(tz,ob(48,54,20,10),0);P.pln(tv,ob(136,54,20,10),0);P.pln(bo,ob(92,19,29,13,6),0);P.ulice(bo,[p(92,34),p(92,30)],2,0);P.ulice(kz,[p(92,44),p(92,36.5)],2,0);
  P.pln(dv,ob(36,98,25,22),2);P.ulice(dv,[p(40,62),p(40,78)],4,0);P.ulice(dv,[p(60,100),p(70,100)],4,0);
  P.pln(kp,ob(150,100,26,20,4),3);P.ulice(kp,[p(142,62),p(142,82)],4,3);P.ulice(kp,[p(114,104),p(126,104)],4,3);
  P.pln(kn,ob(156,20,21,12),1);P.ulice(kn,[p(146,30),p(146,46)],3.6,1);P.pln(sa,ob(46,24,11,7),1);P.ulice(sa,[p(46,30),p(46,46)],2.8,1);P.pln(zv,ob(16,54,7,7),0);P.ulice(zv,[p(22,54),p(30,54)],2.8,0);P.pln(pk,ob(172,54,6,6),0);P.ulice(pk,[p(155,54),p(167,54)],1.9,0);

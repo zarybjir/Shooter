@@ -8,13 +8,13 @@ export function sul(S){
  // nepravidelná jeskyně
  const je=(x,z,a,c,v=.13)=>{const f=rn()*6,g=rn()*6;return(u,w)=>{const q=atan2(u-X(x),w-z);return hypot((u-X(x))/a,(w-z)/c)<1+v*sin(q*3+f)+v*.7*sin(q*5+g)+v*.3*sin(q*11+f)}};
  const st=z_('start','The Lift',16,110),po=z_('boj','The Pillar Workings',54,98,{hlavni:1}),vo=z_('boj','The Great Chamber',100,76,{hlavni:1}),kr=z_('boj','The Crystal Gallery',40,38,{hlavni:1}),so=z_('boj','The Brine Pools',150,104),ka=z_('boj','The Miners’ Chapel',156,38,{hlavni:1}),st2=z_('boj','The Long Drift',20,72),sv_=z_('straz','The Old Seam',166,72),
-  kn=z_(rn()<.5?'kram':'udalost','The Canteen',72,46),pr=z_(kn.typ=='kram'?'udalost':'kram','The Powder Store',102,116),pk=z_('poklad','The Paymaster’s Office',12,38),bo=z_('boss','The Blind Hall',100,24);
+  kn=z_(rn()<.5?'kram':'udalost','The Canteen',69,49),pr=z_(kn.typ=='kram'?'udalost':'kram','The Powder Store',102,116),pk=z_('poklad','The Paymaster’s Office',12,38),bo=z_('boss','The Blind Hall',100,24);
  // ---- prostory a štoly ----
  const kol=b([[46,100],[58,106],[74,104],[86,92],[84,74],[90,58],[100,54],[100,44]]);
  P.ulice(st2,b([[18,106],[14,90],[20,72],[26,56],[36,46]]),5,1);P.ulice(po,b([[18,108],[32,106],[46,98]]),5.5,1);P.pln(st,je(16,110,12,10),1);P.pln(po,je(54,98,22,15),0);P.ulice(vo,b([[72,100],[84,92],[90,84]]),6.5,0);P.ulice(vo,b([[38,44],[56,54],[74,64],[88,70]]),5.5,0);
  P.pln(so,je(150,104,24,15),3);P.ulice(so,b([[116,86],[128,92],[140,100]]),6,1);P.ulice(vo,b([[112,66],[128,52],[142,44]]),5.5,1);P.pln(ka,je(156,36,20,14,.06),1);P.ulice(sv_,b([[160,46],[168,60],[166,76],[160,92]]),5.5,0);P.pln(sv_,je(167,70,11,10),0);
- P.pln(vo,je(100,76,27,20,.09),0);P.pln(kr,je(40,36,21,15),0);P.pln(kn,je(72,42,9,7,.06),1);P.ulice(kn,b([[72,46],[72,58]]),3,1);P.ulice(kn,b([[58,38],[70,42]]),3,1);P.pln(pr,je(104,116,11,7,.06),2);P.ulice(pr,b([[74,106],[86,114],[100,116]]),3.2,1);P.ulice(pr,b([[110,114],[122,108],[134,106]]),3.2,1);
- P.pln(pk,(u,w)=>abs(u-X(10))<5&&abs(w-38)<5,2);P.ulice(pk,[p(14,38),p(22,38)],1.9,2);P.ulice(vo,[p(100,60),p(100,42)],5,0);P.pln(bo,(u,w)=>abs(u-X(100))<29+1.5*sin(w*.5)&&abs(w-24)<14+1.2*sin(u*.35),0);
+ P.pln(vo,je(100,76,27,20,.09),0);P.pln(kr,je(42,36,19,15),0);P.pln(kn,je(68,48,8,6,.05),1);P.ulice(kn,b([[70,50],[72,58]]),3,1);P.ulice(kn,b([[56,42],[64,47]]),3,1);P.pln(pr,je(104,116,11,7,.06),2);P.ulice(pr,b([[74,106],[86,114],[100,116]]),3.2,1);P.ulice(pr,b([[110,114],[122,108],[134,106]]),3.2,1);
+ P.pln(pk,(u,w)=>abs(u-X(10))<5&&abs(w-38)<5,2);P.ulice(pk,[p(14,38),p(22,38)],1.9,2);P.ulice(vo,[p(100,60),p(100,50)],5,0);P.ulice(vo,[p(100,50),p(100,38)],2,0);P.pln(bo,(u,w)=>abs(u-X(100))<29+1.5*sin(w*.5)&&abs(w-24)<12.4+1*sin(u*.35),0);P.ulice(bo,[p(100,37),p(100,34)],2,0);
  // ---- koleje a cesty ----
  P.cesta(kol,2.5,2,{volno:3});P.volno(b([[18,106],[14,90],[20,72],[26,56],[36,46]]),2.8);P.volno(b([[38,44],[56,54],[74,64],[88,70]]),2.8);P.volno(b([[112,66],[128,52],[142,44]]),2.8);P.volno(b([[116,86],[128,92],[140,100]]),2.8);P.volno(b([[160,46],[168,60],[166,76],[160,92]]),2.8);
  for(const[x,z,a]of kroky(kol,2.2))P.stav.push({n:'sulKolej',x,z,a:a,s:1,sy:1});
@@ -34,7 +34,7 @@ export function sul(S){
  s('sulSloup',104,74,{r:5,dal:16,sy:1});for(const[a,i]of[[.6,0],[2.4,1],[4.3,2]])sv(104+sin(a)*8,74+cos(a)*6.4,9,i==1?'#ffd0c0':'#ffb060',1.3,3);for(const[x,z]of[[82,66],[120,70],[92,92]])lam(x,z);
  for(const[x,z,k]of[[28,34,2],[38,27,2],[52,33,1],[46,47,1],[30,46,1]]){s('sulDruza'+(k-1),x,z,{r:k>1?1.7:1.1,a:rn()*6});sv(x,z+1.5,k>1?9:6,los(['#ffc8d0','#ffd8c0']),1.15,1.6)}lam(24,38);
  for(const[x,z]of[[146,28],[168,30],[146,46]])lam(x,z);s('sulOltar',157,27,{r:1.8});sv(157,30,10,'#ffd098',1.6,2.4);for(const[x,z]of[[149,36],[163,36],[149,42],[163,42]])s('sulLavice',x,z,{rr:[[-1.2,0,.6],[1.2,0,.6]]});
- for(const[x,z]of[[160,108],[142,98],[134,90]])lam(x,z);s('sulPumpa',168,110,{r:1.5});lam(162,66);lam(172,78);s('sulVydreva',20,80,{});s('sulVydreva',66,60,{a:PI*.3});s('sulVydreva',128,92,{a:PI*.35});s('sulVydreva',164,54,{});lam(17,86);lam(25,62);lam(66,54);lam(126,56);lam(72,40);
+ for(const[x,z]of[[160,108],[142,98],[134,90]])lam(x,z);s('sulPumpa',168,110,{r:1.5});lam(162,66);lam(172,78);s('sulVydreva',20,80,{});s('sulVydreva',66,60,{a:PI*.3});s('sulVydreva',128,92,{a:PI*.35});s('sulVydreva',164,54,{});lam(17,86);lam(25,62);lam(66,54);lam(126,56);lam(66,45);
  for(const q of[[98,119],[109,118],[112,114]])P.rek('sud',X(q[0]),q[1],{i:1});lam(102,112);lam(10,40);for(const[x,z]of[[78,16],[122,16],[78,33],[122,33]]){s('sulDruza1',x,z,{r:1.7,a:rn()*6});sv(x,z+2,9,'#ffc8c8',1.1,1.8)}
  for(let g=0,n=0;g<700&&n<120;g++){const x=rs(6,178),z=rs(6,126);if(P.tile(x,z)!=1||P.holo.has(P.i(x,z))||S.tem[P.i(x,z)]==2)continue;P.stav.push({n:'sulSut'+(n%2),x,z,a:rn()*6.3,s:rs(.7,1.4),sy:rs(.7,1.3)});n++}
  const g=(m,x,z,o={})=>P.skupina(m,X(x),z,{...o,cesta:o.cesta?.map(q=>p(...q))});
