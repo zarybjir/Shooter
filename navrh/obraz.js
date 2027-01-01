@@ -42,7 +42,7 @@ let kval=0,sude=0;post.ao=!hrub;if(hrub)post.u.uOs.value=0;
 const KV0=kv,OS0=post.u.uOs.value;let kvn='';// stupně kvality: [rozlišení, vyhlazení hran, zastínění koutů, doostření, každý kolikátý snímek stíny (0 = žádné), levné kreslení, záře, podíl částic a světel, odhad ceny]
 const ST=hrub?[[KV0,4,0,0,1,0,1,1,1],[min(KV0,1.2),4,0,0,2,0,1,.75,.72],[min(KV0,1),0,0,0,3,0,1,.6,.5],[min(KV0,.9),0,0,0,0,1,1,.5,.25],[.75,0,0,0,0,1,0,.35,.18],[.62,0,0,0,0,1,0,.2,.13]]
 :[[KV0,4,1,1,1,0,1,1,1],[KV0,4,0,1,2,0,1,.8,.8],[max(.85,KV0*.76),2,0,0,2,0,1,.65,.55],[max(.72,KV0*.55),0,0,0,0,1,1,.5,.27],[.6,0,0,0,0,1,0,.35,.17],[.5,0,0,0,0,1,0,.2,.12]];
-const stupen=n=>{kval=n=max(0,min(ST.length-1,n));const q=ST[n],zm=kv!=q[0]||post.vz!=q[1]||post.ao!=!!q[2];kv=q[0];post.vz=q[1];post.ao=!!q[2];post.u.uOs.value=q[3]?OS0:0;stN=q[4];U.uLev.value=q[5];post.bezZare=!q[6];document.body.classList.toggle('lev',!!q[5]);ef.urci(q[7]);if(hr!=q[5])hrube(sc,hr=q[5]);if(zm)rozmer()};let hr=0,stN=1;C.kvalN=ST.length;C.kval=stupen;
+const stupen=n=>{kval=n=max(0,min(ST.length-1,n));const q=ST[n],zm=kv!=q[0]||post.vz!=q[1]||post.ao!=!!q[2];kv=q[0];post.vz=q[1];post.ao=!!q[2];post.u.uOs.value=q[3]?OS0:q[1]?0:-1;stN=q[4];U.uLev.value=q[5];post.bezZare=!q[6];document.body.classList.toggle('lev',!!q[5]);ef.urci(q[7]);if(hr!=q[5])hrube(sc,hr=q[5]);if(zm)rozmer()};let hr=0,stN=1;C.kvalN=ST.length;C.kval=stupen;
 C.kvalita=k=>{if(k==kvn)return;kvn=k;cap=0;zmeren=null;stupen(k=='n'?4:0)};
 // programy pro celou hru se přeloží předem na pozadí, jinak by se hra zadrhla při prvním výstřelu nebo novém nepříteli
 C.predem=()=>{const a=r.getRenderTarget();r.setRenderTarget(post.rt);try{r.compile(sc,cam)}catch{}r.setRenderTarget(a)};

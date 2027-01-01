@@ -16,7 +16,13 @@ export class Post{constructor(r){this.r=r;const g=new T.BufferGeometry;g.setAttr
   vec3 film(vec3 c){c*=.78;return clamp(c*(2.35*c+.10)/(c*(2.25*c+.72)+.14),0.,1.);}
   void main(){vec2 q=u;for(int i=0;i<4;i++){vec2 d=u-uV[i].xy;d.x*=uA;float l=length(d),w=1.-min(1.,abs(l-uV[i].z)/.07);q-=normalize(d+1e-5)*w*w*uV[i].w*vec2(1./uA,1.);}
   if(uW>0.)q+=texture2D(w,u).rg*vec2(1./uA,1.)*uW;
-  vec2 e=u-.5;float r2=dot(e*vec2(1.,.92),e);vec3 c;float k=(uChr+.0012)*(.1+r2*2.4);c=vec3(texture2D(t,q+e*k).r,texture2D(t,q).g,texture2D(t,q-e*k).b);if(uOs>0.){vec3 m=texture2D(t,q+vec2(uBod.x,0.)).rgb+texture2D(t,q-vec2(uBod.x,0.)).rgb+texture2D(t,q+vec2(0.,uBod.y)).rgb+texture2D(t,q-vec2(0.,uBod.y)).rgb;m*=.25;c=max(c,0.);c+=clamp((c-m)*uOs/(1.+2.*max(max(c.r,c.g),c.b)),-.22*c,.3*c+.004);}if(uO>.5){float a=texture2D(o,q).r;a=mix(a,1.,smoothstep(.6,2.,dot(c,vec3(.33))));c*=mix(vec3(a),vec3(pow(a,.8)),vec3(.6,.3,.2));}c=max(c,0.)+texture2D(b,q).rgb*uB;
+  vec2 e=u-.5;float r2=dot(e*vec2(1.,.92),e);vec3 c;float k=(uChr+.0012)*(.1+r2*2.4);c=vec3(texture2D(t,q+e*k).r,texture2D(t,q).g,texture2D(t,q-e*k).b);if(uOs>0.){vec3 m=texture2D(t,q+vec2(uBod.x,0.)).rgb+texture2D(t,q-vec2(uBod.x,0.)).rgb+texture2D(t,q+vec2(0.,uBod.y)).rgb+texture2D(t,q-vec2(0.,uBod.y)).rgb;m*=.25;c=max(c,0.);c+=clamp((c-m)*uOs/(1.+2.*max(max(c.r,c.g),c.b)),-.22*c,.3*c+.004);}
+  // bez vyhlazení při kreslení (nejnižší stupně): hrana se najde z jasu okolí a rozmaže podél sebe
+  if(uOs<0.){const vec3 L=vec3(.3,.59,.11);
+#define JS(d) sqrt(min(3.,max(0.,dot(texture2D(t,q+(d)*uBod).rgb,L))))
+   float a=JS(vec2(-.75,-.75)),b2=JS(vec2(.75,-.75)),c2=JS(vec2(-.75,.75)),d2=JS(vec2(.75,.75)),s0=sqrt(min(3.,max(0.,dot(c,L)))),lo=min(s0,min(min(a,b2),min(c2,d2))),hi=max(s0,max(max(a,b2),max(c2,d2)));
+   if(hi-lo>.05+.1*hi){vec2 D=vec2((c2+d2)-(a+b2),(a+c2)-(b2+d2));D=clamp(D/(min(abs(D.x),abs(D.y))+.02),-4.,4.)*uBod;vec3 A=.5*(texture2D(t,q+D*.17).rgb+texture2D(t,q-D*.17).rgb),B=A*.5+.25*(texture2D(t,q+D*.5).rgb+texture2D(t,q-D*.5).rgb);float lb=sqrt(min(3.,max(0.,dot(B,L))));c=lb<lo||lb>hi?A:B;}}
+  if(uO>.5){float a=texture2D(o,q).r;a=mix(a,1.,smoothstep(.6,2.,dot(c,vec3(.33))));c*=mix(vec3(a),vec3(pow(a,.8)),vec3(.6,.3,.2));}c=max(c,0.)+texture2D(b,q).rgb*uB;
   // efekty a značky (průhlednost nad 1) si při převodu nechají odstín, jen nejžhavější jádro zbělá
   float zn=smoothstep(.04,.4,texture2D(t,q).a-1.);vec3 hu=vec3(0.);if(zn>0.){float M=max(c.r,max(c.g,c.b));hu=pow(c/max(M,.001),vec3(1./1.7));hu=mix(hu,vec3(1.),.75*smoothstep(3.5,10.,M));hu*=pow(film(vec3(M*uE)).r,1./2.2);}
   c=film(c*uE);c=pow(c,vec3(1./2.2));float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,.98);c=mix(c+uStin*.12*(1.-l),c,smoothstep(.0,.45,l));c*=mix(vec3(1.),uSvt,smoothstep(.3,.95,l));
