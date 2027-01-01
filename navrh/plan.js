@@ -47,7 +47,7 @@ hraz(b,{n,l=2.4,t=6,sir=1.3,otv=[],s=1,sy=1,zn=0,kon=null,c,zdi=0}){const{S}=thi
  if(n)for(const[x,z,a]of kroky(b,l))if(!o(x,z,-.2))this.stav.push({hraz:1,n,x,z,a:a-PI/2+(zn?PI:0),s,sy,c});
  if(kon)for(const[x,z,r]of otv){const[,a]=odCary(x,z,b);for(const q of[-1,1])this.st(kon,x+sin(a)*r*q,z+cos(a)*r*q,{a:a-PI/2,r:.7})}}
 // velký model; r = poloměr překážky, rr = [[dx,dz,r]] více překážek v natočení modelu
-st(n,x,z,o={}){const{S}=this,a=o.a||0,v={n,x,z,a,s:o.s||1,sy:o.sy||o.s||1,y:o.y||0,c:o.c,rx:o.rx||0,dal:o.dal||0,strecha:o.strecha};this.stav.push(v);const p=(X,Z,r)=>S.ob.push({m:0,x:X,z:Z,typ:'_',r,hp:1e9,ry:0,s:1});if(o.r)p(x,z,o.r);for(const[dx,dz,r]of o.rr||[])p(x+(dx*cos(a)+dz*sin(a))*v.s,z+(dz*cos(a)-dx*sin(a))*v.s,r*v.s);return v}
+st(n,x,z,o={}){const{S}=this,a=o.a||0,v={n,x,z,a,s:o.s||1,sy:o.sy||o.s||1,y:o.y||0,c:o.c,rx:o.rx||0,dal:o.dal||0,strecha:o.strecha};this.stav.push(v);const po=[],p=(X,Z,r)=>{const ob={m:0,x:X,z:Z,typ:'_',r,hp:1e9,ry:0,s:1};po.push(ob);S.ob.push(ob)};(this.vob||(this.vob=new Map)).set(v,po);if(o.r)p(x,z,o.r);for(const[dx,dz,r]of o.rr||[])p(x+(dx*cos(a)+dz*sin(a))*v.s,z+(dz*cos(a)-dx*sin(a))*v.s,r*v.s);return v}
 volne(x,z,r=.8){const{S}=this;if(this.tile(x,z)!=1)return false;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])if(this.tile(x+a*r,z+b*r)!=1)return false;return!S.ob.some(o=>hypot(o.x-x,o.z-z)<o.r+r)}
 // rozbitný předmět, jen na volném místě a mimo cesty
 rek(typ,x,z,o,r=.9){if(!this.volne(x,z,r)||!o?.i&&this.holo.has(this.i(x,z)))return false;this.S.rek(this.S.m[0],x,z,typ,o);return true}
@@ -76,6 +76,19 @@ souvisla(start,mista=[]){const zle=(this.obejdi(start),this.M.filter(m=>m.typ!='
 obejdi(start){const{S}=this,W=MW*2,H=MH*2,B=new Uint8Array(W*H),V=new Uint8Array(W*H),D=this.DP=new Int16Array(W*H).fill(-1);for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const q=S.t[y*MW+x];if(!(q==1||q==2||q==4))for(const k of[0,1,W,W+1])B[y*2*W+x*2+k]=1}
  for(const o of S.ob){if(o.plo||o.hp<1e6)continue;const r=o.r+.45;for(let z=floor(o.z-r);z<=o.z+r;z++)for(let x=floor(o.x-r);x<=o.x+r;x++)if(x>=0&&z>=0&&x<W&&z<H&&hypot(x+.5-o.x,z+.5-o.z)<r)B[z*W+x]=1}
  const f=[floor(start.z)*W+floor(start.x)];V[f[0]]=1;D[f[0]]=0;for(let i=0;i<f.length;i++){const k=f[i];for(const q of[k-1,k+1,k-W,k+W])if(!V[q]&&!B[q]){V[q]=1;D[q]=D[k]+1;f.push(q)}}this.V=V}
+// Do každého místa má vést cesta široká aspoň 2r: najde nejméně těsnou cestu a v úzkém místě uklidí věc, otevře plůtek nebo odtesá zeď. Obvod z modelů (bezZdi u prázdna) nechá být. Vrátí místa, kam se dost široko nedojde (jen = nic neopravuje).
+rozsir(start,krom=[],r=1.3,jen=0){const{S}=this,W=MW*2,H=MH*2,N=W*H,kr=[1,-1,W,-W];let zb=[];for(let kolo=0;kolo<14;kolo++){const B=new Uint8Array(N),B0=new Uint8Array(N),pr=q=>q>0&&q<6;
+  for(let Y=0;Y<H;Y++)for(let X=0;X<W;X++){const px=X+.5,pz=Y+.5,c=Y*W+X;if(!pr(S.t[(Y>>1)*MW+(X>>1)])){B0[c]=B[c]=1;continue}for(let b=-1;b<2&&!B[c];b++)for(let a=-1;a<2;a++){const x=(X>>1)+a,y=(Y>>1)+b;if(x>=0&&y>=0&&x<MW&&y<MH&&pr(S.t[y*MW+x]))continue;if(hypot(px-max(x*2,min(x*2+2,px)),pz-max(y*2,min(y*2+2,pz)))<r){B[c]=1;break}}}
+  for(const o of S.ob)if(!o.plo&&o.hp>=1e6){const q=o.r+r;for(let z=max(0,floor(o.z-q));z<=min(H-1,o.z+q);z++)for(let x=max(0,floor(o.x-q));x<=min(W-1,o.x+q);x++){const d=hypot(x+.5-o.x,z+.5-o.z);if(d<q)B[z*W+x]=1;if(d<o.r+.45)B0[z*W+x]=1}}
+  const D=new Int32Array(N).fill(1e9),od=new Int32Array(N),z0=floor(start.z)*W+floor(start.x);let vl=[z0],dal=[];D[z0]=0;for(let c=0;vl.length;c++){for(let i=0;i<vl.length;i++){const k0=vl[i];if(D[k0]<c)continue;for(const d of kr){const k=k0+d;if(k<0||k>=N||B0[k])continue;const q=c+B[k];if(q<D[k]){D[k]=q;od[k]=k0;(q>c?dal:vl).push(k)}}}vl=dal;dal=[]}
+  const blizko=m=>{let k=-1,n=1e9;for(let b=-3;b<4;b++)for(let a=-3;a<4;a++){const q=(floor(m.z)+b)*W+floor(m.x)+a;if(D[q]<n){n=D[q];k=q}}return[k,n]};zb=this.M.filter(m=>m.typ!='tajna'&&!krom.includes(m)&&blizko(m)[1]>0);if(!zb.length||jen)break;
+  // těsná místa na cestách k nim
+  const T=new Set;for(const m of zb){let[k]=blizko(m);for(let i=0;k>=0&&k!=z0&&i<2e3;i++){if(B[k])T.add(k);k=od[k]}}let zm=0;
+  for(const c of T){const x=c%W+.5,z=(c/W|0)+.5;
+   for(const[v,l]of this.vob||[])if(l.length&&l.every(o=>o.r<2.5)&&l.some(o=>hypot(o.x-x,o.z-z)<o.r+r)){S.ob=S.ob.filter(o=>!l.includes(o));this.stav=this.stav.filter(q=>q!=v);this.vob.delete(v);zm=1}
+   for(let b=-1;b<2;b++)for(let a=-1;a<2;a++){const X=(x/2|0)+a,Y=(z/2|0)+b,k=Y*MW+X;if(X<2||Y<2||X>MW-3||Y>MH-3||pr(S.t[k])||hypot(x-max(X*2,min(X*2+2,x)),z-max(Y*2,min(Y*2+2,z)))>=r)continue;const t=S.t[k],prazd=[1,-1,MW,-MW,MW+1,MW-1,-MW-1,1-MW].some(d=>!S.t[k+d]);if(t==0&&(this.bezZdi.has(k)||this.zB?.(X*2+1,Y*2+1,1))||(t==6||t==9)&&prazd||t==7)continue;const q=[1,-1,MW,-MW,MW+1,MW-1,-MW-1,1-MW].map(d=>k+d).find(k=>S.t[k]==1&&S.rm[k]>=0);if(q==null)continue;
+    S.t[k]=1;S.rm[k]=S.rm[q];S.tem[k]=S.tem[q];S.pilire.delete(k);this.bezZdi.delete(k);zm=1;if(t==6||t==9){const u=X*2+1,w=Y*2+1;this.stav=this.stav.filter(v=>!(v.hraz&&hypot(v.x-u,v.z-w)<1.9));for(const l of this.cary)l.otv=[...l.otv,[u,w,1.5]]}}}
+  if(!zm)break}return zb}
 dojde(x,z,r=1){for(let a=-r;a<=r;a++)for(let b=-r;b<=r;b++)if(this.V[(floor(z)+b)*MW*2+floor(x)+a])return true;return false}
 // kolik jednotek se jde od vchodu (po čtverečcích, šikmo o něco víc než doopravdy)
 pesky(x,z){let n=1e9;for(let a=-2;a<3;a++)for(let b=-2;b<3;b++){const d=this.DP[(floor(z)+b)*MW*2+floor(x)+a];if(d>=0&&d<n)n=d}return n}
