@@ -30,6 +30,8 @@ function povel(){const G=C.G,h=G.h,s=S(),l=L();if(!boj())return false;if(!l.leng
   hot('duh',1.6);ruch('tajna');C.otres(.35);if(u('md_nab')){const w=C.zb();w.nab=min(max(w.nab,w.s.nab),w.nab+Math.ceil(w.s.nab*.25*n));w.pre=0;C.zar(8*n,w)}return true}
  const c=jde(C.zm?.cil)?C.zm.cil:s.zaT>G.t&&jde(s.za)?s.za:C.cilOd(h.x,h.z,15);if(!c){C.ui.vzal?.('No target in range');return false}s.cil=c;s.roz=s.rozM=5;s.posN=(s.posN||0)+1;for(const q of l){q.cd=min(q.cd,.05);q.om=0;if(q.st=='jde')q.t=0}hot('havran',.9);ruch('duh');return true}
 const haky={
+// kdo jde do boje sám, tomu se připojí jeden slabší duch
+boj(){const h=C.G.h;if(!L().length)vstan('kostra',h.x-sin(h.a)*1.6,h.z-cos(h.a)*1.6,{mala:1})},
 konec(){S().roz=0},
 zasah(e,b,kr,w){if(!w||!boj())return;const s=S();s.za=e;s.zaT=C.G.t+2.5},
 hitLop(e){const s=S();s.za=e;s.zaT=C.G.t+2.5},
