@@ -1,6 +1,6 @@
 // Zvláštnost patra: každé patro kobky má jednu, je vidět na mapě a mění cestu. Zavěšuje se do sestup.js (osad, začátek a konec souboje, krok) a do mapa.js.
 // Kruhy na zemi jsou těla G.body s typ:'zvl': f = co udělají, n a t = jméno a věta při vstupu, c = barva, mod = model, ik = ikona na mapě, bot = jak rád tam jde zkušební hráč.
-import{D,los,mich,R,hypot,min,max,round,sin,cos,PI}from'./pomoc.js';import{ruch}from'./zvuk.js';import{Kus,Dil}from'./jadro.js';import{BOSSI,OSOBY}from'./farnost.js';
+import{D,los,mich,R,hypot,min,max,round,sin,cos,PI}from'./pomoc.js';import{ruch}from'./zvuk.js';import{Kus,Dil}from'./jadro.js';import{OSOBY}from'./farnost.js';import{VOLNO}from'./sine2.js';
 export const ZVL={
 tunel:['The Old Tunnel','Two graves on this floor are the two ends of one passage.','schody','#8fd8c0'],
 zvonice:['The Floor Bell','Ring it and the last room opens at once. What sleeps there wakes angry and guards more.','ep_zvonik','#e6c890'],
@@ -20,7 +20,7 @@ dil('zvonPa',k=>{k.mat('drevo');for(const s of[-1,1]){k.q('#5e442e',[s*1.0,1.5,0
 dil('vyhledO',k=>{k.mat('kamen');k.q('#77736c',[0,.1,0],[1.3,.1,1.0]);for(let i=0;i<5;i++)k.o('#8c8880',[[.12,0],[.07,.15],[.11,.45],[.07,.75],[.12,.86]],[-1.1+i*.55,.2,-.8],0,1,0,0,8);k.q('#8c8880',[0,1.14,-.8],[1.28,.08,.14]);k.mat('drevo');for(const s of[-1,1])k.q('#5e442e',[s*.55,.85,.15],[.08,.68,.12]);k.mat('drevo').c('#7a5a3c',.24,.24,.9,[0,1.15,.15],[0,0,PI/2],0,0,12);k.mat('latka');for(let i=0;i<7;i++)k.t('#c8b890',.25,.04,[-.33+i*.11,1.15,.15],[0,PI/2,0],T2,0,0,14);k.h('#c8b890',[[0,1.38,.05],[0,1.9,-.9],[0,2.0,-1.5]],.035,.035,0,0,6,5);k.mat('kov');k.t('#8a5a34',.42,.045,[.72,1.15,.15],[0,PI/2,0],T2,.7,0,18);for(let i=0;i<4;i++)k.c('#8a5a34',.025,.025,.84,[.72,1.15,.15],[i*PI/4,0,0],.7,0,5)},2);
 const G_=()=>C.G,K=()=>C.kob;
 // kruh na volném místě místnosti, dál od jejího středu (tam leží odměny)
-const kruh=(m,o,r=1.7)=>{let q=null;for(let i=0;i<30;i++){const p=K().misto(m,5,{x:m.x,z:m.z},r);if(!p)continue;if(G_().body.some(b=>hypot(b.x-p[0],b.z-p[1])<5)||G_().jamy.some(b=>hypot(b.x-p[0],b.z-p[1])<4))continue;q=p;break}if(!q)q=K().misto(m,3,{x:m.x,z:m.z},1.2)||[m.x+3.5,m.z];const b={typ:'zvl',x:q[0],z:q[1],p:0,m,...o};G_().body.push(b);return b};
+const kruh=(m,o,r=1.7)=>{let q=null;for(let i=0;i<30;i++){const p=K().misto(m,5,{x:m.x,z:m.z},r);if(!p||S.zar.some(v=>S.mist(v.x??-9,v.z??-9)==m.id&&(VOLNO[v.typ]?.(v,p[0],p[1])||hypot(v.x-p[0],v.z-p[1])<3)))continue;if(G_().body.some(b=>hypot(b.x-p[0],b.z-p[1])<5)||G_().jamy.some(b=>hypot(b.x-p[0],b.z-p[1])<4))continue;q=p;break}if(!q)q=K().misto(m,3,{x:m.x,z:m.z},1.2)||[m.x+3.5,m.z];const b={typ:'zvl',x:q[0],z:q[1],p:0,m,...o};G_().body.push(b);return b};
 const boje=()=>G_().mist.filter(m=>m.typ=='boj'),soused=m=>m.dv.filter(h=>!h.tajna).map(h=>h.a==m?h.b:h.a);
 const vlajka=()=>G_().zv||{};
 // ---------- rozmístění ----------
@@ -33,7 +33,7 @@ function osad(){const G=G_();G.zv=null;if(G.kde==6||G.vedl)return;const B=boje()
  else if(typ=='vyhled'){const l=soused(bo).filter(m=>m.typ!='poklad'),m=l.find(m=>m.typ=='boj')||l[0]||B[0];m.zn=bo.zn=1;z.b=kruh(m,{n:'The Overlook',t:'A winch, a rope, and the last room underneath.',c:ZVL.vyhled[3],mod:'vyhledO',ik:'r_dalek',bot:1,f:shod})}
  C.ui.mapaK?.();if(!C.sim)G.casy.push({t:4.6,f:()=>C.ui.oznam?.(ZVL[typ][2],ZVL[typ][0],ZVL[typ][1])})}
 // ---------- průchod jinam na patře ----------
-function prejdi(b){const G=G_(),h=G.h;ruch('hrob');ruch('zlomek');C.kour(h.x,.5,h.z,14,1,['#4a3c2e','#3a3028'],6);h.x=b.x;h.z=b.z+1.9;if(S.pev(h.x,h.z)||S.srazka(h,.38,0,1)==1)S.srazka(h,.38);h.vx=h.vz=0;h.sk=0;h.kop=null;h.inv=max(h.inv,.8);b.uz=b.by=1;C.skok=1;h.bx=h.x;h.bz2=h.z;S.pole(h.x,h.z,1);C.kour(b.x,.5,b.z,14,1,['#4a3c2e','#3a3028'],6);C.ui.propad();K().vstup(b.m)}
+function prejdi(b){const G=G_(),h=G.h;ruch('hrob');ruch('zlomek');C.kour(h.x,.5,h.z,14,1,['#4a3c2e','#3a3028'],6);h.x=b.x;h.z=b.z+1.9;if(S.pev(h.x,h.z)||S.srazka(h,.38,0,1)==1)S.srazka(h,.38);h.vx=h.vz=0;h.sk=0;h.kop=null;h.inv=max(h.inv,.8);b.uz=1;for(const q of G.zv?.kon||[])q.by=1;C.skok=1;h.bx=h.x;h.bz2=h.z;S.pole(h.x,h.z,1);C.kour(b.x,.5,b.z,14,1,['#4a3c2e','#3a3028'],6);C.ui.propad();K().vstup(b.m)}
 function zvon(b){const G=G_();b.pryc=1;G.zv.zvon=1;G.body.push({...b,pryc:0,typ:'deko',f:0});ruch('zvon');ruch('boss');C.otres(1.2);C.tlak(b.x,1.6,b.z,1.4);C.fx({k:'kruh',x:b.x,z:b.z,r0:1,r1:16,t:.9,m:.9,c:'#e6c890'});const bo=G.mist.find(m=>m.typ=='boss');bo.zn=1;C.ui.vzal('The last room is open',true);C.ui.mapaK?.()}
 function shod(b){const G=G_();b.pryc=1;G.zv.shoz=1;G.body.push({...b,pryc:0,typ:'deko',f:0});ruch('retez');ruch('pad');C.otres(1.4);G.casy.push({t:.7,f:()=>{ruch('vybuch');ruch('boss');C.otres(1.6);C.ui.vzal('The weight fell on it',true);const o=OSOBY[G.bossK];if(o)C.ui.epitaf?.(o[0],'It will start the fight hurt.')}})}
 // ---------- zátopa ----------

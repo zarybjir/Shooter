@@ -56,13 +56,15 @@ function jedna(S,MW,MH,patro,kde,O0){
   // tvar: obdélník, zkosené rohy, výklenky, nebo hrubý ovál u jeskyní
   const T=TT[m.tem],si=m.si&&SINE[m.si],tv=si||m.tvar?4:T.vz=='skala'?3:m.typ=='boss'?1:ri(0,2),c0=tv==1?2:tv==2?1:0;
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const u=Math.min(x,w-1-x),v=Math.min(y,h-1-y);if(m.tvar&&!m.tvar((x+.5)/w,(y+.5)/h,x,y)||si&&!si.tvar(m.zx?1-(x+.5)/w:(x+.5)/w,m.zz?1-(y+.5)/h:(y+.5)/h)||tv==1&&u+v<c0||tv==2&&u<1&&v<2||tv==3&&(Math.abs((x+.5)/w*2-1)**3.4+Math.abs((y+.5)/h*2-1)**3.4>1.03+(rn()-.5)*.1))continue;const k=i(m.x0+x,m.y0+y);t[k]=1;rm[k]=m.id;tem[k]=m.tem}}
+ // ostrůvky, které s místností nesouvisejí, zmizí, jinak by v nich zůstali nepřátelé
+ for(const m of M){const f=[i((m.x0+m.x1)>>1,(m.y0+m.y1)>>1)],V=new Set(f);if(t[f[0]]!=1)continue;while(f.length){const k=f.pop();for(const q of[k-1,k+1,k-MW,k+MW])if(!V.has(q)&&rm[q]==m.id&&t[q]==1){V.add(q);f.push(q)}}for(let y=m.y0;y<=m.y1;y++)for(let x=m.x0;x<=m.x1;x++){const k=i(x,y);if(rm[k]==m.id&&!V.has(k)){t[k]=0;rm[k]=-1}}}
  // chodby: dvě dlaždice široké, na obou koncích místo pro mříž
  for(const h of H){const{a,b}=h,vod=h.ay==h.by,r=[0,0];h.osa=vod?'x':'z';
   if(vod){const L=h.ax<h.bx?a:b,R=L==a?b:a,y0=Math.max(L.y0,R.y0)+1,y1=Math.min(L.y1,R.y1)-2;h.c=Math.round((y0+y1)/2+(rn()-.5)*Math.max(0,y1-y0)*.7);h.L=L;h.R=R;h.od=L.x1+1;h.po=R.x0-1}
   else{const L=h.ay<h.by?a:b,R=L==a?b:a,bx=h.ax,p0=BW*bx+3,p1=BW*(bx+1)-4,x0=Math.max(L.x0+1,R.x0+1,p0),x1=Math.min(L.x1-2,R.x1-2,p1);h.c=Math.round((x0+x1)/2+(rn()-.5)*Math.max(0,x1-x0)*.6);h.L=L;h.R=R;h.od=L.y1+1;h.po=R.y0-1}
   const D=(q,s)=>vod?i(q,h.c+s):i(h.c+s,q);h.k=[];
   for(let q=h.od;q<=h.po;q++)for(const s of r.keys()){const k=D(q,s);t[k]=2;rm[k]=-2;tem[k]=(q-h.od<(h.po-h.od)/2?h.L:h.R).tem;h.k.push(k)}
-  for(const[m,q0,sm]of[[h.L,h.od-1,-1],[h.R,h.po+1,1]])for(const s of r.keys())for(let q=q0,n=0;n<4&&t[D(q,s)]!=1;q+=sm,n++){const k=D(q,s);t[k]=1;rm[k]=m.id;tem[k]=m.tem}
+  for(const[m,q0,sm]of[[h.L,h.od-1,-1],[h.R,h.po+1,1]])for(const s of r.keys())for(let q=q0,n=0;n<9&&t[D(q,s)]!=1;q+=sm,n++){const k=D(q,s);t[k]=1;rm[k]=m.id;tem[k]=m.tem}
   // mříž u místnosti L a u místnosti R
   h.br=[[h.L,h.od],[h.R,h.po]].map(([m,q])=>({m,h,k:[D(q,0),D(q,1)],x:vod?(q+.5)*TS:(h.c+1)*TS,z:vod?(h.c+1)*TS:(q+.5)*TS,ry:vod?Math.PI/2:0,y:0,zav:0,zam:0}));
   if(h.tajna){const T=h.a.typ=='tajna'?h.a:h.b,g=h.br.find(g=>g.m!=T);h.zed=g.k;h.zedM=g.m;for(const k of g.k)t[k]=7;h.br=[]}
