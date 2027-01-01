@@ -1,0 +1,39 @@
+// Obrazovka Controller: výzva k zmáčknutí, živý seznam všech hlášených ovladačů, průvodce tlačítky a údaje pro hledání chyb. Otevírá ji menu.js (kde 'ovladac').
+import{seznam,zvol,zvolZ,naObr,ulozMapu,ROZL,rozlozeni}from'./ovladace.js';import{ruch}from'./zvuk.js';import{ul}from'./ulozeni.js';
+const $=q=>document.querySelector(q),bez=t=>String(t).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+// kroky průvodce: [popis, kam do mapy (t tlačítko, o páčka), co se bere (x cokoli, o jen osa)]
+const KROKY=[['A','t',0],['B','t',1],['X','t',2],['Y','t',3],['the left shoulder button (LB)','t',4],['the right shoulder button (RB)','t',5],['the left trigger (LT)','t',6],['the right trigger (RT)','t',7],['the left stick to the right','o',0],['the left stick down','o',1],['the right stick to the right','o',2],['the right stick down','o',3],['up on the D-pad','t',12],['down on the D-pad','t',13],['left on the D-pad','t',14],['right on the D-pad','t',15],['the menu button','t',9],['the view button','t',8]];
+let pr=null,detail=false,zprava='',odmitnute=new Set;
+export const pruvodce=()=>!!pr;
+const stav=o=>o.ted?o.stand||o.mapa?'In use':'In use, check its buttons':o.stand||o.mapa?'Ready':'Needs setup';
+const radek=(o,i)=>`<div class="ovr${o.ted?' ak':''}" data-i="${o.g.index}"><div class="ovj"><b>${bez(o.jm)}</b><small>${stav(o)}${o.pevny?', only this one':''}${o.dvoj?', moves together with the one in use':''}</small></div><div class="ovl_"><span class="tlc">${o.g.buttons.map(()=>'<i></i>').join('')}</span><span class="osc">${o.g.axes.map(()=>'<i><s></s></i>').join('')}</span></div><div class="ovt_"><button data-u="ozvol:${o.g.index}" ${o.ted?'disabled':''}>${o.ted?'In use':'Use this one'}</button><button data-u="opruv:${o.g.index}">${o.mapa?'Set up again':'Set up buttons'}</button></div></div>`;
+// rady podle nápovědy Steamu: připojení Settings > Controller > Add Controller nebo Settings > Bluetooth, pořadí v Quick Access
+const RADA=`<div class="ovp"><h3>The controller is not in the list?</h3><ol><li>Press a button on it. The game sees a controller only after its first press.</li><li>On SteamOS, pair it in Steam: <b>Settings, Controller, Add Controller</b>, or <b>Settings, Bluetooth</b>.</li><li>In the library, open this game’s <b>controller settings</b> and turn <b>Steam Input</b> on for it. If it is on, try it off. Then start the game again.</li><li>With the game running, open <b>Quick Access</b>, its settings, <b>Rearrange controller order</b>, and move it to the top.</li></ol></div>`;
+const popis=l=>['Gravedigger '+(document.querySelector('meta[name=verze]')?.content||'web'),navigator.userAgent.replace(/^Mozilla\/5.0 /,''),'devices '+l.length+', choice '+(ul.vol.ovl||'automatic')+', layout '+rozlozeni(),...l.map(o=>{const g=o.g,b=g.buttons.flatMap((q,i)=>q.pressed?[i]:[]);return`#${g.index}${o.ted?' *':''} ${g.id}\n   mapping "${g.mapping}"${o.mapa?' +own':''}, buttons ${g.buttons.length}, axes ${g.axes.length}, pressed [${b}]\n   axes ${g.axes.map((v,i)=>i+':'+v.toFixed(2)).join(' ')}`})].join('\n');
+function pruvH(){const o=seznam().find(q=>q.g.index==pr.i),k=KROKY[pr.k];return`<div class="ovv"><p class="kol">Step ${pr.k+1} of ${KROKY.length}${o?', '+bez(o.jm):''}</p><h3>${k[1]=='o'?'Move':'Press'} <b>${k[0]}</b></h3><p class="st">${pr.ceka?'Let go of it':'Skip what this controller does not have. Another controller can skip with A and cancel with B'}</p><div class="pau"><button data-u="oskip">Skip</button><button data-u="okon">Cancel</button></div></div>`}
+export function ovladacH(){naObr(pr?2:true);if(pr)return pruvH();const l=seznam();podpis=otisk(l);
+ return`<div class="ovz"><p class="vyz">${l.length?'Press any button on the controller you want to use':'No controller found yet. Press any button on it'}</p>${zprava?`<p class="zpr">${zprava}</p>`:''}<div class="ovs">${l.map(radek).join('')}</div>${l.length>1?`<div class="ovb"><button data-u="ojen" class="${ul.vol.ovl?'ak':''}">${ul.vol.ovl?'Back to automatic choice':'Stay on this one only'}</button><small>${ul.vol.ovl?'Other controllers are ignored while this one is connected':'The game follows whichever controller you press last'}</small></div>`:''}${RADA}<div class="ovb"><button data-u="odet">${detail?'Hide details':'Show details'}</button><button data-u="okop">Copy details</button></div>${detail?`<pre class="ovd">${bez(popis(l))}</pre>`:''}</div>`}
+const otisk=l=>l.map(o=>[o.g.index,o.g.id,o.ted,o.pevny,o.mapa,o.dvoj].join()).join('|')+!!pr+(pr?pr.k+''+!!pr.ceka:'')+detail+zprava;
+let podpis='',znovu=()=>{};export const naPrekresleni=f=>znovu=f;
+export function zavri(){naObr(false);pr=null;zprava='';odmitnute.clear()}
+function zacni(i){const o=seznam().find(q=>q.g.index==i);if(!o)return;zvolZ(i);pr={i,k:0,m:{t:Array(17).fill(null),o:Array(4).fill(null),pis:1},ceka:true,t:0,klid:null};zprava='';ruch('vym')}
+function hotovo(){const m=pr.m,i=pr.i;pr=null;if(!m.t[0]||!m.t[1]&&!m.o[0]){zprava='Nothing was saved, too few buttons were pressed.';odmitnute.add(i);return}ulozMapu(i,m);zprava='Saved. This controller will be remembered.';ruch('tajna')}
+const dal=()=>{if(++pr.k>=KROKY.length)hotovo();else{pr.ceka=true;pr.t=0}};
+export const AKO={ozvol(i){zvolZ(+i)},opruv(i){zacni(+i)},oskip(){if(pr)dal()},okon(){if(pr)odmitnute.add(pr.i);pr=null},ojen(){if(ul.vol.ovl)zvol('');else{const a=seznam().find(o=>o.ted);a&&zvol(a.volba)}},odet(){detail=!detail},okop(){const t=popis(seznam());detail=true;navigator.clipboard?.writeText(t).then(()=>{zprava='Details copied.';znovu()},()=>{zprava='Copying is not allowed here. The details are below.';znovu()})}};
+// průvodce: co se na ovladači pohnulo proti klidu. Spoušť může hlásit tlačítko i osu, tlačítko má přednost.
+function krok(){const o=seznam().find(q=>q.g.index==pr.i);if(!o){pr=null;zprava='The controller disconnected.';return}const g=o.g,t=performance.now(),[,druh,kam]=KROKY[pr.k];
+ {const j=seznam().filter(q=>q.g.index!=pr.i&&q.stand&&!q.dvoj),A=j.some(q=>q.fyz.z[0]),B=j.some(q=>q.fyz.z[1]),n=A?1:B?2:0,bylo=pr.jine;pr.jine=n;if(n&&bylo===0){if(B){odmitnute.add(pr.i);pr=null}else dal();return}}
+ if(!pr.klid){if(g.buttons.some(b=>b.pressed)){pr.t=0;return}pr.t=pr.t||t;if(t-pr.t>350){pr.klid=[...g.axes];pr.ceka=false;pr.t=0}return}
+ const b=g.buttons.findIndex(q=>q.pressed),od=g.axes.map((v,i)=>[Math.abs(v-pr.klid[i]),i]).sort((a,c)=>c[0]-a[0])[0],osa=od&&od[0]>.5?od[1]:-1;
+ if(pr.ceka){if(b<0&&(osa<0||pr.stara===osa&&Math.abs(g.axes[osa]-pr.klid[osa])<.5)){pr.t=pr.t||t;if(t-pr.t>120){pr.ceka=false;pr.t=0}}else pr.t=0;return}
+ let q=null;const v=osa>=0?g.axes[osa]:0,r=osa>=0?pr.klid[osa]:0;
+ if(druh=='o'){if(osa>=0)q={a:osa,sm:Math.sign(v-r)}}
+ else if(b>=0)q={b};else if(osa>=0){if(!pr.t){pr.t=t;return}if(t-pr.t<130)return;q=Math.abs(r)>1.02?{h:osa,v}:{a:osa,pr:(r+v)/2,sm:Math.sign(v-r)}}
+ if(!q)return;const st=pr.m[druh],s=JSON.stringify(q);if(druh=='t'&&st.some(w=>w&&JSON.stringify(w)==s)){pr.ceka=true;pr.t=0;return}st[kam]=q;ruch('paka');dal()}
+// živé kontrolky a běh průvodce, 30krát za vteřinu, jen když je obrazovka otevřená
+setInterval(()=>{const e=$('#uv');if(!e||e.hidden||!e.querySelector('.ovz,.ovv'))return;if(pr)krok();const l=seznam();
+ // ovladač bez rozložení, na kterém hráč něco zmáčkl, jde rovnou do průvodce
+ if(!pr){const t=performance.now(),o=l.find(q=>q.ted&&!q.stand&&!q.mapa&&t-q.posl<1500&&!odmitnute.has(q.g.index));if(o)zacni(o.g.index)}
+ if(podpis!==otisk(l)){podpis=otisk(l);znovu();return}
+ for(const o of l){const r=e.querySelector(`.ovr[data-i="${o.g.index}"]`);if(!r)continue;const b=r.querySelectorAll('.tlc i'),a=r.querySelectorAll('.osc s');o.g.buttons.forEach((q,i)=>b[i]?.classList.toggle('z',q.pressed));o.g.axes.forEach((v,i)=>{if(a[i])a[i].style.left=Math.max(0,Math.min(100,50+v*50))+'%'})}
+ const d=e.querySelector('.ovd');if(d)d.textContent=popis(l)},33);
