@@ -3,6 +3,7 @@ import{pecet}from'./obri.js';
 import{ohen,svicen,proud,ocas}from'./zivel.js';
 import{usti,vyboj}from'./vystrel.js';import{rukopis}from'./rukopis.js';import{Telo}from'./telo.js';import{uvodni}from'./uvodni.js';
 import{kresliMagii}from'./magie.js';import{kresliJamy}from'./jamy.js';import{farniciObraz}from'./farniciObraz.js';
+import{MISTO}from'./mista.js';
 import{vyska}from'./podzemi.js';
 // Obraz: kamera, efekty a kreslení celého stavu hry. Nic zde nemění pravidla.
 import{T,U,Kus,Dil,Plocha,Svetla,Stiny,Kresby,novySnimek,kost}from'./jadro.js';import{ODM}from'./posily.js';import{Post}from'./post.js';import{nastavMalbu,detaily,efekty,EFX,OB}from'./malba.js';import{P,priprav,vsechny}from'./postavy.js';import{mira,kresliNepr,kresliTela,kreslKost,kost3,umri,hrdina,an,ZV}from'./pohyb.js';import{Svet}from'./svet.js';import{STRELY}from'./zbrojnice2.js';import{MISTA,MOC}from'./vlny.js';import{oci}from'./oci.js';import{efekty as vytvorEf,Z,D}from'./efekty.js';import{ZB}from'./zbrane.js';import{abs,sin,cos,atan2,hypot,PI,min,max,R,exp,cl,los,floor}from'./pomoc.js';
@@ -98,7 +99,7 @@ function vzduch(t){const W=po.hw*2+8,H=po.hh*2+12,k=S.T.cast;for(let i=0;i<VZD.l
 const konecDavek=(dt,h,z)=>{S.konec();vsechny(d=>d.konec());for(const k in F)F[k].konec();for(const k in X)X[k].konec();ef.cs.u.uHr.value.set(h.x,1.1+vyska(h.z),h.z,z?0:1);ef.kresli(dt);ef.konec();for(const k of[spr,zare,krv,zemE,mlh])k.konec()};
 const UV=C.uv=uvodni({C,sc,cam,post,sv,X,ef,zare,stn,r,hrub,klid,konec:dt=>konecDavek(dt,{x:0,z:0},1)});
 C.uvodni=v=>{uvod=v;oc.zapni(v);oc.nebe.visible=false;C.fp=false;UV.zapni(v)};
-C.kresli=dt=>{velci.reset();const G=C.G;if(!G)return;if(!uvod&&G.bossK)velci.nacti(G.bossK);U.uPrizemi.value=!uvod&&G.rez=='vlny'?1:0;if(uvod){U.uPosv.value.set(0,0);U.uKeyT.value.set(.85,1.4,2.05)}else C.fp?U.uPosv.value.set(.42,.5):U.uPosv.value.set(1,1.5);mira(C.fp||uvod?1.12:1.32);novySnimek();kdt=dt;cen0=0;if(uvod){UV.snimek(dt);return}const h=G.h,t=G.t,c0=C.cas0,FA=C.pasti;const F1=C.fp||uvod,obr=G.boss?.obr&&!G.boss.dead?G.boss:null;
+C.kresli=dt=>{velci.reset();const G=C.G;if(!G)return;if(!uvod&&G.bossK)velci.nacti(G.bossK);U.uPrizemi.value=!uvod&&G.rez=='vlny'?1:0;if(uvod){U.uPosv.value.set(0,0);U.uKeyT.value.set(.85,1.4,2.05)}else {const q=MISTO[S.P]?.post??1;C.fp?U.uPosv.value.set(.42*q,.5*q):U.uPosv.value.set(q,1.5*q)}mira(C.fp||uvod?1.12:1.32);novySnimek();kdt=dt;cen0=0;if(uvod){UV.snimek(dt);return}const h=G.h,t=G.t,c0=C.cas0,FA=C.pasti;const F1=C.fp||uvod,obr=G.boss?.obr&&!G.boss.dead?G.boss:null;
  const sir=po.hw*(obr?1.77:1),vys=po.hh*(obr?1.77:1);
  if(C.skok){C.skok=0;cx=h.x;cz=h.z}if(F1){cx=h.x+sin(C.yaw)*17;cz=h.z+cos(C.yaw)*17}C.cx=cx;const na=C.na=uvod?(x,z,q=3)=>hypot(x-h.x,z-h.z)<54+q:F1?oc.na(h):(x,z,q=3)=>abs(x-cx)<sir+q&&z>cz-vys-q&&z<cz+vys+q;S.nalada(h.x,h.z,1-exp(-dt*1.6));if(G.boj&&G.mn.krev){U.uKeyC.value.lerp(K2.set('#ff6a4a'),.35);U.uAmb.value.lerp(K2.set('#5a1c1c'),.35)}F1?sv.stred(cx,cz,60,60):sv.stred(cx,cz,sir*2+16,vys*2+20);F1?S.kresli(cx,cz,30,30,sv,spr,na):S.kresli(cx,cz,sir+2,vys+3,sv,spr);FA.kresli(sv,spr,na,zare);C.me.kresli(sv,X,na,zare,c0);C.mr.kresli(sv,X,na,c0);kresliMagii(C,sv,X,zare,F,c0,na);kresliJamy(C,sv,X,c0,na);C.ziv.kresli(cx,cz,sv,X,zare,na);vzduch(c0);
  sv.dej(h.x,h.z,6.5,h.krit>0?'#9fe8ff':'#ffb878',h.zbes>0?.8:.39);for(const s of G.svet)sv.dej(s.x,s.z,s.r*1.1,s.c,.8*s.t/s.m);

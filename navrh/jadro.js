@@ -279,7 +279,7 @@ export const mZeme=new T.ShaderMaterial({uniforms:{...U,uStred:{value:new T.Vect
   al=mix(al,al*mix(.78,.62,step(5.45,rq)),kr_);al*=1.-.62*lem*kr_;kov=li_*op*kr_*(uMedT>5.5?0.:1.);if(uMedT>5.5)al*=1.-.5*li_*kr_;else al=mix(al,li(uMedC)*(.8+.7*mk)*(.75+.5*vys),kov*.95);ro=mix(ro,.36,kov*.8);nx*=1.-.4*kov;break;}
  // kaluže: voda stojí v prohlubních tam, kde je místo níž
  float x0=te(p),mok=x0<.5?uMok.x:x0<1.5?uMok.y:x0<2.5?uMok.z:uMok.w,niz=texture2D(uDet,p*.033+.7).r*.7+texture2D(uDet,p*.11+.2).r*.3,hla=(niz-.62+mok*.3)*1.9,vl=mok>.01?smoothstep(-.03,.07,hla-(vys-.28)*.8)*(1.-kov):0.,vlh=mok>.01?smoothstep(-.35,.06,hla-(vys-.28)*.8):0.;
- if(mok<0.){float q=.02,e2=.02;vec2 g1=vec2(texture2D(uDet,p*q+vec2(e2,0.)).r-texture2D(uDet,p*q-vec2(e2,0.)).r,texture2D(uDet,p*q+vec2(0.,e2)).r-texture2D(uDet,p*q-vec2(0.,e2)).r);nx-=g1*1.1;al*=.9+.25*texture2D(uDet,p*q).r;}
+ if(mok<0.){float q=.02,e2=.02;vec2 g1=vec2(texture2D(uDet,p*q+vec2(e2,0.)).r-texture2D(uDet,p*q-vec2(e2,0.)).r,texture2D(uDet,p*q+vec2(0.,e2)).r-texture2D(uDet,p*q-vec2(0.,e2)).r);nx-=g1*.42;al*=.94+.14*texture2D(uDet,p*q).r;}
  al*=1.-.42*vlh;ro=mix(ro,max(.28,ro*.62),vlh);nx*=1.-.93*vl;ro=mix(ro,.1,vl);al*=1.-.45*vl;ao=mix(ao,1.,vl*.7);
  // břeh: vlhký pás, u žhavého kovu ohořelý a zevnitř osvícený
  float breh=te_>-8.?smoothstep(-.75,.0,te_):0.;al*=1.-.55*breh;ro=mix(ro,uKap>1.5&&uKap<2.5?.8:.3,breh);

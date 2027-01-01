@@ -22,7 +22,7 @@ export const TEMATA2=[[
  {...t0,n:'Pattern shop',cast:'prach',pap:'#ffb870',zem:'prkna',key:'#d8b490',amb:'#40302a',rim:'#e8b080',stin:'#180c06',svit:'#ffa050',zdi:[1,.94,.86],vz:'police',roz:['bedna','sud0','bedna'],ob:['rozbite','listy','prasklina'],cel:{regaly:4,bedny:4,formy:3,zvonice:3,pily:2}},
  {...t0,n:'Coke yard',cast:'zhav',pap:'',zem:'jeskyne',key:'#c89880',amb:'#362624',rim:'#ff8a48',stin:'#140604',svit:'#ff6a20',zdi:[.82,.72,.7],vz:'bedny',roz:['sudU','ingoty','sud0'],ob:['hlina','rozbite','prasklina'],cel:{ohnisko:5,trat:4,barikada:3,formy:2,ostny:2}},
  {...t0,n:'Tuning room',cast:'prach',pap:'#e8b888',zem:'plechy',key:'#d0b8a0',amb:'#3c342e',rim:'#d8c090',stin:'#160e08',svit:'#ffb060',zdi:[1,1,.96],roz:['ingoty','bedna','svicen'],ob:['prasklina','rozbite','vosk'],cel:{zvonice:6,sloupy:3,formy:3,zrcadla:2,kolonada:2}}],
- Array.from({length:4},()=>({...t0,n:'The Field',cast:'snih',pap:'',zem:'snih',key:'#a4aec2',amb:'#3a4660',rim:'#dfe8f6',stin:'#384a68',svit:'#c89a5c',zdi:[1,1,1],roz:['kul_'],ob:['stopy','stopy'],cel:{hrobyS:3}}))];
+ Array.from({length:4},()=>({...t0,n:'The Field',cast:'snih',pap:'',zem:'snih',key:'#a2a8b6',amb:'#3e4657',rim:'#dfe8f6',stin:'#384a68',svit:'#c89a5c',zdi:[1,1,1],roz:['kul_'],ob:['stopy','stopy'],cel:{hrobyS:3}}))];
 // ---------- stěny ----------
 const om=(k,c,H)=>{k.mat('zdivo').kv(c,[0,H/2,0],[1,H/2,1])};
 // zatopená ves: domovní průčelí s čarou vody, řasami a svijonožci

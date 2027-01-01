@@ -82,6 +82,8 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - Efekty mají objem a světlo: výbuch se valí, dýmá a nechá žhavé praskliny, oheň chvěje vzduchem, blesk se větví, kouzla kreslí runy, zabití nepřátelé se rozpadnou na popel, led nebo jed podle toho, co je zabilo. Hrdina a předzvěsti útoků musí zůstat vždy čitelné.
 - Když je obraz pomalý, sám postupně ubere rozlišení a jemné efekty.
 
+- Každá část farnosti má vlastní podlahy, mozaiku uprostřed síní, zátiší u zdí a barvu mlhy v propastech. Hlavní světlo je chladné, lampy a svíčky teplé. Postavy mají vlastní světlo, aby se od podlahy oddělily na první pohled, a předzvěsti nepřátel jsou vidět i skrz efekty.
+
 ## Hotovo znamená
 - [x] Běh jde dohrát od výběru zbraně po posledního bosse v obou režimech (robot).
 - [x] Obrazovky jdou projít klávesnicí, myší, ovladačem i dotykem.
@@ -150,3 +152,4 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - 31. 12. 2026: pomalejší tempo a postoj. Důvod: souboj byl hlavně o utíkání. Robot, který jen stojí a střílí, vydržel 150 vteřin vlny v 8 z 12 pokusů, teď v 10 z 11, délka běhu zůstala.
 - 31. 12. 2026: ovladač s novým rozložením a vlastními popisky, protože rozhraní ukazovalo klávesy i při hře na Legionu.
 - 31. 12. 2026: držení zbraně podle fotky (`dokumentace/drzeni_predloha.jpg`): dlouhé zbraně dostaly pistolovou rukojeť s lučíkem, prsty se na každé zbrani zavírají až po dotyk. Důvod: ruka působila zlomeně, prsty byly válečky a procházely zbraní.
+- 31. 12. 2026: nové podlahy, kapaliny, propasti a světlo na postavách. Důvod: shora byl obraz tmavý a zmačkaný, nepřátelé v něm mizeli.

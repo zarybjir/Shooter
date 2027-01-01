@@ -5,6 +5,7 @@ const{sin,cos,PI,hypot}=Math;
 // kolik vody stojí v prohlubních podlahy: 0 sucho, 1 samé kaluže, -1 sníh se závějemi
 export const MOKRO={bridlice:.3,trava:.25,dlazba:.1,prkna:0,desky:.42,cihly:.62,jeskyne:.4,piskovec:0,mramor:.08,parkety:0,zrcadlo:.12,krvava:.35,dlazbaV:.62,bahno:.62,sul:.06,plechy:.36,snih:-1};
 // klic = odstín hlavního světla (chladný proti teplým lampám), dno = barva mlhy v propasti, kap = čím jsou plná jezírka (0 voda, 1 jed, 2 tavenina, 3 solanka)
+// post = síla vlastního světla postav (1, na světlé podlaze méně, aby se od ní oddělily tmou)
 // moz = vzor mozaiky a její barva (null = žádná), kouty = zátiší u zdí [model, barva světla, dosah, síla, výška], trsy = hustota trsů trávy, hust = kolik ze sta míst u zdi dostane zátiší
 const S1='#ffa552',S2='#ffb468';
 export const MISTO=[
@@ -14,7 +15,7 @@ export const MISTO=[
 {klic:[.72,1.24,1.62],dno:'#4aa8a0',kap:0,trsy:.8,moz:[3,'#6f9c8c'],hust:14,kouty:[['kSudy','#ffc070',5.4,.95,.9],['kKoreny','',0,0,0],['kSudy','#ffc070',5.4,.95,.9],['kNahrobky','#ffc070',4,.55,.5]]},
 {klic:[1.04,1.12,1.6],dno:'#c08898',kap:3,trsy:0,moz:[4,'#8a7672'],hust:16,kouty:[['kKrystaly','#ffd2b0',5,.8,.6],['kKrystaly','#e8c0d8',4.2,.6,.6],['kSvicky',S2,5,.85,.7]]},
 {klic:[.74,1.02,1.62],dno:'#ff7a28',kap:2,trsy:.12,moz:[5,'#7c7874'],hust:17,kouty:[['kUhli','#ff7a2c',5.6,1.15,.5],['kUhli','#ff7a2c',5.6,1.15,.5],['kSudy',S1,4.8,.8,.9]]},
-{klic:[.98,1.14,1.42],dno:'#c8dcf0',kap:0,trsy:.35,moz:[6,'#8fa4c4'],hust:9,kouty:[['kZaveje','#ffc890',6,.9,.9],['kNahrobky','#ffc890',4,.6,.5]]}];
+{klic:[1.08,1.12,1.22],post:.3,dno:'#c8dcf0',kap:0,trsy:.35,moz:[6,'#8fa4c4'],hust:9,kouty:[['kZaveje','#ffc890',6,.9,.9],['kNahrobky','#ffc890',4,.6,.5]]}];
 // ---------- zátiší: stojí zády ke zdi (-Z), hloubka do 0,8, nic nepřekážejí ----------
 let sem=41;const R=()=>(sem=(sem*16807)%2147483647)/2147483647,j=v=>(R()-.5)*v,los=a=>a[R()*a.length|0];
 export const KOUTY={
