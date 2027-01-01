@@ -9,6 +9,8 @@ export function nastav(s){sem=s>>>0;poc={}}
 export function svet(klic,f){const z=Math.random;Math.random=kostka(otisk(sem+':'+klic));try{return f()}finally{Math.random=z}}
 // totéž pro věci, které přicházejí po řadě a nemají vlastní místo
 export const svetN=(druh,f)=>svet(druh+'#'+(poc[druh]=(poc[druh]||0)+1),f);
+// čítače řad: pro uložení rozehraného běhu
+export const citace=v=>v?void(poc={...v}):{...poc};
 // zápis pro lidi: sedm znaků s pomlčkou, bez I, L, O a U
 export const text=s=>{let t='',n=s>>>0;for(let i=0;i<7;i++){t=ZN[n%32]+t;n=Math.floor(n/32)}return t.slice(0,4)+'-'+t.slice(4)};
 // slova, na která podzemí slyší: přijde na ně ten, kdo dával pozor na příběh

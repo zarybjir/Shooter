@@ -1,4 +1,4 @@
-import{pozaKopani,pozaOci,naLzici}from'./kopani.js';import{vyska}from'./podzemi.js';import{FPOZY,FZVL,trojnozka}from'./farnici.js';import{NPOZY}from'./pozy.js';import{KPOZY}from'./kult.js';
+import{pozaKopani,pozaOci,naLzici}from'./kopani.js';import{vyska}from'./podzemi.js';import{FPOZY,FZVL,trojnozka}from'./farnici.js';import{NPOZY}from'./pozy.js';import{KPOZY}from'./kult.js';import{TPOZY}from'./tajniBossi.js';
 // Pohyb: jak se která postava drží, chodí, napřahuje, bije, schytává rány, vylézá z hrobu a padá. Nic zde nemění pravidla.
 // Každý druh má funkci v POZY, která podle stavu e.st vrátí cílovou pózu. K té se kostra dopruží (kostra.js).
 import{UCHOPY}from'./uchopy.js';import{kost,matice,T}from'./jadro.js';import{P}from'./postavy.js';import{MIRY,NK,an,pruz,chuze,postava,ik,uchop,volna,trhni,padTelo,korenPadu,lezPoza,cl,hl,mix}from'./kostra.js';
@@ -23,7 +23,7 @@ rakvar(e,q,A){const t=A.t;if(e.st=='saje')return{krok:.2,tv:180,st:[.0,.08,.5,-.
  if(q.odd||q.om)return{tv:55,tl:9,krok:.5,st:[.22,-.25,.42,.35],po:{pan:[0,-.12,0],n:[.22],t:[.38+.05*sin(t*5),.15,.05],l:[-.8,-.1,.3,-.5],p:[-.2,0,-.35,-.4],h:[.25]}};
  return{st:[.06,.0,.4,-.04],po:{pan:[0,-.06,0],n:[.1],t:[.12,.12,0],l:[-1.15,-.2,.2,-.85],p:[-.3,-.55,-.42,-1.0,-1.0],h:[-.05,.08*sin(t*.7),0]}}},
 hrac(e,q,A){const t=A.t,r=q.nap?14:6;return{krok:0,po:{pan:[0,-.42,0],n:[.12],t:[.18+.08*sin(t*r*.5),.15*sin(t*r*.35),0],p:[-1.0+.2*sin(t*r),.15*sin(t*r*.6),-.1,-.55],l:[-1.0+.2*sin(t*r+2),.15*sin(t*r*.5+1),.1,-.55],h:[.1+.2*sin(t*r*.5),0,.1*sin(t*r*.3)],np:[0,.08,.2],nl:[0,.08,.2],c:q.nap?.6:.1}}}};
-Object.assign(POZY,NPOZY,FPOZY,KPOZY);
+Object.assign(POZY,NPOZY,FPOZY,KPOZY,TPOZY);
 const omracen=(A,o)=>{const t=A.t;return{...o,krok:.4,tv:45,tl:8,po:{...o.po,pan:[.03*sin(t*4),-.12,0],n:[.12,0,.06*sin(t*4)],t:[.3+.1*sin(t*3.1),.12*sin(t*2.3),.14*sin(t*4)],h:[.35,.35*sin(t*3.3),.35*sin(t*4)],p:[-.05+.1*sin(t*3),0,-.18,-.2],l:[-.05+.1*sin(t*3+1),0,.18,-.2],c:.35,...(o.zb?{z:[-.05,-.05,.22,-.35,.5,0]}:{})}}};
 // Chůze, podle které se druh pozná i z výšky: přičítá se k postoji podle kroku f, w = jak moc jde. [pánev, naklonění, trup, hlava]
 const CHU={
@@ -63,7 +63,7 @@ const klekPoza=(k0,e,A,o,s)=>{const t=A.t,R0=MIRY[k0],p=1-e.klek/e.klekM,ch=.035
 const zakopnuti=(A,o)=>{const w=sin(min(1,A.zak/.5)*PI)*A.zaS,S=sin(A.zaU),C=cos(A.zaU),p={...o.po},pl=(k,v)=>p[k]=v.map((x,i)=>(p[k]?.[i]||0)+x).concat((p[k]||[]).slice(v.length));pl('pan',[S*.06*w,-.13*w,C*.06*w]);pl('t',[C*.38*w,0,-S*.34*w]);pl('h',[-C*.3*w,0,S*.2*w]);pl('np',[S*.22*w,.05*w,C*.3*w]);pl('nl',[S*.1*w,0,-C*.1*w]);if(!o.zb){pl('p',[-.5*w,0,-.75*w,.25*w]);pl('l',[-.35*w,0,.8*w,.25*w])}return{...o,po:p,krok:.4}};
 // mrtvý vstává podruhé: nit ho zvedne za hruď, končetiny visí, nakonec ho pustí na nohy
 const vstPoza=(p,t)=>{const w=sin(t*21),L=(a,b,q)=>a+(b-a)*q,u=hl(0,.62,p),v=hl(.62,.84,p),d=hl(.84,1,p),k=(a,b,c,e)=>L(L(L(a,b,u),c,v),e,d);return{y:k(-.82,-.18,.2,0),po:{pan:[.03*w*(1-d),0,0],n:[k(-1.25,-.55,-.1,.2),0,.08*w*(1-d)],t:[k(-.1,-.45,-.15,.4)],h:[k(.2,.75,.55,-.2),.2*sin(t*5),.25*w*(1-d)],p:[k(.35,.75,.12,-.5),0,-.25,k(-.1,-.15,-.12,-.6)],l:[k(.35,.75,.12,-.5),0,.25,k(-.1,-.15,-.12,-.6)],np:[0,k(.8,.22,.1,.08),k(.8,.3,.04,.2)],nl:[0,k(.8,.2,.06,0),k(.72,.18,-.03,-.12)],c:.5,lat:[.5*(1-d),0]}}};
-const LID=new Set(['kostra','strel','doktor','reznik','vdova','kat','mnich','zvonik','rakvar','rybar','plavec','solna','havir','topic','odlitek','potap','zenich','nevesta','mernik','novic','vazac','svicnik','opat']),RK=k=>k=='brez'?'reznik':k=='bvdo'?'vdova':k=='loutk'||k=='loutl'?'ruka':k;
+const LID=new Set(['kostra','strel','doktor','reznik','vdova','kat','mnich','zvonik','rakvar','rybar','plavec','solna','havir','topic','odlitek','potap','zenich','nevesta','mernik','novic','vazac','svicnik','opat','provaz','hrobar']),RK=k=>k=='brez'?'reznik':k=='bvdo'?'vdova':k=='loutk'||k=='loutl'?'ruka':k;
 const q0={};
 // ---------- zvířata a zvláštní tvary ----------
 // čtyřnohý běh: R rozměry, fz fáze nohou [LP, PP, LZ, PZ]

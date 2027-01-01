@@ -73,6 +73,10 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - Kniha: objevené zbraně, proměny, relikvie, spojení a nepřátelé.
 
 ## Znovuhratelnost
+- **Síně:** 25 velkých síní, každá část farnosti vybírá ze čtyř až šesti svých. Zrcadlí se, mění velikost a na patře se neopakují. Jejich mechanismy na sebe navazují: oheň zapálí olej, plyn i dřevo, zvon rozzuří včely a rozbije sůl.
+- **Zvláštnost patra:** každé patro má jednu ze sedmi (starý tunel, zvon, stoupající voda, tma, průvod, dvě pečeti, vyhlídka). Je vidět na mapě a mění cestu.
+- **Vedlejší patra:** krátké nepovinné odbočky s vlastním pravidlem a odměnou za riziko (suchá studna, hostinec mrtvých, cizí hrob, zvonice).
+- **Tajná místa:** tři, dvě z nich s vlastním bossem (Provazník, Funebrák). Hra o nich neříká nic, napoví jen věta u věci samé.
 - **The Long Night:** po výhře jde sestupovat bez konce. Před každým patrem se bere jedna ze tří kleteb (27), sčítají se a každá přinese odměnu. Mrtví sílí rychleji než hrdina, rekord hloubky se drží podle povolání.
 - **Břemena:** každé povolání tři, jiný začátek a jedno jiné pravidlo. První po dokončeném běhu s povoláním, druhé po třech bossech, třetí po výhře.
 - **Zakázky:** 48 ručně vymyšlených. Platí pro další běhy, dokud se nesplní, a každá dá památku. S sebou jde vzít jedna.
@@ -156,6 +160,7 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 
 - Hrobník používá model z Meshy s herní kostrou a samostatnými úchopy zbraní. Původní podobu zapne parametr `?model=classic` a použije se i při selhání načtení.
 - Povrchy kamene a nepřátel mají patinu, stíny jsou méně syté. Rozhraní používá kované obruby, tmavý kov a krvavou červeň.
+- 1. 1. 2027: kobka dostala různě velké síně, víc okruhů a jednu zvláštnost na patro, rozvržení se před použitím samo zkontroluje. Důvod: patra se lišila jen pořadím místností. Výškový rozdíl uvnitř patra pravidla neumějí, propojení nahoru a dolů proto dělají tunely a vedlejší patra.
 
 ## Později
 - Hroby: tři druhy podle náhrobku (prostý, bohatý se strážcem, prokletý s duší), rychlejší kopání pro povolání Digger, pohřeb bosse.
@@ -170,3 +175,6 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - 31. 12. 2026: dvůr jako domov mezi běhy a konec běhu vrací na dvůr místo na úvod. Důvod: hráč má mít kvůli komu se vracet a příběh má jít dál i po prohře.
 - 31. 12. 2026: nové podlahy, kapaliny, propasti a světlo na postavách. Důvod: shora byl obraz tmavý a zmačkaný, nepřátelé v něm mizeli.
 - 1. 1. 2027: nová těla nepřátel, bossové viditelně změnění ve druhé fázi, vlastní chůze, smrt podle příčiny a pohřeb s náhrobkem, který vyjede ze země. Lidské tváře skládané z tvarů se zblízka neukazují. Důvod: postavy vypadaly jako figuríny a pohřbívání, hlavní čin hry, nebylo vidět.
+- 1. 1. 2027: kvalita obrazu se měří hned v úvodu a skočí rovnou na správný z šesti stupňů, nejnižší je v softwarovém kreslení asi šestnáctkrát rychlejší. Hra běží skutečnou rychlostí do deseti snímků za vteřinu. Důvod: na slabém zařízení trvalo snižování desítky vteřin a hra byla zpomalená.
+- 1. 1. 2027: první běh začíná s jednou zbraní, druhou dá první síň, body do stromu přijdou po druhé síni a nabídky se otevírají postupně. Důvod: systémů je hodně a nový hráč jim zpočátku nemůže rozumět.
+- 1. 1. 2027: rozehraný běh se ukládá mezi síněmi a jde v něm pokračovat. Esc na dvoře otevírá pauzu. Nastavení má hlasitost, otřesy, záblesky, velikost textu, kvalitu, míření, klávesy, ovladač a zálohu postupu.

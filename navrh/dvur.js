@@ -37,7 +37,9 @@ function zapni(G,zb){if(!q)priprav();zap=1;srovnej(true);const S=C.S,h=G.h,s3=!!
  S.t.fill(0);for(let x=-7;x<7;x++)for(let z=-5;z<5;z++)S.t[(Z0/2+z)*92+X0/2+x]=1;S.hroty=[];S.zar=[];S.brany=[];S.hrobM=[];const l=[],p=(x,z,r)=>l.push({x:X0+x,z:Z0+z,r,typ:'_',hp:1e9,s:1,ry:0});for(const a of PREK)p(...a);for(const[a,b,c,d]of HRAN){const r=.45;for(let x=a+r;x<=b-r+.01;x+=.6)for(const z of[c+r*.4,d-r*.4])p(x,z,r);for(let z=c;z<=d;z+=.6)for(const x of[a+r*.4,b-r*.4])p(x,z,r)}for(const k of kameny())if(k.ma)p(k.x,k.z,.42);S.ob=l;
  h.x=X0+.2;h.z=Z0+1.6;h.a=PI;h.vx=h.vz=0;C.yaw=PI;C.pitch=-.04;h.bx=h.x;h.bz2=h.z;h.zbr=[zb];h.iz=0;kx=h.x;kz=h.z;zab=null;zabT=0;C.skok=1;G.foes=TERC.map(([x,z])=>({k:'kostra',terc:1,x:X0+x,z:Z0+z,x0:X0+x,z0:Z0+z,y:0,a:-PI/2,s:1.2,r:.6,hp:1e7,max:1e7,st:'jde',t:1e9,sn:0,sn0:1,f:1,kx:0,kz:0,vx:0,vz:0,wx:0,wz:0,n:0,run:0,u:0,v:0,ux:0,uv:0,rany:0}));
  C.S.zem.visible=false;cam.near=.12;cam.updateProjectionMatrix();uK.copy(U.uKey.value);q.sm=null}
-function vypni(){if(!zap)return;zap=0;C.S.zem.visible=true;srovnej(C.S.kb);U.uKey.value.copy(uK);U.uMl.value.set(0,0,0,0);q.nebe.visible=q.hlad.visible=false;post.u.uB.value=.205;cam.near=1;cam.fov=30;cam.updateProjectionMatrix();for(const s of[q.o,...Object.values(q.l)])for(const d of Object.values(s))d.konec();q.zem.konec()}
+// Schová se vždycky, i když je dvůr už vypnutý: jediný opožděný snímek by jinak nechal louku ležet přes celé podzemí.
+const schovej=()=>{if(!q)return;q.nebe.visible=q.hlad.visible=false;for(const s of[q.o,...Object.values(q.l)])for(const d of Object.values(s)){d.i=0;d.konec()}if(q.zem){q.zem.i=0;q.zem.konec()}};
+function vypni(){schovej();if(!zap)return;zap=0;C.S.zem.visible=true;srovnej(C.S.kb);U.uKey.value.copy(uK);U.uMl.value.set(0,0,0,0);post.u.uB.value=.205;cam.near=1;cam.fov=30;cam.updateProjectionMatrix()}
 // ---------- krok: ovládání, terče ----------
 const vRanu=h=>h.x-X0>RAN[0]&&h.z-Z0>RAN[1]&&h.z-Z0<RAN[3];
 // kdo je na dosah: vrátí klíč postavy nebo náhrobku
@@ -49,7 +51,7 @@ function krok(dt){const G=C.G,h=G.h,v=vRanu(h);t+=dt;if(!!G.boj!=v){G.boj=v?{t:0
  if(zabT<1&&zab)zabT=min(1,zabT+dt*1.9);else if(!zab&&zabT>0)zabT=max(0,zabT-dt*2.4)}
 // ---------- kreslení ----------
 const svit=(x,z,r_,c,s,y)=>sv.dej(X0+x,Z0+z,r_,c,s,y),plam=(x,y,z,v,f,c='#ffa040')=>{const u=v*(.92+.14*sin(t*9+f*3)+.05*sin(t*23+f));X.plamen.dej(X0+x,y+u*.55,Z0+z,u*1.15,u*2,1,0,C.fp?C.yaw:0,.12*sin(t*7+f),c,1);zare.dej(X0+x,y+u*.6,Z0+z,u*2.4,0,14,c,.13,1)};
-function kresli(dt){const G=C.G,h=G.h,S=C.S,O=q.o,d=S.d,Zb=q.z=C.dv.ui?.scena?.z||null,u0=Zb?min(1,C.dv.ui.scena.t/Zb.d):0,bl=.9+.1*sin(t*7.3)*sin(t*3.1),D0=(n,x,y,z,s=1,rx=0,ry=0,rz=0)=>O[n].dej(X0+x,y,Z0+z,s,rx,ry,rz);q.nebe.visible=q.hlad.visible=true;S.zem.visible=false;oc.nebe.visible=false;
+function kresli(dt){if(!zap){schovej();return}const G=C.G,h=G.h,S=C.S,O=q.o,d=S.d,Zb=q.z=C.dv.ui?.scena?.z||null,u0=Zb?min(1,C.dv.ui.scena.t/Zb.d):0,bl=.9+.1*sin(t*7.3)*sin(t*3.1),D0=(n,x,y,z,s=1,rx=0,ry=0,rz=0)=>O[n].dej(X0+x,y,Z0+z,s,rx,ry,rz);q.nebe.visible=q.hlad.visible=true;S.zem.visible=false;oc.nebe.visible=false;
  den=q.uDen.value=ul.mat.konec2&&!Zb||Zb?.den?1:0;if(Zb){const p=Zb.h;if(p=='jde'){h.x=X0-3.5;h.z=Z0-10.6-u0*3.4;h.a=PI}else if(p){h.x=X0+p[0];h.z=Z0+p[1];h.a=p[2]}if(h.an){h.an.kt=2;h.an.kl=1}}
  // světlo: nízké slunce od severozápadu, po posledním konci zimní ráno
  M.set(-.6,.40,-.78).normalize();U.uKey.value.copy(M);if(den){U.uKeyC.value.set('#ffd9ae').multiplyScalar(1.35);U.uAmb.value.set('#5d6a80');U.uRimC.value.set('#ffe2c0')}else{U.uKeyC.value.set('#ff9d6a').multiplyScalar(sn_?1:1.32);U.uAmb.value.set(sn_?'#50608a':'#4a5478');U.uRimC.value.set('#ffb890').multiplyScalar(1.05)}U.uJamN.value=0;

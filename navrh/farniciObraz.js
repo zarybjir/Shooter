@@ -1,5 +1,5 @@
 // Kreslení kolem nových nepřátel a bossů: vlasce, stuhy, řetězy, provázky, předzvěsti, první hrobník a stíny. Pravidla nemění.
-import{sin,cos,atan2,hypot,PI,min,max,abs,R}from'./pomoc.js';import{hrdina,kresliNepr,an}from'./pohyb.js';import{P}from'./postavy.js';import{E}from'./nepratele.js';import{nova,spocti}from'./zbrane.js';import{D}from'./efekty.js';
+import{tajniObraz}from'./tajniAI.js';import{sin,cos,atan2,hypot,PI,min,max,abs,R}from'./pomoc.js';import{hrdina,kresliNepr,an}from'./pohyb.js';import{P}from'./postavy.js';import{E}from'./nepratele.js';import{nova,spocti}from'./zbrane.js';import{D}from'./efekty.js';
 const zbr_=id=>{const w=nova(id);spocti(w,{},{},{});return w};
 const CR='#ff3a2a';
 export function farniciObraz(C,X,F,zare,spr,sv){const S=()=>C.S;
@@ -20,6 +20,7 @@ function kresli(e,nap,kon,cr,t,dt){const G=C.G,c0=C.cas0,S1=(l,w,a=.42)=>X.pas.d
  else if(k=='topic'){sv.dej(e.x+sin(e.a)*.7,e.z+cos(e.a)*.7,4.6,'#ff8030',.8+.15*sin(t*11));if(R()<dt*5)C.ef.p(D.kour,e.x-sin(e.a)*.4,2.7,e.z-cos(e.a)*.4,(R()-.5)*.4,1.4,(R()-.5)*.4,1.4,.12,.55,'#3a3430',.35,0,.6,.3);if(nap)u=='met'?K(1.2,2.4):X.kruh.dej(e.x,.05,e.z,2.6-nap*1.4,1,2.6-nap*1.4,0,0,0,cr,.9)}
  else if(k=='odlitek'){if(e.st!='tuhne'){sv.dej(e.x,e.z,4.4,'#ff7a28',.95+.1*sin(t*13));if(R()<dt*12)C.ef.p(D.uhlik,e.x+(R()-.5)*.6,.4+R()*1.5,e.z+(R()-.5)*.5,0,-.4,0,.6,.05,.02,'#ffb050',1,3)}else{const q=max(0,e.t/3.6);X.kruh.dej(e.x,.05,e.z,.6+.9*q,1,.6+.9*q,0,0,0,'#cfe0ff',.8)}if(nap)S1(3.2,.9*nap+.1)}
  else if(k=='novic'||k=='vazac'||k=='svicnik'||k=='opat')kult(e,nap,kon,cr,t,dt,S1,K)
+ else if(k=='provaz'||k=='hrobar')tajniObraz(e,nap,kon,cr,t,dt,{C,X,sv,lano,S1,K})
  else if(k=='potap'){sv.dej(e.x+sin(e.a),e.z+cos(e.a),5,'#8fffd8',.7);const bx=e.x-sin(e.a)*.7*e.s,bz=e.z-cos(e.a)*.7*e.s;if(e.st!='ponor'){lano(bx,2.5,bz,bx-sin(e.a)*1.5+sin(t)*.4,9,bz-cos(e.a)*1.5+cos(t*.8)*.4,.07,'#5a4a38',-.8,7);if(R()<dt*9)C.ef.p(D.led,e.x+(R()-.5)*.5,4.2,e.z+(R()-.5)*.5,0,2.2+R(),0,1,.05+R()*.07,.03,'#d8fff4',.6,-.5)}if(nap)e.ak=='toci'?X.kruh.dej(e.x,.05,e.z,6,1,6,0,0,0,cr,.5+.4*nap):e.ak=='miny'?S1(6,3*nap,.25):X.kruh.dej(e.x,.05,e.z,5-nap*3,1,5-nap*3,0,0,0,cr,.9);if(e.st=='sani')for(let i=0;i<4;i++)spr.dej(e.x,.3+i*.5,e.z,(3.6-i*.6),t*(5+i*2)+i,6,'#7fe0cc',.5,.7);if(e.kot){P.potap.zbr.dej(e.kot.x,1.1,e.kot.z,e.s*1.2,.5,t*.0+e.a,0)}if(e.st=='ponor'){const q=1.3+.3*sin(t*8);X.kruh.dej(e.x,.6,e.z,q,1,q,0,0,0,'#d8fff4',.9);X.kruh.dej(e.x,.6,e.z,q*1.8,1,q*1.8,0,0,0,'#8fe0d0',.5)}}
  else if(k=='zenich'){const n=e.druh;if(nap)S1(4.8,1*nap+.1);if(n&&!n.dead&&!(e.sn>0)&&e.st!='kleci'&&n.st!='kleci'){const w=G.cary?.find(q=>q.od==e&&q.typ=='stuha');if(!w){const l=hypot(n.x-e.x,n.z-e.z);if(l<18)lano(e.x,1.5,e.z,n.x,1.5,n.z,.028,'#d8b8e0',min(1.1,.25+6/max(2,l)),9)}}if(e.st=='kleci')kleci(e)}
  else if(k=='nevesta'){if(nap)e.ak=='ryze'?S1(7,3.2*nap,.25):X.kruh.dej(e.x,.05,e.z,3-nap*2,1,3-nap*2,0,0,0,cr,.9);if(e.st=='kleci')kleci(e)}

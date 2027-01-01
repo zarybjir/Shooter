@@ -8,13 +8,14 @@ const DRUH={start:['m_start','#bfb196'],poklad:['m_poklad','#e6b860'],kram:['m_k
 function kobka(A,cv,velka){const G=A.G,x=cv.getContext('2d'),W=cv.width,H=cv.height,h=G.h,s=velka?Math.min(W/92,H/66):Math.min(W/60,H/43),mx=velka?46:h.x/2,my=velka?33:h.z/2,ox=W/2-mx*s,oy=H/2-my*s,X=a=>a*s+ox,Y=a=>a*s+oy;x.clearRect(0,0,W,H);
  for(const e of G.hrany){if(!e.vid||e.tajna&&!e.vid)continue;const a=e.L,b=e.R;x.strokeStyle='#5a4d3e';x.lineWidth=2.4*s;x.beginPath();if(e.osa=='x'){x.moveTo(X(a.x1),Y(e.c+1));x.lineTo(X(b.x0+1),Y(e.c+1))}else{x.moveTo(X(e.c+1),Y(a.y1));x.lineTo(X(e.c+1),Y(b.y0+1))}x.stroke()}
  for(const m of G.mist){if(!m.zn&&!m.vid)continue;const a=X(m.x0),b=Y(m.y0),w=m.w*s,v=m.h*s,tu=m==G.m;x.fillStyle=m.vid?tu?'#6b5a45':m.stav=='nova'?'#4a2f2a':'#3d342b':'#1c1713';x.fillRect(a,b,w,v);x.lineWidth=velka?3:tu?4:2.5;x.strokeStyle=tu?'#ffdf9a':m.vid?'#8a7650':'#6a5a42';x.setLineDash(m.vid?[]:[s*1.2,s]);x.strokeRect(a,b,w,v);x.setLineDash([]);
-  const vel=velka?s*6.4:s*7.6,cx=a+w/2,cy=b+v/2,D=DRUH[m.typ];
-  if(m.typ=='boj'){if(m.stav!='hotovo'){const o=ODM[m.odm];ikona(x,o[2],cx,cy,vel*.82,o[3])}}
+  const vel=velka?s*6.4:s*7.6,cx=a+w/2,cy=b+v/2,D=DRUH[m.typ]||['hvezda','#a9ecc2'];
+  if(m.typ=='vedl');else if(m.typ=='boj'){if(m.utop);else if(m.stav!='hotovo'){const o=ODM[m.odm];if(A.zv.skryto())ikona(x,'oko_p',cx,cy,vel*.72,'#b8b0d0');else ikona(x,o[2],cx,cy,vel*.82,o[3])}}
   else if(m.typ=='straz'||m.typ=='ukol'||m.typ=='boss'){if(m.stav!='hotovo')ikona(x,D[0],cx,cy,vel,D[1])}
   else if(m.typ=='start'){if(!tu)ikona(x,D[0],cx,cy,vel*.7,'#8a7a60')}
   else{const zb=G.body.some(q=>q.m==m);ikona(x,D[0],cx,cy,vel*.9,zb||m.typ=='kram'?D[1]:'#6a5d49')}
   if(m.vlastni&&m.stav!='hotovo'||m.vlastni&&A.S.ob.some(o=>o.vlastni))ikona(x,'ukol_hrob',a+w-s*2.2,b+s*2.2,s*4.6,'#ffffff');
   if(m.typ=='poklad'&&A.S.brany.some(g=>g.m==m&&g.zam))ikona(x,'zamek',a+w-s*2,b+s*2,s*4.4,'#ffdf9a')}
+ A.zv.mapa(x,X,Y,s,ikona,velka);
  if(G.boj)for(const e of G.foes)if(!(e.sn>0)&&!e.klam){x.fillStyle=e.boss||e.elit||e.cil?'#ff9a4a':'#ff5a4a';const q=(e.boss||e.elit||e.cil?1.1:.55)*s;x.fillRect(X(e.x/2)-q,Y(e.z/2)-q,q*2,q*2)}
  if(G.m)for(const o of A.S.ob)if(o.typ=='hrob'&&!o.prazdny&&A.S.mist(o.x,o.z)>=0&&G.mist[A.S.mist(o.x,o.z)].vid)ikona(x,o.vlastni?'ukol_hrob':'lopata',X(o.x/2),Y(o.z/2),s*(velka?2.6:3.4),'#d8cbb0');
  const px=X(h.x/2),py=Y(h.z/2),r=velka?s*.95:s*1.5;x.save();x.translate(px,py);x.rotate(-(A.fp?A.yaw:h.a)+Math.PI);x.fillStyle='#0a0807';x.beginPath();x.moveTo(0,-r*1.7);x.lineTo(r*1.25,r*1.35);x.lineTo(-r*1.25,r*1.35);x.fill();x.fillStyle='#fff';x.beginPath();x.moveTo(0,-r*1.15);x.lineTo(r*.8,r*.95);x.lineTo(-r*.8,r*.95);x.fill();x.restore()}

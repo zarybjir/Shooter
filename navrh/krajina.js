@@ -1,14 +1,14 @@
 // Krajina patra: čtvrtě s vlastním tématem, celky (skupiny zdí, výzdoby a zařízení) a místa zájmu. Pravidla tu nejsou, jen rozmístění.
-import{TS}from'./svet.js';
+import{TS}from'./svet.js';import{OBST}from'./sine2.js';
 const rn=()=>Math.random(),ri=(a,b)=>a+(rn()*(b-a+1)|0),los=a=>a[rn()*a.length|0],mich=a=>{for(let i=a.length-1;i>0;i--){const j=rn()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},PI=Math.PI;
 // témata: cast = co poletuje vzduchem, pap = barva světelných paprsků, zem = kresba podlahy, key/amb/rim/stin = nálada světla, svit = barva světel, zdi = násobek barvy zdí, vz = vnitřní zdi, cel = celky s váhou
 export const TEMATA=[[
- {n:'Old graves',cast:'list',pap:'',zem:'bridlice',key:'#aebbd0',amb:'#3a4358',rim:'#8fa3c4',stin:'#10141f',svit:'#ff9a3c',zdi:[.92,.95,1],roz:['nahrob','krizek','urna','nahrob'],ob:['mech','listi','hlina','prasklina','louze','listi'],cel:{hroby:5,kobka:2,sloupy:2,zvonice:1,ohnisko:1,stromy:1,barikada:2,delo:1,propast:1}},
- {n:'Overgrown garden',cast:'svet',pap:'#9fb4c0',zem:'trava',key:'#b4c4bc',amb:'#34453f',rim:'#b8c49a',stin:'#0e1814',svit:'#ffb45a',zdi:[.8,.9,.78],vz:'plot',roz:['ker','ker','urna','krizek'],ob:['mech','listi','mech','hlina','listi','louze'],cel:{ploty:5,fontana:3,stromy:4,jezero:2,zvonice:1,ritual:1,zrcadla:1,propast:1}},
+ {n:'Old graves',cast:'list',pap:'',zem:'bridlice',key:'#aebbd0',amb:'#3a4358',rim:'#8fa3c4',stin:'#10141f',svit:'#ff9a3c',zdi:[.92,.95,1],roz:['nahrob','krizek','urna','nahrob'],ob:['mech','listi','hlina','prasklina','louze','listi'],cel:{uly:2,hroby:5,kobka:2,sloupy:2,zvonice:1,ohnisko:1,stromy:1,barikada:2,delo:1,propast:1}},
+ {n:'Overgrown garden',cast:'svet',pap:'#9fb4c0',zem:'trava',key:'#b4c4bc',amb:'#34453f',rim:'#b8c49a',stin:'#0e1814',svit:'#ffb45a',zdi:[.8,.9,.78],vz:'plot',roz:['ker','ker','urna','krizek'],ob:['mech','listi','mech','hlina','listi','louze'],cel:{uly:4,ploty:5,fontana:3,stromy:4,jezero:2,zvonice:1,ritual:1,zrcadla:1,propast:1}},
  {n:'Ruined chapel',cast:'prach',pap:'#d8b48c',zem:'dlazba',key:'#c4bcb4',amb:'#463f45',rim:'#b0b8c8',stin:'#17131a',svit:'#ffa04a',zdi:[1.05,.98,.94],roz:['lavice','urna','svicen','lavice'],ob:['listy','vosk','prasklina','rozbite','vosk','listi'],cel:{lavice:5,sloupy:3,lustry:3,kolonada:2,zvonice:2,ritual:2,barikada:2}},
  {n:'Gravedigger’s workshop',cast:'prach',pap:'#d8a878',zem:'prkna',key:'#c8b8a0',amb:'#40393a',rim:'#c89a70',stin:'#18120f',svit:'#ffa446',zdi:[.98,.88,.78],vz:'bedny',roz:['bedna','bedna','sud0','urna'],ob:['rozbite','hlina','prasklina','listy','rozbite'],cel:{bedny:4,delo:4,trat:4,rakve:3,ohnisko:2,barikada:3,pily:1}}],[
  {n:'Hall of bones',cast:'vytrus',pap:'',zem:'desky',key:'#a8b8a4',amb:'#353f36',rim:'#a8b888',stin:'#0d140f',svit:'#ecc078',zdi:[.95,1,.92],roz:['hromada','urna','bedna','hromada'],ob:['kosti','louze','mech','prasklina','kosti','rozbite'],cel:{hromady:4,sloupy:3,kobka:3,ostny:2,propast:3,lustry:1,portaly:1,barikada:2}},
- {n:'Sewer',cast:'kapky',pap:'#8fb0b8',zem:'cihly',key:'#a0b4bc',amb:'#2e3e46',rim:'#88b0b0',stin:'#0a1418',svit:'#9fd0b8',zdi:[.78,.88,.95],roz:['sud','bedna','urna','sud'],ob:['louze','mriz','louze','mech','mriz','prasklina'],cel:{kanal:5,jezero:4,trat:2,barikada:2,portaly:2,ostny:2,sloupy:1}},
+ {n:'Sewer',cast:'kapky',pap:'#8fb0b8',zem:'cihly',key:'#a0b4bc',amb:'#2e3e46',rim:'#88b0b0',stin:'#0a1418',svit:'#9fd0b8',zdi:[.78,.88,.95],roz:['sud','bedna','urna','sud'],ob:['louze','mriz','louze','mech','mriz','prasklina'],cel:{plyny:3,kanal:5,jezero:4,trat:2,barikada:2,portaly:2,ostny:2,sloupy:1}},
  {n:'Mushroom cave',cast:'vytrus',pap:'',zem:'jeskyne',key:'#b8acc4',amb:'#3c3648',rim:'#8cc8b4',stin:'#120f18',svit:'#c88ad0',zdi:[.95,.85,.98],vz:'skala',roz:['houba','houba','hromada','houba'],ob:['mech','kosti','prasklina','mech','louze'],cel:{houby:5,skaly:4,propast:3,jezero:2,ohnisko:1,portaly:1}},
  {n:'Crypt of kings',cast:'prach',pap:'#d8b070',zem:'piskovec',key:'#ccb890',amb:'#4a3e30',rim:'#d0b070',stin:'#181008',svit:'#ffae48',zdi:[1.2,1.02,.8],roz:['urna','urna','svicen','bedna'],ob:['prasklina','hlina','kosti','rozbite','pavucina'],cel:{sarkofagy:5,sloupy:3,kolonada:3,zrcadla:2,ostny:2,ritual:2,kobka:2}}],[
  {n:'Nave',cast:'zhav',pap:'#d8a878',zem:'mramor',key:'#c4b4b0',amb:'#40343e',rim:'#a8b4c8',stin:'#170f16',svit:'#ff9c40',zdi:[.95,.92,.95],roz:['lavice','urna','svicen','lavice'],ob:['listy','vosk','prasklina','rozbite','vosk'],cel:{lavice:4,sloupy:3,lustry:4,zvonice:2,kolonada:3,ritual:1,barikada:1}},
@@ -45,6 +45,9 @@ export const CELKY={
  skaly:{w:[4,8],h:[3,6],f(m){for(let y=0;y<m.h;y++)for(let x=0;x<m.w;x++)if(((x-m.w/2+.5)/(m.w/2))**2+((y-m.h/2+.5)/(m.h/2))**2<.75&&rn()<.85)m.zed(x,y)}},
  sarkofagy:{w:[7,12],h:[3,7],f(m){for(let x=0;x<m.w;x+=3)for(let y=0;y<m.h;y+=3)m.rek(x+.5,y,'sarkofag',{ry:0})}},
  regaly:{w:[6,12],h:[5,9],f(m){if(rn()<.5)for(let x=0;x<m.w;x+=3)for(let y=0;y<m.h;y++)y!=(m.h>>1)&&m.zed(x,y);else for(let y=0;y<m.h;y+=3)for(let x=0;x<m.w;x++)x!=(m.w>>1)&&x!=(m.w>>1)+1&&m.zed(x,y)}},
+ // úly a ventily důlního plynu: mechanismy ze síní (mechanismy2.js) i ve volné krajině
+ uly:{w:[5,8],h:[3,5],jen:1,f(m){for(const[a,b]of[[.2,.3],[.8,.7]])m.zar('ul',a,b,{a:rn()*6,ob:1});m.rek(m.w-1,0,'ker')}},
+ plyny:{w:[6,9],h:[3,5],jen:1,f(m){for(const[a,b]of[[.15,.5],[.5,.25],[.85,.6]])m.zar('plyn',a,b,{a:rn()*6,ob:1})}},
  klece:{w:[5,8],h:[3,5],f(m){for(let x=0;x<m.w;x+=2)for(let y=0;y<m.h;y+=2)rn()<.75&&m.rek(x,y,'klec')}},
  portaly:{w:[3,3],h:[3,3],jen:1,f(m){m.portal=1}}};
 // plynulý šum pro okraje mapy a hranice čtvrtí
@@ -52,7 +55,7 @@ const sum=()=>{const p=Array.from({length:4},()=>[rn()*9,rn()*9,.1+rn()*.16,.1+r
 // Vyplní S.t (dlaždice) a S.tem (téma dlaždice). Vrací střed (náměstí) a místa zájmu.
 import {zaklady} from './ambit.js';
 // výřez pro kreslení celku: souřadnice v dlaždicích od levého horního rohu, wx a wz podílem 0–1
-export const vyrez=(S,m,a,b,T,pt,r)=>Object.assign(m,{w:a,h:b,S,T,wx:f=>(m.x+f*a)*TS,wz:f=>(m.y+f*b)*TS,dl(x,y,q){const j=S.i(m.x+Math.round(x),m.y+Math.round(y));if(S.t[j]!=1)return;pt.push(j);S.t[j]=q},zed(x,y){m.dl(x,y,6)},rek(x,y,typ,o){S.rek(r,(m.x+x+.5)*TS+(o?0:rn()*.6-.3),(m.y+y+.5)*TS+(o?0:rn()*.6-.3),typ,o)},zar(typ,x,z,o){S.zariz(r,typ,m.wx(x),m.wz(z),o)},obt(n,x,z,s,ro=0){S.ob_t.push([n,m.wx(x),m.wz(z),s,ro])}});
+export const vyrez=(S,m,a,b,T,pt,r)=>Object.assign(m,{w:a,h:b,S,T,wx:f=>(m.x+f*a)*TS,wz:f=>(m.y+f*b)*TS,dl(x,y,q){const j=S.i(m.x+Math.round(x),m.y+Math.round(y));if(S.t[j]!=1)return;pt.push(j);S.t[j]=q},zed(x,y){m.dl(x,y,6)},rek(x,y,typ,o){S.rek(r,(m.x+x+.5)*TS+(o?0:rn()*.6-.3),(m.y+y+.5)*TS+(o?0:rn()*.6-.3),typ,o)},zar(typ,x,z,o){const v=S.zariz(r,typ,m.wx(x),m.wz(z),o);if(o?.ob)for(const[X,Z,q]of OBST[typ](v))S.ob.push({m:r.id,x:X,z:Z,typ:'_',r:q,hp:1e9,ry:0,s:1,zar:v})},obt(n,x,z,s,ro=0){S.ob_t.push([n,m.wx(x),m.wz(z),s,ro])}});
 export function krajina(S,MW,MH,patro,kde){
  const t=S.t.fill(0),tem=S.tem.fill(0),P=kde,TT=TEMATA[P],i=(x,y)=>y*MW+x,n1=sum(),n2=sum(),n3=sum(),X0=MW/2,Y0=MH/2,A=MW/2-4,B=MH/2-4;
  for(let y=3;y<MH-3;y++)for(let x=3;x<MW-3;x++){const d=Math.abs((x-X0)/A)**3.2+Math.abs((y-Y0)/B)**3.2;if(d<.94+n1(x,y)*.34)t[i(x,y)]=1}

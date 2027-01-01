@@ -1,12 +1,12 @@
 // Chování obyvatel nových kusů farnosti a jejich bossů. Zlaté útoky (zl) jde odrazit, červené jen uskočit. Modely a pohyb jsou ve farnici.js.
-import{mira,abs,sin,cos,atan2,hypot,PI,min,max,R,exp,floor,cl,uh,los,D}from'./pomoc.js';import{ruch}from'./zvuk.js';import{kultAI}from'./kultAI.js';
+import{mira,abs,sin,cos,atan2,hypot,PI,min,max,R,exp,floor,cl,uh,los,D}from'./pomoc.js';import{ruch}from'./zvuk.js';import{kultAI}from'./kultAI.js';import{tajniAI,ET}from'./tajniAI.js';
 export const EF2={
  rybar:{hp:24,r:.5,v:3,c:5,s:1.2,u:3,n:'Angler'},plavec:{hp:20,r:.5,v:3.5,c:3.4,s:1.15,u:3,n:'Swimmer'},solna:{hp:40,r:.5,v:8,c:4.5,s:1.15,u:4,n:'Salt wife'},havir:{hp:26,r:.5,v:3.5,c:4.4,s:1.2,u:3,n:'Canary miner'},topic:{hp:40,r:.65,v:2.9,c:5.5,s:1.3,u:4,n:'Stoker'},odlitek:{hp:24,r:.55,v:5.5,c:4.6,s:1.2,u:4,n:'Casting'},
  predek:{hp:95,r:.5,v:6,c:0,s:1.18,u:4,n:'Previous gravedigger'},
  potap:{hp:960,r:1.2,v:2.7,s:1.9,boss:1,u:5,arm:.12,n:'Diver'},zenich:{hp:450,r:.7,v:4.6,s:1.5,boss:1,u:4,n:'Groom'},nevesta:{hp:450,r:.7,v:4.6,s:1.5,boss:1,u:4,n:'Bride'},mernik:{hp:520,r:.9,v:3.6,s:1.75,boss:1,u:4,n:'Surveyor'},loutk:{hp:1150,r:1.25,v:6,s:1.9,boss:1,u:5,n:'Puppeteer'},loutl:{hp:1150,r:1.25,v:6,s:1.9,boss:1,u:5,n:'Left hand'},marg:{hp:420,r:1.5,v:2.3,s:1.8,boss:1,u:5,arm:.2,n:'Bell'},sbor:{hp:1700,r:1.9,v:3.4,s:1.1,boss:1,u:4,n:'Congregation'},
  novic:{hp:18,r:.5,v:3.6,c:3.4,s:1.15,u:3,n:'Novice'},vazac:{hp:30,r:.5,v:3.7,c:5,s:1.2,u:3,n:'Binder'},svicnik:{hp:30,r:.55,v:2.4,c:5.4,s:1.2,u:3,n:'Candle bearer'},
  opat:{hp:400,r:1.1,v:3.2,s:1.75,boss:1,u:5,n:'Elder'},
- prvni:{hp:520,r:.6,v:6.4,s:1.25,boss:1,u:6,arm:.1,n:'Death'}};
+ prvni:{hp:520,r:.6,v:6.4,s:1.25,boss:1,u:6,arm:.1,n:'Death'},...ET};
 export const DAL2=['rybar'];
 export function farniciAI(C,F){const{nepr,toc,jdi,vol,nap,odd,lah,pruh,pap,kul,zmiz,okraj,faze,misto,trhliny}=F,B_=()=>C.obdel(),sila=()=>mira('hp',C.G.vi);
 // ---------- nebezpečné úsečky a kruhy: řetěz, stuha, tah ruky, zástup lidí. AI je obnovuje každý krok ----------
@@ -173,7 +173,7 @@ function ruka(r,j,dt,o){const G=C.G,h=G.h,H=r.k=='loutk'?r:j,s=r.k=='loutk'?1:-1
  if(r.st=='struny'){jdi_(cl(h.x+s*5,o.x0+1,o.x1-1),o.z0+2,2.6);if(r.t<=0){r.st='jde';r.t=r==H?1.2:0}return}
  if(r.st!='jde'){jdi_(r.x,r.z,.2);return}
  jdi_(cl(h.x+s*(4.4+.5*sin(G.t*1.3)),o.x0+1.2,o.x1-1.2),cl(h.z-2.6+.6*sin(G.t*1.7+s),o.z0+1.2,o.z1-1.2),1.5+.25*sin(G.t*2+s))}
-Object.assign(AI2,kultAI(C,{...F,cara,mist,volno}));
+Object.assign(AI2,kultAI(C,{...F,cara,mist,volno}),tajniAI(C,{...F,cara,mist,volno}));
 // ---------- vyvolání bosse i s doprovodem ----------
 function vyvolej(k,x,z,sn){const G=C.G;if(k=='novo'){const q=cil(x+4,z),e=nepr('zenich',x,z,sn),n=nepr('nevesta',q[0],q[1],sn);e.druh=n;n.druh=e;povaha(e,k);return e}if(k=='loutk'){const e=nepr('loutk',x+3,z,sn,{y:2}),l=nepr('loutl',x-3,z,sn,{y:2});e.leva=l;l.tel=e;l.t=0;povaha(e,k);return e}const e=nepr(k,x,z,sn);if(k=='prvni'){e.zbr=G.nejZbr?.()||G.h.zbr[0].id;G.noc=0}povaha(e,k);return e}
 // Povahy: od druhého setkání má boss při každém běhu jinou náladu a jeden ze svých útoků nepoužije. [věta pod jménem, co se děje]
