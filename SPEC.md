@@ -87,6 +87,9 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - **Semínko:** stejné semínko dá stejná patra, odměny, setkání, bosse a kletby, souboj zůstává náhodný. Denní běh na něm stojí.
 
 ## Pohled
+- Odezva: každá rána je na nepříteli vidět podle síly. Slabá jím škubne, nastřádaná ho zakolísá a přeruší mu červený útok, silná ho odhodí. Těžká rána na dvě až čtyři setiny vteřiny zastaví obraz, lehká palba nikdy. Tělo odletí po směru rány a leží, dokud ho hráč nepohřbí.
+- Houf: dva tlačí zepředu, další obcházejí, střelci stojí vzadu. Vůdce ostatní zrychluje a jeho smrt je rozhodí. Vzácný nepřítel se jménem má jedno pravidlo: roste se smrtí okolních, zepředu po něm střely sklouznou, v polovině zdraví se rozpadne na další, nebo každý úder zopakuje.
+- Na zemi nejsou kroužky. Útok hlásí postava a její obrys (červený uskočit, zlatý odrazit), plošné útoky zabarví zem, věci k použití svítí samy.
 - Zaměřování: směr pravé páčky vybere konkrétního nepřítele do 35 stupňů, samotná levá do 60. Cíl se drží, dokud hráč páčku neodkloní asi o 39 stupňů nebo cíl nezemře. Cvrnknutí stranou přeskočí na souseda. Střelba bez míření bere nepřítele ve směru pohybu, natočení, jinak nejbližšího. Kurzor myši se přichytí do 1,2 jednotky. Zaměřeného pozná hráč jen podle jemného obrysu v barvě zbraně. Volba Aim assist: Off míří přesně, Strong má širší výsek.
 - Shora (výchozí) a z první osoby, přepíná tlačítko pod mapou, klávesa V, Y na ovladači a volba v pauze i na začátku. Pravidla jsou stejná. V první osobě smí ze zad útočit jen dva nepřátelé naráz, zranění je o 15 % nižší a směr hrozeb ukazují oblouky kolem zaměřovače.
 - První osoba je zkušební.
