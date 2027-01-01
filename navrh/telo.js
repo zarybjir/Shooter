@@ -1,6 +1,6 @@
 // Tělo hrobníka: jedna souvislá síť ohýbaná kostrou, povrchy z teloTex (nitě, póry, vlákna) a látka kabátu, pláště a šátku počítaná po bodech.
 // Tvary dílů bere z hrobnik.js, matice kostí dostává od hrdina() v pohyb.js. Lehká síť je do hry, hustá do úvodu.
-import{T,U,LIT}from'./jadro.js';import{vyska}from'./podzemi.js';import{teloTex}from'./malba.js';import{MIRY}from'./kostra.js';import{TELO_D,RUKAVY,portret}from'./hrobnik.js';import{UCHOPY}from'./uchopy.js';import{D as DILY}from'./postavy.js';
+import{T,U,LIT}from'./jadro.js';import{vyska}from'./podzemi.js';import{teloTex}from'./malba.js';import{MIRY,ik}from'./kostra.js';import{TELO_D,RUKAVY,portret}from'./hrobnik.js';import{UCHOPY}from'./uchopy.js';import{D as DILY}from'./postavy.js';
 const{sin,cos,PI,abs,min,max,hypot,sqrt,exp,floor,ceil,round}=Math,cl=(x,a,b)=>x<a?a:x>b?b:x,hl=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)};
 const KB={pan:0,trup:1,hlava:2,klob:3,ramP:4,preP:5,rukP:6,ramL:7,preL:8,rukL:9,steL:10,holL:11,botL:12,steP:13,holP:14,botP:15,lamp:16,lopata:17,hav:18,havH:19,havP:20,havL:21,rukQ:22},NB=23;
 // povrchy: 0 vlna, 1 kůže, 2 pleť, 3 plátno, 4 plst, 5 kov, 6 dřevo, 7 vlasy, 8 vosk, 9 hlína
@@ -49,12 +49,12 @@ uniform sampler2D uBarva,uNormaly;
 #endif
 uniform sampler2DArray uTe;uniform vec4 uTi,uBp[2];uniform vec3 uBc[2];uniform float uMok;centroid varying vec3 vN,vW,vC;centroid varying vec2 vU;centroid varying vec4 vM;
  void main(){int m=int(vM.x+.5);vec3 v=normalize(cameraPosition-vW),n=normalize(vN),al=li(vC);float ao=vM.w,ro=.8,met=0.,h=.5;bool vl=m==7;
+  // skenované tělo má plné světlo i na nízkých stupních: zabírá málo obrazu a bez směru světla by z něj byla silueta bez tváře
+  #ifndef NOVY_KABAT
   if(uLev>.5){if(!gl_FrontFacing)n=-n;if(vl)n=v;
-   #ifdef NOVY_KABAT
-   al=li(texture(uBarva,vU).rgb)*1.24;
-   #endif
    float nl=1.-abs(dot(n,v));vec3 o=lacine(al,vW,n)*mix(.3,.62,ao)+al*.05;for(int i=0;i<2;i++)if(uBp[i].w>0.){vec3 d=uBp[i].xyz-vW;float l=length(d);o+=al*li(uBc[i])*max(0.,dot(n,d/l))*.12/(1.+l*l/(uBp[i].w*uBp[i].w));}
-   if(uPosv.x>0.)o+=.55*scena(al*.15,n,nl*.8,.3)*ao;o=mix(o,li(vC)*(1.6+vM.y*2.6),vM.y);if(uTi.a>0.){vec3 t=li(uTi.rgb);o=mix(o,t*(.3+.5*nl),uTi.a*.45)+t*pow(nl,2.2)*uTi.a*2.6;}gl_FragColor=vec4(dalkaL(min(o,vec3(2.6)),vW),.35);return;}
+   if(uPosv.x>0.)o+=.55*scena(al*(uLev>1.5?1.5:.15),n,nl*.8,.3)*ao;o=mix(o,li(vC)*(1.6+vM.y*2.6),vM.y);if(uTi.a>0.){vec3 t=li(uTi.rgb);o=mix(o,t*(.22+.5*nl),uTi.a*.42)+t*pow(nl,3.2)*uTi.a*1.3;}gl_FragColor=vec4(dalkaL(min(o,vec3(2.6)),vW),.35);return;}
+  #endif
   if(vl){// vlas: lesk běží podél pramene
    vec3 t=n;float sh=.62+.38*(1.-abs(vU.y));al*=sh*(.6+.7*vU.x);n=normalize(v-t*dot(v,t));ro=.42;}
   else{if(!gl_FrontFacing)n=-n;
@@ -100,8 +100,15 @@ uniform sampler2DArray uTe;uniform vec4 uTi,uBp[2];uniform vec3 uBc[2];uniform f
   if(vl){vec3 t=normalize(vN),L=normalize(uKey+v);float q=dot(t,L);o+=(al*.6+.02)*pow(sqrt(max(0.,1.-q*q)),38.)*kc*.7*ao;}
   if(met>.1){vec3 od=reflect(-v,n);o+=met*(.035+al)*vec3(.33,.42,.55)*(.09+smoothstep(.1,.6,od.y)*.8+1.4*pow(max(0.,dot(od,uKey)),14.))*ao;}
   o+=li(uRimC)*pow(nv,2.6)*max(dot(n,normalize(vec3(.55,.6,-.78))),0.)*(m==10?.17:1.7)*ao*(met>.1?1.:.7);
-  if(uPosv.x>0.){vec3 lp=sv(vW.xz);vec3 ng=normalize(mix(n,normalize(vN),.7));o+=vec3(1.5,1.35,1.2)*scena(al*.15,ng,.85*(1.-abs(dot(ng,v)))*(1.-.75*smoothstep(.25,1.,drob)),dot(lp*lp*1.6+li(uKeyC)*uKeyT*s*.6,vec3(.3,.5,.2)))*ao;}
-  o=mix(o,li(vC)*(1.6+vM.y*2.6),vM.y);if(uTi.a>0.){vec3 t=li(uTi.rgb);o=mix(o,t*(.3+.5*nv),uTi.a*.45)+t*pow(nv,2.2)*uTi.a*2.6;}
+  if(uLev>.5&&uPosv.x<=0.)o*=mix(.34,.8,smoothstep(.05,.9,dot(o,vec3(.3,.5,.2))));// úvod bez zastínění koutů z post.js
+  if(uPosv.x>0.){vec3 lp=sv(vW.xz);vec3 ng=normalize(mix(n,normalize(vN),.7));o+=vec3(2.1,1.95,1.8)*scena(al*.15,ng,.85*(1.-abs(dot(ng,v)))*(1.-.75*smoothstep(.25,1.,drob)),dot(lp*lp*1.6+li(uKeyC)*uKeyT*s*.6,vec3(.3,.5,.2)))*ao;}
+  o=mix(o,li(vC)*(1.6+vM.y*2.6),vM.y);if(uTi.a>0.){vec3 t=li(uTi.rgb);float nw=pow(1.-abs(dot(normalize(vN),v)),3.2);
+  #ifdef OBR
+  o=mix(o,t*(.1+.3*nw),uTi.a*.5)+t*nw*uTi.a*.4;
+  #else
+  o=mix(o,t*(.22+.5*nw),uTi.a*.42)+t*nw*uTi.a*1.3;
+  #endif
+  }// z hladké normály a jen na hraně, jinak záblesk zásahu udělá z těla bílé sklo
   #ifdef OBR
   // Žár pod popraskaným povrchem. Barva útoku má přednost.
   float sila=uFaze*(1.-smoothstep(.0,.28,uTi.a));
@@ -113,8 +120,12 @@ uniform sampler2DArray uTe;uniform vec4 uTi,uBp[2];uniform vec3 uBc[2];uniform f
    o+=uZar*(1.-smoothstep(.0,.072,z-uPrach))*step(.001,uPrach);
   }
   #endif
+  #ifdef OBR
+  // obr stojí uprostřed palby: součet jejích světel by ho vypálil do bíla
+  o/=1.+max(0.,dot(o,vec3(.3,.5,.2))-.25)*1.3;
+  #endif
   // jednotlivé jiskřící body z hran se ořežou
-  float jm=max(o.r,max(o.g,o.b));o*=min(1.,2.6/max(jm,1e-4));if(!(jm<1e4))o=vec3(0.);gl_FragColor=vec4(dalka(o,vW),.35);}`;
+  float jm=max(o.r,max(o.g,o.b));o*=min(1.,(uPosv.x>0.?.85:2.6)/max(jm,1e-4));if(!(jm<1e4))o=vec3(0.);gl_FragColor=vec4(dalka(o,vW),.35);}`;
 const HL='void main(){gl_FragColor=vec4(1.);}',mt=(vs,fs,un,o={})=>new T.ShaderMaterial({uniforms:un,vertexShader:vs,fragmentShader:fs,side:T.DoubleSide,...o}),UN={...U,...UT};
 // ---------- látka ----------
 // Mřížka bodů, první řada drží na kosti. Délky mezi body se srovnají několika průchody, potom se body vytlačí z těla.
@@ -195,6 +206,27 @@ export class Telo{constructor(sc,hrub){this.sc=sc;UT.uTe.value=teloTex(hrub?256:
 }
 
 // Každý obr má vlastní matice, aby jeho póza nepřepsala hrdinu ani jeho stín.
+// Míry dlaní sítě z Meshy v lokálních souřadnicích předloktí.
+// Původní kostra končila na zápěstí. U Kata musí na topůrko dosáhnout dlaň.
+const kTrup=new T.Matrix4(),kDlan=V(0,0,0),kUhel=new T.Matrix4();
+function sevri(K,zbran){
+ const R=MIRY.kat,tr=K[KB.trup],delka=R.a2+.10,odsazeni=.092;
+ kTrup.copy(tr).invert().multiply(zbran);
+ const dosah=hypot(delka,odsazeni);
+ kUhel.makeRotationX(Math.atan2(odsazeni,delka));
+ for(const q of [-1,1]){
+  const ram=q<0?KB.ramP:KB.ramL,pre=ram+1;
+  kDlan.set(0,q<0?-.16:.24,.006).applyMatrix4(kTrup);
+  const x=q*R.rm,y=R.ry,z=R.rz||0;
+  // V krajním nápřahu dovolíme drobný posun ramene pod nárameníkem.
+  const dx=kDlan.x-x,dy=kDlan.y-y,dz=kDlan.z-z;
+  const d=hypot(dx,dy,dz),posun=cl(d-(R.a1+dosah)*.996,0,.065)/max(d,.001);
+  const h=ik(tr,x+dx*posun,y+dy*posun,z+dz*posun,kDlan.x,kDlan.y,kDlan.z,
+   R.a1,dosah,q*.7,-1,-.35,-1);
+  K[ram].copy(h[0]);K[pre].copy(h[1]).multiply(kUhel);
+ }
+}
+
 export function obriTela(te){
  const modely={brez:'reznik',bvdo:'vdova',kat:'kat'},sady=new Map;
  async function priprav(k){
@@ -206,11 +238,12 @@ export function obriTela(te){
   const u={...UN,uK:{value:K},uO:{value:O.map(o=>V(...o))},uTi:{value:ti},uVy:{value:0},
     uBarva:{value:albedo},uNormaly:{value:normaly}};
   // Rozpad je v souřadnicích klidové pózy, drží na kůži i ve stínové mapě.
-  u.uPovrch={value:povrch};u.uPrach={value:0};u.uFaze={value:0};
+  u.uLatka={value:new T.Vector2};u.uPovrch={value:povrch};u.uPrach={value:0};u.uFaze={value:0};
   u.uZar={value:new T.Color({brez:'#ff4b23',kat:'#ffae53',bvdo:'#6bdfff'}[k])};
   // Při pokrčení kolen potřebuje látka současně pánev, stehno i bérec.
   // Stejná deformace slouží pro osvětlené tělo i pro jeho stín.
-  const vs=KOST+`
+  const vs=(k==='bvdo'?'#define ZAVOJ\n':'')+KOST+`
+uniform vec2 uLatka;
 attribute vec4 aDalsi;
 attribute vec3 color;
 centroid varying vec3 vN,vW,vC,vKlid;
@@ -226,6 +259,14 @@ void main(){
        +(uK[c]*vec4(vKlid-uO[c],1.)).xyz*w.y
        +(uK[d]*vec4(vKlid-uO[d],1.)).xyz*w.z;
  vN=(wa*mat3(uK[a])+w.x*mat3(uK[b])+w.y*mat3(uK[c])+w.z*mat3(uK[d]))*normal;
+ #ifdef ZAVOJ
+ // Dolní lem šatů zaostává za otočením pánve. Totéž platí pro stín.
+ float lem=1.-smoothstep(.0,.93,vKlid.y);
+ float uhel=lem*(uLatka.y+.038*sin(4.*vKlid.y+uLatka.x));
+ mat2 otoc=mat2(cos(uhel),sin(uhel),-sin(uhel),cos(uhel));
+ vec2 stred=uK[0][3].xz;
+ p.xz=stred+otoc*(p.xz-stred);vN.xz=otoc*vN.xz;
+ #endif
  p.y+=uVy;vW=p;vU=uv;vC=color;vM=vec4(aM.x,aM.yzw/255.);
  gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
 }`;
@@ -269,9 +310,23 @@ float lom(vec3 p){return .67*smog(p*9.)+.24*smog(p*23.)+.09*smog(p*58.);}
    a.telo.visible=a.stin.visible=te.obrVid=true;
    a.u.uPrach.value=prach;a.u.uFaze.value=e.f2?1:0;
    a.u.uVy.value=vyska(e.z);a.ti.set(...bl);
+   if(k==='bvdo'){
+    const t=e.an?.t||0,dt=a.an===e.an?cl(t-(a.cas??t),0,.05):0;
+    const rychlost=e.st==='spir'?11:0;
+    a.vitr=dt>0?(a.vitr||0)+(rychlost-(a.vitr||0))*(1-exp(-dt*9)):a.an===e.an?(a.vitr||0):0;
+    a.an=e.an;a.cas=t;a.u.uLatka.value.set(t*2.7,a.vitr*.05)
+   }
    const poradi={ram:0,pre:0,ruk:0,ste:0,hol:0,bot:0};
    return (d,m)=>{
-    if(d.startsWith('zbr'))return false;
+    if(d.startsWith('zbr')){
+     if(k==='kat')sevri(a.K,m);
+     if(k==='brez'){
+      // Natočení čepele zachováme, střed rukojeti vedeme s prsty.
+      kDlan.set(.014,-.434,.036).applyMatrix4(a.K[KB.preP]);
+      m.setPosition(kDlan)
+     }
+     return false
+    }
     let j=d;
     if(d in poradi)j+=(/^(ram|pre|ruk)$/.test(d)?'PL':'LP')[poradi[d]++];
     if(KB[j]!=null)a.K[KB[j]].copy(m);

@@ -17,6 +17,7 @@
 - `arzenal.js` vznášející se zbraně a štafeta, `umeni.js` účinky dovedností a klíčových uzlů.
 - Znovuhratelnost: `relikvie2.js` relikvie s pravidly (kombinace jsou v `dokumentace/KOMBINACE.md`), `hlubina.js` nekonečný sestup a kletby, `bremena.js` břemena povolání, `zakazky.js` zakázky a památky, `udalosti2.js` setkání na pokračování, `tajemstvi.js` skrytá pravidla, `seminko.js` náhoda světa, `znovuUI.js` jejich obrazovky, `ikony_znovu.js` ikony (nečíst celé).
 - `ovladani.js` klávesy a tlačítka akcí, změny hráče (`ul.vol.kl`, `ul.vol.pa`) a popisky `ZN`, `nastaveni.js` nastavení a velikost rozhraní (`--zv` obrazovky, `--zh` ukazatele), `rozehrany.js` uložení rozehraného běhu mezi síněmi a jeho obnova ze semínka.
+- `hlaseni.js` fronta nápisů uprostřed obrazu: nadpis síně, jméno a věta, hlas Smrti a krátké hlášení jdou po jednom, rada pod nimi počká. Nový nápis posílej přes `nadpis`, `epitaf`, `vzal` nebo `hlas`, ne přímo do stránky.
 - `ulozeni.js` localStorage, `skutky.js` skutky, Kostnice, odemykání, skóre a denní běh.
 - `ukazka.js` živá ukázka zbraně na kartě (2D plátno), základní útok počítá ze skutečných hodnot, sekundární je nákres po stupních.
 - `uvodni.js` úvodní scéna (hrobník nad hrobem Smrti, kult, zvonek) a sjezd kamery do hrobu. Je to vlastní snímek mimo mapu, `C.kresli` ho volá místo hry, když je zapnutý úvod. Hrdina dostane pózu přes `o.poza` v `hrdina()`.
@@ -109,9 +110,9 @@
 - Zkušební běhy robota (`G.zkus`) nic trvalého nezapisují, paměť setkání mají v `G.tvZ`.
 - Nové zbraně, relikvie a povolání musí mít záznam ve skutky.js, jinak jsou odemčené hned. Relikvie je v běhu jen jednou, sílu běžných násobí `SI`, trofeje bossů jsou v `TROFEJ`.
 - Běh má mít kolem deseti relikvií a deseti úrovní. Novou odměnu nedávej další obrazovkou, truhla se otevírá hned (`truhlaHned`).
-- Před vydáním projdi první běh skutečnými klávesami (`node nastroje/hrac.cjs <port> <šířka> <výška> <předpona snímků>`): úvod, dvůr, volba zbraně, boj, smrt, návrat. Robot jde rovnou do podzemí a chyby na přechodech neuvidí.
+- Před vydáním projdi první běh skutečnými klávesami (`node nastroje/hrac.cjs <port> <šířka> <výška> <předpona snímků>`): úvod, dvůr, volba zbraně, boj, smrt, návrat. Robot jde rovnou do podzemí a chyby na přechodech neuvidí. Skript hraje klávesami i s volbou `dotyk`, rozvržení pro prsty proto ukáže jen `O=<předpona> node nastroje/dotyk.cjs`.
 - Kvalita obrazu má šest stupňů (`ST` v obraz.js), `C.mer` podle mediánu mezer mezi snímky skočí rovnou na ten, který vyjde. Od stupně 3 platí `uLev`: každý shader s `LIT` má na začátku levnou větev, kterou musí mít i nový materiál. Po změně vzhledu zkontroluj i stupeň 5 (`A.kval(5)`).
-- Do rozehraného běhu se ukládají obyčejné hodnoty z `G` a `h`. Nový údaj, který drží funkci, model nebo odkaz na nepřítele, přidej do `VEN` v rozehrany.js. Co losuje patro, nesmí záviset na tom, jestli se obnovuje (`G.obn`).
+- Do rozehraného běhu se ukládají obyčejné hodnoty z `G` a `h`. Patro vznikne znovu ze stavu před jeho vznikem (`G.pred`), proto se v něm losuje jen z `G` a semínka. Nový údaj, který drží funkci, model nebo odkaz na nepřítele, přidej do `VEN` v rozehrany.js. Co losuje patro, nesmí záviset na tom, jestli se obnovuje (`G.obn`).
 - Nabídky se novému hráči otevírají postupně (`zna` v menu.js), první běh má `G.prvni` (jedna zbraň, slabší první síň, body do stromu až po druhé síni). Rada k nové věci je jedna věta v `RADY` nebo `poprve` (obrazovky.js).
 - Zkoušky v prohlížeči: `window.ZKUS=1` před načtením zastaví živou úvodní scénu, `window.hotovo` hlásí načtení.
 - Barvy karet jsou z proměnné `--b`. V `ui.css` drž tři rozvržení: počítač, výška do 480 px (telefon na šířku) a na výšku.
@@ -161,3 +162,8 @@
 - Vedlejší patro: `S.odloz()` uloží hlavní patro a vrátí funkci, která ho obnoví. Co je v `G` vázané na patro, patří do `ULOZ`, co se má při přechodu vyprázdnit, do `VYN` (vedlejsi.js). Souboj tam začíná `souboj(C,m,zavřít,boss)` a končí `klid(C)`, `G.boj.vl` vypne přísun nepřátel ze sestup.js.
 - `e.mir` je nepřítel, který stojí v klidu, dokud někdo nedostane ránu. `G.bezLop` zakáže lopatu, `G.hlad` (0 až 1) zvedne hladinu kdekoli.
 - Nevyzrazuj tajná místa v nápovědě ani na mapě, napoví jen věta u věci samé. Uzel u vchodu a trojí úder do provázku (tajemstvi.js) se nesmí spustit naráz.
+- Vlastní palba se při hustotě sama ztlumí (`hus` v obraz.js, kouř a oheň `zt` v castice.js). Novou kresbu střely nebo kruh zbraně násob `hus`, předzvěsti nepřátel nikdy.
+- Záblesk zásahu počítej z hladké normály a drž ho slabý, u bossů má odstup (`e.zaT`). Jinak je při rychlé palbě z modelu bílé sklo.
+- Stav světa v `G` (`hlad` hladina, `voda`, `kde`…) nesmí mít stejné jméno jako čítač relikvie nebo schopnosti. Čítače končí na `N` (`hladN`).
+- `k.o` (rotační tvar) piš odspodu nahoru, obráceně míří ven špatná strana a díl zčerná.
+- Oddělení postav od podlahy pro jedno místo je `post` v mista.js (výchozí 1).

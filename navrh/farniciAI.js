@@ -163,7 +163,7 @@ const tan=(e,x,z,dt,u)=>{const k=min(1,dt*(3+u*14));e.x+=(x-e.x)*k;e.z+=(z-e.z)*
  slib=(e,n)=>{const h=C.G.h,g=e.va,p=cil(h.x+sin(g)*6.4,h.z+cos(g)*6.4,1),q=cil(h.x-sin(g)*6.4,h.z-cos(g)*6.4,1);zmiz(e,p,['#e8e0f0','#8a86a8']);zmiz(n,q,['#e8e0f0','#8a86a8']);e.a=atan2(q[0]-p[0],q[1]-p[1]);n.a=e.a+PI;pruh(p[0],p[1],e.a,hypot(q[0]-p[0],q[1]-p[1]),1.5,.6);e.st=n.st='slib';e.t=.6*1.45;n.t=99;ruch('napz',e)},
  beran=(e,a)=>{e.a=a;e.sk='beran';pruh(e.x,e.z,a,15,3,.72,{od:e});nap(e,.8,0,false,'beran')},
  vstan=e=>{const n=e.druh;if(n.dead||kleci(n))return;if(n.klek>0){e.t=1;return}e.zved=(e.zved||0)+1;e.hp=e.max*.35*.6**(e.zved-1);e.nehm=0;e.pul=0;e.klec=0;ruch('leci');C.fx({k:'blesk',x:n.x,z:n.z,x2:e.x,z2:e.z,t:.3,m:.3,c:'#f0d8ff'});C.ui.vzal('Raised again');vol(e,.6)};
-const dlan=r=>{const h=C.G.h,p=cil(h.x+h.vx*.3,h.z+h.vz*.3,1.6);r.cil_=p;lah('dlan',p[0],p[1],.72,{r:2.15});r.st='dlan';r.t=r.nt=.72*1.45;ruch('nap',e)};
+const dlan=r=>{const h=C.G.h,p=cil(h.x+h.vx*.3,h.z+h.vz*.3,1.6);r.cil_=p;lah('dlan',p[0],p[1],.72,{r:2.15});r.st='dlan';r.t=r.nt=.72*1.45;ruch('nap',r)};
 // pohyb jedné ruky: visí po straně hrdiny, padá na podlahu, přejede sál
 function ruka(r,j,dt,o){const G=C.G,h=G.h,H=r.k=='loutk'?r:j,s=r.k=='loutk'?1:-1,k=min(1,dt*3.4);r.vx=r.vz=r.wx=r.wz=0;r.a=0;r.f+=0;r.nehm=r.y>3.4?.05:0;if(r.k=='loutl')r.t-=0;
  const jdi_=(x,z,y,v=k)=>{r.x+=(x-r.x)*v;r.z+=(z-r.z)*v;r.y=(r.y||0)+(y-(r.y||0))*min(1,v*1.6)};
