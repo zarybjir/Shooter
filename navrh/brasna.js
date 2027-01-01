@@ -2,6 +2,8 @@
 // Prohození trvá VYM, zbraň se vymění uprostřed, když je ruka dole. Zruší přebíjení, prázdná zbraň se po vytažení začne nabíjet.
 import{ruch}from'./zvuk.js';
 export const VYM=.36;const ZA=.17;
+// slabší z obou nezaostane o víc než jeden stupeň, jinak by se vylepšení dělila na půl a druhá zbraň by se nevyplatila
+export const dorovnej=zbr=>{if(zbr.length<2)return;const[a,b]=zbr;for(const d of['ur','u2']){a[d]=Math.max(a[d],b[d]-1);b[d]=Math.max(b[d],a[d]-1)}};
 export function brasna(C){
 const muze=()=>{const G=C.G,h=G.h;return h.zbr.length>1&&!(h.vym>0)&&h.hp>0&&!G.dvur};
 function prohod(){const h=C.G.h;C.G.vymN=(C.G.vymN||0)+1;h.zbr.reverse();C.prepocti();const w=h.zbr[0];w.pre=w.nab<=0?w.s.pre:0;h.tah=0}
