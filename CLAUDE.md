@@ -132,6 +132,8 @@
 - Povolání se liší mechanikou ve `styly.js`, procenta v `REM` jsou jen doladění. Háčky mechaniky běží první v `C.Q` a jen pro `G.rem`; číselný háček musí vrátit číslo (`CISLA`). Nové povolání potřebuje záznam v `STYL`, `T`, kresbu v `ST` (stylyObraz.js) a chování robota ve `stylB` (bot.js).
 - Tlačítko havrana (`I.havran`) je u média povel duchům a u kramáře sázka (`C.sy.povel`), s naučeným havranem letí i on. Zvoník má v době dozvuku levnější sekundární útok přes `zarC` (`C.sy.zarK`), strop nabití počítej ze `zarM`.
 - Duch média (`duch_:1`) není v `G.foes`, zraňuje s `{duch:1}` a jeho zabití nového ducha nevzbudí. Bije jen toho, koho zasáhl hrdina, na koho míří, nebo kdo je u hrdiny, takže za hráče nehraje.
+- Světlou hranu hrdiny v boji řídí jen `HRANA` a `hranaHrdiny` v obraz.js, kreslí ji `Telo.obruba` (nafouknutá síť za tělem). Kód obrysu v průhlednosti u hrdiny nefunguje, mlha a záře ho na tmavém kabátě mění.
+- Modrozelená `#2fd9b4` patří jen duchům média, nepřítel ji mít nesmí. Hlína kopáče je společná série úderů (`C.nab.serie`, `h.ryt`), druhý čítač nezakládej. Styl poznáš i podle střel (`strely` ve stylyObraz.js).
 - Záře a čáry přes hrdinu kresli přes `zar` a `cara` ve stylyObraz.js: nezapisují průhlednost. Obyčejné efekty by ji tmavému hrdinovi posunuly do rozsahu kódu obrysu a kreslily by po něm čáry.
 - Zlatá (`zl`) = jde odrazit, červená = jen uskočit. Předzvěst zadávej přes `nap`, `lah`, `pruh` a `pap`, ty čas samy prodlouží (`ZP`). Útočit smí jen ten, komu to dovolí `c.zb`, `c.da` nebo u hordy `c.hz`.
 - Síla roste s pořadím vlny `G.vi`, křivky jsou v pomoc.js (`rust`, `mira`), násobky zranění od bossů tamtéž v `BOSS_U`. Nový boss potřebuje záznam a změření (`plan=bossove`). Počty nepřátel drží `strop` a `nasad` ve vlny.js.

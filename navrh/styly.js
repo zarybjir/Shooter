@@ -55,10 +55,10 @@ T.hrobnik={
 boj(){S().n=max(S().n||0,0)},
 lopata(){const s=S();s.os=s.o||0},
 lopN(){return 1+1.1*(S().os||0)},
-hitLop(e){const h=C.G.h,s=S(),w=C.zb(),prv=s.sh!==h.sh;if(!prv){s.n=min(1,(s.n||0)+.1);return}s.sh=h.sh;const b=s.n||0;s.n=min(1,b+.36);if(!mel(w)){w.nab=min(max(w.nab,w.s.nab),w.nab+Math.ceil(w.s.nab*.34));w.pre=0}umi();hot('nabito',b<.9&&s.n>=.9?1.4:.7);
+hitLop(e){const h=C.G.h,s=S(),w=C.zb(),prv=s.sh!==h.sh;if(!prv){s.n=min(1,(s.n||0)+.1);return}s.sh=h.sh;const b=s.n||0;s.n=min(1,b+.45);if(!mel(w)){w.nab=min(max(w.nab,w.s.nab),w.nab+Math.ceil(w.s.nab*.34));w.pre=0}umi();hot('nabito',b<.9&&s.n>=.9?1.4:.7);
  if((s.os||0)>.95){const a=atan2(e.x-h.x,e.z-h.z);ruch('udus');C.stopni(.045);C.otres(.5,a);if(u('hr_vyb'))C.G.casy.push({t:.05,f:()=>C.vybuch(e.x,e.z,2.1,4.5*sl(),{c:'#a9ecc2'})});if(u('hr_stit')&&!(s.stT>C.G.t)){s.stT=C.G.t+8;h.stit=max(h.stit||0,1);ruch('cink')}if(u('hr_vln'))vlna(h,4)}s.o=0},
 poprava(e){this.hitLop(e)},
-vystrel(w){const s=S();s.poz=0;if(!(s.n>0)||!boj())return 1;s.poz=1;s.n=max(0,s.n-1/max(1,w.s.nab));if(s.n<.02){s.n=0;if(u('hr_kri'))w.prv=1}s.zab=C.G.t+.5;jiskra();return 1.42},
+vystrel(w){const s=S();s.poz=0;if(!(s.n>0)||!boj())return 1;s.poz=1;s.n=max(0,s.n-1/max(1,w.s.nab));if(s.n<.02){s.n=0;if(u('hr_kri'))w.prv=1}s.zab=C.G.t+.5;jiskra();return 1.5},
 zasah(e,b,kr,w){const h=C.G.h,s=S();if(!jeho(b,w)||D(e,h)>5.6&&!u('hr_mis'))return;const q=min(.3,w.s.kad*.62/(w.s.ks>2?w.s.ks*.45:1)),b0=s.o||0;s.o=min(1,b0+q);h.scd-=q*.7;if(b0<1&&s.o>=1){ruch('cink');C.chvej?.(0,.5,50);s.leT=C.G.t}},
 zabiti(e,a,o){const s=S();if(u('hr_dus')&&s.zab>C.G.t&&!o.lop)s.n=min(1,(s.n||0)+2/max(1,C.zb().s.nab))},
 pohrbeno(n,c){const s=S();if(!c||!boj())return;s.v=s.vM=4*(u('hr_vze')?2:1);if(u('hr_zne'))s.n=1;hot('nabitoS',1.2)},
