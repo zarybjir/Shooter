@@ -23,5 +23,5 @@ function kresli(sv,X,na,t){const dtK=min(.05,max(0,t-(tK??t)));tK=t;PO.kresli(sv
   
   // nit, za kterou je mrtvý tažen vzhůru
   let ax=c.x,ay=.35,az=c.z;for(let i=1;i<7;i++){const y=.35+i*1.1,x=c.x+sin(t*1.7+i*.9+c.m)*.1*i*p,z=c.z+cos(t*1.3+i)*.07*i*p;X.jisk.usek(ax,ay,az,x,y,z,.02+.02*(1-p),'#e8dfc4',.85-i*.11);ax=x;ay=y;az=z}
-  /* nit sílí a světlo bliká, čím blíž je vstávání */sv.dej(c.x,c.z,2.8,ZEL,(.4+.35*(1-p))*k)}}
+  /* nit sílí a světlo bliká, čím blíž je vstávání */sv.dej(c.x,c.z,2.8,C.G.rem=='medium'?'#cbbd9c':ZEL,(.4+.35*(1-p))*k)}}
 return{padl,pohrbi,lopata,krok,kresli,nablizku}}

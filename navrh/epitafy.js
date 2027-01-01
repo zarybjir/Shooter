@@ -79,7 +79,7 @@ krok(dt,dw){const G=C.G,h=G.h;h.eT=(h.eT||0)+dt;h.eRip=max(0,(h.eRip||0)-dt);h.e
 let L=null;const atlas=l=>{const c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle='#fff';l.forEach((k,i)=>{x.save();x.translate(i%4*128+14,(i>>2)*128+14);x.scale(100/512,100/512);x.shadowColor='#000';x.shadowBlur=26;x.fill(new Path2D(IK['ep_'+k]||IK[k]||''),'evenodd');x.restore()});const t=new T.CanvasTexture(c);t.flipY=true;t.generateMipmaps=true;return t};
 const znaky=()=>L||(L=[0,16].map(i=>new Kresby(C.sc,atlas([...KS,'lopata'].slice(i,i+16)),14,{ro:9,svit:1,vzdy:1})));
 // znak nad ležícím mrtvým: co po něm zůstane, když ho hráč pohřbí. Bílý povýší nesený epitaf.
-function kresli(sv,X,na,t){const G=C.G,l=znaky();for(const c of G.mrt||[]){const i=KS.indexOf(c.k);if(i<0||!na(c.x,c.z,2))continue;const ma=e_(c.k),y=C.fp?1.9:2.7,q=.62+.03*sin(t*4+c.x);l[i>>4].dej(c.x,y,c.z,q*(C.fp?.8:1.15),0,i%16,ma==1?'#ffffff':EPB,ma>1?.45:1,.6);}
+function kresli(sv,X,na,t){const G=C.G,l=znaky();for(const c of G.mrt||[]){const i=KS.indexOf(c.k);if(i<0||!na(c.x,c.z,2))continue;const ma=e_(c.k),y=C.fp?1.9:2.7,q=.62+.03*sin(t*4+c.x);l[i>>4].dej(c.x,y,c.z,q*(C.fp?.8:G.rem=='medium'?.72:1.15),0,i%16,ma==1?'#ffffff':/* zelená patří u média duchům */G.rem=='medium'?'#e2d6ba':EPB,ma>1?.45:1,.6);}
  // klečící boss: hrob pod ním, čas do vstání a lopata nad hlavou
  const B=G.boss;for(const e of[B,B?.druh])if(e&&!e.dead&&(e.klek>0||e.st=='kleci'&&e.druh&&!e.pul)){const r=e.r+1.7,p=e.klek>0?e.klek/e.klekM:1,b=.75+.25*sin(t*9);X.disk.dej(e.x,.04,e.z,r*.92,1,r*.92,0,0,0,'#040304',.8);l[KS.length>>4].dej(e.x,C.fp?2.4:e.s*2+1.2,e.z,1.15*b+.15,0,KS.length%16,'#ffffff',1,.6);sv.dej(e.x,e.z,r*2,EPB,.35+.75*p*b)}
  for(const k of l)k.konec();

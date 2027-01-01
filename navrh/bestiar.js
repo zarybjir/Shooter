@@ -16,10 +16,23 @@ void main(){vec3 v=normalize(cameraPosition-vW),n=normalize(vN);if(dot(n,v)<-.25
  if(uPosv.x>0.){vec3 lp=sv(vW.xz);o+=scena(al,n,nl*.85,dot(lp*lp*1.6+li(uKeyC)*uKeyT*s*.6,vec3(.3,.5,.2)));}
  if(uTi.a>0.){vec3 t=li(uTi.rgb);o=mix(o,t*(.25+.5*nl),uTi.a*.45)+t*pow(nl,3.)*uTi.a*1.6;}
  float jm=max(o.r,max(o.g,o.b));o*=min(1.,2.2/max(jm,1e-4));gl_FragColor=vec4(dalka(o,vW),uOb);}`;
-// duch média: průsvitný, od země mizí, světlý po obrysu. Nejdřív zapíše hloubku, aby nebylo vidět dovnitř.
-const DF=`uniform sampler2D uBarva;uniform vec3 uDu;uniform float uZem,uPru,uCas;centroid varying vec3 vN,vW;varying vec2 vU;
-void main(){vec3 v=normalize(cameraPosition-vW),n=normalize(vN);float f=1.-abs(dot(n,v)),b=dot(texture2D(uBarva,vU).rgb,vec3(.34)),y=vW.y-uZem,s=smoothstep(.02,1.,y)*(.84+.16*sin(vW.y*8.-uCas*4.5+vW.x*3.));vec3 c=uDu*uDu*(uDu*.31+.69);gl_FragColor=vec4(c*uPru*s*(.05+.95*b*b+.35*b+1.25*pow(f,2.6)),clamp(uPru*s*(.42+.3*f),0.,1.));}`;
-const DH=new T.ShaderMaterial({vertexShader:VS,fragmentShader:'void main(){gl_FragColor=vec4(0.);}',colorWrite:false,side:T.DoubleSide}),doDucha=v=>{const u={uBarva:v.mesh.material.uniforms.uBarva,uDu:{value:new T.Color('#aef3e0')},uZem:{value:0},uPru:{value:1},uCas:U.uCas};v.mesh.material=new T.ShaderMaterial({uniforms:u,vertexShader:VS,fragmentShader:DF,side:T.DoubleSide,transparent:true,depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,/* průhlednost neukládá, jinak by závěr obrazu přes hrdinu viděl kód obrysu */blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor});v.mesh.renderOrder=6;const z=new T.SkinnedMesh(v.mesh.geometry,DH);z.bind(v.mesh.skeleton,new T.Matrix4());z.frustumCulled=false;z.renderOrder=5.9;v.root.add(z);v.du=u};
+// duch média: syté modrozelené tělo s jasnou hranou, od pasu dolů přechází ve vlající cíp (ocas). Nejdřív zapíše hloubku, aby nebylo vidět dovnitř.
+// uPas výška pasu nad zemí, uPru přítomnost 0 až 1.
+const DUB=`uniform vec3 uDu;uniform float uZem,uPas,uPru,uCas;vec3 dub(float f,float b,float y){vec3 c=uDu*uDu;float vl=.9+.1*sin(y*9.-uCas*5.);return c*(.1+.78*b)*vl+mix(c,vec3(.72,1.,.93),.55)*pow(f,2.)*1.5;}`;
+const DF=DUB+`uniform sampler2D uBarva;centroid varying vec3 vN,vW;varying vec2 vU;
+void main(){float y=vW.y-uZem,s=smoothstep(uPas-.3,uPas+.12,y+.09*sin(vW.x*9.+uCas*3.));if(s<.06)discard;vec3 v=normalize(cameraPosition-vW),n=normalize(vN);float f=1.-abs(dot(n,v)),b=dot(texture2D(uBarva,vU).rgb,vec3(.4))+.35*max(0.,n.y);gl_FragColor=vec4(dub(f,b,y)*uPru,clamp(.74*s*uPru,0.,1.));}`;
+const DFH='uniform float uZem,uPas,uPru;centroid varying vec3 vW;void main(){if(vW.y-uZem<uPas||uPru<.3)discard;gl_FragColor=vec4(0.);}';
+const DO=DUB+`varying vec3 vN,vW;varying vec2 vU;void main(){float ro=.5+.5*sin(vU.x*25.1+sin(uCas*3.+vU.x*12.)*1.3);if(vU.y>.62+.38*ro)discard;vec3 v=normalize(cameraPosition-vW);float f=1.-abs(dot(normalize(vN),v)),q=1.-vU.y*.55;gl_FragColor=vec4(dub(f*.85,.3+.35*sin(vU.x*18.8),vW.y)*uPru*q,clamp(.7*uPru*(1.-.45*vU.y),0.,1.));}`;
+const DOV=`uniform vec3 uP;uniform vec2 uV;uniform float uL,uR,uCas,uFz;varying vec3 vN,vW;varying vec2 vU;void main(){vU=uv;float v=uv.y,a=uv.x*6.2832,r=uR*pow(1.-v*.93,.7)*(1.+.16*sin(a*3.+uCas*6.-v*5.)),w=sin(v*5.5-uCas*7.+uFz);vec2 s=vec2(uV.y,-uV.x);vec3 o=vec3(cos(a),0.,sin(a));vW=uP+o*r+vec3(0.,-uL*v*(1.-.42*min(1.,length(uV))),0.);vW.xz-=uV*(v*.35+v*v*1.25);vW.xz+=(s+vec2(.25,.1))*w*.24*v;vN=o;gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.);}`;
+let OG=null;
+// jasná hrana: tatáž síť o kousek nafouknutá, kreslí se jen její vnitřní strana za tělem
+const VH=VS.replace('vec4 p=s*vec4(position,1.);','vec4 p=s*vec4(position,1.);p.xyz+=normalize(mat3(s)*normal)*.034;'),HR='uniform float uZem,uPas,uPru;centroid varying vec3 vW;void main(){if(vW.y-uZem<uPas-.1)discard;gl_FragColor=vec4(vec3(.5,1.1,.93)*uPru,0.);}',HO='uniform float uPru,uCas;varying vec2 vU;void main(){float ro=.5+.5*sin(vU.x*25.1+sin(uCas*3.+vU.x*12.)*1.3);if(vU.y>.66+.36*ro)discard;gl_FragColor=vec4(vec3(.5,1.1,.93)*uPru*(1.-.4*vU.y),0.);}';
+const doDucha=v=>{const u={uBarva:v.mesh.material.uniforms.uBarva,uDu:{value:new T.Color('#2fd9b4')},uZem:{value:0},uPas:{value:1},uPru:{value:1},uCas:U.uCas},o={...u,uP:{value:new T.Vector3},uV:{value:new T.Vector2},uL:{value:1},uR:{value:.4},uFz:{value:Math.random()*9}},kost=(m,ro)=>{const z=new T.SkinnedMesh(v.mesh.geometry,m);z.bind(v.mesh.skeleton,new T.Matrix4());z.frustumCulled=false;z.renderOrder=ro;v.root.add(z)};
+ const N={depthWrite:false,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor,side:T.DoubleSide,transparent:true};v.mesh.material=new T.ShaderMaterial({...N,uniforms:u,vertexShader:VS,fragmentShader:DF});v.mesh.renderOrder=6;
+ kost(new T.ShaderMaterial({uniforms:u,vertexShader:VS,fragmentShader:DFH,colorWrite:false,side:T.DoubleSide}),5.8);const H={transparent:true,depthWrite:false,side:T.BackSide,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.ZeroFactor,blendSrcAlpha:T.ZeroFactor,blendDstAlpha:T.OneFactor};kost(new T.ShaderMaterial({...H,uniforms:u,vertexShader:VH,fragmentShader:HR}),5.85);
+ if(!OG){OG=new T.PlaneGeometry(1,1,22,12);const a=OG.attributes.uv;for(let i=0;i<a.count;i++)a.setY(i,1-a.getY(i))}v.oc=[[new T.ShaderMaterial({...N,uniforms:o,vertexShader:DOV,fragmentShader:DO}),5.9],[new T.ShaderMaterial({...H,uniforms:o,vertexShader:DOV.replace('o*r+','o*(r+.034)+'),fragmentShader:HO}),5.84]].map(([m,r])=>{const q=new T.Mesh(OG,m);q.frustumCulled=false;q.renderOrder=r;v.root.add(q);return q});v.du=o};
+// kde má duch pas (podíl výšky), poloměr a délka cípu, o kolik je cíp vzadu
+const PAS={sb_kostra:[.46,.2,1,0],sb_strel:[.46,.2,1,0],sb_zvonik:[.46,.25,1,0],sb_pes:[.42,.2,.95,.34]};
 // obrys postavy (viz OBR v jadro.js)
 const OBA=[.5,.405,.4375,.4525,.475];
 const druhy={kostra:['sermir',1.85],strel:['lovec',1.94],doktor:['doktor',1.88],mnich:['mnich',1.94],zvonik:['zvonik',1.91],pes:['pes',.91],lebka:['lebka',.92],duch:['duch',1.68],
@@ -126,7 +139,7 @@ export function bestiar(scene,stiny,prog){
    v.x=e.x;v.z=e.z;v.speed=0;v.hit=0;v.rN=e.rN||0;v.zkN=e.zkN||0;v.nad=0
   }
   v.frame=frame;v.zemY=ground;v.lev=e.k;
-  const s=scale*e.s,d=e.zm>0?0:Math.min(dt,.06),dist=Math.hypot(e.x-v.x,e.z-v.z);
+  const s=scale*e.s*(e.vel_||1),d=e.zm>0?0:Math.min(dt,.06),dist=Math.hypot(e.x-v.x,e.z-v.z);
   if(d>0)v.speed+=(Math.min(8,dist/d/s)-v.speed)*(1-Math.exp(-14*d));
   v.x=e.x;v.z=e.z;
   if(!v.mix)v.root.scale.setScalar(s*height/v.h),herec(v,e,zk_,s*height/v.h,d,ground,nova);else{
@@ -149,7 +162,7 @@ export function bestiar(scene,stiny,prog){
   vrat(v);v.mix.update(d);v.root.visible=true;v.root.scale.setScalar(s*height/v.h);
   telo(v,e,zk_,s*height/v.h,d,ground,nova)}v.root.visible=true;
   v.root.position.set(e.x,ground+(e.klek>0?0:e.y||0)+(e.vzl||0)-(1-(v.K.hl??1))*v.h*v.root.scale.x*.8+(e.k==='lebka'?-.5*height*s:e.k==='duch'?.16*s:0),e.z);
-  const ob=bl[3]>=1.5?Math.floor(bl[3]*.5+.02):0;v.ob.value=OBA[ob];v.ti.set(bl[0],bl[1],bl[2],Math.max(0,(bl[3]||0)-2*ob));v.stin.visible=!e.duch_;if(v.du){v.du.uZem.value=ground;v.du.uPru.value=e.pru??1;v.du.uDu.value.set(e.barva||'#aef3e0')}
+  const ob=bl[3]>=1.5?Math.floor(bl[3]*.5+.02):0;v.ob.value=OBA[ob];v.ti.set(bl[0],bl[1],bl[2],Math.max(0,(bl[3]||0)-2*ob));v.stin.visible=!e.duch_;if(v.du){const u=v.du,[p,r,l,z]=PAS[k],H=height*s,a=e.a;v.root.scale.y*=e.prot||1;u.uZem.value=v.root.position.y;u.uPas.value=H*p*(e.prot||1);u.uPru.value=e.pru??1;u.uDu.value.set(e.barva||'#2fd9b4');const vx=e.vx||0,vz=e.vz||0,vv=Math.hypot(vx,vz),q=Math.min(1,vv/9)/(vv||1);v.ocx=(v.ocx||0)+(vx*q-(v.ocx||0))*Math.min(1,d*8);v.ocz=(v.ocz||0)+(vz*q-(v.ocz||0))*Math.min(1,d*8);u.uV.value.set(v.ocx*H*.34,v.ocz*H*.34);u.uP.value.set(e.x-Math.sin(a)*z*H,v.root.position.y+H*(p+.05)*(e.prot||1),e.z-Math.cos(a)*z*H);u.uR.value=r*H*.62;u.uL.value=H*p*l*(e.prot||1)}
   const weapon=!v.mix&&parts?.zbrN&&e.st==='nap'&&e.t<e.nt*.75?parts.zbrN:parts?.zbr,hand=v.mesh.skeleton.getBoneByName('HandR');
   v.zbr=weapon&&!e.bezZ?weapon:null;
   if(weapon&&hand&&!e.bezZ){
