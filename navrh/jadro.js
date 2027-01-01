@@ -89,7 +89,8 @@ export const LIT=`precision highp sampler2DShadow;uniform sampler2D uSv,uDet,uHm
  vec3 okoli(vec3 al,float met,float ro,vec3 n,vec3 v){vec3 s=li(uAmb)*vec3(.69,.94,1.35),z=s*vec3(.5,.42,.4);vec3 a=mix(z,s,n.y*.5+.5);float f=1.-max(dot(n,v),0.);f=pow(f,4.)*(1.-ro*.75)*(1.-smoothstep(.82,1.,f)*.8);return a*(al*(1.-met)+mix(vec3(.04),al,met)*(1.1-ro)+f*.6);}
  // Scénické světlo jen na postavy: zepředu shora je zvedne z podlahy, zezadu jim obkreslí hranu. V jasném místě ustoupí, L = světlo, které na postavu už dopadá.
  vec3 scena(vec3 al,vec3 n,float nv,float L){float k=mix(1.,.16,smoothstep(.05,.75,L)),hr=1.-smoothstep(.86,1.,nv);
-  return (al*.95+.02)*uPosv.x*k*(.16+max(dot(n,vec3(-.36,.74,.57)),0.))*vec3(.94,1.,1.09)+(li(uRimC)*.6+vec3(.22,.27,.34))*uPosv.y*mix(1.,.35,smoothstep(.1,1.,L))*pow(nv,2.6)*hr*(.35+.65*smoothstep(-.3,.7,n.y-n.z*.4));}
+  al=max(mix(vec3(dot(al,vec3(.3,.5,.2))),al,1.7),0.);// sytější, aby přisvětlení nevybělilo poznávací barvu
+  return (al+.012)*uPosv.x*k*(.16+max(dot(n,vec3(-.36,.74,.57)),0.))*vec3(.94,1.,1.09)+(li(uRimC)*.6+vec3(.22,.27,.34))*uPosv.y*mix(1.,.35,smoothstep(.1,1.,L))*pow(nv,2.6)*hr*(.35+.65*smoothstep(-.3,.7,n.y-n.z*.4));}
  vec3 dalka(vec3 o,vec3 w){if(uMl.a<=0.)return o;float d=distance(w,cameraPosition);float ml=texture2D(uDet,w.xz*.032+vec2(.005,-.003)*uCas).r;
  // Mlha sleduje podlahu i po schodech. Blízké cíle si podrží kontrast.
  float y=w.y-uPrizemi*sign(w.z-66.)*clamp((abs(w.z-66.)-10.)*.4,0.,3.2);
