@@ -6,7 +6,7 @@ const hl=(a,b,x)=>{x=min(1,max(0,(x-a)/(b-a)));return x*x*(3-2*x)},mix=(a,b,t)=>
 export const X0=92,Z0=64; // střed dvora na mapě
 // obyvatelé: x, z, a = natočení, st = kde se u nich stojí, r = dosah, kam a cil = záběr při rozhovoru (od postavy)
 export const MISTA_D={
-nell:{x:-7.2,z:-4.72,a:0,st:[-5.5,-3.7],r:2.5,kam:[1.15,1.75,3.0],cil:[.3,1.36,.1],f:27},
+nell:{x:-7.2,z:-4.72,a:0,st:[-5.5,-3.7],r:2.5,kam:[1.75,2.25,-1.95],cil:[-.25,1.05,.7],f:42}, // zezadu přes opěradlo, tvář zblízka zatím nevydrží
 smrt:{x:STUD[0],z:STUD[1],a:0,st:[.7,-3.85],r:2.1,kam:[-1.7,1.75,3.5],cil:[.45,1.15,0],f:36,k3:{kam:[-1.5,1.95,4.5],cil:[.25,1.85,.95]}},
 kovar:{x:8.35,z:-4.75,a:-.85,st:[6.5,-3.0],r:2.4,kam:[-2.2,1.85,3.0],cil:[-.4,1.84,0],f:36},
 svickarka:{x:-9.35,z:.9,a:.25,st:[-7.9,2.9],r:2.5,kam:[1.5,1.85,3.4],cil:[.2,1.78,0],f:33},
