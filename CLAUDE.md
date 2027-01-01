@@ -37,6 +37,9 @@
 - Hrobník: `hrobnik.js` díly a tvary hrdiny (tvář, vousy, ruce, kabát, výstroj, havran), `telo.js` z nich skládá jednu síť na kostech, počítá látku (sukně kabátu, plášť, šátek) a kreslí ji vlastním shaderem. `Telo` je postava shora a v úvodu, `Ruce` první osoba. Předloha je v `dokumentace/hrobnik_predloha.jpg`. Dvojníci (klon, předek) kreslí tytéž díly postaru přes `Kus`.
 - `kopani.js` pózy kopání a zasypávání (tělo i první osoba), časy zásahu jsou v `CASY` a řídí se jimi i pravidla v jamy.js.
 - `zbrojnice.js` a `zbrojnice2.js` modely zbraní, `zbrojir.js` pravidla a kreslení zbraní se zvláštní střelbou, `predmety.js` předměty a objekty (přepisují stejnojmenné ze stavby.js), `zrudy.js` modely a doplňky monster.
+- Těla nepřátel: `anatomie.js` tažené tvary (`loft`, `trupT`, `rukav`, `noha`, `paze`, `ruka`, `tvar`, `bota`) a `zapec` (stíny v koutech, odření a bláto zapečené do barev), `tela.js` díly běžných druhů, `bossove.js` díly bossů i s podobou druhé fáze. Mají přednost před díly stejného jména v ostatních souborech (`priprav` v postavy.js).
+- `pohreb.js` obraz pohřbu: hlína, propadnutí těla, přetržená nit, náhrobek a svíčka. Pravidla jsou v mrtvi.js a hra.js.
+- `vlasy.js` vlasy, vousy, šál a kabát obyvatel dvora a jejich hlavy bez rysů, skládá je `dvurLide.js`.
 - `nemrtvi.js` modely postav s vlastním obrysem (šermíř `kostra`, lovec `strel`, doktor, kajícník `mnich`, zvoník, přízrak `duch`, vdova, plazivec `drobek`, bezhlavý jezdec, řezník, kat) i jejich míry, `pozy.js` jejich postoje. Na tyto díly se nepoužijí ozdoby z des, zrudy a rubas.
 - `rezba.js`, `rubas.js`, `des.js` doplňky postav přidávané do dílů kloubů. `atlas.js` textury jako data URI (1,9 MB, nečíst celé).
 - `kostra.js` pružiny kloubů, chůze s oporou nohou, dosah rukou, pád těla. `pohyb.js` pózy a pohyb všech postav, hrdina (`hrdina`), ruce v první osobě (`rukyFP`), smrt (`umri`).
@@ -64,6 +67,10 @@
 - Zátiší u zdí nekoliduje a náhodu hry neposouvá, rozmísťuje ho vlastní rozptyl v `osadMisto`.
 - Barvy se zapisují jako na obrazovce, shader je převádí přes `li()` na světlo a `post.js` zpět (ColorManagement je vypnutý). Sytá žlutá a zelená se po zesílení přepálí, proto zlatá útoků je `#ffb222`.
 - Materiál dílu určuje `k.mat('kost')` a platí pro další části. Obrysy ani šrafury se nekreslí.
+- Lidskou tvář skládanou z tvarů nikdy neukazuj zblízka. Obyvatelé dvora ji mají ve stínu, pod páskou nebo závojem, Nell je vidět jen zezadu a z dálky, dokud nebude mít sken. U nepřátel musí být maska, lebka nebo příšera.
+- Plocha `k.pl(c,f,nu,nv)` kouká ven, když první parametr stoupá vzhůru a druhý jde zleva doprava při pohledu zepředu (jinak je osvětlená naopak). `hotovo()` slučuje body po 2 mm, jemnější tvary patří do vlastní sítě jako ve vlasy.js.
+- Díl s dvojkou na konci (`hlava2`, `trup2`) nahradí ve druhé fázi bosse díl bez ní (`e.f2`).
+- Chůze druhu je v `CHU` (pohyb.js), přičítá se k postoji. Po smrti rozhoduje příčina: zmrzlý se roztříští, hořící zuhelnatí, ostatní padají jako tělo. Vstávání na niti je `vstPoza`, klečící boss `klekPoza`, klopýtnutí `zakopnuti`.
 - Díly končetin i zbraně míří po ose -Y, dopředu je +Z. Úhel je `atan2(x,z)`.
 - Póza je 42 čísel (`KL` v kostra.js), kloub k ní dojíždí pružinou. Nový nepřítel potřebuje díly v postavy.js, rozměry v `MIRY` a pózu v `POZY`. Skok do pózy se dělá nárazem do `A.v`, ne nastavením `A.x`.
 - Animace nesmí měnit pravidla: čte stav nepřítele (`st`, `ut`, `t`, `nt`), nic do něj nezapisuje. V `A.sim` se nekreslí.

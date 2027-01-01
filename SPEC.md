@@ -169,3 +169,4 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - 31. 12. 2026: síla v hlubinách (nad patrem 3) roste o 28 % za patro místo kubicky. Důvod: na třicátém patře čísla přestala dávat smysl.
 - 31. 12. 2026: dvůr jako domov mezi běhy a konec běhu vrací na dvůr místo na úvod. Důvod: hráč má mít kvůli komu se vracet a příběh má jít dál i po prohře.
 - 31. 12. 2026: nové podlahy, kapaliny, propasti a světlo na postavách. Důvod: shora byl obraz tmavý a zmačkaný, nepřátelé v něm mizeli.
+- 1. 1. 2027: nová těla nepřátel, bossové viditelně změnění ve druhé fázi, vlastní chůze, smrt podle příčiny a pohřeb s náhrobkem, který vyjede ze země. Lidské tváře skládané z tvarů se zblízka neukazují. Důvod: postavy vypadaly jako figuríny a pohřbívání, hlavní čin hry, nebylo vidět.
