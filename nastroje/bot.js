@@ -24,7 +24,7 @@ function hrozi(x,z,t){const G=A.G;let s=0;for(const k of G.kul){const dx=x-k.x,d
  for(const v of G.vlny)if(v.mez!=null&&v.r>0){const l=H(x-v.x,z-v.z)-v.r;if(l>-.3&&l<v.v*.75&&znam(v)){const u=Math.abs(uh(Math.atan2(x-v.x,z-v.z)-v.mez));if(u>v.ms*.8)s+=2+Math.min(3,(u-v.ms*.8)*3)}}
  for(const v of A.S.zar)if(v.typ=='pila'&&H(v.x-x,v.z-z)<1.7)s+=8;return s}
 // kobka: co dál, když se nebojuje, a kam jít během úkolu
-const byl=new Map;function ukol(){const G=A.G,S=A.S,h=G.h,U=G.ukol;if(!G.boj||G.boj.kon||!U)return 0;if(U?.typ=='obrad'){cil={x:U.x,z:U.z,v:2.6};return 1}if(U?.typ=='exhum'){const q=S.ob.filter(o=>o.typ=='hrob'&&o.ukol).sort((a,b)=>H(a.x-h.x,a.z-h.z)-H(b.x-h.x,b.z-h.z))[0];if(q){cil={x:q.x,z:q.z,hr:q,v:2};return 1}}if(U?.typ=='lov'){const e=U.cile.find(e=>!e.dead);if(e){cil={x:e.x,z:e.z,v:.9};return 1}}return 0}
+const byl=new Map;function ukol(){const G=A.G,S=A.S,h=G.h,U=G.ukol;if(!G.boj||G.boj.kon||!U)return 0;if(U?.typ=='obrad'){cil={x:U.x,z:U.z,v:2.6};return 1}if(U?.typ=='exhum'){const q=S.ob.filter(o=>o.typ=='hrob'&&o.ukol).sort((a,b)=>H(a.x-h.x,a.z-h.z)-H(b.x-h.x,b.z-h.z))[0];if(q){/* čím déle úkol trvá, tím víc na hrob tlačí */U.bt=(U.bt||0)+1/30;cil={x:q.x,z:q.z,hr:q,v:2+Math.min(8,U.bt/12)};return 1}}if(U?.typ=='lov'){const e=U.cile.find(e=>!e.dead);if(e){cil={x:e.x,z:e.z,v:.9};return 1}}return 0}
 const kam=G=>{const l=G.body.filter(b=>b.typ=='sestup').map(b=>b.kam);if(G.botK?.p!=G.patro)G.botK={p:G.patro,k:l.includes(6)?(o.pole?6:-1):l[Math.random()*l.length|0]};return G.botK.k};
 let nic=0;function kobka(){const r=kobka_();nic=r?0:nic+1/30;return r}
 function kobka_(){const G=A.G,S=A.S,h=G.h,zd=h.hp/h.mhp;if(G.vedl?.vo>.5&&G.vedl.zpet){const z=G.vedl.zpet;cil={x:z.x,z:z.z,m:z,v:3};return 1}if(G.boj&&!G.boj.kon)return 0;

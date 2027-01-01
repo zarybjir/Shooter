@@ -7,13 +7,14 @@ export const R=()=>Math.random();
 // cena = kolikrát dražší je nepřítel v rozpočtu místnosti a vlny; o totéž víc dá zkušeností a mincí, takže odměna za běh zůstává.
 // postoj = kdo se zastaví, dává víc ran a rychleji se mu vrací výdrž (hra.js, vydrz.js).
 export const TEMPO={hrdina:.88,nepr:.82,cena:1.5,strop:.68,hp:1.42,predzvest:1.6,postoj:{za:.45,sila:1.25,vydrz:1.7}};
-// Do konce běžného běhu (18) roste síla kubicky, v hlubinách dál o 34 % za patro, zranění o 27 %: hrdina tam zesílí asi o třetinu za patro, pomalejší růst proto neměl konec.
-const KON=18,r0=v=>1+.4*v+.18*v*v+.0095*v*v*v;
-export const rust=v=>v<=KON?r0(v):r0(KON)*1.05**(v-KON);
-// Relikvie v hlubinách za mrtvými zaostávají (o pětinu za patro): jinak si je hrdina nasbíral a čas síně se už nikdy neprodloužil.
+// Do konce běžného běhu (18) roste síla kubicky. V hlubinách zrychluje s každým patrem (hl_): hrdina tam sílí asi o třetinu za patro a při stálém růstu neměl sestup konec.
+// První patro navíc přidá 40 % životů a 30 % zranění, páté už dvakrát tolik co první.
+const KON=18,r0=v=>1+.4*v+.18*v*v+.0095*v*v*v,hl_=(v,z)=>{const d=Math.max(0,v-KON);return d+d*d/z};
+export const rust=v=>v<=KON?r0(v):r0(KON)*1.05**hl_(v,110);
+// Relikvie za mrtvými v hlubinách zaostávají (o pětinu za patro), jinak by se čas síně nikdy neprodloužil.
 // pořadí vlny pro počty nepřátel, rychlosti a souběh útoků: ty už za koncem běhu nerostou
 export const tlak_=v=>Math.min(v,17);
-export const mira=(k,v)=>k=='spec'?1.5*(1+.03*v):k=='rana'?(q=>(1+.16*q+.044*q*q)*1.04**Math.max(0,v-KON))(Math.min(v,KON)):({hp:1+.022*Math.min(v,KON),boss:.95*(1+.035*Math.min(v,KON)),lop:1.7,rel:1.5*.965**Math.max(0,v-KON)}[k])*rust(v);
+export const mira=(k,v)=>k=='spec'?1.5*(1+.03*v):k=='rana'?(q=>(1+.16*q+.044*q*q)*1.04**hl_(v,45))(Math.min(v,KON)):({hp:1+.022*Math.min(v,KON),boss:.95*(1+.035*Math.min(v,KON)),lop:1.7,rel:1.5*.965**Math.max(0,v-KON)}[k])*rust(v);
 // násobek zranění v souboji s bossem, srovnává je na jejich patře (měřeno: node nastroje/turnaj.js plan=bossove)
 export const BOSS_U={kat:.55,loutk:.65,mernik:.65,marg:.55,opat:.65,prvni:.7,sbor:.85,bvdo:.8,brez:1,novo:1.6,provaz:.75,hrobar:.75};
 export const cl=(v,a,b)=>v<a?a:v>b?b:v,uh=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,los=a=>a[R()*a.length|0],D=(a,b)=>hypot(a.x-b.x,a.z-b.z),mich=a=>{for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
