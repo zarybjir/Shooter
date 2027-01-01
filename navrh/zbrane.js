@@ -35,7 +35,7 @@ bic:{n:'Bell rope',c:'#e0c0a0',p:'Lashes everything in line. The tip hits twice 
 zalm:{n:'Hymnal',c:'#e6f2ff',p:'Pages circle you and fly at whoever comes near',e:'nav',kad:.16,nab:12,pre:.7,ks:1,roz:0,v:25,d:2.8,t:5,r:.3,k:2,nav:8,pc:.5,ot:.08,typ:'list',dlk:9},
 ladi:{n:'Tuning fork',c:'#7ef0e8',p:'Struck enemies ring together and share the damage',e:'odr',kad:.27,nab:8,pre:.7,ks:1,roz:.02,v:37,d:2.44,t:.42,r:.3,k:3,ot:.2,typ:'ton',rez:.45},
 // nablízko (pravidla v nablizko.js): mel = nemá střely ani zásobník, nab je počet ran v řadě, poslední je závěr; dlk dosah, nat nápřah palice v s, krv otevírá krvácející rány. v, t a r platí pro letící seky z duší
-mec:{n:'Headsman’s sword',c:'#cfdcec',p:'Two cuts, then a heavy third that finishes the stunned and the wounded',e:'sila',kad:.34,nab:3,pre:.25,ks:1,roz:0,v:30,d:2.85,t:.3,r:.5,k:4,krit:.08,ot:.1,typ:'cepel',dlk:2.5,mel:1},
+mec:{n:'Headsman’s sword',c:'#cfdcec',p:'Two cuts, then a heavy third that finishes the stunned and the wounded',e:'sila',kad:.34,nab:3,pre:.25,ks:1,roz:0,v:30,d:2.6,t:.3,r:.5,k:4,krit:.08,ot:.1,typ:'cepel',dlk:2.5,mel:1},
 palc:{n:'Tombstone maul',c:'#b9c7b0',p:'Hold to raise it. The longer the hold, the wider the quake. Breaks armor',e:'vel',kad:1.05,nab:3,pre:.25,ks:1,roz:0,v:30,d:5.7,t:.3,r:.5,k:14,ot:.3,typ:'cepel',dlk:2.6,nat:.55,mel:1},
 srpy:{n:'Twin sickles',c:'#bfe8dc',p:'Every cut lunges at your target and opens a bleeding wound. After a dodge they strike from behind',e:'upir',kad:.17,nab:5,pre:.2,ks:1,roz:0,v:30,d:1.85,t:.3,r:.5,k:2,pc:.5,krit:.12,ot:.06,typ:'cepel',dlk:2.1,krv:1,mel:1}};
 // proměny: zbraň aspoň IV. úrovně a duše s druhého stupně dají novou zbraň se stejným základem. z = změněné hodnoty, poškození navíc o čtvrtinu
@@ -70,7 +70,7 @@ sekr:{n:'Headsman’s Set',p:'Two hatchets per throw with frequent crits',s:'kri
 bic:{n:'Nine Tails',p:'Three ropes in a wide fan',s:'broky',z:{ks:3,roz:1.1,d:2.9}},
 zalm:{n:'Day of Wrath',p:'Twenty burning pages that pierce',s:'ohen',z:{nab:20,pr:1,vl:{ohen:2}}},
 ladi:{n:'Perfect Pitch',p:'Most of the damage is shared, and the sound chills',s:'mraz',z:{rez:.8,nab:12,vl:{mraz:2}}},
-mec:{n:'The King’s Mercy',p:'The third blow also sends a cut flying through everyone ahead',s:'upir',z:{rezN:1,dlk:2.8,d:3.1}},
+mec:{n:'The King’s Mercy',p:'The third blow also sends a cut flying through everyone ahead',s:'upir',z:{rezN:1,dlk:2.8,d:2.85}},
 palc:{n:'Family Vault',p:'Two aftershocks follow every quake',s:'vyb',z:{otr:2,d:5.9}},
 srpy:{n:'The Two Sisters',p:'Every cut lands twice',s:'mor',z:{dvoj:1,d:1.85}}};
 export const EVU=4,EVD=2,jmZ=w=>w.evo?EVO[w.id].n:ZB[w.id].n,poZ=w=>w.evo?EVO[w.id].p:ZB[w.id].p,jdeEvo=(w,D)=>!w.evo&&w.ur>=EVU&&(D[EVO[w.id].s]||0)>=EVD;
@@ -98,7 +98,7 @@ export const nova=(id,ur=1,ef={},u2=1)=>({id,ur,u2,zar:0,ef:{...ef},nab:99,pre:0
 // jak zbraň dopadne po vzetí, s je ta v ruce: stejná ji posílí, jiná převezme její stupně, aby se dala vzít kdykoli (karta i skutečná výměna)
 export const poVzeti=(s,w)=>s.id==w.id?{...s,ur:max(s.ur,w.ur)+1,u2:max(s.u2,w.u2)+1}:{...w,ur:max(w.ur,s.ur),u2:max(w.u2,s.u2)};
 // přepočet papírové síly na naměřenou v síních (turnaj plan=sine, převrácený čas čištění), jen pro číslo Power na kartách
-export const VK={puska:1.19,harp:3.02,flas:9.09,brok:0.66,kuse:1.19,zebro:1.11,kosa:1.72,revo:1.08,samo:0.921,hromn:2.4,svice:1.77,pist:2.69,kadi:1.99,lebk:1.9,dvoj:0.979,slzy:0.712,roj:1.33,pila:1.16,hreb:1.57,cep:2.09,zvek:3.62,mozd:1.78,luk:1.01,lucr:3,flin:1.7,cibu:1.18,sekr:1.51,bic:2.6,zalm:1.14,ladi:1.75,mec:1,palc:1,srpy:1};
+export const VK={puska:1.19,harp:3.02,flas:9.09,brok:0.66,kuse:1.19,zebro:1.11,kosa:1.72,revo:1.08,samo:0.921,hromn:2.4,svice:1.77,pist:2.69,kadi:1.99,lebk:1.9,dvoj:0.979,slzy:0.712,roj:1.33,pila:1.16,hreb:1.57,cep:2.09,zvek:3.62,mozd:1.78,luk:1.01,lucr:3,flin:1.7,cibu:1.18,sekr:1.51,bic:2.6,zalm:1.14,ladi:1.75,mec:3.2,palc:3.2,srpy:2.2};
 // ---------- stupně základního útoku ----------
 // Každá úroveň zvedne poškození, třetí a pátá přidají ještě něco navíc. Klíč s hvězdičkou násobí, ostatní se přičítají, vl jsou vrozené duše.
 export const PR={

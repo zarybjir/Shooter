@@ -52,7 +52,7 @@ function bij(e,w,s,d,a,k,o={}){const G=C.G,mec=w.id=='mec',kn=w.prvK||o.krit||R(
  if(!e.dead){C.ucinky(e,w,s.e_hak?{...s,e_hak:D(e,G.h)>2.6?s.e_hak:0}:s,s.pc*(o.pc||1),a);if(s.sp.rampouch&&o.n>1)C.mraz(e,.35);if(s.krv)krvacej(e,w,s,o.krv||1)}
  else{if(s.sp.lovec)w.lovT=G.t+1.4;if(ko>2&&s.krv)C.zar(1,w)}return kn}
 // krvácení: každý sek přidá jeden stupeň (nejvýš 8), ubývá z něj jako z rány, ne jako z jedu
-function krvacej(e,w,s,n){if(e.dead||e.klam||['lihen','varhanik'].includes(e.k))return;e.krv=min(8,(e.krv||0)+n);e.krvT=C.G.t+(s.krvT||3);e.krvD=max(e.krvT>C.G.t?e.krvD||0:0,s.d*.17*(s.zv||1)*RUKA(C.G.vi));e.krvW=w}
+function krvacej(e,w,s,n){if(e.dead||e.klam||['lihen','varhanik'].includes(e.k))return;e.krv=min(8,(e.krv||0)+n);e.krvT=C.G.t+(s.krvT||3);e.krvD=max(e.krvD||0,s.d*.17*(s.zv||1)*RUKA(C.G.vi));e.krvW=w}
 // rozletí se sek k místu (a): typ rez, letí krátce a projde třemi
 const rez=(w,s,x,z,a,d,o={})=>C.kulka(w,s,x,z,a,{typ:'rez',vx:sin(a)*30,vz:cos(a)*30,d,r:.7,t:.26,m:.26,pr:3,od:0,ret:0,nav:0,bum:0,mrak:0,k:3,...o});
 // zpráva od C.salva: vlastní úder, duch, nebo sek navíc
@@ -124,7 +124,7 @@ const smer=h=>{const m=h.mel;if(!m||m.f=='nap')return null;const T=m.T;return m.
 const kryje=a=>{const h=C.G.h,m=h.mel;return!!m&&h.melK>0&&abs(uh(a-(m.f=='nap'?h.a:m.a)))<1.3};
 function odraz(){const w=C.zb(),h=C.G.h;if(!nabl(w))return;h.melK=0;pridej(4);w.siln=1;w.rn=w.nab=1;if(h.mel)h.mel.T={...h.mel.T,dal:min(h.mel.T.dal,h.mel.t+.06)}}
 // ---------- krvácení ----------
-let kT=0;function krvaceni(dw){const G=C.G;if((kT-=dw)>0)return;kT=.25;for(const e of G.foes){if(!(e.krv>0)||e.dead)continue;if(!(e.krvT>G.t)){e.krv=0;continue}if(e.sn>0||e.nehm>0)continue;const st=C.strz;C.strz={w:e.krvW,du:0};C.zran(e,e.krvD*e.krv*.25,0,0,{tik:1,past:1,mel:1});C.strz=st;if(!C.sim&&!e.dead)C.nabO.krev(e)}}
+let kT=0;function krvaceni(dw){const G=C.G;if((kT-=dw)>0)return;kT=.25;for(const e of G.foes){if(!(e.krv>0)||e.dead)continue;if(!(e.krvT>G.t)){e.krv=e.krvD=0;continue}if(e.sn>0||e.nehm>0)continue;const st=C.strz;C.strz={w:e.krvW,du:0};C.zran(e,e.krvD*e.krv*.25,0,0,{tik:1,past:1,mel:1});C.strz=st;if(!C.sim&&!e.dead)C.nabO.krev(e)}}
 // roztrhne otevřené rány naráz (závěr sekundárního útoku srpů)
 const roztrhni=(e,w,s,q=1)=>{const n=e.krv||0;if(!n)return 0;e.krv=0;C.zran(e,(e.krvD||s.d*.3)*n*3*q,R()*6.28,5,{krit:1,sp:s.sp,mel:1});if(!C.sim)C.nabO.krev(e,8);return n};
 // háčky do C.Q
