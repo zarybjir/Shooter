@@ -187,7 +187,9 @@
 - Nový model světa: řádek v `MIRY_SV` (výška ve hře, `dl` delší strana, `casti` otáčivé části), náhradní tvar v `NAHRADY`. Velikost určuje tabulka, ne soubor, a kolize se počítají jen z ní, jinak by se rozvržení s modelem a bez něj lišilo. Zprůhlednění (`pr` pod 1) je děrování, kreslí ho zvláštní dávka.
 - Vysoká věc z `MIRY_SV` postavená přes `P.st` (domPlan.js `model`) se shora sama zprůhlední, když za ní stojí hrdina nebo nepřítel v boji. Vysoký tvar z planModely.js, který má dělat totéž, zapiš do `modelyMiry.js` jako `kod(výška, půdorys)`. Kamera vidí na sever jen asi 10 jednotek (v souboji s bossem 14), vyšší dominanta bez náklonu (`rx`) vyjede z obrazu.
 - Sarkofág je předmět `sarkofagV` v `S.ob` s obsahem `vn` (`m` mrtvý, `c` mince, `s` srdce, `n` nic), rozbité drží `G.sark` a kreslí `S.rozb`. Kdo vyleze z rozbité věci na souvislém patře, musí dostat `e.zon` a `C.pl.zacniZ(m)`.
-- Světlo rozety na podlaze nesmí mít červenou ani zlatou (barvy útoků) a v souboji samo zeslábne.
+- `C.ms` jsou modely světa, čas snímku je `C.msS`. Zkouška v prohlížeči, která vypne `A.mer`, nepozná chyby kolem měření, aspoň jeden běh proto pusť bez toho (`nastroje/hrac.cjs`).
+- Hrdina měří 2,4 jednotky: anděl je 4,3krát vyšší, obr pětkrát. Vysoké sochy dostávají světlo od paty (`andel` v domPlan.js) a náhradní tvar má pro levné kreslení vlastní hrubší síť.
+- Světlo rozety na podlaze násobí dlažbu (kružba vrhá stín, skla tónují), nesmí mít červenou ani zlatou (barvy útoků) a v souboji samo zeslábne. Postavy v něm přisvětlí `C.dom.posv`.
 - Obloha se kreslí až po zdech a podlaze (`renderOrder` 1.5), jinak by se počítala i pod nimi. Horní patro zdí a strop nevrhají stín.
 - Nepřítel v jámě zůstává v `G.foes` s `e.jam` a zamrzlým `e.sn` > 0, proto ho všechno ostatní přeskočí. Jáma není v `S.ob`, je v `G.jamy`. Po `S.rek` za běhu přiřaď `S.ob=[...S.ob]`, jinak zůstane stará mřížka.
 - Jáma je skutečná díra: podlaha a kresby na zemi se v obrysu `vJame` (jadro.js) nekreslí. Obrys musí sedět s `obrys` v hlina.js.

@@ -67,7 +67,7 @@ export function modelySveta(C,sc,prog){
    const g2=new T.BufferGeometry;for(const k in g.attributes)if(k!='iT')g2.setAttribute(k,g.attributes[k]);g2.setIndex(g.index);g2.boundingBox=g.boundingBox;g2.userData=g.userData;const d2=new Dil(sc,g2,Math.min(m.n,12),{stavba:1,bezStinu:m.bezStinu});d2.m[0].material=zGlb?mat(q.u,1):diryStavby();d2.m[0].name='ms_'+o.jm+'_';d.diry=d2;
    if(U.uLev.value)hrube({traverse:f=>{f(d.m[0]);f(d2.m[0])}},U.uLev.value);o.l.push(d);prog?.(d.m[0])}
   o.st=zGlb?'glb':'nahrada'}
- function postavNahradu(o){const f=NAHRADY[o.jm];if(!f){o.st='nic';return}const l=[];for(const[cast,g]of Object.entries(typeof f=='function'?{telo:f}:f)){if(cast=='piv')continue;const k=new Kus({v:0,hu:lev?.62:.82});g(k);l.push({cast,geom:k.hotovo(),piv:f.piv?.[cast]})}dily(o,l,0)}
+ function postavNahradu(o){const f=NAHRADY[o.jm];if(!f){o.st='nic';return}const l=[];for(const[cast,g]of Object.entries(typeof f=='function'?{telo:f}:f)){if(cast=='piv')continue;const k=new Kus({v:0,hu:lev?.5:.6});g(k);l.push({cast,geom:k.hotovo(),piv:f.piv?.[cast]})}dily(o,l,0)}
  function pol(jm){let o=Z.get(jm);if(!o){o={jm,m:MI(jm),l:[],st:'nova',t:0};Z.set(jm,o)}return o}
  // stáhne soubor nejvýš jednou; slib se splní, až je jasné, čím se bude kreslit
  function priprav(jm){const o=pol(jm);if(o.slib)return o.slib;o.st='ceka';o.t=performance.now();return o.slib=(async()=>{if(!bez&&!o.m.kod){await seznam;try{const l=await cti(JM(jm),o.m.casti,lev?512:1024);if(l?.length){if(o.l.length)zahod(o);dily(o,l,1);return true}}catch(e){console.warn('Model',jm,e.message||e)}}if(o.st=='ceka')postavNahradu(o);o.chybi=1;return false})()}
