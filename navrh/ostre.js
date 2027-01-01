@@ -16,15 +16,15 @@ float hr(float x){return clamp(x/max(fwidth(x),1e-4)+.5,0.,1.);}
 vec3 zar(float t){vec3 o=mix(vec3(.95,.42,.16),c.rgb*.9,.3)*1.1;o=mix(o,vec3(1.,.7,.36)*2.7,smoothstep(.06,.3,t));return mix(o,vec3(1.,.93,.78)*7.,smoothstep(.3,.62,t));}
 void main(){float ty=d.x,p=d.y,s=d.z*37.,k=d.w,x=q.x/max(q.z,1e-4),y=q.y,A=0.;vec3 o=vec3(0.);
  if(ty<.5){// jazyk plamene: u hlavně úzký, špička roztřepená, odzadu se odtrhává
-  float z=n(vec2(x*2.2+s,y*4.-p*5.)),W=(.22+1.9*y*(1.-y)*(1.3-y*.55))*(.62+.76*z);W*=1.-p*.45;W*=smoothstep(1.,.72,y+.22*(z-.5));float D=min(W-abs(x),(y-p*p*.9+.3*(z-.5)*p)*3.);A=hr(D);float t=clamp(D*1.15+.25*(1.-y)-p*.35,0.,1.);o=zar(t);}
+  float z=n(vec2(x*2.2+s,y*4.-p*5.)),W=(.22+1.9*y*(1.-y)*(1.3-y*.55))*(.62+.76*z);W*=1.-p*.45;W*=smoothstep(1.,.72,y+.22*(z-.5));float D=min(W-abs(x),(y-p*p*.9+.3*(z-.5)*p)*3.);A=hr(D)*(1.-smoothstep(.5,1.,p));float t=clamp(D*1.15+.25*(1.-y)-p*.2,0.,1.);o=zar(t);}
  else if(ty<1.5){// vějíř: paprsky nestejné délky z jednoho bodu
-  float u=x*k,i=floor(u+s),f=fract(u+s)-.5,l=mix(h(vec2(i,s)),n(vec2(u*1.7+s,3.)),.5),L=(.42+.62*l)*(1.-.45*x*x)*(1.-.35*p),z=n(vec2(u*2.+s,y*7.-p*6.)),W=.56*(1.-y/L)+.1*(z-.5);float D=min(W-abs(f)*mix(.12,1.,smoothstep(.0,.55,y)),(1.-abs(x))*1.5);D=min(D,(y-p*.75+.25*(z-.5))*2.5);A=hr(D);o=zar(clamp(D*1.6+.34*(1.-y)-p*.4,0.,1.));}
+  float u=x*k,i=floor(u+s),f=fract(u+s)-.5,l=mix(h(vec2(i,s)),n(vec2(u*1.7+s,3.)),.5),L=(.42+.62*l)*(1.-.45*x*x)*(1.-.35*p),z=n(vec2(u*2.+s,y*7.-p*6.)),W=.56*(1.-y/L)+.1*(z-.5);float D=min(W-abs(f)*mix(.12,1.,smoothstep(.0,.55,y)),(1.-abs(x))*1.5);D=min(D,(y-p*.75+.25*(z-.5))*2.5);A=hr(D)*(1.-smoothstep(.55,1.,p));o=zar(clamp(D*1.6+.34*(1.-y)-p*.3,0.,1.));}
  else if(ty<2.5){// stopa střely: ostrá hlava, konec mizí
   float W=mix(.1,1.,y*y)*(1.-smoothstep(1.-.16/max(1.,e.x/e.y*.18),1.,y)),D=W-abs(x);float f=y*y*y*(.75+.5*n(vec2(y*e.x*3.+s,s)));A=hr(D)*clamp(f*1.3,0.,1.);o=mix(c.rgb*1.5,mix(c.rgb,vec3(1.,.97,.9),.86)*5.,smoothstep(.12,.5,D/max(W,.02)*y));}
  else if(ty<3.5){// kouř: tenká zvlněná stuha, osvětlují ji lampy; p krytí u A, k krytí u B
   float z=n(vec2(x*1.4+s,y*2.+s)),a=(1.-x*x);a*=a*(.45+.9*z);A=a*mix(p,k,y)*c.a;o=c.rgb*(li(uAmb)*2.4+li(uKeyC)*.7+sv(vW.xz)*1.3);gl_FragColor=vec4(o*A,A*.999);return;}
  else if(ty<4.5){// duše: dva prameny, které se kroutí a trhají směrem k ocasu
-  float v=sin(y*9.-uCas*16.+s)*.34*(1.-y),z=n(vec2(x*2.4+s,y*5.-uCas*9.)),z2=n(vec2(x*5.-s,y*11.-uCas*14.)),W=mix(.04,.95,pow(y,.9))*(.5+.75*z),D=W-abs(x-v);float r=y*1.6-(1.-z*.6-z2*.5)*.75-p*1.3;A=hr(min(D,r*.7));float j=smoothstep(.3,.9,D/max(W,.05)),f=.25+.75*smoothstep(.35,.7,z2);A*=mix(.38,.9,j*f);o=c.rgb*mix(.16,.75,z2)+mix(c.rgb,vec3(1.),.5)*pow(j*f,2.)*y*1.7;}
+  float v=sin(y*9.-uCas*16.+s)*.34*(1.-y),z=n(vec2(x*2.4+s,y*5.-uCas*9.)),z2=n(vec2(x*5.-s,y*11.-uCas*14.)),W=mix(.04,.95,pow(y,.9))*(.5+.75*z),D=W-abs(x-v);float r=y*1.6-(1.-z*.6-z2*.5)*.75-p*1.3;A=hr(min(D,r*.7));float j=smoothstep(.3,.9,D/max(W,.05)),f=.25+.75*smoothstep(.35,.7,z2);A*=mix(.38,.9,j*f)*(1.-p*p);o=c.rgb*mix(.16,.75,z2)+mix(c.rgb,vec3(1.),.5)*pow(j*f,2.)*y*1.7;}
  else if(ty<5.5){// vzduch: pár tenkých bělavých vláken, mezi nimi nic
   float u=x*2.6+s,f=fract(u)-.5,l=h(vec2(floor(u),s)),a=smoothstep(.16,.03,abs(f+.14*sin(y*7.+l*9.)))*smoothstep(l*.5,l*.5+.25,y)*smoothstep(1.,.75,y+l*.15)*(1.-abs(x));A=a*.55*(1.-p);o=mix(c.rgb,vec3(1.),.75)*1.25;}
  else if(ty<6.5){// řez: srpek se zašpičatělými konci
@@ -44,7 +44,7 @@ void main(){float ty=d.x,p=d.y,s=d.z*37.,k=d.w,x=q.x/max(q.z,1e-4),y=q.y,A=0.;ve
   D=min(D,(r-p*p*.5)*2.);A=hr(D);o=mix(mix(c.rgb,vec3(1.,.85,.6),.35)*2.2,vec3(1.,.97,.9)*6.,smoothstep(.0,.16,D));}
  else if(ty>22.5){// prasknutí výbuchu: krátké nestejné hroty do všech stran a žhavý střed
   float r=length(q.xy),an=atan(x,q.y),D=.34*(1.-p)*(.8+.5*n(vec2(an*2.+s,s)))-r;for(int i=0;i<11;i++){if(float(i)>=k)break;float a0=(float(i)+.7*(h(vec2(float(i),s))-.5))/k*6.2832,l=.34+.64*h(vec2(float(i)+7.,s)),u=abs(mod(an-a0+3.14159,6.2832)-3.14159);D=max(D,(l*pow(max(0.,1.-u/.42),2.4)-r)*.8);}
-  D=min(D,(r-p*p*.62)*2.);A=hr(D);o=mix(mix(c.rgb,vec3(1.,.8,.5),.4)*2.,vec3(1.,.95,.86)*6.,smoothstep(.0,.17,D-p*.06));}
+  D=min(D,(r-p*p*p*.6)*2.);A=hr(D);o=mix(mix(c.rgb,vec3(1.,.8,.5),.4)*2.,vec3(1.,.95,.86)*6.,smoothstep(.0,.17,D-p*.06));}
  else{// roj: shluk drobných těl, každé letí po svém
   float D=-1.;for(int i=0;i<9;i++){float g=h(vec2(float(i),s)),t=uCas*(9.+g*7.)+g*40.;vec2 b=vec2(sin(t),cos(t*1.37+g*6.))*(.2+.65*g);vec2 u=q.xy-b;D=max(D,.085-length(u*vec2(1.5,.85)));}A=hr(D);o=mix(c.rgb*.55,vec3(.02,.018,.012),smoothstep(.0,.022,D));}
  A*=c.a;if(A<.004)discard;gl_FragColor=vec4(min(o,vec3(12.))*A,min(1.,A));}`;
