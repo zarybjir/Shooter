@@ -344,3 +344,29 @@ Smrt: kosa bez ostří a lopata.
 ```text
 Ancient black scythe handle without a blade crossed with a worn gravedigger shovel, tied together with one white thread. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
 ```
+
+## Postavy: postup od ledna 2027
+
+Platí pro každou postavu, která se ve hře hýbe. Věcí a soch se netýká.
+
+1. Obrázek v póze A: ruce šikmo od těla, dlaně k tělu, nohy na šířku ramen, viditelná mezera mezi pažemi a trupem i mezi nohama. Pohled zepředu, celá postava.
+2. Prázdné ruce. Zbraň nebo nástroj je samostatný model.
+3. Hlava z jednoho kusu: buď maska přes celý obličej bez vousů a kůže, nebo obličej bez přilby. Meshy vousy pod přilbou maluje na plech.
+4. Dlouhá sukně a plášť nesmí zakrýt nohy, jinak kostra nesedí.
+5. V Meshy zvolit Rigovat model a umístit značky kloubů. Vyexportovat GLB s kostrou (skin) a klipem Idle, ostatní pohyby dodá hra ze své knihovny.
+6. Do 20 tisíc trojúhelníků, textura 1024, bez nápisů na modelu.
+
+### Kovář znovu (`navrh/modely/dvur_kovar.glb`)
+
+Obrázek (Gemini):
+
+> Full body character reference, front view, strict A-pose, arms straight and angled 45 degrees away from the body, palms facing the body, empty hands with separated fingers, legs shoulder width apart, clear gap between arms and torso and between the legs. A massive medieval village blacksmith. His whole head is covered by a single riveted black iron welding helmet with one narrow horizontal eye slit, completely dark inside, no beard, no visible skin on the face or neck. Thick soot-stained leather apron ending above the knees, rolled-up dark blue linen sleeves, bare muscular forearms with burn scars, leather wrist straps, wool trousers, heavy boots. Gothic horror, realistic worn materials, muted colors, even soft lighting, plain light gray background, no text, no weapon, no tools.
+
+Meshy: Image to 3D, symetrie zapnutá, póza A-pose, 15 000 trojúhelníků, textura 1024. Potom Rigovat model, Humanoid, export GLB.
+
+Sekera kováře (`navrh/modely/dvur_sekera.glb`), samostatně:
+
+> A single heavy blacksmith axe head on a short ash wood handle, hand-forged black iron, hammer marks, bright freshly ground edge, realistic worn materials, centered, isolated on plain light gray background, no text, no hands.
+
+Meshy: Image to 3D, 3 000 trojúhelníků, textura 512, bez kostry.
+
