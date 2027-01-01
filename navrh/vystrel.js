@@ -9,7 +9,7 @@ export function usti(C,id,m,g){
   if(!g.boundingBox)g.computeBoundingBox();
   delky.set(id,Math.min(-.17,g.boundingBox.min.y));
  }
- const p=new T.Vector3(0,delky.get(id),id=='brok'?.03:0).applyMatrix4(m);
+ const p=new T.Vector3(0,delky.get(id),id=='brok'?.03:id=='puska'?.025:0).applyMatrix4(m);
  if(C.fp)p.y-=vyska(p.z);
  else p.y+=vyska(C.G.h.z)-vyska(p.z);
  C.usti={x:p.x,y:p.y,z:p.z,id,fp:C.fp};

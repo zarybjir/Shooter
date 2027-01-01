@@ -19,7 +19,7 @@ export function ruka(g,u,q,d){novySnimek();
  if(!A.length)return null;
  // dlaň se přisune, až se prostřední část dotkne
  let nej=9;for(let y=u.sp&&q<0?-.082:-.078;y<=(u.sp&&q<0?-.036:-.012);y+=.0055)for(let zz=-.045;zz<=(u.sp&&q<0?.045:.02);zz+=.0065)nej=min(nej,paprsek(y,zz,A));if(nej>.2)return null;const dx=max(-.1,min(.06,nej-XD));for(let i=0;i<A.length;i+=3)A[i]-=dx;
- const vz=c=>{let b=9;for(let o=0;o<A.length;o+=9){if(min(abs(A[o]-c[0]),abs(A[o+3]-c[0]),abs(A[o+6]-c[0]))>.25)continue;const v=blizko(c,A,o);if(v<b)b=v}return b},
+ const vz=c=>{let b=9;for(let o=0;o<A.length;o+=9){let skip=false;for(let j=0;j<3;j++){const v=c[j],i=o+j;if(v+b<min(A[i],A[i+3],A[i+6])||v-b>max(A[i],A[i+3],A[i+6])){skip=true;break}}if(skip)continue;const v=blizko(c,A,o);if(v<b)b=v}return b},
   // nejmenší mezera mezi kůží článku j a zbraní
   mez=(J,j,r,od=0)=>{let b=9;const a=J[j],e=J[j+1];for(const t of j==0&&od?[.55,.75,1]:[.25,.5,.75,1])b=min(b,vz([a[0]+(e[0]-a[0])*t,a[1]+(e[1]-a[1])*t,a[2]+(e[2]-a[2])*t])-r*(j==2&&t==1?.6:1));return b};
  const f=[];for(let i=0;i<4;i++){const sp=!!(u.sp&&q<0&&i==0),a=[-8,4,3];// když je natažený prst ve zbrani, nejdřív se odkloní ven
@@ -36,7 +36,7 @@ export function ruka(g,u,q,d){novySnimek();
 const znamka=(t,o)=>abs(t.o[0])*25+o*3+t.f.reduce((s,f,i)=>{const n=f[0]+f[1]+f[2],sp=t.u&&i==0;return s+(f[0]<2&&!sp?.4:0)+(f[0]<-12?.3:0)+(f[0]>70&&f[1]>90?.35:0)+(!sp&&n<70?.25*(1-n/70)+.1:0)},0);
 const spoj=(a,b)=>{const p=[...a.attributes.position.array],q=[...(a.index?a.index.array:Array.from({length:p.length/3},(_,i)=>i))],n=p.length/3;p.push(...b.attributes.position.array);q.push(...(b.index?Array.from(b.index.array):Array.from({length:b.attributes.position.count},(_,i)=>i)).map(i=>i+n));const g=new T.BufferGeometry;g.setAttribute('position',new T.BufferAttribute(new Float32Array(p),3));g.setIndex(q);return g};
 export function spocti(P,jen){const out={};for(const id in UCHY){if(jen&&!jen.includes(id))continue;const{uch,j,gL}=UCHY[id],uP=UCHY[id].uP0??UCHY[id].uP??0,uL=UCHY[id].uL0??UCHY[id].uL??0,d=P.hrob[id];if(!d||!uch||gL)continue;const g=d.m[0].geometry,r={P:null,L:null},ruk=uch.sp&&id!='revo';
-  const hledej=(q,d0,L)=>{let b=9,v=null;for(const o of L){const dd=d0+o;let G=g;if(ruk&&q<0){const k=new Kus({hu:1});rukojet(k,{uch,uP:dd});G=spoj(g,k.hotovo())}const t=ruka(G,uch,q,dd);if(!t)continue;const s=znamka(t,abs(o));if(s<b-1e-6){b=s;v={...t,d:+dd.toFixed(3)}}}if(v)v.z=+b.toFixed(2);return v};
+  const hledej=(q,d0,L)=>{let b=9,v=null;for(const o of L){const dd=d0+o;let G=g;if(ruk&&q<0&&!['brok','puska','lebk'].includes(id)){const k=new Kus({hu:1});rukojet(k,{uch,uP:dd});G=spoj(g,k.hotovo())}const t=ruka(G,uch,q,dd);if(!t)continue;const s=znamka(t,abs(o));if(s<b-1e-6){b=s;v={...t,d:+dd.toFixed(3)}}}if(v)v.z=+b.toFixed(2);return v};
   r.P=hledej(-1,uP,id=='lopata'||uch.oba||uch.pev?[0]:ruk?[0,-.02,-.04,-.055]:[0,.015,-.015,.03,-.03,.045,-.045]);
   if(!j)r.L=hledej(1,uL,id=='lopata'||uch.oba||uch.typ?[0]:[0,.02,-.02,.04,-.04,.06,-.06,.08,.11,.14]);out[id]=r}
  return'// vytváří nastroje/uchopy.js (d = místo podél zbraně, z = známka, menší je lepší)\nexport const UCHOPY={\n'+Object.entries(out).map(([k,v])=>` ${k}:${JSON.stringify(v).replace(/"/g,'')}`).join(',\n')+'};\n'}

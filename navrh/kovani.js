@@ -1,7 +1,9 @@
 import * as T from './lib/three.module.min.js';
 import * as brok from './brokData.js';
 import * as svice from './sviceData.js';
-const data={brok,svice},tex={};
+import * as puska from './puskaData.js';
+import * as hromn from './hromnData.js';
+const data={brok,svice,puska,hromn},tex={};
 const pole=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0)).buffer;
 export function kovani(id){
  const {vrcholy,indexy}=data[id],a=new Float32Array(pole(vrcholy)),n=a.length/8,g=new T.BufferGeometry();
