@@ -41,9 +41,9 @@ okraj(n,k,jen){const{S}=this,p=(x,y)=>x>=0&&y>=0&&x<MW&&y<MH&&S.t[y*MW+x]>0;for(
 // cesta: přebarví pruh šířky 2r (tem null = jen ho nechá volný), po stranách položí obrubník a lampy
 cesta(b,r,tem,o={}){const{S}=this;if(tem!=null)for(const[x,z,k,d]of this.pruh(b,r+1))if(S.t[k]&&d<r+.6*sin(x*.9)*cos(z*.7)&&(o.jen==null||S.tem[k]==o.jen))S.tem[k]=tem;this.volno(b,o.volno??r+.4)}
 lemy(b,r,n,l=2.4,krom=()=>false){for(const s of[-1,1])for(const[x,z,a]of kroky(b.map((p,i)=>{const q=b[min(b.length-1,i+1)],w=b[max(0,i-1)],c=atan2(q[0]-w[0],q[1]-w[1]);return[p[0]+cos(c)*r*s,p[1]-sin(c)*r*s]}),l))if(this.tile(x,z)==1&&!krom(x,z)&&/* kde na cestu navazuje jiná, obrubník není */this.S.tem[this.i(x+cos(a)*1.5*s,z-sin(a)*1.5*s)]!=0)this.stav.push({n,x,z,a:a-PI/2,s:1,sy:1})}
-// hráz podle čáry: n model (délka l podél osy X), t druh dlaždice, sir polovina šířky, kde se nepustí; otv = [[x,z,poloměr]] průchody
-hraz(b,{n,l=2.4,t=6,sir=1.3,otv=[],s=1,sy=1,zn=0,kon=null,c}){const{S}=this;this.cary.push({b,otv,t});let x0=1e9,z0=1e9,x1=0,z1=0;for(const[x,z]of b){x0=min(x0,x);x1=max(x1,x);z0=min(z0,z);z1=max(z1,z)}const o=(x,z,r=0)=>otv.some(q=>hypot(q[0]-x,q[1]-z)<q[2]+r);
- for(const[x,z,k,d]of this.pruh(b,sir+2.2)){if(d<sir&&!o(x,z)&&(S.t[k]==1||S.t[k]==9||S.t[k]==3)){S.t[k]=t;if(t==6)S.pilire.add(k);this.bezZdi.add(k)}else if(d<sir+2.2&&!S.t[k])this.bezZdi.add(k)}
+// hráz podle čáry: n model (délka l podél osy X), t druh dlaždice, sir polovina šířky, kde se nepustí; otv = [[x,z,poloměr]] průchody, zdi = nábytek uprostřed místa, zeď za ním zůstane
+hraz(b,{n,l=2.4,t=6,sir=1.3,otv=[],s=1,sy=1,zn=0,kon=null,c,zdi=0}){const{S}=this;this.cary.push({b,otv,t});let x0=1e9,z0=1e9,x1=0,z1=0;for(const[x,z]of b){x0=min(x0,x);x1=max(x1,x);z0=min(z0,z);z1=max(z1,z)}const o=(x,z,r=0)=>otv.some(q=>hypot(q[0]-x,q[1]-z)<q[2]+r);
+ for(const[x,z,k,d]of this.pruh(b,sir+2.2)){if(d<sir&&!o(x,z)&&(S.t[k]==1||S.t[k]==9||S.t[k]==3)){S.t[k]=t;if(t==6)S.pilire.add(k);this.bezZdi.add(k)}else if(!zdi&&d<sir+2.2&&!S.t[k])this.bezZdi.add(k)}
  if(n)for(const[x,z,a]of kroky(b,l))if(!o(x,z,-.2))this.stav.push({hraz:1,n,x,z,a:a-PI/2+(zn?PI:0),s,sy,c});
  if(kon)for(const[x,z,r]of otv){const[,a]=odCary(x,z,b);for(const q of[-1,1])this.st(kon,x+sin(a)*r*q,z+cos(a)*r*q,{a:a-PI/2,r:.7})}}
 // velký model; r = poloměr překážky, rr = [[dx,dz,r]] více překážek v natočení modelu
