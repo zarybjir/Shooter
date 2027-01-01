@@ -30,7 +30,20 @@ const PF='float m=1.-2.*min(abs(vP.x),abs(vP.Q));m*=m;gl_FragColor=vec4(mix(vT.r
 const TE=C.telo=new Telo(sc,hrub),velci=C.velci=obriTela(TE),ef=vytvorEf(C,sc,r,hrub);C.ruk=rukopis(C);X.usk={usek:(ax,ay,az,bx,by,bz,r,c,a)=>ef.st.usek(ax,ay,az,bx,by,bz,r*1.15,c,a),konec(){}};post.chv=ef.ch;
 // živý plamen: stejné volání pro svíčky, ohně i duše
 let kdt=.016,cen0=0;S.plam=(spr,x,y,z,v,f,c='#ff8a2a')=>{const u=v*(.94+.12*sin(U.uCas.value*9+f*3));X.plamen.dej(x,y+v*.5,z,v*1.25,u*2,1,C.fp||uvod?0:-.62,C.fp||uvod?C.yaw:0,0,c,1);if(v>.3)ef.ohynek(x,y,z,v,kdt,c);if(v>.42&&cen0++%2==0)ef.ch.dej(0,x,y+v*1.3,z,v*1.1,.7,f,1.5)};C.ohen=(x,y,z,v,uh,f,c,a=1)=>{X.plamen.dej(x,y+v*.35,z,v*1.3,v*2,1,C.fp?0:-.62,C.fp?C.yaw:0,uh,c,a);ef.ohynek(x,y,z,v,kdt,c)};
-X.papr=new Plocha(sc,new T.PlaneGeometry(1,1).translate(0,.5,0),14,{svit:1,ro:7.5,f:'float u=abs(vU.x-.5)*2.;float a=smoothstep(1.,.25,u)*smoothstep(1.,.35,vU.y)*smoothstep(0.,.08,vU.y)*(.7+.3*sin(vU.x*17.+uCas*.3)*sin(vU.x*41.-uCas*.2));gl_FragColor=vec4(vT.rgb,vT.a*a*.7);'});
+X.papr=new Plocha(sc,new T.PlaneGeometry(1,1).translate(0,.5,0),14,{svit:1,ro:7.5,f:`float x=vU.x,y=vU.y;
+ // Silné paprsky u interaktivních předmětů ponechat čitelné.
+ float a;
+ if(vT.a>.25){
+  a=(1.-smoothstep(.25,1.,abs(x-.5)*2.))*(1.-smoothstep(.35,1.,y))*(.7+.3*sin(x*17.+uCas*.3)*sin(x*41.-uCas*.2));
+ }else{
+  // Rozbíhavý svazek pod oknem. Poloha určuje fázi prachu ve světle.
+  float r=(x-.5)/(1.-.36*y);
+  float kraj=1.-smoothstep(.13,.5,abs(r));
+  float pruh=sin(r*31.+vS_+uCas*.18);
+  float prach=sin(r*67.-uCas*.32+vS_*.7+y*2.);
+  a=kraj*(1.-smoothstep(.56,1.,y))*(.72+.21*pruh+.105*prach);
+ }
+ gl_FragColor=vec4(vT.rgb,vT.a*a*.7*smoothstep(0.,.08,y));`});
 X.sip=new Plocha(sc,(()=>{const s=new T.Shape;[[0,-1],[.85,.55],[0,.15],[-.85,.55]].forEach((p,i)=>s[i?'lineTo':'moveTo'](...p));s.closePath();return new T.ShapeGeometry(s).rotateX(-PI/2)})(),60,{ro:9,vzdy:1});
 F.stuha=new Dil(sc,g1(k=>k.mat('latka').b('#6a1019',0,[.5,.56,.5],0,0,0,3)),14);{const q=new T.Quaternion,v=new T.Vector3,m=new T.Matrix4,e=new T.Vector3,b=new T.Vector3(0,1,0);F.stuha.usek=function(ax,ay,az,bx,by,bz,w){v.set(bx-ax,by-ay,bz-az);const l=v.length()||.01;q.setFromUnitVectors(b,v.divideScalar(l));m.compose(v.set((ax+bx)/2,(ay+by)/2,(az+bz)/2),q,e.set(w*1.7,l*1.15,w*.45));this.m4(m)}}
 // cenovky nad předměty
@@ -122,7 +135,15 @@ const VZD=Array.from({length:22},()=>[R(),R(),R(),R()]);
 function vzduch(t){const W=po.hw*2+8,H=po.hh*2+12,k=S.T.cast;for(let i=0;i<VZD.length;i++){const[a,b,c,d]=VZD[i],sn=k=='snih',li=(k=='list'||k=='stranky')&&i%3||sn,ka=k=='kapky',x=cx-W/2+(((a*W+t*(li?1.1:ka?0:.35)*(d+.4)-cx)%W)+W)%W,z=cz-H/2+(((b*H+t*(li?.5:ka?0:.2)*(c-.2)-cz)%H)+H)%H,y=k=='zhav'||k=='bubl'?.2+((c*5+t*(.5+d))%5):ka?6-((c*6+t*(5+d*3))%7):li?.1+(((c*5-t*(.5+d*.4))%5)+5)%5:.6+c*2.6+sin(t*1.3+i)*.4;
   if(li)sn?zare.dej(x,y*1.4,z,.07+d*.07,0,14,'#ffffff',.9,1):spr.dej(x,y,z,k=='stranky'?.2:.13+d*.07,t*(1+d*2)+i,10,k=='stranky'?['#e8dcc0','#c9b890'][i&1]:['#6a4a2a','#5a3a20','#7a5a30'][i%3],.85,.15,.8);
   else if(ka){if(z<48)continue;if(y>0){if(!C.fp||hypot(x-C.G.h.x,z-C.G.h.z)>3)X.jisk.dej(x,y,z,.012,.24,.012,0,0,0,'#a8c0c8',.35)}else zemE.dej(x,.03,z,.35*(1+y)+.12,0,6,'#7fb8e8',.5*(1+y),.6)}
-  else{const bl=.35+.65*max(0,sin(t*(1+d*2)+i*2)),pr=k=='prach';zare.dej(x,y,z,k=='zhav'?.1+d*.08:k=='bubl'?.06+d*.09:k=='sul'?.05+d*.05:pr?.09+d*.05:.16,0,14,pr?S.T.pap:S.T.rim,bl*(pr?.5:.45),1);if(!pr&&i%4==0)sv.dej(x,z,1.6,S.T.svit,bl*.25)}}
+  else if(k=='zhav'){
+   // Uhlíky se při vzestupu stáčejí ve větru a vyhasnou před návratem k zemi.
+   const u=(y-.2)/5,ob=min(1,u*7,(1-u)*4),f=t*(.72+d*.54)+i*2;
+   const xx=x+sin(f)*(.16+.27*u),zz=z+.21*cos(f*.73+i);
+   const jas=ob*(.57+.43*max(0,sin(f*2.7)))*(C.klidE?.72:1);
+   zare.dej(xx,y,zz,(.1+d*.08)*(1-.36*u),0,14,S.T.rim,jas*.45,1);
+   if(i%4==0)sv.dej(xx,zz,1.6,S.T.svit,jas*.25)
+  }
+  else{const bl=.35+.65*max(0,sin(t*(1+d*2)+i*2)),pr=k=='prach';zare.dej(x,y,z,k=='bubl'?.06+d*.09:k=='sul'?.05+d*.05:pr?.09+d*.05:.16,0,14,pr?S.T.pap:S.T.rim,bl*(pr?.5:.45),1);if(!pr&&i%4==0)sv.dej(x,z,1.6,S.T.svit,bl*.25)}}
  for(const q of S.papr)if(C.na(q.x,q.z,5)&&(!S.plan||S.vis[S.i(q.x/2|0,q.z/2|0)]>.9)){const m=.8+.2*sin(t*.5+q.f);C.fp?X.papr.dej(q.x,0,q.z,q.w,12,1,0,C.yaw+PI,.25,q.c,.055*m):X.papr.dej(q.x,0,q.z,q.w,12,1,-.42,0,.32,q.c,.15*m);sv.dej(q.x,q.z,q.w*1.15,q.c,.21*m,3.8)}
  ef.mlha(kdt,cx,cz,W,H,S.T.mlha||'#8c98a8',C.G.mn.mlha?2.2:1)}
 // uzavře všechny dávky snímku; hrdinu shora efekty nezakrývají

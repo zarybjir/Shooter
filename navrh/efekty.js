@@ -112,7 +112,9 @@ function hrom(x,z,c){if(C.sim)return;p(D.zar,x,.5,z,0,0,0,.16,1.1,1.7,c,.9);kres
 function vypar(x,z,r,dt,y=.2){if(C.sim||R()>dt*(3+r*5)*kv)return;const a=R()*6.283,l=Math.sqrt(R())*r*.85;p(D.kour,x+sin(a)*l,y,z+cos(a)*l,(R()-.5)*.5,.5+R()*.5,(R()-.5)*.5,1+R()*.8,.35+r*.12,.8+r*.3,R()<.5?'#5a9a50':'#84b048',.2,0,.4,.3,0,0,(R()-.5));if(R()<.6)p(D.uhlik,x+sin(a)*l,y+.1,z+cos(a)*l,0,.8+R()*.9,0,.8+R()*.6,.05,.02,'#c8ff6a',.8,0,.3,.4)}
 function jinovatka(x,y,z,s,dt){if(C.sim||R()>dt*7*kv)return;const a=R()*6.283;p(D.uhlik,x+sin(a)*.5*s,y+R()*.7*s,z+cos(a)*.5*s,0,-.5,0,.7+R()*.5,.05,.02,'#cff0ff',.9,0,.4,.3);if(R()<.4)p(D.kour,x+sin(a)*.3,y*.4,z+cos(a)*.3,sin(a)*.4,-.1,cos(a)*.4,1,.3,.8,'#cfe4f0',.2,0,1,.1)}
 // líná mlha u země, osvětlují ji lampy
-let mt=0;function mlha(dt,cx,cz,w,h,c,sila=1){if(C.sim||(mt-=dt)>0)return;mt=(hrub?.5:.26)/sila;const x=cx+(R()-.5)*w,z=cz+(R()-.5)*h;if(C.S.pev(x,z))return;const v=(R()-.5)*.5;p(D.kour,x,.5+R()*.3,z,.25+v,.03,v,7+R()*4,1.5+R(),3+R()*1.4,c,.1+R()*.06,0,0,.5,0,0,(R()-.5)*.12)}
+let mt=0;function mlha(dt,cx,cz,w,h,c,sila=1){if(C.sim||(mt-=dt)>0)return;mt=(hrub?.5:.26)/sila;const x=cx+(R()-.5)*w,z=cz+(R()-.5)*h;if(C.S.pev(x,z))return;// Nízké cáry postupují společně, vyšší vrstva je řidší a pomalejší.
+ const v=(R()-.5)*.28,horni=R()<.28,proud=.19+.09*sin(U.uCas.value*.21+z*.13);
+ p(D.kour,x,horni?.49:.23,z,proud*(horni?.6:1)+v,.012,v*.65,7+R()*4,1.5+R(),3+R()*1.4,c,(horni?.065:.093)+R()*.045,0,0,.5,0,0,(R()-.5)*.085)}
 let horko=[];
 function kresli(dt){for(const k of horko){k.t+=dt;if(k.t>=0&&k.t<k.m){const u=k.t/k.m;k.ty?ch.dej(1,k.x,k.y,k.z,k.r*(1-(1-u)**2.4)*1.35+.2,k.s*(1-u)):ch.dej(0,k.x,k.y+u*.9,k.z,k.r*(.7+u*.6),k.s*(1-u),k.x)}}horko=horko.filter(k=>k.t<k.m);for(const k of na)k.t+=dt;na=na.filter(k=>k.t<k.m);for(const k of na)if(k.t>=0&&(!C.na||C.na(k.x,k.z,k.r)))zem.dej(k.ty,k.x,k.z,k.r,k.t/k.m,k.c,k.a,k.f,k.ro)}
 // klidné efekty (výchozí): vlastní kruhy, runy, blesky a kouř jsou slabší, předzvěsti nepřátel (červená a zlatá) zůstávají v plné síle
