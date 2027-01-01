@@ -550,6 +550,11 @@ I would like to hear it stop. I have never heard anything of mine stop.`,{v:50,a
 r('k_marg',x=>x.pohK('marg'),`
 I heard the great one crack. From here.
 Do not apologise. She was out of tune from the first day, and nobody would tell her.`,{v:30}),
+r('k_zvonik',x=>x.pohK('zvoboss'),`
+You met the man on the rope.
+- He had the bell in him.
+I told them that it was hung too low. I told them in writing.
+He used to ring it with three knocks first, so that nobody would be frightened. I always thought that was decent of him.`,{v:30}),
 r('k_evo',x=>x.evo>0,`
 Somebody has been at this one. It went into the ground as one thing and it came out as another.
 I did not teach you that. Who taught you that?

@@ -18,7 +18,7 @@ const PREK=[[-7.2,-4.8,.8],[-7.2,-3.55,.55],[-6.2,-4.6,.38],[STUD[0],STUD[1],1.1
 const HRAN=[[-13.4,-5.6,-9.6,-9.3],[6.5,10.8,-8.4,-5.7],[-7.7,-6.7,-2.4,-.6],[5.1,10.2,4.95,7.6]];
 const TERC=[[12.5,-2.4],[12.9,-.1],[12.4,2.2]],RAN=[6.2,-2.6,14,3.6];
 const LAMPY=[[3.2,1.9,.3],[-3.6,4.6,-2.6],[-4.9,-9,2.4]];
-const POR=['brez','bvdo','kat','potap','novo','mernik','loutk','marg','sbor','opat','prvni'];
+const POR=['brez','bvdo','kat','potap','novo','mernik','loutk','marg','sbor','zvoboss','opat','prvni'];
 export const kameny=()=>POR.map((k,i)=>({k,x:(i<6?-.7+i*1.22:-.1+(i-6)*1.22),z:i<6?-10.3:-8.7,ma:!!ul.vid.n[k=='novo'?'zenich':k]}));
 export function dvur(o){const{C,sc,cam,post,sv,X,F,ef,zare,r,stn,hrub,oc,klid}=o;let q=null,zap=0,sn_=-1,den=0,t=0,kx=0,kz=0,zab=null,zabT=0,cuk=5,cukT=9,vel=0,uhel=0,blik=0;const hl_=v=>v;
 const oko=new T.Vector3,cil=new T.Vector3,A1=new T.Vector3,A2=new T.Vector3,M=new T.Vector3(),uK=new T.Vector3,V=new T.Vector3,put0=(D0)=>(d,m)=>D0[d]&&D0[d].m4(m,0,0,0,0,0);

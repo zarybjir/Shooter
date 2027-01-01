@@ -9,8 +9,8 @@ export const KUSY=[
 export const ZVONI=[['The bell is ringing','Follow the string.'],['The bell is louder','Something below knows you are coming.'],['The bell has stopped','It can hear you now.'],['The grave of Death','They are still guarding it.']];
 export const kusy=n=>[n%3,n%3+3];
 export const PATRA=KUSY.map(k=>k[0]);
-// bossové podle kusu farnosti; dvojice novo sdílí hloubku 0, loutk hloubku 1, sbor hloubku 2
-export const BOSSI=[['brez','novo'],['bvdo','loutk'],['kat','sbor'],['potap','novo'],['mernik','loutk'],['marg','sbor'],['opat','prvni']];
+// bossové podle kusu farnosti; dvojice novo sdílí hloubku 0, loutk hloubku 1, sbor a Zvoník hloubku 2
+export const BOSSI=[['brez','novo'],['bvdo','loutk'],['kat','sbor','zvoboss'],['potap','novo'],['mernik','loutk'],['marg','sbor','zvoboss'],['opat','prvni']];
 // boss: [jméno, jedna věta]
 export const OSOBY={
 brez:['The Butcher','He rose hungry.'],
@@ -21,6 +21,7 @@ novo:['The Newlyweds','Till death do us part. It never came.'],
 mernik:['The Surveyor','He is measuring a grave for the living.'],
 loutk:['The Puppeteer','She pulls, and the dead dance.'],
 marg:['The Great Bell','It wakes whoever hears it.'],
+zvoboss:['The Toller','He never let go of the rope.'],
 sbor:['The Congregation','They prayed for eternal life. This is how they got it.'],
 provaz:['The Ropemaker','The other end was always his.'],
 hrobar:['The Undertaker','He measured you on the way in.'],

@@ -3,7 +3,7 @@
 import{STR}from'./strelbaData.js';import{ZB}from'./zbrane.js';
 const{min,max,sqrt,hypot,sin,cos,random:R,floor}=Math,db=v=>10**(v/20);
 // z čeho je nepřítel: podle toho zní zásah, ostatní jsou maso
-const KOST='strel kostra lebka duch jezdec prvni'.split(' '),KOV='zvonik odlitek marg potap'.split(' '),DREVO='mimik loutk loutl rakvar varhanik'.split(' '),KAMEN=['solna'],VODA='plavec nafouk'.split(' ');
+const KOST='strel kostra lebka duch jezdec prvni'.split(' '),KOV='zvonik odlitek marg potap zvoboss'.split(' '),DREVO='mimik loutk loutl rakvar varhanik'.split(' '),KAMEN=['solna'],VODA='plavec nafouk'.split(' ');
 const LATKA={};for(const[l,n]of[[KOST,'kost'],[VODA,'voda'],[KAMEN,'kamen'],[DREVO,'drevo'],[KOV,'kov']])for(const k of l)LATKA[k]='d_'+n;
 export const latka=e=>LATKA[e?.k]||'d_maso';
 // čím se zbraň přebíjí

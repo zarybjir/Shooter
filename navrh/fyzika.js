@@ -4,7 +4,7 @@ import{Kus,Dil,U}from'./jadro.js';import{D as C_}from'./castice.js';import{ruch}
 const G0=22;
 let sem=7;const R=()=>(sem=(sem*16807+11)%2147483647)/2147483647;
 // kdo se neodhazuje: pevně stojící a obři. Kdo váží víc, letí kratší kus.
-const STOJI=new Set(['lihen','plivac','varhanik','loutk','loutl','sbor','odlitek','solna','brez','bvdo','kat','prvni']),TEZKY=new Set(['reznik','rakvar','zvonik','mimik','bezhl','jezdec']),VZDUCH=new Set(['lebka','duch','vdova','netopyr']);
+const STOJI=new Set(['lihen','plivac','varhanik','loutk','loutl','sbor','odlitek','solna','brez','bvdo','kat','zvoboss','prvni']),TEZKY=new Set(['reznik','rakvar','zvonik','mimik','bezhl','jezdec']),VZDUCH=new Set(['lebka','duch','vdova','netopyr']);
 // ---------- modely kusů ----------
 export function modelyFyziky(sc,d){const m=(n,f,p,o)=>{const k=new Kus({v:0,hu:.7});f(k);d[n]=new Dil(sc,k.hotovo(),p,o)};
  m('kuKamen',k=>{k.mat('kamen');k.r('#b0a899',[0,0,0],[1,.72,.84],[.3,.5,.1],0,0,0,.4)},120);
@@ -12,10 +12,13 @@ export function modelyFyziky(sc,d){const m=(n,f,p,o)=>{const k=new Kus({v:0,hu:.
  m('kuPrkno',k=>{k.mat('drevo');k.q('#93673f',[0,0,0],[.5,.16,2.5],[0,.05,0],0,0,.96);k.q('#b08a5c',[.08,.02,1.28],[.2,.1,.36],[.1,.3,0],0,0,.5)},90);
  m('kuStrep',k=>{k.mat('kamen');k.o('#cbb391',[[.72,-.5],[.95,-.1],[.9,.3],[.6,.62]],[-.6,0,0],0,1,0,0,7,-.55,.62)},80);
  m('kuList',k=>{k.mat('latka');k.l(['#7a5228','#63401f'],2,()=>[0,0,0,1],1)},60,{bezStinu:1});
+ // střep zvonu, který Zvoník rozlomí zevnitř, a žok vlny, za kterým není slyšet zvon
+ m('kuZvon',k=>{k.mat('kov');k.o('#8a6838',[[.31,-.05],[.33,-.3],[.38,-.56],[.47,-.76],[.6,-.9],[.67,-.96],[.62,-.99],[.52,-.9],[.42,-.72],[.33,-.5],[.28,-.28],[.26,-.05]],[-.42,.5,0],0,1,.92,0,9,.85,2.25);for(const y of[-.18,-.66])k.o('#b08a4c',[[.335-.12*y,y+.02],[.35-.13*y,y],[.335-.12*y,y-.02]],[-.42,.5,0],0,1,.95,0,9,.85,2.25)},12);
+ m('zok',k=>{k.mat('latka');const c='#b9a883';k.pl(c,(u,v)=>{const a=v*6.2832,y=u,b=.86+.1*sin(y*PI)-.07*abs(sin(y*PI*3)),w=1+.035*sin(a*7+y*9)+.03*sin(a*3-y*5);return[sin(a)*b*w,y*1.55,cos(a)*b*w*.92]},14,26,0);k.b('#c6b692',[0,1.5,0],[.84,.2,.78],0,0,0,9);for(let i=0;i<9;i++){const a=i*.7+.3*sin(i*5);k.b('#e2d8c0',[sin(a)*(.25+.5*(i%3)/2),1.62+.05*(i%2),cos(a)*(.25+.45*(i%3)/2)],[.2,.13,.18],[0,a,0],0,0,5)}k.mat('kuze');for(const y of[.36,.8,1.22])k.t('#7a6238',.95,.035,[0,y,0],[PI/2,0,0],6.283,0,0,24);for(const s of[-1,1])k.h('#7a6238',[[s*.3,.0,.84],[s*.32,.8,.93],[s*.3,1.5,.78],[s*.2,1.68,0]],.03,.03,0,0,9,5)},10);
  m('kuPapir',k=>{k.mat('latka');k.q('#d9cba6',[0,0,0],[1.3,.03,1.7],[0,0,.12])},60,{bezStinu:1})}
 // z čeho je předmět: druh kusu, počet, velikost
 const Z_=(t,n,r)=>({t,n,r}),DREVO=Z_('kuPrkno',8,.25),HLINA=Z_('kuStrep',9,.26);
-const LATKA={urna:HLINA,sud:DREVO,bedna:DREVO,lavice:Z_('kuPrkno',10,.28),stolek:DREVO,plotek:DREVO,knihy:Z_('kuPapir',12,.2),klec:DREVO,clun:DREVO,lahve:Z_('kuStrep',8,.16),sarkofag:Z_('kuCihla',12,.21),nahrob:Z_('kuCihla',9,.19),krizek:Z_('kuCihla',7,.17),socha:Z_('kuKamen',11,.26)};
+const LATKA={urna:HLINA,sud:DREVO,bedna:DREVO,lavice:Z_('kuPrkno',10,.28),stolek:DREVO,plotek:DREVO,knihy:Z_('kuPapir',12,.2),klec:DREVO,clun:DREVO,lahve:Z_('kuStrep',8,.16),sarkofag:Z_('kuCihla',12,.21),nahrob:Z_('kuCihla',9,.19),krizek:Z_('kuCihla',7,.17),socha:Z_('kuKamen',11,.26),zok:Z_('kuPapir',16,.24)};
 export function fyzika(C){
 let kusy=[],vlny=[];const q0=()=>U.uLev.value>.5,strop=()=>C.hrub?60:q0()?70:150,cas=()=>U.uCas.value;
 // ---------- pravidla: odhození ----------
@@ -74,4 +77,4 @@ function jas(x,z){let o=1;for(const v of vlny){const d=hypot(v.x-x,v.z-z);if(v.s
 let krk=0;
 function kresli(dt,na){const S=C.S,G=C.G,h=G.h;if(C.sim)return;dt=min(.05,dt);if(vlny.length&&cas()-vlny[0].t>2.4)vlny.shift();if(G.stav!='mezi')krokKusu(dt*(G.zl>0?.35:1));const v=hypot(h.vx||0,h.vz||0);if(v>1.5&&(krk-=dt*v)<0){krk=1.5;if(mokro(h.x,h.z))caka(h.x,h.z,.55)}
  for(const k of kusy)if(na(k.x,k.z,1)){const r=k.r*min(1,k.m*1.4);S.d[k.t]?.dej(k.x,k.y,k.z,r,k.u,k.ry,lehky(k.t)?k.u*.5:k.u*.35)}}
-return C.fy={odhod,let_,rozpad,zrit,prach,vlna,caka,mokro,uskok,kyv,jas,kresli,smaz(){kusy=[];vlny=[];praB=praT=0},get kusu(){return kusy.length}}}
+return C.fy={odhod,let_,kus,rozpad,zrit,prach,vlna,caka,mokro,uskok,kyv,jas,kresli,smaz(){kusy=[];vlny=[];praB=praT=0},get kusu(){return kusy.length}}}

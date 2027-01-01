@@ -2,7 +2,7 @@
 // Na jednu návštěvu řekne každý nejvýš jeden nový rozhovor (příběhové navíc), pak skládanou reakci na běh a potom už jen krátkou větu. Díky tomu texty vydrží přes sto běhů.
 import{ul,uloz}from'./ulozeni.js';import{HLASY,SKLADANE,KLID,SESTUP,LISTEK}from'./hlasy.js';import*as B from'./hlasyBeh.js';import{popis}from'./dvurNastenka.js';import{KUSY,OSOBY}from'./farnost.js';import{E}from'./nepratele.js';import{ZB,EVO,SP,spoje}from'./zbrane.js';import{REM}from'./posily.js';import{poleOtevreno}from'./skutky.js';
 export const pam=()=>{const d=ul.dv||(ul.dv={});for(const[k,v]of[['r',{}],['vz',{}],['zabK',{}],['skl',{}],['ses',{}],['rad',{}],['byl',{}],['ted',{}]])d[k]??=v;d.nav??=0;d.prohry??=0;return d};
-const BOS=['brez','bvdo','kat','potap','novo','mernik','loutk','marg','sbor','opat','prvni'],poh=k=>!!ul.vid.n[k=='novo'?'zenich':k];
+const BOS=['brez','bvdo','kat','potap','novo','mernik','loutk','marg','sbor','zvoboss','opat','prvni'],poh=k=>!!ul.vid.n[k=='novo'?'zenich':k];
 const cl=n=>/^[aeiou]/i.test(n)?'an ':'a ',velke=s=>s[0].toUpperCase()+s.slice(1),RAD=['','first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth'];
 // jméno toho, kdo zabil, do věty
 export const jmZab=k=>OSOBY[k]?OSOBY[k][0].replace(/^The /,'the '):k=='zenich'||k=='nevesta'?'one of the newlyweds':k=='predek'?'your old self':E[k]?cl(E[k].n)+E[k].n.toLowerCase():null;

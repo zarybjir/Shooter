@@ -1,7 +1,7 @@
 // Kamenná pečeť v severní lodi. Červená a zlatá jsou vyhrazené útokům.
 const {hypot,cos,sin,PI}=Math;
 const X=93,Z=31,R=14;
-const miry={brez:[5.25,2.44],bvdo:[4.85,1.91],kat:[5.65,2.17]};
+const miry={zvoboss:[4.7,2.1],brez:[5.25,2.44],bvdo:[4.85,1.91],kat:[5.65,2.17]};
 export function povys(e,m){
  const q=miry[e.k];if(!q)return e;
  e.obr=true;e.lod=!m;e.s=q[0]*(m?.8:1);e.r=q[1]*(m?.84:1);
@@ -24,6 +24,7 @@ export function nastup(C,k,kraj){
 }
 // Rozestupy ponechají mezi zásahy průchody i bez úskoku.
 export function soud(C,e,pruh,lah){
+ if(e.k=='zvoboss')return;// začíná klepáním, ne soudem
  const X=e.soudX,Z=e.soudZ,h=C.G.h,druhy=e.f2?1:0;
  if(e.k=='brez'){
   for(let i=-2;i<=2;i++){

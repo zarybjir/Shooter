@@ -70,7 +70,7 @@ class Stroj{constructor(A){this.A=A;const g=(v,kam)=>{const n=A.createGain();n.g
   while(this.fronta.length&&this.fronta[0].T<t+.16){const e=this.fronta.shift();if(e.T>t-.12)this.ton(e,max(t+.004,e.T),e.sp)}
   if(this.hlasy.length>90)this.hlasy=this.hlasy.filter(h=>!h.x&&h.ko>t);
   // jas hudby roste se silou, v nabídce a pauze se ztlumí
-  const f=st.ztlum?620:st.klid||st.misto=='dvur'||st.misto=='uvod'?9000:6500+zvuk.int*9000,h=st.ztlum?.55:1;if(this.lpF!=f){this.lpF=f;this.lp.frequency.setTargetAtTime(f,t,.25)}if(this.hTl!=h){this.hTl=h;this.hHlas.gain.setTargetAtTime(h*zvuk.hudba,t,.25)}
+  const f=st.ztlum?st.ztlum>1?300:620:st.klid||st.misto=='dvur'||st.misto=='uvod'?9000:6500+zvuk.int*9000,h=st.ztlum?st.ztlum>1?.1:.55:1;if(this.lpF!=f){this.lpF=f;this.lp.frequency.setTargetAtTime(f,t,.25)}if(this.hTl!=h){this.hTl=h;this.hHlas.gain.setTargetAtTime(h*zvuk.hudba,t,st.ztlum>1?.07:.25)}
   STR.krok(this,this.pr);
   // občasné zvuky místa
   if(!st.ztlum&&M)for(const n of this.naT)if(t>n.t){n.t=t+n.d*(.5+R());this.obcas(n)}
@@ -120,7 +120,7 @@ export const zvuk={nove:false,int:0,hraje:false,klid:false,tempo:1,hudba:1,ruchy
  // skladba, která zazní jednou: vyhra, prohra, konec0, konec1, konec2; null ji ukončí
  zahraj(k){jed=k},
  // každý snímek: kde hráč stojí a co se děje
- stav(G,C,pz){if(G!=G_){G_=G;behC_++}if(!S||!G?.h)return;const P=S.posl;P.x=G.h.x;P.z=G.h.z;P.a=C.yaw||0;P.fp=!!C.fp;if(!pz&&!G.mz)STR.zbrane(A,G,S);ztlum=!!(pz||G.mz);const s=G.stav;if(misto_=='uvod'&&s!='uvod')misto_=null;if(s!=this.st_){if(s=='smrt')jed='prohra';else if(s=='vitez')jed=G.konecP?'konec'+(G.konecV||0):'vyhra';else if(jed)jed=null;this.st_=s}},
+ stav(G,C,pz){if(G!=G_){G_=G;behC_++}if(!S||!G?.h)return;const P=S.posl;P.x=G.h.x;P.z=G.h.z;P.a=C.yaw||0;P.fp=!!C.fp;if(!pz&&!G.mz)STR.zbrane(A,G,S);ztlum=pz||G.mz?1:/* ticho před úderem při proměně bosse */G.prom&&G.prom.pr&&G.prom.pr.t<G.prom.pr.uder+.1?2:0;const s=G.stav;if(misto_=='uvod'&&s!='uvod')misto_=null;if(s!=this.st_){if(s=='smrt')jed='prohra';else if(s=='vitez')jed=G.konecP?'konec'+(G.konecV||0):'vyhra';else if(jed)jed=null;this.st_=s}},
  // pro měření
  get stroj(){return S},get hotovo(){return!!hotovo}};
 export function ruch(k,misto){if(!A||A.state!='running'||ticho||zvuk.ruchy<=0)return;const n=A.currentTime;if(n-(po[k]??-9)<.028)return;po[k]=n;S.hraj(k,misto)}
