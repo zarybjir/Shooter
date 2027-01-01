@@ -195,3 +195,5 @@
 - `k.o` (rotační tvar) piš odspodu nahoru, obráceně míří ven špatná strana a díl zčerná.
 - Oddělení postav od podlahy pro jedno místo je `post` v mista.js (výchozí 1).
 - Mapa nekreslí zem, jen zdi se šrafou, vodu a jámy náznakem a značky v jednotných medailonech. Obrys si bere z viděných dlaždic (`hrany` v mapa.js) a z čar hrází (`P.cary`), nehybná část je v mezipaměti podle otisku viděného. Novou věc přidej přes `zn(ikona,x,z,velikost,barva)`, medailony se samy rozestoupí. Tajemství na mapu nepatří.
+- `tlama.js` a `tlamaData.js` (2,7 MB, nečíst) jsou zbraň Ossuary Maw (`lebk`) s vlastní texturou: `skus` pohyb čelisti, `kuze` shader, `w.hlt` počet zabití do silné salvy (3 = nasycená, čelist svítí). Textura se načítá před titulem (`tlamaHotova`), ikona bere barvy vrcholů z ní. Levá ruka je zadaná ručně (`rucne:1` v uchopy_data.js), spocti() ji nesmí přepsat.
+- Zbraň s vlastním modelem místo dílů musí mít rukojeť (`rukojet`), úchop obou rukou zkontrolovaný z první osoby a barevnou ikonu.

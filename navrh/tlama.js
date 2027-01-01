@@ -34,7 +34,8 @@ export function skus(w,t,klid){
  const dech=Math.sin(t*2.35),hlad=(w.hlt||0)/3;
  stav.value.set((klid?.32:1)*(.024*dech-.157*cvak+.18*Math.sin(Math.PI*p)),hlad,cvak)
 }
-export function kuze(m){
+// zar: síla záře nasycené čelisti, z první osoby slabá
+export function kuze(m,zar=1){
  if(!tex){tex=new T.TextureLoader().load(mapa);tex.flipY=false}
  const vs=m.vertexShader.replace('vec4(position,1.)','vec4(bod,1.)').replace('normal.xyz','smer').replace('vL=normal.xyz;vP=position;','vL=smer;vP=bod;').replace('void main(){vec4 w=',`void main(){
  vTlama=uv;
@@ -52,5 +53,5 @@ export function kuze(m){
  const end=fs.lastIndexOf('}');
  return new T.ShaderMaterial({side:m.side,uniforms:{...m.uniforms,uKost:{value:tex},uHlt:stav},
  vertexShader:'attribute float vaha;varying vec2 vTlama;uniform vec3 uHlt;'+vs,
- fragmentShader:'varying vec2 vTlama;uniform sampler2D uKost;uniform vec3 uHlt;'+fs.slice(0,end)+'gl_FragColor.rgb+=oko*vec3(.02,1.,.51)*(.5+2.*uHlt.y+uHlt.z);/* nasycená čelist svítí celá, aby to šlo poznat i shora */gl_FragColor.rgb+=step(.99,uHlt.y)*vec3(.03,.62,.3)*(.3+.7*smoothstep(.1,.5,max(pigment.r,pigment.g)))*(.8+7.*uHlt.x);'+fs.slice(end)})
+ fragmentShader:'varying vec2 vTlama;uniform sampler2D uKost;uniform vec3 uHlt;'+fs.slice(0,end)+'gl_FragColor.rgb+=oko*vec3(.02,1.,.51)*(.5+2.*uHlt.y+uHlt.z);/* nasycená čelist svítí celá, aby to šlo poznat i shora */gl_FragColor.rgb+=step(.99,uHlt.y)*vec3(.03,.62,.3)*'+zar.toFixed(2)+'*(.3+.7*smoothstep(.1,.5,max(pigment.r,pigment.g)))*(.8+7.*uHlt.x);'+fs.slice(end)})
 }
