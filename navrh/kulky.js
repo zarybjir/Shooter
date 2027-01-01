@@ -44,7 +44,7 @@ function kresli(sv,spr,na){const G=C.G,t=C.cas0,F=C.F,S=C.S;for(const k of G.kul
   else if(k.typ=='mince')M.mince.dej(k.x,1.1,k.z,1.05*ma,0,t*14+k.f,0);
   else if(k.typ=='plamen')C.ohen(k.x,.9,k.z,k.r*1.8,sin(t*20+k.f)*.3,t*14+k.f|0,'#ff6a1a',min(1,k.t*3));
   else if(k.typ=='lebka'){C.P.lebka.telo.dej(k.x,1.2,k.z,1.1,t*15,a,0);C.sv.dej(k.x,k.z,2.2,'#ffb222',.9)}
-  else if(k.typ=='sekac')F.sekac.dej(k.x,1.1,k.z,1.4,0,t*24,0);else if(k.typ=='sekera')F.sekera.dej(k.x,1.3,k.z,1.3,0,t*20,0);else if(k.typ=='sip')F.sip.dej(k.x,1.2,k.z,1.3,0,a,0);
+  else if(k.typ=='sekac')F.sekac.dej(k.x,1.1,k.z,1.4,0,t*24,0);else if(k.typ=='sekera')F.sekera.dej(k.x,1.3,k.z,1.3,0,t*20,0);else if(k.typ=='sip'){F.mujsip.dej(k.x,1.2,k.z,2,0,a,t*9,2,1.35);zt(F.mujsip)}
   if(k.typ=='ptak'){const y=1.35+.12*sin(t*9+k.f),u=sin(t*34+k.f)*.8;M.ptak.dej(k.x,y,k.z,1.3*ma,0,a,0);M.ptakK.dej(k.x,y+.05,k.z,1.3*ma,0,a,u);M.ptakK.dej(k.x,y+.05,k.z,1.3*ma,0,a+PI,u)}else if(k.typ=='srdce')M.srdce.dej(k.x,.9,k.z,1.25*ma,0,a+t*7,0);
-  if(zl&&k.typ!='mince'){const q=k.r*(k.typ=='sekac'||k.typ=='sekera'?1.9:2.1)+sin(t*18)*.04;C.sv.dej(k.x,k.z,q*2.6,'#ffb222',1)}}for(const k in M)M[k]?.konec()}
+  if(zl&&k.typ!='mince'){const q=k.r*(k.typ=='sekac'||k.typ=='sekera'?1.9:2.1)+sin(t*18)*.04;C.sv.dej(k.x,k.z,q*2.2,'#ffb222',.55)}}for(const k in M)M[k]?.konec()}
 return{nova,rozpad,krok,kresli,DR,M}}

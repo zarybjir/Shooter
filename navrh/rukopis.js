@@ -114,12 +114,12 @@ function dopad(w,x,y,z,a,kr){if(C.sim||C.ef.cs.t-tD<.012&&C.ef.cs.t>=tD)return;t
 // led: krátké ostré úlomky po směru rány, dopadnou o kousek dál a roztají na zemi
 function trist(x,y,z,a,n,sir=.9,v=8){if(C.sim)return;const k=F1()?.6:1;for(let i=N(n);i--;){const b=a+(R()-.5)*sir,q=v*(.4+R()*.8);p(D.led,x,y,z,sin(b)*q,1+R()*2.6,cos(b)*q,1.1+R()*.9,(.07+R()*.09)*k,.05*k,'#cfeefb',.95,20,1.4,0,0,0,(R()-.5)*14)}}
 // ---------- náraz do zdi nebo předmětu: odštěpek, jiskry zpátky, prach a díra, která zůstane ----------
-let diry=[],zab=[];const ZABOD={kuse:['mujsip',1.5],luk:['mujsip',1.6],hreb:['hrebik',1.2]};
+let diry=[],zab=[];const ZABOD={kuse:['mujsip',2.1,.42],luk:['mujsip',1.6,.8],hreb:['hrebik',1.5,1]};
 function naraz(b,x,z,zd,o){if(C.sim)return;const t=C.ef.cs.t,id=b.w?.id,a=atan2(b.vx,b.vz),ty=b.typ;if(ty=='plamen'||ty=='moucha')return;
  const S=C.S,y=b.y+(F1()?0:.25),f=F1()?.55:1,tez=id=='puska'||id=='harp'?2:id=='revo'||id=='kuse'||id=='luk'||ty=='pila'||ty=='sekr'?1.35:id=='brok'||id=='samo'||id=='flin'?.75:1;
  let nx=-sin(a),nz=-cos(a),px=x,pz=z;if(zd){const sx=Math.sign(b.vx),sz=Math.sign(b.vz),zx=S.pev(x+sx*.45,z),zz=S.pev(x,z+sz*.45);if(zx&&(!zz||abs(b.vx)>abs(b.vz))){nx=-sx;nz=0;px=sx>0?floor((x+.45)/2)*2:floor((x-.45)/2)*2+2}else{nx=0;nz=-sz;pz=sz>0?floor((z+.45)/2)*2:floor((z-.45)/2)*2+2}}
  const nA=atan2(nx,nz),led=ty=='led',drevo=o&&/bed|sud|lav|stol|plot|kn|klec|clun/.test(o.typ||'');
- if(zd&&ZABOD[id])zabodni(ZABOD[id][0],px-sin(a)*.35,b.y,pz-cos(a)*.35,a,ZABOD[id][1]*f);
+ if(zd&&ZABOD[id])zabodni(ZABOD[id][0],px-sin(a)*.5,b.y,pz-cos(a)*.5,a,ZABOD[id][1]*f,null,0,ZABOD[id][2]);
  if(abs(t-zasT)<.008)return;zasT=t;
  if(ty=='vlna'){puf({x,y:.6,z},nA,6,6,.7,'#a59b8a',1,.36,2,0);return}
  hvezda({x:px,y,z:pz},nA,.42*tez,6,led?'#d8f2ff':TEP,.05,f,O.zasah,0);
@@ -128,9 +128,10 @@ function naraz(b,x,z,zd,o){if(C.sim)return;const t=C.ef.cs.t,id=b.w?.id,a=atan2(
  puf({x:px,y,z:pz},nA,2*tez,4,.45*f,drevo?'#8f7a60':'#aaa093',1,.36,1.4,0);
  if(zd&&!led&&ty!='kosa'&&ty!='list'){if(diry.length>50)diry.shift();diry.push({x:px+nx*.05,y:b.y,z:pz+nz*.05,a:nA,r:(.17+.05*R())*tez,t:9,f:R()*9})}}
 // šíp nebo hřeb, který zůstal trčet ve zdi nebo v těle (e)
-function zabodni(d,x,y,z,a,s,e,rx=0){if(C.sim)return;if(zab.length>26)zab.shift();zab.push({d,x:e?(x-e.x)*.5:x,y,z:e?(z-e.z)*.5:z,a,s,e,rx,t:e?2.6:5,k:1})}
+// dl = podíl délky proti tloušťce
+function zabodni(d,x,y,z,a,s,e,rx=0,dl=1){if(C.sim)return;if(zab.length>26)zab.shift();zab.push({d,x:e?(x-e.x)*.5:x,y,z:e?(z-e.z)*.5:z,a,s,e,rx,dl,t:e?2.6:5,k:1})}
 function kresliStopy(dt,na){const X=C.X;for(const q of diry){q.t-=dt;if(na(q.x,q.z,1))X.dira.dej(q.x,q.y,q.z,q.r,q.r,1,0,q.a,q.f,'#15110e',min(.95,q.t*.5))}if(diry.length&&diry[0].t<=0)diry=diry.filter(q=>q.t>0);
- for(const q of zab){q.t-=dt;q.k*=exp(-9*dt);if(q.e&&(q.e.dead||q.e.jam)){q.t=0;continue}const x=q.e?q.e.x+q.x:q.x,z=q.e?q.e.z+q.z:q.z;if(na(x,z,1))C.F[q.d].dej(x,q.y+(q.e?.y||0),z,q.s*max(0,min(1,q.t*3)),q.rx+sin(C.cas0*70)*.12*q.k,q.a+sin(C.cas0*83)*.1*q.k,0)}if(zab.some(q=>q.t<=0))zab=zab.filter(q=>q.t>0)}
+ for(const q of zab){q.t-=dt;q.k*=exp(-9*dt);if(q.e&&(q.e.dead||q.e.jam)){q.t=0;continue}const x=q.e?q.e.x+q.x:q.x,z=q.e?q.e.z+q.z:q.z;if(na(x,z,1))C.F[q.d].dej(x,q.y+(q.e?.y||0),z,q.s*max(0,min(1,q.t*3)),q.rx+sin(C.cas0*70)*.12*q.k,q.a+sin(C.cas0*83)*.1*q.k,0,q.s,q.s*q.dl*max(0,min(1,q.t*3)))}if(zab.some(q=>q.t<=0))zab=zab.filter(q=>q.t>0)}
 // ---------- nástup sekundárního útoku: nádech dovnitř, krátký bílý záblesk, prach od nohou ----------
 function nastup(w,x,z){if(C.sim)return;const c=w.s.bar,f=F1(),k=f?.35:1,a=C.G.h.a;hvezda({x,y:1.5,z},a,.95,9,c,.06,k,O.zasah,0);for(let i=0;i<7;i++){const b=i*.9+R()*.5,l=(1.9+R()*.7)*(f?.7:1);os(O.jiskra,x+sin(b)*l,.5+R()*1.6,z+cos(b)*l,.012,x+sin(b)*l*.45,1.3,z+cos(b)*l*.45,.035*(f?.5:1),c,.11,{v:1.1})}
  ohyb(x,1.1,z,2.2*k,1.3,.2);prachP(x,z,a,6.3,12,6)}

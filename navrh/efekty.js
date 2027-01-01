@@ -70,14 +70,14 @@ const F1=()=>C.fp;
 // c = barva žáru
 function vybuchD(x,z,q,c,f){const sl=f?.7:1,g=q*sl;
  for(let i=0;i<15;i++){const a=i*2.4+R(),b=a+(R()-.5)*1.3,r=g*(.12+.45*R()),l=g*(.4+R()*.55),e=.35+R()*1.3,x0=x+sin(a)*r,z0=z+cos(a)*r;os.pust(O.duse,x0+sin(b)*l,e+.35*R(),z0+cos(b)*l,.02,x0,e,z0,g*(.08+.1*R()),c,.14+R()*.2,{v:-1.6,zp:.02+R()*.07,x:1})}
- for(let i=N(8+q*3);i--;){const a=R()*6.283,v=1+R()*3.5;p(D.kour,x+sin(a)*q*.25,.6+R()*.6,z+cos(a)*q*.25,sin(a)*v,1+R()*1.6,cos(a)*v,.7+R()*.6,q*.3,q*(.6+R()*.4),i%3?'#8d836f':'#3e393b',f?.28:.5,-.2,2.2,.25,R()*.05,0,(R()-.5)*2)}
+ for(let i=N(8+q*3);i--;){const a=R()*6.283,v=1+R()*3.5;p(D.kour,x+sin(a)*q*.25,.6+R()*.6,z+cos(a)*q*.25,sin(a)*v,1+R()*1.6,cos(a)*v,.7+R()*.6,q*.3,q*(.6+R()*.4),i%3?'#8d836f':'#3e393b',(f?.28:.5)/max(1,q*.55),-.2,2.2,.25,R()*.05,0,(R()-.5)*2)}
  for(let i=N(9+q*2);i--;){const a=R()*6.283,v=q*(2.6+R()*2);p(D.kour,x+sin(a)*q*.3,.18,z+cos(a)*q*.3,sin(a)*v,.25,cos(a)*v,.4+R()*.4,q*.1,q*.34,'#9a8d7c',.34,0,3.2,.1,0,0,(R()-.5)*2)}
  for(let i=N(9+q*5);i--;){const a=R()*6.283,v=5+R()*8;p(D.ulomek,x,y_,z,sin(a)*v,3+R()*6,cos(a)*v,.8+R()*.7,.06+R()*.06,.05,i%3?'#e6dac0':'#6a6058',1,24,.9,0,0,0,(R()-.5)*22)}
  for(let i=N(8+q*5);i--;){const a=R()*6.283,v=5+R()*9;p(D.jiskra,x,y_,z,sin(a)*v,2+R()*7,cos(a)*v,.3+R()*.4,.035,.01,c,1,18,1.2,0,0,.036)}
  kresba(Z.spalenina,x,z,q*.8,4,'#2a2624',.9);horko.push({ty:1,x,y:.75,z,r:q*1.1,t:0,m:.2,s:.45})}
 const y_=.8;function vybuch(x,z,r0,c='#ff8a2a',o={}){if(C.sim)return;const q=min(r0,5),led=o.led,y=.75,f=F1(),sl=f?.7:1;
  // barevný výbuch (duše, jed, jiskry kadidla) nemá ohnivou kouli té barvy: bílý záblesk, tmavý kouř a cáry duše letící od středu
- K.set(o.c||'#ff8a2a');const studena=!o.ohen&&!led&&!(K.r>.9&&K.g>.3&&K.g<.85&&K.b<.62),bi=led?'#d8f2ff':'#fff0dc';if(!studena&&!led&&!o.zly)c='#ffd8ae';
+ K.set(o.c||'#ff8a2a');const studena=(o.duse||o.tlama)&&!led,ac=o.ac||o.c&&!o.zly&&!(K.r>.9&&K.g>.3&&K.g<.85&&K.b<.62)&&o.c,bi=led?'#d8f2ff':'#fff0dc';if(o.duse&&!o.c)o.c='#bfe0c8';if(!studena&&!led&&!o.zly)c='#ffd8ae';
  os.pust(O.puk,x,y+.45,z,q*.74*sl,x+1,y+.45,z,1,studena?o.c:bi,.085,{k:11});
  if(led){kresba(Z.mraz,x,z,q*1.35,3.4,'#8fd8ff',.95);
   for(let i=N(16+q*8);i--;){const a=R()*6.283,v=4+R()*9;p(D.led,x,y,z,sin(a)*v,3+R()*8,cos(a)*v,.6+R()*.6,.1+R()*.2,.08,'#bfe8ff',.95,24,1.2,0,0,0,(R()-.5)*16)}
@@ -85,7 +85,7 @@ const y_=.8;function vybuch(x,z,r0,c='#ff8a2a',o={}){if(C.sim)return;const q=min
   for(let i=N(10+q*4);i--;){const a=R()*6.283,l=R()*q;p(D.uhlik,x+sin(a)*l,.3+R(),z+cos(a)*l,0,.6+R()*1.4,0,.8+R()*.9,.05,.03,'#cff2ff',1,0,.5,.4)}return}
  if(studena){vybuchD(x,z,q,o.c,f);return}
  // jiskry v barvě zbraně, která vybuchla
- if(o.ac)for(let i=N(6+q*4);i--;){const a=R()*6.283,v=6+R()*9;p(D.jiskra,x,y,z,sin(a)*v,2+R()*8,cos(a)*v,.35+R()*.4,.04,.012,o.ac,1,20,1,0,0,.04)}
+ if(ac)for(let i=N(6+q*4);i--;){const a=R()*6.283,v=6+R()*9;p(D.jiskra,x,y,z,sin(a)*v,2+R()*8,cos(a)*v,.35+R()*.4,.04,.012,ac,1,20,1,0,0,.04)}
  // ohnivé koule: jedna velká a několik menších kolem, každá se rozhoří o chvíli později
  p(D.ohen,x,y+q*.12,z,0,1.6,0,.34+q*.03,q*.5,q*1.1,c,1,0,2,0,0,0,(R()-.5)*1.5);
  for(let i=N(3+q*1.6);i--;){const a=R()*6.283,l=q*(.25+R()*.4);p(D.ohen,x+sin(a)*l,.35+R()*q*.4,z+cos(a)*l,sin(a)*2.4,1+R()*2,cos(a)*2.4,.24+R()*.2,q*.2,q*(.42+R()*.3),c,.95,0,2.4,0,.02+R()*.12,0,(R()-.5)*3)}

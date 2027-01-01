@@ -14,13 +14,13 @@ function posun(dt){dt=min(.05,dt);for(let i=0;i<2;i++){const d=dt/2;P.vx+=(-300*
 // výstřel: kop proti směru a vibrace podle zbraně. sil 1 = běžná rána, víc = poslední nebo nabitá
 function vystrel(w,a,sil=1){const k=KOP[w.id];if(!k)return;kopni(a+Math.PI,k[0]*(.7+.3*sil));if(C.G.t-uT>.03||sil>1){uT=C.G.t;C.chvej?.(min(1,k[1]*sil),min(1,k[2]*sil),Math.round(k[3]*(sil>1?1.4:1)))}}
 // zásah, který nepřítel přežil. q podíl zdraví, kr kritický. Brzda: trefený na chvíli zpomalí, těžkého a bosse jen málo nebo vůbec.
-function zasah(e,q,a,kr,o){const G=C.G;if(o.tik)return;if(!e.boss&&!(e.brN>G.t)){e.brz=G.t+min(.26,.07+q*.5);e.brS=e.elit?.75:.42}
+function zasah(e,q,a,kr,o){const G=C.G;if(o.tik)return;if(!e.boss&&!(e.brN>G.t)){e.ranT=G.t+min(.26,.07+q*.5);e.ranS=e.elit?.75:.42}
  if(G.t-zT<.05)return;zT=G.t;if(q>.1||kr)C.chvej?.(min(.8,.2+q*1.4),kr?.9:.4,kr?90:45)}
 // smrt: krátké zastavení a kopnutí po směru rány, víc mrtvých naráz ho prodlouží
 let smT=-9,smN=0;
 function smrt(e,a,o){const G=C.G;if(o?.tik||e.klam)return;const q=e.rD||.3;if(G.t-smT<.09)smN++;else smN=1;smT=G.t;const t=e.mala?.018:e.elit?.085:.034+min(.03,q*.03);C.stopni(min(.1,t*(1+.35*min(4,smN-1))));kopni(a,e.mala?.05:e.elit?.3:.13);C.chvej?.(e.mala?.25:e.elit?1:.6,e.mala?.3:.6,e.mala?35:e.elit?180:80)}
 // násobek rychlosti nepřítele po ráně
-const brzda=e=>e.brz>C.G.t?e.brS:1;
+const brzda=e=>e.ranT>C.G.t?e.ranS:1;
 // dokonalé přebití: stisk střelby v okně. Jeden pokus na přebití, minutí nic nestojí, jen se čeká dál.
 function prebiti(w,I){const G=C.G,nov=I.str&&!strP;strP=I.str?1:0;if(!(w.pre>0)){w.pkT=0;return false}if(!nov||w.pkT||w.s.pre<.3)return false;const p=1-w.pre/w.s.pre;if(p<.12)return false;w.pkT=1;const[a,b]=okno(w);if(p<a||p>b){w.pkZ=G.t;ruch('prazdno');C.chvej?.(0,.25,30);return false}
  w.pre=0;w.nab=w.s.nab;w.dok=1;w.pkO=G.t;h_();return true}
