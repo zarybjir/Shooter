@@ -95,7 +95,7 @@ export function kresliMapu(A,cv,velka){const G=A.G,S=A.S,kob=G.rez=='kobka';if(!
   else A.zv.mapa(x,X,Y,s,(_,k,a,b,v,c)=>Z.dej(k,a,b,min(1.15,v/s/4),c),velka);
   for(const o of S.ob)if(o.typ=='hrob'&&!o.prazdny&&vid(o.x,o.z)){if(o.vlastni)zn('ukol_hrob',o.x,o.z,1,'#ffffff');else krizek(x,zx(o.x),zy(o.z),s*(velka?.42:.55),o.ukol?'#cfe6ff':'#d9c9a2')}
   Z.kresli();Z.l.push({X:zx(h.x),Y:zy(h.z),r:s*1.6});
-  if(velka)for(const m of G.mist)if(m.vid&&m.n&&P)Z.jmeno(m.n,zx(m.x),zy(m.z)+(m.typ=='boss'?s*3.6:0),m==G.m?'#fff3d4':'#d3c19a',m==G.m?1:.72);
+  if(velka)for(const m of G.mist)if(m.vid&&m.n&&P)Z.jmeno(m.n,zx(m.x),zy(m.z)+(m.typ=='boss'?s*3.6:0),m==G.m?'#fff3d4':'#e2d2ab',m==G.m?1:.9);
   if(G.boj)for(const e of G.foes)if(!(e.sn>0)&&!e.klam&&!e.dead)tecka(x,zx(e.x),zy(e.z),s*(e.boss||e.elit||e.cil?.62:.34),e.boss||e.elit||e.cil?'#ff9a4a':'#ff6a58')
  }else{
   if(A.fp){const a=A.yaw,q=velka?s*7:s*11;x.fillStyle='#e2d6bd33';x.beginPath();x.moveTo(zx(h.x),zy(h.z));x.lineTo(zx(h.x)+sin(a-.6)*q,zy(h.z)+cos(a-.6)*q);x.lineTo(zx(h.x)+sin(a+.6)*q,zy(h.z)+cos(a+.6)*q);x.fill()}
