@@ -55,8 +55,9 @@ sekr(b,t,q,a,c){const r=min(2.4,1.75*b.r/.42),u=t*24*(b.zp?-1:1);P.hrob.sekr.dej
 ton(b,t,q,a,c,pr){const r=.45+pr*.5;E().ch.dej(1,q.x,q.y,q.z,r*1.5,.6,0,.9);for(const o of[0,.42])X.oblouk.dej(q.x-sin(a)*(r+o),q.y,q.z-cos(a)*(r+o),r*(1-o*.5)*1.1,1,r*(1-o*.5)*1.1,0,a-PI/2,0,o?c:'#eafaf6',(.55-o*.7)*hus)},
 odr(b,t,q,a){ocas(q,a,2.2,C.fp?.035:.075,'#ffd78a')}};
 function strela(b,t){const a=atan2(b.vx,b.vz),s=b.s,ty=b.typ,pr=1-b.t/(b.m||1),q=misto(b,t,ty=='mina'?1.3*(1-pr)+4*b.lh*pr*(1-pr):ty=='cibule'&&b.leti>0?1.3*b.leti/.3+sin((1-b.leti/.3)*PI)*.9:undefined);q.v=hypot(b.vx,b.vz);const c=b.duch&&b.duch!==1?b.duch:b.hori?'#ff9a4a':s?(b.w?.id=='dvoj'&&b.odpal===false?s.bar2:s.bar):'#ffd8a8';if(b.hori&&R()<.4)C.kour(q.x,q.y,q.z,1,.2,'#ff8a1a',1);
+ /* poslední rána a dokonale přebitý zásobník: žhavější střela s jiskrami */if(b.jas){const o=b.jas>1?1:.6;pada(70*o,()=>p(D.jiskra,q.x-sin(a)*R()*.8,q.y,q.z-cos(a)*R()*.8,b.vx*.25+(R()-.5)*5,1+R()*2,b.vz*.25+(R()-.5)*5,.25,.028*(C.fp?.6:1),.008,BILA,1,10,1,0,0,.032));if(KR[ty])ocas(q,a,2.2+o,(C.fp?.022:.05)*(1+o*.5),BILA,.7*hus)}
  const f=KR[ty];if(f)return f(b,t,q,a,c,pr);
- const k=KULKA[b.w?.id]||[1.5,.05],g=(C.fp?.5:1)*max(1,b.r/.24)**.5;ocas(q,a,k[0],k[1]*g,c,hus<.45?.8:1)}
+ const k=KULKA[b.w?.id]||[1.5,.05],j=b.jas?1+.28*b.jas:1,g=(C.fp?.5:1)*max(1,b.r/.24)**.5*j;ocas(q,a,k[0]*j,k[1]*g,b.jas?BILA:c,hus<.45?.8:1)}
 // ---------- řetěz harpuny se po doletu stáhne zpátky do hlavně ----------
 let har=[],zpet=[];function harpuny(dt){const G=C.G;for(const h of har)if(!G.moje.includes(h.b))zpet.push(h);har=[];for(const h of zpet){h.t-=dt;const u=C.usti?.id=='harp'&&C.usti.fp==C.fp?C.usti:null;if(!u){h.t=0;continue}const k=max(0,h.t/.2),x=u.x+(h.x-u.x)*k,y=u.y+(h.y-u.y)*k,z=u.z+(h.z-u.z)*k;F.harpuna.dej(x,y,z,C.fp?.9:1.35,0,h.a,0);retez(u.x,u.y,u.z,x-sin(h.a)*.7*k,y,z-cos(h.a)*.7*k,.5*k,C.fp?.55:1,.3)}zpet=zpet.filter(h=>h.t>0)}
 // ---------- lano: rozvine se od ruky, špička práskne, pak se pod vlastní vahou stáhne zpátky ----------

@@ -21,7 +21,7 @@ export function usti(C,id,m,g){
 // výstřel: při prvním snímku vypustí plamen a kouř (rukopis.js). Světlo na okolí je malé, teplé a zhasne do tří snímků; co nehoří, nesvítí vůbec.
 const SVIT={brok:1,revo:.75,samo:.45,dvoj:.5,puska:1.2,mozd:.9,kadi:.6};
 export function vyboj(C,f,p,X,zare,sv){
- const u=C.usti?.id===f.id&&C.usti.fp==C.fp?C.usti:f,k=SVIT[f.id];
- if(!f.ef){f.ef=1;C.ruk.usti(f.w,u,f.u)}
+ const u=C.usti?.id===f.id&&C.usti.fp==C.fp?C.usti:f,k=(SVIT[f.id]||0)*(1+.35*(f.sil||0));
+ if(!f.ef){f.ef=1;C.ruk.usti(f.w,u,f.u,f.sil||0)}
  if(k&&p<.6)sv.dej(u.x+Math.sin(f.u)*.8,u.z+Math.cos(f.u)*.8,2+1.5*k,'#ffdcae',k*.5*(1-p/.6));
 }
