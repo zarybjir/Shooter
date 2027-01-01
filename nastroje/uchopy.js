@@ -33,10 +33,10 @@ export function ruka(g,u,q,d){novySnimek();
  for(let n=0;n<3;n++)for(let i=0;i<4;i++){const s=[f[i-1],f[i+1]].filter((v,k)=>v&&!(u.sp&&q<0&&i==1&&k==0));if(u.sp&&q<0&&i==0||!s.length)continue;for(let j=0;j<3;j++){const p=s.reduce((a,b)=>a+b[j],0)/s.length;if(!f[i].dot)f[i][j]=p+4*(i-1.5);else if(f[i][j]>p+20)f[i][j]=p+20}}
  const dotyku=f.filter(a=>a.dot).length;for(let i=0;i<4;i++)f[i]=f[i].map(x=>Math.round(x));
  // palec: z otevřené polohy za zbraní dopředu k jejímu druhému boku
- const bok=u.sp&&q<0,a=bok?[-30,-30]:[118,112],kr=bok?1.5:-1.5,kon=bok?[28,34]:[8,-10],mzP=l0=>{const J=palec(a,q>0,bok);let m=9;for(let l=l0;l<2;l++)m=min(m,mez(J,l+1,l?.0112:.0125));return m};
+ const bok=u.sp&&q<0&&u.palecBok,a=bok?[-30,-30]:[118,112],kr=bok?1.5:-1.5,kon=bok?[28,34]:[8,-10],mzP=l0=>{const J=palec(a,q>0,bok);let m=9;for(let l=l0;l<2;l++)m=min(m,mez(J,l+1,l?.0112:.0125));return m};
  while(!bok&&a[0]>40&&mzP(0)<.0004){a[0]-=1.5;a[1]=min(a[1],a[0])}// začátek nesmí být ve zbrani
  for(let j=0;j<2;j++)while(kr>0?a[j]<kon[j]:a[j]>kon[j]){a[j]+=kr;if(!j)a[1]=bok?max(a[1],a[0]):min(a[1],a[0]);if(mzP(j)<.0004){a[j]-=kr;break}}
- return{o:[+dx.toFixed(4),0],f,dotyku,p:a.map(x=>Math.round(x)),...(u.sp&&q<0?{u:1}:{})}}
+ return{o:[+dx.toFixed(4),0],f,dotyku,p:a.map(x=>Math.round(x)),...(u.sp&&q<0?{u:1,...(u.palecBok?{}:{t:1})}:{})}}
 // čím menší, tím lépe zbraň v ruce sedí: dlaň blízko, prsty zavřené kolem, žádný odkloněný ven nebo zavřený naprázdno
 export const znamka=(t,o)=>abs(t.o[0])*20+o*5+(4-t.dotyku)*.3+t.f.reduce((s,f,i)=>{const n=f[0]+f[1]+f[2],sp=t.u&&i==0,d=t.f[i+1];return s+(f[0]<-10&&!sp?.3:0)+(!sp&&n<80?.9*(1-n/80):0)+(d&&!(t.u&&i==0)?(abs(f[0]-d[0])+abs(f[1]-d[1]))/110:0)},0);
 const spoj=(a,b)=>{const p=[...a.attributes.position.array],q=[...(a.index?a.index.array:Array.from({length:p.length/3},(_,i)=>i))],n=p.length/3;p.push(...b.attributes.position.array);q.push(...(b.index?Array.from(b.index.array):Array.from({length:b.attributes.position.count},(_,i)=>i)).map(i=>i+n));const g=new T.BufferGeometry;g.setAttribute('position',new T.BufferAttribute(new Float32Array(p),3));g.setIndex(q);return g};

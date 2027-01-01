@@ -194,15 +194,16 @@ const DLO=drz(-.125,.425,.3,-.62),DRZ={brok:drz(-.121,.443,.285,-.56,{uP:-.035,u
 const KLID_UHEL=.76,RUCE_VYCH={lokP:1.1,lokPy:-1,lokPz:-.5,lokL:.5,lokLz:-.25},RUCE_BOJ={lokP:1,lokPy:-.5,lokPz:-.3,lokL:.5,lokLz:-.3},RUCE_KLID={lokP:1.96,lokPy:-.64,lokPz:.73,lokL:.66,lokLz:-1.19};
 // dno = spodek zbraně v místě rukojeti (osa Z zbraně), střed dlaně je tak hluboko pod ním, aby ukazovák prošel lučíkem
 const DNO={brok:-0.028,samo:-0.03,kuse:-0.03,puska:-0.028,kadi:-0.03,lebk:-0.036,harp:-0.032,pila:-0.05,hreb:-0.03,mozd:-0.034,flin:-0.028};for(const id in DNO)DRZ[id].uch={...DRZ[id].uch,g:[[0,DNO[id]-.052],DRZ[id].uch.g[1]]};
-const sevreni={sk:.32,bo:2.96,palec:.5,dlan:.07},noveUchopy={
-brok:{uP:-.005,uL:.285,uch:{sp:1,...sevreni,g:[[0,-.018],[0,-.002]]}},
-puska:{uP:-.01,uL:.28,uch:{sp:1,...sevreni,g:[[0,-.02],[0,-.005]]}},
+// puška s rovnou pažbou: pravá dlaň zprava, tři prsty zespodu kolem krku, palec přes něj, ukazovák na spoušti
+const sevreni={sk:1.25,bo:.6,palec:.5,dlan:.07},noveUchopy={
+brok:{uP:-.06,uL:.285,uch:{sp:1,...sevreni,g:[[-.02,-.05],[0,-.002]]}},
+puska:{uP:-.06,uL:.28,uch:{sp:1,...sevreni,g:[[-.02,-.05],[0,-.005]]}},
 hromn:{uP:.02,uL:.17,uch:{sk:.08,bo:2.98,pest:1,g:[[0,0],[0,0]]}},
 svice:{j:1,uP:.02,uch:{sk:.08,bo:2.98,pest:1,g:[[0,0]]}}};
 for(const [id,n] of Object.entries(noveUchopy)){Object.assign(DRZ[id],n);delete DRZ[id].uf}
 
 // čelist je široká a skousává, obě ruce proto drží krk za ní: pravá vzadu u pažby, levá těsně za obručí
-Object.assign(DRZ.lebk,{uP:-.045,uL:.1,uch:{sp:1,...sevreni,g:[[0,-.018],[0,-.08]]}});
+Object.assign(DRZ.lebk,{uP:-.045,uL:.1,uch:{sp:1,...sevreni,g:[[-.05,-.05],[0,-.08]]}});
 // každá zbraň zná svůj úchop (uchopy_data.js), lopata se drží za násadu
 const LOPATA={typ:1,k:'lopata'};for(const id in DRZ)for(const u of['uch','uf'])if(DRZ[id][u]&&!DRZ[id].gL)DRZ[id][u]={...DRZ[id][u],k:id+(u=='uf'?'F':'')};// kopie: NASA a RUK1 má víc zbraní společných
 for(const id in DRZ){const D=DRZ[id],U=UCHOPY[id];D.uL0=D.uL;D.uP0=D.uP;if(U?.L?.d!=null)D.uL=U.L.d;if(U?.P?.d!=null)D.uP=U.P.d;if(U?.P?.dz)D.uch={...D.uch,g0:D.uch.g,g:[[D.uch.g[0][0],D.uch.g[0][1]+U.P.dz],D.uch.g[1]]}}

@@ -174,7 +174,7 @@ function ruk(k){const v=1.12,P=(x,y,z)=>[x*v,y*v,z*v];
  k.mat('kuze');k.pl(RUK,(u,v)=>{const q=Math.sqrt(max(0,1-hl(.9,1,v)**2)),p=ob(u*2*PI,-.108+.128*v);return P(-.0225+(p[0]+.0225)*q,-.0405+(p[1]+.0405)*(.3+.7*q),p[2])},26,20);
  // tvar podle zbraně: Telo a Ruce sem dají spočítaný úchop, jinak je ruka volně pokrčená
  const U=k.uch||VOLNA;for(let i=0;i<4;i++){const r=[.0113,.0117,.0113,.0101][i];prst(k,klouby(i,U.f[i],U.u&&k.zrc<0),r,r*.84,i==0?.44:.4)}
- prst(k,palec(U.p,k.zrc>0&&!k.pesQ,U.u&&!(k.zrc>0&&!k.pesQ)),.0145,.0112,.58,1);k.mat('kuze');
+ prst(k,palec(U.p,k.zrc>0&&!k.pesQ,U.u&&!U.t&&!(k.zrc>0&&!k.pesQ)),.0145,.0112,.58,1);k.mat('kuze');
  // řemínek a obvaz přes dlaň
  k.mat('kuze');
  // šikmý obvaz od palce k hraně dlaně, řemínek na zápěstí a holé zápěstí
