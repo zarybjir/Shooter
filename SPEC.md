@@ -183,7 +183,7 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
   - Bossové: každý má vlastní násobek zranění (`BOSS_U`) a upravený život. Důvod: Zvon a Kat zabíjeli několikrát častěji než Ženich s Nevěstou. Smrt měla asi čtyřikrát víc života než ostatní a robot ji nikdy nedohrál, teď souboj na poli trvá dvě až tři minuty.
   - Zbraně: měřené samy v síni na třech patrech. Kulomet, revolver, hřebíkovačka, dvojče, brokovnice a žebro dostaly víc poškození, rozpětí kleslo z 0,81 až 1,58 na 0,81 až 1,18 času střední zbraně (bez zaseknutých běhů). Lucerna, zvonec, luk a provaz slabé nebyly, zkreslil je malý vzorek.
   - Relikvie, epitafy a další účinky s měřítkem `rel` jsou o 40 % silnější. Důvod: jedna relikvie dávala 5 až 10 % poškození a nebyla znát. Povinná ani zbytečná nevyšla žádná (375 běhů).
-  - První běh: v první síni nesahají ruce ze země a není v ní úkol, na zbytku prvního patra přijdou pozdě a s radou. Důvod: kdo jen střílel, umíral na ně ve třech čtvrtinách případů. První síň projde i hráč, který neuhýbá (13 z 13, skutečnými klávesami 5 z 5).
+  - První běh: v první síni nesahají ruce ze země a není v ní úkol, na zbytku prvního patra přijdou pozdě a s radou. Důvod: kdo jen střílel, umíral na ně ve třech čtvrtinách případů. První síň projde i hráč, který neuhýbá (robot 13 z 13, skutečnými klávesami 4 z 5, pátému naživu došel čas zkoušky).
   - Přízrak jde po devíti vteřinách trefit pořád a rakev rakváře se drolí dřív, souboje s nimi trvaly i přes tři minuty. Nafouklý vybuchuje později, byl nejčastější příčinou smrti.
   - Nové zbraně a relikvie se odemykají nejvýš po čtyřech za běh, dřív jich v prvních bězích přišlo až 22 najednou.
   - Pokračování uloženého běhu vrací tytéž síně a místa ke kopání, dřív se losovaly znovu.
