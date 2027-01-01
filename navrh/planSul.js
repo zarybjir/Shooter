@@ -26,7 +26,7 @@ export function sul(S){
  P.zatop(st);
  // ---- skalní okraj ----
  P.okraj('sulSkala',3);
- const s=(n,x,z,o={})=>P.st(n,X(x),z,{...o,a:A(o.a||0)}),sv=(x,z,r=8,c='#ffb060',i=1.2,y=2.2)=>P.svetlo(X(x),z,r,c,i,y),lam=(x,z)=>{s('sulLampa',x,z,{r:.3,a:rs(-3,3)});sv(x,z,8.5,'#ffb468',1.35)};
+ const s=(n,x,z,o={})=>P.st(n,X(x),z,{...o,a:A(o.a||0)}),sv=(x,z,r=8,c='#ffb060',i=1.2,y=2.2)=>P.svetlo(X(x),z,r,c,i,y),lam=(x,z)=>{s('sulLampa',x,z,{r:.3,a:rs(-3,3)});sv(x,z,8.5,'#ffb468',1.05)};
  s('sulKlec',13,104,{r:2});lam(22,113);
  // pilíře ponechané pod stropem
  for(const[x,z]of[[42,91],[54,89],[66,93],[46,107],[64,110],[36,98]])if(P.volne(X(x),z,1.9)&&odCary(X(x),z,kol)[0]>4.6)s('sulPilir'+ri(0,1),x,z,{r:1.7,a:rn()*6});for(const[x,z]of[[50,96],[30,109],[68,100]])lam(x,z);

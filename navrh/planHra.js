@@ -11,7 +11,7 @@ const S=C.S,P=()=>S.plan,G_=()=>C.G,KB=()=>C.kob,jede=()=>!!S.plan&&!C.G.vedl;
 // volné místo pro nepřítele poblíž bodu
 function bod(x,z,r,m){for(let i=0;i<40;i++){const a=R()*6.283,l=Math.sqrt(R())*r*(1+i*.03),X=x+sin(a)*l,Z=z+cos(a)*l;if(S.dl(X/TS|0,Z/TS|0)==1&&S.mist(X,Z)==m.id&&!S.blizko(X,Z).some(o=>!o.plo&&hypot(o.x-X,o.z-Z)<o.r+.7))return[X,Z]}return null}
 // kolik nepřátel má zóna unést, aby se vešlo celé patro; první běh je mírný
-const MIRA=.28,MIRA1=.22,HOUF=7;
+const MIRA=.25,MIRA1=.2,HOUF=7;
 function osad(){const G=C.G;G.spi=[];G.skup=[];G.akt=[];G.plU=null;if(!jede())return;const p=P(),pod=new Map;for(const g of p.skup)pod.set(g.m,(pod.get(g.m)||0)+g.pod);
  const L=[];for(const g of p.skup)L.push({...g,q:g.pod/(pod.get(g.m)||1)});
  // zóny s větším počtem se rozdělí na víc houfů na volných místech, aby se souboj přeléval prostorem
@@ -50,15 +50,15 @@ function zij(dw){const G=C.G,h=G.h;for(const g of G.skup){if(g.st!='klid'||!g.l.
   for(const e of g.l){e.f+=dw*13*max(.15,e.run);e.bl-=dw;if(g.cesta){const X=g.x+e.dx,Z=g.z+e.dz,l=hypot(X-e.x,Z-e.z),b=atan2(X-e.x,Z-e.z),v=min(2.2,l*1.6);if(l>.25&&!g.stoj||l>1.2){e.x+=sin(b)*v*dw;e.z+=cos(b)*v*dw;e.vx=sin(b)*v;e.vz=cos(b)*v;e.a+=uh(b-e.a)*min(1,dw*5);e.run+=(min(.7,v/2)-e.run)*min(1,dw*6);S.srazka(e,min(.95,e.r),0,1)}else{e.vx=e.vz=0;e.run*=1-min(1,dw*6)}}else{e.run=0;e.vx=e.vz=0;if(!(e.sn>0)&&g.rez=='stoji'&&(e.ot=(e.ot??R()*5)-dw)<0){e.ot=2+R()*5;e.ca=e.a+(R()-.5)*1.8}if(e.ca!=null)e.a+=uh(e.ca-e.a)*min(1,dw*2)}}
   if(G.stav!='hra'||G.h.skryt>0)continue;
   // kdo si hrdiny všimne, vzbudí celou skupinu
-  for(const e of g.l){const dx=e.x-h.x,dz=e.z-h.z,d=hypot(dx,dz),spi=e.sn>0;if(d>11)continue;const ce=!spi&&abs_(uh(atan2(-dx,-dz)-e.a))<1.2,dos=spi?3.6:g.rez=='modli'?4.6:ce?9.5:6;if(d<dos&&(d<3||S.vidi(e.x,e.z,h.x,h.z))){vzbud(g);break}}}}
+  for(const e of g.l){const dx=e.x-h.x,dz=e.z-h.z,d=hypot(dx,dz),spi=e.sn>0;if(d>11)continue;const ce=!spi&&abs_(uh(atan2(-dx,-dz)-e.a))<1.2,dos=spi?3.6:g.rez=='modli'?4.6:ce?8.5:5.5;if(d<dos&&(d<3||S.vidi(e.x,e.z,h.x,h.z))){vzbud(g);break}}}}
 const abs_=Math.abs;
 // hluk: výstřely, výbuchy a zvon budí i za rohem
 function hluk(x,z,r){const G=C.G;if(!jede()||!G.skup)return;for(const g of G.skup)if(g.st=='klid'&&g.l.some(e=>hypot(e.x-x,e.z-z)<r*(e.sn>0?.75:1)))vzbud(g)}
-let nab=0,wId=null;function usi(){const G=C.G,h=G.h,w=C.zb();if(w!==wId||w.nab>nab){wId=w;nab=w.nab}else if(w.nab<nab){nab=w.nab;hluk(h.x,h.z,8.5)}
+let nab=0,wId=null;function usi(){const G=C.G,h=G.h,w=C.zb();if(w!==wId||w.nab>nab){wId=w;nab=w.nab}else if(w.nab<nab){nab=w.nab;hluk(h.x,h.z,7)}
  for(const b of G.moje)for(const e of G.spi)if(abs_(e.x-b.x)<1.4&&abs_(e.z-b.z)<1.4&&hypot(e.x-b.x,e.z-b.z)<e.r+.55){vzbud(G.skup[e.sk]);break}}
 function vzbud(g){const G=C.G;if(!g||g.st!='klid'||!g.l.length||uzavreno())return;g.st='bdi';const m=g.m;if(!C.sim){ruch('nap',g.l[0]);C.fx({k:'lesk',e:g.l[0],t:.3,m:.3,c:'#ffe9b8'})}
  for(const e of g.l){const q=mira('hp',G.vi)/mira('hp',e.vi0);if(q>1.02){e.hp*=q;e.max*=q;e.vi0=G.vi}e.t=.35+R()*.7;e.st='jde';e.ca=null;e.vzb=1;if(e.straz&&!e.os)KB().zapisOs(e);if(e.sn>0){e.sn0=1;e.sn=.3+R()*.35}e.a=e.sn>0?e.a:atan2(G.h.x-e.x,G.h.z-e.z);e.wx=e.wz=0;G.foes.push(e)}
- const s=new Set(g.l);G.spi=G.spi.filter(e=>!s.has(e));if(!G.akt.includes(m))zacni(m);if(!C.sim)hluk(g.l[0].x,g.l[0].z,5)}
+ const s=new Set(g.l);G.spi=G.spi.filter(e=>!s.has(e));if(!G.akt.includes(m))zacni(m);if(!C.sim)hluk(g.l[0].x,g.l[0].z,3.5)}
 const uzavreno=()=>{const G=C.G;return!!G.boj&&!G.boj.kon&&!G.boj.pl};
 // ---------- otevřený souboj ----------
 function zacni(m){const G=C.G,h=G.h,prv=!G.boj||G.boj.kon;m.stav='boj';G.akt.push(m);m.klT=0;
@@ -104,7 +104,14 @@ ves:{osad(G){G.plU={n:0,c:2};const p=P(),s=p.stav_;G.body.push({typ:'zvl',n:'The
 sul:{osad(G){G.plU={n:0,c:2,d:0}},obnov(G){const v=P().vz;v.d=G.plU.d;poloha(v)},
  krok(G,dw){const p=P(),v=p.vz,U=G.plU,h=G.h;v.jede=0;if(U.n>1)return;if(U.n==1){if((v.t-=dw)<=0){U.n=2;C.vybuch(v.x,v.z,6.5,60,{});C.vybuch(...p.zatka,5,60,{});C.otres(1.6);hluk(v.x,v.z,26);C.ui.vzal('The Blind Hall is open',true);otevri();C.ui.hud(G)}else if(!C.sim&&((v.js=(v.js||0)-dw)<=0)){v.js=.06;C.jiskry(v.x,1.7,v.z,3,'#ffe0b0',6)}return}
   const d=hypot(v.x-h.x,v.z-h.z);if(d<4.2&&!(G.boj&&!G.boj.kon&&G.foes.some(e=>hypot(e.x-v.x,e.z-v.z)<4))){v.jede=1;v.d=U.d=min(p.delka,v.d+3.1*dw);poloha(v);if((v.z_=(v.z_||0)-dw)<=0){v.z_=1.1;ruch('kamen',v);hluk(v.x,v.z,7)}if(d<1.3){const a=atan2(h.x-v.x,h.z-v.z);h.x+=sin(a)*(1.3-d);h.z+=cos(a)*(1.3-d)}if(v.d>=p.delka-.1){U.n=1;v.t=3.2;ruch('zapal');C.ui.vzal('The fuse is lit. Stand back',true);C.ui.hud(G)}}},
- text:G=>G.plU.n?'Stand back from the cart':G.plU.d?'Stay by the powder cart':'Bring the powder cart to the salt plug',ik:'m_ukol',proc:()=>'A plug of salt. It needs powder',cile:G=>G.plU.n?[]:[{x:P().vz.x,z:P().vz.z,ik:'m_ukol',m:misto_(P().vz.x,P().vz.z),vzdy:G.plU.d>0}]}};
+ text:G=>G.plU.n?'Stand back from the cart':G.plU.d?'Stay by the powder cart':'Bring the powder cart to the salt plug',ik:'m_ukol',proc:()=>'A plug of salt. It needs powder',cile:G=>G.plU.n?[]:[{x:P().vz.x,z:P().vz.z,ik:'m_ukol',m:misto_(P().vz.x,P().vz.z),vzdy:G.plU.d>0}]},
+// Huť: pustit kov z pece, počkat na srdce zvonu a donést ho na dvůr
+hut:{osad(G){G.plU={n:0,c:4};const p=P(),q=p.vypust,z=p.zvon;G.body.push({typ:'zvl',ukol:1,n:'The Tap',t:'One pull and the furnace empties itself.',c:'#ffb070',x:q[0],z:q[1],m:misto_(...q),p:0,bot:1,f:b=>{const U=G.plU;if(U.n)return;U.n=1;b.pryc=1;p.tuh=5;ruch('kamen');C.otres(1);for(const e of G.foes)if(!e.boss&&S.dl(e.x/2|0,e.z/2|0)==3)C.zran(e,30,0,0,{past:1});C.ui.vzal('The metal is running to the moulds',true);C.ui.hud(G)}},
+   {typ:'zvl',ukol:1,zv:1,n:'The Great Bell',t:'It has no clapper. Nobody in the parish has heard it.',c:'#ffd08a',x:z[0],z:z[1],m:misto_(...z),p:0,f:b=>{const U=G.plU;if(U.n>3)return;if(U.n<3){ruch('prazdno');C.ui.vzal('The bell has no clapper');return}U.n=4;b.pryc=1;G.nese=0;ruch('zvon');G.casy.push({t:.7,f:()=>ruch('zvon')},{t:1.4,f:()=>ruch('zvon')});C.otres(1.6);hluk(z[0],z[1],30);C.fx({k:'kruh',x:z[0],z:z[1],r0:2,r1:22,t:1.1,m:1.1,c:'#ffe9b8'});C.ui.vzal('The pit has heard the bell',true);otevri();C.ui.hud(G)}})},
+ obnov(G){const U=G.plU;G.body=G.body.filter(b=>!b.ukol||(b.zv?U.n<4:!U.n));if(U.n==1)P().tuh=1;if(U.n==2)srdce(G)},
+ krok(G,dw){const p=P(),U=G.plU;if(U.n==1&&(p.tuh-=dw)<=0){U.n=2;ruch('cink');srdce(G);C.ui.vzal('The clapper has set',true);C.ui.hud(G);C.ui.mapaK?.()}for(const b of G.body)if(b.ukol&&b.uz&&hypot(b.x-G.h.x,b.z-G.h.z)>4){b.uz=0;b.p=0}},
+ text:G=>['Open the furnace tap','The metal is setting','Take the clapper from the mould','Carry the clapper to the great bell'][G.plU.n],ik:'ep_zvonik',proc:()=>'The pit opens to one bell only',cile:G=>{const p=P(),n=G.plU.n,q=n==0?p.vypust:n<3?[p.srdce[0],p.srdce[1]-2.4]:p.zvon;return[{x:q[0],z:q[1],ik:n==3?'ep_zvonik':'m_ukol',m:misto_(...q)}]}}};
+function srdce(G){const q=P().srdce;G.body.push({typ:'zvl',ukol:1,n:'The Clapper',t:'Still warm. It is heavier than it looks.',c:'#ffb070',mod:'hutSrdce',x:q[0],z:q[1]-2.4,m:misto_(q[0],q[1]-2.4),p:0,bot:1,f:b=>{b.pryc=1;G.plU.n=3;ruch('klic');C.ui.vzal('The clapper',true);C.ui.hud(G)}})}
 function poloha(v){let s=v.d;const k=P().kol;for(let i=0;i<k.length-1;i++){const[a,b]=k[i],[c,d]=k[i+1],l=hypot(c-a,d-b);if(s<=l||i==k.length-2){const u=min(1,s/(l||1));v.x=a+(c-a)*u;v.z=b+(d-b)*u;v.a=atan2(c-a,d-b);return}s-=l}}
 const misto_=(x,z)=>C.G.mist[max(0,S.mist(x,z))];
 function klika(G){const p=P(),k=p.klika;G.body.push({typ:'zvl',klika:1,n:'Sluice handle',t:'The children were using it as a bat.',c:'#ffd08a',mod:'vesKlika',x:k[0],z:k[1],m:p.skola,p:0,bot:1,f:b=>{b.pryc=1;G.plU.n=1;ruch('klic');C.ui.vzal('Sluice handle',true);C.ui.hud(G);C.ui.mapaK?.()}})}
