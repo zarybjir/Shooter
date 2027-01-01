@@ -40,9 +40,12 @@ function osnova(n){
 // dojde hrdina do každé místnosti? (jemná mřížka po metru, prasklá zeď a mříže se počítají jako průchod)
 function souvisla(S,MW,MH,M){const W=MW*2,H=MH*2,V=new Uint8Array(W*H),ob=S.ob.filter(o=>!o.plo&&o.hp>1e6),B=new Uint8Array(W*H);for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const q=S.t[y*MW+x];if(q==0||q==6||q==8)for(const k of[0,1,W,W+1])B[y*2*W+x*2+k]=1}for(const o of ob){const r=o.r+.4;for(let z=Math.ceil(o.z-r-.5);z<=o.z+r-.5;z++)for(let x=Math.ceil(o.x-r-.5);x<=o.x+r-.5;x++)if(x>=0&&z>=0&&x<W&&z<H&&Math.hypot(x+.5-o.x,z+.5-o.z)<r)B[z*W+x]=1}
  const s=M[0],f=[Math.floor(s.z)*W+Math.floor(s.x)];V[f[0]]=1;while(f.length){const k=f.pop();for(const q of[k-1,k+1,k-W,k+W])if(q>=0&&q<W*H&&!V[q]&&!B[q]){V[q]=1;f.push(q)}}
+ // každé dveře musí vést až do středu síně, jinak by mechanismus stál hned za nimi
+ for(const m of M){if(!m.si)continue;const U=new Uint8Array(W*H),in_=k=>S.rm[(k/W>>1)*MW+(k%W>>1)]==m.id,g=[];for(let a=-3;a<4&&!g.length;a++)for(let b=-3;b<4;b++){const k=(Math.floor(m.z)+b)*W+Math.floor(m.x)+a;if(!B[k]&&in_(k)){g.push(k);U[k]=1;break}}while(g.length){const k=g.pop();for(const q of[k-1,k+1,k-W,k+W])if(q>=0&&q<W*H&&!U[q]&&!B[q]&&in_(q)){U[q]=1;g.push(q)}}
+  for(const h of m.dv){if(h.tajna)continue;const q=m==h.L?h.od-1:h.po+1;let ok=0;for(let s=0;s<2&&!ok;s++){const[x,y]=h.osa=='x'?[q,h.c+s]:[h.c+s,q];for(const k of[0,1,W,W+1])if(U[y*2*W+x*2+k])ok=1}if(!ok)return false}}
  return M.every(m=>{for(let a=-2;a<3;a++)for(let b=-2;b<3;b++)if(V[(Math.floor(m.z)+b)*W+Math.floor(m.x)+a])return true;return false})}
 // rozvržení, kterým se nedá projít, se zahodí a udělá znovu
-export function kobka(S,MW,MH,patro,kde,O){if(O){S.ob=[];S.hroty=[];S.zar=[];S.tajne=[];return jedna(S,MW,MH,patro,kde,O)}let K;for(let n=0;n<9;n++){S.ob=[];S.hroty=[];S.zar=[];S.tajne=[];K=jedna(S,MW,MH,patro,kde);if(kde==6||souvisla(S,MW,MH,K.mist))break}return K}
+export function kobka(S,MW,MH,patro,kde,O){if(O){S.ob=[];S.hroty=[];S.zar=[];S.tajne=[];return jedna(S,MW,MH,patro,kde,O)}let K;for(let n=0;n<60;n++){S.ob=[];S.hroty=[];S.zar=[];S.tajne=[];K=jedna(S,MW,MH,patro,kde);if(kde==6||souvisla(S,MW,MH,K.mist))break}return K}
 // O = hotová osnova {M,H} vedlejšího patra (vedlejsi.js). Místnost si pak nese míry m.roz, téma m.temN a tvar m.tvar.
 function jedna(S,MW,MH,patro,kde,O0){
  const t=S.t.fill(0),tem=S.tem.fill(0),rm=S.rm.fill(-1),P=kde,TT=TEMATA[P],i=(x,y)=>y*MW+x;S.pilire=new Set;S.opory=new Set;S.schranky=new Set;S.ob_t=[];S.port=null;S.m=[{id:0,x0:0,y0:0,x1:MW-1,y1:MH-1,typ:'boj'}];

@@ -10,7 +10,8 @@ const nasel=(C,k)=>{const G=C.G;G.tajV=(G.tajV||0)+1;if(!G.zkus){pric('tj_'+k);u
 // jméno strážce: občas příbuzný toho, koho hrdina už potkal
 export function pribuzny(G,o){const l=G.znami||(G.znami=[]);if(l.length&&R()<.42){const p=los(l);if(prij(o.n)!=p){o.n=o.n.split(' ')[0]+' '+p;o.k=los(['Is looking for the other '+p+'.','There were two of them once.','Will not lie down alone.'])}}l.push(prij(o.n));return o}
 export function tajemstvi(C){
-const odmena=(x,z,odm,v=1)=>{const G=C.G;G.body.push({typ:'odmena',odm,v,x,z,p:0,m:G.m,s:'taj'+G.patro+odm})};
+// v síni s propastí se odměna posune tam, kam se dojde pěšky
+const odmena=(x,z,odm,v=1)=>{const G=C.G;if(G.m&&C.kob?.polozky){C.kob.polozky(G.m)('odmena',{odm,v,x,z,s:'taj'+G.patro+odm});return}G.body.push({typ:'odmena',odm,v,x,z,p:0,m:G.m,s:'taj'+G.patro+odm})};
 return{
 lopata(){const G=C.G,h=G.h;if(G.boj||G.rez!='kobka'||!G.snura||G.m?.typ!='start'||G.klepP==G.patro||G.taj?.tk==G.cas)return;if(!G.snura.slice(0,40).some(p=>hypot(p.x-h.x,p.z-h.z)<2.6))return;const t=G.cas;G.klep=t-(G.klepT??-9)<2.2?(G.klep||0)+1:1;G.klepT=t;ruch('zvonecek3');if(G.klep<3)return;G.klepP=G.patro;G.klep=0;const x=h.x+Math.sin(h.a)*2.2,z=h.z+Math.cos(h.a)*2.2;
  for(let i=0;i<3;i++)G.casy.push({t:1.3+i*.5,f:()=>{ruch('udus');ruch('zabod');C.otres(.6)}});G.casy.push({t:3.1,f:()=>{const q=C.S.pev(x,z)?h:{x,z};C.ui.epitaf?.('Something knocks back','Three times.');odmena(q.x,q.z,'relikvie');nasel(C,'klepani')}})},
