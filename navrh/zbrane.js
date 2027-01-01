@@ -18,7 +18,7 @@ pist:{n:'Organ pipe',c:'#a884ff',p:'Wide wave knocks everyone back',e:'vel',kad:
 lebk:{n:'Skull launcher',c:'#62ff86',p:'Skulls chase a target and explode',e:'lebka',kad:.48,nab:5,pre:.85,ks:1,roz:.2,v:19,d:4.6,t:1.6,r:.45,k:4,nav:4.5,bum:1.7,ot:.35,typ:'lebka'},
 slzy:{n:'Widow’s tears',c:'#5cdcff',p:'Three ice shards that freeze',e:'mraz',kad:.26,nab:8,pre:.75,ks:3,roz:.26,v:38,d:1.42,t:.5,r:.24,k:2,pc:.6,vl:{mraz:1},ot:.2,typ:'led'},
 dvoj:{n:'Twin',c:'#ff86d0',p:'Fires forward and backward',e:'zpet',kad:.13,nab:18,pre:.75,ks:1,roz:.06,v:44,d:2.25,t:.5,r:.23,k:3,pc:.6,vl:{zpet:1},ot:.16},
-harp:{n:'Harpoon',c:'#3fa0ff',p:'Pulls targets toward you',e:'hak',kad:.5,nab:4,pre:.7,ks:1,roz:0,v:52,d:3.7,t:.45,r:.34,k:0,pr:2,vl:{hak:2},ot:.3,typ:'harp'},
+harp:{n:'Harpoon',c:'#3fa0ff',p:'Pulls targets toward you',e:'hak',kad:.5,nab:4,pre:.7,ks:1,roz:0,v:52,d:3.48,t:.45,r:.34,k:0,pr:2,vl:{hak:2},ot:.3,typ:'harp'},
 flas:{n:'Plague flask',c:'#a2ff22',p:'Poison cloud that spreads',e:'mor',kad:.55,nab:4,pre:.9,ks:1,roz:.03,v:20,d:1.15,t:.75,r:.36,k:0,mrak:2.1,vl:{mor:2},ot:.2,typ:'flaska'},
 kosa:{n:'Blood scythe',c:'#ff52e0',p:'Wide arc at close range',e:'upir',kad:.4,nab:5,pre:.6,ks:1,roz:0,v:27,d:4.2,t:.15,r:1.6,k:9,pr:99,ot:.35,typ:'kosa'},
 // zbraně se zvláštní střelbou, pravidla jsou ve zbrojir.js: dlk = dosah, hr = po kolika hřebech se vytrhnou, tah = natahuje se, toc = roztáčí se, rez = podíl poškození pro označené
@@ -27,13 +27,13 @@ cep:{n:'Thurible',c:'#ecd2b4',p:'Swings a heavy censer around you',e:'vel',kad:.
 zvek:{n:'Handbell',c:'#9be0d0',p:'Rings hit everyone around. The last toll stuns',e:'zpet',kad:.56,nab:4,pre:.8,ks:1,roz:0,v:17,d:3,t:.3,r:.5,k:7,pc:.7,ot:.3,typ:'kruh',dlk:4.8},
 mozd:{n:'Grave mortar',c:'#c3d488',p:'Lobs shells over walls',e:'vyb',kad:.78,nab:3,pre:1,ks:1,roz:0,v:18,d:7.8,t:.6,r:.4,k:0,bum:2.7,pc:.8,ot:.5,typ:'mina',dlk:12},
 luk:{n:'Longbow',c:'#d6f0a0',p:'The longer the draw, the harder the hit',e:'krit',kad:.8,nab:8,pre:.6,ks:1,roz:0,v:62,d:11,t:.55,r:.3,k:10,pr:3,krit:.15,ot:.3,typ:'sip',tah:1},
-lucr:{n:'Miner’s lantern',c:'#fff0c8',p:'A beam that burns hotter the longer it stays on a target',e:'blesk',kad:.09,nab:55,pre:.9,ks:1,roz:0,v:40,d:.62,t:.3,r:.32,k:.3,pc:.14,pr:2,ot:.04,typ:'svit',dlk:8.5},
+lucr:{n:'Miner’s lantern',c:'#fff0c8',p:'A beam that burns hotter the longer it stays on a target',e:'blesk',kad:.09,nab:55,pre:.9,ks:1,roz:0,v:40,d:.583,t:.3,r:.32,k:.3,pc:.14,pr:2,ot:.04,typ:'svit',dlk:8.5},
 flin:{n:'Hurdy-gurdy',c:'#d0a0ff',p:'Fires faster the longer it plays',e:'kad',kad:.17,nab:60,pre:1.2,ks:1,roz:.13,v:42,d:1.35,t:.52,r:.22,k:1.5,pc:.35,ot:.13,toc:1},
 cibu:{n:'Bulb planter',c:'#e8b0ff',p:'Bulbs burst under whoever steps on them',e:'mor',kad:.36,nab:5,pre:.8,ks:1,roz:0,v:14,d:6.2,t:14,r:.95,k:0,bum:2,pc:.7,ot:.15,typ:'cibule',dlk:4.6},
 sekr:{n:'Hatchets',c:'#9fc4d8',p:'Stick where they land. Reloading calls them back',e:'navrat',kad:.28,nab:5,pre:.7,ks:1,roz:.03,v:31,d:3.6,t:.4,r:.42,k:5,pr:1,ot:.2,typ:'sekr'},
 bic:{n:'Bell rope',c:'#e0c0a0',p:'Lashes everything in line. The tip hits twice as hard',e:'hak',kad:.44,nab:6,pre:.55,ks:1,roz:0,v:30,d:3.2,t:.2,r:.5,k:3,pr:99,pc:.8,ot:.25,typ:'bic',dlk:5.6},
 zalm:{n:'Hymnal',c:'#e6f2ff',p:'Pages circle you and fly at whoever comes near',e:'nav',kad:.16,nab:12,pre:.7,ks:1,roz:0,v:25,d:2.8,t:5,r:.3,k:2,nav:8,pc:.5,ot:.08,typ:'list',dlk:9},
-ladi:{n:'Tuning fork',c:'#7ef0e8',p:'Struck enemies ring together and share the damage',e:'odr',kad:.27,nab:8,pre:.7,ks:1,roz:.02,v:37,d:2.3,t:.42,r:.3,k:3,ot:.2,typ:'ton',rez:.45}};
+ladi:{n:'Tuning fork',c:'#7ef0e8',p:'Struck enemies ring together and share the damage',e:'odr',kad:.27,nab:8,pre:.7,ks:1,roz:.02,v:37,d:2.44,t:.42,r:.3,k:3,ot:.2,typ:'ton',rez:.45}};
 // proměny: zbraň aspoň IV. úrovně a duše s druhého stupně dají novou zbraň se stejným základem. z = změněné hodnoty, poškození navíc o čtvrtinu
 export const EVO={
 brok:{n:'Widowmaker',p:'Twelve pellets, each piercing two targets',s:'prur',z:{ks:12,roz:.62,pr:3,nab:6,d:1.2,ot:.65}},
@@ -89,8 +89,8 @@ export function spocti(w,up={},D={},st={}){const b=zakl(w),q=k=>(D[k]||0)+(b.vl?
 export const nova=(id,ur=1,ef={},u2=1)=>({id,ur,u2,zar:0,ef:{...ef},nab:99,pre:0});
 // jak zbraň dopadne po vzetí, s je ta v ruce: stejná ji posílí, jiná převezme její stupně, aby se dala vzít kdykoli (karta i skutečná výměna)
 export const poVzeti=(s,w)=>s.id==w.id?{...s,ur:max(s.ur,w.ur)+1,u2:max(s.u2,w.u2)+1}:{...w,ur:max(w.ur,s.ur),u2:max(w.u2,s.u2)};
-// přepočet papírové síly na naměřenou (horda i jeden cíl), jen pro karty v kramu
-export const VK={puska:1.4,harp:2.6,flas:9.5,brok:.85,kuse:1.3,zebro:1.7,kosa:1.6,revo:1.05,samo:1,hromn:1.85,svice:1.75,pist:2.1,kadi:1.65,lebk:1.5,dvoj:1.05,slzy:.95,roj:1.15,pila:.8,hreb:2.1,cep:1.75,zvek:3,mozd:2.6,luk:1.3,lucr:3.2,flin:1.7,cibu:1.9,sekr:2.6,bic:2.3,zalm:.75,ladi:1.45};
+// přepočet papírové síly na naměřenou v síních (turnaj plan=sine, převrácený čas čištění), jen pro číslo Power na kartách
+export const VK={puska:1.19,harp:3.02,flas:9.09,brok:0.66,kuse:1.19,zebro:1.11,kosa:1.72,revo:1.08,samo:0.921,hromn:2.4,svice:1.77,pist:2.69,kadi:1.99,lebk:1.9,dvoj:0.979,slzy:0.712,roj:1.33,pila:1.16,hreb:1.57,cep:2.09,zvek:3.62,mozd:1.78,luk:1.01,lucr:3,flin:1.7,cibu:1.18,sekr:1.51,bic:2.6,zalm:1.14,ladi:1.75};
 // ---------- stupně základního útoku ----------
 // Každá úroveň zvedne poškození, třetí a pátá přidají ještě něco navíc. Klíč s hvězdičkou násobí, ostatní se přičítají, vl jsou vrozené duše.
 export const PR={
