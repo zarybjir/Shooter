@@ -156,11 +156,11 @@ Autor: StarNinjas. Licence: CC0. Adresa: https://opengameart.org/content/20-swor
 
 | Soubor | Použito v |
 |---|---|
-| sword.10.ogg | cep, kosa, mec, mec_t, palc, palc_t, pila, s_kosa, s_sekr, s_srpy, sekr, slzy, srpy, srpy_t |
-| sword.4.ogg | cep, kosa, mec, mec_t, palc, palc_t, pila, s_cep, s_sekr, s_srpy, sekr, slzy, special, srpy, srpy_t |
-| sword.5.ogg | cep, kosa, mec, mec_t, palc, palc_t, pila, s_kosa, s_mec, s_palc, s_revo, s_sekr, s_srpy, sekr, slzy, special, srpy, srpy_t |
-| sword.7.ogg | kosa, mec, mec_t, palc, s_srpy, sekr, slzy, srpy, srpy_t |
-| sword.8.ogg | cep, kosa, mec, mec_t, palc, palc_t, pila, s_sekr, s_slzy, s_srpy, sekr, slzy, special, srpy, srpy_t |
+| sword.10.ogg | cep, kosa, mec, mec_b, mec_t, palc, palc_t, pila, s_kosa, s_sekr, s_srpy, sekr, slzy, srpy, srpy_t |
+| sword.4.ogg | cep, kosa, mec, mec_b, mec_t, palc, palc_t, pila, s_cep, s_sekr, s_srpy, sekr, slzy, special, srpy, srpy_t |
+| sword.5.ogg | cep, kosa, mec, mec_b, mec_t, palc, palc_t, pila, s_kosa, s_mec, s_palc, s_revo, s_sekr, s_srpy, sekr, slzy, special, srpy, srpy_t |
+| sword.7.ogg | kosa, mec, mec_b, mec_t, palc, s_srpy, sekr, slzy, srpy, srpy_t |
+| sword.8.ogg | cep, kosa, mec, mec_b, mec_t, palc, palc_t, pila, s_sekr, s_slzy, s_srpy, sekr, slzy, special, srpy, srpy_t |
 
 ## 25 CC0 mud sfx
 
@@ -255,11 +255,11 @@ Autor: rubberduck. Licence: CC0. Adresa: https://opengameart.org/content/75-cc0-
 | bfh1_metal_hit_02.ogg | d_kov |
 | bfh1_metal_hit_04.ogg | d_kov |
 | bfh1_metal_hit_06.ogg | d_kov |
-| bfh1_rock_falling_01.ogg | cibu, d_kamen, vybuch |
+| bfh1_rock_falling_01.ogg | cibu, d_kamen, palc_d, vybuch |
 | bfh1_rock_falling_02.ogg | cibu, d_kamen, palc_d, palc_n, s_cibu, s_palc, vybuch |
-| bfh1_rock_falling_03.ogg | cibu, d_kamen, vybuch |
-| bfh1_rock_falling_04.ogg | d_kamen |
-| bfh1_rock_falling_08.ogg | cibu, d_kamen, vybuch |
+| bfh1_rock_falling_03.ogg | cibu, d_kamen, palc_d, vybuch |
+| bfh1_rock_falling_04.ogg | d_kamen, palc_d |
+| bfh1_rock_falling_08.ogg | cibu, d_kamen, palc_d, vybuch |
 | bfh1_rock_falling_09.ogg | vybuch |
 | bfh1_rock_hit_01.ogg | d_kamen, odskok |
 | bfh1_wood_breaking_01.ogg | bic |
@@ -284,9 +284,9 @@ Autor: rubberduck. Licence: CC0. Adresa: https://opengameart.org/content/80-cc0-
 
 | Soubor | Použito v |
 |---|---|
-| blade_01.ogg | mec, mec_z, sekr, srpy_z |
-| blade_02.ogg | mec, mec_z, sekr, srpy_z |
-| blade_03.ogg | mec, mec_z, s_sekr, sekr, srpy_z |
+| blade_01.ogg | mec, mec_y, mec_z, sekr, srpy_z |
+| blade_02.ogg | mec, mec_y, mec_z, sekr, srpy_z |
+| blade_03.ogg | mec, mec_y, mec_z, s_sekr, sekr, srpy_z |
 | book_01.ogg | zalm |
 | book_02.ogg | zalm |
 | book_03.ogg | zalm |
@@ -352,10 +352,10 @@ Autor: congusbongus. Licence: CC0. Adresa: https://opengameart.org/content/bones
 
 | Soubor | Použito v |
 |---|---|
-| 0.ogg | d_kost, lebk, n_kost, puska, zebro |
-| 1.ogg | d_kost, puska, zebro |
-| 2.ogg | d_kost, n_kost, puska, zebro |
-| 3.ogg | d_kost, puska, zebro |
+| 0.ogg | d_kost, lebk, mec_y, n_kost, puska, zebro |
+| 1.ogg | d_kost, mec_y, puska, zebro |
+| 2.ogg | d_kost, mec_y, n_kost, puska, zebro |
+| 3.ogg | d_kost, mec_y, puska, zebro |
 | 4.ogg | d_kost, lebk, n_kost, zebro |
 | 5.ogg | d_kost, lebk, s_lebk |
 | 6.ogg | d_kost |
@@ -424,14 +424,14 @@ Autor: Zane Little Music. Licence: CC0. Adresa: https://opengameart.org/content/
 
 | Soubor | Použito v |
 |---|---|
-| Deep Break 1.wav | d_kost, krit, lebk, mec_z, n_kost, palc_k, palc_z, puska, s_zebro, zebro |
+| Deep Break 1.wav | d_kost, krit, lebk, mec_y, mec_z, n_kost, palc_k, palc_z, puska, s_zebro, zebro |
 | Deep Break 10.wav | d_kost, mec_z, palc_z, s_zebro |
 | Deep Break 2.wav | s_lebk |
 | Deep Break 3.wav | s_puska |
 | Deep Break 4.wav | d_kost, krit, lebk, puska, zebro |
-| Deep Break 6.wav | d_kost, krit, lebk, mec_z, n_kost, palc_k, palc_z, puska, s_zebro, zebro |
-| Deep Break 8.wav | d_kost, krit, lebk, mec_z, palc_z, puska, s_zebro, zebro |
-| Deep Break 9.wav | d_kost, mec_z, n_kost, palc_k, palc_z, s_zebro, zebro |
+| Deep Break 6.wav | d_kost, krit, lebk, mec_y, mec_z, n_kost, palc_k, palc_z, puska, s_zebro, zebro |
+| Deep Break 8.wav | d_kost, krit, lebk, mec_y, mec_z, palc_z, puska, s_zebro, zebro |
+| Deep Break 9.wav | d_kost, mec_y, mec_z, n_kost, palc_k, palc_z, s_zebro, zebro |
 
 ## Electric Buzz
 
@@ -469,12 +469,12 @@ Autor: Vehicle. Licence: CC0. Adresa: https://opengameart.org/content/fantasy-we
 | sheath-squeeze-06.wav | bic |
 | sheath-squeeze-07.wav | bic |
 | sword-knife-clash-04.wav | krit |
-| sword-knife-clash-05.wav | kosa, mec_t |
+| sword-knife-clash-05.wav | kosa, mec_b, mec_t |
 | sword-knife-clash-06.wav | krit |
 | sword-knife-clash-07.wav | kosa |
-| sword-knife-clash-09.wav | kosa, krit, mec_t, s_kosa, s_mec |
+| sword-knife-clash-09.wav | kosa, krit, mec_b, mec_t, s_kosa, s_mec |
 | sword-knife-clash-10.wav | kosa |
-| sword-knife-clash-11.wav | kosa, krit, mec_t, s_sekr |
+| sword-knife-clash-11.wav | kosa, krit, mec_b, mec_t, s_sekr |
 | sword-thermos-scrape-04.wav | s_pila, s_srpy, srpy_t |
 
 ## Fire Crackling
@@ -507,10 +507,10 @@ Autor: Zane Little Music. Licence: CC0. Adresa: https://opengameart.org/content/
 
 | Soubor | Použito v |
 |---|---|
-| Wet Break 10.wav | kosa, krit, mec_z, palc_z, srpy_z |
-| Wet Break 2.wav | kosa, krit, mec_z, palc_z, srpy_z |
-| Wet Break 4.wav | kosa, mec_z, palc_z, s_kosa, s_mec, srpy_z |
-| Wet Break 5.wav | kosa, krit, mec_z, palc_z, srpy_z |
+| Wet Break 10.wav | kosa, krit, mec_y, mec_z, palc_z, srpy_z |
+| Wet Break 2.wav | kosa, krit, mec_y, mec_z, palc_z, srpy_z |
+| Wet Break 4.wav | kosa, mec_y, mec_z, palc_z, s_kosa, s_mec, srpy_z |
+| Wet Break 5.wav | kosa, krit, mec_y, mec_z, palc_z, srpy_z |
 | Wet Break 9.wav | kosa, krit, mec_z, palc_z, srpy_z |
 
 ## Ghost breath
@@ -674,14 +674,14 @@ Autor: artisticdude. Licence: CC0. Adresa: https://opengameart.org/content/swish
 | swish-11.wav | zalm, zebro |
 | swish-12.wav | zalm, zebro |
 | swish-13.wav | zebro |
-| swish-2.wav | sekr, srpy |
+| swish-2.wav | mec_b, sekr, srpy |
 | swish-3.wav | bic, cep, lebk, vyst |
-| swish-4.wav | bic, flas, sekr, srpy, vyst |
+| swish-4.wav | bic, flas, mec_b, sekr, srpy, vyst |
 | swish-5.wav | cep, lebk, s_cep |
-| swish-6.wav | bic, sekr, srpy |
+| swish-6.wav | bic, mec_b, sekr, srpy |
 | swish-7.wav | bic, flas, lebk, s_bic, s_zebro, srpy, vyst |
 | swish-8.wav | bic, cep, flas, vyst |
-| swish-9.wav | cep, flas, lebk, sekr, srpy, vyst, zebro |
+| swish-9.wav | cep, flas, lebk, mec_b, sekr, srpy, vyst, zebro |
 
 ## Thwack Sounds
 

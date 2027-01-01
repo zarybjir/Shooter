@@ -58,7 +58,7 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 ## Arzenál
 - Hrdina nese tři zbraně (až pět). Jedna je v ruce, ostatní se vznášejí vedle něj a střílejí samy asi třetinovou silou, kterou zvyšuje vlastnost Haunting.
 - Štafeta: přepnutí z prázdné nebo přebíjené zbraně dá na 1,8 s rychlejší a silnější palbu. Střídat se vyplatí víc než přebíjet.
-- 30 zbraní, každá má proměnu: zbraň úrovně IV a příslušná duše stupně 2, u kramáře za mince. Proměna mění chování, ne jen čísla.
+- 33 zbraní, z toho tři nablízko (popravčí meč, náhrobní palice, dva srpy). Každá má proměnu: zbraň úrovně IV a příslušná duše stupně 2, u kramáře za mince. Proměna mění chování, ne jen čísla.
 - Stejná zbraň se spojí do vyšší úrovně, jiná vymění nejslabší, roztavená nechá jen duši.
 
 ## Růst v běhu
@@ -217,3 +217,4 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - 1. 1. 2027: havran z ramene útočí na povel (klávesa G, stisk pravé páčky, na dotyku tlačítko). Má vlastní větev stromu společnou všem povoláním: základ, oslepení nebo otevřená rána, bez oddechu, krádež střel nebo hostina na mrtvých, druhý nálet a klíčový uzel s hejnem. Připravenost je vidět na něm: dokud krouží, čeká, když sedne na rameno, jde poslat. Kdo má i relikvii Raven, má pořád jednoho havrana: klove sám a povel ho na chvíli převezme.
 - 1. 1. 2027: druhá zbraň smí být v brašně, prohazuje se tlačítkem (Y, klávesa Q). V ruce a ve hře je vždy jen jedna. Duše schované zbraně neplatí, aby druhá zbraň nebyla povinnost, a nezaostává o víc než jeden stupeň, aby nebyla zbytečná. Ovladač: nově připojený se vybere sám, jde zvolit i ručně, rozložení písmen Xbox nebo Nintendo a nastavení si hra pamatuje pro každý ovladač.
 - 1. 1. 2027: pohyby nepřátel a hrdiny z knihovny Universal Animation Library (CC0) místo ohýbaných klipů z Meshy. Skenovaní lidé a druhé podoby bossů dostali společnou kostru s 21 kostmi a nové váhy, tvar a textury beze změny. Žádná placená služba.
+- 1. 1. 2027: tři zbraně nablízko do slotu zbraně, lopata zůstává. Důvod: uživateli chyběl pocit ze zásahu a zbraň na tělo ve hře nebyla. Meč má tři údery z různých stran a třetí dorazí omráčené (počítá se jako pohřbení) a zraněné pod čtvrtinou zdraví. Palice se drží nad hlavou, čím déle, tím širší otřes, a láme krunýře. Srpy doskočí k zaměřenému, otevírají krvácející rány a po úskoku udeří zezadu. Místo zásobníku roste série, plná dá silnější závěr, dech a jednou za 16 s štít. Riziko blízka vyvažuje menší zranění (o 14 až 34 %, během úderu ještě méně) a to, že údery neberou výdrž. Odemykají se za 250 zabitých, 25 pohřbených a 12 dokonalých úskoků.

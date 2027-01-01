@@ -35,9 +35,9 @@ bic:{n:'Bell rope',c:'#e0c0a0',p:'Lashes everything in line. The tip hits twice 
 zalm:{n:'Hymnal',c:'#e6f2ff',p:'Pages circle you and fly at whoever comes near',e:'nav',kad:.16,nab:12,pre:.7,ks:1,roz:0,v:25,d:2.8,t:5,r:.3,k:2,nav:8,pc:.5,ot:.08,typ:'list',dlk:9},
 ladi:{n:'Tuning fork',c:'#7ef0e8',p:'Struck enemies ring together and share the damage',e:'odr',kad:.27,nab:8,pre:.7,ks:1,roz:.02,v:37,d:2.44,t:.42,r:.3,k:3,ot:.2,typ:'ton',rez:.45},
 // nablízko (pravidla v nablizko.js): mel = nemá střely ani zásobník, nab je počet ran v řadě, poslední je závěr; dlk dosah, nat nápřah palice v s, krv otevírá krvácející rány. v, t a r platí pro letící seky z duší
-mec:{n:'Headsman’s sword',c:'#cfdcec',p:'Two cuts, then a heavy third that finishes the stunned and the wounded',e:'sila',kad:.34,nab:3,pre:.25,ks:1,roz:0,v:30,d:4,t:.3,r:.5,k:4,krit:.08,ot:.1,typ:'cepel',dlk:2.5,mel:1},
-palc:{n:'Tombstone maul',c:'#b9c7b0',p:'Hold to raise it. The longer the hold, the wider the quake. Breaks armor',e:'vel',kad:1.05,nab:3,pre:.25,ks:1,roz:0,v:30,d:7.5,t:.3,r:.5,k:14,ot:.3,typ:'cepel',dlk:2.6,nat:.55,mel:1},
-srpy:{n:'Twin sickles',c:'#bfe8dc',p:'Every cut lunges at your target and opens a bleeding wound. After a dodge they strike from behind',e:'upir',kad:.17,nab:5,pre:.2,ks:1,roz:0,v:30,d:2,t:.3,r:.5,k:2,pc:.5,krit:.12,ot:.06,typ:'cepel',dlk:2.1,krv:1,mel:1}};
+mec:{n:'Headsman’s sword',c:'#cfdcec',p:'Two cuts, then a heavy third that finishes the stunned and the wounded',e:'sila',kad:.34,nab:3,pre:.25,ks:1,roz:0,v:30,d:2.85,t:.3,r:.5,k:4,krit:.08,ot:.1,typ:'cepel',dlk:2.5,mel:1},
+palc:{n:'Tombstone maul',c:'#b9c7b0',p:'Hold to raise it. The longer the hold, the wider the quake. Breaks armor',e:'vel',kad:1.05,nab:3,pre:.25,ks:1,roz:0,v:30,d:5.7,t:.3,r:.5,k:14,ot:.3,typ:'cepel',dlk:2.6,nat:.55,mel:1},
+srpy:{n:'Twin sickles',c:'#bfe8dc',p:'Every cut lunges at your target and opens a bleeding wound. After a dodge they strike from behind',e:'upir',kad:.17,nab:5,pre:.2,ks:1,roz:0,v:30,d:1.85,t:.3,r:.5,k:2,pc:.5,krit:.12,ot:.06,typ:'cepel',dlk:2.1,krv:1,mel:1}};
 // proměny: zbraň aspoň IV. úrovně a duše s druhého stupně dají novou zbraň se stejným základem. z = změněné hodnoty, poškození navíc o čtvrtinu
 export const EVO={
 brok:{n:'Widowmaker',p:'Twelve pellets, each piercing two targets',s:'prur',z:{ks:12,roz:.62,pr:3,nab:6,d:1.2,ot:.65}},
@@ -70,9 +70,9 @@ sekr:{n:'Headsman’s Set',p:'Two hatchets per throw with frequent crits',s:'kri
 bic:{n:'Nine Tails',p:'Three ropes in a wide fan',s:'broky',z:{ks:3,roz:1.1,d:2.9}},
 zalm:{n:'Day of Wrath',p:'Twenty burning pages that pierce',s:'ohen',z:{nab:20,pr:1,vl:{ohen:2}}},
 ladi:{n:'Perfect Pitch',p:'Most of the damage is shared, and the sound chills',s:'mraz',z:{rez:.8,nab:12,vl:{mraz:2}}},
-mec:{n:'The King’s Mercy',p:'The third blow also sends a cut flying through everyone ahead',s:'upir',z:{rezN:1,dlk:2.8,d:4.4}},
-palc:{n:'Family Vault',p:'Two aftershocks follow every quake',s:'vyb',z:{otr:2,d:7.8}},
-srpy:{n:'The Two Sisters',p:'Every cut lands twice',s:'mor',z:{dvoj:1,d:2}}};
+mec:{n:'The King’s Mercy',p:'The third blow also sends a cut flying through everyone ahead',s:'upir',z:{rezN:1,dlk:2.8,d:3.1}},
+palc:{n:'Family Vault',p:'Two aftershocks follow every quake',s:'vyb',z:{otr:2,d:5.9}},
+srpy:{n:'The Two Sisters',p:'Every cut lands twice',s:'mor',z:{dvoj:1,d:1.85}}};
 export const EVU=4,EVD=2,jmZ=w=>w.evo?EVO[w.id].n:ZB[w.id].n,poZ=w=>w.evo?EVO[w.id].p:ZB[w.id].p,jdeEvo=(w,D)=>!w.evo&&w.ur>=EVU&&(D[EVO[w.id].s]||0)>=EVD;
 // spojení: vzniknou, jakmile má hrdina všechny uvedené duše, a platí pro každou jeho zbraň
 export const SP={

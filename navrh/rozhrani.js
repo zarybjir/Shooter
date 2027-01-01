@@ -82,7 +82,7 @@ snim(G,C){if(G.dvur){DU.snim(G,C);return}if(!G.mz&&!mapa)hlaseniKrok();DU.rady(G
  const zc_=C.zarC(),wr=h.zbr[0],nb=Math.floor(wr.zar/zc_+.001),mxn=Math.round(C.zarM(wr)/zc_),zp=nb>=mxn?1:wr.zar/zc_-nb;for(const q of['#zr','#tx']){zapis($(q),'--p',zp.toFixed(2));zapis($(q),'--b',wr.s.bar)}if(this.zr_!==nb){this.zr_=nb;$('#zr').classList.toggle('p',nb>0);$('#tx').classList.toggle('p',nb>0);$('#tx').disabled=!nb;const t=mxn>1&&nb?String(nb):'';$('#zr em').textContent=t;$('#tx em').textContent=t}
  const pocet=$('#wp .naboje');
  if(pocet){
-  const mel=nabl(wr),ry=mel?Math.floor(wr.ryt||0):0,maxN=mel?RYT:wr.s.nab,n=mel?ry:Math.max(0,Math.ceil(wr.nab)),pr=!mel&&wr.pre>0;
+  const mel=nabl(wr),ry=mel?Math.floor(h.ryt||0):0,maxN=mel?RYT:wr.s.nab,n=mel?ry:Math.max(0,Math.ceil(wr.nab)),pr=!mel&&wr.pre>0;
   const k=[maxN,n,pr,mel].join('/');
   if(pocet.stav!==k){
    pocet.stav=k;pocet.classList.toggle('malo',!mel&&!pr&&n<=maxN*.25);pocet.classList.toggle('rada_',mel);pocet.classList.toggle('plna_',mel&&n>=RYT);
@@ -91,7 +91,7 @@ snim(G,C){if(G.dvur){DU.snim(G,C);return}if(!G.mz&&!mapa)hlaseniKrok();DU.rady(G
   }
  }
  if(h.hp>0&&h.hp<=h.mhp*.25&&G.boj&&!G.mz)tlukot();
- this.wi?.forEach((e,i)=>{const w=h.zbr[i];if(w)zapis(e,'--p',(nabl(w)?(w.ryt||0)/RYT:w.pre>0?1-w.pre/w.s.pre:w.nab/w.s.nab).toFixed(2));if(w){const n=Math.min(1,w.zar/zc_),b=e.parentNode;zapis(b,'--z',n.toFixed(2));if(b._na!==(n>=1)){b._na=n>=1;b.classList.toggle('na',b._na)}}});const sf=h.cer>0;if(this.sf!=sf){this.sf=sf;$('#wn').classList.toggle('sf',sf)}
+ this.wi?.forEach((e,i)=>{const w=h.zbr[i];if(w)zapis(e,'--p',(nabl(w)?(h.ryt||0)/RYT:w.pre>0?1-w.pre/w.s.pre:w.nab/w.s.nab).toFixed(2));if(w){const n=Math.min(1,w.zar/zc_),b=e.parentNode;zapis(b,'--z',n.toFixed(2));if(b._na!==(n>=1)){b._na=n>=1;b.classList.toggle('na',b._na)}}});const sf=h.cer>0;if(this.sf!=sf){this.sf=sf;$('#wn').classList.toggle('sf',sf)}
  // výdrž v pravém orbu; v první osobě se orby rozsvítí, jen když se s nimi něco děje
  {const v=C.vy,p=(h.vyd??v.plna())/v.plna();zapis($('#vy'),'--p',p.toFixed(3));if(this.zad_!=!!h.zad)$('#vy').classList.toggle('ma',this.zad_=!!h.zad);const k=p<.99,z=h.hp<h.mhp*.5||h.klidZ>G.t;if(this.vk!=k)$('#vy').classList.toggle('zi',this.vk=k);if(this.hk!=z)$('#hp').classList.toggle('zi',this.hk=z)}
  // čistá obrazovka: v boji zmizí mapa a tlačítka, nadpis a úkol jen na chvíli při změně
@@ -118,7 +118,7 @@ pohled(v){A.oci.zapni(v);ul.vol.fp=v?1:0;uloz();document.body.classList.toggle('
 // první osoba: zaměřovač, náboje, úskoky a šipky k hrozbám mimo záběr
 const zc=$('#zc'),zx=zc.getContext('2d');function zamer(G){const W=zc.width,x=zx,c=W/2,w=A.zb(),h=G.h;x.clearRect(0,0,W,W);x.lineCap='butt';const ob=(r,a,b,s,l)=>{x.strokeStyle='#0b090a';x.lineWidth=l+5;x.beginPath();x.arc(c,c,r,a,b);x.stroke();x.strokeStyle=s;x.lineWidth=l;x.beginPath();x.arc(c,c,r,a,b);x.stroke()};
  for(const[a,b,s]of A.oci.hrozby(G)){x.globalAlpha=s;ob(W*.36,a-Math.PI/2-.13,a-Math.PI/2+.13,b,s==1?16:9)}x.globalAlpha=1;if(G.hitT>0){let a=A.yaw-G.hitA;x.globalAlpha=Math.min(1,G.hitT*2);ob(W*.43,a-Math.PI/2-.4,a-Math.PI/2+.4,'#ff2a3a',18);x.globalAlpha=1}
- const n=Math.min(w.s.nab,40),pl=nabl(w)?(w.ryt||0)/RYT:w.pre>0?1-w.pre/w.s.pre:w.nab/w.s.nab;ob(W*.085,Math.PI*.15,Math.PI*.15+Math.PI*.7,'#0b090a88',5);ob(W*.085,Math.PI*.85-Math.PI*.7*pl,Math.PI*.85,w.pre>0?'#fff':w.s.bar,5);
+ const n=Math.min(w.s.nab,40),pl=nabl(w)?(h.ryt||0)/RYT:w.pre>0?1-w.pre/w.s.pre:w.nab/w.s.nab;ob(W*.085,Math.PI*.15,Math.PI*.15+Math.PI*.7,'#0b090a88',5);ob(W*.085,Math.PI*.85-Math.PI*.7*pl,Math.PI*.85,w.pre>0?'#fff':w.s.bar,5);
  const mez=12+Math.min(14,(h.zp||0)*8);
  for(const[p,q]of[[1,0],[-1,0],[0,1],[0,-1]]){x.strokeStyle='#0b090a';x.lineWidth=6;x.beginPath();x.moveTo(c+p*mez,c+q*mez);x.lineTo(c+p*(mez+14),c+q*(mez+14));x.stroke();x.strokeStyle='#f0e6d0';x.lineWidth=2.5;x.stroke()}
  if(h.pevne){x.strokeStyle='#d6e6f0';x.lineWidth=4;for(let i=0;i<4;i++){const b=i*Math.PI/2+Math.PI/4;x.beginPath();x.arc(c,c,W*.115,b-.16,b+.16);x.stroke()}}

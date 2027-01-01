@@ -70,7 +70,7 @@ ladi(x,y,z,a,c,k){E().kresba(Z.vlna,x,z,1.4,.26,c,.8);p(D.zar,x,y,z,0,0,0,.1,.4*
 // nablízko: krátký řez přes tělo a krev po směru seku, palice tupě rozhodí úlomky
 mec(x,y,z,a,c,k,kr){sek(x,y,z,a+(R()-.5)*.9,kr?1.1:.75,c,.07);rozstrik(D.kapka,x,y,z,a,1.1,kr?11:6,9,C.S.S.krev,.05,.035,20,.5);rozstrik(D.jiskra,x,y,z,a+PI/2,.5,kr?6:2,14,c,.022,.008,14,.2)},
 srpy(x,y,z,a,c,k,kr){sek(x,y,z,a+(R()<.5?.8:-.8),.5,c,.05);rozstrik(D.kapka,x,y,z,a,1.5,kr?8:3,7,C.S.S.krev,.04,.03,20,.45)},
-palc(x,y,z,a,c,k,kr){rozstrik(D.ulomek,x,y*.8,z,a,1.6,kr?9:5,8,'#cfc6b2',.07,.045,22,.55);rozstrik(D.kour,x,y*.7,z,a,1.4,2,3,'#9a9286',.16*k,.5*k,0,.45);p(D.zasah,x,y*.8,z,0,0,0,.1,.3*k,.7*k,c,.55)},
+palc(x,y,z,a,c,k,kr){rozstrik(D.ulomek,x,y*.8,z,a,1.6,kr?9:5,8,'#cfc6b2',.07,.045,22,.55);rozstrik(D.kour,x,y*.7,z,a,1.4,3,3,'#9a9286',.18*k,.6*k,0,.5)},
 kosa(x,y,z,a,c,k){sek(x,y,z,a+(R()-.5)*1.2,1.5,c,.22);rozstrik(D.jiskra,x,y,z,a+PI/2,.6,6,15,c,.035,.01,14,.3)}};
 function dopad(w,x,y,z,a,kr){if(C.sim||C.ef.cs.t-tD<.012&&C.ef.cs.t>=tD)return;tD=C.ef.cs.t;DOPAD[w.id](x,y,z,a,w.s.bar,F1()?.4:1,kr,w.s.bar2)}
 // ---------- nástup sekundárního útoku ----------

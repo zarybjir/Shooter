@@ -284,6 +284,10 @@ def _(i, r):
 # ================= zbraně nablízko: švih, závěr řady (_t) a dopad do těla (_z); materiál zásahu přidává hra (d_maso, d_kost…) =================
 @Z('mec', 'mec', 5, -17, o=.18, p=2, mx=2, ostr=.27, spod=.16)
 def _(i, r): return sloz((0, svih(i, .24, -11, 0)), (.012, svih(i + 2, .22, -19, -2, lp=2100)), (.03, kus('blade_0' + V('123', i), None, .22, pul=-7, g=-17, nab=.02)), (.03, uder(98, 66, .1, -12, nab=.012)))
+@Z('mec_b', 'mec', 4, -17, o=.18, p=2, mx=2, ostr=.29, spod=.1)
+def _(i, r): return sloz((0, svih(i + 2, .2, -7, 0)), (.02, svih(i, .22, -14, -3, lp=3000)), (.045, kus('swish-' + V(['6', '2', '9', '4'], i), None, .16, pul=-7, g=-6, nab=.02)), (.05, kus('sword-knife-clash-' + V(['05', '11', '09', '05'], i), None, .2, pul=-6 - i, g=-19, nab=.03, t60=.4)), (.04, uder(112, 78, .08, -14, nab=.012)))
+@Z('mec_y', 'mec', 4, -14.5, o=.2, p=3, mx=1, ostr=.22, spod=.3, d_=2)
+def _(i, r): return sloz((0, kus('Deep Break ' + V(['6', '1', '9', '8'], i), None, .3, pul=-7, g=0)), (0, kus('Wet Break ' + V(['4', '10', '2', '5'], i), None, .28, pul=-8, g=-2)), (.006, kus('blade_0' + V('132', i), None, .16, pul=-13, g=-6)), (.02, kus('bones_rattle/' + str(i), None, .14, pul=-6, g=-9)), (0, uder(92, 44, .2, 0, k=2.8)))
 @Z('mec_t', 'mec', 3, -14.5, o=.28, p=3, mx=1, ostr=.24, spod=.22, d_=2)
 def _(i, r): return sloz((0, svih(i + 1, .42, -17, 0)), (.05, svih(i, .34, -10, -2)), (.09, svih(i + 3, .3, -23, -1, lp=1600)), (.11, kus('sword-knife-clash-' + V(['09', '05', '11'], i), None, .5, pul=-13, g=-15, nab=.03, t60=.9)), (.1, uder(84, 50, .22, -6, nab=.02)))
 @Z('mec_z', 'mec', 5, -19, o=.1, p=2, mx=2, ostr=.25, spod=.2)
@@ -302,8 +306,10 @@ def _(i, r): return sloz((0, svih(i + 1, .22, -19, 0, lp=1800)), (.0, svih(i, .2
 def _(i, r): return sloz((0, kus('wood_cracking_03', None, .26, pul=-9 - i, g=-3, nab=.05)), (.05, kus('bfh1_rock_falling_02', .05 + .12 * i, .34, pul=-5, g=-5, nab=.06, lp=2600)))
 @Z('palc_p', 'palc', 2, -22, o=.2, p=3, mx=1, ostr=.2, spod=.2)
 def _(i, r): return sloz((0, kus('metal_slam_01', None, .22, pul=-11 - i, g=-4, lp=2400)), (0, kus('wood_slam_03', None, .2, pul=-8, g=-2)), (0, uder(92, 70, .14, -4)))
-@Z('palc_d', 'palc', 4, -12.5, o=.36, p=3, mx=2, ostr=.18, spod=.34, sat=1.9, d_=3)
-def _(i, r): return sloz((0, kus('cannon_hit_wall_no_splash', None, .55, pul=-4 - i % 3, g=0)), (0, kus('wood_slam_0' + V('23', i), None, .3, pul=-10, g=-4)), (.01, kus('bfh1_rock_falling_02', .05 + .1 * i, .7, pul=-3 - i % 2, g=-4)), (0, uder(78, 36, .34, 1, k=3)), (.03, kus('mud_' + V(['03', '18', '19'], i), None, .3, pul=-7, g=-8)))
+@Z('palc_d', 'palc', 4, -12, o=.5, p=3, mx=2, ostr=.18, spod=.34, sat=1.9, d_=3)
+def _(i, r): return sloz((0, kus('cannon_hit_wall_no_splash', None, .55, pul=-4 - i % 3, g=0)), (0, kus('wood_slam_0' + V('23', i), None, .3, pul=-10, g=-4)), (.01, kus('bfh1_rock_falling_02', .05 + .1 * i, .7, pul=-3 - i % 2, g=-4)), (0, uder(78, 36, .42, 1, k=3)), (.03, kus('mud_' + V(['03', '18', '19'], i), None, .3, pul=-7, g=-8)),
+        # dlouhé doznění: sesouvající se kamení a hluboké dunění
+        (.1, kus('bfh1_rock_falling_0' + V('1348', i), None, 1.1, pul=-8, g=-9, nab=.05, t60=1.3)), (.24, kus('bfh1_rock_falling_0' + V('8413', i), None, .9, pul=-4, g=-14, nab=.04, t60=1.1)), (.06, uder(52, 34, 1.1, -9, k=2.4, nab=.05)))
 @Z('palc_k', 'palc', 3, -14.5, o=.3, p=3, mx=1, ostr=.24, spod=.2, d_=2)
 def _(i, r): return sloz((0, kus('metal_slam_01', None, .4, pul=-5 - i, g=0)), (.005, kus('metal_0' + V('77', i), None, .4, pul=-9 + i, g=-5)), (.02, kus('Deep Break ' + V(['6', '9', '1'], i), None, .25, pul=-6, g=-3)), (0, uder(88, 48, .2, -3)))
 @Z('palc_z', 'palc', 5, -17, o=.14, p=2, mx=2, ostr=.18, spod=.3)
