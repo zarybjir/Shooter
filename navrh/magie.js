@@ -17,16 +17,18 @@ export function magie(C,I,dt,mraz){
  if(G.sut.length&&G.sut[0].t>14)G.sut=G.sut.filter(o=>o.t<14);
  for(let i=0;i<3;i++)h.mg[i]=max(0,(h.mg[i]||0)-dt);
  if(!G.boj||G.boj.kon)return;
- kouzla(G).forEach((V,i)=>{const chci=i?I.mag2:I.mag;if(h.mg[V.b]>0||!(chci||C.dotyk))return;
+ kouzla(G).forEach((V,i)=>{const chci=i?I.mag2:I.mag;if(h.mg[V.b]>0||!(chci||C.dotyk)||G.up.namesic||G.up.inkoust&&(h.hp<4||!chci&&h.hp<h.mhp*.5))return;
   if(G.mn.tich){if(chci)C.ui.vzal('Spells are silenced');return}
-  if(sesli(C,V,chci,mraz,1)){h.mg[V.b]=max(3,(V.cd-(st(G,V.b*NV+7)?2:0)-(varianty(G,V.b).includes('ryc')?4:0))*G.mn.kouz*(G.um.m_rych?.8:1));if(G.um.g_l)for(let q=0;q<3;q++)if(q!=V.b)h.mg[q]=max(0,(h.mg[q]||0)-3);if(G.um.m_dvoj&&(h.uKz=(h.uKz||0)+1)%4==0)h.mg[V.b]=.6;(h.mgM||(h.mgM=[]))[V.b]=h.mg[V.b]}})
+  if(sesli(C,V,chci,mraz,1)){h.mg[V.b]=max(3,(V.cd-(st(G,V.b*NV+7)?2:0)-(varianty(G,V.b).includes('ryc')?4:0))*G.mn.kouz*(G.um.m_rych?.8:1));if(G.up.inkoust)h.mg[V.b]=.9;if(G.um.g_l)for(let q=0;q<3;q++)if(q!=V.b)h.mg[q]=max(0,(h.mg[q]||0)-3);if(G.um.m_dvoj&&(h.uKz=(h.uKz||0)+1)%4==0)h.mg[V.b]=.6;(h.mgM||(h.mgM=[]))[V.b]=h.mg[V.b]}})
 }
+// kouzlo bez čekání a bez klávesy (relikvie, břemena); i = pozice nasazeného kouzla
+export function kouzli(C,i=0){const l=kouzla(C.G),V=l[i%max(1,l.length)];return V&&C.G.boj&&!C.G.boj.kon?sesli(C,V,0,C.mraz,1):false}
 function sesli(C,V,chci,mraz,k){
  const G=C.G,h=G.h,S=C.S,{id,c,b}=V,M=st(G,b*NV+7),X=new Set(varianty(G,b)),sir=X.has('sir'),d=e=>hypot(e.x-h.x,e.z-h.z),R0=16;
  const vidim=()=>G.foes.filter(e=>!e.dead&&!(e.sn>0)&&!(e.nehm>0)&&!e.klam&&d(e)<R0&&S.vidi(h.x,h.z,e.x,e.z)).sort((a,b)=>d(a)-d(b));
  const cil=vidim(),r=(({otres:M?8.1:5.4,led:7.5,puls:8,dluh:9,mor:10,polter:6,seance:12,stin:12})[id]||16)*(sir?1.4:1),blizko=cil.filter(e=>d(e)<r),n=q=>q+(sir?2:0);
  if(k==1&&!blizko.length&&(!chci||['hrob','blesk','zaval','ohen','mor','dluh','zlato'].includes(id))){if(chci)C.ui.vzal('No target in range');return false}
- const sila=(1+G.vi*.15)*k*(G.um.m_sil?1.3:1)*(G.kouzS||1),{x,z,a}=h,tref=new Set;
+ const sila=(1+G.vi*.15)*k*(G.um.m_sil?1.3:1)*(G.kouzS||1)*(C.Q.kouzS()||1),{x,z,a}=h,tref=new Set;
  const znak=(x,z,r,m=.75,i=0)=>C.fx({k:'runa',x,z,r,c,i,t:m,m});
  const zasah=(e,q,o=3)=>{tref.add(e);C.zran(e,q*sila,atan2(e.x-x,e.z-z),o);C.jiskry(e.x,1,e.z,12,c,11);C.svetlo(e.x,1,e.z,4,c,.3)};
  const blesk=e=>C.fx({k:'blesk',x,z,x2:e.x,z2:e.z,c,t:.26,m:.26});

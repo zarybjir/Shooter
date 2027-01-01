@@ -51,7 +51,7 @@ function zasyp(j){
  const G=C.G,S=C.S,p=j.p.filter(e=>!e.dead),n=p.length,v=plno(j);if(!n)return;
  j.pryc=1;G.jamy=G.jamy.filter(q=>q!=j);
  for(const e of p){e.jam=null;e.sn=0;C.smrt(e,0,{pad:1,hrob:1,past:1})}
- S.rek({id:0},j.x,j.z,'hrob',{prazdny:1});S.ob=[...S.ob];G.pohr=(G.pohr||0)+n;C.U.pohrbeno(n,j.x,j.z);
+ S.rek({id:0},j.x,j.z,'hrob',{prazdny:1});S.ob=[...S.ob];G.pohr=(G.pohr||0)+n;C.Q.pohrbeno(n,{x:j.x,z:j.z,jama:1,dr:j.dr,p});
  // kdo šel do země zaživa, nechá po sobě silnější epitaf
  for(const e of p)if(!e.mala&&!e.vst)C.ep.dej(e.k,1);
  C.zar(min(60,8*v));C.vy.vrat(8*v);C.hodM(j.x,j.z,n+(v>3?2:0));
@@ -90,7 +90,7 @@ function krok(dw){
  const G=C.G,h=G.h;krokHlina(G,dw);
  for(const j of G.jamy){
   j.p=j.p.filter(e=>!e.dead);if(!j.p.length){j.t=0;continue}
-  j.t-=dw;
+  if(!G.nevyl)j.t-=dw;
   // čím méně času zbývá, tím výš se škrábou
   j.p.forEach((e,i)=>e.sn=1-min(.72,.32+.36*(1-j.t/j.m)+.05*sin(G.t*7+i*2)));
   if(j.t>0)continue;
@@ -100,7 +100,7 @@ function krok(dw){
 }
 // hlína od rýče letí za hrdinu a do stran
 function odhod(o,h,q){if(C.sim)return;const a=atan2(o.x-h.x,o.z-h.z);hazej(C.G,h.x+sin(a)*.9+cos(a)*.5*q,h.z+cos(a)*.9-sin(a)*.5*q,18,{v:3.6,vy:3.4,y:1.1,s:.3,a:a+1.45*q,ro:.9})}
-return{zacni,kopKrok,kopUtni,osad,otevri,chytni,vylez,kraj,cil,krok}}
+return{zasyp,zacni,kopKrok,kopUtni,osad,otevri,chytni,vylez,kraj,cil,krok}}
 // jáma s nepřáteli má zelený obrys, který se se zbývajícím časem stahuje
 export function kresliJamy(C,sv,X,t,na){
  const{G,S}=C;let n=0;
