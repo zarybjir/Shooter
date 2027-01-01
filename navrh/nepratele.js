@@ -40,7 +40,7 @@ k(e,dt,d,a,c){if(e.st=='jde'){toc(e,c.vi?a:c.sm,dt,9);if(d>1.2)jdi(e,c.sm+(d>3?.
  else if(e.st=='nap'){toc(e,a,dt,e.t>.16?9:0);if(e.t<=0){e.st='utok';e.t=.15}}else{e.wx=sin(e.a)*11;e.wz=cos(e.a)*11;if(!e.zas&&d<1.05){e.zas=1;C.uder(e)}if(e.t<=0)odd(e,.45)}},
 krysa(e,dt,d,a,c){if(e.st=='jde'){const b=e.ut2>0?a+PI*.75*e.sm:d<6&&c.vi?a+.8*e.sm*min(1,d/5):c.sm;e.ut2=(e.ut2||0)-dt;e.a+=uh(b-e.a)*min(1,dt*9);jdi(e,e.a);if(e.t<0&&d<2.8&&c.hz&&c.vi&&!(e.ut2>0))nap(e,.5,2.6,false,'kous')}
  else if(e.st=='nap'){toc(e,a,dt,e.t>.14?16:0);if(e.t<=0){e.st='utok';e.t=.2}}else{e.wx=sin(e.a)*13.5;e.wz=cos(e.a)*13.5;if(!e.zas&&d<.95){e.zas=1;C.uder(e)}if(e.t<=0){e.sm*=-1;e.ut2=.9;vol(e,.9)}}},
-netopyr(e,dt,d,a,c){e.y=1.5+sin(e.f*.35)*.18;if(e.st=='jde'){const b=d>6?a+.5*e.sm:d<3.4?a+PI*.7*e.sm:a+PI/2*e.sm;e.a+=uh(b-e.a)*min(1,dt*5);jdi(e,e.a);if(e.t<0&&d<7&&c.hz)nap(e,.6,6,false,'nalet')}
+netopyr(e,dt,d,a,c){e.y=1.5+sin(e.f*.35)*.18;if(e.st=='jde'){const b=!c.vi?c.sm:d>6?a+.5*e.sm:d<3.4?a+PI*.7*e.sm:a+PI/2*e.sm;e.a+=uh(b-e.a)*min(1,dt*5);jdi(e,e.a);if(e.t<0&&d<7&&c.hz)nap(e,.6,6,false,'nalet')}
  else if(e.st=='nap'){toc(e,a,dt,e.t>.2?14:0);if(e.t<=0){e.st='utok';e.t=.5}}else{e.wx=sin(e.a)*14.5;e.wz=cos(e.a)*14.5;e.y=1.1;if(!e.zas&&d<.95){e.zas=1;C.uder(e)}if(e.t<=0){e.sm*=-1;vol(e,1.5)}}},
 nafouk(e,dt,d,a,c){if(e.st=='jde'){toc(e,c.vi?a:c.sm,dt,5);jdi(e,c.sm);if(e.t<0&&d<2.1)nap(e,.95,2.4,false,'puk')}else if(e.st=='nap'){if(e.t<=0){e.sam=1;C.smrt(e,a)}}},
 // líheň stojí a vypouští krysy a netopýry
@@ -104,7 +104,7 @@ zvonik(e,dt,d,a,c){const G=C.G;if(e.st=='jde'){toc(e,a,dt,7);okraj(e,d<5?a+PI:d>
 // Duch: nejde zasáhnout, dokud neútočí; objeví se za zády a sekne do kříže
 // Přízrak: nejde zasáhnout, dokud neútočí. Objeví se za zády i s dvojníky, předzvěst má jen ten pravý
 duch(e,dt,d,a,c){const h=C.G.h,o=C.obdel();if(e.klam){toc(e,a,dt,8);if(e.t<=0){e.dead=1;C.kour(e.x,1,e.z,7,.8,['#dff0ff','#7fa8e0'],4)}return}
- if(e.st=='jde'){if((e.dlz=(e.dlz||0)+dt)<9)e.nehm=.12;/* první vteřiny ho jde trefit jen při výpadu, potom vybledne a jde trefit pořád */toc(e,a,dt,8);jdi(e,d>6?a:a+PI/2*e.sm,d>6?e.v:e.v*.7);e.dal=d<9.5?0:(e.dal||0)+dt;if(e.t<0&&c.zb&&(d<9.5||e.dal>4)){let x,z,b;const kde=q=>{x=cl(h.x+sin(q)*2.3,o.x0+1,o.x1-1);z=cl(h.z+cos(q)*2.3,o.z0+1,o.z1-1);return!C.S.pev(x,z)};for(const u of[0,.8,-.8,1.6,-1.6,2.4,-2.4,PI]){b=h.a+PI+u+(R()-.5)*.8;if(kde(b))break}if(C.S.pev(x,z))return;zmiz(e,[x,z],['#dff0ff','#7fa8e0']);e.a=atan2(h.x-x,h.z-z);const zl=R()<.4;nap(e,.56,3.4,zl,'kriz');for(const q of[-.7,.7])pruh(e.x-sin(e.a+q)*.6,e.z-cos(e.a+q)*.6,e.a+q,5.2,.85,.56,{od:e,zl});for(let i=1;i<=(e.elit?3:2);i++)if(kde(b+i*6.283/(e.elit?4:3))){const f=nepr('duch',x,z,0,{klam:1,sn:0,hp:.5,max:.5,st:'nap',ut:'kriz',a:atan2(h.x-x,h.z-z)});f.t=f.nt=e.t;C.kour(x,1,z,5,.7,['#dff0ff','#7fa8e0'],3)}}}
+ if(e.st=='jde'){if((e.dlz=(e.dlz||0)+dt)<9)e.nehm=.12;/* první vteřiny ho jde trefit jen při výpadu, potom vybledne a jde trefit pořád */toc(e,a,dt,8);jdi(e,!c.vi?c.sm:d>6?a:a+PI/2*e.sm,d>6||!c.vi?e.v:e.v*.7);e.dal=d<9.5?0:(e.dal||0)+dt;if(e.t<0&&c.zb&&(d<9.5||e.dal>4)){let x,z,b;const kde=q=>{x=cl(h.x+sin(q)*2.3,o.x0+1,o.x1-1);z=cl(h.z+cos(q)*2.3,o.z0+1,o.z1-1);return!C.S.pev(x,z)};for(const u of[0,.8,-.8,1.6,-1.6,2.4,-2.4,PI]){b=h.a+PI+u+(R()-.5)*.8;if(kde(b))break}if(C.S.pev(x,z))return;zmiz(e,[x,z],['#dff0ff','#7fa8e0']);e.a=atan2(h.x-x,h.z-z);const zl=R()<.4;nap(e,.56,3.4,zl,'kriz');for(const q of[-.7,.7])pruh(e.x-sin(e.a+q)*.6,e.z-cos(e.a+q)*.6,e.a+q,5.2,.85,.56,{od:e,zl});for(let i=1;i<=(e.elit?3:2);i++)if(kde(b+i*6.283/(e.elit?4:3))){const f=nepr('duch',x,z,0,{klam:1,sn:0,hp:.5,max:.5,st:'nap',ut:'kriz',a:atan2(h.x-x,h.z-z)});f.t=f.nt=e.t;C.kour(x,1,z,5,.7,['#dff0ff','#7fa8e0'],3)}}}
  else if(e.st=='nap'){if(e.t<=0){ruch('sek');e.st='utok';e.t=.12}}else if(e.st=='utok'){if(e.t<=0)odd(e,1.15)}},
 // Jezdec: projede celou místnost a nechá za sebou oheň
 // Bezhlavý jezdec: projede celou místnost a nechá za sebou oheň, mezi nájezdy hází vlastní lebku, která se odráží od zdí
@@ -175,7 +175,7 @@ function krok(dt0){const G=C.G,h=G.h,S=C.S,ry=(1+min(.18,G.vi*.011))*G.mn.ry*(G.
   if(!fl&&vv&&C.jam.chytni(e,dt0,od))continue;
   // propast: odhozený nepřítel spadne, jinak ji obchází
   if(!fl&&!e.boss&&!e.elit&&od>4&&S.dl(e.x/2|0,e.z/2|0)==8){e.pad=1;C.smrt(e,atan2(e.kx,e.kz),{pad:1});continue}
-  if(e.k=='loutk'||e.k=='loutl')e.nz=0;else if((e.k=='duch'||e.k=='netopyr')&&(e.st=='jde'||e.k=='netopyr'))e.nz=0;else if(e.k!='lihen')e.nz=S.srazka(e,e.rt||(e.boss?e.r:min(.95,e.r)),e.k=='lebka'||e.k=='duch'||e.st=='skok'||e.st=='let',!fl&&od<=4);if(C.fp&&!(e.y>1)&&e.st!='utok'&&e.st!='beh'&&e.st!='drz'&&e.st!='prsten'){const o=.8+(e.rt||e.r)*.7,x=e.x-h.x,z=e.z-h.z,l=hypot(x,z);if(l<o&&l>.01){e.x=h.x+x/l*o;e.z=h.z+z/l*o;S.srazka(e,e.rt||(e.boss?e.r:min(.95,e.r)))}}if(e.lod&&hranice(e,e.r))e.nz=1;if(e.nz&&e.boss&&e.nz!==1)C.rozbij(e.nz,9);
+  if(e.k=='loutk'||e.k=='loutl')e.nz=0;else if(e.k!='lihen')e.nz=S.srazka(e,zdR(e),e.k=='lebka'||e.k=='duch'||e.k=='netopyr'||e.st=='skok'||e.st=='let',!fl&&od<=4);if(C.fp&&!(e.y>1)&&e.st!='utok'&&e.st!='beh'&&e.st!='drz'&&e.st!='prsten'){const o=.8+(e.rt||e.r)*.7,x=e.x-h.x,z=e.z-h.z,l=hypot(x,z);if(l<o&&l>.01){e.x=h.x+x/l*o;e.z=h.z+z/l*o;S.srazka(e,zdR(e))}}if(e.lod&&hranice(e,e.r))e.nz=1;if(e.nz&&e.boss&&e.nz!==1)C.rozbij(e.nz,9);
   if(e.nz&&e.naraz>0&&od>9){e.naraz=0;const b=atan2(e.kx,e.kz),z=e.nz;e.kx=e.kz=0;ruch('kamen');C.otres(.3,b);C.jiskry(e.x,1,e.z,12,'#fff',14);C.U.zed(e);if(z!==1)C.rozbij(z,5);C.zran(e,(2+od*.16)*mira('hp',G.vi),b)}}
  G.foes=G.foes.filter(e=>!e.dead);
  // paprsky
@@ -183,4 +183,6 @@ function krok(dt0){const G=C.G,h=G.h,S=C.S,ry=(1+min(.18,G.vi*.011))*G.mn.ry*(G.
  // pruhy: po předzvěsti udeří v celé délce
  for(const p of G.pruhy){p.t-=dt0*ry;if(p.t<=0&&!p.ho){if(p.od&&(p.od.dead||p.od.zm>0||p.od.st=='omr')){p.ho=1;p.t=-9;continue}p.ho=1;p.t=.001;p.z2=.2;if(!(p.zv=G.pruhy.some(q=>q!=p&&q.z2>.17))){ruch('sek');C.otres(.4)}const dx=h.x-p.x,dz=h.z-p.z,u=dx*sin(p.a)+dz*cos(p.a),q=abs(dx*cos(p.a)-dz*sin(p.a));if(u>-.2&&u<p.l&&q<p.w/2+.15){if(p.od&&p.zl){if(C.uder(p.od)=='par'){for(const r of G.pruhy)if(r.od==p.od&&!r.ho)r.ho=1,r.t=-9}}else C.rana(p.x+sin(p.a)*(u-1),p.z+cos(p.a)*(u-1),4)}}if(p.ho&&p.z2>0){p.t=.001;p.z2-=dt0;if(p.z2<=0)p.t=-9}}G.pruhy=G.pruhy.filter(p=>p.t>0)}
 const sign=Math.sign;
+// odstup od zdi: postavy jsou shora o třetinu větší než jejich míra, proto i odstup; zdmi neprojde nikdo, ani přízrak a netopýr
+function zdR(e){return e.rt||(e.boss?e.r:min(.95,max(.42,e.r*1.3)))}
 return{nepr,misto,vetaP:FA.vetaP,vyvolej:FA.vyvolej,nepratele:krok}}
