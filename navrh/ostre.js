@@ -3,7 +3,7 @@
 import{T,U,LIT}from'./jadro.js';import{vyska}from'./podzemi.js';
 const{min,max,random:R}=Math,K=new T.Color;
 // od 20 výš jde o plochu natočenou ke kameře kolem bodu A, směr k B jí dá jen otočení; ostatní se táhnou od A k B
-export const O={jazyk:0,vejir:1,stopa:2,dym:3,duse:4,vzduch:5,rez:6,jiskra:7,paprsek:8,svetlo:9,ohen:10,hvezda:20,zasah:21,roj:22,puk:23};
+export const O={jazyk:0,vejir:1,stopa:2,dym:3,duse:4,vzduch:5,rez:6,jiskra:7,paprsek:8,svetlo:9,ohen:10,hvezda:20,zasah:21,roj:22,puk:23,kriz:24};
 const VS=`attribute vec4 iA,iB,iC,iD;varying vec3 q;varying vec4 c,d;varying vec2 e;varying vec3 vW;
 void main(){vec3 a=(viewMatrix*vec4(iA.xyz,1.)).xyz,b=(viewMatrix*vec4(iB.xyz,1.)).xyz,s=b-a,m;c=vec4(iC.rgb*iC.rgb*(iC.rgb*.31+.69),iC.a);d=iD;float L=length(s);vW=mix(iA.xyz,iB.xyz,position.y*.5+.5);
  if(iD.x<19.5){s/=max(L,1e-4);float y=position.y*.5+.5,w=mix(iA.w,iB.w,y);m=mix(a,b,y);vec3 o=cross(s,normalize(m));o/=max(length(o),1e-4);m+=o*position.x*w;q=vec3(position.x*w,y,w);}
@@ -42,6 +42,8 @@ void main(){float ty=d.x,p=d.y,s=d.z*37.,k=d.w,x=q.x/max(q.z,1e-4),y=q.y,A=0.;ve
  else if(ty<21.5){// záblesk zásahu: hroty se sevřou podél směru rány
   float r=length(q.xy),an=atan(x,q.y),D=.15*(1.-p)-r;for(int i=0;i<9;i++){if(float(i)>=k)break;float g=h(vec2(float(i),s)),a0=(g-.5)*2.1+(mod(float(i),3.)<.5?3.14159:0.),l=(.35+.65*h(vec2(float(i)+7.,s)))*(abs(a0)>2.?.6:1.),u=abs(mod(an-a0+3.14159,6.2832)-3.14159);D=max(D,(l*pow(max(0.,1.-u/.34),3.4)-r)*.8);}
   D=min(D,(r-p*p*.5)*2.);A=hr(D);o=mix(mix(c.rgb,vec3(1.,.85,.6),.35)*2.2,vec3(1.,.97,.9)*6.,smoothstep(.0,.16,D));}
+ else if(ty>23.5){// krátká čtyřcípá jiskra: dva úzké paprsky přes sebe, delší po směru rány
+  vec2 v=abs(q.xy);float l=1.-p*.5,D=max(.15*pow(max(0.,1.-v.y/l),1.6)-v.x,.13*pow(max(0.,1.-v.x/(l*.66)),1.6)-v.y);D=max(D,.17*(1.-p)-length(q.xy));A=hr(D*2.);o=mix(mix(c.rgb,vec3(1.,.85,.6),.3)*2.4,vec3(1.,.97,.9)*6.,smoothstep(.0,.07,D));}
  else if(ty>22.5){// prasknutí výbuchu: krátké nestejné hroty do všech stran a žhavý střed
   float r=length(q.xy),an=atan(x,q.y),D=.34*(1.-p)*(.8+.5*n(vec2(an*2.+s,s)))-r;for(int i=0;i<11;i++){if(float(i)>=k)break;float a0=(float(i)+.7*(h(vec2(float(i),s))-.5))/k*6.2832,l=.34+.64*h(vec2(float(i)+7.,s)),u=abs(mod(an-a0+3.14159,6.2832)-3.14159);D=max(D,(l*pow(max(0.,1.-u/.42),2.4)-r)*.8);}
   D=min(D,(r-p*p*p*.6)*2.);A=hr(D);o=mix(mix(c.rgb,vec3(1.,.8,.5),.4)*2.,vec3(1.,.95,.86)*6.,smoothstep(.0,.17,D-p*.06));}

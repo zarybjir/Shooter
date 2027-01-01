@@ -18,10 +18,10 @@ export function usti(C,id,m,g){
  // nasycená čelist: z tlamy stoupají zelené duše, ať je silná salva poznat i shora
  if(id=='lebk'&&C.ef&&!C.G.mz){const w=C.zb(),t=C.G.t,pl=w.hlt>=3;if(pl&&!(w.sytT<=t&&t-w.sytT<.09)){const k=C.fp?.45:1,n=w.sytP?1:7;w.sytT=t;for(let i=0;i<n;i++)C.ef.p(D.duch,p.x+(Math.random()-.5)*.2*k,p.y+.1*k,p.z+(Math.random()-.5)*.2*k,(Math.random()-.5)*(n>1?3:.7)*k,(1.1+Math.random())*k,(Math.random()-.5)*(n>1?3:.7)*k,.55,.16*k,.3*k,'#6dff8e',.75,0,1,.3,0,.3)}w.sytP=pl?1:0}
 }
-// výstřel: při prvním snímku vypustí plamen a kouř (rukopis.js). Světlo na okolí je malé, teplé a zhasne do tří snímků; co nehoří, nesvítí vůbec.
+// výstřel: při prvním snímku vypustí plamen a kouř (rukopis.js). Světlo na okolí je malé, teplé a trvá dva snímky; co nehoří, nesvítí vůbec.
 const SVIT={brok:1,revo:.75,samo:.45,dvoj:.5,puska:1.2,mozd:.9,kadi:.6};
 export function vyboj(C,f,p,X,zare,sv){
  const u=C.usti?.id===f.id&&C.usti.fp==C.fp?C.usti:f,k=(SVIT[f.id]||0)*(1+.35*(f.sil||0));
  if(!f.ef){f.ef=1;C.ruk.usti(f.w,u,f.u,f.sil||0)}
- if(k&&p<.6)sv.dej(u.x+Math.sin(f.u)*.8,u.z+Math.cos(f.u)*.8,2+1.5*k,'#ffdcae',k*.5*(1-p/.6));
+ /* dva snímky, slabé a před ústím: osvětlí dlažbu a nepřítele ve směru rány, ne zem pod hrdinou */if(k&&p<.2)sv.dej(u.x+Math.sin(f.u)*2.4,u.z+Math.cos(f.u)*2.4,2.6+1.2*k,'#ffdcae',k*(p<.1?.17:.1));
 }
