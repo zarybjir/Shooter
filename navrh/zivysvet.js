@@ -17,8 +17,8 @@ const KOLIK=[[16,24,5,0,6],[9,20,8,6,0],[8,22,6,5,11],[14,20,3,3,6],[4,14,3,7,0]
 const STROM={hrbVrba:[2,2.5],vesStrom:[1,1.5]},CHR={hrobkaF0:[[-2.15,1.2],[2.15,1.2]],hrobkaF1:[[-2.15,1.2],[2.15,1.2]],hrobkaF2:[[-2.15,1.2],[2.15,1.2]]};
 // sochy s druhou pózou; null = jen se otočí
 const SOCHY={hrbAndel:'zsAndel',hrbSocha:'zsSocha',andel_placici:'andel_otoceny',andel_otoceny:'andel_placici',socha:null};
-// co se umí rozpadat: [polovina délky, výška, hloubka, trosky (null = má vlastní), 1 = kámen, zvětšení trosek]
-const NABYTEK={lavice:[1,1.1,.7,'zsVrakD',0],chrLavice:[1.95,1.25,.8,'zsVrakD',0],vesLavice:[2.1,1.1,1,'zsVrakD',0],chrZpoved:[1.85,2.7,1.5,'zsVrakZ',0],hrbRakve:[1.1,1.2,1.5,'zsVrakR',0],katRakve:[.6,1.9,1.6,'zsVrakR',0],rakevO:[.6,.7,1.2,'zsVrakR',0],bedna:[.6,.8,1,'zsVrakD',0,.62],stolek:[.7,.8,.9,'zsVrakD',0,.6],clun:[1.1,.7,1,'zsVrakD',0],plotek:[.9,.9,.5,'zsVrakD',0,.7],sarkofagV:[1,1.5,2,null,1],nahrob:[.5,1.1,.5,'zsVrakK',1,.9],krizek:[.4,1.1,.4,'zsVrakK',1,.7]};
+// co se umí rozpadat: [polovina délky, výška, hloubka, trosky (null = má vlastní), 1 = kámen, 2 = sarkofág, zvětšení trosek]
+const NABYTEK={lavice:[1,1.1,.7,'zsVrakD',0],chrLavice:[1.95,1.25,.8,'zsVrakD',0],vesLavice:[2.1,1.1,1,'zsVrakD',0],chrZpoved:[1.85,2.7,1.5,'zsVrakZ',0],hrbRakve:[1.1,1.2,1.5,'zsVrakR',0],katRakve:[.6,1.9,1.6,'zsVrakR',0],rakevO:[.6,.7,1.2,'zsVrakR',0],bedna:[.6,.8,1,'zsVrakD',0,.62],stolek:[.7,.8,.9,'zsVrakD',0,.6],clun:[1.1,.7,1,'zsVrakD',0],plotek:[.9,.9,.5,'zsVrakD',0,.7],sarkofagV:[1,1,1,null,2],nahrob:[.5,1.1,.5,'zsVrakK',1,.9],krizek:[.4,1.1,.4,'zsVrakK',1,.7]};
 const POC={zsHavS:24,zsHavL:24,zsKri:48,zsKrysa:60,zsDira:16,zsLano:24,zsRetez:16,zsRam:24,zsKonz:16,zsAndel:3,zsSocha:3,zsTris1:24,zsTris2:24,zsPuk:24,zsVrakD:24,zsVrakR:12,zsVrakZ:6,zsVrakK:20};
 const MNOZ=[1,1,.8,.6,.45,.3],HT=3.4/* výška modelu viselec i s provazem */,ST=.95,SC=.86;
 export function zivysvet(C){const S=C.S,patra=new WeakMap;let F=null,nab=0,wId=null,t=0;
@@ -102,7 +102,7 @@ function krokK(q,dt){const hr=C.G.h,l=q.typ=='lustr'?7:q.L+(q.typ=='telo'?HT*q.s
 const nakl=(a,tx,tz)=>[-(tx*sin(a)+tz*cos(a)),tx*cos(a)-tz*sin(a)],visi=(n,x,y,z,a,tx,tz,s,sy=s)=>{const[rx,rz]=nakl(a,tx,tz);S.d[n].dej(x,y,z,s,rx,a,rz,sy)};
 function kresliK(q){if(q.typ=='lustr'){const[rx,rz]=nakl(q.a,q.ax,q.az),H=q.y;S.d.chrLustr?.dej(q.x+sin(q.ax)*H,H-H*cos(q.ax)*cos(q.az),q.z+sin(q.az)*H,q.v.s||1,rx,q.a,rz);return}
  if(q.ram){if(!C.fp&&vyskaV({...q.ram,a:0,v:1},C.G.h)<.75)return;S.d.zsRam.dej(q.x,q.y,q.z-1.15,1)}const L=q.L,ex=q.x+sin(q.ax)*L,ez=q.z+sin(q.az)*L,ey=q.y-L*cos(q.ax)*cos(q.az);if(L>.05)visi('zsLano',q.x,q.y,q.z,0,q.ax,q.az,q.typ=='retez'?1.3:1,L);
- if(q.typ=='telo'){/* model stojí na počátku, otáčí se kolem horního konce provazu */const[rx,rz]=nakl(q.a,q.bx,q.bz),H=HT*q.s;C.ms.dej('viselec',ex+sin(q.bx)*H,ey-H*cos(q.bx)*cos(q.bz),ez+sin(q.bz)*H,{a:q.a,s:q.s,rx,rz,c:[1.5,1.46,1.38]})}else visi('zsRetez',ex,ey,ez,q.a,q.ax*1.15,q.az*1.15,1)}
+ if(q.typ=='telo'){/* model stojí na počátku, otáčí se kolem horního konce provazu */const[rx,rz]=nakl(q.a,q.bx,q.bz),H=HT*q.s;C.ms.dej('viselec',ex+sin(q.bx)*H,ey-H*cos(q.bx)*cos(q.bz),ez+sin(q.bz)*H,{a:q.a,s:q.s,rx,rz,c:[2,1.95,1.85]})}else visi('zsRetez',ex,ey,ez,q.a,q.ax*1.15,q.az*1.15,1)}
 // ---------- chrliče ----------
 function krokC(f,dt,na){const hr=C.G.h;if((f.chT-=dt)<0){/* vybere se jeden, který má hrdinu před sebou */const l=f.chr.filter(c=>c.ziv&&!(c.t>0)&&hypot(c.x-hr.x,c.z-hr.z)<15&&na(c.x,c.z,0)&&abs(uh(atan2(hr.x-c.x,hr.z-c.z)-c.a))<1.5);if(l.length){l[R()*l.length|0].t=5+R()*4;f.chT=6+R()*9}else f.chT=2}
  for(const c of f.chr){let y=0,n=0;if(c.t>0){c.t-=dt;y=max(-1.25,min(1.25,uh(atan2(hr.x-c.x,hr.z-c.z)-c.a)));n=min(.5,atan2(c.y-1,hypot(hr.x-c.x,hr.z-c.z)))}const v=(c.t>0?.95:.5)*dt;c.h+=max(-v,min(v,y-c.h));c.nh+=max(-v*.5,min(v*.5,n-c.nh))}}
@@ -118,7 +118,7 @@ function kresli(dt,c0,sv,X,na){if(!jde())return;krok(dt);const f=F,hr=C.G.h,m=mn
  for(let i=ceil(f.hav.length*m);i--;){const h=f.hav[i];if(h.st!='pryc'&&na(h.x,h.z-h.y*.5,2+h.y*.4)&&(h.st=='let'||vid(h.x,h.z)))kresliH(h,X,c0)}
  for(const d of f.dir){if(!na(d.x,d.z,4)||!vid(d.x,d.z+1))continue;S.d.zsDira.dej(d.x,0,d.z,1);if(d.st=='pryc')continue;for(let i=ceil(d.l.length*max(.5,m));i--;){const k=d.l[i];if(k.pryc)continue;const b=k.v>2;S.d.zsKrysa.dej(k.x,b?abs(sin(c0*17+k.f))*.07:0,k.z,1.35,b?sin(c0*17+k.f)*.16:k.v?0:.03*sin(c0*11+k.f),k.a,0)}}
  for(const q of f.kyv)if(na(q.x,q.z,q.dal?7:4)&&(q.dal?!S.plan||S.vis[floor(q.z/2)*MW+floor(q.x/2)]>.2:vid(q.x,q.z)))kresliK(q);
- for(const c of f.chr){if(!na(c.x,c.z,4)||!vid(c.x,c.z+1))continue;if(c.zed){if(!C.fp&&vyskaV({...c.zed,a:0,v:1},hr)<.75)continue;S.d.zsKonz.dej(c.x,c.y,c.z-.68,1.3)}globalThis.BEZS||sv.dej(c.x+sin(c.a)*1.1,c.z+cos(c.a)*1.1,3.6,'#b4c6ea',.55,c.y+1.2);C.ms.dej('chrlic',c.x,c.y,c.z,{a:c.a,s:c.s,c:[2.5,2.5,2.6],cast:{head:[c.nh,c.h,c.h*.14]}})}
- for(const v of f.posk){const N=NABYTEK[v.n||v.typ],q=v.s||1;if(na(v.x,v.z,3))dil(N[4]?'zsPuk':v.po>1?'zsTris2':'zsTris1').dej(v.x,v.y||0,v.z,N[0]*q,v.nx||0,(v.typ?v.ry:v.a)||0,v.nz||0,N[1]*q,N[2]*q)}
+ for(const c of f.chr){if(!na(c.x,c.z,4)||!vid(c.x,c.z+1))continue;if(c.zed){if(!C.fp&&vyskaV({...c.zed,a:0,v:1},hr)<.75)continue;S.d.zsKonz.dej(c.x,c.y,c.z-.68,1.3)}sv.dej(c.x+sin(c.a)*1.1,c.z+cos(c.a)*1.1,3.6,'#b4c6ea',.55,c.y+1.2);C.ms.dej('chrlic',c.x,c.y,c.z,{a:c.a,s:c.s,c:[2,2,2.1],cast:{head:[c.nh,c.h,c.h*.14]}})}
+ for(const v of f.posk){const N=NABYTEK[v.n||v.typ],q=v.s||1;if(na(v.x,v.z,3))dil(N[4]>1?'zsPukS':N[4]?'zsPuk':v.po>1?'zsTris2':'zsTris1').dej(v.x,v.y||0,v.z,N[0]*q,v.nx||0,(v.typ?v.ry:v.a)||0,v.nz||0,N[1]*q,N[2]*q)}
  for(const v of f.vraky)if(na(v.x,v.z,3)&&vid(v.x,v.z))dil(v.n).dej(v.x,0,v.z,v.s,0,v.a,0)}
 return C.zs={vlna,hluk,rana,trosky,krok,kresli,get f(){return stav()}}}
