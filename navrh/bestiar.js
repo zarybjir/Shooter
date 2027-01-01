@@ -1,6 +1,6 @@
 // Skenovaní nepřátelé z Meshy (osm druhů): vlastní kostra a klipy, herní světlo a stín. Načtou se předem, do té doby a při chybě kreslí původní díly (?modely=classic).
 import * as T from './lib/three.module.min.js';
-import{U,LIT}from'./jadro.js';
+import{U,LIT}from'./jadro.js';import{telo,casKlipu,casUtoku}from'./kosti.js';
 // vrcholy rovnou ve světě: matice kostí už obsahují polohu postavy
 const KOSTI=`#include <common>
 #include <skinning_pars_vertex>
@@ -64,6 +64,7 @@ async function nacti(jmeno){
  }
 }
 const JAS={};
+
 const STIN=new T.ShaderMaterial({vertexShader:KOSTI+`void main(){mat4 s=skinWeight.x*getBoneMatrix(skinIndex.x)+skinWeight.y*getBoneMatrix(skinIndex.y)+skinWeight.z*getBoneMatrix(skinIndex.z)+skinWeight.w*getBoneMatrix(skinIndex.w);gl_Position=projectionMatrix*viewMatrix*s*vec4(position,1.);}`,fragmentShader:'void main(){gl_FragColor=vec4(1.);}',side:T.DoubleSide,colorWrite:false});
 export function bestiar(scene,stiny,prog){
  const cache=new Map(),slib=new Map(),pool=new Map(),active=new Map(),disabled=new URLSearchParams(location.search).get('modely')==='classic';
@@ -101,7 +102,7 @@ export function bestiar(scene,stiny,prog){
   const [name,height]=druhy[e.k];
   if(!cache.has(name))priprav(e.k);
   const make=cache.get(name);if(!make)return false;
-  let v=active.get(e);
+  let v=active.get(e),nova=!v;
   if(!v){
    v=pool.get(e.k).pop()||make();active.set(e,v);
    if(!v.root.parent){scene.add(v.root);stiny?.()?.add(v.stin)}
@@ -111,7 +112,7 @@ export function bestiar(scene,stiny,prog){
   const s=scale*e.s,d=e.zm>0?0:Math.min(dt,.06),dist=Math.hypot(e.x-v.x,e.z-v.z);
   if(d>0)v.speed+=(Math.min(8,dist/d/s)-v.speed)*(1-Math.exp(-14*d));
   v.x=e.x;v.z=e.z;
-  const attack=e.st==='nap'||e.st==='utok'||e.st==='beh';
+  const attack=e.st==='nap'||e.st==='utok'||e.st==='beh'||v.action===v.actions.Attack&&v.action.time<v.action.getClip().duration*.96&&e.st!=='omr'&&!(v.hit>0);
   if(e.bl>0&&!v.flash)v.hit=.26;v.flash=e.bl>0;v.hit-=d;
   const hit=v.hit>0||e.st==='omr';
   const key=attack?'Attack':hit?'Hit':v.speed>2.2?'Run':v.speed>.1?'Walk':'Idle';
@@ -120,12 +121,13 @@ export function bestiar(scene,stiny,prog){
    v.action?.fadeOut(.11);a.reset().fadeIn(v.action ? .11 : .001).play();v.action=a;
    if(key==='Attack'||key==='Hit'){a.setLoop(T.LoopOnce,1);a.clampWhenFinished=true}
    else a.time=(Math.abs(e.f||e.x*13+e.z)%1)*a.getClip().duration;
-   if(key==='Attack'&&e.st==='utok')a.time=a.getClip().duration*.5
   }
   a.timeScale=key==='Walk'||key==='Run'?T.MathUtils.clamp(v.speed*a.getClip().duration/(key==='Run'?2.35:1.26),.56,1.8):1;
-  if(e.st==='nap'&&e.nt>0){a.time=a.getClip().duration*.5*T.MathUtils.clamp(1-e.t/e.nt,0,1);a.timeScale=0}
+  if(key==='Attack')casUtoku(v,a,e,d);
+  // nohy a tělo nad klipem řídí kosti.js; klip chůze drží krok s nohama
+  if(v.K&&!nova&&(key==='Walk'||key==='Run')){a.time=casKlipu(v,a);a.timeScale=0}
   v.mix.update(d);v.root.visible=true;v.root.scale.setScalar(s*height/v.h);
-  v.root.rotation.y=e.a||0;
+  telo(v,e,e.k,s*height/v.h,d,ground,nova);
   v.root.position.set(e.x,ground+(e.y||0)+(e.k==='lebka'?-.5*height*s:e.k==='duch'?.16*s:0),e.z);
   const ob=bl[3]>=1.5?Math.floor(bl[3]*.5+.02):0;v.ob.value=OBA[ob];v.ti.set(bl[0],bl[1],bl[2],Math.max(0,(bl[3]||0)-2*ob));v.stin.visible=true;
   const weapon=parts?.zbr,hand=v.mesh.skeleton.getBoneByName('HandR');
@@ -136,5 +138,5 @@ export function bestiar(scene,stiny,prog){
   }
   return true
  }
- return {reset,draw,smrt,predem}
+ return {reset,draw,smrt,predem,ziv:active}
 }
