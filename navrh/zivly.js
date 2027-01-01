@@ -30,7 +30,7 @@ function krystal(o){const G=C.G,v=o.typ=='krystalV'?1:0,r=v?2.7:1.9;(G.sul||(G.s
 // odpich: rýhou přes místnost po předzvěsti proteče bronz
 function odpich(){const G=C.G,h=G.h,o=C.obdel(),sv=R()<.5,n=1+(G.vi>13);for(let i=0;i<n;i++){const q=(i?(R()<.5?-1:1)*(4+R()*3):(R()-.5)*3),x=sv?h.x+q:o.x0,z=sv?o.z0:h.z+q,l=sv?o.z1-o.z0:o.x1-o.x0,a=sv?0:PI/2,p={x,z,a,l,w:1.7,t:2.3,m:2.3,nab:0,bronz:1};G.pruhy.push(p);(G.tav_||(G.tav_=[])).push({p,x,z,a,l,t:2.3+3.4,te:0})}ruch('nabitoS');ruch('retez')}
 function krok(dw){const G=C.G,S=C.S,P=S.P,h=G.h,boj=G.boj&&!G.boj.kon;
- if(P==3){const T0=PRILIV,p=G.pril||(G.pril={t:T0.cyklus*.45,v:0});if(boj||p.v>.02){p.t+=dw;const f=p.t%T0.cyklus,z=T0.cyklus-T0.drzi;if(f>z-T0.varuje&&!p.va){p.va=1;ruch('voda');C.ui.vzal('The water is rising')}if(f<z-T0.varuje)p.va=0;const c=boj&&f>z?1:f>z-T0.varuje&&boj?.22:0;p.v+=(c-p.v)*min(1,dw*(c>p.v?1.1:.8))}G.voda=p.v;
+ if(P==3){const T0=PRILIV,p=G.pril||(G.pril={t:T0.cyklus*.45,v:0});if(boj||p.v>.02){p.t+=dw;const f=p.t%T0.cyklus,z=T0.cyklus-T0.drzi;if(f>z-T0.varuje&&!p.va){p.va=1;ruch('voda');C.ui.vzal('The water is rising')}if(f<z-T0.varuje)p.va=0;const c=S.plan?.sucho?-.16:boj&&f>z?1:f>z-T0.varuje&&boj?.22:0;p.v+=(c-p.v)*min(1,dw*(c>p.v?1.1:.8))}G.voda=p.v;
   if(p.v>.6){h.oh=0;for(const o of G.zle)o.t-=dw*4;for(const o of G.ohne)o.t-=dw*3;for(const e of G.foes)if(e.oh>0)e.oh=max(0,e.oh-dw*6);if(R()<dw*8)C.ef.bublina?.(h.x+(R()-.5)*16,h.z+(R()-.5)*11)}
   for(const e of G.foes)e.brod=p.v>.6&&!PLAVE.has(e.k)&&!e.boss?.68:1;h.brod=p.v>.6?.84:1}
  else{G.voda=0;h.brod=G.m?.utop||G.hlad>.5?.84:1;if(P!=4)for(const e of G.foes)e.brod=1}
@@ -38,7 +38,7 @@ function krok(dw){const G=C.G,S=C.S,P=S.P,h=G.h,boj=G.boj&&!G.boj.kon;
  if(P==5){if(boj&&G.mb?.typ!='boss'||boj&&G.rez!='kobka'&&!G.boss){G.odT=(G.odT??9)-dw;if(G.odT<=0){G.odT=max(9,17-G.vi*.25)+R()*4;odpich()}}}
  if(G.tav_?.length){for(const v of G.tav_){v.t-=dw;if(!v.te&&v.p.ho){v.te=1;ruch('plamen');v.t=3.4}if(v.te&&boj){for(const e of G.foes)if(!e.dead&&!(e.sn>0)&&!['topic','odlitek','lebka','netopyr'].includes(e.k)&&vRyze(v,e,v.sw||.8)){e.oh=min(8,(e.oh||0)+dw*14);e.ohS=max(e.ohS||1,sila());e.oht=1.4}if(!v.hr&&vRyze(v,h,.72)&&h.sk<=0)C.rana(h.x-h.vx,h.z-h.vz,3)}}G.tav_=G.tav_.filter(v=>v.t>0&&(boj||v.te))}}
 const vRyze=(v,e,w)=>{const dx=e.x-v.x,dz=e.z-v.z,u=dx*sin(v.a)+dz*cos(v.a);return u>0&&u<v.l&&Math.abs(dx*cos(v.a)-dz*sin(v.a))<w};
-function kresli(cx,cz,sv,X,zare,na){const G=C.G,S=C.S,t=C.cas0,ut=G.m?.utop?G.m:null,vo=ut?.72:min(1,max(G.voda||0,G.hlad||0)),v=S.P==3||ut||G.hlad>0?.14+.86*vo:0;
+function kresli(cx,cz,sv,X,zare,na){const G=C.G,S=C.S,t=C.cas0,ut=G.m?.utop?G.m:null,vo=ut?.72:min(1,max(G.voda||0,G.hlad||0)),v=S.P==3||ut||G.hlad>0?(S.plan?.03:.14)+.86*vo:0;
  // hladina je v zatopené vsi, v síni, kterou vzala voda (jen v ní), a všude, kde ji zvedne G.hlad
  hl.visible=v>0;if(hl.visible){hl.position.set(cx,.035+.62*vo,cz);const u=hl.material.uniforms;u.uV.value=v;if(ut&&S.P!=3)u.uObd.value.set(ut.x0*2,ut.y0*2,ut.x1*2+2,ut.y1*2+2);else u.uObd.value.set(-999,-999,999,999)}
  for(const s of G.sul||[])if(na(s.x,s.z,3)){const q=min(1,s.t);X.disk.dej(s.x,.03,s.z,s.r,1,s.r,0,0,0,'#ffd8d0',.16*q);X.kruh.dej(s.x,.04,s.z,s.r,1,s.r,0,0,0,'#fff0ea',.5*q)}

@@ -24,7 +24,7 @@ const kruh=(m,o,r=1.7)=>{let q=null;const jde=K().odDveri(m);for(let i=0;i<30;i+
 const boje=()=>G_().mist.filter(m=>m.typ=='boj'),soused=m=>m.dv.filter(h=>!h.tajna).map(h=>h.a==m?h.b:h.a);
 const vlajka=()=>G_().zv||{};
 // ---------- rozmístění ----------
-function osad(){const G=G_();G.zv=null;if(G.kde==6||G.vedl)return;const B=boje(),bo=G.mist.find(m=>m.typ=='boss'),s=G.mist[0],moz=Object.keys(ZVL).filter(k=>!(G.zvB||(G.zvB=[])).includes(k)&&!(k=='zaplava'&&B.length<5)&&!(k=='zvonice'&&G.patro<1));let typ=window.ZVL_||los(moz.length?moz:Object.keys(ZVL));G.zvB.push(typ);if(G.zvB.length>5)G.zvB.shift();const z=G.zv={typ};
+function osad(){const G=G_();G.zv=null;if(G.kde==6||G.vedl||S.plan)return;/* souvislé patro má vlastní koncept (planHra.js) */const B=boje(),bo=G.mist.find(m=>m.typ=='boss'),s=G.mist[0],moz=Object.keys(ZVL).filter(k=>!(G.zvB||(G.zvB=[])).includes(k)&&!(k=='zaplava'&&B.length<5)&&!(k=='zvonice'&&G.patro<1));let typ=window.ZVL_||los(moz.length?moz:Object.keys(ZVL));G.zvB.push(typ);if(G.zvB.length>5)G.zvB.shift();const z=G.zv={typ};
  if(typ=='tunel'){const l=B.slice().sort((a,b)=>a.dal-b.dal),a=l[0],b=l[l.length-1],jdi=(z,c)=>()=>prejdi(c);z.a=a;z.b=b;const o={n:'The Old Tunnel',t:'It comes out on the far side of the floor.',c:ZVL.tunel[3],mod:'tunelO',ik:'schody',vic:1,bot:.35};const q=kruh(a,{...o}),w=kruh(b,{...o});q.f=jdi(q,w);w.f=jdi(w,q);a.zn=b.zn=1;z.kon=[q,w]}
  else if(typ=='zvonice'){const m=soused(s).find(m=>m.typ=='boj')||B.slice().sort((a,b)=>a.dal-b.dal)[0];m.zn=1;z.b=kruh(m,{n:'The Floor Bell',t:'One pull opens the last room. It will not be asleep any more.',c:ZVL.zvonice[3],mod:'zvonPa',ik:'ep_zvonik',bot:.3,f:zvon})}
  else if(typ=='zaplava'){z.l=poradi();znac()}
@@ -47,8 +47,8 @@ const BOJ_=new Set(['boj','ukol','straz']);
 function posun(){const G=G_(),z=G.zv;if(z.hot)return;let n=z.dal;if(n==G.m){z.od=null;const l=soused(z.m).filter(m=>BOJ_.has(m.typ)&&m!=G.m);if(!l.length)return;n=los(l)}z.od=z.m;z.m=n;n.zn=1;if(n.stav=='hotovo'||n.stav=='klid'&&!n.utop){n.stav='nova';n.pru=1;n.uk=null}kam();ruch('zvonecek2');C.ui.mapaK?.()}
 // ---------- háčky ze sestupu ----------
 // je poslední místnost otevřená?
-const otevreno=()=>{const G=G_(),z=vlajka();return z.zvon||!G.mist.some(m=>m.stav=='nova'&&m.typ!='boss')||(z.typ=='peceti'?z.l.every(m=>m.stav!='nova'&&m.stav!='boj'):G.vyc>=K().PECETI)};
-const proc=()=>{const G=G_(),z=vlajka();if(z.typ=='peceti'){const n=z.l.filter(m=>m.stav=='nova').length;return`Sealed. ${n} marked ${n==1?'hall keeps':'halls keep'} it shut`}const n=K().PECETI-G.vyc;return`Sealed. Clear ${n} more ${n==1?'hall':'halls'}`};
+const otevreno=()=>{if(C.pl?.jede())return C.pl.otevreno();const G=G_(),z=vlajka();return z.zvon||!G.mist.some(m=>m.stav=='nova'&&m.typ!='boss')||(z.typ=='peceti'?z.l.every(m=>m.stav!='nova'&&m.stav!='boj'):G.vyc>=K().PECETI)};
+const proc=()=>{if(C.pl?.jede())return C.pl.proc();const G=G_(),z=vlajka();if(z.typ=='peceti'){const n=z.l.filter(m=>m.stav=='nova').length;return`Sealed. ${n} marked ${n==1?'hall keeps':'halls keep'} it shut`}const n=K().PECETI-G.vyc;return`Sealed. Clear ${n} more ${n==1?'hall':'halls'}`};
 function zacatek(m){const G=G_(),z=vlajka();if(z.typ=='pruvod'&&!z.hot&&z.m==m){z.hot=m;const e=K().strazce(m);if(m.pru){m.b.H*=.35;m.b.T*=.4}if(!C.sim)G.casy.push({t:.5,f:()=>C.ui.vzal('The procession is here',true)});e.pru=1}
  if(m.typ=='boss'&&G.boss){const l=[G.boss,G.boss.druh].filter(Boolean);if(z.shoz)for(const e of l)e.hp=max(1,e.hp*.8);if(z.zvon)for(const e of l){e.hp=e.max*=1.22}}}
 // další odměny po vyčištění: [druh, doplňky]
