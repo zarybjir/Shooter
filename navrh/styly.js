@@ -91,7 +91,7 @@ krok(dt){const G=C.G,h=G.h,s=S();if(s.lt>0){s.lt-=dt;if(h.sk<=0){h.vx=sin(s.la)*
 // drtivá rána: kusy krunýře odletí do okolí
 function drt(e){const G=C.G,h=G.h,s=S(),n=s.tez,a=h.ska,x=h.x+sin(a)*1.9,z=h.z+cos(a)*1.9,r=2.4+.22*n,pl=n>=MAXK();umi();s.tz=G.t+.25;s.tzN=n;s.k=0;s.r=0;s.drT=G.t;ruch('udus');ruch('kamen');if(pl)ruch('vybuch');C.stopni(.04+.012*n);C.otres(.5+.12*n,a);C.chvej?.(1,.6,130+20*n);C.vy.vrat(6+2*n);
  const d=2.6*mira('lop',G.vi)*(1+C.stat('lopata')/100)*(.6+.3*n);for(const f of kol({x,z},r))if(!h.sh.has(f)){h.sh.add(f);C.zran(f,d,atan2(f.x-x,f.z-z),13,{lop:1})}
- C.fy.vlna(x,z,r+1.5,min(1,.4+.1*n));C.tlak(x,.6,z,.3+.1*n);C.fx({k:'kruh',x,z,r0:.5,r1:r+.8,t:.3,m:.3,c:'#d9a06c'});if(!C.sim){C.kour(x,.3,z,8+2*n,.9,['#6a4c34','#54463a','#8a684a'],6);C.trosky(x,z,8+4*n);C.syO?.drt(x,z,a,n)}
+ C.fy.vlna(x,z,r+1.5,min(1,.4+.1*n));C.tlak(x,.6,z,.3+.1*n);if(!C.sim){C.ef.kresba(1,x,z,1.3+.22*n,3.2,'#4a3322',.9);C.kour(x,.3,z,8+2*n,.9,['#6a4c34','#54463a','#8a684a'],6);C.trosky(x,z,8+4*n);C.syO?.drt(x,z,a,n)}
  if(u('kp_vln'))vlna(h,2+n);if(pl&&u('kp_jam')&&C.S.dl(x/2|0,z/2|0)==1&&!G.jamy.some(j=>hypot(j.x-x,j.z-z)<2.6)&&!C.S.blizko(x,z).some(o=>hypot(o.x-x,o.z-z)<o.r+1))C.jam.otevri({x,z})}
 // ---------- Messenger: převody ----------
 // s.g převod 0 až 5, s.gt za jak dlouho sám klesne. Dokonalé přebití hlásí Q.dokonale(w) z pocit.js, minutí w.pkZ
