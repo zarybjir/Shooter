@@ -8,7 +8,7 @@ export function brasna(C){
 const muze=()=>{const G=C.G,h=G.h;return h.zbr.length>1&&!(h.vym>0)&&h.hp>0&&!G.dvur};
 function prohod(){const h=C.G.h;C.G.vymN=(C.G.vymN||0)+1;h.zbr.reverse();C.prepocti();const w=h.zbr[0];w.pre=w.nab<=0?w.s.pre:0;h.tah=0}
 // dt s, chce = tlačítko prohození
-function krok(dt,chce){const h=C.G.h;if(chce){if(muze()){h.vym=VYM;h.vymH=0;h.tah=0;h.zbr[0].pre=0;ruch('vym')}else if(h.zbr.length<2&&!C.G.dvur)C.ui.vzal('No second weapon in the bag')}
+function krok(dt,chce){const h=C.G.h;if(chce){if(muze()){h.vym=VYM;h.vymH=0;h.tah=0;h.zbr[0].pre=0;ruch('vymena')}else if(h.zbr.length<2&&!C.G.dvur)C.ui.vzal('No second weapon in the bag')}
  if(!(h.vym>0))return;h.vym-=dt;if(!h.vymH&&h.vym<=VYM-ZA){h.vymH=1;prohod()}}
 return{krok,muze,prohod,VYM}}
 // průběh výměny pro pózu: 0 nic, 1 zbraň úplně dole
