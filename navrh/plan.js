@@ -44,7 +44,7 @@ lemy(b,r,n,l=2.4,krom=()=>false){for(const s of[-1,1])for(const[x,z,a]of kroky(b
 // hráz podle čáry: n model (délka l podél osy X), t druh dlaždice, sir polovina šířky, kde se nepustí; otv = [[x,z,poloměr]] průchody
 hraz(b,{n,l=2.4,t=6,sir=1.3,otv=[],s=1,sy=1,zn=0,kon=null,c}){const{S}=this;this.cary.push({b,otv,t});let x0=1e9,z0=1e9,x1=0,z1=0;for(const[x,z]of b){x0=min(x0,x);x1=max(x1,x);z0=min(z0,z);z1=max(z1,z)}const o=(x,z,r=0)=>otv.some(q=>hypot(q[0]-x,q[1]-z)<q[2]+r);
  for(const[x,z,k,d]of this.pruh(b,sir+2.2)){if(d<sir&&!o(x,z)&&(S.t[k]==1||S.t[k]==9||S.t[k]==3)){S.t[k]=t;if(t==6)S.pilire.add(k);this.bezZdi.add(k)}else if(d<sir+2.2&&!S.t[k])this.bezZdi.add(k)}
- if(n)for(const[x,z,a]of kroky(b,l))if(!o(x,z,-.2))this.stav.push({n,x,z,a:a-PI/2+(zn?PI:0),s,sy,c});
+ if(n)for(const[x,z,a]of kroky(b,l))if(!o(x,z,-.2))this.stav.push({hraz:1,n,x,z,a:a-PI/2+(zn?PI:0),s,sy,c});
  if(kon)for(const[x,z,r]of otv){const[,a]=odCary(x,z,b);for(const q of[-1,1])this.st(kon,x+sin(a)*r*q,z+cos(a)*r*q,{a:a-PI/2,r:.7})}}
 // velký model; r = poloměr překážky, rr = [[dx,dz,r]] více překážek v natočení modelu
 st(n,x,z,o={}){const{S}=this,a=o.a||0,v={n,x,z,a,s:o.s||1,sy:o.sy||o.s||1,y:o.y||0,c:o.c,dal:o.dal||0,strecha:o.strecha};this.stav.push(v);const p=(X,Z,r)=>S.ob.push({m:0,x:X,z:Z,typ:'_',r,hp:1e9,ry:0,s:1});if(o.r)p(x,z,o.r);for(const[dx,dz,r]of o.rr||[])p(x+(dx*cos(a)+dz*sin(a))*v.s,z+(dz*cos(a)-dx*sin(a))*v.s,r*v.s);return v}
@@ -66,9 +66,12 @@ hotovo(start,o={}){const{S,M,H}=this;
  for(const g of S.brany){const h=H.find(h=>(h.a==g.m||h.b==g.m)&&h.k.some(q=>g.k.includes(q)||g.k.includes(q-1)||g.k.includes(q+1)||g.k.includes(q-MW)||g.k.includes(q+MW)));g.h=h||H[0];g.h.br.push(g)}
  const d=new Map([[start,0]]),f=[start];for(const m of f)for(const h of m.dv){const q=h.a==m?h.b:h.a;if(!d.has(q)){d.set(q,d.get(m)+1);f.push(q)}}for(const m of M)m.dal=d.get(m)??9;
  return{cx:start.x,cz:start.z,mista:[],mist:M,hrany:H,kobka:1,plan:Object.assign(this,o)}}
-// dojde se od vchodu do středu každé zóny a ke každému místu v seznamu? (mřížka po metru, brány se počítají jako otevřené)
-souvisla(start,mista=[]){const{S,M}=this,W=MW*2,H=MH*2,B=new Uint8Array(W*H),V=new Uint8Array(W*H);for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const q=S.t[y*MW+x];if(!(q==1||q==2||q==4))for(const k of[0,1,W,W+1])B[y*2*W+x*2+k]=1}
+// dojde se od vchodu do středu každé zóny a ke každému místu v seznamu? (mřížka po metru, brány se počítají jako otevřené); zároveň spočítá vzdálenost pěšky
+souvisla(start,mista=[]){const zle=(this.obejdi(start),this.M.filter(m=>m.typ!='tajna'&&!this.dojde(m.x,m.z,1)).map(m=>m.n||m.typ)).concat(mista.filter(([x,z])=>!this.dojde(x,z,2)).map(q=>'místo '+q.join()));return zle.length?zle:null}
+obejdi(start){const{S}=this,W=MW*2,H=MH*2,B=new Uint8Array(W*H),V=new Uint8Array(W*H),D=this.DP=new Int16Array(W*H).fill(-1);for(let y=0;y<MH;y++)for(let x=0;x<MW;x++){const q=S.t[y*MW+x];if(!(q==1||q==2||q==4))for(const k of[0,1,W,W+1])B[y*2*W+x*2+k]=1}
  for(const o of S.ob){if(o.plo||o.hp<1e6)continue;const r=o.r+.45;for(let z=floor(o.z-r);z<=o.z+r;z++)for(let x=floor(o.x-r);x<=o.x+r;x++)if(x>=0&&z>=0&&x<W&&z<H&&hypot(x+.5-o.x,z+.5-o.z)<r)B[z*W+x]=1}
- const f=[floor(start.z)*W+floor(start.x)];V[f[0]]=1;while(f.length){const k=f.pop();for(const q of[k-1,k+1,k-W,k+W])if(!V[q]&&!B[q]){V[q]=1;f.push(q)}}this.V=V;
- const jde=(x,z,r=1)=>{for(let a=-r;a<=r;a++)for(let b=-r;b<=r;b++)if(V[(floor(z)+b)*W+floor(x)+a])return true;return false};const zle=M.filter(m=>!jde(m.x,m.z)).map(m=>m.n||m.typ).concat(mista.filter(([x,z])=>!jde(x,z,2)).map(q=>'místo '+q.join()));return zle.length?zle:null}
+ const f=[floor(start.z)*W+floor(start.x)];V[f[0]]=1;D[f[0]]=0;for(let i=0;i<f.length;i++){const k=f[i];for(const q of[k-1,k+1,k-W,k+W])if(!V[q]&&!B[q]){V[q]=1;D[q]=D[k]+1;f.push(q)}}this.V=V}
+dojde(x,z,r=1){for(let a=-r;a<=r;a++)for(let b=-r;b<=r;b++)if(this.V[(floor(z)+b)*MW*2+floor(x)+a])return true;return false}
+// kolik jednotek se jde od vchodu (po čtverečcích, šikmo o něco víc než doopravdy)
+pesky(x,z){let n=1e9;for(let a=-2;a<3;a++)for(let b=-2;b<3;b++){const d=this.DP[(floor(z)+b)*MW*2+floor(x)+a];if(d>=0&&d<n)n=d}return n}
 }

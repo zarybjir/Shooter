@@ -47,7 +47,7 @@ function souvisla(S,MW,MH,M){const W=MW*2,H=MH*2,V=new Uint8Array(W*H),ob=S.ob.f
 // rozvržení, kterým se nedá projít, se zahodí a udělá znovu
 export function kobka(S,MW,MH,patro,kde,O){
  // souvislé patro podle plánu; hlubiny a vedlejší patra zatím staví kobka
- if(!O&&PLANY[kde]&&!S.C.G?.hlub&&!globalThis.BEZ_PLANU){let K;for(let n=0;n<40;n++){S.ob=[];S.hroty=[];S.zar=[];S.tajne=[];K=PLANY[kde](S);if(!K.plan.chyba)return K}console.warn('plán patra nejde projít',K.plan.chyba)}
+ if(!O&&PLANY[kde]&&!S.C.G?.hlub&&!globalThis.BEZ_PLANU){let K;for(let n=0;n<400;n++){S.ob=[];S.hroty=[];S.zar=[];S.tajne=[];K=PLANY[kde](S);if(!K.plan.chyba)return K}console.warn('plán patra nejde projít',K.plan.chyba)}
  if(O){S.ob=[];S.hroty=[];S.zar=[];S.tajne=[];return jedna(S,MW,MH,patro,kde,O)}let K;for(let n=0;n<60;n++){S.ob=[];S.hroty=[];S.zar=[];S.tajne=[];K=jedna(S,MW,MH,patro,kde);if(kde==6||souvisla(S,MW,MH,K.mist))break}return K}
 // O = hotová osnova {M,H} vedlejšího patra (vedlejsi.js). Místnost si pak nese míry m.roz, téma m.temN a tvar m.tvar.
 function jedna(S,MW,MH,patro,kde,O0){
