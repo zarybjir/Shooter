@@ -175,6 +175,8 @@ function krok(dt0){const G=C.G,h=G.h,S=C.S,ry=(1+min(.18,G.vi*.011))*G.mn.ry*(G.
   if(!fl&&vv&&C.jam.chytni(e,dt0,od))continue;
   // propast: odhozený nepřítel spadne, jinak ji obchází
   if(!fl&&!e.boss&&!e.elit&&od>4&&S.dl(e.x/2|0,e.z/2|0)==8){e.pad=1;C.smrt(e,atan2(e.kx,e.kz),{pad:1});continue}
+  // kdo nad propastí zůstal stát (pomalé odhození, skok, který nedoletěl), po chvilce spadne, vůdce a boss se vrátí na kraj; dřív tam visel a nikdo na něj nedosáhl
+  if(!fl&&!e.le&&!['let','skok','pres','drz'].includes(e.st)&&S.dl(e.x/2|0,e.z/2|0)==8){if((e.nadP=(e.nadP||0)+dt)>.3){e.nadP=0;if(!e.boss&&!e.elit){e.pad=1;C.smrt(e,atan2(e.kx,e.kz)||e.a,{pad:1});continue}if(e.dbx!=null){e.x=e.dbx;e.z=e.dbz;e.kx=e.kz=0}}}else e.nadP=0;
   if(e.k=='loutk'||e.k=='loutl')e.nz=0;else if(e.k!='lihen')e.nz=S.srazka(e,zdR(e),e.k=='lebka'||e.k=='duch'||e.k=='netopyr'||e.st=='skok'||e.st=='let',!fl&&od<=4||e.st=='pres');if(C.fp&&!(e.y>1)&&e.st!='utok'&&e.st!='beh'&&e.st!='drz'&&e.st!='prsten'){const o=.8+(e.rt||e.r)*.7,x=e.x-h.x,z=e.z-h.z,l=hypot(x,z);if(l<o&&l>.01){e.x=h.x+x/l*o;e.z=h.z+z/l*o;S.srazka(e,zdR(e))}}if(e.lod&&hranice(e,e.r))e.nz=1;if(e.boss)C.drzArenu(e);if(e.nz&&e.boss&&e.nz!==1)C.rozbij(e.nz,9);
   if(e.nz&&e.naraz>0&&od>9){e.naraz=0;const b=atan2(e.kx,e.kz),z=e.nz;e.kx=e.kz=0;ruch('kamen');C.otres(.3,b);C.jiskry(e.x,1,e.z,12,'#fff',14);C.U.zed(e);if(z!==1)C.rozbij(z,5);C.zran(e,(2+od*.16)*mira('hp',G.vi),b)}}
  G.foes=G.foes.filter(e=>!e.dead);
