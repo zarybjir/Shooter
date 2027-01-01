@@ -77,6 +77,36 @@ function vybuch(x,z,r0,c='#ff8a2a',o={}){if(C.sim)return;const q=min(r0,5),led=o
  for(let i=N(5+q*2);i--;){const a=R()*6.283,v=3+R()*6;p(D.ulomek,x,.5,z,sin(a)*v,4+R()*6,cos(a)*v,.8+R()*.8,.05+R()*.07,.05,'#6a6058',1,24,.8,0,0,0,(R()-.5)*22,.9)}
  kresba(Z.spalenina,x,z,q*.95,5.5,c,.9);horko.push({ty:1,x,y,z,r:q*1.15,t:0,m:.32,s:.8},{ty:0,x,y:y+.6,z,r:q*.9,t:-.05,m:1.1,s:1.1})}
 // jiskry a krev: v = rychlost, a = směr, ro = rozptyl
+// Odezva materiálu sdílí dávku částic i omezení záblesků s ostatními zásahy.
+const kosti=new Set(['kostra','strel','drobek','lebka']);
+const plech=new Set(['potap','kat','zvonik','odlitek']);
+function dopad(e,d,a,o,konec=false){
+ if(C.sim||o.pad||(!konec&&(o.tik||d<=0)))return;
+ const x=e.x,z=e.z,y=(e.y||0)+(e.vzl||0)+(e.k=='drobek'?.42:e.mala?.72:1.2);
+ const smer=Number.isFinite(a)?a:0,led=e.zm>0&&!e.boss,kost=kosti.has(e.k);
+ const kov=plech.has(e.k)&&!(e.k=='kat'&&e.f2);
+ const n=konec?(e.mala?7:14):min(6,2+d*.8|0);
+ if(!led&&!kost&&!kov){
+  jiskry(x,y,z,n,C.S.S.krev,konec?19:15,smer,konec?.9:.7);
+  return
+ }
+ if(!konec&&e.hp<=0)return; // smrt už má vlastní dávku
+ const pocet=N(konec?(e.mala?5:10):min(5,n));
+ const jiskra=kov&&!led,barva=led?'#bceaff':kost?'#e1cfaa':'#ffb35c';
+ const posun=konec?0:min(.46,(e.r||.4)*.68);
+ const xx=x-sin(smer)*posun,zz=z-cos(smer)*posun;
+ for(let i=0;i<pocet;i++){
+  const b=smer+(konec?i*6.283/pocet+(R()-.5)*.4:(jiskra?PI:0)+(R()-.5)*2.1);
+  const v=(jiskra?5:1.6)+R()*(jiskra?7:3),vy=.65+R()*(konec?5:3);
+  if(jiskra)p(D.jiskra,xx,y,zz,sin(b)*v,vy,cos(b)*v,.16+R()*.23,.032,.009,i%3?barva:'#fff0c4',.9,22,1.6,0,0,.026);
+  else p(led?D.led:D.ulomek,xx,y,zz,sin(b)*v,vy,cos(b)*v,.56+R()*.42,.046+R()*.053,.024,barva,.96,21,.75,0,0,0,(R()-.5)*24);
+ }
+ if(pocet&&jiskra&&(cs.t-zT>.055||cs.t<zT)){
+  zT=cs.t;const r=F1()?.11:.23;p(D.zasah,xx,y,zz,0,0,0,.072,r,r*1.65,'#ffdea2',C.klidE?.24:.42)
+ }
+ if(pocet&&konec&&!C.klidE&&!e.mala)
+  p(D.kour,x,y*.72,z,sin(smer)*.65,.46,cos(smer)*.65,.44,.28,.96,led?'#bceaff':kost?'#cdbd9e':'#928478',.23,0,2,0,0,0,R()*2)
+}
 let zT=0;function jiskry(x,y,z,n,c,v=14,a=null,ro=PI){if(C.sim)return;const krev=c==C.S.S?.krev,f=F1();n=min(n,40);
  // hvězdice zásahu nejvýš jedna za chvilku, aby se u dávky neslévaly
  const hv=cs.t-zT>.035||cs.t<zT;if(hv)zT=cs.t;
@@ -98,7 +128,20 @@ function usti(u,a,r0,c,elev=0){if(C.sim)return;const f=F1(),k=r0*(f?.26:1),dx=si
  for(let i=N(3+r0*4);i--;){const b=a+(R()-.5)*.9,v=7+R()*11;p(D.jiskra,x,y,z,sin(b)*v,R()*3.4-1+elev*8,cos(b)*v,.12+R()*.2,.015,.008,c,1,14,1.5,0,0,.03)}}
 // rozpad nepřítele: žhavé vločky a duše stoupají z těla
 function popel(x,y,z,s,c,n){if(C.sim)return;for(let i=N(n);i--;){const a=R()*6.283,l=R()*.55*s;p(D.uhlik,x+sin(a)*l,y+R()*.8*s,z+cos(a)*l,sin(a)*.5,.7+R()*1.5,cos(a)*.5,.8+R()*1.1,.05+R()*.03,.02,c,1,-.25,.9,.55,R()*.25)}if(R()<n*.12)p(D.kour,x,y+.3,z,0,.7,0,.9+R()*.5,.3*s,.8*s,'#3a3634',.3,0,1,.25,0,0,(R()-.5),.35)}
-function duse(x,y,z,s,c='#9fd8ff'){if(C.sim)return;for(let i=0;i<3;i++)p(D.duch,x+(R()-.5)*.25,y+i*.2,z+(R()-.5)*.25,(R()-.5)*.6,1.7+i*.7,(R()-.5)*.6,1+R()*.5,.16*s,.24*s,c,.7,0,.5,.3,i*.08,.3);for(let i=N(5);i--;)p(D.uhlik,x+(R()-.5)*.6,y+R()*.4,z+(R()-.5)*.6,(R()-.5)*.6,1.4+R()*1.6,(R()-.5)*.6,.9+R()*.7,.055,.02,c,1,0,.5,.6)}
+function duse(x,y,z,s,c='#9fd8ff'){
+ if(C.sim)return;
+ // Nejdřív vystoupá světlé jádro, za ním se rozevřou dva tenčí prameny.
+ const a=R()*PI*2,r=min(1.6,max(.5,s||1)),jas=C.klidE?.48:.73;
+ for(let i=0;i<3;i++){
+  const bok=i==0?0:i==1?-1:1,dx=sin(a)*bok,dz=cos(a)*bok;
+  p(D.duch,x+dx*.06,y,z+dz*.06,dx*.54,i?1.86:2.65,dz*.54,1.08+R()*.22,
+    (i?.10:.17)*r,(i?.17:.25)*r,c,jas,0,.5,.26,i*.07,.3)
+ }
+ for(let i=N(5);i--;){
+  const u=a+i*2.4,dx=sin(u),dz=cos(u);
+  p(D.uhlik,x+dx*.34,y+R()*.4,z+dz*.34,-dx*.48,1.4+R()*1.6,-dz*.48,.9+R()*.45,.055,.02,c,jas,0,.5,.45)
+ }
+}
 // plamen, který občas vypustí uhlík; sila 0..1 podle velikosti
 const oh=(x,y,z,v,dt,c='#ff9a40')=>{if(C.sim||R()>dt*(1.2+v*2.4)*kv)return;p(D.uhlik,x+(R()-.5)*v*.5,y+v*.5,z+(R()-.5)*v*.5,(R()-.5)*.6,1+R()*1.4,(R()-.5)*.6,1+R()*1.3,.035+R()*.02,.015,c,1,-.35,.6,.7)};
 // prachový prstenec za tlakovou vlnou, blesk do země
@@ -119,5 +162,5 @@ let horko=[];
 function kresli(dt){for(const k of horko){k.t+=dt;if(k.t>=0&&k.t<k.m){const u=k.t/k.m;k.ty?ch.dej(1,k.x,k.y,k.z,k.r*(1-(1-u)**2.4)*1.35+.2,k.s*(1-u)):ch.dej(0,k.x,k.y+u*.9,k.z,k.r*(.7+u*.6),k.s*(1-u),k.x)}}horko=horko.filter(k=>k.t<k.m);for(const k of na)k.t+=dt;na=na.filter(k=>k.t<k.m);for(const k of na)if(k.t>=0&&(!C.na||C.na(k.x,k.z,k.r)))zem.dej(k.ty,k.x,k.z,k.r,k.t/k.m,k.c,k.a,k.f,k.ro)}
 // klidné efekty (výchozí): vlastní kruhy, runy, blesky a kouř jsou slabší, předzvěsti nepřátel (červená a zlatá) zůstávají v plné síle
 {const z=zem.dej.bind(zem),b=bl.dej.bind(bl);zem.dej=(ty,x,zz,r,p,c,a=1,f,ro)=>z(ty,x,zz,r,p,c,C.klidE&&c!='#ff3a2a'&&c!='#ffb222'?a*.55:a,f,ro);bl.dej=(ax,ay,az,bx,by,bz,w,c,a,s)=>b(ax,ay,az,bx,by,bz,C.klidE?w*.75:w,c,C.klidE?a*.72:a,s)}
-return C.ef={cs,ch,zem,bl,st,vz,p,N,kresba,vybuch,jiskry,kour,usti,popel,duse,vlnaPrach,hrom,runa,meteor,mlha,vypar,jinovatka,ohynek:oh,kresli,urci(n){kvN=n;kv=kv0*n*(C.klidE?.62:1)},klidne(v){C.klidE=v?1:0;cs.u.uKl.value=v?.7:1;kv=kv0*kvN*(v?.62:1)},vymaz(){cs.vymaz();na=[];horko=[]},konec(){cs.konec();zem.konec();bl.konec();st.konec();vz.konec();ch.konec()},get kv(){return kv}}}
+return C.ef={cs,ch,zem,bl,st,vz,p,N,kresba,vybuch,jiskry,dopad,kour,usti,popel,duse,vlnaPrach,hrom,runa,meteor,mlha,vypar,jinovatka,ohynek:oh,kresli,urci(n){kvN=n;kv=kv0*n*(C.klidE?.62:1)},klidne(v){C.klidE=v?1:0;cs.u.uKl.value=v?.7:1;kv=kv0*kvN*(v?.62:1)},vymaz(){cs.vymaz();na=[];horko=[]},konec(){cs.konec();zem.konec();bl.konec();st.konec();vz.konec();ch.konec()},get kv(){return kv}}}
 export{D};
