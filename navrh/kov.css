@@ -1,0 +1,16 @@
+/* Zvon nad hrobem */
+#u .men{align-self:center}
+#u h1{letter-spacing:.015em;background:repeating-linear-gradient(169deg,#0000 0 7px,#40241844 8px,#0000 9px),linear-gradient(#fff4d8 10%,#d1b592 62%,#8d7156);background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 3px 4px #000)}
+#u .umiracek{width:min(35vw,410px);height:auto;color:#c39b60;opacity:.85;margin:0 0 1.7vh}
+#u .men button.pr{background:linear-gradient(90deg,#6e1d128c,transparent 95%);color:#fff1cd;clip-path:none;border:0;border-left:2px solid #ca834e;box-shadow:none;text-shadow:0 2px 6px #000}
+#u .men button.pr::before{inset:calc(50% - 5px) auto auto -6px;width:10px;height:10px;transform:rotate(45deg);background:#ffd287;box-shadow:0 0 13px 3px #f94a19}
+#u .men button.pr.dru{background:none;border-left-color:#745d48;color:#cfbaa0}
+#u .men button.pr.dru::before{background:#886649;box-shadow:none}
+#u .men button.pr:is(:hover,:focus-visible,.ak){color:#fff5da;text-shadow:0 0 18px #ff692a;background:linear-gradient(90deg,#922f16b8,transparent)}
+#u .men .rada{border:0;background:none;margin-top:1vh}
+#uv .archiv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:14px;width:min(850px,100%);margin:4vh auto}
+#uv .archiv button{display:flex;align-items:center;text-align:left;gap:14px;padding:20px 14px;font:700 25px var(--nad);background:linear-gradient(95deg,#302522,#100e0e);color:#edd9b7;border:1px solid #856448}
+#uv .archiv svg{width:32px;height:32px}#uv .archiv u{margin-left:auto;font:600 16px var(--pis);text-decoration:none;color:#dfb06c}
+#uv .archiv button:is(:hover,:focus-visible,.ak){border-color:#ffbe72;color:white;background:#522318}
+@media(max-height:610px),(max-width:640px){#u .umiracek{display:none}#u .men{align-self:end}#u .men .rada{margin:0}}
+@media(forced-colors:active){#u h1{color:CanvasText}}

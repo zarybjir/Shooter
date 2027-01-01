@@ -27,6 +27,17 @@ void main(){vec3 n=normalize(d);float y=n.y,a=atan(n.x,-n.z);vec3 c=mix(vec3(.03
  vec3 r=normalize(cross(uM,vec3(0.,1.,0.))),v=cross(r,uM);vec2 q=vec2(dot(n,r),dot(n,v));float l=length(q),R=.15;
  c+=vec3(.20,.26,.36)*exp(-max(0.,l-R)*7.5)*.42+vec3(.34,.38,.44)*exp(-max(0.,l-R)*30.)*.5;
  if(l<R+.004&&dot(n,uM)>0.){vec2 m=q/R;float z=sqrt(max(0.,1.-dot(m,m)));vec2 s=m/(1.+z*.35);float mo=mr(s*.21+vec2(.13,.41)),kr=mr(s*.62+.2),e=texture2D(uDet,s*.62+.2+.006).r-texture2D(uDet,s*.62+.2-.006).r;vec3 b=vec3(.98,1.,1.02)*(.42+.62*smoothstep(.3,.62,mo)+.28*(kr-.5)+e*1.1);b*=.62+.38*z;c=mix(c,b*1.12,smoothstep(R+.004,R-.003,l));}
+ // Vzdálené věže v měsíční mlze, v úhlových souřadnicích oblohy.
+ float ax=abs(a-.335);
+ if(ax<.21 && y>.0){
+  float tx=abs(ax-.086),pil=abs(fract(ax/.026)-.5);
+  float lin=max(.192-ax*.78,.153-ax*.25+.043*max(0.,1.-pil*6.));
+  if(tx<.033)lin=max(lin,.233+.148*max(0.,1.-tx/.023)+.047*step(.027,tx));
+  if(tx<.0014||abs(y-.386)<.0015&&tx<.009)lin=max(lin,.397);
+  float okno=(1.-smoothstep(.09,.16,pil))*step(.118,y)*step(y,lin-.042)*step(.25,fract(y*35.));
+  vec3 kamen=vec3(.009,.013,.024)+vec3(.42,.134,.034)*okno;
+  c=mix(c,kamen,(1.-smoothstep(lin-.001,lin+.001,y))*smoothstep(.034,.18,y)*.92);
+ }
  if(uLev>.5){c+=vec3(.05,.06,.08)*smoothstep(.5,.75,texture2D(uDet,vec2(a*.23,y*2.2)).r)*smoothstep(.0,.15,y);gl_FragColor=vec4(mix(c,vec3(.03,.042,.066),1.-smoothstep(-.06,.09,y)),1.);return;}
  vec2 w=vec2(a*.42,y*1.5);float o=mr(w*vec2(.55,1.5)+vec2(uCas*.0022,0.)),o2=mr(w*vec2(.55,1.5)+vec2(uCas*.0022,0.)+vec2(.012,.03)),ob=smoothstep(.46,.72,o)*smoothstep(-.02,.1,y);c=mix(c,vec3(.03,.042,.066)+vec3(.42,.5,.64)*(.03+.55*exp(-l*4.2))*(.45+max(0.,o-o2)*5.),ob*mix(.86,.5,smoothstep(.3,.1,l)));
  // tři řady lesa, každá dál a světlejší
