@@ -175,6 +175,8 @@
 - Buňky kobky jsou 23×22 dlaždic (`BW`, `BH`), na jejich hranicích vedou venku cesty. Stejné míry (46×44 jednotek) má `venku.js` a shader podlahy v jadro.js.
 - Okrajové zdi kobky kreslí tenké modely s příponou `t` (`tenka` ve svet.js), vyrábějí se z tlustých. Okna jen nad zemí a jen tam, kde venku svítí lampa.
 - Každá vlastní střela se kreslí přes `misto(b,t)` ve strely.js: první snímek je přesně v ústí, posun za `DOB` vteřiny zmizí. Střela, která od hrdiny neletí (střílna, klon, klec), má `mimo:1`. Paprsek a blesk od hrdiny začínají v ústí přes `odUsti` v obraz.js.
+- Zásah má čtyři vrstvy: `bod` je ostrý záblesk na místě, `zasazen` úlomky podle látky cíle a rána na modelu (`C.best.rana`, pět míst v klidové póze, jen skenované modely), `posun` v odezva.js zlomí tělo od nohou po směru rány (`O[3]`, `O[4]`), `padl` je smrt. Nový nepřítel z kosti, kovu nebo mlhy patří do `MAT` v rukopis.js, jinak krvácí.
+- Poslední rána zásobníku a zásobník po dokonalém přebití mají `b.jas` (2 a 1) a `sil` u výstřelu, kreslí je `usti` a strely.js.
 - Střela je předmět nebo tenká ostrá stopa, nikdy záře ani kaluž na zemi. Plamen u ústí trvá 2 až 3 snímky a je bělavě teplý, barva zbraně je jen v lemu. Kruh `Z.vlna` ve vlastní barvě se sám změní v průhlednou kupoli vzduchu (`vlnaV`). Nic dlouhého nekresli rovnou svítivou čárou, lano a řetěz mají model a průvěs.
 - Vlastní střely a efekty nesmí být červené ani zlaté, to jsou barvy útoků. V první osobě hlídej jas efektů blízko kamery.
 - Poškození od zařízení a relikvií volat s `{past:1}`, jinak ho sníží pancíř.
