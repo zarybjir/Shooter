@@ -35,7 +35,7 @@ const mzn=o=>({krok:'',pre:0,truh:null,pos:null,zb:null,zdarma:volne(),...o});
 const volne=()=>kap('prehod')+(C.G.um.e_sle||0);
 function otevri(){const G=C.G;G.krizN=1;C.roz?.uloz();G.mz=mzn();G.stav='mezi';const s=round(st('sklizen')*(1+.03*zd()));if(s>0&&G.vlHot){G.mince+=s;G.sklM=s}else G.sklM=0;urok();dalsi()}
 // kobka: vyřídí nastřádané truhly a posily a vrátí se do hry
-function fronta(){const G=C.G;if(G.prvni==1&&G.mistC>1){G.prvni=2;G.bodN=(G.bodN||0)+2;C.ui.body_?.(G)}if(!G.truhly.length&&!(G.urov>0)&&!G.fronta?.length)return;G.mz=mzn({kob:1});G.stav='mezi';dalsi()}
+function fronta(){const G=C.G;if(G.prvni==1&&G.mistC>1){G.prvni=2;G.bodN=(G.bodN||0)+3;C.ui.body_?.(G)}if(!G.truhly.length&&!(G.urov>0)&&!G.fronta?.length)return;G.mz=mzn({kob:1});G.stav='mezi';dalsi()}
 function otevriKram(b){const G=C.G;if(G.zakV=='bezkramu'){C.ui.vzal('The peddler shakes his head');return}G.mz=mzn({kob:1,b,zb:b.zb||null,krok:'kram'});G.stav='mezi';nabidka();b.zb=G.mz.zb;C.ui.mezi(G)}
 function otevriUd(b){const G=C.G;G.mz=mzn({kob:!!b,b,krok:'udalost',u:b?.u||dalsiUd(G)});G.stav='mezi';C.ui.mezi(G)}
 function otevriKonec(){const G=C.G;G.mz=mzn({kob:1,krok:'udalost',u:'konec_'});G.stav='mezi';C.ui.mezi(G)}
@@ -108,7 +108,7 @@ function vezmiZ(id){const M=C.G.mz,i=M.ma.indexOf(id);if(M.den)return;if(i>=0)M.
 function zacni(){const G=C.G,M=G.mz,r=REM[M.rem];if(M.ma.length<(M.kol||2))return false;G.prvni=M.prvni?1:0;G.rem=M.rem;G.rez=M.rez;G.obt=M.obt;G.den=M.den||0;G.svic=M.svic||0;G.znam=[...(M.znam||[])];G.ob=OBT[M.obt][1];G.zmena=null;slozMn(G);if(!G.tal)zaloz(G);svet('vyprava',()=>vyprav(M,r));G.h.hp=G.h.mhp;ruch('vezmi');G.mz=null;C.patro(0);return true}
 function vyprav(M,r){const G=C.G;
  G.h.zbr=M.ma.map(id=>nova(id));G.h.iz=0;for(const id of M.ma)videl('z',id);for(const k in r[3])G.st[k]=(G.st[k]||0)+r[3][k];const pl=(k,n)=>{if(n)G.st[k]=(G.st[k]||0)+n};
- if(!G.den){pl('zivot',3*kap('zdravi'));pl('lopata',12*kap('lopata'));G.mince+=10*kap('mince');G.bodN=2+kap('bod')}else G.bodN=2;if(G.prvni)G.bodN=0;
+ if(!G.den){pl('zivot',3*kap('zdravi'));pl('lopata',12*kap('lopata'));G.mince+=10*kap('mince');G.bodN=2+kap('bod')}else G.bodN=2;if(G.prvni)G.bodN=-1;
  const vl=M.ma.map(id=>ZB[id].e);for(const k of mich(Object.keys(EF).filter(q=>!vl.includes(q))).slice(0,(r[4]||0)+(G.den?0:kap('duse'))))G.duse[k]=1;
  C.prepocti(true);if(M.relV)vezmi({typ:'relikv',k:M.relV});slozMn(G);C.Q.zacatek();if(G.mz)G.mz.nove=null;slozMn(G);C.prepocti(true)}
 function hotovo(){const G=C.G;if(G.mz.kob){G.mz.b.zb=G.mz.zb;zpet();return}G.drz=(G.mz.zb||[]).filter(o=>o&&o.drz);C.vln.krizovatka()}

@@ -1,5 +1,5 @@
 // Strom dovedností: namalovaný strom z hrobu (img/strom.webp) a nad ním svítící míza a medailony. Tvar je ve stromTvar.js, pravidla v talenty.js.
-import{ZN}from'./vstup.js';import{NV,POCET,data,st,body,cena,proc,uzel,kouzla,vetev,utracene}from'./talenty.js';import{SIR,VYS,POZ,RODIC,DRUHA,HRANY,cestaH}from'./stromTvar.js';import{REM,ST}from'./posily.js';import{znak}from'./ikony.js';import{IK}from'./ikony_data.js';
+import{ul}from'./ulozeni.js';import{ZN}from'./vstup.js';import{NV,POCET,data,st,body,cena,proc,uzel,kouzla,vetev,utracene}from'./talenty.js';import{SIR,VYS,POZ,RODIC,DRUHA,HRANY,cestaH}from'./stromTvar.js';import{REM,ST}from'./posily.js';import{znak}from'./ikony.js';import{IK}from'./ikony_data.js';
 // rámy v img/medailony.webp po 256 bodech: který rám patří k druhu uzlu, poloměr uzlu a velikost ikony
 const RAM={vl:[0,30,30],um:[1,35,35],va:[1,33,33],ko:[2,48,50],mi:[2,38,38],kl:[3,45,42]},OTVOR=.62;
 export function okno(G,rem,vyb){let miza='',uzly='',nebo='';const nej=G.tal.uzly;

@@ -134,7 +134,7 @@ button small{display:block;font:500 14.5px/1.12 var(--pis);margin-top:3px;color:
  .beh{grid-template-columns:210px minmax(0,1fr) 250px;gap:12px}.volby{grid-column:auto;grid-template-columns:minmax(0,1fr);gap:9px}.rems button{grid-template-columns:28px minmax(0,1fr);padding:5px 10px;min-height:44px}.rems .zn{width:26px;height:26px}.rems b{font-size:17px}.rems small{display:none}.popis{padding:16px 18px}.popis .hr{grid-template-columns:60px minmax(0,1fr);gap:14px}.popis .hr>.zn{width:60px;height:60px}.popis h3{font-size:32px}.kouz3{gap:7px;margin-top:10px;font-size:15px}.kouz3 li{grid-template-columns:30px minmax(0,1fr);gap:10px}.kouz3 .zn{width:28px;height:28px}
  #ts{width:84px;height:84px;bottom:64px}#tl{width:78px;height:78px;bottom:10px;right:106px}#tv{width:58px;height:58px;bottom:154px}#tx{width:62px;height:62px;right:192px;bottom:10px}#r canvas{width:138px}#tp{top:122px}#tp button{padding:4px 9px;font-size:15px}#cs{font-size:34px}#vn{font-size:15px}#uk{font-size:17px}#ukp{width:150px}#lh{width:180px}.dot #dole{left:214px;width:220px}.dot #st{right:170px}#k b{font-size:28px}#oz{top:172px}#e .nadp{padding:8px 16px 2px}#e h2{font-size:46px}#e .kon{gap:12px;grid-template-columns:repeat(3,minmax(0,1fr))}#e .deska{padding:12px 14px}.kosz{font-size:32px}}
 /* načítání: menu čeká, plátno se rozsvítí až se scénou */
-#h{transition:opacity .7s}.nac #h{opacity:0}.nac #u button{pointer-events:none;opacity:.45}.nac .men::after{content:"Loading";font:500 17px/1 var(--pis);color:var(--k2);padding:12px 0 0 4px}.cil img[src=""]{visibility:hidden}
+#h{transition:opacity .7s}.nac #h{opacity:0}#nac{position:fixed;left:0;right:0;bottom:0;z-index:9;pointer-events:none}#nac i{display:block;height:4px;background:#e0b050;transform-origin:0 0;transform:scaleX(var(--p,.05));transition:transform .5s}#nac span{position:absolute;right:max(20px,env(safe-area-inset-right));bottom:14px;font:500 17px/1 var(--pis);color:var(--k2)}.nac #u .dalsi{visibility:hidden}#u button.pra{outline:2px solid #e0b050;outline-offset:3px}.cil img[src=""]{visibility:hidden}
 /* dotyk: název místnosti nesmí překrýt zbraně a úkol, na výšku se duše schovají pod zdraví */
 @media(max-height:480px){#n{top:46%;font-size:44px}#p{top:62%}}
 @media(max-aspect-ratio:1/1){.dot #ds{display:none}.dot #n{top:29%;font-size:46px}}
@@ -254,3 +254,10 @@ kbd.pd{border-radius:99px;min-width:28px!important;padding:3px 7px 4px!important
 #u .dvoj{display:flex;gap:10px;justify-self:start}
 @media(max-height:480px){.nr{padding:7px 0}.nr>span{font-size:16px}.nr small{font-size:14px}.kly span{font-size:15px}.kly button{min-height:36px;font-size:15px;padding:4px 6px 6px}#e .kdo_ b{font-size:19px}#e .kdo_ span{font-size:15px}}
 @media(max-aspect-ratio:1/1){.nr{grid-template-columns:minmax(0,1fr)}.nst.deska{padding-inline:14px}.kly>div{grid-template-columns:minmax(0,1fr) 1fr 74px}}
+
+#m .kr:has(.zbr_){zoom:.93}@media(max-height:480px){#m .kr:has(.zbr_){zoom:.85}}
+/* ---------- pauza na dvoře, nápověda ve scéně ---------- */
+.pau{display:grid;gap:10px;width:min(420px,100%);margin:6vh auto 0}.pau button{padding:13px 20px 15px;font-size:20px}
+#tk small{display:block;margin-top:14px;font-size:16px;color:#b9ab98;text-shadow:0 0 6px #000}#tk small kbd{font-size:14px;padding:2px 7px 3px}
+/* slabá grafika: nic, co by nutilo prohlížeč překreslovat stránku pořád dokola */
+.lev .orb u::before,.lev #sb,.lev #zr.p,.lev #cs.ko,.lev #hp.ma u{animation:none}.lev .orb u{transition:none}.lev #dn i{animation:none}
