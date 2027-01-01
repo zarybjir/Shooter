@@ -130,3 +130,6 @@ if(e.kl&&!e.vzb&&!(e.sn>0)){const w=1-.6*K.jde,g1=sin(K.cas*.6+K.sd),g2=sin(K.ca
 function kloub(v,o,zad,q){q.copy(v.hips.quaternion);A.copy(v.hips.position);if(!zad){A.add(B.copy(v.sp.position).applyQuaternion(q));q.multiply(v.sp.quaternion)}A.add(B.copy(o.s.position).applyQuaternion(q))}
 // čas klipu chůze podle fáze kroku
 export const casKlipu=(v,a)=>{const K=v.K,t=K.p+(a.faz||0);return(t-Math.floor(t))*a.getClip().duration};
+// Smrt přebírá klip od posledního postoje, ne od klidu: první pětinu vteřiny se prolne.
+export function zapamatuj(v){v.pq=v.mesh.skeleton.bones.map(b=>[b.quaternion.clone(),b.position.clone()])}
+export function prolni(v,t){if(!v.pq||t>.2)return;const k=1-hl(0,.2,t);v.mesh.skeleton.bones.forEach((b,i)=>{b.quaternion.slerp(v.pq[i][0],k);b.position.lerp(v.pq[i][1],k)})}

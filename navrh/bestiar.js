@@ -1,6 +1,6 @@
 // Skenovaní nepřátelé z Meshy (osm druhů): vlastní kostra a klipy, herní světlo a stín. Načtou se předem, do té doby a při chybě kreslí původní díly (?modely=classic).
 import * as T from './lib/three.module.min.js';
-import{U,LIT}from'./jadro.js';import{telo,casKlipu,casUtoku}from'./kosti.js';
+import{U,LIT}from'./jadro.js';import{telo,casKlipu,casUtoku,zapamatuj,prolni}from'./kosti.js';
 // vrcholy rovnou ve světě: matice kostí už obsahují polohu postavy
 const KOSTI=`#include <common>
 #include <skinning_pars_vertex>
@@ -75,7 +75,7 @@ export function bestiar(scene,stiny,prog){
  function smrt(e,world){
   const v=active.get(e);
   if(!v||!v.root.visible)return false;
-  v.action.fadeOut(.1);
+  v.action.fadeOut(.1);zapamatuj(v);
   v.action=v.actions.Death.reset().setLoop(T.LoopOnce,1).fadeIn(.1).play();
   v.action.clampWhenFinished=true;
   v.ti.w=0;v.ob.value=.5;
@@ -86,7 +86,7 @@ export function bestiar(scene,stiny,prog){
   frame++;
   for(const [e,v] of active){
    if(v.death!=null&&v.world===world&&v.death<1.8&&!world?.dvur){
-    v.death+=Math.min(.06,dt);v.mix.update(Math.min(.06,dt));
+    v.death+=Math.min(.06,dt);v.mix.update(Math.min(.06,dt));prolni(v,v.death);
     v.root.position.y=v.floor-v.h*v.root.scale.x*Math.max(0,v.death-1.42)*2.8;
     continue
    }
