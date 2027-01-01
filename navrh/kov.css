@@ -47,3 +47,26 @@ body:not(.dot) #vy:after{border-radius:0;background:repeating-linear-gradient(10
 #ponk .stul img{width:100%;height:100%;object-fit:contain}
 #ponk table{width:100%;border-collapse:collapse;text-align:right;font:600 18px var(--pis);margin:10px 0}
 #ponk th,#ponk td{padding:4px;border-bottom:1px solid #483629;text-align:right}#ponk th:first-child{text-align:left}#ponk td:nth-child(2){color:#ffcb84}#ponk small{font-size:15px;color:#bfae96}
+
+.roz[data-povolani]{--rytiny:#d2af77;--ton:sepia(.52) saturate(.9)}
+.roz[data-povolani=medium]{--rytiny:#baa6ed;--ton:hue-rotate(239deg)}
+.roz[data-povolani=posel]{--rytiny:#96c6d9;--ton:grayscale(.4) hue-rotate(160deg)}
+.roz[data-povolani=vdovec]{--rytiny:#dd95a3;--ton:sepia(.55) hue-rotate(310deg)}
+.roz[data-povolani=zvonik]{--rytiny:#e4b25d;--ton:sepia(.82) saturate(1.3)}
+.roz[data-povolani=kopac]{--rytiny:#c17d47;--ton:sepia(.7) contrast(1.2)}
+.roz[data-povolani=kramar]{--rytiny:#dfc283;--ton:sepia(.9)}
+.roz[data-povolani] .okno>svg>image{filter:var(--ton)}
+.roz[data-povolani] .det .deska{border-top:2px solid var(--rytiny);background:radial-gradient(ellipse at top,color-mix(in srgb,var(--rytiny) 13%,transparent),transparent 65%),#130f0d}
+#e.nahrobek .nadp{background:radial-gradient(ellipse at 50% 20%,#54494166,transparent 65%)}
+#e.nahrobek .nadp h2{color:#c3b39c;text-shadow:0 -2px #090706,0 1px #ebdab688,0 5px 25px #0e0504}
+#e.nahrobek .kon .deska{background:repeating-linear-gradient(169deg,#fff1 0,transparent 1px 41px),linear-gradient(115deg,#37302c,#171514 80%);box-shadow:inset 0 0 24px #080604,0 3px 8px #000a;border-top:2px solid #977b57}
+@media(prefers-reduced-motion:no-preference){
+ .miza .inkoust{stroke-dasharray:1;animation:napis .65s ease-out both}
+ .sk.pecetNova .kr{animation:doraz .75s ease-out}
+ @keyframes napis{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+ @keyframes doraz{from{stroke:#fff4d1;stroke-width:16;opacity:1}to{stroke-width:2}}
+ #e.nahrobek .kon section{animation:tesani .6s both}
+ #e.nahrobek .kon section:nth-child(2){animation-delay:.13s}
+ #e.nahrobek .kon section:nth-child(3){animation-delay:.26s}
+ @keyframes tesani{from{opacity:.1;transform:translateY(7px)}to{opacity:1;transform:none}}
+}
