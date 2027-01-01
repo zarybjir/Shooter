@@ -53,7 +53,7 @@ uniform sampler2DArray uTe;uniform vec4 uTi,uBp[2];uniform vec3 uBc[2];uniform f
   #ifndef NOVY_KABAT
   if(uLev>.5){if(!gl_FrontFacing)n=-n;if(vl)n=v;
    float nl=1.-abs(dot(n,v));vec3 o=lacine(al,vW,n)*mix(.3,.62,ao)+al*.05;for(int i=0;i<2;i++)if(uBp[i].w>0.){vec3 d=uBp[i].xyz-vW;float l=length(d);o+=al*li(uBc[i])*max(0.,dot(n,d/l))*.12/(1.+l*l/(uBp[i].w*uBp[i].w));}
-   if(uPosv.x>0.)o+=.55*scena(al*(uLev>1.5?1.5:.15),n,nl*.8,.3)*ao;o=mix(o,li(vC)*(1.6+vM.y*2.6),vM.y);if(uTi.a>0.){vec3 t=li(uTi.rgb);o=mix(o,t*(.3+.5*nl),uTi.a*.45)+t*pow(nl,2.2)*uTi.a*2.6;}gl_FragColor=vec4(dalkaL(min(o,vec3(2.6)),vW),.35);return;}
+   if(uPosv.x>0.)o+=.55*scena(al*(uLev>1.5?1.5:.15),n,nl*.8,.3)*ao;o=mix(o,li(vC)*(1.6+vM.y*2.6),vM.y);if(uTi.a>0.){vec3 t=li(uTi.rgb);o=mix(o,t*(.22+.5*nl),uTi.a*.42)+t*pow(nl,3.2)*uTi.a*1.3;}gl_FragColor=vec4(dalkaL(min(o,vec3(2.6)),vW),.35);return;}
   #endif
   if(vl){// vlas: lesk běží podél pramene
    vec3 t=n;float sh=.62+.38*(1.-abs(vU.y));al*=sh*(.6+.7*vU.x);n=normalize(v-t*dot(v,t));ro=.42;}
@@ -101,8 +101,14 @@ uniform sampler2DArray uTe;uniform vec4 uTi,uBp[2];uniform vec3 uBc[2];uniform f
   if(met>.1){vec3 od=reflect(-v,n);o+=met*(.035+al)*vec3(.33,.42,.55)*(.09+smoothstep(.1,.6,od.y)*.8+1.4*pow(max(0.,dot(od,uKey)),14.))*ao;}
   o+=li(uRimC)*pow(nv,2.6)*max(dot(n,normalize(vec3(.55,.6,-.78))),0.)*(m==10?.17:1.7)*ao*(met>.1?1.:.7);
   if(uLev>.5&&uPosv.x<=0.)o*=mix(.34,.8,smoothstep(.05,.9,dot(o,vec3(.3,.5,.2))));// úvod bez zastínění koutů z post.js
-  if(uPosv.x>0.){vec3 lp=sv(vW.xz);vec3 ng=normalize(mix(n,normalize(vN),.7));o+=vec3(1.5,1.35,1.2)*scena(al*.15,ng,.85*(1.-abs(dot(ng,v)))*(1.-.75*smoothstep(.25,1.,drob)),dot(lp*lp*1.6+li(uKeyC)*uKeyT*s*.6,vec3(.3,.5,.2)))*ao;}
-  o=mix(o,li(vC)*(1.6+vM.y*2.6),vM.y);if(uTi.a>0.){vec3 t=li(uTi.rgb);o=mix(o,t*(.3+.5*nv),uTi.a*.45)+t*pow(nv,2.2)*uTi.a*2.6;}
+  if(uPosv.x>0.){vec3 lp=sv(vW.xz);vec3 ng=normalize(mix(n,normalize(vN),.7));o+=vec3(2.1,1.95,1.8)*scena(al*.15,ng,.85*(1.-abs(dot(ng,v)))*(1.-.75*smoothstep(.25,1.,drob)),dot(lp*lp*1.6+li(uKeyC)*uKeyT*s*.6,vec3(.3,.5,.2)))*ao;}
+  o=mix(o,li(vC)*(1.6+vM.y*2.6),vM.y);if(uTi.a>0.){vec3 t=li(uTi.rgb);float nw=pow(1.-abs(dot(normalize(vN),v)),3.2);
+  #ifdef OBR
+  o=mix(o,t*(.1+.3*nw),uTi.a*.5)+t*nw*uTi.a*.4;
+  #else
+  o=mix(o,t*(.22+.5*nw),uTi.a*.42)+t*nw*uTi.a*1.3;
+  #endif
+  }// z hladké normály a jen na hraně, jinak záblesk zásahu udělá z těla bílé sklo
   #ifdef OBR
   // Žár pod popraskaným povrchem. Barva útoku má přednost.
   float sila=uFaze*(1.-smoothstep(.0,.28,uTi.a));
@@ -114,8 +120,12 @@ uniform sampler2DArray uTe;uniform vec4 uTi,uBp[2];uniform vec3 uBc[2];uniform f
    o+=uZar*(1.-smoothstep(.0,.072,z-uPrach))*step(.001,uPrach);
   }
   #endif
+  #ifdef OBR
+  // obr stojí uprostřed palby: součet jejích světel by ho vypálil do bíla
+  o/=1.+max(0.,dot(o,vec3(.3,.5,.2))-.25)*1.3;
+  #endif
   // jednotlivé jiskřící body z hran se ořežou
-  float jm=max(o.r,max(o.g,o.b));o*=min(1.,2.6/max(jm,1e-4));if(!(jm<1e4))o=vec3(0.);gl_FragColor=vec4(dalka(o,vW),.35);}`;
+  float jm=max(o.r,max(o.g,o.b));o*=min(1.,(uPosv.x>0.?.85:2.6)/max(jm,1e-4));if(!(jm<1e4))o=vec3(0.);gl_FragColor=vec4(dalka(o,vW),.35);}`;
 const HL='void main(){gl_FragColor=vec4(1.);}',mt=(vs,fs,un,o={})=>new T.ShaderMaterial({uniforms:un,vertexShader:vs,fragmentShader:fs,side:T.DoubleSide,...o}),UN={...U,...UT};
 // ---------- látka ----------
 // Mřížka bodů, první řada drží na kosti. Délky mezi body se srovnají několika průchody, potom se body vytlačí z těla.

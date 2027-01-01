@@ -162,3 +162,8 @@
 - Vedlejší patro: `S.odloz()` uloží hlavní patro a vrátí funkci, která ho obnoví. Co je v `G` vázané na patro, patří do `ULOZ`, co se má při přechodu vyprázdnit, do `VYN` (vedlejsi.js). Souboj tam začíná `souboj(C,m,zavřít,boss)` a končí `klid(C)`, `G.boj.vl` vypne přísun nepřátel ze sestup.js.
 - `e.mir` je nepřítel, který stojí v klidu, dokud někdo nedostane ránu. `G.bezLop` zakáže lopatu, `G.hlad` (0 až 1) zvedne hladinu kdekoli.
 - Nevyzrazuj tajná místa v nápovědě ani na mapě, napoví jen věta u věci samé. Uzel u vchodu a trojí úder do provázku (tajemstvi.js) se nesmí spustit naráz.
+- Vlastní palba se při hustotě sama ztlumí (`hus` v obraz.js, kouř a oheň `zt` v castice.js). Novou kresbu střely nebo kruh zbraně násob `hus`, předzvěsti nepřátel nikdy.
+- Záblesk zásahu počítej z hladké normály a drž ho slabý, u bossů má odstup (`e.zaT`). Jinak je při rychlé palbě z modelu bílé sklo.
+- Stav světa v `G` (`hlad` hladina, `voda`, `kde`…) nesmí mít stejné jméno jako čítač relikvie nebo schopnosti. Čítače končí na `N` (`hladN`).
+- `k.o` (rotační tvar) piš odspodu nahoru, obráceně míří ven špatná strana a díl zčerná.
+- Oddělení postav od podlahy pro jedno místo je `post` v mista.js (výchozí 1).

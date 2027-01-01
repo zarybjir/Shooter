@@ -38,7 +38,7 @@ function krok(dw){const G=C.G,S=C.S,P=S.P,h=G.h,boj=G.boj&&!G.boj.kon;
  if(P==5){if(boj&&G.mb?.typ!='boss'||boj&&G.rez!='kobka'&&!G.boss){G.odT=(G.odT??9)-dw;if(G.odT<=0){G.odT=max(9,17-G.vi*.25)+R()*4;odpich()}}}
  if(G.tav_?.length){for(const v of G.tav_){v.t-=dw;if(!v.te&&v.p.ho){v.te=1;ruch('plamen');v.t=3.4}if(v.te&&boj){for(const e of G.foes)if(!e.dead&&!(e.sn>0)&&!['topic','odlitek','lebka','netopyr'].includes(e.k)&&vRyze(v,e,v.sw||.8)){e.oh=min(8,(e.oh||0)+dw*14);e.ohS=max(e.ohS||1,sila());e.oht=1.4}if(!v.hr&&vRyze(v,h,.72)&&h.sk<=0)C.rana(h.x-h.vx,h.z-h.vz,3)}}G.tav_=G.tav_.filter(v=>v.t>0&&(boj||v.te))}}
 const vRyze=(v,e,w)=>{const dx=e.x-v.x,dz=e.z-v.z,u=dx*sin(v.a)+dz*cos(v.a);return u>0&&u<v.l&&Math.abs(dx*cos(v.a)-dz*sin(v.a))<w};
-function kresli(cx,cz,sv,X,zare,na){const G=C.G,S=C.S,t=C.cas0,ut=G.m?.utop?G.m:null,vo=ut?.72:max(G.voda||0,G.hlad||0),v=S.P==3||ut||G.hlad>0?.14+.86*vo:0;
+function kresli(cx,cz,sv,X,zare,na){const G=C.G,S=C.S,t=C.cas0,ut=G.m?.utop?G.m:null,vo=ut?.72:min(1,max(G.voda||0,G.hlad||0)),v=S.P==3||ut||G.hlad>0?.14+.86*vo:0;
  // hladina je v zatopené vsi, v síni, kterou vzala voda (jen v ní), a všude, kde ji zvedne G.hlad
  hl.visible=v>0;if(hl.visible){hl.position.set(cx,.035+.62*vo,cz);const u=hl.material.uniforms;u.uV.value=v;if(ut&&S.P!=3)u.uObd.value.set(ut.x0*2,ut.y0*2,ut.x1*2+2,ut.y1*2+2);else u.uObd.value.set(-999,-999,999,999)}
  for(const s of G.sul||[])if(na(s.x,s.z,3)){const q=min(1,s.t);X.disk.dej(s.x,.03,s.z,s.r,1,s.r,0,0,0,'#ffd8d0',.16*q);X.kruh.dej(s.x,.04,s.z,s.r,1,s.r,0,0,0,'#fff0ea',.5*q)}
