@@ -57,7 +57,7 @@ krok(dt,dw){const G=C.G,h=G.h;if(!G.klet?.length||!G.boj||G.boj.kon)return;const
  if(zv||le||m('rustm')){let n=0;for(const e of[...G.foes]){if(e.klam||e.k=='lihen')continue;if(!e.kl_){e.kl_=G.t;if(le&&!e.boss)e.stit=max(e.stit||0,.001);if(zv&&!e.mala&&!e.boss&&!e.elit&&!e.vst&&!e.cil&&e.k!='predek'&&n<3&&R()<.35&&G.foes.length<46){n++;const q=C.nepr(e.k,e.x+R()*2-1,e.z+R()*2-1,max(.4,e.sn));q.kl_=G.t}}
   else if(m('rustm')&&!e.boss&&!e.vel_&&!e.jam&&G.t-e.kl_>12){e.vel_=1;e.max*=1.7;e.hp+=e.max*.45;e.s*=1.28;e.r*=1.2;e.u*=1.3;C.kour(e.x,.6,e.z,8,.8,['#3a3028','#6a5a48'],5)}}}
  if(m('pudr')){const w=C.zb();if(w.pre>0&&hypot(h.vx,h.vz)<3)w.pre+=dt}
- if(m('kul')){const d=hypot(h.x-G.kuX,h.z-G.kuZ),r=11;if(d>r){h.x=G.kuX+(h.x-G.kuX)/d*r;h.z=G.kuZ+(h.z-G.kuZ)/d*r;C.S.srazka(h,.38)}if(!C.sim&&d>5)C.fx({k:'sek_',x:G.kuX,z:G.kuZ,x2:h.x,z2:h.z,y:.3,t:.05,m:.05,c:'#e8dfc4',w:.05+.05*(d>9)})}
+ if(m('kul')){const d=hypot(h.x-G.kuX,h.z-G.kuZ),r=14;if(d>r){h.x=G.kuX+(h.x-G.kuX)/d*r;h.z=G.kuZ+(h.z-G.kuZ)/d*r;C.S.srazka(h,.38)}if(!C.sim&&d>5)C.fx({k:'sek_',x:G.kuX,z:G.kuZ,x2:h.x,z2:h.z,y:.3,t:.05,m:.05,c:'#e8dfc4',w:.05+.05*(d>9)})}
  if(m('zvonec')&&(G.klT-=dw)<=0){G.klT=18;ruch('zvon');C.fx({k:'kruh',x:h.x,z:h.z,r0:1,r1:14,t:.6,m:.6,c:'#cfe6ff'});for(const e of G.foes)if(ziv(e)&&!e.boss)e.zur=G.t+5}
  if(m('hladmince'))for(const c of G.minc)if(c.n>0&&c.t>3&&!c.sber)c.pr=1;
  if(m('namesicne')&&(h.nmK-=dw)<=0){h.nmK=14;const w=C.zb();if(!(w.pre>0)){w.nab=0;w.pre=w.s.pre;ruch('prazdno')}}

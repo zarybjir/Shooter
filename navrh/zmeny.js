@@ -28,5 +28,6 @@ import{SVICE}from'./svice.js';
 const NAS=['hp','dm','v','n','mince','xp','lec','zar','sil','boss','kouz','usk','srd','klid','cena','ry'],SOU=['straz','sn','vyb'];
 // výsledné násobky pro běžící souboj
 export function slozMn(G){const o={};for(const k of NAS)o[k]=1;for(const k of SOU)o[k]=0;const dej=m=>{for(const k in m)if(NAS.includes(k))o[k]*=m[k];else if(SOU.includes(k))o[k]+=m[k];else o[k]=k=='bras'?Math.min(o[k]||9,m[k]):m[k]};for(let i=0;i<(G.svic||0);i++)dej(SVICE[i][1]);for(const k of G.znam||[])if(ZNAM[k])dej(ZNAM[k][3]);if(G.zmena&&ZMENY[G.zmena])dej(ZMENY[G.zmena].m);// budík: každá síň vyčištěná navíc probudí mrtvé i to, co hlídají (sestup.js)
-if(G.bud)dej({hp:1+.045*G.bud,dm:1+.02*G.bud,mince:1+.2*G.bud,xp:1+.08*G.bud});for(const m of[G.mnP,G.mnK])if(m)dej(m);return G.mn=o}
+if(G.bud)dej({hp:1+.045*G.bud,dm:1+.02*G.bud,mince:1+.2*G.bud,xp:1+.08*G.bud});// hlubiny: mrtvých nepřibývá, ale útočí čím dál častěji (strop po deseti patrech), jinak síla ran sama běh neukončí
+if(G.hlub>1){const q=Math.min(10,G.hlub-1);dej({ry:1+.07*q,v:1+.02*q})}for(const m of[G.mnP,G.mnK])if(m)dej(m);return G.mn=o}
 export const vahaZ=l=>l.reduce((s,k)=>s+(ZNAM[k]?.[2]||0),0);

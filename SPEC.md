@@ -195,4 +195,11 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
   - Přízrak jde po devíti vteřinách trefit pořád a rakev rakváře se drolí dřív, souboje s nimi trvaly i přes tři minuty. Nafouklý vybuchuje později, byl nejčastější příčinou smrti.
   - Nové zbraně a relikvie se odemykají nejvýš po čtyřech za běh, dřív jich v prvních bězích přišlo až 22 najednou.
   - Pokračování uloženého běhu vrací tytéž síně a místa ke kopání, dřív se losovaly znovu.
+- 1. 1. 2027: rovnováha, druhé kolo (robot po opravě, výhry z běhů).
+  - Robot neuhýbal vlnám po zemi a zkušený proto vycházel hůř než běžný. Po opravě stoupají výhry s dovedností.
+  - Zranění hrdiny je jedna křivka: první patro asi o pětinu mírnější, závěr stejný jako dřív. Důvod: start s jednou zbraní a dražší výdrž. Běžný 22 z 51, průměrný s prázdným uložením 16 z 52, tedy první výhra průměrně ve třetím až čtvrtém běhu.
+  - Hlubiny: síla se s každým patrem zrychluje, mrtví útočí častěji, zboží zdražuje, relikvie a úrovně zbraní zaostávají a štít pohltí jen část rány. Důvod: sestup neměl konec, robot došel na dvacáté patro a dvacet pater nedostal ránu, protože štíty se doplňovaly rychleji, než přicházely zásahy.
+  - Ženich a Nevěsta: klečícího už nezvedne omráčení ani nedorazí rána, dřív se souboj mohl točit donekonečna.
+  - Tajní bossové zraňují dvakrát tolik (robot jim podlehl jednou z 56 soubojů, teď sedmkrát ze 48).
+  - Svíce: první jsou znát víc a poslední méně. Břemena Working hands, Hour bell a Shared body jsou mírnější, kletba On a leash má delší vodítko.
 - 1. 1. 2027: plynulost. Titul nečeká na všechny díly postav (procesor do titulu z 4,5 na 2,1 s), dvůr se staví na pozadí, kvalita se volí podle změřeného času grafiky a nepovedený návrat se vrací na původní stupeň. Dřív stačilo na 60 Hz o málo překročit 16,7 ms a hra spadla o tři stupně.
