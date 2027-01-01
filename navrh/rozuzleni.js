@@ -22,7 +22,7 @@ function krok(e,dt,d,sm){const G=C.G,S=C.S,h=G.h;if(dt<=0)return;const ch=hypot(
  if(f<0&&!e.su&&d>4&&C.G.h.sk<=0)e.neT=(e.neT||0)+dt;else e.neT=0;
  if(e.uT>.5&&!(e.obj>G.t)){e.uT=0;/* fronta za jiným nepřítelem není zaseknutí, jen ho obejde */if(!G.foes.some(f=>f!=e&&!f.dead&&!(f.sn>0)&&D(f,e)<e.r+f.r+.8&&cos(atan2(f.x-e.x,f.z-e.z)-sm)>.3))e.uN=(e.uN||0)+1;let w=null,q=1e9;for(let i=0;i<8;i++){const b=sm+i*PI/4,x=e.x+sin(b)*1.7,z=e.z+cos(b)*1.7;if(!CE.volno(e.x,e.z,x,z,.42))continue;const v=CE.hod(x,z),s=(v<0?60:v)+R()*3+(i?0:4);if(s<q){q=s;w=b}}
   if(e.uN>1&&!TEZCI.has(e.k)&&CH.preskoc(e,sm,max(d,3)))return;if(e.uN>1)e.uzk=G.t+.9;if(w!=null){e.oa=w;e.obj=G.t+.5}}
- if(e.uN>3||bez>4.5||e.neT>2.2){if(f<0&&!TEZCI.has(e.k)&&e.neT>2.2&&!e.prZ&&(e.prZ=1,CH.preskoc(e,atan2(h.x-e.x,h.z-e.z),max(d,3))))return;e.prZ=0;e.neT=0;presun(e);return}
+ if(e.uN>3||bez>4.5||e.neT>2.2){if(f<0&&!TEZCI.has(e.k)&&e.neT>2.2&&!e.prZ&&(e.prZ=1,CH.preskoc(e,atan2(h.x-e.x,h.z-e.z),max(d,3))))return;if(G.zkus)(G.presD=G.presD||[]).push([e.k,e.uN>3?'nehýbe se':bez>4.5?'bez postupu':'bez cesty',e.x|0,e.z|0,'f'+f,'d'+(d|0),e.vi?'vidí':'',e.su?'přímo':'',S.dl(e.x/2|0,e.z/2|0),'h'+(h.x|0)+','+(h.z|0)+':'+S.dl(h.x/2|0,h.z/2|0)].join(' '));e.prZ=0;e.neT=0;presun(e);return}
  if(e.obj>G.t){const v=max(ch,e.v*.8);e.wx=sin(e.oa)*v;e.wz=cos(e.oa)*v;return}
  // při chůzi se drží kus od zdi, aby tělo neprocházelo modelem; v úzkém průchodu se obě strany vyruší
  if(ch>.3){const q=zdR(e)+.4,o=CE.odZdi(e.x,e.z,q);if(o[0]||o[1]){const k=min(2.6,ch);e.wx+=o[0]*k;e.wz+=o[1]*k}}}

@@ -22,6 +22,6 @@ function krok(){const G=A.G,S=A.S;if(!G||G.stav!='hra'||!G.boj||G.boj.kon||G.mz)
   if(bl)v.j++;else v.p++}}
 // hlídky a houfy, které o hrdinovi nevědí: z čeho má hráč dojem, že chodí proti zdi (s), a kdo stojí tělem ve zdi (x, t)
 let T2=0;const hi2=new WeakMap;function klid(){const G=A.G,S=A.S;if(!G?.spi||G.stav!='hra'||(T2+=1/90)<.1)return;T2=0;const h=G.h;for(const e of G.spi){if(H(e.x-h.x,e.z-h.z)>18)continue;const v=V['(klid)']||(V['(klid)']={c:0,u:0,j:0,k:0,s:0,o:0,p:0,x:0,t:0,n:0,b:0});v.c++;let q=hi2.get(e);if(!q)hi2.set(e,q=[]);q.push([e.x,e.z,e.run]);if(q.length>12)q.shift();if(q.length>11&&q.every(p=>p[2]>.25)&&H(q[0][0]-e.x,q[0][1]-e.z)<.35)v.s++;else v.p++;
- if(S.plna(Math.floor(e.x/2),Math.floor(e.z/2))||S.blizko(e.x,e.z).some(o=>!o.plo&&H(o.x-e.x,o.z-e.z)<o.r))v.x++;else if(zed(e.x,e.z,sir(e)-.06))v.t++}}
-return{krok,klid,zacni(){V={};uk=[];hi=new WeakMap},konec:()=>({V,uk,pr:A.G.presN||0})}})();
+ if(S.plna(Math.floor(e.x/2),Math.floor(e.z/2))||S.blizko(e.x,e.z).some(o=>!o.plo&&H(o.x-e.x,o.z-e.z)<o.r)){v.x++;if(uk.length<160&&Math.random()<.05)uk.push(['x','klid',e.k,+e.x.toFixed(1),+e.z.toFixed(1),G.kde,S.dl(e.x/2|0,e.z/2|0),S.blizko(e.x,e.z).filter(o=>!o.plo&&H(o.x-e.x,o.z-e.z)<o.r).map(o=>o.typ+o.r).join()])}else if(zed(e.x,e.z,sir(e)-.06))v.t++}}
+return{krok,klid,zacni(){V={};uk=[];hi=new WeakMap},konec:()=>({V,uk,pr:A.G.presN||0,prD:(A.G.presD||[]).slice(0,80)})}})();
 {const k=A.krok;A.krok=(...a)=>{const r=k.apply(A,a);window.CHOV.krok();window.CHOV.klid();return r}}
