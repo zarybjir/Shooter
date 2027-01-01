@@ -169,3 +169,6 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - 31. 12. 2026: síla v hlubinách (nad patrem 3) roste o 28 % za patro místo kubicky. Důvod: na třicátém patře čísla přestala dávat smysl.
 - 31. 12. 2026: dvůr jako domov mezi běhy a konec běhu vrací na dvůr místo na úvod. Důvod: hráč má mít kvůli komu se vracet a příběh má jít dál i po prohře.
 - 31. 12. 2026: nové podlahy, kapaliny, propasti a světlo na postavách. Důvod: shora byl obraz tmavý a zmačkaný, nepřátelé v něm mizeli.
+- 1. 1. 2027: kvalita obrazu se měří hned v úvodu a skočí rovnou na správný z šesti stupňů, nejnižší je v softwarovém kreslení asi šestnáctkrát rychlejší. Hra běží skutečnou rychlostí do deseti snímků za vteřinu. Důvod: na slabém zařízení trvalo snižování desítky vteřin a hra byla zpomalená.
+- 1. 1. 2027: první běh začíná s jednou zbraní, druhou dá první síň, body do stromu přijdou po druhé síni a nabídky se otevírají postupně. Důvod: systémů je hodně a nový hráč jim zpočátku nemůže rozumět.
+- 1. 1. 2027: rozehraný běh se ukládá mezi síněmi a jde v něm pokračovat. Esc na dvoře otevírá pauzu. Nastavení má hlasitost, otřesy, záblesky, velikost textu, kvalitu, míření, klávesy, ovladač a zálohu postupu.

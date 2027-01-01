@@ -261,3 +261,6 @@ kbd.pd{border-radius:99px;min-width:28px!important;padding:3px 7px 4px!important
 #tk small{display:block;margin-top:14px;font-size:16px;color:#b9ab98;text-shadow:0 0 6px #000}#tk small kbd{font-size:14px;padding:2px 7px 3px}
 /* slabá grafika: nic, co by nutilo prohlížeč překreslovat stránku pořád dokola */
 .lev .orb u::before,.lev #sb,.lev #zr.p,.lev #cs.ko,.lev #hp.ma u{animation:none}.lev .orb u{transition:none}.lev #dn i{animation:none}
+body:has(:is(#mv,#m,#e):not([hidden])) :is(#rd,#hs){visibility:hidden}
+.nah:has(.bt [data-a^='od:'],.bt [data-a^='pos:'],.bt [data-a^='zv:'],.bt [data-a^='truhla:']){cursor:pointer}
+#m.stro .bod{white-space:nowrap}@media(max-width:1000px){#m.stro .bod small{display:none}}

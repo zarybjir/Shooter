@@ -7,13 +7,13 @@ const VEN=new Set('h mz V boj boss ob mn D mist hrany body m mb snura snP foes k
 const prosty=o=>{const p=Object.getPrototypeOf(o);return p===Object.prototype||p===null};
 // zápis hodnoty: zbraň zkráceně, místnost číslem, množina jako pole; funkce a modely se vynechají
 function zap(v,M,hl=0){if(v===null||typeof v=='string'||typeof v=='boolean')return v;if(typeof v=='number')return Number.isFinite(v)?v:undefined;if(typeof v!='object'||hl>7)return undefined;if(v instanceof Set)return{_s:[...v].map(q=>zap(q,M,hl+1))};if(Array.isArray(v))return v.map(q=>zap(q,M,hl+1)??null);if(!prosty(v))return undefined;if(M&&M.includes(v))return{_m:v.id};
- if(v.ef&&v.ur&&ZB[v.id]){const o={};for(const k of['id','ur','u2','evo','zar'])o[k]=v[k];o.ef={...v.ef};return{_z:o}}const o={};for(const k in v){const q=zap(v[k],M,hl+1);if(q!==undefined)o[k]=q}return o}
+ if(v.ef&&v.ur&&ZB[v.id]){const o={};for(const k of['id','ur','u2','evo','zar'])o[k]=v[k];o.ef={...v.ef};return{_z:o}}const o={};for(const k in v){if(k=='an')continue;const q=zap(v[k],M,hl+1);if(q!==undefined)o[k]=q}return o}
 function cti(v,M){if(v===null||typeof v!='object')return v;if(Array.isArray(v))return v.map(q=>cti(q,M));if(v._s)return new Set(v._s.map(q=>cti(q,M)));if('_m'in v)return M?.[v._m];if(v._z){const w=nova(v._z.id,v._z.ur,v._z.ef,v._z.u2);w.evo=v._z.evo;w.zar=v._z.zar||0;return w}const o={};for(const k in v)o[k]=cti(v[k],M);return o}
 export function rozehrany(C){let otisk='';
 const jde=G=>G&&!G.zkus&&!C.sim&&!G.dvur&&(G.stav=='hra'||G.stav=='mezi')&&G.h.hp>0&&!G.konecP;
 // uložit se dá jen v klidu: bez souboje, bez nevyřízené odměny a bez otevřené obrazovky
 function klid(G){return G.rez=='kobka'?G.stav=='hra'&&!G.mz&&!G.boj&&!(G.urov>0)&&!G.truhly.length&&!G.fronta?.length&&!G.foes.length&&!!G.m:!!G.krizN}
-function sber(){const G=C.G,S=C.S,M=G.mist||[],kb=G.rez=='kobka',g={},h={};for(const k in G)if(!VEN.has(k)){const q=zap(G[k],kb?M:null);if(q!==undefined)g[k]=q}for(const k in G.h)if(!['sh','usk','kop'].includes(k)){const q=zap(G.h[k]);if(q!==undefined)h[k]=q}
+function sber(){const G=C.G,S=C.S,M=G.mist||[],kb=G.rez=='kobka',g={},h={};for(const k in G)if(!VEN.has(k)){const q=zap(G[k],kb?M:null);if(q!==undefined)g[k]=q}for(const k in G.h)if(!['sh','usk','kop','an','mgM'].includes(k)){const q=zap(G.h[k]);if(q!==undefined)h[k]=q}
  const o={v:VERZE,kdy:Date.now(),rem:G.rem,rez:G.rez,kde:G.kde,patro:G.patro,cas:G.cas,kosti:kostiBehu(G),poc:citace(),G:g,h,nasl:(G.nasl||[]).filter(q=>q.u).map(q=>({za:q.za,u:q.u,i:q.i}))};
  if(kb){o.mi=M.map(m=>({stav:m.stav=='boj'?'nova':m.stav,vid:m.vid,zn:m.zn,odm:m.odm,od2:m.od2,zm:m.zm,uk:m.uk,bez:m.bez,x2:m.x2,stN:m.stN}));o.mi.m=0;o.m=G.m.id;o.te=G.body.filter(b=>!b.pryc).map(b=>zap(b,M));o.ud=G.udP||[];o.br=S.brany.map(b=>b.zam?1:0);o.ta=G.hrany.map(q=>q.zed&&q.vid?1:0);o.hr=(S.hrobM||[]).map(q=>q.prazdny||!S.ob.includes(q)?1:0);o.ja=G.jamy.filter(j=>!j.p?.length).map(j=>zap(j,M));if((S.hrobM||[]).some(q=>q.vlastni&&!q.prazdny))o.G.hrobH=0}
  return o}
