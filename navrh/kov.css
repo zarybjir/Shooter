@@ -14,3 +14,22 @@
 #uv .archiv button:is(:hover,:focus-visible,.ak){border-color:#ffbe72;color:white;background:#522318}
 @media(max-height:610px),(max-width:640px){#u .umiracek{display:none}#u .men{align-self:end}#u .men .rada{margin:0}}
 @media(forced-colors:active){#u h1{color:CanvasText}}
+
+#hud #hp{--q:#bb241b;--q2:#310407;box-shadow:0 0 0 2px #140906,0 0 0 5px #726353,0 0 0 6px #b6996e,0 0 0 8px #18110f,0 6px 15px #000b}
+#hp i:after{content:'';position:absolute;inset:0;background:linear-gradient(114deg,transparent 71%,#e0c19777 72%,transparent 73%) 5% 0/28% 27% no-repeat,linear-gradient(64deg,transparent 46%,#dfb78766 47%,transparent 49%) 90% 100%/23% 29% no-repeat}
+body:not(.dot) #vy.orb{height:13px;width:clamp(86px,11vw,170px);border-radius:1px;--q:#b7cbd4;--q2:#405762;margin-bottom:19px;box-shadow:0 0 0 2px #0f0b09,0 0 0 3px #8e7757,0 3px 8px #000}
+body:not(.dot) #vy i{border-radius:0}
+body:not(.dot) #vy u{height:100%;width:calc(100% * var(--p,1));transition:width .12s}
+body:not(.dot) #vy u:before,body:not(.dot) #vy:before{display:none}
+body:not(.dot) #vy:after{border-radius:0;background:repeating-linear-gradient(105deg,transparent 0 9%,#14121999 9% 10%)}
+#wp .naboje{position:absolute;top:-9px;left:50%;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:2px;white-space:nowrap;min-height:18px;padding:2px 6px;background:#110d0bee;border:1px solid #94734d;font:700 14px/1 var(--pis);color:#ffe7bd}
+.naboje span{width:5px;height:11px;background:#493a2e;border-radius:40% 40% 0 0}
+.naboje span.plny{background:linear-gradient(90deg,#c58c42,#ffe6ab 52%,#916331)}
+.naboje[data-druh=brok] span.plny{background:linear-gradient(#e9573f 68%,#ffd486 68%);border-radius:1px}
+.naboje:is([data-druh=svice],[data-druh=hromn],[data-druh=lebk]) span.plny{background:var(--b);clip-path:polygon(50% 0,100% 52%,50% 100%,0 52%)}
+#wp .naboje.malo{border-color:#e35e36;color:#ffa486}
+#hud #b div{background:#160b0a;box-shadow:0 0 0 1px #110c09,0 0 0 3px #796040,0 5px 12px #000}
+#hud #b div s{background:linear-gradient(#ce6140,#8d201b 40%,#4c0908)}
+#hud #b b:before,#hud #b b:after{content:var(--erb);margin:0 .55em;color:#d9b477;font:normal .78em Georgia,serif}
+#kz .kz{box-shadow:0 0 0 1px #9a7b53,0 0 0 4px #141012,inset 0 0 15px #000}
+@media(prefers-reduced-motion:no-preference){body.vboji:has(#hud:not([hidden]) #hp.ma):not(:has(#m:not([hidden]),#e:not([hidden]))) #h{filter:saturate(.67)}}

@@ -1,5 +1,5 @@
 // Rozhraní: ukazatele za běhu, přepínání obrazovek, pauza a konec běhu. Obsah obrazovek dělá obrazovky.js, úvod menu.js, strom strom.js, mapu mapa.js.
-import{krokS,zacatek,dalsi,vetevK}from'./stromPohyb.js';import{hra}from'./hra.js';import{zbraneHotovy}from'./zbranModel.js';import{zvuk,ruch}from'./zvuk.js';import{ZN,jmP,tlac,AKCE as OVL}from'./ovladani.js';import{ovladac}from'./ovladace.js';import{pouzij,padK,cekaK,AKN}from'./nastaveni.js';import{opust}from'./rozehrany.js';import{hlas as hlaseni,krok as hlaseniKrok,smaz as hlaseniSmaz}from'./hlaseni.js';import{ZB,SP,spoje,jmZ,SEK}from'./zbrane.js';import{potreba,REM}from'./posily.js';import{NAV}from'./vlny.js';import{ikony,zbranObr,znak,nastavPortrety}from'./ikony.js';import{zvykyH,OBR,cipy,rim,minc,vlast,spojeni,relik}from'./obrazovky.js';import{kresliMapu,novaMapa}from'./mapa.js';import{detail,okno}from'./strom.js';import{kouzla,body,ucit,nasad,proc}from'./talenty.js';import{ZMENY,ZNAM}from'./zmeny.js';import{ul,uloz}from'./ulozeni.js';import{SK,zapisBeh,konecBehu}from'./skutky.js';import{menu}from'./menu.js';import{EPI}from'./epitafy.js';import{prehledZ,konecZ}from'./znovuUI.js';import{text as semT}from'./seminko.js';import{SVICE}from'./svice.js';import{ukazky}from'./ukazka.js';import{textMat}from'./skutky.js';import{JMENA}from'./sestup.js';import{PATRA}from'./farnost.js';import{dvurUI}from'./dvurUI.js';import{zapisPosl,hlasSmrti,jmZab,pam}from'./hlasyVyber.js';import{RE}from'./relikvie.js';import{KAPLE,kap}from'./skutky.js';
+import{krokS,zacatek,dalsi,vetevK}from'./stromPohyb.js';import{hra}from'./hra.js';import{zbraneHotovy}from'./zbranModel.js';import{zvuk,ruch,tlukot}from'./zvuk.js';import{ZN,jmP,tlac,AKCE as OVL}from'./ovladani.js';import{ovladac}from'./ovladace.js';import{pouzij,padK,cekaK,AKN}from'./nastaveni.js';import{opust}from'./rozehrany.js';import{hlas as hlaseni,krok as hlaseniKrok,smaz as hlaseniSmaz}from'./hlaseni.js';import{ZB,SP,spoje,jmZ,SEK}from'./zbrane.js';import{potreba,REM}from'./posily.js';import{NAV}from'./vlny.js';import{ikony,zbranObr,znak,nastavPortrety}from'./ikony.js';import{zvykyH,OBR,cipy,rim,minc,vlast,spojeni,relik}from'./obrazovky.js';import{kresliMapu,novaMapa}from'./mapa.js';import{detail,okno}from'./strom.js';import{kouzla,body,ucit,nasad,proc}from'./talenty.js';import{ZMENY,ZNAM}from'./zmeny.js';import{ul,uloz}from'./ulozeni.js';import{SK,zapisBeh,konecBehu}from'./skutky.js';import{menu}from'./menu.js';import{EPI}from'./epitafy.js';import{prehledZ,konecZ}from'./znovuUI.js';import{text as semT}from'./seminko.js';import{SVICE}from'./svice.js';import{ukazky}from'./ukazka.js';import{textMat}from'./skutky.js';import{JMENA}from'./sestup.js';import{PATRA}from'./farnost.js';import{dvurUI}from'./dvurUI.js';import{zapisPosl,hlasSmrti,jmZab,pam}from'./hlasyVyber.js';import{RE}from'./relikvie.js';import{KAPLE,kap}from'./skutky.js';
 const $=q=>document.querySelector(q),hrub=matchMedia('(pointer:coarse)').matches&&!window.aplikace,cas=s=>`${s/60|0}:${String(s%60|0).padStart(2,'0')}`,zn=(e,c)=>{e.classList.remove(c);void e.offsetWidth;e.classList.add(c)},vyc=n=>Math.round(n).toLocaleString('en');
 let A,mapa=false,kde='',posl=null;
 const zapis=(e,k,v)=>{if(e['_'+k]!==v){e['_'+k]=v;if(k=='t')e.textContent=v;else if(k=='h')e.innerHTML=v;else e.style.setProperty(k,v)}};
@@ -47,7 +47,7 @@ addEventListener('ovladac',e=>{const{druh,jm,znamy,ne}=e.detail;dispatchEvent(ne
 const TLK={skok:'v_usk',sek:'lopata',spec:'hvezda'};
 const ui={
 // zbraň v ruce velká, létající menší; prstenec ukazuje zásobník
-zbrane(G){const h=G.h;if(!h||!h.zbr[0])return;const w_=h.zbr[0],s=w_.id+w_.ur+'.'+w_.u2+(w_.evo||'');if(this.zs!=s){this.zs=s;$('#wp').innerHTML=(w=>`<button disabled class="a${w.evo?' evo':''}" style="--b:${w.s?.bar||'#e9dcc0'}" aria-label="${jmZ(w)}"><i></i><s></s><img src="${zbranObr(w.id)}" alt=""><u>${rim(w.ur)}<em>${rim(w.u2)}</em></u></button>`)(w_);this.wi=[...$('#wp').querySelectorAll('i')];this.zr_=null}
+zbrane(G){const h=G.h;if(!h||!h.zbr[0])return;const w_=h.zbr[0],s=w_.id+w_.ur+'.'+w_.u2+(w_.evo||'');if(this.zs!=s){this.zs=s;$('#wp').innerHTML=(w=>`<button disabled class="a${w.evo?' evo':''}" style="--b:${w.s?.bar||'#e9dcc0'}" aria-label="${jmZ(w)}"><i></i><s></s><output class="naboje" data-druh="${w.id}"></output><img src="${zbranObr(w.id)}" alt=""><u>${rim(w.ur)}<em>${rim(w.u2)}</em></u></button>`)(w_);this.wi=[...$('#wp').querySelectorAll('i')];this.zr_=null}
  const w=h.zbr[0];if(w)zapis($('#wn'),'h',`${jmZ(w)}<small>${SEK[w.id].n}</small>`);zapis($('#ds'),'h',G.prvni&&Object.keys(G.D).length<3?'':cipy(G.D))},
 // nesené epitafy, nejnovější vlevo; nejstarší z plné trojice je vybledlý, protože ho další vytlačí
 popisky(){this.zs=this.ks=this.pk='';this.bn=null;if(A?.G?.h&&!A.G.dvur)this.zbrane(A.G)},
@@ -57,7 +57,9 @@ mince(G){zapis($('#lm'),'h',`<span class="mi">${znak('mince')}${G.mince}</span>$
 bodu:G=>G.tal?body(G):0,
 body_(G){const n=this.bodu(G),e=$('#sb'),k=n+(A?.pad?'p':'');if(this.bn!=k){this.bn=k;e.hidden=!n;e.innerHTML=`${znak('strom')}${n} ${n==1?'point':'points'}${A?.dotyk?'':' '+klb('strom')}`}},
 uroven(){zn($('#xp'),'up');this.vzal('Level up')},zen(G,up){const e=$('#k'),n=G.komb;e.hidden=n<6;if(n<6)return;const i=G.zen||0;e.firstElementChild.textContent=n;e.style.setProperty('--b',['#e2d6bd','#e0bc6a','#d8923c','#cc6428','#c23a2c','#a82238'][i]);$('#k small').textContent=i?'Harvest '+rim(i):'Harvest';if(up)zn(e,'b')},
-boss(G,n,z){$('#b').hidden=!n;if(n){$('#b b').textContent=n;z?this.epitaf(n,z,1):this.nadpis(n)}},epitaf(n,t,v){hlaseni('ep',()=>{const e=$('#ep');e.innerHTML=`<b>${n}</b><span>${t}</span>`;e.classList.toggle('ve',!!v)},{ted:v})},nadpis(t){hlaseni('n',()=>$('#n').textContent=t)},patro(G,n){this.pn=n;novaMapa();this.inkoust()},inkoust(){const q=A?.S?.S?.ink4;if(q)q.forEach((c,i)=>document.documentElement.style.setProperty('--i'+i,c))},mapaK(){},
+boss(G,n,z){$('#b').hidden=!n;if(n){$('#b b').textContent=n;
+ const erb=Array.from(n).reduce((a,c)=>(a*31+c.codePointAt(0))>>>0,0);
+ $('#b').style.setProperty('--erb','"'+['♜','♛','✠','✧','☩','♞','⚜'][erb%7]+'"');z?this.epitaf(n,z,1):this.nadpis(n)}},epitaf(n,t,v){hlaseni('ep',()=>{const e=$('#ep');e.innerHTML=`<b>${n}</b><span>${t}</span>`;e.classList.toggle('ve',!!v)},{ted:v})},nadpis(t){hlaseni('n',()=>$('#n').textContent=t)},patro(G,n){this.pn=n;novaMapa();this.inkoust()},inkoust(){const q=A?.S?.S?.ink4;if(q)q.forEach((c,i)=>document.documentElement.style.setProperty('--i'+i,c))},mapaK(){},
 oznam(ik,t,p){const e=document.createElement('div');e.className='oz deska';e.innerHTML=`${znak(ik)}<b>${t}</b><small>${p}</small>`;const o=$('#oz'),f=this.ozF||(this.ozF=[]),dej=q=>{o.append(q);setTimeout(()=>{q.remove();const d=f.shift();if(d)dej(d)},5600)};if(o.children.length<2)dej(e);else{f.push(e);if(f.length>4)f.shift()}},
 skutek(id){this.oznam(M_.ikSk(id),SK[id][0],M_.odm(SK[id][4]))},
 // půdorys přes hru, hra běží dál
@@ -72,6 +74,17 @@ snim(G,C){if(G.dvur){DU.snim(G,C);return}if(!G.mz&&!mapa)hlaseniKrok();DU.rady(G
  kz.forEach((k,i)=>{const t=h.mg[k.b]||0,e=this.kp[i];zapis(e,'--p',t>0?(t/(h.mgM?.[k.b]||k.cd)).toFixed(2):'0');zapis(e.lastChild,'t',t>0?String(Math.ceil(t)):'')});
  // nabití sekundárního útoku: velký ukazatel patří zbrani v ruce, každá zbraň má vlastní oblouk
  const zc_=C.zarC(),wr=h.zbr[0],nb=Math.floor(wr.zar/zc_+.001),mxn=Math.round(C.zarM(wr)/zc_),zp=nb>=mxn?1:wr.zar/zc_-nb;for(const q of['#zr','#tx']){zapis($(q),'--p',zp.toFixed(2));zapis($(q),'--b',wr.s.bar)}if(this.zr_!==nb){this.zr_=nb;$('#zr').classList.toggle('p',nb>0);$('#tx').classList.toggle('p',nb>0);$('#tx').disabled=!nb;const t=mxn>1&&nb?String(nb):'';$('#zr em').textContent=t;$('#tx em').textContent=t}
+ const pocet=$('#wp .naboje');
+ if(pocet){
+  const maxN=wr.s.nab,n=Math.max(0,Math.ceil(wr.nab)),pr=wr.pre>0;
+  const k=[maxN,n,pr].join('/');
+  if(pocet.stav!==k){
+   pocet.stav=k;pocet.classList.toggle('malo',!pr&&n<=maxN*.25);
+   pocet.innerHTML=pr?'↻':maxN<=8?Array.from({length:maxN},(_,i)=>'<span class="'+(i<n?'plny':'')+'"></span>').join(''):n+' / '+maxN;
+   pocet.setAttribute('aria-label',pr?'Reloading':n+' of '+maxN)
+  }
+ }
+ if(h.hp>0&&h.hp<=h.mhp*.25&&G.boj&&!G.mz)tlukot();
  this.wi?.forEach((e,i)=>{const w=h.zbr[i];if(w)zapis(e,'--p',(w.pre>0?1-w.pre/w.s.pre:w.nab/w.s.nab).toFixed(2));if(w){const n=Math.min(1,w.zar/zc_),b=e.parentNode;zapis(b,'--z',n.toFixed(2));if(b._na!==(n>=1)){b._na=n>=1;b.classList.toggle('na',b._na)}}});const sf=h.cer>0;if(this.sf!=sf){this.sf=sf;$('#wn').classList.toggle('sf',sf)}
  // výdrž v pravém orbu; v první osobě se orby rozsvítí, jen když se s nimi něco děje
  {const v=C.vy,p=(h.vyd??v.plna())/v.plna();zapis($('#vy'),'--p',p.toFixed(3));if(this.zad_!=!!h.zad)$('#vy').classList.toggle('ma',this.zad_=!!h.zad);const k=p<.99,z=h.hp<h.mhp*.5||h.klidZ>G.t;if(this.vk!=k)$('#vy').classList.toggle('zi',this.vk=k);if(this.hk!=z)$('#hp').classList.toggle('zi',this.hk=z)}
@@ -100,7 +113,8 @@ pohled(v){A.oci.zapni(v);ul.vol.fp=v?1:0;uloz();document.body.classList.toggle('
 const zc=$('#zc'),zx=zc.getContext('2d');function zamer(G){const W=zc.width,x=zx,c=W/2,w=A.zb(),h=G.h;x.clearRect(0,0,W,W);x.lineCap='butt';const ob=(r,a,b,s,l)=>{x.strokeStyle='#0b090a';x.lineWidth=l+5;x.beginPath();x.arc(c,c,r,a,b);x.stroke();x.strokeStyle=s;x.lineWidth=l;x.beginPath();x.arc(c,c,r,a,b);x.stroke()};
  for(const[a,b,s]of A.oci.hrozby(G)){x.globalAlpha=s;ob(W*.36,a-Math.PI/2-.13,a-Math.PI/2+.13,b,s==1?16:9)}x.globalAlpha=1;if(G.hitT>0){let a=A.yaw-G.hitA;x.globalAlpha=Math.min(1,G.hitT*2);ob(W*.43,a-Math.PI/2-.4,a-Math.PI/2+.4,'#ff2a3a',18);x.globalAlpha=1}
  const n=Math.min(w.s.nab,40),pl=w.pre>0?1-w.pre/w.s.pre:w.nab/w.s.nab;ob(W*.085,Math.PI*.15,Math.PI*.15+Math.PI*.7,'#0b090a88',5);ob(W*.085,Math.PI*.85-Math.PI*.7*pl,Math.PI*.85,w.pre>0?'#fff':w.s.bar,5);
- for(const[p,q]of[[1,0],[-1,0],[0,1],[0,-1]]){x.strokeStyle='#0b090a';x.lineWidth=6;x.beginPath();x.moveTo(c+p*12,c+q*12);x.lineTo(c+p*26,c+q*26);x.stroke();x.strokeStyle='#f0e6d0';x.lineWidth=2.5;x.stroke()}
+ const mez=12+Math.min(14,(h.zp||0)*8);
+ for(const[p,q]of[[1,0],[-1,0],[0,1],[0,-1]]){x.strokeStyle='#0b090a';x.lineWidth=6;x.beginPath();x.moveTo(c+p*mez,c+q*mez);x.lineTo(c+p*(mez+14),c+q*(mez+14));x.stroke();x.strokeStyle='#f0e6d0';x.lineWidth=2.5;x.stroke()}
  if(h.pevne){x.strokeStyle='#d6e6f0';x.lineWidth=4;for(let i=0;i<4;i++){const b=i*Math.PI/2+Math.PI/4;x.beginPath();x.arc(c,c,W*.115,b-.16,b+.16);x.stroke()}}
  // výdrž vpravo od středu, jen když není plná; zdraví vlevo, jen když je nízké
  const v=(h.vyd??1)/A.vy.plna(),hp=h.hp/h.mhp,P=Math.PI;if(v<.99){ob(W*.085,-P*.3,P*.1,'#0b090a88',5);ob(W*.085,P*.1-P*.4*v,P*.1,h.zad?'#8d99a6':'#86c4ee',5)}if(hp<.5){ob(W*.085,P*.9,P*1.3,'#0b090a88',5);ob(W*.085,P*.9,P*.9+P*.4*hp,'#e0463c',5)}}
