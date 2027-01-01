@@ -71,7 +71,7 @@ function mezi(){const G=A.G,O=A.obch;let n=0;talenty();while(G.mz&&n++<260){cons
  if(M.pre<2&&G.mince>O.cenaP()+28){O.prehod();continue}
  if(M.b)byl.set(M.b,G.mince);O.hotovo()}}
 // stejnou zbraň spojí, jinou vezme, když po převzetí stupňů vyjde znatelně silnější (nebo pro změnu), jinak ji roztaví kvůli duši
-const jakZ=w=>{const G=A.G,s=A.zb();if(s.id==w.id)return'vzit';const tav=(G.D[A.ZB[w.id].e]||0)<A.MAXE?'tav':null;if(styl=='jedna')return null;if(styl=='taveni'||styl=='drzi')return'tav';if(styl=='nove')return'vzit';if(s.evo)return tav;const u=Math.max(w.ur,s.ur-1);return u>s.ur||u==s.ur&&Math.random()<.5?'vzit':tav};
+const jakZ=w=>{const G=A.G,s=A.zb();if(s.id==w.id)return'vzit';const tav=(G.D[A.ZB[w.id].e]||0)<A.MAXE?'tav':null;if(styl=='jedna')return null;if(styl=='taveni'||styl=='drzi')return'tav';if(styl=='nove')return'vzit';if(s.evo)return tav;return w.ur>s.ur||!tav||Math.random()<.4?'vzit':tav};
 return{get cil(){return cil},mezi,krok(){ted+=DT;if(fp&&!A.fp){A.fp=true}const G=A.G,S=A.S,h=G.h,I={mx:0,mz:0,ax:0,az:0,str:false,skok:0,sek:0,spec:0};if(G.mz){mezi();return I}if(G.stav!='hra'||!G.boj&&G.rez!='kobka')return I;
  if((tS-=DT)<=0){tS=1/30;if(o.mod=='stoji'&&(G.boj&&!G.boj.kon||G.rez!='kobka'))sm=[0,0];else rozhodni();if(vid.size>900)vid=new Map}
  // úplný začátečník jako nastroje/hrac.cjs: osm směrů, rozhoduje po 0,16 s, jde na dostřel, couvá až z těsné blízkosti, střílí; neuhýbá, nekope, nesesílá

@@ -25,7 +25,7 @@ const dopln=(n,s,M)=>{if(!n||!s)return n;for(const k in s){const v=s[k],r=v&&typ
 const tela=(te,M)=>{const st=[...C.G.body];C.G.body=te.map(b=>{const q=cti(b,M),i=st.findIndex(n=>n.typ==q.typ&&Math.hypot(n.x-q.x,n.z-q.z)<.3);return i<0?q:Object.assign(st.splice(i,1)[0],q)}).filter(b=>b.typ!='zvl'||b.f)};
 function uloz_(zac){const G=C.G;if(!jde(G)||!(zac===1)&&!klid(G))return false;try{const o=sber();if(zac===1)o.zac=1;ulozBeh(o);return true}catch(e){console.warn('běh se neuložil',e);return false}}
 // v klidu stačí uložit při změně: jiná místnost, sebraná věc, vydané mince
-let t=0;function krok(dt){const G=C.G;if((t-=dt)>0)return;t=.7;if(!jde(G)||!klid(G)||G.minc.some(c=>!c.kl))return;const o=[G.sem,G.patro,G.m?.id,G.vyc,G.body.length,G.mince,G.h.hp,G.h.zbr.length,G.tal&&Object.keys(G.tal.uzly).length,G.pohr].join();if(o==otisk)return;if(uloz_())otisk=o}
+let t=0;function krok(dt){const G=C.G;if((t-=dt)>0)return;t=.7;if(!jde(G)||!klid(G)||G.minc.some(c=>!c.kl))return;const o=[G.sem,G.patro,G.m?.id,G.vyc,G.body.length,G.mince,G.h.hp,G.h.zbr.map(w=>w.id+w.ur+w.u2),G.tal&&Object.keys(G.tal.uzly).length,G.pohr].join();if(o==otisk)return;if(uloz_())otisk=o}
 const zahod=()=>{ulozBeh(null);otisk=''};
 // slib z události (udalosti2.js) drží funkci: znovu ji vydá stejná volba puštěná naprázdno na kopii běhu
 function slib(q,G){try{const v=UD[q.u]?.vol[q.i];if(!v)return null;let f=null;const H=new Proxy({},{get:(_,k)=>k=='pozdeji'?(n,g)=>{f=g}:()=>''});const kop={...cti(JSON.parse(JSON.stringify(zap(Object.fromEntries(Object.entries(G).filter(([k])=>!VEN.has(k)))))))};kop.h={...G.h};kop.mist=G.mist;v[3](H,kop);return f?{za:q.za,f,u:q.u,i:q.i}:null}catch{return null}}

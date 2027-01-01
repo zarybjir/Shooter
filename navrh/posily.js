@@ -25,9 +25,11 @@ const losStupen=()=>{const h=C.G.h,l=[];h.zbr.forEach((w,i)=>{for(const d of['ur
 const sleva=()=>C.G.mn.cena*(C.G.up.sleva?.6:1)*(REM[C.G.rem]?.[5]||1),cenaR=k=>round([0,52,80,58][RE[k][2]]*(1+.13*zd())*sleva()),cenaZ=w=>round((19+13*(w.ur-1)+8*(Object.keys(w.ef).length)+8*(w.u2-1))*(1+.06*zd())*sleva());
 const prodej=o=>max(1,round((o.typ=='zbran'?cenaZ(o.w):cenaR(o.k))*.4));
 // zbraň: co třetí doplňuje rozdělané spojení duší
+// duše, která zbrani v ruce chybí k proměně
+const chybi=()=>{const w=C.zb(),e=EVO[w.id].s;return w.evo||(C.G.D[e]||0)>=2?null:e};
 function zbran(plus=0){const G=C.G,m=1+st('stesti')/100;if(!G.pytel.length)G.pytel=mich(Object.keys(ZB).filter(maZb));let id;if(R()<.34){const c=Object.keys(ZB).filter(maZb).filter(z=>{const e=ZB[z].e;return!G.D[e]&&Object.values(SP).some(s=>s[0].includes(e)&&s[0].every(q=>q==e||G.D[q]>0))});if(c.length)id=los(c)}
- // rozdělaná proměna: občas přijde zbraň, která dá chybějící duši
- if(!id&&R()<.16){const w=los(G.h.zbr.filter(w=>!w.evo));const z=w&&Object.keys(ZB).find(q=>ZB[q].e==EVO[w.id].s);if(z&&maZb(z)&&(G.D[EVO[w.id].s]||0)<2)id=z}
+ // rozdělaná proměna: častěji přijde zbraň, která dá chybějící duši
+ if(!id&&R()<.25){const e=chybi(),z=e&&Object.keys(ZB).find(q=>ZB[q].e==e);if(z&&maZb(z))id=z}
  if(!id&&R()<.2)id=C.zb().id;id=id||G.pytel.pop();const u=1+floor((zd()+R()*2.4)/3.1)+plus+(R()<.1*m),w=nova(id,u,{},max(1,round(u-R()*1.3)));if(zd()>2&&R()<.07+.02*zd())w.ef[los(Object.keys(EF).filter(q=>q!=ZB[id].e))]=1;return w}
 function relikvie(){const G=C.G;if(!G.pytR.length)G.pytR=mich(Object.keys(RE).filter(maRe).filter(k=>!RE[k][3]&&!G.up[k]&&!(RE[k][2]==3&&R()<.5)));const k=G.pytR.pop();return k&&G.up[k]?relikvie():k||'zivot'}
 const zbozi=(z=R()<.5)=>{if(z){const w=zbran();return{typ:'zbran',w,cena:cenaZ(w)}}const k=relikvie();return{typ:'relikv',k,cena:cenaR(k)}};
@@ -59,7 +61,7 @@ function vyber(typ,vz=0,co){if(typ=='dedictvi')return C.hrob.vyber(co.d);if(typ=
  const G=C.G,n=max(2,3+(G.um.e_odm||0)+G.mn.vyb),o=[],bez=(f,klic)=>{for(let g=0;g<40&&o.length<n;g++){const q=f();if(q!=null&&!o.some(p=>klic(p)==klic(q)))o.push(q)}};
  if(typ=='zbran')bez(()=>({typ,w:zbran(vz)}),q=>q.w.id);
  else if(typ=='relikvie')bez(()=>{const k=relikvie();return vz&&RE[k][2]<2&&R()<.7?null:{typ:'relikv',k}},q=>q.k);
- else if(typ=='duse')bez(()=>({typ,k:los(Object.keys(EF).filter(k=>(G.D[k]||0)<MAXE)),n:1+(R()<.12+.03*zd())}),q=>q.k);
+ else if(typ=='duse')bez(()=>({typ,k:R()<.35&&chybi()||los(Object.keys(EF).filter(k=>(G.D[k]||0)<MAXE)),n:1+(R()<.12+.03*zd())}),q=>q.k);
  else if(typ=='posila'){const l=losPosil(1).map(p=>{const v=min(4,p.v+1);return{typ,k:p.k,v,n:ST[p.k][2][v-1]}}),q=losZvyk(2).map(p=>({typ,...p}));return[...q,...l.slice(q.length)]}
  return o}
 function odmena(i){const G=C.G,o=G.mz.l[i];if(!o)return;if(o.typ=='duse'){dejDusi(o.k,o.n);ruch('tav')}else if(o.typ=='posila'){o.k=='zv'?dejZvyk(o.z):pridejS(o.k,o.n);ruch('vezmi')}else vezmi(o);dalsi()}
@@ -89,7 +91,7 @@ function prehod(){const G=C.G,M=G.mz,c=cenaP();if(G.mince<c){ruch('prazdno');ret
 function posila(i){const G=C.G,p=G.mz.pos[i];if(p.k=='zb')zvedni(G.h.zbr[p.i],p.d);else if(p.k=='zv')dejZvyk(p.z);else pridejS(p.k,p.n);G.urov--;ruch('vezmi');dalsi()}
 const dejZvyk=k=>{const z=C.G.zvyk||(C.G.zvyk={});z[k]=min(2,(z[k]||0)+1)};
 function pridejS(k,n){const G=C.G,h=G.h;G.st[k]=(G.st[k]||0)+n;C.prepocti();if(k=='zivot'){if(n>0)h.hp+=n;h.hp=min(h.hp,h.mhp)}}
-// vzít zbraň: stejná se spojí (vyšší úroveň a duše), jiná nahradí tu v ruce. Nová převezme stupně staré bez jednoho, aby výměna nestála celý běh, a stará dá duši.
+// vzít zbraň: stejná se spojí (vyšší úroveň a duše), jiná nahradí tu v ruce. Nová převezme stupně staré a stará dá duši.
 const kam=w=>C.zb().id==w.id?'spoj':'vymen';
 const bras=()=>min(BRAS,C.G.mn?.bras||9);
 // brašna unese šest druhů duší; nový druh vytlačí nejslabší (nejnižší stupeň, nejmíň spojení)

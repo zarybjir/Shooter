@@ -9,7 +9,7 @@ const um=k=>C.G.um[k]||0;
 function pocet(){const G=C.G,h=G.h;let c=C.stat('duch')/100+(h.seance>0?2:0)+(h.dRy>0?1:0)+(um('kl_sbo')?2:0)+(G.up.nitky?1:0)+(G.jenD?1:0);if(um('a_ryc')&&(h.duN=(h.duN||0)+1)%5==0)c++;return min(6,floor(c)+(R()<c%1?1:0))}
 // přízrak stojí vedle hrdiny a střílí jeho směrem; s břemenem Empty hands si cíl vybírá sám
 function vypal(w,q,i,a0){const G=C.G,h=G.h,s=i%2?-1:1,a=a0??h.a;let x=h.x+cos(a)*s*.85,z=h.z-sin(a)*s*.85;if(C.S.pev(x,z)){x=h.x;z=h.z}let b=a;if(G.jenD){const c=C.cilOd(h.x,h.z,15);if(c)b=atan2(c.x-x,c.z-z)}
- C.salva(w,b,(G.jenD?1:DUCH)*q,{x,z,duch:1});if(!C.sim&&!((G.duF||0)>G.t)){G.duF=G.t+.12;C.fx({k:'duch',x,z,t:.16,m:.16,c:'#b9a2ff',a:b})}}
+ C.salva(w,b,(G.jenD?1:DUCH)*q,{x,z,duch:1});if(!C.sim&&!((G.duF||0)>G.t)){G.duF=G.t+.12;C.fx({k:'prizr',x,z,t:.3,m:.3})}}
 function vystrel(w,q){const G=C.G;for(let i=0,n=pocet();i<n;i++)G.casy.push({t:.06+i*.05,f:()=>vypal(w,q,i)})}
 // kde právě krouží lopaty
 const lopaty=()=>{const h=C.G.h,n=h.polter>0?4:um('kl_tan')?2:0,r=h.polter>0?2.3:1.9,v=h.polter>0?8:3.4,o=[];for(let i=0;i<n;i++){const a=(h.dT||0)*v+i*2*PI/n;o.push({x:h.x+sin(a)*r,z:h.z+cos(a)*r,a})}return o};

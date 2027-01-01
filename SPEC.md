@@ -30,7 +30,7 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - Prohra zapadá do příběhu: nikdo nezůstane mrtvý, ani hrdina.
 
 ## Průběh běhu
-- Začátek: režim, povolání (7), stupeň svic, dvě zbraně z pěti.
+- Začátek: režim, povolání (7), stupeň svic, jedna zbraň ze tří.
 - Každá hloubka má dvě podoby a na schodech se mezi nimi volí: hřbitov nebo zatopená ves (příliv), katakomby nebo solný důl (sůl z krystalů zpomaluje a zraňuje mrtvé), kostnice nebo zvonařská huť (odpich bronzu). Bossů je deset, na každé podobě se střídají dva.
 - Kde hrdina zemře, tam v dalším běhu najde vlastní hrob. Kdo ho vykope, bojuje se svým předchůdcem a vybere si jednu z jeho věcí.
 - Běh má kolem deseti úrovní, deseti až třinácti relikvií a čtyřiceti výběrů (dřív 25, 32 a 63). Každá věc je výrazně silnější. Boss dává na výběr vlastní trofej.
@@ -142,7 +142,7 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 
 - 31. 12. 2026: znovuhratelnost: vlastní hrob, svíce, volba cesty, méně a silnější odměny, deset bossů, vzácná setkání. Důvod: po pěti bězích už nebylo co odemykat, běhy končily se stejnou hromadou věcí a stejnými třemi bossy.
 - 31. 12. 2026: příběh o provázku a zvonku místo úředních záznamů o přesunu hrobů a omezená barevnost místo plně barevné gotiky. Důvod: uživateli přišel příběh mdlý a vzhled generický.
-- 31. 12. 2026: každá zbraň má sekundární útok s vlastním nabitím a vlastní úrovní (nahradil speciální útok se společným žárem). Nabíjí se po dobu, kdy zbraň zasahuje, létající zbraně o polovinu pomaleji. Základní i sekundární útok se vylepšují zvlášť, stupně II až V sekundárního a III a V základního něco konkrétně mění. Vylepšení je u kramáře a vždy jako jedna ze čtyř posil za úroveň. Důvod: výběr zbraní působil nevýrazně a speciální útok nebyl vidět.
+- 31. 12. 2026: každá zbraň má sekundární útok s vlastním nabitím a vlastní úrovní (nahradil speciální útok se společným žárem). Nabíjí se po dobu, kdy zbraň zasahuje,  Základní i sekundární útok se vylepšují zvlášť, stupně II až V sekundárního a III a V základního něco konkrétně mění. Vylepšení je u kramáře a vždy jako jedna ze čtyř posil za úroveň. Důvod: výběr zbraní působil nevýrazně a speciální útok nebyl vidět.
 - 31. 12. 2026: každá zbraň má vlastní barvu, ústí, stopu a dopad, závěr obrazu barvu efektů nepřelívá do barev místa. Karta zbraně ukazuje oba útoky živě.
 - Ověřeno botem: obtížnost zůstává přibližně jako dřív, 126 až 148 zabití za minutu proti 122 až 150 (výhry 4 ze 6 shora, 2 ze 3 z první osoby, 4 z 8 se svícemi 4 a 10, vzorek je malý). Proti davu dá sekundární útok obvykle 0,3 až 0,9 síly základního, nejvýš 1,65 (dvojník na stupni V), snímek trvá stejně dlouho.
 - 31. 12. 2026: příběh o pohřbené Smrti místo příběhu o 412 zvoncích bez provázku. Důvod: podle uživatele byl kostrbatý a příliš detailní, má jít snadno vyprávět, být nadpřirozený a záležet na něm má osud lidstva.
@@ -179,7 +179,7 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - 1. 1. 2027: první běh začíná s jednou zbraní, druhou dá první síň, body do stromu přijdou po druhé síni a nabídky se otevírají postupně. Důvod: systémů je hodně a nový hráč jim zpočátku nemůže rozumět.
 - 1. 1. 2027: rozehraný běh se ukládá mezi síněmi a jde v něm pokračovat. Esc na dvoře otevírá pauzu. Nastavení má hlasitost, otřesy, záblesky, velikost textu, kvalitu, míření, klávesy, ovladač a zálohu postupu.
 - 1. 1. 2027: mezi místnostmi se chodí, neteleportuje (kvůli provázku a pocitu z podzemí). Neznámá místnost je černá, při vkročení do chodby se rozsvítí v plné kvalitě. Důvod: náhradní střecha vypadala jako nedodělaná místnost v nízkém rozlišení.
-- 1. 1. 2027: hráč má jen jednu zbraň, tu v ruce. Létající zbraně a štafeta se ruší (uživatel je nechtěl, rozmělňovaly souboj). Nalezená zbraň nahradí nesenou, stejná ji vylepší.
+- 1. 1. 2027: hráč má jen jednu zbraň, tu v ruce. Létající zbraně a štafeta se ruší (uživatel je nechtěl, rozmělňovaly souboj). Nalezená zbraň nahradí nesenou a převezme její stupně, stará dá duši, stejná ji vylepší. Karta ukazuje rozdíl síly proti nesené. Co dřív sílilo létající zbraně, teď posiluje duchové výstřely: Haunting je šance, že přízrak zopakuje výstřel (60 % síly). Výkon létajících zbraní přešel do zbraně v ruce (`RUKA`, kratší přebití). Tlačítko přepnutí je volné.
 - 1. 1. 2027: zdmi neprojde nikdo, ani přízrak a netopýr (působilo to jako chyba). Vzor pro patra jsou dungeony v Diablu a Path of Exile: souvislá mapa, houfy předem, žádné mříže po každé síni.
 - 1. 1. 2027: původní ruchy a zvon jsou zpět (vypočtené ruchy uživateli nezněly), do podzemí se jde s jednou zbraní, druhou dá první síň. Většina síní je volná aréna: velký mechanismus mají nejvýš dvě na patře, v aréně je nejvýš pět předmětů. Důvod: v každé síni bylo průměrně 13 překážek a mechanismus, na souboj nezbývalo místo.
 - 1. 1. 2027: čistá obrazovka a klidné efekty jsou výchozí (plné jdou zapnout v nastavení). V boji zmizí mapa a tlačítka, nadpis a úkol se ukážou jen při změně. Důvod: naráz svítilo kolem patnácti ukazatelů a vlastní efekty přebíjely nepřátele.

@@ -87,8 +87,8 @@ export function spocti(w,up={},D={},st={}){const b=zakl(w),q=k=>(D[k]||0)+(b.vl?
  const p=[['ohen','#ff8a1a'],['mraz','#9fe8ff'],['mor','#a8ff2e'],['blesk','#8fb8ff'],['vyb','#ff5a1a'],['krit','#ff4a5a']].filter(([k])=>q(k)).sort((a,c)=>q(c[0])-q(a[0]));s.bar=b.c;s.bar2=p[0]?.[1]||(w.id=='dvoj'?'#7ec8ff':b.c);if(b.typ=='sekr'){s.zpt=1+.25*q('navrat');s.ret=0}s.dos=b.dlk?b.dlk*max(.6,1+v('dosah'))*(['cep','kruh','bic'].includes(b.typ)?1+.1*q('vel'):1):b.typ=='blesk'?(8.5+1.2*q('nav'))*max(.6,1+v('dosah')):s.v*s.t+(b.typ=='kosa'?1.2:.3);s.jed=(SEK[w.id].dva<=w.u2?2:1)+(up.nadoba||0);return s}
 // ur úroveň základního útoku, u2 sekundárního, zar jeho nabití (100 = jedno)
 export const nova=(id,ur=1,ef={},u2=1)=>({id,ur,u2,zar:0,ef:{...ef},nab:99,pre:0});
-// jak zbraň dopadne po vzetí, s je ta v ruce: stejná ji posílí, jiná převezme její stupně bez jednoho, aby výměna nestála celý běh (karta i skutečná výměna)
-export const poVzeti=(s,w)=>s.id==w.id?{...s,ur:max(s.ur,w.ur)+1,u2:max(s.u2,w.u2)+1}:{...w,ur:max(w.ur,s.ur-1),u2:max(w.u2,s.u2-1)};
+// jak zbraň dopadne po vzetí, s je ta v ruce: stejná ji posílí, jiná převezme její stupně, aby se dala vzít kdykoli (karta i skutečná výměna)
+export const poVzeti=(s,w)=>s.id==w.id?{...s,ur:max(s.ur,w.ur)+1,u2:max(s.u2,w.u2)+1}:{...w,ur:max(w.ur,s.ur),u2:max(w.u2,s.u2)};
 // přepočet papírové síly na naměřenou (horda i jeden cíl), jen pro karty v kramu
 export const VK={puska:1.4,harp:2.6,flas:9.5,brok:.85,kuse:1.3,zebro:1.7,kosa:1.6,revo:1.05,samo:1,hromn:1.85,svice:1.75,pist:2.1,kadi:1.65,lebk:1.5,dvoj:1.05,slzy:.95,roj:1.15,pila:.8,hreb:2.1,cep:1.75,zvek:3,mozd:2.6,luk:1.3,lucr:3.2,flin:1.7,cibu:1.9,sekr:2.6,bic:2.3,zalm:.75,ladi:1.45};
 // ---------- stupně základního útoku ----------

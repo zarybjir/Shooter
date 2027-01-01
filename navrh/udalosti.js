@@ -20,7 +20,7 @@ obesenec:{n:'The Hanged Man',ik:'obesenec',m:'stromN',t:'He turns slowly on the 
  ['Cut him down','+1 talent point',0,(H,G)=>{G.bodN=(G.bodN||0)+1;return 'He thanks you and walks into the wall.'}]]},
 kovar:{n:'The Blind Smith',ik:'kovar',m:'kovadl',t:'He weighs your weapon in his palms and names its faults without looking.',vol:[
  ['Let him sharpen it','30 coins: the primary attack of your weapon gains a level',G=>G.mince>=30,(H,G)=>{G.mince-=30;const w=G.h.zbr[0];w.ur++;H.prepocti();return `${jmZ(w)} comes back brighter.`}],
- ['Let him melt it','The weapon in hand becomes a random one, one level higher',0,(H,G)=>{const w=H.promen();return `He hands you a ${ZB[w.id].n.toLowerCase()}, still hot.`}],
+ ['Let him melt it','Your weapon becomes a random one, one level higher',0,(H,G)=>{const w=H.promen();return `He hands you a ${ZB[w.id].n.toLowerCase()}, still hot.`}],
  ['Work the bellows',ucZ('hlaven')+'',0,H=>{H.zvyk('hlaven');return 'The heat stays in your hands.'}]]},
 jmeno:{n:'The Nameless Grave',ik:'jmeno',m:'nahrob',t:'The stone is blank and the soil is fresh. A chisel lies on top.',vol:[
  ['Carve your own name','+6 maximum health, the next fight is hunted',0,(H,G)=>{H.stat('zivot',6);G.pristi='lov';return 'Somewhere below, someone reads it aloud.'}],
