@@ -37,7 +37,7 @@ lampaS(k){k.mat('kov');k.c(OT,.02,.13,.09,[0,.2,0],0,.85,0,8);k.mat('sklo').c('#
 // prázdný mosazný štítek, místo tajných bossů ho nemá
 stitek(k){k.mat('kost');k.q('#c79f52',[0,.3,.288],[.15,.055,.008],0,.95);for(const s of SV)k.b('#d0b070',[s*.125,.3,.299],.008,0,.95,0,1)}};
 // podstavec: patka, tělo se slepými oblouky, deska
-export function podstavec(k){k.mat('kamen');k.q('#6b665f',[0,.06,0],[.36,.06,.36]);k.q('#8d867a',[0,.32,0],[.27,.21,.27]);k.q('#a19989',[0,.56,0],[.34,.045,.34]);k.q('#918a7d',[0,.5,0],[.3,.03,.3]);for(let f=-1;f<2;f++){const a=f*PI/2,s=sin(a),c=cos(a);k.hu=.5;for(const x of SV){const P=(u,y)=>{const X=x*.125+u,Z=.274;return[X*c+Z*s,y,-X*s+Z*c]};k.h('#b0a897',[P(-.095,.14),P(-.095,.3),P(-.06,.385),P(0,.44),P(.06,.385),P(.095,.3),P(.095,.14)],.014,.014,0,0,9,4)}}}
+export function podstavec(k){k.mat('kamen');k.q('#6b665f',[0,.06,0],[.36,.06,.36]);k.q('#8d867a',[0,.32,0],[.27,.21,.27]);k.q('#a19989',[0,.56,0],[.34,.045,.34]);k.q('#918a7d',[0,.5,0],[.3,.03,.3]);{const a=0,s=sin(a),c=cos(a);k.hu=.5;for(const x of SV){const P=(u,y)=>{const X=x*.125+u,Z=.274;return[X*c+Z*s,y,-X*s+Z*c]};k.h('#b0a897',[P(-.095,.14),P(-.095,.3),P(-.06,.385),P(0,.44),P(.06,.385),P(.095,.3),P(.095,.14)],.014,.014,0,0,9,4)}}}
 // ---------- předměty ----------
 // přehozená látka: výška podle vzdálenosti od středu
 const lat=(k,c,f,n=34,m=14)=>{k.mat('latka');k.pl(c,(u,v)=>f(u*T2,v),n,m)};
@@ -107,4 +107,8 @@ provaz(k){k.mat('drevo');for(const s of SV){k.c('#6b5138',.2,.2,.035,[s*.17-.06,
 // cylindr a krejčovský metr hrobaře
 hrobar(k){k.mat('latka');k.o('#1b181c',[[.27,.02],[.28,.035],[.15,.04],[.145,.1],[.14,.3],[.155,.38],[.0,.385]],[.02,0,0],[0,0,-.06],[1,1,1.08],0,0,26);k.c('#4a2a30',.149,.15,.05,[.016,.085,0],[0,0,-.06],0,0,24);k.mat('kuze');const m=(t,w)=>{const a=t*9,r=.06+.012*t*3;return t<.72?[-.2+sin(a)*r,.03+w,.24+cos(a)*r]:[-.2+(t-.72)*1.5,.03+w*(1-(t-.72)*2),.3+.05*sin((t-.72)*20)]};k.pl('#d0b46a',(u,v)=>m(u,(v-.5)*.05),60,2);for(let i=0;i<14;i++){const p=m(.73+i*.019,.012);k.q('#3a2a18',p,[.0022,.012,.004])}}};
 // díly síně po kouscích; podstavce a předměty kreslí modelySveta.js
-export function*postavSin(hu){const o={};for(const n in SIN){const k=new Kus({v:2,hu});SIN[n](k);yield;o[n]=k.hotovo();yield}return o}
+// síň se kreslí jen zepředu (rub není vidět), proto musí mít zkosené hrany kvádrů stejný směr jako jejich stěny
+const ven=k=>{const q=k.q;k.q=function(c,p,...r){q.call(this,c,p,...r);const P=this.s.at(-1)[0];for(let i=0;i<P.length;i+=9){const ax=P[i+3]-P[i],ay=P[i+4]-P[i+1],az=P[i+5]-P[i+2],bx=P[i+6]-P[i],by=P[i+7]-P[i+1],bz=P[i+8]-P[i+2],nx=ay*bz-az*by,ny=az*bx-ax*bz,nz=ax*by-ay*bx,x=(P[i]+P[i+3]+P[i+6])/3-p[0],y=(P[i+1]+P[i+4]+P[i+7])/3-p[1],z=(P[i+2]+P[i+5]+P[i+8])/3-p[2];if(nx*x+ny*y+nz*z<0)for(let e=3;e<6;e++){const t=P[i+e];P[i+e]=P[i+e+3];P[i+e+3]=t}}return this}};
+// kamera kouká od jihu: trojúhelníky seřazené od jihu k severu se navzájem zakryjí dřív, než se počítají
+const odJihu=g=>{const P=g.attributes.position.array,I=g.index.array,n=I.length/3,l=Array.from({length:n},(_,i)=>[P[I[i*3]*3+2]+P[I[i*3+1]*3+2]+P[I[i*3+2]*3+2],i]).sort((a,b)=>b[0]-a[0]),J=new I.constructor(I.length);l.forEach(([,i],q)=>{for(let e=0;e<3;e++)J[q*3+e]=I[i*3+e]});g.index.array.set(J);/* levný materiál by kámen vybělil */const c=g.attributes.color.array;for(let i=0;i<c.length;i++)if(i%4<3)c[i]*=i%4<2?.72:.78;return g};
+export function*postavSin(hu){const o={};for(const n in SIN){const k=new Kus({v:2,hu});ven(k);SIN[n](k);yield;o[n]=odJihu(k.hotovo());yield}return o}
