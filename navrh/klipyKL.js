@@ -26,7 +26,7 @@ const KLIP_U={
  havir:{krump:['sekA',0,TEL]},topic:{met:['sekN',0,TEL],uhli:['hod',1,TEL]},
  odlitek:{'*':['hak',0,VSE]},potap:{hod:['hod',1,VSE],uder:['kos',1,VSE]},
  zenich:{'*':['sekB',0,VSE,1]},novic:{'*':['sekA',0,RUK]},vazac:{hak:['sekN',0,VSE],lano:['hod',1,VSE]},opat:{kosa:['sekN',0,['t','h']]}};
-const KON={sekA:1.2,sekB:1.25,sekN:1.1,hod:1.2,kos:.9,naraz:.9,hak:1};
+const KON={sekA:1.2,sekB:1.25,sekN:1.1,hod:1.2,kos:.55,naraz:.9,hak:1};
 export function zKlipu(k0,e,q,A,o,R,dt){const U=KLIP_U[k0];if(!U||!KL||q.om||e.klek>0){A.ka=null;return o}let cas;
  if(q.nap){const u=U[e.ut]||U[e.ak]||U['*'];if(!u){A.ka=null;return o}A.ka=u;A.kz=u[3]&&(e.i||0)%2?1:0;A.ku=0;cas=A.kc=casK(KL[u[0]],u[1],e,0)}
  else if(!A.ka)return o;else if(q.ut){if(A.ku===0)A.ku=max(.05,e.t);cas=A.kc=casK(KL[A.ka[0]],0,e,1-max(0,e.t)/A.ku)}

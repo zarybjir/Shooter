@@ -32,7 +32,7 @@ const UTOK={
  mnich:e=>({k:e.ut==='hvezda'?'klek':e.ut==='stit'?'kouzlo':'drap',hned:1}),
  zvonik:e=>({k:e.ut==='noty'?'naraz':'kos',hned:1})};
 for(const k in BOSS_U)UTOK[k]=e=>{const u=BOSS_U[k];return{k:u[e.ak]||u[e.ut]||u._[(e.n||0)%3],hned:!(e.dos>0)}};
-const KON={bod:1.25,sekA:1.2,sekB:1.25,sekC:1.6,sekN:1.1,hod:1.2,kos:.9,naraz:.9,hak:1,drap:1.5,kouzlo:1.3,luk:1.25};
+const KON={bod:1.25,sekA:1.2,sekB:1.25,sekC:1.6,sekN:1.1,hod:1.2,kos:.55,naraz:.9,hak:1,drap:1.5,kouzlo:1.3,luk:1.25};
 const A_=new Float32Array(PN),B_=new Float32Array(PN),C_=new Float32Array(PN),N_=new Float32Array(PN);
 const q1=new T.Quaternion,q2=new T.Quaternion,q3=new T.Quaternion,eu=new T.Euler(0,0,0,'YXZ'),A=new T.Vector3,B=new T.Vector3,D=new T.Vector3,Pn=new T.Vector3,X=new T.Vector3,Y=new T.Vector3,Z=new T.Vector3,M=new T.Matrix4,uchop=new T.Matrix4().makeRotationX(-PI/2);
 const smer=(kost,d,pol,out)=>{Y.copy(d).normalize();Z.copy(pol).addScaledVector(Y,-pol.dot(Y)).normalize();X.crossVectors(Y,Z);M.makeBasis(X,Y,Z);return out.setFromRotationMatrix(M).multiply(kost.ri)};
@@ -58,6 +58,7 @@ function pridavky(k,e,K,c,t){const P=POV[k],s=K.sd;c[6]+=P.na[0];c[9]+=P.na[1];
  if(k==='zvonik'){const r=sin(t*19)*(e.kyv||0);if((e.kyv||0)>.3){st(c,{0:.04*r,5:.07*r,8:.12*r});return[320,20]}}
  if(k==='strel'&&K.ak&&K.ut?.dest)st(c,{6:-.4*min(1,q_.nap?q_.nap*1.6:1),3:-.12,9:-.15});
  if(k==='doktor'&&!q_.nap)st(c,{9:.14*sin(K.p*4*PI)*K.jde,11:.2*sin(t*.8+s)});
+ if(K.ak&&K.ak.jm==='kos'&&k!=='doktor'){/* úder do země: celé tělo jde za kladivem */const z=hl(.05,.14,K.akt)*(1-hl(.32,.55,K.akt));st(c,{1:-.1*z,3:.16*z,6:.5*z,9:-.3*z})}
  if(P.tez){const f=K.p*2*PI,w=K.jde*P.tez;c[0]+=.055*sin(f-.5)*w;c[1]-=.06*w*max(0,cos(2*f-.5))**3;c[5]-=.085*sin(f-.5)*w;c[8]+=.06*sin(f-.5)*w}
  if(q_.nap){const n=q_.nap;c[1]-=.035*n*n;c[6]-=.05*n;if(n>.55)c[7]+=.014*sin(t*46)}return[130,18]}
 // ---------- celé tělo ----------
