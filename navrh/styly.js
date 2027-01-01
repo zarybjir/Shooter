@@ -174,6 +174,8 @@ const KZ={led:'mraz',ohen:'ohen',mor:'mor'};
 return{haky,T,S,styl:()=>STYL[C.G.rem],prvek,vsad,cenaS,doba,zni,nej:NEJ,maxK:MAXK,
  zarK:()=>C.G.rem=='zvonik'&&C.G.h&&!C.G.dvur&&zni()?.4:1,cd:()=>C.G.rem=='vdovec'?.75:1,
  kouzlem(id,tref){if(C.G.rem!='vdovec'||!KZ[id])return;for(const e of tref)if(!e.dead)prvek(e,KZ[id],1.25)},
+ // rada v prvním boji: kdy ji ukázat a kdy už ji hráč umí
+ rad(){const G=C.G,h=G.h,s=S(),r=G.rem,bl=d=>G.foes.some(e=>ziva(e)&&D(e,h)<d);return r=='posel'?C.zb().pre>0&&C.zb().s.pre>=.3:r=='zvonik'?s.kon>G.t:r=='vdovec'?G.foes.some(e=>e.zn):r=='kramar'?G.mince>=cenaS(1)&&bl(9):r=='medium'?!!G.sbor?.length:bl(4)},umi(){return C.G.rem=='medium'?S().posN>0:(C.G.syN||0)>0},
  // tlačítko havrana: sázka nebo duchové; havran letí jako posel povelu zároveň
  ma:()=>C.G.rem=='medium'||C.G.rem=='kramar',povel(){const r=C.G.rem;return r=='medium'?SB.povel():r=='kramar'?vsad():false},
  // ukazatel tlačítka: [podíl, číslo, jde použít]

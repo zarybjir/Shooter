@@ -6,6 +6,7 @@
 //   akt = v kterém jednání nejdřív, po = který rozhovor musel zaznít předtím. Každý rozhovor zazní jen jednou.
 // Skládané reakce (SKLADANE) jsou funkce, které do věty dosadí skutečný běh. Ty se vracejí, vždy ta nejdéle neřečená.
 // Styl: krátké civilní věty, suchý vtip, žádná data a žádný patos. Každá věta má jít říct nahlas.
+import{STYL}from'./styly.js';
 const r=(id,kdy,t,o={})=>({id,kdy,t:t.trim().split('\n').map(s=>s.trim()).filter(Boolean),v:10,akt:1,...o});
 export const JMENA={nell:'Nell',smrt:'The string',kovar:'The blind smith',svickarka:'The candle maker',prevoz:'The ferryman',nastenka:'Notice board'};
 
@@ -810,7 +811,7 @@ vyhra:[['The dead lie down, for now. The string goes deeper.',0],['Listen to tha
 
 // ==================== RADY V PRVNÍM BĚHU ====================
 // krátké popisky, zmizí, jakmile to hráč udělá; {klávesy} doplní dvurUI.js
-export const RADY={
+export const RADY={...Object.fromEntries(Object.entries(STYL).map(([k,s])=>['sy_'+k,[s.rada,1]])),
 brasna:['{vym} swaps to the weapon in the bag',1],
-dvur:['{pohyb} to walk',1],brana:['The ferryman at the stairs takes you down. {mag} to talk to him',1],jdi:['Follow the string to the open door',1],strel:['{strel} to shoot',1],uskok:['Red cannot be blocked. {skok} to dodge through it',1],odraz:['Gold can be sent back. {sek} to swing the shovel',1],pohrbi:['It will get up again. {sek} over the body to bury it',1],spec:['The weapon is charged. {spec} for its second attack',1],kouzlo:['{mag} to cast your spell',1],strom:['You have skill points. {strom} to spend them',1],epitaf:['An epitaph. A small skill from the one you buried, until the end of the floor',1],vydrz:['Out of breath. Stop dodging for a moment and the blue orb refills',1],kop:['The white cross marks a place to dig. {sek} on it',1],
+dvur:['{pohyb} to walk',1],brana:['The ferryman at the stairs takes you down. {mag} to talk to him',1],jdi:['Follow the string to the open door',1],preb:['Press {strel} again inside the marked part of a reload to finish it at once',1],strel:['{strel} to shoot',1],uskok:['Red cannot be blocked. {skok} to dodge through it',1],odraz:['Gold can be sent back. {sek} to swing the shovel',1],pohrbi:['It will get up again. {sek} over the body to bury it',1],spec:['The weapon is charged. {spec} for its second attack',1],kouzlo:['{mag} to cast your spell',1],strom:['You have skill points. {strom} to spend them',1],epitaf:['An epitaph. A small skill from the one you buried, until the end of the floor',1],vydrz:['Out of breath. Stop dodging for a moment and the blue orb refills',1],kop:['The white cross marks a place to dig. {sek} on it',1],
 u_lov:['Only the marked ones count. Kill them and the rest lie down',1],u_obrad:['Stay inside the moving light. It fills while you stand in it',1],u_exhum:['Dig up every white cross with {sek}. The dead keep coming until you do',1],u_preziti:['Stay alive until the clock runs out. You do not have to kill anyone',1]};

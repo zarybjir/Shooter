@@ -28,7 +28,7 @@ function povel(){const G=C.G,h=G.h,s=S(),l=L();if(!boj())return false;if(!l.leng
  if(s.roz>0){s.roz=0;const n=l.length;G.sbor=[];l.forEach((q,i)=>G.casy.push({t:.02+i*.09,f:()=>{const x=q.x,z=q.z,r=2.3+.15*n;if(u('md_tah'))for(const e of kol(q,4.6))if(!e.boss){const a=atan2(x-e.x,z-e.z);e.kx+=sin(a)*11;e.kz+=cos(a)*11}
    const f=()=>{obet=u('md_obe')?2:1;const o=C.strz;C.strz={typ:'obet'};C.vybuch(x,z,r,(4.4+.9*n)*q.sil*sl(),{c:'#8ff0d0',tise:C.sim});C.strz=o;obet=0;if(!C.sim)C.syO?.obet(x,z)};if(u('md_tah'))G.casy.push({t:.12,f});else f()}}));
   hot('duh',1.6);ruch('tajna');C.otres(.35);if(u('md_nab')){const w=C.zb();w.nab=min(max(w.nab,w.s.nab),w.nab+Math.ceil(w.s.nab*.25*n));w.pre=0;C.zar(8*n,w)}return true}
- const c=jde(C.zm?.cil)?C.zm.cil:s.zaT>G.t&&jde(s.za)?s.za:C.cilOd(h.x,h.z,15);if(!c){C.ui.vzal?.('No target in range');return false}s.cil=c;s.roz=s.rozM=5;for(const q of l){q.cd=min(q.cd,.05);q.om=0;if(q.st=='jde')q.t=0}hot('havran',.9);ruch('duh');return true}
+ const c=jde(C.zm?.cil)?C.zm.cil:s.zaT>G.t&&jde(s.za)?s.za:C.cilOd(h.x,h.z,15);if(!c){C.ui.vzal?.('No target in range');return false}s.cil=c;s.roz=s.rozM=5;s.posN=(s.posN||0)+1;for(const q of l){q.cd=min(q.cd,.05);q.om=0;if(q.st=='jde')q.t=0}hot('havran',.9);ruch('duh');return true}
 const haky={
 konec(){S().roz=0},
 zasah(e,b,kr,w){if(!w||!boj())return;const s=S();s.za=e;s.zaT=C.G.t+2.5},
