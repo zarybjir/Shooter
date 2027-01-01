@@ -12,7 +12,7 @@ function osad(){const G=C.G,S=C.S,p=G.kde;G.stav='hra';G.mapO=0;G.mist=S.K.mist;
  // hlavní odměna je volba, vedlejší se bere rovnou, ať se po síni neotvírají tři obrazovky za sebou
  let vol=mich(od.slice(1)),v2=mich(['bod','mince','zivot','bod']);for(const m of B){m.odm=m==prvni?'zbran':vol.length?vol.pop():los(od);m.od2=v2.length?v2.pop():los(['mince','bod','zivot']);const r=R(),q=los(Object.keys(ZMENY));m.zm=G.patro*6+m.dal>2&&r<.34?q:null}
  /* nejvzdálenější důležitá místa souvislého patra hlídají relikvie */B.filter(m=>m.hlavni).sort((a,b)=>b.dal-a.dal).slice(0,2).forEach(m=>m.odm='relikvie');
- for(const m of G.mist){m.stav=BOJ.includes(m.typ)?'nova':'klid';m.vid=0;m.zn=0;if(m.stav=='nova'){m.tm=tm.length?tm.pop():los(VLNY[p]||VLNY[2]);if(m.plan)m.mn=m.n;else m.n=m.tm.n}else if(m.plan)m.mn=m.n;if(m.plan&&m.typ=='boj'&&!m.hlavni){m.odm=los(['mince','zivot','bod']);m.od2=null}
+ for(const m of G.mist){m.stav=BOJ.includes(m.typ)?'nova':'klid';m.vid=0;m.zn=0;if(m.stav=='nova'){m.tm=tm.length?tm.pop():los(VLNY[p]||VLNY[2]);if(m.plan)m.mn=m.n;else m.n=m.tm.n}else if(m.plan)m.mn=m.n;if(m.plan&&S.plan.tema&&m.tm){const t=S.plan.tmz?.get(m);if(t)m.tm={n:m.tm.n,h:t[0],t:t[1]}}if(m.plan&&m.typ=='boj'&&!m.hlavni){m.odm=los(['mince','zivot','bod']);m.od2=null}
   if(m.typ=='straz'){m.odm='relikvie';m.klic=1}if(m.typ=='ukol'){m.odm=los(['posila','bod','zbran']);m.uk=los(['obrad','exhum','lov','preziti'])}
   const b=(typ,o={})=>{const q={typ,x:m.x,z:m.z,p:0,m,...o};G.body.push(q);return q};
   if(m.typ=='kram')b('kram');else if(m.typ=='udalost'){const u=G.obn?.ud?.shift()||svet('ud'+G.patro,()=>dalsiUd(G)),q=b('udalost',{u,z:m.z+1.1});const t=UD[u].m;(G.udP||(G.udP=[])).push(u);S.rek({id:0},m.x,m.z-.9,t,{hp:1e9,ry:0,s:1.15,kop:9})}
