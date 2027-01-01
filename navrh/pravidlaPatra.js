@@ -45,6 +45,8 @@ export function over(P,pr=PRAVIDLA){const z=[],mez=(n,[a,b],t)=>{if(n<a||n>b)z.p
  for(const t of['kram','udalost','poklad'])mez(typ(t),pr[t],t);mez(ve.filter(v=>v.typ=='truhla').length,pr.truhly,'truhly');if(ve.filter(v=>v.typ=='truhla'&&v.mimo).length<pr.truhlyMimo)z.push('truhel mimo hlavní cestu je málo');mez(ve.filter(v=>v.typ=='studna'||v.typ=='oltar').length,pr.leceni,'léčení');
  mez(H.reduce((a,g)=>a+g.dr.length,0),pr.nepratel,'nepřátelé');mez(H.filter(g=>g.vud).length,pr.vudci,'vůdci');mez(H.filter(g=>g.straz).length,pr.vzacny,'vzácný');const f=H.find(g=>g.prv);if(!f||f.dr.length>pr.prvniHouf)z.push('první houf je moc silný');
  mez(P.taj?1:0,pr.tajemstvi,'tajemství');if(P.taj&&!P.taj.stopa)z.push('tajemství nemá stopu');if(P.taj&&!P.dojde(P.taj.x,P.taj.z,3))z.push('k tajemství se nedá dojít');
+ // kolej dolu leží celá na dostupné podlaze, jinak by vozík zajel do zdi a hráč by k němu nemohl
+ if(P.kol){const k=P.kol;let w=0;for(let i=1;i<k.length&&!w;i++){const[a,b]=k[i-1],[c,d]=k[i],l=Math.hypot(c-a,d-b);for(let u=0;u<l;u+=.5){const x=a+(c-a)*u/l,y=b+(d-b)*u/l;if(P.S.t[(y/2|0)*92+(x/2|0)]!=1||!P.dojde(x,y,1)){w=1;break}}}if(w)z.push('kolej vede mimo podlahu')}
  // přístěnek za popraskanou zdí nesmí mít otvor jinam
  if(P.taj?.T){const{S}=P,i=P.taj.T.id;for(let k=0;k<S.t.length;k++)if(S.rm[k]==i&&S.t[k]==1&&[1,-1,92,-92,93,-93,91,-91].some(d=>S.rm[k+d]!=i&&[1,2,3,9].includes(S.t[k+d]))){z.push('tajná místnost je otevřená');break}}
  for(const v of[...ve,...H])if(!P.dojde(v.x,v.z,2))z.push('nedosažitelné: '+(v.typ||'houf')+' '+round(v.x)+','+round(v.z));return z}
