@@ -285,3 +285,7 @@ body:has(#e:not([hidden])) :is(#hud,#t){visibility:hidden}
 .pad #m.stro .pat{bottom:54px}.pad #m.stro .pat button{display:none}
 /* kdo hraje na ovladači, vidí v nastavení jen jeho tlačítka */
 .kly.jenP>div{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.kly.jenP>div>:nth-child(2){display:none}
+.zvyk .ve_{font-size:19px;line-height:1.28;color:#fff;margin:6px 0 4px}
+.rems small i{display:block;font-style:normal;color:var(--z);margin-top:2px}.rems button{padding:6px 14px}
+/* nízké okno: karty zbraní bez ukázky, zato s čitelným písmem */
+@media(min-height:481px) and (max-height:610px){#m .kr:has(.zbr_){zoom:1.2;gap:10px}#m .kr .zbr_:not(.vyl) .ukz{display:none}#m .kr:has(.zbr_)>.nah:not(.zbr_){font-size:15px}#m .zah{padding-top:10px}}

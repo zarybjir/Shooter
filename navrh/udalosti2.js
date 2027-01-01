@@ -1,6 +1,6 @@
 // Další setkání. kdy(G) = podmínka nabídky, ret = pokračování příběhu z minulého běhu (dostane přednost), T(G) = paměť přes běhy (ul.tv).
 // H.pozdeji(n,f) vrátí se k volbě po n vyčištěných síních nebo vlnách; f vrací větu, která se ukáže.
-import{R,los,min,max,round}from'./pomoc.js';import{RE}from'./relikvie.js';import{EF,jmZ}from'./zbrane.js';import{ul,uloz}from'./ulozeni.js';
+import{ucZ}from'./zvyky.js';import{R,los,min,max,round}from'./pomoc.js';import{RE}from'./relikvie.js';import{EF,jmZ}from'./zbrane.js';import{ul,uloz}from'./ulozeni.js';
 export const T=G=>G.zkus?(G.tvZ||(G.tvZ={})):(ul.tv||(ul.tv={}));
 const zap=(G,k,v)=>{T(G)[k]=v;if(!G.zkus)uloz()},je=(k,v)=>G=>T(G)[k]===v&&T(G)[k+'B']!==(G.behC||0),bylo=(G,k,v)=>{zap(G,k,v);T(G)[k+'B']=G.behC||0;if(!G.zkus)uloz()},jeste=k=>G=>T(G)[k]==null;
 const jm=k=>EF[k][0].replace('+','');
@@ -68,7 +68,7 @@ semeno:{n:'The Seed',ik:'m_poklad',m:'nahrob',t:'A single seed lies on a plate, 
 sazka:{n:'The Wager',ik:'hrac',m:'sarkofag',t:'Two skulls on a shelf are arguing about you. One says you will not get through the next hall without a scratch.',vol:[
  ['Bet on yourself','Next hall without a scratch: a trophy. Otherwise −6 health',0,(H,G)=>{H.pozdeji(1,(H,G)=>{if(G.boj?.zas){H.stat('zivot',-6);return 'The shelf is very pleased with itself. −6 health.'}return `One skull owes you: ${H.trofej()}.`});return '“Easy money,” says the one who bet against you.'}],
  ['Bet against yourself','Next hall with a wound: +60 coins. Otherwise nothing',0,(H,G)=>{H.pozdeji(1,(H,G)=>{if(!G.boj?.zas)return 'Not a scratch. You lost, technically.';H.mince(60);return 'You were wounded, as agreed. +60 coins.'});return 'They look at each other. They had not thought of that.'}],
- ['Turn the shelf to the wall','+10 luck',0,H=>{H.stat('stesti',10);return 'The arguing goes on, but quieter.'}]]},
+ ['Turn the shelf to the wall',ucZ('dopad')+'',0,H=>{H.zvyk('dopad');return 'You put your shoulder into it. The arguing goes on, but quieter.'}]]},
 pisar:{n:'The Scribe',ik:'jmeno',m:'knihy',kdy:G=>G.rez=='kobka',t:'A scribe is copying out what every hall on this floor will give you. He leaves the pen on the table and turns to the window. There is no window.',vol:[
  ['Write “weapons”','Every hall left on this floor gives a weapon',0,(H,G)=>{for(const m of G.mist)if(m.stav=='nova'&&m.odm)m.odm='zbran';return 'The ink dries at once.'}],
  ['Write “relics”','The next hall gives a relic, all others coins',0,(H,G)=>{const l=G.mist.filter(m=>m.stav=='nova'&&m.odm&&m.typ!='boss').sort((a,b)=>a.dal-b.dal);l.forEach((m,i)=>m.odm=i?'mince':'relikvie');return 'You try to write it twice. The second one comes out as “coins”.'}],
@@ -88,7 +88,7 @@ kucharka:{n:'The Cook',ik:'hostina',m:'hostina',t:'A pot hangs over a cold fire 
 ranhojic:{n:'The Bone Setter',ik:'r_retez',m:'oltar',t:'He puts things where they belong. He has noticed that yours are not.',vol:[
  ['Move the strength to the hands','Half of your health bonus becomes damage, three for one',G=>(G.st.zivot||0)>=6,(H,G)=>{const n=Math.floor(G.st.zivot/2);H.stat('zivot',-n);H.stat('sila',n*3);return 'It only hurts while he is explaining it.'}],
  ['Move it to the heart','Half of your damage bonus becomes health, one for three',G=>(G.st.sila||0)>=12,(H,G)=>{const n=Math.floor(G.st.sila/2);H.stat('sila',-n);H.stat('zivot',Math.floor(n/3));return 'You feel slower and much harder to interrupt.'}],
- ['Have him look at the feet','+9% move speed',0,H=>{H.stat('pohyb',9);return 'He turns one of them the right way round.'}]]},
+ ['Have him look at the feet',ucZ('pochod')+'',0,H=>{H.zvyk('pochod');return 'He turns one of them the right way round.'}]]},
 hlidac:{n:'The Night Watchman',ik:'m_udalost',m:'socha',t:'He has been told to count the dead and has lost count twice. He would pay somebody to do it properly.',vol:[
  ['Count for him','In three halls: a coin for every four kills',0,(H,G)=>{const z=G.zab;H.pozdeji(3,(H,G)=>{const n=max(5,round((G.zab-z)/4));H.mince(n);return `The watchman pays for the count. +${n} coins.`});return 'He gives you a pencil and a very small notebook.'}],
  ['Tell him a round number','+20 coins',0,H=>{H.mince(20);return '“Four hundred,” you say. He is delighted.'}],
@@ -96,11 +96,11 @@ hlidac:{n:'The Night Watchman',ik:'m_udalost',m:'socha',t:'He has been told to c
 poklop:{n:'The Trapdoor',ik:'sestup',m:'rakevO',kdy:G=>G.rez=='kobka'&&G.vyc<3,t:'A trapdoor, and a draught that smells of the last room. Next to it, somebody has scratched: not yet.',vol:[
  ['Open it','The last room is open now. The boss is already awake',0,(H,G)=>{G.vyc=3;G.bossZ=1;return 'It bangs against the floor. Everybody down there heard it.'}],
  ['Nail it shut','The last room needs two more halls. Every hall on this floor pays twice',G=>G.mist.filter(m=>m.stav=='nova'&&m.typ!='boss').length>=6-G.vyc,(H,G)=>{G.vyc-=2;for(const m of G.mist)if(m.stav=='nova'&&m.typ!='boss')m.x2=1;return 'You use good nails. The draught stops, and the floor settles in for a long night.'}],
- ['Shout down','+12% fire rate',0,H=>{H.stat('tempo',12);return 'Your own voice comes back, faster than you sent it.'}]]},
+ ['Shout down',ucZ('amen')+'',0,H=>{H.zvyk('amen');return 'Your own voice comes back three times.'}]]},
 sklenar:{n:'The Glazier',ik:'zrcadlo',m:'zrcadlo',t:'He is repairing a window in a wall that has none. He offers to do you next.',vol:[
  ['Have your bones glazed','−10 health. Every fight begins with two shields',G=>G.h.mhp>18,(H,G)=>{H.stat('zivot',-10);G.sklenar=2;return 'He taps your knee with a spoon and listens. “Lovely.”'}],
  ['Buy a lens','20 coins: distant shots hit harder',G=>G.mince>=20&&!G.up.dalek,(H,G)=>{G.mince-=20;H.dejRel('dalek');return 'Everything far away becomes your problem.'}],
- ['Hold the ladder','+3 armor',0,H=>{H.stat('pancir',3);return 'He falls off it anyway. You break the fall.'}]]},
+ ['Hold the ladder',ucZ('koreny')+'',0,H=>{H.zvyk('koreny');return 'He falls off it anyway. You do not move an inch.'}]]},
 zavazadlo:{n:'Lost Property',ik:'m_poklad',m:'bedna',t:'A counter, a bell, and shelves of things people were buried without. The clerk asks you to describe what you lost.',vol:[
  ['Describe a weapon','A weapon two levels higher than usual',0,(H,G)=>{(G.fronta||(G.fronta=[])).push({typ:'zbran',v:2,s:'ztraty'});return 'He puts three on the counter and lets you pretend.'}],
  ['Describe a person','+16% haunting, a random soul',0,H=>{H.stat('duch',16);return `He is quiet for a while. Then he brings the soul of ${H.duse()}.`}],
