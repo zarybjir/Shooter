@@ -8,7 +8,7 @@ const teplo=(e,t)=>e.k=='odlitek'?(e.st=='tuhne'?[.32,.3,.3,.35]:[1,.36+.06*sin(
 const zakl=e=>({x:e.x,z:e.z,y:0,a:e.a,vx:0,vz:0,hp:9,mhp:9,sk:0,zp:0,ss:1,ska:e.a,sek:9});
 // postava hrdiny pro bývalého a prvního hrobníka
 function dvojnik(e,dt,c){const G=C.G,k=e.k=='prvni',o=e.dv_||(e.dv_={h:zakl(e),A:an({}),w:zbr_(e.zbr||'brok')}),h=o.h,sn=e.sn>0?1-e.sn/e.sn0:1;h.x=e.x;h.z=e.z;h.a=e.a;h.ska=e.a;h.y=sn<1?-1.7*(1-sn):e.st=='kleci'?-.38:0;h.vx=e.vx;h.vz=e.vz;h.sk=e.st=='uhyb'?1:0;h.zp=max(0,(h.zp||0)-dt*9);if(e.vystr>(o.vy||0)){o.vy=e.vystr;h.zp=1}const se=e.st=='utok'?max(0,.17-e.t):e.st=='nap'&&e.ut=='lop'?.0:9;h.ss=(e.i||0)%2?-1:1;h.sek=se;
- const m=e.s/1.18;hrdina(C,h,o.A,{w:o.w,klon:1,sk:h.sk>0,se,ml:min(1,hypot(e.vx,e.vz)/5)},dt,(d,M)=>{const q=P.hrob[d];if(!q)return;if(m!=1){const E2=M.elements;for(const i of[0,1,2,4,5,6,8,9,10])E2[i]*=m;E2[12]=e.x+(E2[12]-e.x)*m;E2[13]*=m;E2[14]=e.z+(E2[14]-e.z)*m}q.m4(M,...c,e.z)})}
+ const m=e.s/1.18;hrdina(C,h,o.A,{w:o.w,klon:1,sk:h.sk>0,se,ml:min(1,hypot(e.vx,e.vz)/5)},dt,(d,M)=>{if(d=='vlas'&&k&&e.f2)return;const q=k&&e.f2&&P.prvni[d]||P.hrob[d];if(!q)return;if(m!=1){const E2=M.elements;for(const i of[0,1,2,4,5,6,8,9,10])E2[i]*=m;E2[12]=e.x+(E2[12]-e.x)*m;E2[13]*=m;E2[14]=e.z+(E2[14]-e.z)*m}q.m4(M,...c,e.z)})}
 // lano mezi dvěma body s prověšením
 const lano=(ax,ay,az,bx,by,bz,r,c,pr=0,n=1,a=1)=>{let x=ax,y=ay,z=az;for(let i=1;i<=n;i++){const u=i/n,X2=ax+(bx-ax)*u,Y2=ay+(by-ay)*u-pr*sin(u*PI),Z2=az+(bz-az)*u;X.jisk.usek(x,y,z,X2,Y2,Z2,r,c,a);x=X2;y=Y2;z=Z2}};
 // kresby na zemi v nápřahu a doplňky podle druhu
