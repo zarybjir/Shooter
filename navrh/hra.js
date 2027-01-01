@@ -47,7 +47,7 @@ C.cilOd=(x,z,d,krom)=>{let b=null,q=d;for(const e of G.foes){if(e==krom||e.dead|
 let hl=0; // hloubka řetězení výbuchů
 function bourat(x,z,d,zasahy){
  const ix=Math.floor(x/2),iz=Math.floor(z/2),k=S.i(ix,iz);
- if(S.dl(ix,iz)==7){const hp=(S.skody.get(k)??7)-d;jiskry(x,1.2,z,12,'#ffc471',11);if(hp>0){S.skody.set(k,hp);trosky(C,x,z,2);return}S.skody.delete(k);trosky(C,ix*2+1,iz*2+1,24);ruch('kosti');otres(.8);kour(ix*2+1,1,iz*2+1,19,1.4,'#a79382',6);KB.tajna(k);S.pole(G.h.x,G.h.z,1);return}
+ if(S.dl(ix,iz)==7){const hp=(S.skody.get(k)??7)-d;jiskry(x,1.2,z,12,'#ffc471',11);if(hp>0){S.skody.set(k,hp);trosky(C,x,z,2);return}S.skody.delete(k);trosky(C,ix*2+1,iz*2+1,24);ruch('zbor',{x:ix*2+1,z:iz*2+1});otres(.9);kour(ix*2+1,1,iz*2+1,19,1.4,'#a79382',6);KB.tajna(k);S.pole(G.h.x,G.h.z,1);return}
  if(S.dl(ix,iz)!=6||S.pilire.has(k)||S.opory.has(k)||zasahy?.has(k))return;
  zasahy?.add(k);
  const hp=(S.skody.get(k)??12)-d;
@@ -62,7 +62,7 @@ function bourat(x,z,d,zasahy){
   const z=Z+b*2;
   S.pas.zdiF[z/8|0].push({x:X+2*a,z,n:'S0',a:atan2(-a,-b),c:S.TT[S.tem[j]].zdi,sy:.86,F:1});
  }
- trosky(C,X,Z,24);ruch('kosti');otres(.7);kour(X,1,Z,19,1.4,'#a79382',6);svetlo(X,1,Z,4,'#ff9944',.16);
+ trosky(C,X,Z,24);ruch('zbor',{x:X,z:Z});otres(.9);kour(X,1,Z,19,1.4,'#a79382',6);svetlo(X,1,Z,4,'#ff9944',.16);
 }
 // tise: účinek bez ohně, boss padá do hrobu a zem má být vidět
 const ZEL_='#a9ecc2',vybuch=C.vybuch=(x,z,r0,d,o={})=>{if(hl>5)return;hl++;if(!o.puk){const v=1+st('vybuch')/100;d*=v;r0*=1+min(.6,st('vybuch')/250);if(U_.vybR()&&!o.zly){d*=1.25;r0*=1.4}}ruch('vybuch',{x,z});otres(o.zly?1:min(.8,r0*.25));if(r0>2)stop(.025);svetlo(x,1.4,z,r0*3.2,o.led?'#9fe8ff':o.c||'#ffb040',.25);if(!C.sim&&!o.tise&&!(C.fp&&hypot(x-G.h.x,z-G.h.z)<5.5&&G.vfT>G.t)){if(C.fp)G.vfT=G.t+.16;C.ef.vybuch(x,z,C.fp&&hypot(x-G.h.x,z-G.h.z)<5.5?r0*.62:r0,o.c||'#ff8a2a',o)}if(r0>1.6)C.tlak(x,.6,z,r0*.3);PA.vybuch(x,z,r0);C.me.vybuch(x,z,r0);
