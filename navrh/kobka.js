@@ -95,7 +95,7 @@ function jedna(S,MW,MH,patro,kde,O0){
   // světla v rozích, drobnosti podél stěn
   const roh=[];for(let y=m.y0;y<=m.y1;y++)for(let x=m.x0;x<=m.x1;x++){if(!in_(x,y))continue;const l=!t[i(x-1,y)]||!t[i(x+1,y)],q=!t[i(x,y-1)]||!t[i(x,y+1)];if(l&&q)roh.push([x,y])}
   if(m.holo)continue;const lane=new Set(m.dv.flatMap(h=>h.lane(m).map(([x,y])=>i(x,y)))),rek=(x,y,typ,o)=>{if(!lane.has(i(x,y))&&S.volno(r,x,y))S.rek(r,(x+.5)*TS,(y+.5)*TS,typ,o)};
-  for(const[x,y]of mich(roh).slice(0,m.typ=='boss'?6:BOJ.includes(m.typ)?3:4))rek(x,y,S.S.vyb);
+  {const sv=[];for(const[x,y]of mich(roh))if(sv.length<(m.typ=='boss'?6:BOJ.includes(m.typ)?3:4)&&sv.every(q=>Math.hypot(q[0]-x,q[1]-y)>5)){sv.push([x,y]);rek(x,y,S.S.vyb)}}/* lampy nestojí vedle sebe */
   if(m.typ=='boss')for(const f of[.3,.5,.7]){rek(Math.round(m.x0+m.w*f),m.y0,S.S.vyb);rek(Math.round(m.x0+m.w*f),m.y1,S.S.vyb)}
   for(let y=m.y0;y<=m.y1;y++)for(let x=m.x0;x<=m.x1;x++){if(!in_(x,y)||lane.has(i(x,y)))continue;const u=!t[i(x-1,y)]||!t[i(x+1,y)]||!t[i(x,y-1)];if(u&&rn()<(BOJ.includes(m.typ)?.04:.3))rek(x,y,rn()<.35?'urna':los(T.roz))}
   // volná aréna: nejvýš pět předmětů, ubírá se od středu, aby bylo kde bojovat (lampy a díly mechanismů zůstanou)
