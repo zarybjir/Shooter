@@ -8,6 +8,8 @@ export function dominanty(C){
 const S=C.S,sila=()=>mira('lop',C.G.vi)*(1+(C.G.up.zednik||0)),zar=t=>S.zar.filter(v=>v.typ==t),hr=()=>C.G.h;
 const dil=(n,f,p,o={stavba:1})=>{const k=new Kus({v:0});f(k);S.d[n]=new Dil(S.sc,k.hotovo(),p,o)};
 dil('varhMriz',k=>{k.mat('kov');k.t('#6a6058',1.0,.08,[0,.05,0],[PI/2,0,0],6.283,.8,0,20);k.mat('kamen').c('#050405',.98,.98,.03,[0,.02,0],0,0,0,16);k.mat('kov');for(let i=-3;i<4;i++)k.q('#4a4440',[i*.26,.05,0],[.035,.03,Math.sqrt(.9-(i*.26)**2)],0,.7)},8);
+// řetěz z pár velkých článků: napnutých kusů jsou přes síň desítky, drobný řetěz ze stavby.js by stál desítky tisíc trojúhelníků
+dil('retezO',k=>{k.mat('kov');for(let i=0;i<6;i++)k.add(new T.TorusGeometry(.17,.05,3,7),i%2?'#5a5458':'#6c6468',[0,.15+i*.3,0],[0,i%2*1.57,0],[.72,1.15,1],.8)},110);
 S.d.sarkofagV={dej(x,y,z,s,rx,a,rz){C.ms.dej('sarkofag',x,y,z,{a,s,rz})},konec(){}};
 // ---------- rozeta: barevná skla promítnutá na podlahu a šikmé paprsky ----------
 const SKLO=`uniform float a_;float h_(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}
@@ -63,7 +65,7 @@ function kresli(sv,X,na,zare,t,dt){const P=S.plan,G=C.G,vi=(x,z)=>!S.vis||!P||S.
    const kr=C.fp?0:[G.h,...G.foes].some(e=>abs(e.x-p.x)<.5+s*1.35&&p.z-e.z>p.y*.6-.6&&p.z-e.z<(p.y+h)*.82+.5);v.pr=(v.pr??1)+((kr?.3:1)-(v.pr??1))*min(1,dt*7);
    // závěs je nahoře: otočí se kolem bodu ve výšce kruhu
    Q.setFromEuler(E.set(v.osa?-u:0,0,v.osa?0:u));TMP[0].compose(V1.set(p.x,p.y,p.z),Q,V2.set(s,s,s));C.ms.m4('kadidelnice_obri',TMP[0],{pr:v.pr});V2.set(1,1,1);
-   if(!v.st){const dx=v.osa?0:-sin(u),dz=v.osa?-sin(u):0,c=cos(u);const rs_=.9*(v.vel||1)**.8;for(let i=0;i<5;i++){const l=h-.1+i*1.8*rs_;S.d.retez.dej(p.x+dx*l,p.y+c*l,p.z+dz*l,rs_,v.osa?-u:0,0,v.osa?0:u)}}
+   if(!v.st){const dx=v.osa?0:-sin(u),dz=v.osa?-sin(u):0,c=cos(u);const rs_=.9*(v.vel||1)**.8;for(let i=0;i<5;i++){const l=h-.1+i*1.8*rs_;S.d.retezO.dej(p.x+dx*l,p.y+c*l,p.z+dz*l,rs_,v.osa?-u:0,0,v.osa?0:u)}}
    sv.dej(p.x,p.z,8.5*(v.vel||1)**.6,'#ff8a34',1.05+.1*sin(t*7+v.f),2.2);if(!C.sim&&R()<dt*7)ef.p(C_.kour,p.x+(R()-.5)*.7,p.y+h*.55,p.z+(R()-.5)*.5,-cos(t*.92+v.f)*(v.osa?0:.7),.35,-cos(t*.92+v.f)*(v.osa?.7:0),2.6,.35,1.25,'#8d8680',.17*v.pr,0,.4,.25,0,0,.3)}
   else if(v.typ=='varh'){if(!na(v.x,v.z,13)||!vi(v.x,v.z))continue;const hr_=v.hr||0,f=faze(),s=P?.varh?.sta,pr=s?.pr??1,hra=f>NAD&&f<CYK-.5?1:0,nadech=f<NAD?f/NAD:0;
    // píšťaly: při nádechu se chvějí, při hraní jdou po tónech nahoru a dolů
@@ -71,7 +73,7 @@ function kresli(sv,X,na,zare,t,dt){const P=S.plan,G=C.G,vi=(x,z)=>!S.vis||!P||S.
    sv.dej(v.x,v.z+2.2,9,'#ffb060',1.15+.35*hr_*hra,4.2);for(const q of[-1,1])sv.dej(v.x+q*4.2,v.z+2.4,5,'#ffa850',.7,3.4);
    for(const[x,z]of v.dir){S.d.varhMriz.dej(x,0,z,1);if(hr_>.3&&nadech>0)zare.dej(x,.25,z,1.5*nadech,0,14,'#ffd9a0',.35*nadech,1);if(hr_>.3&&f>NAD&&f<NAD+PARA){const k=1-(f-NAD)/PARA;sv.dej(x,z,3.6,'#dfe6ee',.5*k);if(!C.sim)for(let i=ef.N(dt*52);i--;){const a=R()*6.28,q=R()*.9;ef.p(C_.kour,x+sin(a)*q,.15,z+cos(a)*q,sin(a)*.5,5.5*(.5+k)+R()*2,cos(a)*.5,.55+R()*.4,.3,1.15,'#e4e8ec',.34,0,1.6,.3)}}}}}
  // obří řetězy napnuté přes síň (P.retezy: odkud, kam, průvěs)
- if(P?.retezy&&vi(P.boss_.x,P.boss_.z)&&na(P.boss_.x,P.boss_.z,30))for(const[x0,y0,z0,x1,y1,z1,pv]of P.retezy){const f=u=>[x0+(x1-x0)*u,y0+(y1-y0)*u-pv*4*u*(1-u)+.06*sin(t*.7+u*9),z0+(z1-z0)*u],L=hypot(x1-x0,y1-y0,z1-z0),n=Math.ceil(L/4.6);for(let i=0;i<n;i++){const a=f(i/n),b=f((i+1)/n),dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],l=hypot(dx,dy,dz);S.d.retez.dej(a[0],a[1],a[2],2.7,Math.acos(dy/l),atan2(dx,dz),0,l/1.72)}}
+ if(P?.retezy&&vi(P.boss_.x,P.boss_.z)&&na(P.boss_.x,P.boss_.z,30))for(const[x0,y0,z0,x1,y1,z1,pv]of P.retezy){const f=u=>[x0+(x1-x0)*u,y0+(y1-y0)*u-pv*4*u*(1-u)+.06*sin(t*.7+u*9),z0+(z1-z0)*u],L=hypot(x1-x0,y1-y0,z1-z0),n=Math.ceil(L/4.6);for(let i=0;i<n;i++){const a=f(i/n),b=f((i+1)/n),dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],l=hypot(dx,dy,dz);S.d.retezO.dej(a[0],a[1],a[2],2.7,Math.acos(dy/l),atan2(dx,dz),0,l/1.72)}}
  // rozeta nad bránou: okno, obraz skel na podlaze a prach v paprscích
  const q=P?.rozeta;if(q&&vi(q.x,q.fz)&&na(q.x,(q.z+q.fz)/2,14)){const kr=C.fp?1:hr().z<q.z+.5?0:1;q.pr=(q.pr??kr)+(kr-(q.pr??kr))*min(1,dt*6);C.ms.dej('rozeta_rozbita',q.x,q.y,q.z,{s:q.s,pr:q.pr});/* za boje ustoupí, ať přes skla nezaniknou předzvěsti */q.sv=(q.sv??1)+((G.boj&&!G.boj.kon?.5:1)-(q.sv??1))*min(1,dt*2);const m=(.86+.14*sin(t*.21))*q.sv;
   promit.dej(q.x,.03,q.fz,q.sx*2,1,q.sz*2,0,0,0,'#ffffff',.9*m);const Y=q.y+4.2*q.s,dz=q.fz-q.z;for(let i=0;i<(C.fp?0:4);i++){const o=(i-1.5)*q.sx*.42,zk=q.fz+(i%2?1.6:-1.4),a=-atan2(zk-q.z,Y);paprsky.dej(q.x+o,0,zk,q.sx*(.75+.2*(i%2)),hypot(zk-q.z,Y),1,a,0,-o*.018,'#ffffff',.22*m*q.pr)}
