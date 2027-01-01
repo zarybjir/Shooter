@@ -29,6 +29,10 @@ function krok(e,dt,d,sm){const G=C.G,S=C.S,h=G.h;if(dt<=0)return;const ch=hypot(
   if(e.uN>1&&!TEZCI.has(e.k)&&CH.preskoc(e,sm,max(d,3)))return;if(e.uN>1)e.uzk=G.t+.9;if(w!=null){e.oa=w;e.obj=G.t+.5}}
  if(e.uN>3||bez>4.5||e.neT>2.2){if(f<0&&!TEZCI.has(e.k)&&e.neT>2.2&&!e.prZ&&(e.prZ=1,CH.preskoc(e,atan2(h.x-e.x,h.z-e.z),max(d,3))))return;const ox=e.x|0,oz=e.z|0;if(presun(e)){if(G.zkus)(G.presD=G.presD||[]).push([e.k,e.uN>3?'nehýbe se':bez>4.5?'bez postupu':'bez cesty',ox,oz,'na',e.x|0,e.z|0,'f'+f,'d'+(d|0),e.vi?'vidí':'',e.su?'přímo':'','h'+(h.x|0)+','+(h.z|0)+':'+S.dl(h.x/2|0,h.z/2|0)].join(' '));e.prZ=0;e.neT=0;return}/* v záběru zkouší dál jinou stranu a protáhne se */if(!(e.obj>G.t)){e.uN=1;e.beP=G.t-2;e.neT=0;e.uzk=G.t+1.6;const b=sm+(R()<.5?1:-1)*(.7+R()*1.4);if(CE.volno(e.x,e.z,e.x+sin(b)*1.7,e.z+cos(b)*1.7,.42)){e.oa=b;e.obj=G.t+.8}}}
  if(e.obj>G.t){const v=max(ch,e.v*.8);e.wx=sin(e.oa)*v;e.wz=cos(e.oa)*v;return}
+ // tlačenice: kdo má před sebou jiného, netlačí se mu do zad, ale obejde ho k hrdinovi z boku; když se ani tak nedostane, na chvíli stojí čelem a čeká
+ if(ch>.6&&d<9){let b=null,q=9;for(const f of G.foes){if(f==e||f.dead||f.sn>0||f.y>1)continue;const X=f.x-e.x,Z=f.z-e.z;if(X>2.4||X<-2.4||Z>2.4||Z<-2.4)continue;const l=hypot(X,Z);if(l<q&&l<e.r+f.r+(e.mala&&f.mala?.3:.5)&&cos(atan2(X,Z)-sm)>.45&&D(f,h)<d){q=l;b=f}}
+  if(b){e.frC=(e.frC||0)+dt;if(!(e.frT>G.t)){e.frT=G.t+.7;e.frS=sin(atan2(b.x-e.x,b.z-e.z)-sm)>0?-1:1}}else e.frC=max(0,(e.frC||0)-dt*2);
+  if(e.frC>1.5){e.frK=G.t+.7;e.frC=.6}if(e.frK>G.t){e.wx*=.05;e.wz*=.05}else if(b){const u=sm+1.2*e.frS,v=ch*.9;e.wx=sin(u)*v;e.wz=cos(u)*v}}
  // při chůzi se drží kus od zdi, aby tělo neprocházelo modelem; v úzkém průchodu se obě strany vyruší
  if(ch>.3){const q=zdR(e)+.4,o=CE.odZdi(e.x,e.z,q);if(o[0]||o[1]){const k=min(2.6,ch);e.wx+=o[0]*k;e.wz+=o[1]*k}}}
 return{krok,presun,misto,misto_}}
