@@ -1,6 +1,6 @@
 // Solný důl: jeskyně propojené štolami, velká komora se solným sloupem, solanková jezírka, kaple horníků a koleje. Půdorys vymýšlí generátor pokaždé znovu.
 // Úkol patra: od střelmistra doprovodit vozík s prachem po kolejích k solné zátce a odstřelit ji. Vozík jede, jen když je hrdina u něj, a skřípe, takže budí okolí.
-import{rn,rs,ri,los,mich,hladce,kroky,odCary}from'./plan.js';import{postavPatro}from'./kostraPatra.js';import{model}from'./domPlan.js';
+import{rn,rs,ri,los,mich,hladce,kroky,odCary}from'./plan.js';import{postavPatro}from'./kostraPatra.js';import{model,andel}from'./domPlan.js';
 const{PI,abs,min,max,hypot,sin,cos,atan2,round}=Math,MW=92;
 // témata: 0 solná krusta, 1 skála (štoly a kaple), 2 prkna u kolejí, 3 solanka
 const DRUHY={
@@ -27,7 +27,7 @@ const STYL={kde:4,jm:'sul',boss:{w:29,h:13,c:5,n:'The Blind Hall',tem:0,hraz:2},
   let k=kroky(b,4).map(q=>[q[0],q[1]]);for(let t=0;t<3;t++)k=k.map((p,i)=>k[i-1]&&k[i+1]?[(k[i-1][0]+p[0]*2+k[i+1][0])/4,(k[i-1][1]+p[1]*2+k[i+1][1])/4]:p);P.kol=k;P.cesta(k,2.3,2,{volno:2.9});for(const[x,z,a]of kroky(k,2.2))P.stav.push({n:'sulKolej',x,z,a,s:1,sy:1});
   for(const l of L)if(l.druh=='solanka')for(let i=0,J=[];i<5;i++){const q=P.misto(l.m,2.4,{cesta:0,kraj:2,od:J,l:7});if(!q)break;J.push({x:q[0],z:q[1]});const a=rs(4,7),c=rs(3,4.6),f=rn()*6;P.vloz((u,w)=>S.rm[P.i(u,w)]==l.m.id&&hypot((u-q[0])/a,(w-q[1])/c)<1+.16*sin(atan2(u-q[0],w-q[1])*3+f),3)}
   for(const l of L)if(l.druh=='zaval'||l.druh=='komora'){const q=P.misto(l.m,2.4,{cesta:0,kraj:2});if(q){const a=rs(3.4,5.4),c=rs(2.8,4),f=rn()*6;P.vloz((u,w)=>S.rm[P.i(u,w)]==l.m.id&&hypot((u-q[0])/a,(w-q[1])/c)<1+.2*sin(atan2(u-q[0],w-q[1])*3+f),8)}}},
- bossObsah(P,m,bo){/* obr, kterého horníci našli v soli a nechali viset */model(P,'obr_ukrizovany',bo.x,bo.z-9.6,{rx:.2,c:[1.5,1.28,1.3]});sv(P,bo.x,bo.z-7,13,'#ffd0c8',1.3,4);for(const q of[-1,1]){P.st('sulDruza0',bo.x+q*4.6,bo.z-10.8,{r:1.1,a:q});P.st('sulDruza1',bo.x+q*8.5,bo.z-11,{r:1.7,a:q*2})}for(const[x,z]of[[-22,-8],[22,-8],[-21,8],[21,8]]){P.st('sulDruza1',bo.x+x,bo.z+z,{r:1.7,a:rn()*6});sv(P,bo.x+x,bo.z+z+2,9,'#ffc8c8',1.05,1.8)}},
+ bossObsah(P,m,bo){/* obr, kterého horníci našli v soli a nechali viset */model(P,'obr_ukrizovany',bo.x,bo.z-8.8,{rx:.22,c:[1.5,1.28,1.3]});sv(P,bo.x,bo.z-7,13,'#ffd0c8',1.3,4);for(const q of[-1,1]){P.st('sulDruza0',bo.x+q*6,bo.z-10.8,{r:1.1,a:q});P.st('sulDruza1',bo.x+q*9.5,bo.z-11,{r:1.7,a:q*2})}for(const[x,z]of[[-22,-8],[22,-8],[-21,8],[21,8]]){P.st('sulDruza1',bo.x+x,bo.z+z,{r:1.7,a:rn()*6});sv(P,bo.x+x,bo.z+z+2,9,'#ffc8c8',1.05,1.8)}},
  zaver(P){P.okraj('sulSkala',3)},
  ukol(P,L){const k=P.kol,bo=P.boss_,m=L.find(l=>l.druh=='pilire').m;m.hlavni=1;L.find(l=>l.druh=='komora').m.hlavni=1;P.zatka=[bo.x,bo.z+17.2];P.mody=['sulVozik','sulZatka'];P.vz={d:0,x:k[0][0],z:k[0][1],a:atan2(k[1][0]-k[0][0],k[1][1]-k[0][1])};P.delka=k.reduce((a,q,i)=>i?a+hypot(q[0]-k[i-1][0],q[1]-k[i-1][1]):0,0);if(P.delka<45)return'kolej';for(const q of kroky(k,8))P.ukolMista.push({x:q[0],z:q[1]});
   // vozík a zátka se kreslí podle stavu úkolu
@@ -43,7 +43,7 @@ const STYL={kde:4,jm:'sul',boss:{w:29,h:13,c:5,n:'The Blind Hall',tem:0,hraz:2},
  komora(P,m){const J=[],q=P.misto(m,4.6,{cesta:0,kraj:3,n:300})||P.misto(m,3.6,{cesta:0,kraj:2,n:200});if(!q)return;const s=P.volne(q[0],q[1],5.4)?1:.76;P.st('sulSloup',q[0],q[1],{r:5*s,s,dal:16});J.push({x:q[0],z:q[1]});for(const[a,i]of[[.6,0],[2.4,1],[4.3,2]])sv(P,q[0]+sin(a)*7.4*s,q[1]+cos(a)*6.4*s,9,i==1?'#ffd0c0':'#ffb060',1.1,3);for(let i=0;i<2;i++)kus(P,m,'sulDruza0',1.1,{l:9},J)},
  krystaly(P,m){const J=[];for(let i=0;i<6;i++){const v=i<3,q=kus(P,m,'sulDruza'+(v?1:0),v?1.7:1.1,{l:6.5},J);if(!q)break;sv(P,q[0],q[1]+1.5,v?9:6,los(['#ffc8d0','#ffd8c0']),1.05,1.6)}},
  solanka(P,m){const J=[];kus(P,m,'sulPumpa',1.5,{},J);kus(P,m,'sulDruza0',1.1,{l:8},J)},
- kaple(P,m){const q=P.misto(m,2,{cesta:0,kraj:1,n:150,nej:[m.x,m.z-20]});if(!q)return;P.st('sulOltar',q[0],q[1],{r:1.8});m.kam=q;for(const s of[-1,1])if(P.volne(q[0]+s*5,q[1]+.5,1.9)&&!P.holo.has(P.i(q[0]+s*5,q[1]+.5)))model(P,'andel_placici',q[0]+s*5,q[1]+.5,{s:.85,a:-s*.35,c:[1.45,1.25,1.25]});sv(P,q[0],q[1]+3,10,'#ffd098',1.3,2.4);const J=[{x:q[0],z:q[1]}];for(let i=0;i<4;i++)kus(P,m,'sulLavice',1.5,{l:4.4,st:{a:rs(-.15,.15),r:0,rr:[[-1.2,0,.6],[1.2,0,.6]]}},J)},
+ kaple(P,m){const q=P.misto(m,2,{cesta:0,kraj:1,n:150,nej:[m.x,m.z-20]});if(!q)return;P.st('sulOltar',q[0],q[1],{r:1.8});m.kam=q;for(const s of[-1,1])if(P.volne(q[0]+s*5.6,q[1]+.5,2.2)&&!P.holo.has(P.i(q[0]+s*5.6,q[1]+.5)))andel(P,q[0]+s*5.6,q[1]+.5,{s:.9,a:-s*.35,c:[1.45,1.25,1.25]});sv(P,q[0],q[1]+3,10,'#ffd098',1.3,2.4);const J=[{x:q[0],z:q[1]}];for(let i=0;i<4;i++)kus(P,m,'sulLavice',1.5,{l:4.4,st:{a:rs(-.15,.15),r:0,rr:[[-1.2,0,.6],[1.2,0,.6]]}},J)},
  stola(P,m){const J=[];kus(P,m,'sulPilir0',1.7,{},J);kus(P,m,'sulDruza0',1.1,{},J)},
  cerpadla(P,m){const J=[];kus(P,m,'sulPumpa',1.5,{},J);kus(P,m,'sulPumpa',1.5,{l:8},J);sv(P,m.x,m.z,9)},
  zaval(P,m){const J=[];for(let i=0;i<3;i++)kus(P,m,'sulPilir'+ri(0,1),1.7,{l:7},J)},

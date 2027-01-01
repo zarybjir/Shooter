@@ -4,6 +4,8 @@ import{rn,rs,ri,los,mich}from'./plan.js';import{MIRY_SV}from'./modelyMiry.js';
 const{PI,abs,min,max,hypot,sin,cos}=Math,MW=92;
 // postaví model světa: poloměr a dosah kreslení podle tabulky
 export const model=(P,n,x,z,o={})=>{const m=MIRY_SV[n],s=o.s||1;return P.st(n,x,z,{r:m.r*s,dal:max(4,(m.v||m.v_)*s*.8+2),...o})};
+// plačící nebo otočený anděl i se světlem svící od paty, které ho nasvítí zespodu. Měří čtyři a půl výšky hrdiny.
+export const andel=(P,x,z,o={},c='#ffae5c')=>{const a=o.a||0,s=o.s||1,v=model(P,o.ot?'andel_otoceny':'andel_placici',x,z,o);P.svetlo(x+sin(a)*2.7*s,z+cos(a)*2.7*s,7*s,c,1.05,1.1);return v};
 // sarkofág: překážka, která se dá rozbít; co je uvnitř, se losuje hned, ať sedí semínko
 export const sarkofag=(P,x,z,o={})=>{const u=rn();P.S.rek(P.S.m[0],x,z,'sarkofagV',{r:1.4,hp:9,s:1,ry:o.ry??los([0,PI/2]),vn:u<.27?'m':u<.6?'c':u<.72?'s':'n',...o})};
 // kolik sarkofágů kam: volná místa v zóně

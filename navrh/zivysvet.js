@@ -118,7 +118,7 @@ function kresli(dt,c0,sv,X,na){if(!jde())return;krok(dt);const f=F,hr=C.G.h,m=mn
  for(let i=ceil(f.hav.length*m);i--;){const h=f.hav[i];if(h.st!='pryc'&&na(h.x,h.z-h.y*.5,2+h.y*.4)&&(h.st=='let'||vid(h.x,h.z)))kresliH(h,X,c0)}
  for(const d of f.dir){if(!na(d.x,d.z,4)||!vid(d.x,d.z+1))continue;S.d.zsDira.dej(d.x,0,d.z,1);if(d.st=='pryc')continue;for(let i=ceil(d.l.length*max(.5,m));i--;){const k=d.l[i];if(k.pryc)continue;const b=k.v>2;S.d.zsKrysa.dej(k.x,b?abs(sin(c0*17+k.f))*.07:0,k.z,1.35,b?sin(c0*17+k.f)*.16:k.v?0:.03*sin(c0*11+k.f),k.a,0)}}
  for(const q of f.kyv)if(na(q.x,q.z,q.dal?7:4)&&(q.dal?!S.plan||S.vis[floor(q.z/2)*MW+floor(q.x/2)]>.2:vid(q.x,q.z)))kresliK(q);
- for(const c of f.chr){if(!na(c.x,c.z,4)||!vid(c.x,c.z+1))continue;if(c.zed){if(!C.fp&&vyskaV({...c.zed,a:0,v:1},hr)<.75)continue;S.d.zsKonz.dej(c.x,c.y,c.z-.68,1.3)}sv.dej(c.x+sin(c.a)*1.1,c.z+cos(c.a)*1.1,3.6,'#b4c6ea',.55,c.y+1.2);C.ms.dej('chrlic',c.x,c.y,c.z,{a:c.a,s:c.s,c:[2.5,2.5,2.6],cast:{head:[c.nh,c.h,c.h*.14]}})}
+ for(const c of f.chr){if(!na(c.x,c.z,4)||!vid(c.x,c.z+1))continue;if(c.zed){if(!C.fp&&vyskaV({...c.zed,a:0,v:1},hr)<.75)continue;S.d.zsKonz.dej(c.x,c.y,c.z-.68,1.3)}globalThis.BEZS||sv.dej(c.x+sin(c.a)*1.1,c.z+cos(c.a)*1.1,3.6,'#b4c6ea',.55,c.y+1.2);C.ms.dej('chrlic',c.x,c.y,c.z,{a:c.a,s:c.s,c:[2.5,2.5,2.6],cast:{head:[c.nh,c.h,c.h*.14]}})}
  for(const v of f.posk){const N=NABYTEK[v.n||v.typ],q=v.s||1;if(na(v.x,v.z,3))dil(N[4]?'zsPuk':v.po>1?'zsTris2':'zsTris1').dej(v.x,v.y||0,v.z,N[0]*q,v.nx||0,(v.typ?v.ry:v.a)||0,v.nz||0,N[1]*q,N[2]*q)}
  for(const v of f.vraky)if(na(v.x,v.z,3)&&vid(v.x,v.z))dil(v.n).dej(v.x,0,v.z,v.s,0,v.a,0)}
 return C.zs={vlna,hluk,rana,trosky,krok,kresli,get f(){return stav()}}}

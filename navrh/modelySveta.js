@@ -6,7 +6,7 @@
 //  C.ms.nahrada(jmeno,f) zapíše náhradní tvar, C.ms.nacti(jmeno) vrátí slib s díly {cast,geom,mat} nebo null.
 // Soubor chybí: nakreslí se tvar z NAHRADY. Co je v modely/seznam.json, na to se chvíli počká; co v něm není, zkusí se stáhnout jednou za spuštění a výsledek si hra pamatuje.
 import*as T from'./lib/three.module.min.js';
-import{U,LIT,Kus,Dil,mStavba,hrube}from'./jadro.js';import{MIRY_SV}from'./modelyMiry.js';import{NAHRADY}from'./modelyNahrady.js';
+import{U,LIT,Kus,Dil,mStavba,hrube,shluk}from'./jadro.js';import{MIRY_SV}from'./modelyMiry.js';import{NAHRADY}from'./modelyNahrady.js';
 export{MIRY_SV};
 // ---------- materiál ----------
 // iT.a: kladná = nádech barvou, -1 = násobek barvy, pod -1 navíc průhlednost (o kolik chybí do -2, tolik je vidět)
@@ -25,14 +25,14 @@ void main(){//DIRY
  float s=dot(gn,uKey)>0.?stin(vW,gn)*mesic(vW):0.;
  vec3 o=okoli(al,met,ro,n,v)*1.1+brdf(al,met,ro,n,v,uKey,li(uKeyC)*uKeyT*1.12*s)+lampy(al,met,ro,vec3(vW.x,min(vW.y,1.6+vW.y*.22),vW.z),n,v,.5)*mix(1.25,.9,smoothstep(1.2,7.,vW.y));
  // studená hrana proti obloze, ať vysoká socha drží obrys
- o+=li(uRimC)*pow(nl,3.)*max(dot(n,normalize(vec3(.3,.75,-.6))),0.)*.5*(al+.03)*6.;
+ o+=al*li(uAmb)*(.5+2.4*smoothstep(3.,8.,vW.y)*max(n.y,0.));o+=li(uRimC)*pow(nl,3.)*max(dot(n,normalize(vec3(.3,.75,-.6))),0.)*.5*(al+.03)*6.;
  o+=zar*2.2+li(texture2D(uSvit,vU).rgb)*uMat.w*2.;
  if(vT.a>0.){vec3 t=li(vT.rgb);o=mix(o,t*(.25+.5*nl),vT.a*.45)+t*pow(nl,3.)*vT.a*1.6;}if(uAl<.9&&uPosv.x>0.){vec3 lp=sv(vW.xz);o+=scena(al,n,nl*.85,dot(lp*lp*1.6+li(uKeyC)*uKeyT*s*.6,vec3(.3,.5,.2)));}
  float jm=max(o.r,max(o.g,o.b));o*=min(1.,3./max(jm,1e-4));gl_FragColor=vec4(dalka(o,vW),uAl);}`;
 const T1=(r,g,b)=>{const t=new T.DataTexture(new Uint8Array([r,g,b,255]),1,1);t.needsUpdate=true;return t};let bila,rovna,drsna,cerna;
 const mat=(m,diry)=>new T.ShaderMaterial({uniforms:m,vertexShader:VS,fragmentShader:diry?FS.replace('//DIRY',DIRY):FS,side:T.DoubleSide});
 // náhradní tvary kreslí materiál staveb. Vysoká věc ale nesmí nahoře zhasnout jako zeď: světlo lamp na ni dosáhne výš a obloha jí obkreslí hranu, jinak by sochy shora byly jen černé tvary.
-const VYSOKO=s=>{const n=(a,b)=>{if(!s.includes(a))console.warn('modelySveta: shader stavby se změnil',a);s=s.replace(a,b)};n("lampy(al,met,ro,vW,n,v,.55)*mix(1.,.45,smoothstep(1.2,3.6,vW.y))","lampy(al,met,ro,vec3(vW.x,min(vW.y,1.6+vW.y*.22),vW.z),n,v,.55)*mix(1.25,.9,smoothstep(1.2,7.,vW.y))");n("vec3 od=reflect(-v,n);","o+=al*li(uAmb)*.9+(al+.02)*(li(uRimC)*.5+vec3(.10,.14,.22))*pow(1.-max(dot(n,v),0.),2.4)*max(dot(n,normalize(vec3(.2,.8,-.55))),0.)*2.6;vec3 od=reflect(-v,n);");return s};
+const VYSOKO=s=>{const n=(a,b)=>{if(!s.includes(a))console.warn('modelySveta: shader stavby se změnil',a);s=s.replace(a,b)};n("lampy(al,met,ro,vW,n,v,.55)*mix(1.,.45,smoothstep(1.2,3.6,vW.y))","lampy(al,met,ro,vec3(vW.x,min(vW.y,1.6+vW.y*.22),vW.z),n,v,.55)*mix(1.25,.9,smoothstep(1.2,7.,vW.y))");n("lacine(al*(m==2?.75:.95),vW,n)","lacine(al*(m==0||m==8?.42:m==2?.6:.7)*(.55+.45*max(0.,n.y*.6+.4)),vW,n)");n("vec3 od=reflect(-v,n);","o+=al*li(uAmb)*(.9+3.2*smoothstep(3.,8.,vW.y)*max(n.y,0.))+(al+.02)*(li(uRimC)*.5+vec3(.10,.14,.22))*pow(1.-max(dot(n,v),0.),2.4)*max(dot(n,normalize(vec3(.2,.8,-.55))),0.)*2.6;vec3 od=reflect(-v,n);");return s};
 let mNah=null,mDiry=null;const nahS=()=>mNah||(mNah=new T.ShaderMaterial({uniforms:mStavba.uniforms,vertexShader:mStavba.vertexShader,fragmentShader:VYSOKO(mStavba.fragmentShader),side:T.DoubleSide})),diryStavby=()=>mDiry||(mDiry=new T.ShaderMaterial({uniforms:mStavba.uniforms,vertexShader:mStavba.vertexShader,fragmentShader:nahS().fragmentShader.replace('void main(){','void main(){'+DIRY),side:T.DoubleSide}));
 // ---------- čtení GLB ----------
 const PO={SCALAR:1,VEC2:2,VEC3:3,VEC4:4,MAT4:16},TY={5120:Int8Array,5121:Uint8Array,5122:Int16Array,5123:Uint16Array,5125:Uint32Array,5126:Float32Array},NO={5120:127,5121:255,5122:32767,5123:65535};
@@ -62,12 +62,12 @@ export function modelySveta(C,sc,prog){
   if(m.sl!='zbrane')mm.multiply(new T.Matrix4().makeTranslation(-(b.max.x+b.min.x)/2,-b.min.y,-(b.max.z+b.min.z)/2));return mm}
  function dily(o,l,zGlb){const m=o.m;const mm=srovnej(l,m);o.casti={};for(const q of l){q.geom.applyMatrix4(mm);q.geom.computeBoundingBox();if(q.cast!='telo'&&!o.casti[q.cast]){const b=q.geom.boundingBox,p=new T.Vector3;if(q.piv&&Math.hypot(...q.piv)>1e-4)p.fromArray(q.piv).applyMatrix4(mm);else p.set((b.min.x+b.max.x)/2,b.min.y+(b.max.y-b.min.y)*.15,(b.min.z+b.max.z)/2);o.casti[q.cast]=p}
    let M1=nahS();if(zGlb){bila=bila||T1(255,255,255);rovna=rovna||T1(128,128,255);drsna=drsna||T1(255,205,0);cerna=cerna||T1(0,0,0);const f=q.f,jas=Math.max(f[0],f[1],f[2])||1,bar=q.barva||T1(f[0]*255/jas|0,f[1]*255/jas|0,f[2]*255/jas|0);M1=mat(q.u={...U,uBarva:{value:bar},uNormaly:{value:q.nor||rovna},uOrm:{value:q.orm||drsna},uSvit:{value:q.sv||cerna},uMat:{value:new T.Vector4(q.orm?q.met:q.met<1?q.met:0,q.dr,q.nor?.9:0,q.sv?1:0)},uZar:{value:m.zare||0},uAl:{value:m.al||1},uJas:{value:(m.jas||1.35)*(q.barva?1:jas)}})}
-   const g=q.geom,d=new Dil(sc,g,m.n,{stavba:1,bezStinu:m.bezStinu});d.m[0].material=M1;d.m[0].name='ms_'+o.jm;d.cast=q.cast;
+   const g=q.geom;/* vysoké modely mají pro levné kreslení vlastní, hrubší síť: kreslí se i do stínů */if(g.index.count>6000&&!m.kod){g.userData.i0=g.index;g.userData.i1=shluk(g,zGlb?80:96)}const d=new Dil(sc,g,m.n,{stavba:1,bezStinu:m.bezStinu});d.m[0].material=M1;d.m[0].name='ms_'+o.jm;d.cast=q.cast;
    // druhá dávka pro zprůhledněné kusy: sdílí síť, děruje jen ona, takže ostatní nezdržuje
-   const g2=new T.BufferGeometry;for(const k in g.attributes)if(k!='iT')g2.setAttribute(k,g.attributes[k]);g2.setIndex(g.index);g2.boundingBox=g.boundingBox;const d2=new Dil(sc,g2,Math.min(m.n,12),{stavba:1,bezStinu:m.bezStinu});d2.m[0].material=zGlb?mat(q.u,1):diryStavby();d2.m[0].name='ms_'+o.jm+'_';d.diry=d2;
+   const g2=new T.BufferGeometry;for(const k in g.attributes)if(k!='iT')g2.setAttribute(k,g.attributes[k]);g2.setIndex(g.index);g2.boundingBox=g.boundingBox;g2.userData=g.userData;const d2=new Dil(sc,g2,Math.min(m.n,12),{stavba:1,bezStinu:m.bezStinu});d2.m[0].material=zGlb?mat(q.u,1):diryStavby();d2.m[0].name='ms_'+o.jm+'_';d.diry=d2;
    if(U.uLev.value)hrube({traverse:f=>{f(d.m[0]);f(d2.m[0])}},U.uLev.value);o.l.push(d);prog?.(d.m[0])}
   o.st=zGlb?'glb':'nahrada'}
- function postavNahradu(o){const f=NAHRADY[o.jm];if(!f){o.st='nic';return}const l=[];for(const[cast,g]of Object.entries(typeof f=='function'?{telo:f}:f)){if(cast=='piv')continue;const k=new Kus({v:0,hu:lev?.7:1});g(k);l.push({cast,geom:k.hotovo(),piv:f.piv?.[cast]})}dily(o,l,0)}
+ function postavNahradu(o){const f=NAHRADY[o.jm];if(!f){o.st='nic';return}const l=[];for(const[cast,g]of Object.entries(typeof f=='function'?{telo:f}:f)){if(cast=='piv')continue;const k=new Kus({v:0,hu:lev?.62:.82});g(k);l.push({cast,geom:k.hotovo(),piv:f.piv?.[cast]})}dily(o,l,0)}
  function pol(jm){let o=Z.get(jm);if(!o){o={jm,m:MI(jm),l:[],st:'nova',t:0};Z.set(jm,o)}return o}
  // stáhne soubor nejvýš jednou; slib se splní, až je jasné, čím se bude kreslit
  function priprav(jm){const o=pol(jm);if(o.slib)return o.slib;o.st='ceka';o.t=performance.now();return o.slib=(async()=>{if(!bez&&!o.m.kod){await seznam;try{const l=await cti(JM(jm),o.m.casti,lev?512:1024);if(l?.length){if(o.l.length)zahod(o);dily(o,l,1);return true}}catch(e){console.warn('Model',jm,e.message||e)}}if(o.st=='ceka')postavNahradu(o);o.chybi=1;return false})()}
