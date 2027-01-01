@@ -117,7 +117,7 @@ export class Svet{
   for(const z of bliz(V(naF?this.pas.zdiF:this.pas.zdi)))if(nb(z.x,z.z)&&!this.bourano.has(this.i(z.x/2|0,z.z/2|0))){if(z.F&&(z.x+z.z)%4==0)this.d.sut.dej(z.x+Math.sin(z.a)*1.03,0,z.z+Math.cos(z.a)*1.03,1,0,z.a);if(z.F)this.d['z'+p+z.n].dejB(z.x,0,z.z,1,z.a,z.sy,z.c);else if(z.b)this.d[z.n].dejB(z.x,0,z.z,1,z.a,1,z.c);else{let s=1;if(z.ni){const[q,H]=vnitr(p,z.n,z.x,z.z,this.C.G.h);s=q;this.d['z'+p+'hT']?.dejB(z.x,H,z.z,1,((z.x*7+z.z*3)%4)*PI/2,1,z.c)}this.d['z'+p+z.n].dejB(z.x,0,z.z,1,z.a||0,s,z.c)}}
   {const h=this.C.G.h;for(const q of bliz(V(this.pas.vrch)))if(nb(q.x,q.z)){const v=naF?this.vysoka(q)?VB:1:q.n=='hR'?vyskaV({...q,a:Math.cos(q.a+PI/4)>0?0:PI},h):vyskaV(q,h);if(v>.02)this.d['z'+p+q.n].dejB(q.x,0,q.z,1,q.a,v,q.c)}}
   if(naF)for(const q of this.str)if(nb0(q.x,q.z,5)&&q.k.some(k=>vi[k]))this.d['strop'+p].dejB(q.x,q.k.some(k=>this.rm[k]==this.mb)?VYV[p]*(VB-1):0,q.z,1,0,1,q.c);
-  if(this.plan)kresliPlan(this,naF,nb0,sv,spr,t,V,bl);
+  this.zab=[cx,cz,hw,hh];if(this.plan)kresliPlan(this,naF,nb0,sv,spr,t,V,bl);
   this.venku.kresli(this,naF,nb0,sv,spr,t,p);
   for(const o of V(this.pas.deko))if(nb(o.x,o.z))this.d[o.n].dej(o.x,o.y,o.z,o.s,0,o.a);
   // zátiší u zdí a nejbližší mozaiky
