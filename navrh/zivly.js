@@ -28,7 +28,7 @@ function krok(dw){const G=C.G,S=C.S,P=S.P,h=G.h,boj=G.boj&&!G.boj.kon;
  if(P==3){const T0=PRILIV,p=G.pril||(G.pril={t:T0.cyklus*.45,v:0});if(boj||p.v>.02){p.t+=dw;const f=p.t%T0.cyklus,z=T0.cyklus-T0.drzi;if(f>z-T0.varuje&&!p.va){p.va=1;ruch('voda');C.ui.vzal('The water is rising')}if(f<z-T0.varuje)p.va=0;const c=boj&&f>z?1:f>z-T0.varuje&&boj?.22:0;p.v+=(c-p.v)*min(1,dw*(c>p.v?1.1:.8))}G.voda=p.v;
   if(p.v>.6){h.oh=0;for(const o of G.zle)o.t-=dw*4;for(const o of G.ohne)o.t-=dw*3;for(const e of G.foes)if(e.oh>0)e.oh=max(0,e.oh-dw*6);if(R()<dw*8)C.ef.bublina?.(h.x+(R()-.5)*16,h.z+(R()-.5)*11)}
   for(const e of G.foes)e.brod=p.v>.6&&!PLAVE.has(e.k)&&!e.boss?.68:1;h.brod=p.v>.6?.84:1}
- else{G.voda=0;h.brod=G.m?.utop?.84:1;if(P!=4)for(const e of G.foes)e.brod=1}
+ else{G.voda=0;h.brod=G.m?.utop||G.hlad>.5?.84:1;if(P!=4)for(const e of G.foes)e.brod=1}
  if(G.sul?.length||P==4){const l=G.sul||[];for(const s of l)s.t-=dw;if(l.length)G.sul=l.filter(s=>s.t>0);for(const e of G.foes){e.brod=1;if(e.dead||e.sn>0||LETI.has(e.k)||e.boss)continue;const s=l.find(s=>hypot(e.x-s.x,e.z-s.z)<s.r);if(s){e.brod=.42;if(!(e.sulT>G.t)){e.sulT=G.t+.5;C.zran(e,.9*sila(),0,0,{past:1,tik:1})}}}}
  if(P==5){if(boj&&G.mb?.typ!='boss'||boj&&G.rez!='kobka'&&!G.boss){G.odT=(G.odT??9)-dw;if(G.odT<=0){G.odT=max(9,17-G.vi*.25)+R()*4;odpich()}}}
  if(G.tav_?.length){for(const v of G.tav_){v.t-=dw;if(!v.te&&v.p.ho){v.te=1;ruch('plamen');v.t=3.4}if(v.te&&boj){for(const e of G.foes)if(!e.dead&&!(e.sn>0)&&!['topic','odlitek','lebka','netopyr'].includes(e.k)&&vRyze(v,e,v.sw||.8)){e.oh=min(8,(e.oh||0)+dw*14);e.ohS=max(e.ohS||1,sila());e.oht=1.4}if(!v.hr&&vRyze(v,h,.72)&&h.sk<=0)C.rana(h.x-h.vx,h.z-h.vz,3)}}G.tav_=G.tav_.filter(v=>v.t>0&&(boj||v.te))}}

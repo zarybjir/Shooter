@@ -9,7 +9,7 @@ function kobka(A,cv,velka){const G=A.G,x=cv.getContext('2d'),W=cv.width,H=cv.hei
  for(const e of G.hrany){if(!e.vid||e.tajna&&!e.vid)continue;const a=e.L,b=e.R;x.strokeStyle='#5a4d3e';x.lineWidth=2.4*s;x.beginPath();if(e.osa=='x'){x.moveTo(X(a.x1),Y(e.c+1));x.lineTo(X(b.x0+1),Y(e.c+1))}else{x.moveTo(X(e.c+1),Y(a.y1));x.lineTo(X(e.c+1),Y(b.y0+1))}x.stroke()}
  for(const m of G.mist){if(!m.zn&&!m.vid)continue;const a=X(m.x0),b=Y(m.y0),w=m.w*s,v=m.h*s,tu=m==G.m;x.fillStyle=m.vid?tu?'#6b5a45':m.stav=='nova'?'#4a2f2a':'#3d342b':'#1c1713';x.fillRect(a,b,w,v);x.lineWidth=velka?3:tu?4:2.5;x.strokeStyle=tu?'#ffdf9a':m.vid?'#8a7650':'#6a5a42';x.setLineDash(m.vid?[]:[s*1.2,s]);x.strokeRect(a,b,w,v);x.setLineDash([]);
   const vel=velka?s*6.4:s*7.6,cx=a+w/2,cy=b+v/2,D=DRUH[m.typ]||['hvezda','#a9ecc2'];
-  if(m.typ=='boj'){if(m.utop);else if(m.stav!='hotovo'){const o=ODM[m.odm];if(A.zv.skryto())ikona(x,'oko_p',cx,cy,vel*.72,'#b8b0d0');else ikona(x,o[2],cx,cy,vel*.82,o[3])}}
+  if(m.typ=='vedl');else if(m.typ=='boj'){if(m.utop);else if(m.stav!='hotovo'){const o=ODM[m.odm];if(A.zv.skryto())ikona(x,'oko_p',cx,cy,vel*.72,'#b8b0d0');else ikona(x,o[2],cx,cy,vel*.82,o[3])}}
   else if(m.typ=='straz'||m.typ=='ukol'||m.typ=='boss'){if(m.stav!='hotovo')ikona(x,D[0],cx,cy,vel,D[1])}
   else if(m.typ=='start'){if(!tu)ikona(x,D[0],cx,cy,vel*.7,'#8a7a60')}
   else{const zb=G.body.some(q=>q.m==m);ikona(x,D[0],cx,cy,vel*.9,zb||m.typ=='kram'?D[1]:'#6a5d49')}

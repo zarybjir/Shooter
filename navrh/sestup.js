@@ -2,7 +2,7 @@ import{povys}from'./obri.js';
 // Sestup kobkou: vstup do místností, mříže, souboje v nich, odměny, klíče, tajné místnosti a cesta dolů. Rozvržení patra dělá kobka.js.
 import{tlak_,TEMPO,mira,sin,cos,atan2,hypot,PI,min,max,R,floor,round,los,D,mich,vaha}from'./pomoc.js';import{ruch,zvuk}from'./zvuk.js';import{E}from'./nepratele.js';import{VLNY}from'./vlny.js';import{BOJ}from'./kobka.js';import{ODM}from'./posily.js';import{ZMENY,slozMn}from'./zmeny.js';import{UKOL}from'./ukoly.js';import{ul}from'./ulozeni.js';import{SINE}from'./sine.js';import{kap,maKus,dalsiStrana,poleOtevreno}from'./skutky.js';import{BOSSI,kusy}from'./farnost.js';import{dalsiUd,UD}from'./udalosti.js';import{PATRA,KUSY,OSOBY,ZVONI,osoba}from'./farnost.js';
 const TS=2,PECETI=3;
-export const JMENA={start:'Entrance',poklad:'Treasury',kram:'Peddler',udalost:'Encounter',oltar:'Blood altar',studna:'Well',tajna:'Hidden chamber',boss:'The last room',straz:'Guardian',ukol:'Trial',boj:'Hall'};
+export const JMENA={start:'Entrance',poklad:'Treasury',kram:'Peddler',udalost:'Encounter',oltar:'Blood altar',studna:'Well',tajna:'Hidden chamber',vedl:'Side floor',boss:'The last room',straz:'Guardian',ukol:'Trial',boj:'Hall'};
 export function sestup(C){
 const m_=id=>C.G.mist?.[id];
 // připraví patro: témata, odměny, zvláštní podmínky, místa k zastavení
@@ -21,7 +21,7 @@ function osad(){const G=C.G,S=C.S,p=G.kde;G.stav='hra';G.mapO=0;G.mist=S.K.mist;
   if(m.typ=='boj'&&m.si!='hrbitov'&&R()<.4||m.typ=='tajna'&&R()<.4)for(let i=0,n=1+(R()<.35);i<n;i++){const q=misto(m,0,null,2.1);if(q)S.rek({id:0},q[0],q[1],'hrob')}
   if(['kram','poklad'].includes(m.typ)&&kap('plan'))m.zn=1}
  for(const[x,z]of S.jamy0||[])if(S.dl(x/2|0,z/2|0)==1&&!S.ob.some(o=>hypot(o.x-x,o.z-z)<o.r+1.3))G.jamy.push({x,z,p:[],t:0,m:1,hrob:1});
- C.hrob.osad(misto);C.zv.osad();
+ C.hrob.osad(misto);C.zv.osad();C.ve.osad();
  S.ob=[...S.ob];S.hrobM=S.ob.filter(o=>o.typ=='hrob');
  provazek(S.K.mist);
  for(const g of S.brany){const m=g.m;if(m.typ=='poklad'||m.typ=='boss'&&p!=6){g.zam=1;zav(g,1)}}

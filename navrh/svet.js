@@ -27,7 +27,7 @@ export class Svet{
  // je bod ve zdi nebo v zavřených dveřích?
  pev(wx,wz){const x=Math.floor(wx/TS),y=Math.floor(wz/TS);if(x<0||y<0||x>=MW||y>=MH)return true;const q=this.t[y*MW+x];return q==0||q==5||q==6||q==7}
  mist(wx,wz){const x=Math.floor(wx/TS),y=Math.floor(wz/TS);return x<0||y<0||x>=MW||y>=MH?-1:this.rm[y*MW+x]}
- generuj(patro,rez='vlny',kde=patro%3,osn=null){const kb=this.kb=rez=='kobka';srovnej(kb);this.zem.scale.y=kb?0:1;this.zem.updateMatrixWorld();this.vid=kb?new Uint8Array(MW*MH):null;this.brany=[];this.trh=[];const S=this.S=SV[kde],P=this.P=kde;this.pt=patro;this.skody=new Map;this.bourano=new Set;this.dv=[];this.ob=[];this.hroty=[];this.zar=[];this.tajne=[];this.rm.fill(-1);this.K=(kb?kobka:krajina)(this,MW,MH,patro,kde,osn);const t=this.t;if(!kb)for(let k=0;k<MW*MH;k++)if(t[k]&&t[k]!=6)this.rm[k]=0;Object.assign(this.m[0],{cx:this.K.cx,cz:this.K.cz});
+ generuj(patro,rez='vlny',kde=patro%3,osn=null){const kb=this.kb=rez=='kobka';srovnej(kb);this.zem.scale.y=kb?0:1;this.zem.updateMatrixWorld();this.vid=kb?new Uint8Array(MW*MH):null;this.brany=[];this.trh=[];const S=this.S=SV[kde],P=this.P=kde;this.osn=osn;this.pt=patro;this.skody=new Map;this.bourano=new Set;this.dv=[];this.ob=[];this.hroty=[];this.zar=[];this.tajne=[];this.rm.fill(-1);this.K=(kb?kobka:krajina)(this,MW,MH,patro,kde,osn);const t=this.t;if(!kb)for(let k=0;k<MW*MH;k++)if(t[k]&&t[k]!=6)this.rm[k]=0;Object.assign(this.m[0],{cx:this.K.cx,cz:this.K.cz});
   // venku roste tráva a mezi budovami vedou cesty s lampami
   this.venku.postav(this,P,MW,MH);mZeme.uniforms.uVen.value=this.venku.je?1:0;if(this.venku.je)for(let k=0;k<MW*MH;k++)if(!t[k])this.tem[k]=P==0?1:0;
   // rekvizity nesmí stát ve zdi, v jezírku ani na zařízení
@@ -53,7 +53,7 @@ export class Svet{
   this.vyzdob(P);this.povrch();
   for(let k=0;k<MW*MH;k++){this.data[k*4]=t[k];this.data[k*4+1]=kb?0:255;this.data[k*4+2]=this.tem[k]*60;this.data[k*4+3]=255}this.mapT.needsUpdate=true;this.radky()}
  // podlahy a barvy patra pro grafickou kartu; volá se i při návratu z vedlejšího patra
- povrch(){const u=mZeme.uniforms,S=this.S;u.uVen.value=this.venku.je?1:0;u.uStred.value.set(this.K.cx,this.P==6?-99:this.K.cz);const pl=podlahy(this.TT.map(T=>T.zem));u.uPa.value=pl.a;u.uPn.value=pl.n;u.uDal.value.set(S.dal);u.uDal2.value.set(S.dal2);u.uTox.value.set(S.tox[0]);u.uTox2.value.set(S.tox[1]);U.uInk.value.set(S.ink);this.nal=null;this.nalada(this.K.cx,this.K.cz,1)}
+ povrch(){const u=mZeme.uniforms,S=this.S;u.uVen.value=this.venku.je?1:0;u.uStred.value.set(this.K.cx,this.P==6||this.osn?-99:this.K.cz);const pl=podlahy(this.TT.map(T=>T.zem));u.uPa.value=pl.a;u.uPn.value=pl.n;u.uDal.value.set(S.dal);u.uDal2.value.set(S.dal2);u.uTox.value.set(S.tox[0]);u.uTox2.value.set(S.tox[1]);U.uInk.value.set(S.ink);this.nal=null;this.nalada(this.K.cx,this.K.cz,1)}
  // uloží celé patro stranou a vrátí funkci, která ho obnoví
  odloz(){const ven=new Set(['sc','C','d','ob_','obS','venku','data','mapT','zem','t','tem','rm','_p','obG','obP','obZ','obN']),q={};for(const k of Object.keys(this))if(!ven.has(k))q[k]=this[k];const p={data:this.data.slice(),t:this.t.slice(),tem:this.tem.slice(),rm:this.rm.slice()},v={je:this.venku.je,lampy:this.venku.lampy,veci:this.venku.veci};return()=>{Object.assign(this,q);for(const k in p)this[k].set(p[k]);Object.assign(this.venku,v);this.obZ=1;this.mapT.needsUpdate=true;this.povrch()}}
  // stěny s vlastním světlem
