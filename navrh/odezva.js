@@ -1,8 +1,8 @@
 // Odezva rány: jak nepřítel a obraz odpoví na zásah podle jeho síly.
 // Tři stupně: škubnutí (jen obraz, každá rána), zakolísání (pravidlo: přeruší nápřah a na chvíli nepřítele zastaví), pád (odhod ve fyzika.js).
 // Síla se měří podílem ze zdraví cíle a sčítá se za krátkou chvíli, takže broky jednoho výstřelu platí jako jedna rána a lehká palba se musí nastřádat.
-import{sin,cos,atan2,hypot,min,max,exp,uh,PI,mira}from'./pomoc.js';
-const TUHY=new Set(['reznik','rakvar','mimik','bezhl','jezdec','zvonik']),NEUTNE=new Set(['utok','beh','let','skok','drz','uhyb','ustup','omr','odd','kleci','tuhne']);
+import{ruch}from'./zvuk.js';import{sin,cos,atan2,hypot,min,max,exp,uh,PI,mira}from'./pomoc.js';
+const TUHY=new Set(['reznik','rakvar','mimik','bezhl','jezdec','zvonik']),NEUTNE=new Set(['utok','beh','let','skok','drz','uhyb','ustup','pres','omr','odd','kleci','tuhne']);
 // práh zakolísání (podíl zdraví), jak dlouho trvá a za jak dlouho smí přijít další
 const PRAH=e=>e.boss?9:e.elit?.3:TUHY.has(e.k)?.34:e.mala?.3:.38,OKNO=.07;
 export function odezva(C){
@@ -24,7 +24,7 @@ function zakolis(e,a){const G=C.G,nap=e.st=='nap';e.st='odd';e.t=e.elit||TUHY.ha
  if(!e.le){const v=e.elit?3:5;e.kx+=sin(a)*v;e.kz+=cos(a)*v}
  if(nap){// přerušený útok: zmizí i jeho předzvěsti
   for(const p of G.pruhy||[])if(p.od==e&&!p.ho){p.ho=1;p.t=-9}for(const p of G.pap||[])if(p.od==e&&p.nab>0)p.t=0;
-  G.utn=(G.utn||0)+1;C.ruchy?.utni?.(e)}}
+  G.utn=(G.utn||0)+1;ruch('cink',e)}else ruch('kosti',e)}
 // kam tělo po smrti odletí: po směru rány, dál po silnější; zastaví ho zeď i okraj propasti. Cíl je předem daný, obraz k němu jen dojede.
 function pad(e,a){const S=C.S,sil=min(1,(e.rD||0)*1.15+hypot(e.kx,e.kz)*.03),w=e.elit||TUHY.has(e.k)?.55:1,L=(.5+2.3*sil)*w,X=sin(a),Z=cos(a);let l=0;
  while(l<L){const q=l+.2,x=e.x+X*(q+.5),z=e.z+Z*(q+.5);if(S.pev(x,z)||S.dl(x/2|0,z/2|0)==8||S.blizko(x,z).some(o=>!o.plo&&hypot(o.x-x,o.z-z)<o.r))break;l=q}

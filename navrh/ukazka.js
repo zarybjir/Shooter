@@ -11,8 +11,10 @@ class Ukazka{constructor(cv,w,rez,D){this.cv=cv;this.rez=rez;this.w=w;spocti(w,{
  vyb(x,y,r){this.kruh(x,y,r,.4,1);for(const e of this.ter)if(hypot(e.x-x,e.y-y)<r+.4)this.zas(e,atan2(e.y-y,e.x-x),.5)}
  zas(e,a=0,k=.12){e.b=1;e.x+=cos(a)*k;e.y+=sin(a)*k}
  blesk(x,y,n,u=new Set){for(let i=0;i<n;i++){const c=this.ter.filter(e=>!u.has(e)&&hypot(e.x-x,e.y-y)<9).sort((a,b)=>hypot(a.x-x,a.y-y)-hypot(b.x-x,b.y-y))[0];if(!c)return;u.add(c);this.cara(x,y,c.x,c.y,2,.16,1);this.zas(c);x=c.x;y=c.y}}
- pal(){const s=this.w.s,sm=[0];for(let i=0;i<s.e_zpet;i++)sm.push([PI,PI/2,-PI/2,PI*.75,-PI*.75][i%5]);if(this.nove(s))return;if(s.typ=='blesk'){for(let i=0;i<s.ks;i++)this.blesk(this.hx,this.hy,1+s.skok,new Set(i?[this.ter[0]]:[]));return}
-  for(const u of sm)for(let i=0;i<s.ks;i++)this.dej(this.a+u+(s.ks>1?((i+.5)/s.ks-.5)*s.roz:0)+(R()-.5)*(s.ks>1?.05:s.roz))}
+ pal(){const s=this.w.s,sm=[0],id=this.w.id,n0=this.b.length;for(let i=0;i<s.e_zpet;i++){const e=this.ter[(this.dv_=(this.dv_||0)+1)%2+1];sm.push(id=='dvoj'&&!i?atan2(e.y-this.hy,e.x-this.hx)-this.a:[PI,PI/2,-PI/2,PI*.75,-PI*.75][i%5])}if(this.nove(s))return;if(s.typ=='blesk'){for(let i=0;i<s.ks;i++)this.blesk(this.hx,this.hy,1+s.skok,new Set(i?[this.ter[0]]:[]));return}
+  for(const u of sm)for(let i=0;i<s.ks;i++)this.dej(this.a+u+(s.ks>1?((i+.5)/s.ks-.5)*s.roz:0)+(R()-.5)*(s.ks>1?.05:s.roz));
+  // samopal: poslední třetina zásobníku je silnější
+  if(id=='samo'&&(this.sm_=((this.sm_||0)+1)%s.nab)>s.nab*.67)for(const b of this.b.slice(n0))b.r*=1.8}
  // základní útok zbraní se zvláštní střelbou
  nove(s){const H=this,x=this.hx,y=this.hy,z=(i=0)=>this.ter[(i+(R()*3|0))%6],n=this.nb_=(this.nb_||0)+1;switch(s.typ){
   case'cep':for(let i=0;i<s.ks;i++)this.dej(0,{typ:'cep',orb:-1+i*2*PI/s.ks,R:min(s.dos,3.8),t:s.t,pr:99,od:0,ret:0,nav:0});return 1;
