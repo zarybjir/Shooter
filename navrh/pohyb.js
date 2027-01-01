@@ -281,7 +281,7 @@ export function rukyFP(C,h,A,k,dt,oto,put){const w=C.zb(),id=w.id,D0=DRZ[id]||DL
    U.m.elements[12]+=delta.x;U.m.elements[13]+=delta.y;U.m.elements[14]+=delta.z
   }
   /* předloktí navazuje na dlaň: od přirozeného směru k lokti se odchýlí jen tak, aby zápěstí mělo nejvýš 24 stupňů; rameno není vidět, přisune se */
-  const mE=U.m.elements,Ya=new T.Vector3(mE[4],mE[5],mE[6]).transformDirection(I),n=new T.Vector3(q*.36,-.66,-.1).sub(w).normalize(),uh_=Ya.angleTo(n),MX=.42;
+  const mE=U.m.elements,Ya=new T.Vector3(-mE[8],-mE[9],-mE[10]).transformDirection(I)/* dlaň míří po +Z, k lokti tedy po -Z */,n=new T.Vector3(q*.36,-.66,-.1).sub(w).normalize(),uh_=Ya.angleTo(n),MX=.42;
   if(uh_>MX){const s=sin(uh_)||1;n.multiplyScalar(sin(MX)/s).addScaledVector(Ya,sin(uh_-MX)/s).normalize()}const el=w.clone().addScaledVector(n,.302),ra=new T.Vector3(q*.24,-.5,-.55).sub(el).setLength(.33).add(el);if(C.mer_)C.mer_[q]=uh_*57.3;
   const pl=el.clone().sub(ra.clone().add(w).multiplyScalar(.5)),H=ik(k,ra.x,ra.y,ra.z,w.x,w.y,w.z,.336,.302,pl.x,pl.y,pl.z,-1),z1=new T.Vector3(1.12,1.12,1.12);put('ram',H[0].scale(z1));put('pre',H[1].scale(z1));put('ruk',U.m);return}
   const H=ik(k,q*.23,-.4,-.12,p.x,p.y,p.z,.33,.31,q*.8,-1,-.2,-1);put('ram',H[0]);put('pre',H[1]);if(m){const n=matice().copy(m),g=p.clone().applyMatrix4(k),e=n.elements;e[12]=g.x;e[13]=g.y;e[14]=g.z;n.pest=1;put('ruk',n)}else put('ruk',volna(H[1],.27,q,-.25))};
