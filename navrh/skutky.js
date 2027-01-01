@@ -38,7 +38,7 @@ export const textMat=strana,pocMat=()=>Object.keys(ul.mat).length,MAT_N=PRIBEH.l
 export const vyherci=()=>Object.keys(REMS).filter(r=>ul.vyh[r]).length,poleOtevreno=()=>vyherci()>=3||!!ul.mat.konec0||!!ul.mat.konec1;
 export const stav=id=>Math.min(SK[id][3],ul.st[SK[id][2]]||0);
 // skutky nejblíž splnění, pro úvod a konec běhu
-export const nejbliz=n=>Object.keys(SK).filter(k=>!ul.sk[k]).map(k=>[k,stav(k)/SK[k][3]]).sort((a,b)=>b[1]-a[1]||SK[a[0]][3]-SK[b[0]][3]).slice(0,n).map(a=>a[0]);
+export const nejbliz=n=>Object.keys(SK).filter(k=>!ul.sk[k]&&stav(k)<SK[k][3]).map(k=>[k,stav(k)/SK[k][3]]).sort((a,b)=>b[1]-a[1]||SK[a[0]][3]-SK[b[0]][3]).slice(0,n).map(a=>a[0]);
 // nové zbraně a relikvie přibývají po částech: za běh nejvýš OD_BEH, zbytek počká na další běh. Povolání, místa a kosti hned.
 export const OD_BEH=4;
 export function zkontroluj(hlas,G){const v=ul.vid,n=o=>Object.keys(o).length;nejv('dEvo',n(v.e));nejv('dSp',n(v.s));nejv('dRe',n(v.r));nejv('dNe',Object.keys(v.n).filter(k=>!E_B.has(k)).length);nejv('dOs',[...E_B].filter(k=>k!='nevesta'&&v.n[k]).length);nejv('dMat',Object.keys(ul.mat).length);nejv('dKlic',n(v.k));nejv('dUd',n(v.u));{const h=ul.hl||{},b=ul.brV||{},t=ul.tv||{};nejv('dHl2',Object.values(h).filter(d=>d>1).length);nejv('dBr',n(b));nejv('dBrV',Object.values(b).filter(x=>x>1).length);nejv('dSl',Object.keys(ul.st).filter(k=>k.startsWith('sl_')).length);nejv('dVr',Object.keys(v.u).filter(k=>/^(dopis|kluk|okov|kolega|svadlena|dluh)[23]$/.test(k)).length);nejv('dKon',['dopis','kluk','okov','kolega'].filter(k=>['hotovo','doma'].includes(t[k])).length+(v.u.svadlena2?1:0)+(v.u.dluh2?1:0));for(const k of E_B)if(v.n[k])nejv('os_'+k,1)}nejv('dny',Object.keys(ul.den).length);

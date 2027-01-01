@@ -236,8 +236,8 @@ export const mZeme=new T.ShaderMaterial({uniforms:{...U,uStred:{value:new T.Vect
   // pole: provaz obtočený kolem hrobu, tři uzly
   float o=abs(r-5.2-.06*sin(a*3.))-.1;o=min(o,abs(r-4.5)-.05);float b=mod(a+1.0472,2.0944)-1.0472;vec2 z=r*vec2(cos(b),sin(b))-vec2(4.85,0.);return min(o,abs(length(z)-.55)-.09);}
  void hl(){vec2 p=vW.xz,t=floor(p/2.),f=fract(p/2.)*2.;vec2 m=dl(t);bool ven=uVen>.5&&m.x<.5;if(!ven&&pev(m.x)>.5||m.y<.01){vec3 tm=mlha(p)*.6;
-  // neobjevená budova má zvenku břidlicovou střechu
-  if(uVen>.5&&m.x>.5&&m.x<6.5){vec2 q=vec2(p.x*1.3,p.y*1.9);float r=floor(q.y);q.x+=mod(r,2.)*.5+.2*fract(sin(r*7.3)*91.);float id=fract(sin(dot(vec2(floor(q.x),r),vec2(12.98,78.23)))*43758.5),l=smoothstep(.0,.16,fract(q.y))*smoothstep(0.,.07,abs(fract(q.x)-.5)*-1.+.5);vec3 al=vec3(.075,.082,.105)*(.45+.6*id)*(.25+.75*l);vec3 n=normalize(vec3((id-.5)*.3,1.,-.35));tm=okoli(al,0.,.8,n,normalize(cameraPosition-vW))+al*li(uKeyC)*uKeyT*mesic(vW)*.42+al*sv(p)*.5;}
+  // neobjevená místnost je tma, ne rozmazaná náhražka; co v ní je, se ukáže až v plné kvalitě
+  if(m.y<.01&&(uVen<.5||m.x>.5))tm=vec3(0.);
   gl_FragColor=vec4(tm,1.);return;}
  if(uLev>.5){vec4 s=vec4(dl(t+vec2(-1,0)).x,dl(t+vec2(1,0)).x,dl(t+vec2(0,-1)).x,dl(t+vec2(0,1)).x),r=vec4(f.x,2.-f.x,f.y,2.-f.y);vec4 a=texture(uPa,vec3(p/12.,te(p)));vec3 al=a.rgb*a.rgb*1.05;float d=9.;
   bool pr=m.x>7.5,ka=m.x>2.5&&m.x<3.5;
@@ -294,7 +294,7 @@ export const mZeme=new T.ShaderMaterial({uniforms:{...U,uStred:{value:new T.Vect
  }
  for(int i=0;i<4;i++){vec2 q=p-uMed[i].xy;float R=uMed[i].z;if(R<=0.||dot(q,q)>R*R)continue;q*=6./R;float vz=mozaika(q)+.05*(vel_-.5)+.05*(vys-.5),f=max(sirka*0.+fwidth(q.x)*.9,.015),rq=length(q);
   float kr_=smoothstep(5.98,5.9,rq),li_=(1.-smoothstep(0.,f,vz)),op=smoothstep(.12,.42,vys+.25*mk);float lem=(1.-smoothstep(.03,.07+f,vz))*(1.-li_);
-  al=mix(al,al*mix(.78,.62,step(5.45,rq)),kr_);al*=1.-.62*lem*kr_;kov=li_*op*kr_*(uMedT>5.5?0.:1.);if(uMedT>5.5)al*=1.-.5*li_*kr_;else al=mix(al,li(uMedC)*(.8+.7*mk)*(.75+.5*vys),kov*.95);ro=mix(ro,.36,kov*.8);nx*=1.-.4*kov;break;}
+  al=mix(al,al*mix(.78,.62,step(5.45,rq)),kr_);al*=1.-.62*lem*kr_;kov=li_*op*kr_*(uMedT>5.5?0.:1.);if(uMedT>5.5)al*=1.-.5*li_*kr_;else al=mix(al,li(uMedC)*(.8+.7*mk)*(.75+.5*vys),kov*.5);ro=mix(ro,.36,kov*.5);nx*=1.-.4*kov;break;}
  // kaluže: voda stojí v prohlubních tam, kde je místo níž
  float x0=te(p),mok=x0<.5?uMok.x:x0<1.5?uMok.y:x0<2.5?uMok.z:uMok.w,niz=texture2D(uDet,p*.033+.7).r*.7+texture2D(uDet,p*.11+.2).r*.3,hla=(niz-.62+mok*.3)*1.9,vl=mok>.01?smoothstep(-.03,.07,hla-(vys-.28)*.8)*(1.-kov):0.,vlh=mok>.01?smoothstep(-.35,.06,hla-(vys-.28)*.8):0.;
  if(mok<0.){float q=.02,e2=.02;vec2 g1=vec2(texture2D(uDet,p*q+vec2(e2,0.)).r-texture2D(uDet,p*q-vec2(e2,0.)).r,texture2D(uDet,p*q+vec2(0.,e2)).r-texture2D(uDet,p*q-vec2(0.,e2)).r);nx-=g1*.42;al*=.94+.14*texture2D(uDet,p*q).r;}

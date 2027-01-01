@@ -17,6 +17,7 @@
 - `arzenal.js` vznášející se zbraně a štafeta, `umeni.js` účinky dovedností a klíčových uzlů.
 - Znovuhratelnost: `relikvie2.js` relikvie s pravidly (kombinace jsou v `dokumentace/KOMBINACE.md`), `hlubina.js` nekonečný sestup a kletby, `bremena.js` břemena povolání, `zakazky.js` zakázky a památky, `udalosti2.js` setkání na pokračování, `tajemstvi.js` skrytá pravidla, `seminko.js` náhoda světa, `znovuUI.js` jejich obrazovky, `ikony_znovu.js` ikony (nečíst celé).
 - `ovladani.js` klávesy a tlačítka akcí, změny hráče (`ul.vol.kl`, `ul.vol.pa`) a popisky `ZN`, `nastaveni.js` nastavení a velikost rozhraní (`--zv` obrazovky, `--zh` ukazatele), `rozehrany.js` uložení rozehraného běhu mezi síněmi a jeho obnova ze semínka.
+- `zvyky.js` zvyky: pravidla nabízená v posilách za úroveň, v požehnání a v některých setkáních (`ZVYK`, stupeň I a II v `G.zvyk`, účinky jsou háčky v `C.Q`).
 - `hlaseni.js` fronta nápisů uprostřed obrazu: nadpis síně, jméno a věta, hlas Smrti a krátké hlášení jdou po jednom, rada pod nimi počká. Nový nápis posílej přes `nadpis`, `epitaf`, `vzal` nebo `hlas`, ne přímo do stránky.
 - `ulozeni.js` localStorage, `skutky.js` skutky, Kostnice, odemykání, skóre a denní běh.
 - `ukazka.js` živá ukázka zbraně na kartě (2D plátno), základní útok počítá ze skutečných hodnot, sekundární je nákres po stupních.
@@ -96,6 +97,7 @@
 - Zlatá (`zl`) = jde odrazit, červená = jen uskočit. Předzvěst zadávej přes `nap`, `lah`, `pruh` a `pap`, ty čas samy prodlouží (`ZP`). Útočit smí jen ten, komu to dovolí `c.zb`, `c.da` nebo u hordy `c.hz`.
 - Síla roste s pořadím vlny `G.vi`, křivky jsou v pomoc.js (`rust`, `mira`), násobky zranění od bossů tamtéž v `BOSS_U`. Nový boss potřebuje záznam a změření (`plan=bossove`). Počty nepřátel drží `strop` a `nasad` ve vlny.js.
 - `G.boj` je pravdivé jen během vlny nebo souboje v místnosti, `G.mz` jen na obrazovkách (pravidla tehdy stojí). `G.rez` je `kobka` nebo `vlny`, pořadí síly `G.vi` je společné (v kobce patro*6 + vyčištěné síně).
+- Neznámá místnost je úplně černá a nic z ní se nekreslí (`S.vid`). Jakmile hrdina vkročí do chodby, `rozsvitPred` (sestup.js) ji rozsvítí celou, pravidla (`m.vid`, mapa, souboj) čekají až na vstup. Nic, co kreslíš do místnosti, proto nekresli bez `S.vid`.
 - Souboj patří místnosti `G.mb`, hrdina stojí v `G.m`. Dlaždice 5 je zavřená mříž, 7 popraskaná zeď, viditelnost je v `S.vid` a `data[1]` mapy.
 - Násobky ze ztížení a znamení se skládají do `G.mn` (`slozMn`), nic jiného je nenásobí.
 - Strom má 65 uzlů: větev b má uzly `b*18+j`, 54 a 55 jsou rouby mezi větvemi, 56 až 64 kořeny společné všem povoláním. Druh a data uzlu vrací `data(rem,k)` v talenty.js, místo, rodiče a výlučné dvojice jsou ve stromTvar.js. Účinky dovedností jsou háčky `C.U` v umeni.js. Klíčový uzel jen jeden za běh, stojí dva body.
@@ -109,6 +111,9 @@
 - Co patro losuje podle předchozích pater (`G.siB`), musí mít uložený stav z chvíle před ním (`G.siB0`), jinak pokračování uloženého běhu vytvoří jiné patro.
 - Zkušební běhy robota (`G.zkus`) nic trvalého nezapisují, paměť setkání mají v `G.tvZ`.
 - Nové zbraně, relikvie a povolání musí mít záznam ve skutky.js, jinak jsou odemčené hned. Relikvie je v běhu jen jednou, sílu běžných násobí `SI`, trofeje bossů jsou v `TROFEJ`.
+- Posila za úroveň obsahuje vždy jeden zvyk, požehnání dva, zbytek jsou čísla. Nová nabídka má přednostně měnit pravidlo, které je v boji vidět, ne přičítat procenta. V setkáních zvyk učí `ucZ(id)` a `H.zvyk(id)`.
+- Hlavní odměna síně (`m.odm`) je volba na obrazovce, vedlejší (`m.od2`) se bere rovnou: mince, body nebo zdraví. Kramář nenabízí dvakrát totéž (`ruzne` v posily.js).
+- Úkol síně vysvětlí jednou věta `u_<typ>` v `RADY` (hlasy.js), i po prvních dvou bězích.
 - Běh má mít kolem deseti relikvií a deseti úrovní. Novou odměnu nedávej další obrazovkou, truhla se otevírá hned (`truhlaHned`).
 - Před vydáním projdi první běh skutečnými klávesami (`node nastroje/hrac.cjs <port> <šířka> <výška> <předpona snímků>`): úvod, dvůr, volba zbraně, boj, smrt, návrat. Robot jde rovnou do podzemí a chyby na přechodech neuvidí. Skript hraje klávesami i s volbou `dotyk`, rozvržení pro prsty proto ukáže jen `O=<předpona> node nastroje/dotyk.cjs`.
 - Kvalita obrazu má šest stupňů (`ST` v obraz.js), `C.mer` podle mediánu mezer mezi snímky skočí rovnou na ten, který vyjde. Od stupně 3 platí `uLev`: každý shader s `LIT` má na začátku levnou větev, kterou musí mít i nový materiál. Po změně vzhledu zkontroluj i stupeň 5 (`A.kval(5)`).
@@ -142,6 +147,9 @@
 - Držení zbraně hrdinou: předloha je `dokumentace/drzeni_predloha.jpg`. Zbraň je pro ruku pevné těleso. `nastroje/uchopy.js` přisune dlaň až na povrch, zavírá články prstů po dotyk a výsledek zapíše do `navrh/uchopy_data.js` (neupravovat ručně). Po změně modelu zbraně, ruky, `DRZ` nebo `DLAN` v prohlížeči modelů spusť `(await import('/nastroje/uchopy.js')).spocti(P)`, přitom musí být `UCHOPY` prázdné, a výstup ulož.
 - Tvar prstů dělá `prst` v hrobnik.js z kloubů (`klouby`, `palec` v uchopy.js), při výměně zbraně ho v hotové síti přepíše `tvarRuky` v telo.js. Zbraně držené za krk pažby mají rukojeť s lučíkem z `rukojet` (postavy.js), `DNO` v pohyb.js je spodek zbraně v tom místě.
 - Předloktí musí na dlaň navazovat, ohyb zápěstí do 40°. Dlaň míří po své +Z, předloktí po -Y. Směr loktů je v `RUCE_BOJ` a `RUCE_KLID`, natočení dlaní (`DLAN`) je v klidu, v boji i z první osoby stejné. Po změně změř úhel mezi `pre` a `ruk` u všech zbraní.
+- Obrazovka je ve výchozím stavu čistá (`body.cist`, `uka` v nastaveni.js) a vlastní efekty tlumené (`C.klidE`, `efe`). Nový ukazatel přidávej jen tehdy, když bez něj hráč v boji udělá chybu, a v `cist` mu urči, kdy zmizí.
+- `C.pad` má vlastní pravidla zápisu (vstup.js): pozná zařízení, pamatuje si ho v `ul.vol.posZ` a náhodná klávesa ho hned nepřepne. Při změně pošle událost `zarizeni`.
+- Pohyb po stromu šipkami a ovladačem počítá `stromPohyb.js`. Po změně tvaru stromu ověř, že se z každého uzlu dá dojít na všechny.
 - Nová akce v souboji, která má stát výdrž: `C.vy.smi(k)` a po ní `C.vy.utrat(k)`, doplnění jen přes `C.vy.vrat(n)`. `h.sn` je jen dopočítaný počet úskoků pro robota, nezapisuj do něj.
 - Označené místo ke kopání je `hrob` s `plo:1` (dá se přes něj chodit i střílet), hotový hrob má `prazdny`, vlastní hrob `vlastni`.
 - Obloha se kreslí až po zdech a podlaze (`renderOrder` 1.5), jinak by se počítala i pod nimi. Horní patro zdí a strop nevrhají stín.
