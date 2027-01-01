@@ -7,7 +7,7 @@ export function havran(C){
 const um=k=>C.G.um[k]||0,sl=()=>mira('rel',C.G.vi)*(1+C.stat('sila')/200),
  st=()=>C.G.vr||(C.G.vr={cd:0,cdM:CDH,l:[],n:0}),jde=e=>e&&!e.dead&&!(e.sn>0)&&!(e.nehm>0)&&!e.klam&&!e.jam&&!e.mir;
 // místo na levém rameni
-const rameno=h=>{const a=h.a;return{x:h.x+cos(a)*.3*ZV-sin(a)*.1,y:1.72*ZV+(h.y||0),z:h.z-sin(a)*.3*ZV-cos(a)*.1}};
+const rameno=h=>{const a=h.a;return{x:h.x+cos(a)*.3*ZV-sin(a)*.1,y:(C.fp?1.5:1.72*ZV)+(h.y||0),z:h.z-sin(a)*.3*ZV-cos(a)*.1}};
 // koho: zaměřený, jinak nejbližší ve směru, kam hrdina míří; přes překážky havran vidí, do neodkryté místnosti ne
 function koho(h,krom){const G=C.G,S=C.S,c=C.zm?.cil;if(!krom&&jde(c)&&D(c,h)<17)return c;let b=null,q=1e9;for(const e of G.foes){if(!jde(e)||krom?.has(e))continue;const d=D(e,h);if(d>15)continue;const vi=S.vidi(h.x,h.z,e.x,e.z);if(!vi&&S.vid?.[S.i(e.x/2|0,e.z/2|0)]===0)continue;const v=d+(krom?0:abs(uh(atan2(e.x-h.x,e.z-h.z)-h.a))*4)+(vi?0:7);if(v<q){q=v;b=e}}return b}
 const ptak=(o,c,hl)=>({x:o.x,y:o.y,z:o.z,vx:0,vy:0,vz:0,a:C.G.h.a,na:0,sk:0,st:'vzlet',t:0,T:.2,x0:o.x,y0:o.y,z0:o.z,c,hl,k:0,f:C.G.vr.n++%7});
@@ -36,7 +36,7 @@ function krok(I,dh,dw){const G=C.G,h=G.h;if(!um('h_let')){if(G.vr)G.vr.l=[];retu
  for(const b of V.l){b.t+=dh;const ox=b.x,oy=b.y,oz=b.z;
   // skok hrdiny na jiné místo (schody, vedlejší patro): havran letí s ním
   if(hypot(b.x-h.x,b.z-h.z)>24){if(!b.hl){b.pryc=1;continue}const r=rameno(h);b.x=r.x;b.y=r.y+2;b.z=r.z;b.vx=b.vy=b.vz=0;faze(b,'navrat')}
-  if(b.st=='vzlet'){if(b.hl){const q=min(1,b.t/b.T);b.y=b.y0+1.5*q*(2-q);b.x=b.x0+sin(h.a)*.5*q;b.z=b.z0+cos(h.a)*.5*q}if(b.t>=b.T)strem(b)}
+  if(b.st=='vzlet'){if(b.hl){const q=min(1,b.t/b.T);b.y=b.y0+(C.fp?.3:1.5)*q*(2-q);b.x=b.x0+sin(h.a)*.5*q;b.z=b.z0+cos(h.a)*.5*q}if(b.t>=b.T)strem(b)}
   else if(b.st=='strem'){if(!jde(b.c)){const q=b.hl||b.k<1?C.cilOd(b.x,b.z,7):null;if(q){b.c=q;strem(b)}else faze(b,'navrat')}else{const c=b.c,q=min(1,b.t/b.T),s=q*q*(1.6-.6*q),y=c.boss?1.7:c.mala?.5:1.25;b.x=b.x0+(c.x-b.x0)*s;b.z=b.z0+(c.z-b.z0)*s;b.y=b.y0+(y-b.y0)*q*q+sin(q*PI)*.55;
     if(q>=1){udar(b);b.k++;const u=atan2(c.x-b.x0,c.z-b.z0);b.vx=sin(u)*9;b.vz=cos(u)*9;b.vy=7;faze(b,'odlet',.34)}}}
   else if(b.st=='odlet'){const q=Math.exp(-2.4*dh);b.vx*=q;b.vz*=q;b.vy+=(3-b.vy)*min(1,dh*4);b.x+=b.vx*dh;b.y+=b.vy*dh;b.z+=b.vz*dh;if(b.t>=b.T){let d=null;if(b.hl&&um('h_dva')&&b.k<2&&!klid){let q=7;for(const e of G.foes)if(jde(e)&&e!=b.c){const l=D(e,b);if(l<q){q=l;d=e}}}if(d){b.c=d;strem(b)}else{const m=b.hl&&um('h_mrc')&&(G.vrM||[]).filter(m=>G.t-m.t<8&&hypot(m.x-b.x,m.z-b.z)<9).sort((p,q)=>hypot(p.x-b.x,p.z-b.z)-hypot(q.x-b.x,q.z-b.z))[0];if(m){G.vrM=G.vrM.filter(q=>q!=m);b.m=m;faze(b,'hod',.3)}else faze(b,'navrat')}}}
