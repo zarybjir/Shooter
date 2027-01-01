@@ -1,5 +1,22 @@
+// Skenovaní nepřátelé z Meshy (osm druhů): vlastní kostra a klipy, herní světlo a stín. Načtou se předem, do té doby a při chybě kreslí původní díly (?modely=classic).
 import * as T from './lib/three.module.min.js';
-const druhy={kostra:['sermir',1.85],strel:['lovec',1.94],doktor:['doktor',1.88],mnich:['mnich',1.94],zvonik:['zvonik',1.91],pes:['pes',.91],lebka:['lebka',.53],duch:['duch',1.68]};
+import{U,LIT}from'./jadro.js';
+// vrcholy rovnou ve světě: matice kostí už obsahují polohu postavy
+const KOSTI=`#include <common>
+#include <skinning_pars_vertex>
+`;
+const VS=KOSTI+`centroid varying vec3 vN,vW;varying vec2 vU;
+void main(){mat4 s=skinWeight.x*getBoneMatrix(skinIndex.x)+skinWeight.y*getBoneMatrix(skinIndex.y)+skinWeight.z*getBoneMatrix(skinIndex.z)+skinWeight.w*getBoneMatrix(skinIndex.w);vec4 p=s*vec4(position,1.);vN=mat3(s)*normal;vW=p.xyz;vU=uv;gl_Position=projectionMatrix*viewMatrix*p;}`;
+const FS=LIT+`uniform sampler2D uBarva,uNormaly;uniform vec4 uTi;uniform float uJas;centroid varying vec3 vN,vW;varying vec2 vU;
+void main(){vec3 v=normalize(cameraPosition-vW),n=normalize(vN);if(dot(n,v)<-.25)n=-n;vec3 al=li(texture2D(uBarva,vU).rgb)*uJas;float nl=1.-abs(dot(n,v));
+ if(uLev>.5){vec3 o=lacine(al,vW,n)+al*.14;if(uPosv.x>0.)o+=scena(al,n,nl*.85,.2);if(uTi.a>0.){vec3 t=li(uTi.rgb);o=mix(o,t*(.3+.5*nl),uTi.a*.45)+t*pow(nl,2.2)*uTi.a*1.6;}gl_FragColor=vec4(dalkaL(min(o,vec3(2.6)),vW),.5);return;}
+ vec3 dx=dFdx(vW),dy=dFdy(vW);vec2 ux=dFdx(vU),uy=dFdy(vU);vec3 tx=dx*uy.y-dy*ux.y,ty=dy*ux.x-dx*uy.x;float q=inversesqrt(max(max(dot(tx,tx),dot(ty,ty)),1e-12));vec2 h=texture2D(uNormaly,vU).rg*2.-1.;n=normalize(n+(tx*h.x+ty*h.y)*q*.8);
+ float ro=.66+min(.3,length(fwidth(n))*.6),s=stin(vW,normalize(vN));vec3 o=okoli(al,0.,ro,n,v)*1.2+brdf(al,0.,ro,n,v,uKey,li(uKeyC)*uKeyT*1.05*s*mesic(vW))+lampy(al,0.,ro,vW,n,v,.45)+al*(vec3(.1,.09,.085)+.3*li(uAmb));
+ o+=li(uRimC)*pow(nl,2.6)*max(dot(n,normalize(vec3(.55,.6,-.78))),0.)*1.2;
+ if(uPosv.x>0.){vec3 lp=sv(vW.xz);o+=scena(al,n,nl*.85,dot(lp*lp*1.6+li(uKeyC)*uKeyT*s*.6,vec3(.3,.5,.2)));}
+ if(uTi.a>0.){vec3 t=li(uTi.rgb);o=mix(o,t*(.25+.5*nl),uTi.a*.45)+t*pow(nl,3.)*uTi.a*1.6;}
+ float jm=max(o.r,max(o.g,o.b));o*=min(1.,2.2/max(jm,1e-4));gl_FragColor=vec4(dalka(o,vW),.5);}`;
+const druhy={kostra:['sermir',1.85],strel:['lovec',1.94],doktor:['doktor',1.88],mnich:['mnich',1.94],zvonik:['zvonik',1.91],pes:['pes',.91],lebka:['lebka',.92],duch:['duch',1.68]};
 
 // Čte pouze jednosíťové GLB této sady, včetně prokládaných atributů.
 async function nacti(jmeno){
@@ -23,8 +40,10 @@ async function nacti(jmeno){
   g.setAttribute(name,new T.BufferAttribute(data(p.attributes[key]),n));
  g.setIndex(new T.BufferAttribute(data(p.indices),1));g.computeBoundingBox();
  const img=d.images[d.textures[d.materials[0].pbrMetallicRoughness.baseColorTexture.index].source],b=d.bufferViews[img.bufferView];
- const tex=new T.Texture(await createImageBitmap(new Blob([new Uint8Array(buf,off+b.byteOffset,b.byteLength)],{type:img.mimeType})));
- tex.colorSpace=T.SRGBColorSpace;tex.flipY=false;tex.needsUpdate=true;
+ const tex=new T.Texture(await createImageBitmap(new Blob([new Uint8Array(buf,off+(b.byteOffset||0),b.byteLength)],{type:img.mimeType})));
+ tex.flipY=false;tex.generateMipmaps=true;tex.minFilter=T.LinearMipmapLinearFilter;tex.anisotropy=4;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.needsUpdate=true;
+ const obr=async i=>{const q=d.bufferViews[d.images[d.textures[i].source].bufferView],x=new T.Texture(await createImageBitmap(new Blob([new Uint8Array(buf,off+(q.byteOffset||0),q.byteLength)],{type:d.images[d.textures[i].source].mimeType})));x.flipY=false;x.wrapS=x.wrapT=T.RepeatWrapping;x.minFilter=T.LinearMipmapLinearFilter;x.needsUpdate=true;return x};
+ const nor=d.materials[0].normalTexture?await obr(d.materials[0].normalTexture.index):tex;
  const clips=d.animations.map(a=>new T.AnimationClip(a.name,-1,a.channels.map(c=>{
   const s=a.samplers[c.sampler],t=c.target,Track=t.path==='rotation'?T.QuaternionKeyframeTrack:T.VectorKeyframeTrack;
   return new Track(d.nodes[t.node].name+(t.path==='rotation'?'.quaternion':'.position'),data(s.input),data(s.output))
@@ -34,27 +53,29 @@ async function nacti(jmeno){
   const bones=nodes.map(n=>{const b=new T.Bone();b.name=n.name;if(n.translation)b.position.fromArray(n.translation);return b});
   nodes.forEach((n,i)=>n.children?.forEach(j=>bones[i].add(bones[j])));
   const skin=d.skins[0],sk=new T.Skeleton(skin.joints.map(i=>bones[i]),skin.joints.map((_,i)=>new T.Matrix4().fromArray(inv,16*i)));
-  const mat=new T.MeshBasicMaterial({map:tex,side:T.DoubleSide});
-  mat.onBeforeCompile=s=>{
-   s.vertexShader='varying vec3 vSmer;\n'+s.vertexShader.replace('#include <project_vertex>', 'vSmer=normalize(normalMatrix*objectNormal);\n#include <project_vertex>');
-   s.fragmentShader='varying vec3 vSmer;\n'+s.fragmentShader.replace('#include <opaque_fragment>', 'vec3 nB=normalize(vSmer);outgoingLight*=vec3(.39,.42,.49)+vec3(1.,.86,.68)*max(0.,dot(nB,vec3(-.43,.72,.54)))+vec3(.39,.53,.74)*max(0.,dot(nB,vec3(.77,.42,-.45)));\n#include <opaque_fragment>');
-  };
-  const mesh=new T.SkinnedMesh(g,mat);mesh.add(bones[skin.skeleton]);mesh.bind(sk,new T.Matrix4());mesh.frustumCulled=false;
+  const u={...U,uBarva:{value:tex},uNormaly:{value:nor},uTi:{value:new T.Vector4(1,1,1,0)},uJas:{value:JAS[jmeno]||1.5}},mat=new T.ShaderMaterial({uniforms:u,vertexShader:VS,fragmentShader:FS,side:T.DoubleSide});
+  const mesh=new T.SkinnedMesh(g,mat);mesh.add(bones[skin.skeleton]);mesh.bind(sk,new T.Matrix4());mesh.frustumCulled=false;mesh.renderOrder=1;
+  const stin=new T.SkinnedMesh(g,STIN);stin.bind(sk,new T.Matrix4());stin.frustumCulled=false;stin.visible=false;
   const root=new T.Group();root.add(mesh);mesh.position.y=-g.boundingBox.min.y;
   const mix=new T.AnimationMixer(mesh),actions=Object.fromEntries(clips.map(c=>[c.name,mix.clipAction(c)]));
-  return {root,mesh,mat,mix,actions,h:g.boundingBox.max.y-g.boundingBox.min.y}
+  return {root,mesh,stin,ti:u.uTi.value,mix,actions,h:g.boundingBox.max.y-g.boundingBox.min.y}
  }
 }
-export function bestiar(scene){
- const cache=new Map(),pool=new Map(),active=new Map(),disabled=new URLSearchParams(location.search).get('modely')==='classic';
+const JAS={};
+const STIN=new T.ShaderMaterial({vertexShader:KOSTI+`void main(){mat4 s=skinWeight.x*getBoneMatrix(skinIndex.x)+skinWeight.y*getBoneMatrix(skinIndex.y)+skinWeight.z*getBoneMatrix(skinIndex.z)+skinWeight.w*getBoneMatrix(skinIndex.w);gl_Position=projectionMatrix*viewMatrix*s*vec4(position,1.);}`,fragmentShader:'void main(){gl_FragColor=vec4(1.);}',side:T.DoubleSide,colorWrite:false});
+export function bestiar(scene,stiny,prog){
+ const cache=new Map(),slib=new Map(),pool=new Map(),active=new Map(),disabled=new URLSearchParams(location.search).get('modely')==='classic';
  let frame=0;
+ // načte druh, vyrobí první postavu a přeloží shader, ať se při prvním spatření nic nezasekne
+ function priprav(k){const name=druhy[k][0];if(slib.has(name))return slib.get(name);cache.set(name,null);pool.set(k,[]);const s=nacti(name).then(make=>{cache.set(name,make);const v=make();scene.add(v.root);stiny?.()?.add(v.stin);v.root.visible=v.stin.visible=false;pool.get(k).push(v);prog?.(v)}).catch(err=>console.warn('Původní model',name,err));slib.set(name,s);return s}
+ const predem=()=>disabled?null:Promise.all(Object.keys(druhy).map(priprav));
  function smrt(e,world){
   const v=active.get(e);
   if(!v||!v.root.visible)return false;
   v.action.fadeOut(.1);
   v.action=v.actions.Death.reset().setLoop(T.LoopOnce,1).fadeIn(.1).play();
   v.action.clampWhenFinished=true;
-  v.mat.color.setRGB(1,1,1);
+  v.ti.w=0;
   v.death=0;v.world=world;v.floor=v.root.position.y;
   return true
  }
@@ -66,7 +87,7 @@ export function bestiar(scene){
     v.root.position.y=v.floor-v.h*v.root.scale.x*Math.max(0,v.death-1.42)*2.8;
     continue
    }
-   v.root.visible=false;
+   v.root.visible=v.stin.visible=false;
    if(frame-v.frame>2){
     active.delete(e);v.mix.stopAllAction();v.action=null;v.death=null;v.world=null;
     pool.get(e.k).push(v)
@@ -76,15 +97,12 @@ export function bestiar(scene){
  function draw(e,dt,scale,ground,bl,parts){
   if(disabled||!Object.hasOwn(druhy,e.k)||e.st==='pod'||e.klek>0||e.klam)return false;
   const [name,height]=druhy[e.k];
-  if(!cache.has(name)){
-   cache.set(name,null);pool.set(e.k,[]);
-   nacti(name).then(make=>cache.set(name,make)).catch(err=>console.warn('Původní model',name,err));
-  }
+  if(!cache.has(name))priprav(e.k);
   const make=cache.get(name);if(!make)return false;
   let v=active.get(e);
   if(!v){
    v=pool.get(e.k).pop()||make();active.set(e,v);
-   if(!v.root.parent)scene.add(v.root);
+   if(!v.root.parent){scene.add(v.root);stiny?.()?.add(v.stin)}
    v.x=e.x;v.z=e.z;v.speed=0;v.hit=0
   }
   v.frame=frame;
@@ -107,7 +125,7 @@ export function bestiar(scene){
   v.mix.update(d);v.root.visible=true;v.root.scale.setScalar(s*height/v.h);
   v.root.rotation.y=e.a||0;
   v.root.position.set(e.x,ground+(e.y||0)+(e.k==='lebka'?-.5*height*s:e.k==='duch'?.16*s:0),e.z);
-  v.mat.color.setRGB(1+bl[0]*bl[3]*3,1+bl[1]*bl[3]*3,1+bl[2]*bl[3]*3);
+  v.ti.set(bl[0],bl[1],bl[2],Math.max(0,bl[3]||0));v.stin.visible=true;
   const weapon=parts?.zbr,hand=v.mesh.skeleton.getBoneByName('HandR');
   if(weapon&&hand&&!e.bezZ){
    v.root.updateMatrixWorld(true);
@@ -116,5 +134,5 @@ export function bestiar(scene){
   }
   return true
  }
- return {reset,draw,smrt}
+ return {reset,draw,smrt,predem}
 }
