@@ -1,6 +1,6 @@
 // Způsob pohybu nepřátel (pravidla): rozběh a brzdění podle váhy, plížení před prvním útokem, trhavý běh, kroužení, skoky obloukem a přeskok nízké hráze.
 // Rozhodování a útoky jsou v nepratele.js, tady se jen upraví rychlost a výška. Předzvěsti se nezkracují.
-import{sin,cos,abs,min,max,hypot,PI,R,uh,cl}from'./pomoc.js';import{ruch}from'./zvuk.js';
+import{sin,cos,abs,min,max,hypot,PI,R,uh,cl}from'./pomoc.js';import{ruch}from'./zvuk.js';import{dup}from'./kroky.js';
 // jak rychle se druh rozběhne a otočí (1/s); 16 je skoro hned, 3 je vozka
 export const VAHA={krysa:15,drobek:10,pes:7.5,kostra:9,netopyr:6.5,nafouk:5,strel:9,doktor:5,mnich:5,zvonik:3.6,pavouk:12,duch:4.5,reznik:4.5,rakvar:4,jezdec:5,mimik:6,rybar:7,plavec:8,solna:6,havir:5,topic:4.5,odlitek:7,potap:3.6,zenich:8,nevesta:5,novic:8,vazac:9,svicnik:5,brez:4.5,bvdo:5,kat:5,opat:5};
 // výška skoku při útoku
@@ -11,6 +11,7 @@ const PLIZ={drobek:[.5,1.9],krysa:[.55,1.1],pes:[.45,1.8],kostra:[.5,1.5],strel:
 const PRES=new Set(['drobek','krysa','pes','kostra','plavec','vazac','pavouk']);
 export function chovani(C){
 const prach=(e,n=5,s=.5)=>{if(!C.sim)C.kour(e.x,.12,e.z,n,s,['#8a8074','#5d564d'],4)};
+dup.f=(x,z,t,e)=>{if(C.sim||hypot(x-C.G.h.x,z-C.G.h.z)>16)return;C.kour(x,.08,z,e.boss?4:2,t*.62,['#8a8074','#5d564d'],1.6+t)};
 // přeskok: za hrází musí být podlaha bez překážky, po celé dráze nesmí být zeď
 function preskoc(e,a,d){const S=C.S,dl=(x,z)=>S.dl(x/2|0,z/2|0);for(const u of[0,.45,-.45]){const b=a+u,X=sin(b),Z=cos(b);let hr=0,cil=0;for(let l=.5;l<4.6;l+=.25){const q=dl(e.x+X*l,e.z+Z*l);if(q==9){if(l>1.9&&!hr)return false;hr=l}else if(q==1||q==2){if(hr&&l>hr+.8){cil=l;break}}else break}
   if(!cil||cil>d+1.5)continue;const x=e.x+X*cil,z=e.z+Z*cil;if(S.pev(x,z)||S.blizko(x,z).some(o=>!o.plo&&hypot(o.x-x,o.z-z)<o.r+.6)||C.G.jamy?.some(j=>hypot(j.x-x,j.z-z)<2))continue;
@@ -23,6 +24,8 @@ function styl(e,dt,d,a,c,pred){const G=C.G,k=e.k;
  const h=SKOK[k];if(e.st=='utok'){if(pred!='utok')e.ud=max(.05,e.t);if(h){e.y=sin(cl(1-e.t/e.ud,0,1)*PI)*h}}
  else if(pred=='utok'&&(h||k=='drobek')&&e.st!='drz'){prach(e,e.mala?3:6,e.mala?.35:.55);e.vx*=.5;e.vz*=.5}
  if(k=='netopyr'){let y=1.5+sin(e.f*.35)*.18;if(e.st=='nap')y=1.6+.95*min(1,1.5*(1-e.t/e.nt));else if(e.st=='utok')y=.85+min(1.5,max(0,d-.6)*.42);e.yv=(e.yv??y)+(y-(e.yv??y))*min(1,dt*(e.st=='utok'?16:7));e.y=e.yv;if(e.st=='nap'){/* před střemhlavým letem couvne a nabere výšku */const q=1.5*(1-min(1,2*(1-e.t/e.nt)));e.wx-=sin(e.a)*q;e.wz-=cos(e.a)*q}return}
+ // zvoník se před úderem nadhodí a dopadne přesně, když vyjde vlna
+ if(k=='zvonik'){if(e.st=='nap'&&e.ut!='noty'){const q=.34;e.y=e.t<q?sin((1-max(0,e.t)/q)*PI)*.62:0}else{if(pred=='nap'&&e.ut!='noty'&&e.y>=0){prach(e,8,.7)}e.y=0}}
  if(e.st!='jde'||e.boss)return;
  // plížení: houf, který si hrdiny právě všiml, se sune nízko a pomalu, pak se rozběhne
  const P=PLIZ[k];if(P){if(e.pliT==null){e.pliT=d>5.2?P[1]*(.55+.45*R()):0;e.pliH=e.hp}

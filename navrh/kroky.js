@@ -28,5 +28,7 @@ export function krokuj(K,g,x,z,a,s,dt,let_=0){const N=K.n,C=cos(a),Sn=sin(a),dom
  return K}
 const H={x:0,z:0};
 // sražené a dopadlé nohy od minula (prach, dupnutí)
-export function dopady(K,f){for(let i=0;i<K.n.length;i++)if(K.n[i].c){K.n[i].c=0;f(K.n[i],i)}}
+// kdo šlape těžce, zvedne při každém kroku prach; co se přitom stane, nastaví chovani.js
+export const TEZKY={zvonik:.5,rakvar:.55,reznik:.6,kat:.8,brez:.9,potap:.6,topic:.45,havir:.35,jezdec:.45,mimik:.4,opat:.5},dup={f:null};
+export function dopady(e,K){const t=TEZKY[e.k];if(!t||!dup.f)return;for(const n of K.n)if(n.c){n.c=0;dup.f(n.x,n.z,t,e)}}
 export{uh,cl,hl};

@@ -81,10 +81,13 @@ pes(e,q,K,c,t){const s=K.sd,b=K.beh,f=K.p*2*PI;
  // pomalu: hlava u země, lopatky nahoře; cval: hřbet se ohýbá a natahuje
  const pl=(1-b),n=K.pl;st(c,{1:-.07*pl-.19*n+.05*sin(f+.8)*b,3:.16*sin(f)*b,6:-.3*sin(f+.35)*b+.05*pl,9:.24*pl-.28*n-.1*b+.12*sin(f)*b+.05*sin(t*2+s)*pl,10:.25*sin(t*1.1+s)*(1-K.jde)})},
 // přízrak pluje: tělo se sklání do směru, vlaje za ním
-duch(e,q,K,c,t){const s=K.sd;if(q.nap){const n=E(q.nap*1.2);st(c,{1:.12*n,3:-.22*n,6:-.15*n,9:-.1*n});return{tv:120,tl:16}}if(q.ut){st(c,{1:-.12,2:.3,3:.5,6:.25});return{tv:700,tl:40}}if(q.odd){st(c,{1:-.1,3:.25,6:.2,9:.2});return{tv:50,tl:9}}
+duch(e,q,K,c,t){const s=K.sd;if(q.nap){const n=E(q.nap*1.2);/* vynoří se zdola */st(c,{1:.12*n-.9*(1-min(1,q.nap*4)),3:-.22*n,6:-.15*n,9:-.1*n});return{tv:120,tl:16}}if(q.ut){st(c,{1:-.12,2:.3,3:.5,6:.25});return{tv:700,tl:40}}if(q.odd){st(c,{1:-.1,3:.25,6:.2,9:.2});return{tv:50,tl:9}}
  st(c,{0:.07*sin(t*1.1+s),1:.08*sin(t*1.8+s),3:.1+.28*K.jde*K.lz,5:-.25*K.lx*K.jde+.05*sin(t*1.2+s),6:-.06,10:.15*sin(t*.7+s)})},
 // lebka se kymácí, zakusuje se do směru letu
 lebka(e,q,K,c,t){const s=K.sd;st(c,{3:.1+.16*sin(t*4+s),4:.16*sin(t*3+s),5:.3*sin(t*2.3+s)+cl(-K.w*.14,-.7,.7)})}};
+// 0 schoulený na zemi, 1 stojí: nejdřív se zvedne hlava, pak se vzepře a narovná
+const vstava=(K,c,p,t,k)=>{const d=.012*sin(t*1.6),u=1-hl(.25,1,p),h=1-hl(0,.4,p);if(k==='pes'){nohy(K,[-.05*u,.2*u],[.05*u,.2*u],[-.06*u,.16*u],[.06*u,.16*u]);st(c,{1:-.42*u+d,3:.04,6:.1*u,9:.55*h-.2*(1-h)*u,10:.5*h});return{tv:120,tl:17}}
+ nohy(K,[-.04,-.34*u],[.05,.2*u]);st(c,{1:-.46*u+d,2:-.06*u,3:.35*u,6:.62*u+d,9:.55*h-.3*(1-h)*u,8:.1*u+.05*sin(t*19)*(1-h)*u});return{tv:110,tl:16}};
 // ---------- celé tělo ----------
 const q_={nap:0,ut:0,odd:0,om:0};
 export function telo(v,e,k,s,d,ground,zmena){const K=v.K||priprav(v,k),g=K.g,c=K.c;CH=CHODY[k];
@@ -94,13 +97,16 @@ export function telo(v,e,k,s,d,ground,zmena){const K=v.K||priprav(v,k),g=K.g,c=K
  const a=natoc(K,e.a||0,d,q_.nap||q_.ut?14:CH.ot,q_.nap||q_.ut?20:CH.tu);K.lx=K.v>.05?(K.vx*cos(a)-K.vz*sin(a))/s/K.v:0;K.lz=K.v>.05?(K.vx*sin(a)+K.vz*cos(a))/s/K.v:1;
  c.fill(0);for(let i=0;i<K.m.length;i++){K.m[i][0]=CH.m[i][0];K.m[i][1]=CH.m[i][1]}if(CH.cv)for(let i=0;i<4;i++)K.g.f[i]=0;
  if(CH.cv){const b=hl(.45,.85,K.v/CH.vb);K.g.f=CH.f.map((x,i)=>{let y=CH.cv[i];if(abs(y-x)>.5)y+=y<x?1:-1;return mix(x,y,b)})}
- const o=STYL[k](e,q_,K,c,K.cas)||{},vz=o.v||e.st==='pres'&&(K.m.length===4?STYL.pes(e,{ut:1},K,K.c2||(K.c2=new Float32Array(N)),0).v:[[-.03,.3,-.3,.8],[.03,.42,.34,-.3]])||e.le&&K.m.map((_,i)=>[(i%2?1:-1)*.06,.14+.05*sin(K.cas*19+i*2),.12*sin(K.cas*15+i*3),.4]);
+ // spící leží schoulený na kolenou, probuzený se zvedne; kdo vylézá ze země, zvedá se z hloubky
+ if(!(e.sn>0))K.sn0=0;const spi=e.sn>0?(e.kl&&!e.vzb?0:min(1,1.15-e.sn/max(.05,e.sn0>=1&&e.vzb?K.sn0||(K.sn0=e.sn):e.sn0||1))):1;K.hl=e.sn>0&&!e.kl?E(max(0,1-e.sn/(e.sn0||1))):1;
+ const o=e.sn>0&&K.m.length?vstava(K,c,spi,K.cas,k):STYL[k](e,q_,K,c,K.cas)||{},vz=o.v||e.st==='pres'&&(K.m.length===4?STYL.pes(e,{ut:1},K,K.c2||(K.c2=new Float32Array(N)),0).v:[[-.03,.3,-.3,.8],[.03,.42,.34,-.3]])||e.le&&K.m.map((_,i)=>[(i%2?1:-1)*.06,.14+.05*sin(K.cas*19+i*2),.12*sin(K.cas*15+i*3),.4]);
+if(e.kl&&!e.vzb&&!(e.sn>0)){const w=1-.6*K.jde,g1=sin(K.cas*.6+K.sd),g2=sin(K.cas*.37+K.sd*2);c[10]+=.75*w*g1*abs(g1);c[7]+=.28*w*g1*abs(g1);c[9]+=.1*g2*w;c[0]+=.03*w*g2;c[5]+=.03*w*g2}
  // setrvačnost: do rozběhu se nakloní, při brzdění se zapře, v zatáčce leží na vnitřní stranu
  if(!q_.nap&&!q_.ut){const Ca=cos(a),Sa=sin(a),az=(K.ax*Sa+K.az*Ca)/s,ax=(K.ax*Ca-K.az*Sa)/s,bok=K.v*K.w*.035;c[3]+=cl(az*.014,-.2,.24)+min(K.v,5)*.018*K.lz;c[5]-=cl(ax*.012+(CH.m.length?0:0),-.2,.2)+cl(bok,-.22,.22);c[1]-=min(.06,hypot(ax,az)*.003)}
  // trup a hlava míří tam, kam chce pravidlo, i když nohy ještě přešlapují
  const zb=cl(uh((e.a||0)-a),-1,1);c[7]+=zb*.5;c[10]+=zb*.5;
  if(d>0){const tv=o.tv||130,tl=o.tl||18,n=Math.ceil(d*130),h=d/n;for(let j=0;j<n;j++)for(let i=0;i<N;i++){K.vp[i]+=((c[i]-K.x[i])*tv-K.vp[i]*tl)*h;K.x[i]+=K.vp[i]*h}}
- const x=K.x;if(g.m.length)krokuj(K,g,e.x,e.z,a,s,d,vz);else{krokuj(K,g,e.x,e.z,a,s,d)}
+ const x=K.x;if(g.m.length)krokuj(K,g,e.x,e.z,a,s,d,vz);else krokuj(K,g,e.x,e.z,a,s,d);if(d>0)dopady(e,K);
  v.root.rotation.y=a;
  const hp=v.hips||v.hd,z0=v.zem;qe(x[3],x[4],x[5],q1);if(v.hips){qi.copy(hp.quaternion);hp.quaternion.copy(q1)}else hp.quaternion.multiply(q1);
  const nz=K.noh.length,be=K.jde;
@@ -124,4 +130,3 @@ export function telo(v,e,k,s,d,ground,zmena){const K=v.K||priprav(v,k),g=K.g,c=K
 function kloub(v,o,zad,q){q.copy(v.hips.quaternion);A.copy(v.hips.position);if(!zad){A.add(B.copy(v.sp.position).applyQuaternion(q));q.multiply(v.sp.quaternion)}A.add(B.copy(o.s.position).applyQuaternion(q))}
 // čas klipu chůze podle fáze kroku
 export const casKlipu=(v,a)=>{const K=v.K,t=K.p+(a.faz||0);return(t-Math.floor(t))*a.getClip().duration};
-export{dopady};
