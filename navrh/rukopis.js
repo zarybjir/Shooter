@@ -17,7 +17,7 @@ const rozstrik=(ty,x,y,z,a,sir,n,v,c,s0,s1,g=14,L=.35,o=1,st=.034)=>{for(let i=N
 const jazyk=(u,a,l,w,c,m,k,o=0,zd=0)=>{const b=a+o;l*=k*(.85+R()*.3);os(O.jazyk,u.x-sin(b)*.05*k,u.y,u.z-cos(b)*.05*k,w*k,u.x+sin(b)*l,u.y+zd*l,u.z+cos(b)*l,w*k,c,m,{v:2.2})};
 const hvezda=(u,a,r,n,c,m,k,ty=O.hvezda,f=.12)=>os(ty,u.x+sin(a)*f*k,u.y,u.z+cos(a)*f*k,r*k,u.x+sin(a)*(f+1)*k,u.y,u.z+cos(a)*(f+1)*k,r*k,c,m,{k:n});
 // krátký chomáč kouře vyfouknutý dopředu, zbytek táhne z hlavně nit (dym)
-const puf=(u,a,n,v,s,c,k,kr=.34,sir=.5,te=0)=>{for(let i=N(n);i--;){const b=a+(R()-.5)*sir,q=v*(.35+R()*.8);p(D.kour,u.x+sin(a)*.25*k,u.y,u.z+cos(a)*.25*k,sin(b)*q,.3+R()*.6,cos(b)*q,.45+R()*.45,s*.3*k,s*(.8+R()*.5)*k,c,kr*(F1()?.45:1),-.35,3.6,.12,i*.008,0,(R()-.5)*3,te)}};
+const puf=(u,a,n,v,s,c,k,kr=.34,sir=.5,te=0)=>{/* při husté palbě se kouř sám ubere, jinak se vrství a zdržuje */for(let i=N(n/(1+Math.max(0,C.ef.cs.zt-7)*.14));i--;){const b=a+(R()-.5)*sir,q=v*(.35+R()*.8);p(D.kour,u.x+sin(a)*.25*k,u.y,u.z+cos(a)*.25*k,sin(b)*q,.3+R()*.6,cos(b)*q,.45+R()*.45,s*.3*k,s*(.8+R()*.5)*k,c,kr*(F1()?.45:1),-.35,3.6,.12,i*.008,0,(R()-.5)*3,te)}};
 // studený výdech: pár vláken stlačeného vzduchu a ohnutý obraz před ústím
 const dech=(u,a,l,w,c,m,k,sil=1)=>{os(O.vzduch,u.x,u.y,u.z,w*.25*k,u.x+sin(a)*l*k,u.y,u.z+cos(a)*l*k,w*k,c,m,{v:1.6});if(sil)ohyb(u.x+sin(a)*.5*k,u.y,u.z+cos(a)*.5*k,l*.55*k,sil,m*1.4)};
 // prach od nohou, který zvedne silný výstřel
@@ -58,7 +58,7 @@ function kresliDym(dt){const n=ka.n;ka.t-=dt;ka.d-=dt;const u=C.usti;if(ka.t>0&&
 let nab=[],cinkT=0,zasT=0;const NAB={brok:['nabojnice',1.15],samo:['mosaz',.8],dvoj:['mosaz',.9],puska:['mosaz',1.7]};
 function vyhod(id,x,y,z,a,q=1){const d=NAB[id],k=F1()?.6:1;if(nab.length>44)nab.shift();nab.push({d:d[0],s:d[1]*k,x,y,z,vx:-cos(a)*(2.6+R()*1.6)*q-sin(a)*(.6+R()),vz:sin(a)*(2.6+R()*1.6)*q-cos(a)*(.6+R()),vy:(3.6+R()*1.6)*q,u:R()*6,w:(R()<.5?-1:1)*(16+R()*14),a:R()*6.28,t:6+R()*2,n:0})}
 function kresliNab(dt){if(!nab.length)return;const S=C.S;for(const n of nab){n.t-=dt;if(!n.lez){n.vy-=20*dt;const px=n.x,pz=n.z;n.x+=n.vx*dt;n.y+=n.vy*dt;n.z+=n.vz*dt;n.u+=n.w*dt;if(S.pev(n.x,n.z)){n.x=px;n.z=pz;n.vx*=-.4;n.vz*=-.4}
-   if(n.y<.045){if(S.dl(n.x/2|0,n.z/2|0)==8){if(n.y<-4)n.t=0;continue}n.y=.045;const t=C.cas0;if(n.n<2&&n.vy<-1.6&&abs(t-cinkT)>.07){cinkT=t;ruch('cink',{x:n.x,z:n.z,gain:n.n?.05:.11,rate:n.d=='mosaz'?2.3:1.5})}n.n++;n.vy*=-.4;n.vx*=.55;n.vz*=.55;n.w*=.6;if(n.vy<.7){n.lez=1;n.u=PI/2}}}
+   if(n.y<.045){if(S.dl(n.x/2|0,n.z/2|0)==8){if(n.y<-4)n.t=0;continue}n.y=.045;const t=C.cas0;if(n.n<2&&n.vy<-1.6&&abs(t-cinkT)>.15){cinkT=t;ruch('cink',{x:n.x,z:n.z,gain:n.n?.035:.075,rate:n.d=='mosaz'?2.3:1.5})}n.n++;n.vy*=-.4;n.vx*=.55;n.vz*=.55;n.w*=.6;if(n.vy<.7){n.lez=1;n.u=PI/2}}}
   C.F[n.d].dej(n.x,n.y,n.z,n.s*min(1,n.t*2),n.u,n.a,0)}nab=nab.filter(n=>n.t>0)}
 // ---------- výstřel: kop kamery a nábojnice; volá ho strel v hra.js ----------
 let strana=0;function vystrel(w,h){if(C.sim)return;const q=KOP[w.id],a=h.a,s=strana++%2?1:-1;C.kopni?.(a+PI+s*q.b*.35,q.k*(w.nab<=0?1.25:1));if(!NAB[w.id])return;const ven=()=>{const a=h.a,u=C.usti&&C.usti.id==w.id&&C.usti.fp==C.fp?C.usti:null,k=F1()?.35:.95;vyhod(w.id,u?u.x-sin(a)*k:h.x,u?u.y-.05:1.3,u?u.z-cos(a)*k:h.z,a)};w.id=='puska'?C.G.casy.push({t:.34,f:ven}):ven()}
