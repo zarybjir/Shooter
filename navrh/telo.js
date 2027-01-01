@@ -94,7 +94,7 @@ uniform sampler2DArray uTe;uniform vec4 uTi,uBp[2];uniform vec3 uBc[2];uniform f
   if(vl){vec3 t=normalize(vN),L=normalize(uKey+v);float q=dot(t,L);o+=(al*.6+.02)*pow(sqrt(max(0.,1.-q*q)),38.)*kc*.7*ao;}
   if(met>.1){vec3 od=reflect(-v,n);o+=met*(.035+al)*vec3(.33,.42,.55)*(.09+smoothstep(.1,.6,od.y)*.8+1.4*pow(max(0.,dot(od,uKey)),14.))*ao;}
   o+=li(uRimC)*pow(nv,2.6)*max(dot(n,normalize(vec3(.55,.6,-.78))),0.)*(m==10?.17:1.7)*ao*(met>.1?1.:.7);
-  if(uPosv.x>0.){vec3 lp=sv(vW.xz);vec3 ng=normalize(mix(n,normalize(vN),.7));o+=vec3(3.1,2.45,1.85)*scena(max(al,vec3(.075,.064,.054)),ng,.85*(1.-abs(dot(ng,v)))*(1.-.75*smoothstep(.25,1.,drob)),dot(lp*lp*1.6+li(uKeyC)*uKeyT*s*.6,vec3(.3,.5,.2)))*ao;}
+  if(uPosv.x>0.){vec3 lp=sv(vW.xz);vec3 ng=normalize(mix(n,normalize(vN),.7));o+=vec3(1.5,1.35,1.2)*scena(al*.15,ng,.85*(1.-abs(dot(ng,v)))*(1.-.75*smoothstep(.25,1.,drob)),dot(lp*lp*1.6+li(uKeyC)*uKeyT*s*.6,vec3(.3,.5,.2)))*ao;}
   o=mix(o,li(vC)*(1.6+vM.y*2.6),vM.y);if(uTi.a>0.){vec3 t=li(uTi.rgb);o=mix(o,t*(.3+.5*nv),uTi.a*.45)+t*pow(nv,2.2)*uTi.a*2.6;}
   #ifdef OBR
   // Žár pod popraskaným povrchem. Barva útoku má přednost.
