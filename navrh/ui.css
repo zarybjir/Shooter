@@ -311,3 +311,9 @@ body:has(#e:not([hidden])) :is(#hud,#t){visibility:hidden}
 /* mapa: rytina bez rámu, pod ní jen měkké ztmavení */
 #r{background:radial-gradient(closest-side,#070506c9 0,#07050699 62%,#07050600 100%);border:0;box-shadow:none;padding:0}
 #mp{opacity:1;box-shadow:0 0 0 100vmax #0604057a;background-color:#0604057a;background-image:radial-gradient(closest-side,#060405d9 0,#060405bd 66%,#06040500 100%)}
+/* havran na dotyku: nad úskokem, při letu ztmavne */
+#th{width:66px;height:66px;min-height:0;right:max(35px,env(safe-area-inset-right));bottom:max(210px,calc(env(safe-area-inset-bottom) + 210px));background:linear-gradient(0deg,#0b0d14d8 calc(var(--p,0)*100%),#3a4a72d8 0)}#th[hidden]{display:none}
+@media(max-height:480px){#th{width:56px;height:56px;bottom:158px;right:32px}}
+/* ovladač přibyl nebo zmizel, když je otevřená nabídka */
+#ovt{position:fixed;z-index:40;top:max(14px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);padding:9px 18px 11px;max-width:90vw;border:1px solid #907351;background:#120e0cf2;color:#ffeccb;font:700 17px/1.2 var(--pis);pointer-events:none;opacity:0;zoom:var(--zh,1)}#ovt.j{animation:ovt 3.2s both}@keyframes ovt{0%{opacity:0}8%,82%{opacity:1}100%{opacity:0}}
+.seg.vic{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(128px,1fr))}

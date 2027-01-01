@@ -1,13 +1,15 @@
 // Strom povolání: tři větve po osmnácti uzlech, dva rouby mezi větvemi a devět uzlů v kořenech, které mají všechna povolání stejné. Kde uzly visí a co na čem závisí, je ve stromTvar.js.
 // Uzel větve b má číslo b*18+j: 0 kouzlo, 1, 2, 9 a 10 vlastnosti, 3|4 a 11|12 varianty kouzla, 5 a 6 schopnosti, 7 mistrovství, 13|14 a 15|16 volba schopnosti, 8 a 17 klíčové uzly (jen jeden za běh, stojí dva body).
 // Bod za každou úroveň. Z dvojice s | jde mít jen jeden uzel. Účinky schopností a klíčových uzlů jsou v umeni.js, varianty kouzel v magie.js.
-import{VAR,UM,KLIC}from'./umeni.js';import{NV,N_VET,POCET,RODIC,DRUHA,KLICE}from'./stromTvar.js';
-export{NV,POCET};
+import{VAR,UM,KLIC}from'./umeni.js';import{NV,N_VET,HAV,POCET,RODIC,DRUHA,KLICE}from'./stromTvar.js';
+import{CDH}from'./havran.js';export{NV,POCET};
 const v=(id,n,c,cd,p,a,b,x,y,s,q,m,k,[c2,d2,x2,y2,A,B,k2])=>({id,n,c,cd,p,a,b,x,y,s,q,m,k,c2,d2,x2,y2,A,B,k2});
 const klicJ=k=>KLICE.includes(k);
 // kořeny: [název, vlastnost, o kolik] nebo [název, schopnost]
 export const KOREN=[['Firm grip','sila',6],['Heavy hand','w_ruka'],['Loose grip','w_duch'],['Slow burn','zar',12],['Held note','s_sil'],['Short fuse','s_lev'],['Callus','zivot',5],['Deep breath','h_dech'],['Thick skin','h_kuze']],ROUB=[['Shared sap','g_l'],['Shared shade','g_p']];
-const CKOR='#d8c49a',CROUB='#c9d2dc';
+const CKOR='#d8c49a',CROUB='#c9d2dc',CHAV='#9fb4e8';
+// havran: [název, schopnost, ikona]; pravidla jsou v havran.js, společné všem povoláním
+export const HAVRAN=[['Raven','h_let','r_havran'],['Go for the eyes','h_oci','oko_p'],['Open wound','h_trh','kapka'],['No rest','h_rych','kl_beh'],['Pickpocket','h_kra','mince'],['Carrion','h_mrc','kosti'],['Second pass','h_dva','l_kruh'],['An Unkindness','kl_hej','ptak']];
 export const stromy={
 hrobnik:[
  v('hrob','Death knell','#a9ecc2',12,'Drains up to four targets. Each restores 1 health.',['Steady hand','sila',5],['Grave soil','zivot',3],['Second toll','ozv'],['Mass funeral','sir'],['Final breath','z_slab'],['Ledger of the dead','k_ser'],'Double healing','kl_zen',[['Cold hands','krit',6],['Long watch','regen',3],['led'],['leb'],[['Last mourner','z_sam'],['Full churchyard','z_dav']],[['Tithe of life','k_lec'],['Reaping pace','k_rych']],'kl_sber']),
@@ -40,7 +42,7 @@ medium:[
 };
 export function zaloz(G,i=0){G.tal={uzly:{[i*NV]:1},kouzla:[i]};G.um={};G.h.mg=[0,0,0]}
 // co je uzel k zač: druh, název, hodnoty, nejvyšší stupeň, cena
-export function data(rem,k){if(k>=56){const[n,id,q]=KOREN[k-56];return{t:q?'vl':'um',n,id,q,m:q?2:1,c:CKOR,vet:'Roots'}}if(k>=N_VET){const[n,id]=ROUB[k-N_VET];return{t:'um',n,id,m:1,c:CROUB,vet:'Graft'}}
+export function data(rem,k){if(k>=HAV){const[n,id,ik]=HAVRAN[k-HAV];return{t:k==HAV?'ha':klicJ(k)?'kl':'um',n,id,ik,m:1,c:CHAV,vet:'Raven branch'}}if(k>=56){const[n,id,q]=KOREN[k-56];return{t:q?'vl':'um',n,id,q,m:q?2:1,c:CKOR,vet:'Roots'}}if(k>=N_VET){const[n,id]=ROUB[k-N_VET];return{t:'um',n,id,m:1,c:CROUB,vet:'Graft'}}
  const V=stromy[rem][k/NV|0],j=k%NV,z={c:V.c,vet:V.n+' branch',m:1},vl=([n,id,q],m)=>({...z,t:'vl',n,id,q,m}),um=([n,id])=>({...z,t:'um',n,id}),va=([n,id],nn)=>({...z,t:'va',n:nn||n,id});
  return[()=>({...z,t:'ko',n:V.n,id:V.id}),()=>vl(V.a,3),()=>vl(V.b,3),()=>va(V.x),()=>va(V.y),()=>um(V.s),()=>um(V.q),()=>({...z,t:'mi',n:'Mastery',id:'mistr'}),()=>({...z,t:'kl',n:KLIC[V.k][0],id:V.k}),()=>vl(V.c2,2),()=>vl(V.d2,2),()=>va([VARN[V.x2[0]],V.x2[0]]),()=>va([VARN[V.y2[0]],V.y2[0]]),()=>um(V.A[0]),()=>um(V.A[1]),()=>um(V.B[0]),()=>um(V.B[1]),()=>({...z,t:'kl',n:KLIC[V.k2][0],id:V.k2})][j]()}
 const VARN={ozv:'Second voice',sir:'Wider reach',ohen:'Open flame',led:'Cold touch',leb:'Restless heads',nab:'Fresh rounds',zar:'Live current',usk:'Clear lungs',stit:'Warding word',lec:'Kind word',cas:'Held moment',hak:'Drawn in',duch:'Chorus',ryc:'Short rest',min:'Toll',omr:'Heavy silence'};
@@ -57,7 +59,7 @@ export function proc(G,k){const u=st(G,k),r=RODIC[k];
  if(r.length){if(k>=N_VET&&k<56){const c=r.find(q=>!st(G,q));if(c!=null)return `Needs ${data(G.rem,c).n}`}else if(!r.some(q=>st(G,q)))return `Needs ${r.map(q=>data(G.rem,q).n).join(' or ')}`}
  const c=cena(k)-body(G);return c<=0?'':body(G)?`Needs ${cena(k)} points`:'No points'}
 export function ucit(C,k){const G=C.G;if(!(k>=0&&k<POCET)||proc(G,k))return false;const d=data(G.rem,k);G.tal.uzly[k]=st(G,k)+1;
- if(d.t=='ko'){if(G.tal.kouzla.length<2)G.tal.kouzla.push(k/NV|0)}else if(d.t=='vl')C.obch.pridejS(d.id,d.q);else if(d.t=='um'||d.t=='kl')G.um[d.id]=(G.um[d.id]||0)+1;
+ if(d.t=='ko'){if(G.tal.kouzla.length<2)G.tal.kouzla.push(k/NV|0)}else if(d.t=='vl')C.obch.pridejS(d.id,d.q);else if(d.t=='um'||d.t=='kl'||d.t=='ha')G.um[d.id]=(G.um[d.id]||0)+1;
  C.prepocti();return true}
 // nasazení naučeného kouzla do pozice 0 (E) nebo 1 (R)
 export function nasad(G,b,i){const l=G.tal.kouzla;if(!st(G,b*NV))return;const j=l.indexOf(b);if(j>=0)l[j]=l[i]??l[j];l[i]=b;G.tal.kouzla=l.filter((q,a)=>q!=null&&l.indexOf(q)==a)}
@@ -65,5 +67,5 @@ export const kouzla=G=>G.tal?G.tal.kouzla.map(b=>({...stromy[G.rem][b],b})):[];
 // naučené varianty kouzla ve větvi b
 export const varianty=(G,b)=>{const V=stromy[G.rem][b];return[[3,V.x[1]],[4,V.y[1]],[11,V.x2[0]],[12,V.y2[0]]].filter(([j])=>st(G,b*NV+j)).map(a=>a[1])};
 // popis uzlu pro obrazovku: název, text, nejvyšší stupeň, druh, ikona
-const TYP={ko:'Spell',vl:'Trait',va:'Spell variant',um:'Skill',mi:'Mastery',kl:'Keystone'};
-export function uzel(rem,k,ST){const d=data(rem,k),V=stromy[rem][k/NV|0];return{n:d.n,m:d.m,c:d.c,vet:d.vet,typ:TYP[d.t],t:d.t,ik:d.t=='ko'?'k_'+d.id:d.t=='vl'?ST[d.id][4]:d.t=='va'?'v_'+d.id:d.id,d:d.t=='ko'?`Cooldown ${V.cd} s`:'',p:d.t=='ko'?V.p:d.t=='vl'?`${ST[d.id][0]} +${d.q}${ST[d.id][1]}${d.m>1?' per rank':''}`:d.t=='va'?VAR[d.id][0]:d.t=='um'?UM[d.id]:d.t=='mi'?`${V.m}. Cooldown 2 s shorter.`:KLIC[d.id][1]}}
+const TYP={ko:'Spell',vl:'Trait',va:'Spell variant',um:'Skill',mi:'Mastery',kl:'Keystone',ha:'Companion'};
+export function uzel(rem,k,ST){const d=data(rem,k),V=stromy[rem][k/NV|0];return{n:d.n,m:d.m,c:d.c,vet:d.vet,typ:TYP[d.t],t:d.t,ik:d.ik||(d.t=='ko'?'k_'+d.id:d.t=='vl'?ST[d.id][4]:d.t=='va'?'v_'+d.id:d.id),d:d.t=='ko'?`Cooldown ${V.cd} s`:d.t=='ha'?`Cooldown ${CDH} s`:'',p:d.t=='ko'?V.p:d.t=='vl'?`${ST[d.id][0]} +${d.q}${ST[d.id][1]}${d.m>1?' per rank':''}`:d.t=='va'?VAR[d.id][0]:d.t=='um'||d.t=='ha'?UM[d.id]:d.t=='mi'?`${V.m}. Cooldown 2 s shorter.`:KLIC[d.id][1]}}

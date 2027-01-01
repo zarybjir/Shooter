@@ -1,5 +1,5 @@
 // Dvůr: rozhovory, popisky u postav, tabulky zakázek, titulky scén, rady v prvním běhu a hlas Smrti během sestupu. Místo samo je v dvur.js, texty v hlasy.js.
-import{ul,uloz}from'./ulozeni.js';import{hlas as hlaseni,plno}from'./hlaseni.js';import{ZN,jmP}from'./ovladani.js';import{ZB}from'./zbrane.js';import{OSOBY}from'./farnost.js';import{znak}from'./ikony.js';import{ruch,zvuk}from'./zvuk.js';
+import{ul,uloz}from'./ulozeni.js';import{hlas as hlaseni,plno}from'./hlaseni.js';import{ZN,jmP}from'./ovladani.js';import{ovladac}from'./ovladace.js';import{ZB}from'./zbrane.js';import{OSOBY}from'./farnost.js';import{znak}from'./ikony.js';import{ruch,zvuk}from'./zvuk.js';
 import{JMENA,RADY}from'./hlasy.js';import{pam,stavX,rekni,noveho,jeTu,hlasSmrti}from'./hlasyVyber.js';import*as Z from'./dvurNastenka.js';import{SCENY}from'./dvurSceny.js';
 const $=q=>document.querySelector(q),zn=(e,c)=>{e.classList.remove(c);void e.offsetWidth;e.classList.add(c)};
 // co jde u koho dělat: [akce z menu.js nebo vlastní, popisek, hlavní]
@@ -35,7 +35,7 @@ const scenaPryc=k=>{const z=sc?.z;if(!z)return false;if(k=='nell')return z.nell&
 function hraj(id,po){const a=A(),l=SCENY[id];ovB=true;sc={id,l,i:-1,t:0,z:null,po,od:performance.now()};$('#dv').classList.add('scena');if(a.fp)a.oci.zapni(false);dalsiZ();a.dv.scena=(dt,t,p)=>{if(ovl()){dalsiZ()}const z=sc?.z;if(!z)return 0;sc.t+=dt;const u=Math.min(1,sc.t/z.d),e=u*u*(3-2*u),f=(a,b)=>a.map((v,i)=>v+((b||a)[i]-v)*e),q=f(z.kam,z.kam2),c=f(z.cil,z.cil2),v=a.cam.aspect<1;p.oko.set(p.X0+q[0],q[1],p.Z0+q[2]);p.cil.set(p.X0+c[0],c[1]-(v?.1:0),p.Z0+c[2]);if(sc.t>=z.d)dalsiZ();return v?58:38}}
 function dalsiZ(){const a=A();sc.i++;sc.t=0;const z=sc.z=sc.l[sc.i];if(!z){const po=sc.po;sc=null;poSc=performance.now()+900;a.dv.scena=null;a.dv.zab_=null;$('#dv').classList.remove('scena');$('#tk').innerHTML='';if(ul.vol.fp)a.oci.zapni(true);po?.();return}if(z.klep){a.dv.klep=1;[0,.42,.84].forEach(t=>setTimeout(()=>ruch('klep'),200+t*1000));ruch('zvonecek2')}$('#tk').innerHTML=`<span>${z.t}</span>${sc.i<2?`<small>${A()?.dotyk||hrub?'Tap to continue':A()?.pad?kl(jmP(0))+' to continue':kl('Space')+' to continue, '+kl('Esc')+' to skip'}</small>`:''}`;zn($('#tk'),'j')}
 // tlačítko A nebo B na ovladači scénu posune
-let ovB=true,poSc=0;function ovl(){let v=false;try{v=[...navigator.getGamepads()].some(g=>g&&(g.buttons[0]?.pressed||g.buttons[1]?.pressed))}catch{}const n=v&&!ovB;ovB=v;return n}
+let ovB=true,poSc=0;function ovl(){const g=ovladac(),v=!!(g&&(g.tl[0]||g.tl[1]));const n=v&&!ovB;ovB=v;return n}
 const preskoc=e=>{if(!sc||e.repeat||sc.i==0&&performance.now()-sc.od<500)return;e.preventDefault();e.stopImmediatePropagation();if(e.code=='Escape')sc.i=sc.l.length;dalsiZ()};addEventListener('keydown',preskoc,true);addEventListener('pointerdown',preskoc,true);
 let tkT=0;function titulek(h,t){$('#tk').innerHTML=`<span>${h}</span>`;zn($('#tk'),'j');clearTimeout(tkT);tkT=setTimeout(()=>{if(!sc)$('#tk').innerHTML=''},t*1000)}
 // ---------- každý snímek na dvoře ----------
