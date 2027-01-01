@@ -83,11 +83,11 @@ function kresliS(b,t,X,F,P,sv,zare){if(!tvar.has(b.typ))return false;const a=ata
  else if(b.typ=='sekr'){const q=1.35*b.r/.42;P.hrob.sekr.dej(b.x,b.y,b.z,min(1.9,q),PI/2,t*24*(b.zp?-1:1),0);X.zar.dej(b.x,.05,b.z,1.2,1,1.2,0,0,0,c,.45);C.ef.st.usek(b.x-sin(a)*1.2,b.y,b.z-cos(a)*1.2,b.x,b.y,b.z,.24,c,b.zp?.8:.45,1)}
  else{const q=.34+p*.5;for(const o of[0,.5]){const x=b.x-sin(a)*o,z=b.z-cos(a)*o;X.oblouk.dej(x,1.2,z,q*(1-o*.4),1,q*(1-o*.4),0,a-PI/2,0,c,.95-o)}zare.dej(b.x,1.2,b.z,.4,0,14,c,.6,1)}
  return true}
-function kresli(X,F,P,sv,zare,na,t){const G=C.G;for(const q of G.prst){const u=q.r/q.rm,a=(1-u*u)*.5;X.kruh.dej(q.x,.5,q.z,q.r,1,q.r,0,0,0,q.s.bar,a);if(q.vel)X.kruh.dej(q.x,.9,q.z,max(.1,q.r-.5),1,max(.1,q.r-.5),0,0,0,q.s.bar,a*.6);X.kruh.dej(q.x,.06,q.z,q.r*.97,1,q.r*.97,0,0,0,q.s.bar,a*.5);sv.dej(q.x,q.z,q.r+2,q.s.bar,.4*a)}
+function kresli(X,F,P,sv,zare,na,t){const G=C.G;for(const q of G.prst){const u=q.r/q.rm,a=(1-u*u)*.5;X.prsten.dej(q.x,.5,q.z,q.r,1,q.r,0,0,0,q.s.bar,a);if(q.vel)X.prsten.dej(q.x,.9,q.z,max(.1,q.r-.5),1,max(.1,q.r-.5),0,0,0,q.s.bar,a*.6);X.prsten.dej(q.x,.06,q.z,q.r*.97,1,q.r*.97,0,0,0,q.s.bar,a*.5);sv.dej(q.x,q.z,q.r+2,q.s.bar,.4*a)}
  for(const q of G.seky)if(na(q.x,q.z)){P.hrob.sekr.dej(q.x,.3,q.z,1.3,-2.3,q.a,.25);X.zar.dej(q.x,.05,q.z,1,1,1,0,0,0,q.s.bar,.35)}
  for(const f of G.fx)if(f.k=='sip_'){const p=1-f.t/f.m,y=6*(1-p);C.ef.st.usek(f.x+.5*(1-p),y+1.8,f.z-.6*(1-p),f.x,y,f.z,.16,f.c,.9,1);if(!f.ef&&p>.6){f.ef=1;kr(Z.vlna,f.x,f.z,.8,.2,f.c,.6)}}
  // hřeby v nepřátelích a rozeznělí nepřátelé
- for(const e of G.foes){if(!(e.hreby>0||e.lad>G.t)||e.sn>0||!na(e.x,e.z))continue;for(let i=0;i<min(6,e.hreby||0);i++){const a=i*2.4+e.x;F.hrebik.dej(e.x+sin(a)*e.r*.75,(.7+i%3*.35)*(e.s||1),e.z+cos(a)*e.r*.75,1,.2,a+PI,0)}if(e.lad>G.t)X.kruh.dej(e.x,.06,e.z,e.r*1.5+.08*sin(t*22+e.x),1,e.r*1.5,0,0,0,'#7ef0e8',.55)}
+ for(const e of G.foes){if(!(e.hreby>0||e.lad>G.t)||e.sn>0||!na(e.x,e.z))continue;for(let i=0;i<min(6,e.hreby||0);i++){const a=i*2.4+e.x;F.hrebik.dej(e.x+sin(a)*e.r*.75,(.7+i%3*.35)*(e.s||1),e.z+cos(a)*e.r*.75,1,.2,a+PI,0)}if(e.lad>G.t)sv.dej(e.x,e.z,2.4,'#7ef0e8',.5+.2*sin(t*22+e.x))}
  // natahovaný luk
- const h=G.h,q=h.tah;if(q>.05&&C.zb().s.tah&&!C.fp){const r=1.7-1*min(1,q);X.kruh.dej(h.x,.06,h.z,r,1,r,0,0,0,C.zb().s.bar,.25+.6*q)}}
+ const h=G.h,q=h.tah;if(q>.05&&C.zb().s.tah&&!C.fp){const r=1.7-1*min(1,q);zare.dej(h.x+sin(h.a)*r,1.25,h.z+cos(h.a)*r,.25+.4*q,0,14,C.zb().s.bar,.25+.6*q,1)}}
 return{salva,zasad,pohyb,zasah,poloz,toc,krok,druhe,kresliS,kresli}}
