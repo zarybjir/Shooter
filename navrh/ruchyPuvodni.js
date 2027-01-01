@@ -19,7 +19,7 @@ const PUV={
  kosti(){N(.07,.26,640,130,1.3);for(let i=0;i<5;i++)N(.035,.3,1100+Math.random()*2400,700,5,'bandpass',i*.022+Math.random()*.015);S(150,55,.12,'triangle',.35)},uskok(){N(.13,.26,500,2600,1.1)},zlomek(){S(700,70,.32,'sawtooth',.16);S(1400,140,.3,'sine',.2);N(.35,.22,4000,200,1)},rana(){S(300,45,.35,'sawtooth',.4);N(.25,.5,700,120,.6)},vybuch(){N(.55,.95,800,60,.4,'lowpass');S(110,28,.5,'sine',.8)},nap(){S(620,470,.09,'square',.09);S(310,235,.1,'sawtooth',.08)},vyst(){N(.1,.26,1900,500,.8);S(420,120,.09,'square',.1)},hrob(){N(.2,.3,280,90,.7,'lowpass')},rakev(){N(.16,.6,300,70,.6,'lowpass');S(90,40,.2,'sine',.5)},vezmi(){for(let i=0;i<4;i++)S(294*2**([0,3,7,12][i]/12),294*2**([0,3,7,12][i]/12),.16,'square',.08,i*.045)},leci(){for(let i=0;i<3;i++)S(523*2**(i*4/12),523*2**(i*4/12),.14,'triangle',.14,i*.05)},boss(){S(55,52,1.3,'sawtooth',.4);S(82.5,78,1.3,'sawtooth',.3);N(1,.3,200,60,.5,'lowpass')},duh(){S(900,1500,.3,'sine',.1);S(905,1510,.3,'sine',.1)}
 };
 // ruchy, které první verze neměla, ve stejném duchu
-Object.assign(PUV,{zvonecek:PUV.zvonecek1,
+Object.assign(PUV,{zvonecek:PUV.zvonecek1,vymena:PUV.vym,
  drevo(){N(.1,.42,900,260,1.4);S(190,80,.1,'triangle',.34);N(.03,.2,2600,1400,3,'bandpass',.03)},
  klep(){N(.04,.36,1500,500,2);S(240,120,.06,'triangle',.26)},
  krit(){S(1500,520,.1,'triangle',.24);N(.07,.34,5200,1800,1.2)},

@@ -19,7 +19,7 @@ function misto_(e,dt){const G=C.G,S=C.S,X=e.x/2|0,Z=e.z/2|0;if(['pres','let','sk
 function krok(e,dt,d,sm){const G=C.G,S=C.S,h=G.h;if(dt<=0)return;const ch=hypot(e.wx,e.wz);
  // skutečný pohyb od minulého kroku
  const px=e.upx??e.x,pz=e.upz??e.z,sk=hypot(e.x-px,e.z-pz)/dt;e.upx=e.x;e.upz=e.z;if(sk>40)return;
- if(ch>1.1&&sk<ch*.28&&!(e.pli&&sk>.3))e.uT=(e.uT||0)+dt;else e.uT=max(0,(e.uT||0)-dt*1.5);
+ if(ch>1.1&&sk<ch*.28*(e.brz??1)*(e.brod??1)&&!(e.pli&&sk>.3))e.uT=(e.uT||0)+dt;else e.uT=max(0,(e.uT||0)-dt*1.5);
  const f=CE.hod(e.x,e.z);
  // postup po cestě: kdo jde a nejbližší vzdálenost se nemění, motá se v koutě
  if(d<4||hypot(e.x-(e.koX??-99),e.z-(e.koZ??0))>2.6||f>=0&&f<(e.bes??1e9)-1.5){e.bes=f<0?1e9:f;e.koX=e.x;e.koZ=e.z;e.beP=G.t;if(d<4||e.uT<.05)e.uN=0}
