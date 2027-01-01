@@ -25,7 +25,7 @@ export function magie(C,I,dt,mraz){
 export function kouzli(C,i=0){const l=kouzla(C.G),V=l[i%max(1,l.length)];return V&&C.G.boj&&!C.G.boj.kon?sesli(C,V,0,C.mraz,1):false}
 function sesli(C,V,chci,mraz,k){
  const G=C.G,h=G.h,S=C.S,{id,c,b}=V,M=st(G,b*NV+7),X=new Set(varianty(G,b)),sir=X.has('sir'),d=e=>hypot(e.x-h.x,e.z-h.z),R0=16;
- const vidim=()=>G.foes.filter(e=>!e.dead&&!(e.sn>0)&&!(e.nehm>0)&&!e.klam&&d(e)<R0&&S.vidi(h.x,h.z,e.x,e.z)).sort((a,b)=>d(a)-d(b));
+ const vidim=()=>G.foes.filter(e=>!e.dead&&!(e.sn>0)&&!(e.nehm>0)&&!e.klam&&d(e)<R0&&S.vidi(h.x,h.z,e.x,e.z)).sort((a,b)=>(a==C.zm?.cil?-99:d(a))-(b==C.zm?.cil?-99:d(b)));
  const cil=vidim(),r=(({otres:M?8.1:5.4,led:7.5,puls:8,dluh:9,mor:10,polter:6,seance:12,stin:12})[id]||16)*(sir?1.4:1),blizko=cil.filter(e=>d(e)<r),n=q=>q+(sir?2:0);
  if(k==1&&!blizko.length&&(!chci||['hrob','blesk','zaval','ohen','mor','dluh','zlato'].includes(id))){if(chci)C.ui.vzal('No target in range');return false}
  const sila=(1+G.vi*.15)*k*(G.um.m_sil?1.3:1)*(G.kouzS||1)*(C.Q.kouzS()||1),{x,z,a}=h,tref=new Set;

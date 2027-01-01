@@ -86,6 +86,7 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - **Semínko:** stejné semínko dá stejná patra, odměny, setkání, bosse a kletby, souboj zůstává náhodný. Denní běh na něm stojí.
 
 ## Pohled
+- Zaměřování: směr pravé páčky vybere konkrétního nepřítele do 35 stupňů, samotná levá do 60. Cíl se drží, dokud hráč páčku neodkloní asi o 39 stupňů nebo cíl nezemře. Cvrnknutí stranou přeskočí na souseda. Střelba bez míření bere nepřítele ve směru pohybu, natočení, jinak nejbližšího. Kurzor myši se přichytí do 1,2 jednotky. Zaměřeného pozná hráč jen podle jemného obrysu v barvě zbraně. Volba Aim assist: Off míří přesně, Strong má širší výsek.
 - Shora (výchozí) a z první osoby, přepíná tlačítko pod mapou, klávesa V, Y na ovladači a volba v pauze i na začátku. Pravidla jsou stejná. V první osobě smí ze zad útočit jen dva nepřátelé naráz, zranění je o 15 % nižší a směr hrozeb ukazují oblouky kolem zaměřovače.
 - První osoba je zkušební.
 
@@ -207,3 +208,4 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
   - Tajní bossové zraňují dvakrát tolik (robot jim podlehl jednou z 56 soubojů, teď sedmkrát ze 48).
   - Svíce: první jsou znát víc a poslední méně. Břemena Working hands, Hour bell a Shared body jsou mírnější, kletba On a leash má delší vodítko.
 - 1. 1. 2027: plynulost. Titul nečeká na všechny díly postav (procesor do titulu z 4,5 na 2,1 s), dvůr se staví na pozadí, kvalita se volí podle změřeného času grafiky a nepovedený návrat se vrací na původní stupeň. Dřív stačilo na 60 Hz o málo překročit 16,7 ms a hra spadla o tři stupně.
+- 1. 1. 2027: tvar každého patra vymyslí generátor pro každý běh znovu (boss 1, houfy s vůdcem 2 až 3, místa 10 až 14, truhly 4, tajemství právě 1). Mapa nekreslí zem, jen zdi a objekty. Zaměřený nepřítel má jemný obrys, kroužky pod nepřáteli se ruší.
