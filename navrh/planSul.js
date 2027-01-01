@@ -42,4 +42,4 @@ export function sul(S){
  P.kol=kol;P.zatka=[X(100),41.5];P.mody=['sulVozik','sulZatka'];P.vz={d:0,x:kol[0][0],z:kol[0][1],a:0};P.delka=kol.reduce((a,q,i)=>i?a+hypot(q[0]-kol[i-1][0],q[1]-kol[i-1][1]):0,0);
  // vozík a zátka se kreslí podle stavu úkolu
  P.kresli=(S,sv,spr,t,nb0,vi)=>{const v=P.vz,U=S.C.G.plU;if(!U)return;if(U.n<2&&nb0(v.x,v.z,3)&&vi(v.x,v.z)){S.d.sulVozik.dej(v.x,.0,v.z,1,0,v.a,v.jede?sin(t*31)*.012:0);sv.dej(v.x,v.z,6,'#ffb468',1,1.8)}if(U.n<2&&nb0(...P.zatka,5))S.d.sulZatka.dej(P.zatka[0],0,P.zatka[1],1)};
- const K=P.hotovo(st,{jm:'sul',boss:bo,brana:br,zkratka:null,zona0:vo,bezOkraje:1,tt:T=>[T[0],{...T[1],zem:'jeskyne'},{...T[2],vz:null},T[3]]});P.chyba=P.souvisla(st,[[br.x,br.z+4],...kroky(kol,8).map(q=>[q[0],q[1]])]);return K}
+ const K=P.hotovo(st,{jm:'sul',boss:bo,brana:br,zkratka:null,zona0:vo,bezOkraje:1,/* chladné světlo proti teplým lampám, růžová zůstává jen v krystalech */tt:T=>[{...T[0]},{...T[1],zem:'jeskyne'},{...T[2],vz:null},{...T[3]}].map(q=>({...q,key:'#a4b4d2',amb:'#2b3044',rim:'#c4cce8',stin:'#0c0e1a'}))});P.chyba=P.souvisla(st,[[br.x,br.z+4],...kroky(kol,8).map(q=>[q[0],q[1]])]);return K}

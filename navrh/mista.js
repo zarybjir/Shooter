@@ -13,7 +13,7 @@ export const MISTO=[
 {klic:[.82,1.3,1.66],post:1.75,dno:'#7a9a5a',kap:1,trsy:.3,moz:[1,'#d8ccb0'],hust:17,kouty:[['kKosti',S2,5,.85,.6],['kSvicky',S2,5.2,.9,.7],['kKoreny','',0,0,0],['kKosti',S2,5,.85,.6]]},
 {klic:[.86,1.08,1.78],dno:'#c87840',kap:2,trsy:0,moz:[0,'#b48c50'],hust:18,kouty:[['kKnihy',S1,5.2,.95,.9],['kSvicky',S1,5.6,1.05,.7],['kKosti',S1,4.6,.7,.6]]},
 {klic:[.72,1.24,1.62],dno:'#4aa8a0',kap:0,trsy:.8,moz:[3,'#6f9c8c'],hust:14,kouty:[['kSudy','#ffc070',5.4,.95,.9],['kKoreny','',0,0,0],['kSudy','#ffc070',5.4,.95,.9],['kNahrobky','#ffc070',4,.55,.5]]},
-{klic:[1.04,1.12,1.6],dno:'#c08898',kap:3,trsy:0,moz:[4,'#8a7672'],hust:16,kouty:[['kKrystaly','#ffd2b0',5,.8,.6],['kKrystaly','#e8c0d8',4.2,.6,.6],['kSvicky',S2,5,.85,.7]]},
+{klic:[.74,.98,1.62],post:1.35,dno:'#7c7a98',kap:3,trsy:0,moz:[4,'#8a7672'],hust:16,kouty:[['kKrystaly','#ffd2b0',5,.8,.6],['kKrystaly','#e8c0d8',4.2,.6,.6],['kSvicky',S2,5,.85,.7]]},
 {klic:[.84,1.14,1.8],post:1.2,dno:'#ff7a28',kap:2,trsy:.12,moz:[5,'#7c7874'],hust:17,kouty:[['kUhli','#ff7a2c',5.6,1.15,.5],['kUhli','#ff7a2c',5.6,1.15,.5],['kSudy',S1,4.8,.8,.9]]},
 {klic:[1.08,1.12,1.22],post:.3,dno:'#c8dcf0',kap:0,trsy:.35,moz:[6,'#8fa4c4'],hust:9,kouty:[['kZaveje','#ffc890',6,.9,.9],['kNahrobky','#ffc890',4,.6,.5]]}];
 // ---------- zátiší: stojí zády ke zdi (-Z), hloubka do 0,8, nic nepřekážejí ----------

@@ -15,7 +15,9 @@ const MIRA=.25,MIRA1=.2,HOUF=7;
 function osad(){const G=C.G;G.spi=[];G.skup=[];G.akt=[];G.plU=null;if(!jede())return;const p=P(),pod=new Map;for(const g of p.skup)pod.set(g.m,(pod.get(g.m)||0)+g.pod);
  const L=[];for(const g of p.skup)L.push({...g,q:g.pod/(pod.get(g.m)||1)});
  // zóny s větším počtem se rozdělí na víc houfů na volných místech, aby se souboj přeléval prostorem
- for(const m of G.mist){if(!['boj','straz'].includes(m.typ))continue;const vi=tlak_(G.patro*6+min(4,m.dal)),k=(G.prvni==1?MIRA1:MIRA)*(m.typ=='straz'?1:min(1.5,pod.get(m)||0));m.zm=null;m.uk=null;m.vi0=vi;m.b={H:(27+11*vi+.1*vi*vi)*G.ob.n*G.mn.n*k,T:(5+3.7*vi)*G.ob.n*k*(m.dal<2?.65:1)};if(m.typ=='straz'&&!pod.get(m))L.push({m,x:m.x,z:m.z,rez:'stoji',r:5,pod:1,q:1});
+ // hluboko by jich bylo přes tři sta: počet na patře má strop, sílu dožene výdrž a rány
+ const CELK=G.mist.reduce((a,m)=>{if(!['boj','straz'].includes(m.typ))return a;const vi=tlak_(G.patro*6+min(4,m.dal));return a+(27+11.5*vi)*MIRA*(m.typ=='straz'?1:min(1.5,pod.get(m)||0))},0),STR=min(1,165/(CELK||1));
+ for(const m of G.mist){if(!['boj','straz'].includes(m.typ))continue;const vi=tlak_(G.patro*6+min(4,m.dal)),k=STR*(G.prvni==1?MIRA1:MIRA)*(m.typ=='straz'?1:min(1.5,pod.get(m)||0));m.zm=null;m.uk=null;m.vi0=vi;m.b={H:(27+11*vi+.1*vi*vi)*G.ob.n*G.mn.n*k,T:(5+3.7*vi)*G.ob.n*k*(m.dal<2?.65:1)};if(m.typ=='straz'&&!pod.get(m))L.push({m,x:m.x,z:m.z,rez:'stoji',r:5,pod:1,q:1});
   const Z=L.filter(g=>g.m==m);let n=round(m.b.H/HOUF)-Z.length;while(n-->0&&Z.length<4){const a=daleko(m,Z,11);if(!a)break;const g={m,x:a[0],z:a[1],rez:los(['stoji','spi','stoji']),r:3.6,pod:1,q:1};Z.push(g);L.push(g)}const s=Z.reduce((a,g)=>a+g.q,0);for(const g of Z)g.q/=s}
  // vůdci: dva houfy dál od vchodu, v prvním běhu jen jeden
  const V=mich(L.filter(g=>g.m.dal>1&&g.m.typ!='straz')).slice(0,G.prvni==1?1:G.patro%3?3:2);
@@ -25,7 +27,7 @@ function osad(){const G=C.G;G.spi=[];G.skup=[];G.akt=[];G.plU=null;if(!jede())re
   if(m.typ=='straz'&&!m.stz){m.stz=1;const e=dej(vaha(tez),{elit:1,straz:1});if(e)e.hp=e.max*=1.3;T-=3}else if(sk.vud){const k=vaha(tez);dej(k,{elit:1,vud:1});T-=E[k].c*1.5}
   while(H>=.8){const k=vaha(hor);H-=E[k].c;dej(k)}let n=0;while(T>1&&n<5){/* jeden zvoník na zónu, jejich vlny se překrývají */const tz=m.zvn&&Object.keys(tez).length>1?Object.fromEntries(Object.entries(tez).filter(([k])=>k!='zvonik')):tez,k=vaha(tz),c=E[k].c;if(k=='zvonik')m.zvn=1;if(c>T*1.7&&(n||sk.vud||m.stz))break;T-=c;n++;dej(k)}G.skup.push(sk)});
  odmeny();UKOLY[p.jm]?.osad?.(G);
- for(const m of G.mist)if(m.typ=='boss'&&(p.zvonice||p.kostel))odkryjPlan(S,dlazd(m),m.x,m.z)}
+ for(const m of G.mist)if(m.typ=='boss'&&(p.zvonice||p.kostel||p.ostrov))odkryjPlan(S,dlazd(m),m.x,m.z)}
 // volná dlaždice, kam se dojde od vchodu (mřížka po metru z plan.js)
 const volna=(x,z,r=1.5)=>S.dl(x/TS|0,z/TS|0)==1&&P().V?.[(z|0)*184+(x|0)]&&!S.blizko(x,z).some(o=>!o.plo&&hypot(o.x-x,o.z-z)<o.r+r);
 function daleko(m,Z,l){const k=dlazd(m);let b=null,q=l;for(let i=0;i<50;i++){const c=los(k),x=c%92*TS+1,z=(c/92|0)*TS+1;if(!volna(x,z,2.2))continue;const d=min(...Z.map(g=>hypot(g.x-x,g.z-z)),60);if(d>q){q=d;b=[x,z]}}return b}
@@ -41,7 +43,7 @@ const dlazd=m=>{const k=[];for(let y=m.y0;y<=m.y1;y++)for(let x=m.x0;x<=m.x1;x++
 // ---------- odkrývání ----------
 // zóna se rozsvítí, když je hrdina pěšky na dohled jejího okraje; přes nízký plot je vidět i vedlejší
 let tS=0;function svit(dw){if((tS-=dw)>0)return;tS=.2;const G=C.G,h=G.h,Pp=S._p;if(!Pp)return;const bl=new Map;for(let y=-9;y<=9;y++)for(let x=-12;x<=12;x++){const X=(h.x/TS|0)+x,Y=(h.z/TS|0)+y;if(X<0||Y<0||X>91||Y>65)continue;const k=S.i(X,Y),i=S.rm[k];if(i<0)continue;const d=Pp[k],l=hypot(x,y*1.15);if(d>=0&&d<11||l<10)bl.set(i,min(bl.get(i)??99,d>=0?d:99,l<10?l+(d>=0?0:3):99))}
- for(const[i,d]of bl){const m=G.mist[i];if(!m||m.svit||d>11)continue;if(m.typ=='boss'&&S.brany.some(g=>g.m==m&&g.zam))continue;rozsvit(m,h.x,h.z)}}
+ for(const[i,d]of bl){const m=G.mist[i];if(!m||m.svit||d>11)continue;if(m.typ=='boss'&&!P().ostrov&&S.brany.some(g=>g.m==m&&g.zam))continue;rozsvit(m,h.x,h.z)}}
 function rozsvit(m,x,z){m.svit=1;m.zn=1;const k=dlazd(m);S.odk=null;S.odkryj(k,0,0,0,0);odkryjPlan(S,k,x,z);C.ui.mapaK?.()}
 // ---------- spící a hlídky ----------
 const okno=()=>32;
@@ -110,7 +112,15 @@ hut:{osad(G){G.plU={n:0,c:4};const p=P(),q=p.vypust,z=p.zvon;G.body.push({typ:'z
    {typ:'zvl',ukol:1,zv:1,n:'The Great Bell',t:'It has no clapper. Nobody in the parish has heard it.',c:'#ffd08a',x:z[0],z:z[1],m:misto_(...z),p:0,f:b=>{const U=G.plU;if(U.n>3)return;if(U.n<3){ruch('prazdno');C.ui.vzal('The bell has no clapper');return}U.n=4;b.pryc=1;G.nese=0;ruch('zvon');G.casy.push({t:.7,f:()=>ruch('zvon')},{t:1.4,f:()=>ruch('zvon')});C.otres(1.6);hluk(z[0],z[1],30);C.fx({k:'kruh',x:z[0],z:z[1],r0:2,r1:22,t:1.1,m:1.1,c:'#ffe9b8'});C.ui.vzal('The pit has heard the bell',true);otevri();C.ui.hud(G)}})},
  obnov(G){const U=G.plU;G.body=G.body.filter(b=>!b.ukol||(b.zv?U.n<4:!U.n));if(U.n==1)P().tuh=1;if(U.n==2)srdce(G)},
  krok(G,dw){const p=P(),U=G.plU;if(U.n==1&&(p.tuh-=dw)<=0){U.n=2;ruch('cink');srdce(G);C.ui.vzal('The clapper has set',true);C.ui.hud(G);C.ui.mapaK?.()}for(const b of G.body)if(b.ukol&&b.uz&&hypot(b.x-G.h.x,b.z-G.h.z)>4){b.uz=0;b.p=0}},
- text:G=>['Open the furnace tap','The metal is setting','Take the clapper from the mould','Carry the clapper to the great bell'][G.plU.n],ik:'ep_zvonik',proc:()=>'The pit opens to one bell only',cile:G=>{const p=P(),n=G.plU.n,q=n==0?p.vypust:n<3?[p.srdce[0],p.srdce[1]-2.4]:p.zvon;return[{x:q[0],z:q[1],ik:n==3?'ep_zvonik':'m_ukol',m:misto_(...q)}]}}};
+ text:G=>['Open the furnace tap','The metal is setting','Take the clapper from the mould','Carry the clapper to the great bell'][G.plU.n],ik:'ep_zvonik',proc:()=>'The pit opens to one bell only',cile:G=>{const p=P(),n=G.plU.n,q=n==0?p.vypust:n<3?[p.srdce[0],p.srdce[1]-2.4]:p.zvon;return[{x:q[0],z:q[1],ik:n==3?'ep_zvonik':'m_ukol',m:misto_(...q)}]}},
+// Katakomby: tři rumpály spustí most na ostrov uprostřed šachty
+kat:{osad(G){G.plU={n:0,c:3,z:[0,0,0]};P().rumpaly.forEach((q,i)=>G.body.push({typ:'zvl',ukol:1,i,n:'The Winch',t:'The chain goes out over the shaft.',c:'#ffd08a',x:q[0],z:q[1],m:misto_(...q),p:0,bot:1,f:b=>{const U=G.plU;if(U.z[i])return;U.z[i]=1;U.n++;b.pryc=1;ruch('mriz');G.casy.push({t:.6,f:()=>ruch('mriz')});C.otres(.8);hluk(q[0],q[1],16);if(U.n<3)C.ui.vzal(U.n==1?'Part of the bridge is down. Two winches left':'One winch left',true);else{C.ui.vzal('The bridge is down',true);G.casy.push({t:1.8,f:()=>{most();otevri();ruch('kamen');C.otres(1.2)}})}C.ui.hud(G);C.ui.mapaK?.()}}))},
+ obnov(G){const U=G.plU;G.body=G.body.filter(b=>!b.ukol||!U.z[b.i]);if(U.n>2)most()},text:G=>`${G.plU.n} of 3 winches released`,ik:'m_ukol',proc:()=>'The bridge is still hanging',cile:G=>P().rumpaly.map((q,i)=>({x:q[0],z:q[1],ik:'m_ukol',m:misto_(...q),i})).filter(q=>!G.plU.z[q.i])},
+// Katedrála: zhasnout čtyři zastavení, s každým potemní jeho křídlo
+chr:{osad(G){G.plU={n:0,c:4,z:[0,0,0,0]};P().zast.forEach((q,i)=>G.body.push({typ:'zvl',ukol:1,i,n:'A Station of the Cross',t:'These candles have never been allowed to go out.',c:'#ffe0a0',x:q[0],z:q[1],m:misto_(...q),p:0,bot:1,f:b=>{const U=G.plU,p=P();if(U.z[i])return;U.z[i]=1;U.n++;p.zhas[i]=1;b.pryc=1;ruch('duh');C.kour?.(q[0],1.2,q[1]-1.2,10,.6,['#8a8890','#5a5860'],2);hluk(q[0],q[1],12);if(U.n<4)C.ui.vzal(`The candles go out. ${['','Three stations','Two stations','One station'][U.n]} left`,true);else{C.ui.vzal('The high altar is open',true);ruch('zvon');otevri()}C.ui.hud(G);C.ui.mapaK?.()}}))},
+ obnov(G){const U=G.plU;U.z.forEach((v,i)=>P().zhas[i]=v);G.body=G.body.filter(b=>!b.ukol||!U.z[b.i])},text:G=>`${G.plU.n} of 4 stations put out`,ik:'svice',proc:()=>'The screen stays shut while the stations burn',cile:G=>P().zast.map((q,i)=>({x:q[0],z:q[1],ik:'svice',m:misto_(...q),i})).filter(q=>!G.plU.z[q.i])}};
+// díly mostu dosedly: z propasti je podlaha
+function most(){for(const k of P().most.k){S.t[k]=1;S.data[k*4]=1}S.mapT.needsUpdate=true}
 function srdce(G){const q=P().srdce;G.body.push({typ:'zvl',ukol:1,n:'The Clapper',t:'Still warm. It is heavier than it looks.',c:'#ffb070',mod:'hutSrdce',x:q[0],z:q[1]-2.4,m:misto_(q[0],q[1]-2.4),p:0,bot:1,f:b=>{b.pryc=1;G.plU.n=3;ruch('klic');C.ui.vzal('The clapper',true);C.ui.hud(G)}})}
 function poloha(v){let s=v.d;const k=P().kol;for(let i=0;i<k.length-1;i++){const[a,b]=k[i],[c,d]=k[i+1],l=hypot(c-a,d-b);if(s<=l||i==k.length-2){const u=min(1,s/(l||1));v.x=a+(c-a)*u;v.z=b+(d-b)*u;v.a=atan2(c-a,d-b);return}s-=l}}
 const misto_=(x,z)=>C.G.mist[max(0,S.mist(x,z))];

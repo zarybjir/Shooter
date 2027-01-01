@@ -1,7 +1,7 @@
 # Hrobník
 
 ## Účel
-Rychlá akční střílečka pro krátké, pokaždé jiné běhy. Hráč sestupuje kobkou místnost po místnosti (nebo přežívá vlny), skládá zbraně, duše, relikvie a dovednosti a mezi běhy odemyká další obsah. Závisí na uhýbání, míření a na tom, co z nabídky poskládá.
+Rychlá akční střílečka pro krátké, pokaždé jiné běhy. Hráč sestupuje souvislými patry pod farností (nebo přežívá vlny), skládá zbraně, duše, relikvie a dovednosti a mezi běhy odemyká další obsah. Závisí na uhýbání, míření a na tom, co z nabídky poskládá.
 
 ## Prostředí
 Prohlížeč s WebGL 2: počítač, Legion Go S, telefon. Three.js 0.180 uložený v `navrh/lib`, vlastní ES moduly bez sestavení. Trvalý postup, kniha a volby v localStorage (`hrobnik.meta1`), hra funguje i bez něj.
@@ -12,7 +12,7 @@ Prohlížeč s WebGL 2: počítač, Legion Go S, telefon. Three.js 0.180 uložen
 - Postup je uložený v aplikaci na daném zařízení, mezi zařízeními se nepřenáší.
 
 ## Režimy
-- **Descent (sestup, hlavní):** tři patra farnosti, na každém kolem deseti místností v mřížce 4×3. Síně jsou velké (kolem 1100 m² volné plochy) a každá má vlastní půdorys, jméno a jednu velkou věc, která změní celou místnost (`sine.js`). Souboj začne vstupem, mříže se zavřou do vyčištění. Tři vyčištěné síně otevřou trůnní sál s bossem, zbytek patra je dobrovolný a posiluje. Na mapě je vidět odměna sousedních místností, takže cesta je volba.
+- **Descent (sestup, hlavní):** tři patra farnosti. Každé je jedno souvislé místo s vlastním konceptem, dominantou, úkolem a asi čtrnácti pojmenovanými místy, která do sebe volně přecházejí (vzor Diablo a Path of Exile). Mříže se zavírají jen v síni bosse. Nepřátelé stojí předem v houfech, na patře jsou dva až tři houfy s vůdcem a jeden vzácný nepřítel se jménem, který má klíč od pokladny. Cestu k bossovi otevře úkol patra, ostatní odbočky jsou dobrovolné. Mapa je skutečný půdorys toho, co hráč prošel, a jde zapnout přes hru (Tab). Hlubiny a vedlejší patra zůstávají z místností.
 - **Vigil (hlídka):** původní vlny na otevřené mapě, tři patra po pěti vlnách a boss. Mezi vlnami křižovatka: tři brány se složením vlny, úkolem, ztížením a odměnou.
 - **Daily dig (denní běh):** stejný sestup, zbraně, znamení a povolání pro všechny v daný den, počítá se skóre.
 - Zbraně, strom, duše, relikvie, skutky a kaple jsou pro oba režimy společné.
@@ -34,7 +34,8 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - Každá hloubka má dvě podoby a na schodech se mezi nimi volí: hřbitov nebo zatopená ves (příliv), katakomby nebo solný důl (sůl z krystalů zpomaluje a zraňuje mrtvé), kostnice nebo zvonařská huť (odpich bronzu). Bossů je deset, na každé podobě se střídají dva.
 - Kde hrdina zemře, tam v dalším běhu najde vlastní hrob. Kdo ho vykope, bojuje se svým předchůdcem a vybere si jednu z jeho věcí.
 - Běh má kolem deseti úrovní, deseti až třinácti relikvií a čtyřiceti výběrů (dřív 25, 32 a 63). Každá věc je výrazně silnější. Boss dává na výběr vlastní trofej.
-- Místnosti: souboj, úkol, strážce (nese klíč), zamčená pokladna, kramář, událost, oltář krve nebo studna, tajná komora za popraskanou zdí, trůnní sál.
+- Patra a jejich úkoly: Krypty (hřbitov kolem mauzolea, rozeznít tři hrobní zvonky), Utopená ves (ulice a kostel v laguně, najít kliku a zvednout stavidlo), Katakomby (ochozy kolem šachty, třemi rumpály spustit most na ostrov), Solný důl (jeskyně se solným sloupem, dotlačit vozík s prachem k zátce), Katedrála (loď, ambit a krypta, zhasnout čtyři zastavení), Huť (pec a kanály kovu, odlít srdce zvonu a donést ho na dvůr).
+- Odměny leží na místě od začátku: hlavní u důležitých míst, čtyři truhly, studna a oltář v odbočkách. Vůdci a vzácný nepřítel upustí svou tam, kde padnou. Po vyčištění místa se nic neotevírá.
 - Úkoly: vyčistit, přežít, ulovit označené, držet obřadní kruh, vykopat označené hroby.
 - Ztížení místnosti nebo brány (9) dávají lepší odměnu. Událostí s volbou je 13, k tomu pět vzácných (asi jedno setkání z deseti).
 - Nepřátelé jsou v obou režimech stejní: horda a mezi ní těžší druhy, strážci s aurou. V kobce jich útočí najednou víc, protože je místnost omezená.
@@ -180,6 +181,7 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - 1. 1. 2027: rozehraný běh se ukládá mezi síněmi a jde v něm pokračovat. Esc na dvoře otevírá pauzu. Nastavení má hlasitost, otřesy, záblesky, velikost textu, kvalitu, míření, klávesy, ovladač a zálohu postupu.
 - 1. 1. 2027: mezi místnostmi se chodí, neteleportuje (kvůli provázku a pocitu z podzemí). Neznámá místnost je černá, při vkročení do chodby se rozsvítí v plné kvalitě. Důvod: náhradní střecha vypadala jako nedodělaná místnost v nízkém rozlišení.
 - 1. 1. 2027: hráč má jen jednu zbraň, tu v ruce. Létající zbraně a štafeta se ruší (uživatel je nechtěl, rozmělňovaly souboj). Nalezená zbraň nahradí nesenou a převezme její stupně, stará dá duši, stejná ji vylepší. Karta ukazuje rozdíl síly proti nesené. Co dřív sílilo létající zbraně, teď posiluje duchové výstřely: Haunting je šance, že přízrak zopakuje výstřel (60 % síly). Výkon létajících zbraní přešel do zbraně v ruce (`RUKA`, kratší přebití). Tlačítko přepnutí je volné.
+- 1. 1. 2027: síně a chodby v sestupu nahradila souvislá patra (`plan.js`, `planHra.js`). Plán každého patra je navržený rukou, zrcadlí se a losuje se obsazení. Důvod: uživatel nechtěl systém chodeb a místností, patra působila genericky.
 - 1. 1. 2027: zdmi neprojde nikdo, ani přízrak a netopýr (působilo to jako chyba). Vzor pro patra jsou dungeony v Diablu a Path of Exile: souvislá mapa, houfy předem, žádné mříže po každé síni.
 - 1. 1. 2027: původní ruchy a zvon jsou zpět (vypočtené ruchy uživateli nezněly), do podzemí se jde s jednou zbraní, druhou dá první síň. Většina síní je volná aréna: velký mechanismus mají nejvýš dvě na patře, v aréně je nejvýš pět předmětů. Důvod: v každé síni bylo průměrně 13 překážek a mechanismus, na souboj nezbývalo místo.
 - 1. 1. 2027: čistá obrazovka a klidné efekty jsou výchozí (plné jdou zapnout v nastavení). V boji zmizí mapa a tlačítka, nadpis a úkol se ukážou jen při změně. Důvod: naráz svítilo kolem patnácti ukazatelů a vlastní efekty přebíjely nepřátele.
