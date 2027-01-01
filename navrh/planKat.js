@@ -40,7 +40,7 @@ const STYL={kde:1,jm:'kat',boss:{w:28,h:14,c:7,pas:20,druh:8,brana:33,most:1,n:'
  obsah:{
  schody(P,m){kus(P,m,'katRakve',1.4);sv(P,m.x,m.z,9)},
  predpoli(P,m){const J=[];kus(P,m,'katHromada',1.6,{},J);kus(P,m,'katRakve',1.4,{l:9},J)},
- kostnice(P,m){for(let i=0,J=[];i<5;i++){const q=P.misto(m,2,{cesta:0,kraj:1,od:J,l:5.5});if(!q)break;J.push({x:q[0],z:q[1]});P.hraz(rn()<.6?[[q[0]-3.3,q[1]],[q[0]+3.3,q[1]]]:[[q[0],q[1]-3.3],[q[0],q[1]+3.3]],{n:'katLebky',l:2.2,t:6,sir:.95})}},
+ kostnice(P,m){for(let i=0,J=[];i<5;i++){const q=P.misto(m,2,{cesta:0,kraj:1,od:J,l:5.5});if(!q)break;J.push({x:q[0],z:q[1]});P.hraz(rn()<.6?[[q[0]-3.3,q[1]],[q[0]+3.3,q[1]]]:[[q[0],q[1]-3.3],[q[0],q[1]+3.3]],{zdi:1,n:'katLebky',l:2.2,t:6,sir:.95})}},
  kaple(P,m){const q=P.misto(m,2,{cesta:0,kraj:1,n:150,nej:[m.x,m.z-20]});if(!q)return;P.st('katOltar',q[0],q[1],{r:1.8});m.kam=q;sv(P,q[0],q[1]+3,10,'#ffc878',1,2.4);const J=[{x:q[0],z:q[1]}];for(let i=0;i<3;i++)kus(P,m,'katHrobka',1.9,{l:6,st:{a:rs(-.1,.1),r:0,rr:[[-1,0,1],[1,0,1]]}},J)},
  cisterna(P,m){const J=[];kus(P,m,'katRoura',1.3,{st:{a:0}},J);sv(P,m.x,m.z,9,'#90d8c0',.8,1)},
  ochoz(P,m){const J=[];kus(P,m,'katRakve',1.4,{},J);kus(P,m,'katHromada',1.5,{l:9},J)},
