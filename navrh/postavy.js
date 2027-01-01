@@ -1,3 +1,5 @@
+import {kovani,povrch} from './kovani.js';
+import {tlama,kuze} from './tlama.js';
 import {dilna} from './dilna.js';
 import{stinLebky,des}from'./des.js';
 import{TELA}from'./tela.js';
@@ -279,7 +281,9 @@ export function rukojet(k,{uch,uP}){const[gx,gz]=uch.g[0],a=uch.sk,C=cos(a),S=si
 const HOT=[];let fronta=[],poPostaveni=null;
 export const poDilu=f=>poPostaveni=f;
 function postav(sc,p,d,novy){const ct=/^(pes|kun)$/.test(p)?2:p=='pavouk'?4:1,n=POC[p]||POCF[p]||POCK[p]||0,mr=Math.random;let s=p.length*977+d.length*131+d.charCodeAt(0)*31+p.charCodeAt(0);Math.random=()=>(s=(s*16807+11)%2147483647)/2147483647;// vlastní náhoda: díl může vzniknout i uprostřed losování mapy
- try{const k=new Kus({hu:(POC2[p]?.85:p=='hrob'&&ZBR[d]?1.15:HU[p]||.95)*(TELA[p]?.[d]?d=='hlava'?.9:.78:1)});D[p][d](k);if(!novy){des(k,p,d);zruda(k,p,d);rubas(k,p,d)}NX[p]?.[d]?.(k);if(p=='hrob'&&d!='revo'&&UCHY[d]?.uch?.sp&&UCHOPY[d])rukojet(k,UCHY[d]);
+ try{if(p==="hrob"&&(d==="brok"||d==="svice"||d==="puska"||d==="hromn")){const q=new Dil(sc,kovani(d),12,{post:1});q.m[0].material=povrch(q.m[0].material,d);HOT.push(q);poPostaveni?.(q.m[0]);return q}
+ if(p==="hrob"&&d==="lebk"){const q=new Dil(sc,tlama(),12,{post:1});q.m[0].material=kuze(q.m[0].material);HOT.push(q);poPostaveni?.(q.m[0]);return q}
+ const k=new Kus({hu:(POC2[p]?.85:p=='hrob'&&ZBR[d]?1.15:HU[p]||.95)*(TELA[p]?.[d]?d=='hlava'?.9:.78:1)});D[p][d](k);if(!novy){des(k,p,d);zruda(k,p,d);rubas(k,p,d)}NX[p]?.[d]?.(k);if(p=='hrob'&&d!='revo'&&UCHY[d]?.uch?.sp&&UCHOPY[d])rukojet(k,UCHY[d]);
  const q=new Dil(sc,zapec(k.hotovo(),{blato:/^(bot|suk)$/.test(d)?.22:d=='hol'?.12:0}),POC2[p]?POC2[p][d]:Math.ceil(n*(NAS[d]||NASF[d]||NAS[d.replace('2','')]||NASF[d.replace('2','')]||1)*(/ste|hol/.test(d)?ct:1)*1.5)+6,{post:1});HOT.push(q);poPostaveni?.(q.m[0]);return q}finally{Math.random=mr}}
 export function priprav(sc){Object.assign(D,D2);for(const p in ZR)Object.assign(D[p],ZR[p]);const nove=nasadNove();for(const Z of[TELA,BOSSOVE])for(const p in Z)for(const d in Z[p]){(D[p]||(D[p]={}))[d]=Z[p][d];nove.add(p+'.'+d)}
  for(const p in D){const o=P[p]={};for(const d in D[p]){fronta.push([o,d]);Object.defineProperty(o,d,{enumerable:true,configurable:true,get(){const v=postav(sc,p,d,nove.has(p+'.'+d));Object.defineProperty(o,d,{value:v,enumerable:true,configurable:true,writable:true});return v},set(v){Object.defineProperty(o,d,{value:v,enumerable:true,configurable:true,writable:true})}})}}}
