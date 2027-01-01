@@ -2,7 +2,7 @@
 // Hlavní patro se odloží stranou (S.odloz) a po návratu se vrátí přesně tak, jak bylo. Tajná místa a jejich bossové používají totéž, jsou v tajni.js.
 // Záznam v MIST: n, v (jméno a věta), kde (kus farnosti: zdi a nálada), tt(T) úprava témat, plan() osnova {M,H} pro kobka.js, zacni(v), krok(v,dw), kresli(v,…), vstup(v,m), lopata.
 import{abs,sin,cos,atan2,hypot,PI,min,max,R,round,los,mich,D,mira,uh}from'./pomoc.js';import{ruch,zvuk}from'./zvuk.js';import{Kus,Dil}from'./jadro.js';import{TEMATA}from'./krajina.js';import{RE}from'./relikvie.js';import{ZB}from'./zbrane.js';
-import{tajna}from'./tajni.js';
+import{tajna}from'./tajni.js';import{svet}from'./seminko.js';
 const T2=2*PI;
 // osnova z popisu místností: [bx,by,w,h,tem,tvar,typ] a spojů [a,b] podle pořadí
 export const osnova=(l,sp=[])=>{const M=l.map(([bx,by,w,h,t,tvar,typ='vedl'],id)=>({id,bx,by,sir:typ=='boss'||w>21?2:1,typ,dv:[],dal:id,roz:[w,h],temN:t,tvar})),H=sp.map(([a,b],id)=>{const p=M[a],q=M[b],h={id,a:p,b:q,ax:p.bx,ay:p.by,bx:q.bx,by:q.by};p.dv.push(h);q.dv.push(h);return h});return{M,H}};
@@ -96,8 +96,8 @@ function osad(){const G=C.G;TJ.osad();if(G.vedl||G.kde==6||G.patro>2&&R()<.4)ret
 // kruh vede na vedlejší patro; q = pevné místo
 function vchod(m,id,o={}){const W=MIST[id];m.vst=id;const b=C.zv.kruh(m,{n:W.n,t:W.v,c:W.c,mod:W.mod,ik:o.ik||{studna:'m_studna',hostinec:'srdce',cizi:'ukol_hrob',vez:'ep_zvonik'}[id]||'hvezda',bot:.55,f:b=>{b.pryc=1;vstup(id,b)},...o});return b}
 function vstup(id,b){const G=C.G,h=G.h,W=MIST[id],g={};for(const k of ULOZ)g[k]=G[k];const obn=S.odloz();G.minc.forEach(c=>{G.mince+=c.n||1});for(const k of VYN)G[k]=[];C.ef?.vymaz();const v=G.vedl={id,W,g,obn,x:b?.x??h.x,z:b?.z??h.z,mod:b?.mod,m:b?.m};G.navs=(G.navs||0)+1;G.kde=W.kde;G.zv=null;G.taj=null;G.boj=null;G.boss=null;G.snura=null;G.noc=0;G.hlad=0;G.ukol=null;G.klon=null;G.vir=null;G.pril=null;
- const O=W.plan();O.tt=W.tt?W.tt(TEMATA[W.kde]):null;S.generuj(G.patro,'kobka',W.kde,O);G.mist=S.K.mist;G.hrany=S.K.hrany;G.body=[];G.jamy=[];G.m=G.mb=null;G.vyc=0;G.bud=0;G.V={n:'',t:0,tr:0,pu:0,ko:0,d:1e9};for(const m of G.mist){m.stav='klid';m.vid=m.zn=0;m.n=W.n}
- const s=G.mist[0];h.x=s.x;h.z=s.z;postav();zvuk.klid=true;zvuk.tempo=1;W.zacni(v,C);S.ob=[...S.ob];S.pole(h.x,h.z,1);C.kob.vstup(s);W.vstup?.(v,s,C);C.ui.inkoust?.();C.ui.nadpis(W.n);if(!C.sim)G.casy.push({t:1.6,f:()=>C.ui.epitaf?.(W.n,W.v)});C.ui.hud(G);ruch('hrob')}
+ const O=svet('vp'+id+G.patro,()=>W.plan());O.tt=W.tt?W.tt(TEMATA[W.kde]):null;svet('ve'+id+G.patro,()=>S.generuj(G.patro,'kobka',W.kde,O));G.mist=S.K.mist;G.hrany=S.K.hrany;G.body=[];G.jamy=[];G.m=G.mb=null;G.vyc=0;G.bud=0;G.V={n:'',t:0,tr:0,pu:0,ko:0,d:1e9};for(const m of G.mist){m.stav='klid';m.vid=m.zn=0;m.n=W.n}
+ const s=G.mist[0];h.x=s.x;h.z=s.z;postav();zvuk.klid=true;zvuk.tempo=1;svet('vz'+id+G.patro,()=>W.zacni(v,C));S.ob=[...S.ob];S.pole(h.x,h.z,1);C.kob.vstup(s);W.vstup?.(v,s,C);C.ui.inkoust?.();C.ui.nadpis(W.n);if(!C.sim)G.casy.push({t:1.6,f:()=>C.ui.epitaf?.(W.n,W.v)});C.ui.hud(G);ruch('hrob')}
 function postav(){const G=C.G,h=G.h;h.vx=h.vz=0;h.y=0;h.sk=0;h.kop=null;h.a=PI;C.yaw=PI;h.bx=h.x;h.bz2=h.z;h.nez=1;for(const w of h.zbr)w.dx=null;C.skok=1;C.ui.propad();C.ef?.vymaz()}
 function zpet(){const G=C.G,h=G.h,v=G.vedl;if(!v)return;G.minc.forEach(c=>{G.mince+=c.n||1});for(const k of VYN)if(k!='skv')G[k]=[];v.obn();Object.assign(G,v.g);G.vedl=null;G.boj=null;G.boss=null;C.ui.boss(G,null);G.bezLop=0;G.hlad=0;h.x=v.x;h.z=v.z+1.9;if(S.srazka(h,.38)==1){h.x=v.x;h.z=v.z}postav();if(v.mod)G.body.push({typ:'deko',mod:v.mod,x:v.x,z:v.z,m:v.m,p:0});S.pole(h.x,h.z,1);zvuk.klid=true;zvuk.tempo=1;C.zmn?.();C.ui.inkoust?.();C.ui.mapaK?.();C.ui.hud(G);ruch('zlomek');v.W.po?.(v,C)}
 let mp=null;

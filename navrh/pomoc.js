@@ -1,5 +1,7 @@
 // Drobná matematika společná pro všechny moduly.
-export const{abs,sin,cos,atan2,hypot,PI,min,max,random:R,exp,floor,round}=Math;
+export const{abs,sin,cos,atan2,hypot,PI,min,max,exp,floor,round}=Math;
+// čte Math.random až při volání, aby ji seminko.js mohl pro náhodu světa vyměnit
+export const R=()=>Math.random();
 // měřítko síly podle pořadí vlny (0 = první): výdrž nepřátel a bossů, lopata a zařízení, relikvie, speciální útoky, zranění hrdiny
 // Tempo boje: méně, ale odolnějších nepřátel a pomalejší pohyb, aby šlo stát a bojovat, ne jen utíkat. Všechno je tady na jednom místě.
 // cena = kolikrát dražší je nepřítel v rozpočtu místnosti a vlny; o totéž víc dá zkušeností a mincí, takže odměna za běh zůstává.

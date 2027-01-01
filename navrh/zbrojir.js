@@ -90,4 +90,4 @@ function kresli(X,F,P,sv,zare,na,t){const G=C.G;for(const q of G.prst){const u=q
  for(const e of G.foes){if(!(e.hreby>0||e.lad>G.t)||e.sn>0||!na(e.x,e.z))continue;for(let i=0;i<min(6,e.hreby||0);i++){const a=i*2.4+e.x;F.hrebik.dej(e.x+sin(a)*e.r*.75,(.7+i%3*.35)*(e.s||1),e.z+cos(a)*e.r*.75,1,.2,a+PI,0)}if(e.lad>G.t)X.kruh.dej(e.x,.06,e.z,e.r*1.5+.08*sin(t*22+e.x),1,e.r*1.5,0,0,0,'#7ef0e8',.55)}
  // natahovaný luk
  const h=G.h,q=h.tah;if(q>.05&&C.zb().s.tah&&!C.fp){const r=1.7-1*min(1,q);X.kruh.dej(h.x,.06,h.z,r,1,r,0,0,0,C.zb().s.bar,.25+.6*q)}}
-return{salva,pohyb,zasah,poloz,toc,krok,druhe,kresliS,kresli}}
+return{salva,zasad,pohyb,zasah,poloz,toc,krok,druhe,kresliS,kresli}}

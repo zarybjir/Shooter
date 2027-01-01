@@ -31,16 +31,18 @@ const J=['Agnes','Walter','Edith','Samuel','Ruth','Amos','Hester','Josiah','Mabe
 P=['Toll','Marrow','Finch','Dray','Pike','Ashby','Croft','Quill','Sedge','Larkin','Bram','Hollis','Varley','Stoker','Thorne','Mudd','Penny','Garrow','Lamb','Oake','Fell','Tarn','Weir','Hobb','Shale','Pruitt','Coyle','Wick','Nettle','Brack'],
 K=['Got up tonight.','Does not want to go back down.','Has forgotten its own name.','Dead for sixty years. Wide awake.','Heard the bell and got up.','Has come back twice already.','Never believed in any of this.','Went to bed alive.','Outlived its own grave.','Still thinks it is Sunday.','Buried with a knife, just in case.','Remembers dying. Did not like it.','Is looking for the living.','Came up for air.'];
 export const osoba=()=>({n:`${los(J)} ${los(P)}`,k:los(K)});
-// příběh: sedm stránek po řadě (p0 až p6), každý běh s poraženým bossem odkryje další, a dva konce. [název, text]
+// příběh: sedm stránek po řadě (p0 až p6), každý běh s poraženým bossem odkryje další, a tři konce. [název, text]
+// Čtvrtá stránka zahájí druhé jednání na dvoře, šestá dovolí Nell zeptat se (hlasyVyber.js).
 export const PRIBEH=[
-['Death','Death used to be a person. It knocked once at every door, and it was never late.'],
+['Death','Death used to be a person. It knocked at every door, three times, and it was never late.'],
 ['The trap','An old cult did not want to die. One winter they waited for it, with ropes.'],
 ['The grave','They buried it alive, deeper than anyone had ever dug. They tied a bell to it, and they stayed to keep watch.'],
-['The gift','After that nobody died. People called it a miracle. The cult never told them.'],
-['The price','Then the dead began to climb back up. There was nobody left to lead them away.'],
-['Tonight','For every living person there are a hundred dead. Tonight all of them are awake.'],
-['The digger','The cult needed someone to dig the grave. The spade fits your hands.']];
+['The digger','None of them knew how to dig. So they asked a gravedigger. He did not ask what was in the box.'],
+['The reason','His daughter was ill that winter, and the doctor had stopped coming. They told him that nobody would have to die.'],
+['The price','They kept their word. She did not die. She did not get better, either. Nobody did.'],
+['Tonight','The bell is ringing. The same man is coming down, with the same spade.']];
 export const KONCE=[
-['You let Death out','By morning the dead lay still. People will die again, one at a time, as they always did. It thanked you, and knocked at your door first.'],
-['You cut the string','The bell went silent. Nobody will ever die again. The cult got what it wanted, and by morning there was no room left for the living.']];
+['You let Death out','It walked up to the yard with you. Nell had her coat on. By morning the dead lay still, and people could die again, one at a time, as they always had.'],
+['You cut the string','The bell went silent. Nobody will ever die again. Nell is still in her chair. The dead came as far as the fence, and they stayed.'],
+['You took its place','You have the list now. You knock three times at every door, and you are never late. You did your own house first.']];
 export const strana=k=>/^konec/.test(k)?KONCE[+k.slice(-1)]:PRIBEH[+k.slice(1)];

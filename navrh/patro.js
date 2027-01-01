@@ -47,7 +47,7 @@ const BOJ_=new Set(['boj','ukol','straz']);
 function posun(){const G=G_(),z=G.zv;if(z.hot)return;let n=z.dal;if(n==G.m){z.od=null;const l=soused(z.m).filter(m=>BOJ_.has(m.typ)&&m!=G.m);if(!l.length)return;n=los(l)}z.od=z.m;z.m=n;n.zn=1;if(n.stav=='hotovo'||n.stav=='klid'&&!n.utop){n.stav='nova';n.pru=1;n.uk=null}kam();ruch('zvonecek2');C.ui.mapaK?.()}
 // ---------- háčky ze sestupu ----------
 // je poslední místnost otevřená?
-const otevreno=()=>{const G=G_(),z=vlajka();return z.zvon||(z.typ=='peceti'?z.l.every(m=>m.stav!='nova'&&m.stav!='boj'):G.vyc>=K().PECETI)};
+const otevreno=()=>{const G=G_(),z=vlajka();return z.zvon||!G.mist.some(m=>m.stav=='nova'&&m.typ!='boss')||(z.typ=='peceti'?z.l.every(m=>m.stav!='nova'&&m.stav!='boj'):G.vyc>=K().PECETI)};
 const proc=()=>{const G=G_(),z=vlajka();if(z.typ=='peceti'){const n=z.l.filter(m=>m.stav=='nova').length;return`Sealed. ${n} marked ${n==1?'hall keeps':'halls keep'} it shut`}const n=K().PECETI-G.vyc;return`Sealed. Clear ${n} more ${n==1?'hall':'halls'}`};
 function zacatek(m){const G=G_(),z=vlajka();if(z.typ=='pruvod'&&!z.hot&&z.m==m){z.hot=m;const e=K().strazce(m);if(m.pru){m.b.H*=.35;m.b.T*=.4}if(!C.sim)G.casy.push({t:.5,f:()=>C.ui.vzal('The procession is here',true)});e.pru=1}
  if(m.typ=='boss'&&G.boss){const l=[G.boss,G.boss.druh].filter(Boolean);if(z.shoz)for(const e of l)e.hp=max(1,e.hp*.8);if(z.zvon)for(const e of l){e.hp=e.max*=1.22}}}

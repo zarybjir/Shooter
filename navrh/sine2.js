@@ -1,6 +1,6 @@
 // Další velké síně. Stejný zápis jako v sine.js: jméno, nápověda, tvar podlahy a rozmístění. Pravidla a modely mechanismů jsou v mechanismy2.js.
 // OBST = překážky, které mechanismus v klidu tvoří, VOLNO = kde kolem něj nesmí stát nic jiného.
-const{PI,abs,round,min,max,random,hypot,sin,cos,atan2,sqrt}=Math,TS=2;
+const{PI,abs,round,min,max,hypot,sin,cos,atan2,sqrt}=Math,random=()=>Math.random(),TS=2;
 const blok=(M,u,v,w,h)=>{const x=round(u*M.w-w/2),y=round(v*M.h-h/2);for(let b=0;b<h;b++)for(let a=0;a<w;a++)M.zed(x+a,y+b)};
 const svetla=(M,l)=>{for(const[u,v]of l)M.rek(round(u*(M.w-1)),round(v*(M.h-1)),M.S.S.vyb)};
 // je kolem bodu (jednotky světa) jen volná podlaha, žádný průchod?

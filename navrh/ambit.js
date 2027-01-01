@@ -1,5 +1,5 @@
 // Čtyři skutečně průchozí brány. Šířka pilíře odpovídá jednomu políčku mapy.
-import {Kus,Dil} from './jadro.js';
+import {Kus,Dil} from './jadro.js';import{MISTO}from'./mista.js';
 const {sin,cos,PI}=Math,sv='#aca291',tm='#696368',zl='#a7874c',oc='#36343a';
 export const brany=[[0,-9,0],[0,9,PI],[15,0,-PI/2],[-15,0,PI/2]];
 export function zaklady(t,w,cx,cz){
@@ -212,7 +212,7 @@ export function okoli(S,fp,nb,cx,cz){
   if(n!=1||!S.kb&&Math.hypot(x-93,z-31)<11)continue;
   const a=Math.hypot(x-S.K.cx,z-S.K.cz);
   if(!S.kb&&a<6.45)continue;
-  if(!S.kb&&a<8.7&&v<.65||v<.064||v<.27&&S.pt%3==0&&S.tem[S.i(i,j)]==1)
+  if(!S.kb&&a<8.7&&v<.65||v<.064*(MISTO[S.P]?.trsy??1)||v<.27&&S.P==0&&S.tem[S.i(i,j)]==1)
    d.housti.dej(x,0,z,.54+v,0,i+j,0,fp?1:.64,.84);
  }
 }
