@@ -1,6 +1,6 @@
 // Původní ruchy: krátké tóny a šum vyráběné přímo při přehrání. Jsou výchozí (volba rst v nastaveni.js), protože mají jasný úder; vypočtené ruchy z hudbaRuchy.js jsou druhá možnost.
 // Zvon po úderu lopatou (zvon) je z první verze hry, neměnit.
-let sum=null,A=null,kam=null;
+let sum=null,A=null,kam=null,fl_=0;
 function t1(f,t,d,ty,v,f2=f){const o=A.createOscillator(),g=A.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);if(f2!=f)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.setValueAtTime(v,t+d*.55);g.gain.exponentialRampToValueAtTime(.0004,t+d);o.connect(g).connect(kam);o.start(t);o.stop(t+d+.01)}
 function s1(t,d,v,f,q,ty,f2){const s=A.createBufferSource(),g=A.createGain(),x=A.createBiquadFilter();s.buffer=sum;s.loop=true;x.type=ty;x.Q.value=q;x.frequency.setValueAtTime(f,t);if(f2!=f)x.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0004,t+d);s.connect(x).connect(g).connect(kam);s.start(t,Math.random()*.6);s.stop(t+d)}
 let T0=0;const S=(f,f2,d,ty,v,z=0)=>t1(f,T0+z,d,ty,v,f2),N=(d,v,f,f2=f,q=1,ty='bandpass',z=0)=>s1(T0+z,d,v,f,q,ty,f2),blesk=()=>{N(.12,.35,5200,1200,.8);S(1800,220,.09,'sawtooth',.13)};
