@@ -1,4 +1,3 @@
-import {letHavrana} from './letHavrana.js';
 // Relikvie: platí pro celý běh. [název, popis, vzácnost]; vzácnost 1 běžná, 2 vzácná, 3 prokletá (silná, ale s cenou)
 import {letHavrana} from './letHavrana.js';
 import{mira,sin,cos,atan2,hypot,PI,min,max,R,los,D}from'./pomoc.js';import{ruch}from'./zvuk.js';import{ZB}from'./zbrane.js';import{RE2,relikvie2}from'./relikvie2.js';import'./ikony_znovu.js';
