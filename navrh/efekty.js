@@ -73,7 +73,7 @@ function vybuchD(x,z,q,c,f){const sl=f?.7:1,g=q*sl;
  for(let i=N(8+q*3);i--;){const a=R()*6.283,v=1+R()*3.5;p(D.kour,x+sin(a)*q*.25,.6+R()*.6,z+cos(a)*q*.25,sin(a)*v,1+R()*1.6,cos(a)*v,.7+R()*.6,q*.3,q*(.6+R()*.4),i%3?'#8d836f':'#3e393b',(f?.28:.5)/max(1,q*.55),-.2,2.2,.25,R()*.05,0,(R()-.5)*2)}
  for(let i=N(9+q*2);i--;){const a=R()*6.283,v=q*(2.6+R()*2);p(D.kour,x+sin(a)*q*.3,.18,z+cos(a)*q*.3,sin(a)*v,.25,cos(a)*v,.4+R()*.4,q*.1,q*.34,'#9a8d7c',.34,0,3.2,.1,0,0,(R()-.5)*2)}
  for(let i=N(9+q*5);i--;){const a=R()*6.283,v=5+R()*8;p(D.ulomek,x,y_,z,sin(a)*v,3+R()*6,cos(a)*v,.8+R()*.7,.06+R()*.06,.05,i%3?'#e6dac0':'#6a6058',1,24,.9,0,0,0,(R()-.5)*22)}
- for(let i=N(8+q*5);i--;){const a=R()*6.283,v=5+R()*9;p(D.jiskra,x,y_,z,sin(a)*v,2+R()*7,cos(a)*v,.3+R()*.4,.035,.01,c,1,18,1.2,0,0,.036)}
+ for(let i=N(6+q*3);i--;){const a=R()*6.283,v=5+R()*9;p(D.jiskra,x,y_,z,sin(a)*v,2+R()*7,cos(a)*v,.3+R()*.4,.035,.01,c,1,18,1.2,0,0,.036)}
  kresba(Z.spalenina,x,z,q*.8,4,'#2a2624',.9);horko.push({ty:1,x,y:.75,z,r:q*1.1,t:0,m:.2,s:.45})}
 const y_=.8;function vybuch(x,z,r0,c='#ff8a2a',o={}){if(C.sim)return;const q=min(r0,5),led=o.led,y=.75,f=F1(),sl=f?.7:1;
  // barevný výbuch (duše, jed, jiskry kadidla) nemá ohnivou kouli té barvy: bílý záblesk, tmavý kouř a cáry duše letící od středu
@@ -93,7 +93,7 @@ const y_=.8;function vybuch(x,z,r0,c='#ff8a2a',o={}){if(C.sim)return;const q=min
  for(let i=N(4+q*1.7);i--;){const a=R()*6.283,v=.6+R()*1.8;p(D.kour,x+sin(a)*q*.3,.7+R()*q*.35,z+cos(a)*q*.3,sin(a)*v,1.6+R()*2.2,cos(a)*v,1+R()*.8,q*.3,q*(.75+R()*.45),'#4a4440',f?.34:.5,0,1.3,.35,.1+R()*.16,0,(R()-.5)*1.4,.75)}
  // prach po zemi
  for(let i=N(7+q*2);i--;){const a=i*2.4+R(),v=q*(2.4+R()*1.6);p(D.kour,x+sin(a)*q*.35,.22,z+cos(a)*q*.35,sin(a)*v,.25,cos(a)*v,.5+R()*.45,q*.14,q*.42,'#8a7a68',.3,0,3.2,.1,0,0,(R()-.5)*2)}
- for(let i=N(14+q*9);i--;){const a=R()*6.283,v=5+R()*(9+q*2);p(D.jiskra,x,y,z,sin(a)*v,2+R()*9,cos(a)*v,.4+R()*.7,.045,.016,'#ffb050',1,22,.9,0,0,.036)}
+ for(let i=N(8+q*5);i--;){const a=R()*6.283,v=5+R()*(9+q*2);p(D.jiskra,x,y,z,sin(a)*v,2+R()*9,cos(a)*v,.4+R()*.7,.045,.016,'#ffb050',1,22,.9,0,0,.036)}
  for(let i=N(6+q*3);i--;){const a=R()*6.283,v=1+R()*3;p(D.uhlik,x+sin(a)*q*.4,.6+R(),z+cos(a)*q*.4,sin(a)*v,1.5+R()*2.6,cos(a)*v,1+R()*1.4,.055,.03,'#ff9a40',1,-.6,1.5,.7,R()*.2)}
  for(let i=N(5+q*2);i--;){const a=R()*6.283,v=3+R()*6;p(D.ulomek,x,.5,z,sin(a)*v,4+R()*6,cos(a)*v,.8+R()*.8,.05+R()*.07,.05,'#6a6058',1,24,.8,0,0,0,(R()-.5)*22,.9)}
  kresba(Z.spalenina,x,z,q*.95,5.5,c,.9);horko.push({ty:1,x,y,z,r:q*1.15,t:0,m:.22,s:.5},{ty:0,x,y:y+.6,z,r:q*.9,t:-.05,m:1.1,s:1.1})}
