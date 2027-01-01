@@ -148,6 +148,10 @@ ${st?'':` }else if(znak==9){// pleť: hladká, jen jemné skvrny, bez rýh kůž
  }else if(m==0||m==8){
   vec3 kamen=povrch(u*vec2(.34,-.34),vec2(0.));
   al*=mix(vec3(1.),kamen*kamen*3.1,m==8?.92:.62);
+  // Drobné světlé výstupky a tmavší póry ze stejné mapy jako normála.
+  float zrno=smoothstep(.31,.69,d.z)-.5;
+  al*=1.+.23*zrno;
+  ro=clamp(ro-.12*zrno,.22,1.);
  }else if(m==2){
   vec3 kov=povrch(u*${st?'1.35':'3.8'},vec2(.5,0.));
   ${st?'al=al*(.43+kov*1.12)+li(kov)*.46;ro=clamp(ro+.18-.52*kov.g,.21,.76);':'al=al*(.62+kov*.72)+li(kov)*.13;ro=clamp(ro+.06-.3*kov.g,.24,.7);'}
@@ -165,7 +169,11 @@ ${st?'':` }else if(znak==9){// pleť: hladká, jen jemné skvrny, bez rýh kůž
   float jama=smoothstep(.35,.68,duk*.64+(1.-d.z)*.36);
   if(m==2){
    float rez=smoothstep(.44,.8,jama)*smoothstep(.24,.57,d.w);
-   met*=1.-rez*.88;ro=mix(ro,.84,rez);
+   // Odkryté vystouplé plochy jsou hladší než zoxidované prohlubně.
+   float otir=smoothstep(.51,.76,d.z)*(1.-jama);
+   rez*=1.-otir;
+   met*=1.-rez*.92;ro=mix(mix(ro,.24,otir*.58),.88,rez);
+   al+=vec3(.034,.031,.027)*otir;
    al=mix(al,al*vec3(.69,.24,.085)+vec3(.038,.009,.002),rez*.83);
   }
   ${st?`if(m==0||m==8||m==4||m==9){
@@ -174,12 +182,31 @@ ${st?'':` }else if(znak==9){// pleť: hladká, jen jemné skvrny, bez rýh kůž
    al*=1.08-.42*umouneni;
    al*=mix(vec3(1.),vec3(.77,.71,.62),jama*.48);
    ro=mix(ro,.78,umouneni*.62);
+   if(m==0||m==8){
+    // Voda na svislém zdivu, bez dalšího čtení textury.
+    float stena=1.-smoothstep(.28,.78,abs(normalize(vN).y));
+    float mokro=stena*smoothstep(.53,.81,struzky*.74+jama*.26);
+    al*=mix(vec3(1.),vec3(.61,.70,.76),mokro);
+    ro=mix(ro,.26,mokro*.86);
+   }
   }`:`if(m==1||m==3||m==5||m==10){
    float srazenina=smoothstep(.37,.84,jama*.58+d.w*.42);
    al*=mix(vec3(1.04),vec3(.65,.46,.39),srazenina*.79);
    if(m==1)ro=mix(ro,.42,srazenina*.55);
   }`}
  }
+ #ifdef KOVANI_ZBRANE
+ // Texturované díly mají kód 1 vpředu a 4 na pažbě. Teplé dřevo a zlacení chránit.
+ if(m==1||m==4){
+  float svetlost=max(pigment.r,max(pigment.g,pigment.b));
+  float sytost=(svetlost-min(pigment.r,min(pigment.g,pigment.b)))/max(.08,svetlost);
+  float ocel=(1.-smoothstep(.10,.34,sytost))*smoothstep(.06,.23,svetlost)*(m==1?.86:.22);
+  float oder=smoothstep(.47,.71,d.z)*(1.-smoothstep(.48,.77,d.w));
+  met=mix(met,.72,ocel);
+  ro=mix(ro,.48-.21*oder,ocel);
+  al+=vec3(.048,.045,.04)*oder*ocel;
+ }
+ #endif
  if(znak==8){
   vec2 uv=vP.xy;
   float noise=texture2D(uDet,uv*.87).r,drip=texture2D(uDet,uv*vec2(2.6,.29)).r;
