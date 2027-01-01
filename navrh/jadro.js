@@ -236,8 +236,8 @@ export const mZeme=new T.ShaderMaterial({uniforms:{...U,uStred:{value:new T.Vect
   // pole: provaz obtočený kolem hrobu, tři uzly
   float o=abs(r-5.2-.06*sin(a*3.))-.1;o=min(o,abs(r-4.5)-.05);float b=mod(a+1.0472,2.0944)-1.0472;vec2 z=r*vec2(cos(b),sin(b))-vec2(4.85,0.);return min(o,abs(length(z)-.55)-.09);}
  void hl(){vec2 p=vW.xz,t=floor(p/2.),f=fract(p/2.)*2.;vec2 m=dl(t);bool ven=uVen>.5&&m.x<.5;if(!ven&&pev(m.x)>.5||m.y<.01){vec3 tm=mlha(p)*.6;
-  // neobjevená budova má zvenku břidlicovou střechu
-  if(uVen>.5&&m.x>.5&&m.x<6.5){vec2 q=vec2(p.x*1.3,p.y*1.9);float r=floor(q.y);q.x+=mod(r,2.)*.5+.2*fract(sin(r*7.3)*91.);float id=fract(sin(dot(vec2(floor(q.x),r),vec2(12.98,78.23)))*43758.5),l=smoothstep(.0,.16,fract(q.y))*smoothstep(0.,.07,abs(fract(q.x)-.5)*-1.+.5);vec3 al=vec3(.075,.082,.105)*(.45+.6*id)*(.25+.75*l);vec3 n=normalize(vec3((id-.5)*.3,1.,-.35));tm=okoli(al,0.,.8,n,normalize(cameraPosition-vW))+al*li(uKeyC)*uKeyT*mesic(vW)*.42+al*sv(p)*.5;}
+  // neobjevená místnost je tma, ne rozmazaná náhražka; co v ní je, se ukáže až v plné kvalitě
+  if(m.y<.01&&(uVen<.5||m.x>.5))tm=vec3(0.);
   gl_FragColor=vec4(tm,1.);return;}
  if(uLev>.5){vec4 s=vec4(dl(t+vec2(-1,0)).x,dl(t+vec2(1,0)).x,dl(t+vec2(0,-1)).x,dl(t+vec2(0,1)).x),r=vec4(f.x,2.-f.x,f.y,2.-f.y);vec4 a=texture(uPa,vec3(p/12.,te(p)));vec3 al=a.rgb*a.rgb*1.05;float d=9.;
   bool pr=m.x>7.5,ka=m.x>2.5&&m.x<3.5;

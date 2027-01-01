@@ -103,7 +103,7 @@ function odhod(o,h,q){if(C.sim)return;const a=atan2(o.x-h.x,o.z-h.z);hazej(C.G,h
 return{zasyp,zacni,kopKrok,kopUtni,osad,otevri,chytni,vylez,kraj,cil,krok}}
 // jáma s nepřáteli má zelený obrys, který se se zbývajícím časem stahuje
 export function kresliJamy(C,sv,X,t,na){
- const{G,S}=C;let n=0;
+ const{G,S}=C;let n=0;{const n0=na;if(S.vid)na=(x,z,o)=>n0(x,z,o)&&S.vid[S.i(x/2|0,z/2|0)]}
  // podlaha se vyřízne u osmi nejbližších jam
  for(const j of G.jamy)if(n<8&&na(j.x,j.z,4))U.uJam.value[n++].set(j.x,j.z);U.uJamN.value=n;kresliHlinu(C,S,na);
  for(const j of G.jamy)if(na(j.x,j.z,4)){

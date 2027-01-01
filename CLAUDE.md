@@ -96,6 +96,7 @@
 - Zlatá (`zl`) = jde odrazit, červená = jen uskočit. Předzvěst zadávej přes `nap`, `lah`, `pruh` a `pap`, ty čas samy prodlouží (`ZP`). Útočit smí jen ten, komu to dovolí `c.zb`, `c.da` nebo u hordy `c.hz`.
 - Síla roste s pořadím vlny `G.vi`, křivky jsou v pomoc.js (`rust`, `mira`), násobky zranění od bossů tamtéž v `BOSS_U`. Nový boss potřebuje záznam a změření (`plan=bossove`). Počty nepřátel drží `strop` a `nasad` ve vlny.js.
 - `G.boj` je pravdivé jen během vlny nebo souboje v místnosti, `G.mz` jen na obrazovkách (pravidla tehdy stojí). `G.rez` je `kobka` nebo `vlny`, pořadí síly `G.vi` je společné (v kobce patro*6 + vyčištěné síně).
+- Neznámá místnost je úplně černá a nic z ní se nekreslí (`S.vid`). Jakmile hrdina vkročí do chodby, `rozsvitPred` (sestup.js) ji rozsvítí celou, pravidla (`m.vid`, mapa, souboj) čekají až na vstup. Nic, co kreslíš do místnosti, proto nekresli bez `S.vid`.
 - Souboj patří místnosti `G.mb`, hrdina stojí v `G.m`. Dlaždice 5 je zavřená mříž, 7 popraskaná zeď, viditelnost je v `S.vid` a `data[1]` mapy.
 - Násobky ze ztížení a znamení se skládají do `G.mn` (`slozMn`), nic jiného je nenásobí.
 - Strom má 65 uzlů: větev b má uzly `b*18+j`, 54 a 55 jsou rouby mezi větvemi, 56 až 64 kořeny společné všem povoláním. Druh a data uzlu vrací `data(rem,k)` v talenty.js, místo, rodiče a výlučné dvojice jsou ve stromTvar.js. Účinky dovedností jsou háčky `C.U` v umeni.js. Klíčový uzel jen jeden za běh, stojí dva body.

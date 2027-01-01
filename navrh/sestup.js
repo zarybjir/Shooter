@@ -34,9 +34,12 @@ const p6=G=>G.kde!=6;
 const zav=(g,v)=>{const S=C.S;for(const k of g.k)S.t[k]=v?5:2};
 // volné místo v místnosti aspoň od jednotek od bodu o
 function misto(m,od=0,o=C.G.h,r=.8){const S=C.S,l=m.dl||(m.dl=[...Array((m.y1-m.y0+1)*(m.x1-m.x0+1)).keys()].map(i=>[m.x0+i%(m.x1-m.x0+1),m.y0+(i/(m.x1-m.x0+1)|0)]).filter(([x,y])=>S.rm[S.i(x,y)]==m.id));let b=null,q=-1;for(let g=0;g<60;g++){const[x,y]=los(l);if(S.t[S.i(x,y)]!=1)continue;const X=(x+.2+R()*.6)*TS,Z=(y+.2+R()*.6)*TS;if(od>0&&g<45&&C.G.boj&&m==C.G.mb&&!S.dosah(X,Z))continue;const d=o?hypot(X-o.x,Z-o.z):9;if(S.blizko(X,Z).some(p=>hypot(p.x-X,p.z-Z)<p.r+r)||r>1&&(S.dl(x-1,y)!=1||S.dl(x+1,y)!=1||S.dl(x,y-1)!=1||S.dl(x,y+1)!=1||m.dv.some(h=>h.lane(m).some(([a,b])=>a==x&&b==y))))continue;if(d>=od)return[X,Z];if(d>q){q=d;b=[X,Z]}}return b||(r>1?null:[m.x,m.z])}
-function odkryj(m){const S=C.S,G=C.G;if(m.vid)return;m.vid=m.zn=1;const k=[];for(let y=m.y0;y<=m.y1;y++)for(let x=m.x0;x<=m.x1;x++)if(S.rm[S.i(x,y)]==m.id)k.push(S.i(x,y));S.odkryj(k,m.x0,m.y0,m.x1,m.y1);
+const dlazd=m=>{const S=C.S,k=[];for(let y=m.y0;y<=m.y1;y++)for(let x=m.x0;x<=m.x1;x++)if(S.rm[S.i(x,y)]==m.id)k.push(S.i(x,y));return k};
+// obraz místnosti předem: kdo vkročí do chodby, vidí místnost před sebou hotovou. Pravidla (m.vid, mapa, souboj) se nemění, ta čekají na vstup.
+function rozsvitPred(){const G=C.G,S=C.S,h=G.h,k=S.i(h.x/2|0,h.z/2|0);if(k==S.kPred)return;S.kPred=k;for(const q of G.hrany)if(q.k.includes(k))for(const m of[q.a,q.b])if(!m.vid){const d=dlazd(m);if(S.vid[d[0]])continue;S.odk={m:m.id,x:h.x,z:h.z,t:S.cas()};S.odkryj(d,m.x0,m.y0,m.x1,m.y1)}}
+function odkryj(m){const S=C.S,G=C.G;if(m.vid)return;m.vid=m.zn=1;S.odkryj(dlazd(m),m.x0,m.y0,m.x1,m.y1);
  for(const h of m.dv){const o=h.a==m?h.b:h.a;if(h.tajna&&!h.vid)continue;o.zn=1;h.vid=1;const xs=h.k.map(k=>k%92),ys=h.k.map(k=>k/92|0);S.odkryj(h.k,min(...xs),min(...ys),max(...xs),max(...ys))}}
-function vstup(m){const G=C.G,h=G.h,S=C.S;G.m=m;if(m.stav=='boj')return;if(!m.vid){S.odk={m:m.id,x:h.x,z:h.z,t:S.cas()};odkryj(m);if(m.typ=='tajna'){G.tajnych=(G.tajnych||0)+1;ruch('tajna');C.ui.vzal('Hidden chamber',true)}}C.ui.mapaK?.();if(m.stav=='nova')zacniBoj(m)}
+function vstup(m){const G=C.G,h=G.h,S=C.S;G.m=m;if(m.stav=='boj')return;if(!m.vid){if(!S.vid[dlazd(m)[0]])S.odk={m:m.id,x:h.x,z:h.z,t:S.cas()};odkryj(m);if(m.typ=='tajna'){G.tajnych=(G.tajnych||0)+1;ruch('tajna');C.ui.vzal('Hidden chamber',true)}}C.ui.mapaK?.();if(m.stav=='nova')zacniBoj(m)}
 // ---------- souboj v místnosti ----------
 function zacniBoj(m){const G=C.G,S=C.S,h=G.h;if(m.typ=='boss')G.bossZ=ul.vid.n&&{[G.bossK]:ul.vid.n[G.bossK=='novo'?'zenich':G.bossK]>0};m.stav='boj';G.mb=m;for(const g of S.brany)if(g.m==m){g.zav=1;zav(g,1)}S.pole(h.x,h.z,1);ruch('mriz');C.otres(.4);
  G.zmena=G.pristi||m.zm||null;G.pristi=null;const mn=slozMn(G),vi=tlak_(G.vi),boss=m.typ=='boss';if(G.x2p&&!boss){G.x2p=0;m.x2=1}const nov=G.prvni==1&&!G.mistC&&!boss;G.V={n:m.n,boss,h:nov?{drobek:1}:m.tm.h,tt:nov?{kostra:1}:m.tm.t,t:0,ko:0,d:30};G.boj={zas:0};G.stav='hra';G.konV=0;zvuk.klid=false;zvuk.hraje=true;zvuk.tempo=1+min(.14,vi*.008);
@@ -87,7 +90,7 @@ function dolu(kam){const G=C.G;if(kam>=0)G.kam=kam;if(G.patro%3==2&&!G.dalsi&&!G
 function tajna(k,ticho){const G=C.G,S=C.S,h=G.hrany.find(h=>h.zed?.includes(k));if(!h)return;for(const q of h.zed)if(S.t[q]==7){S.t[q]=2;S.data[q*4]=2;S.bourano.add(q)}h.vid=1;const xs=h.k.map(k=>k%92),ys=h.k.map(k=>k/92|0);S.odkryj(h.k,min(...xs),min(...ys),max(...xs),max(...ys));(h.a.typ=='tajna'?h.a:h.b).zn=1;if(ticho)return;ruch('tajna');C.ui.vzal('A hidden passage',true);C.ui.mapaK?.()}
 function mapa(t){for(const m of C.G.mist)if(!t||m.typ==t)m.zn=1;C.ui.mapaK?.()}
 let tKl=0;
-function krok(dw){const G=C.G,h=G.h,S=C.S;if(G.snura&&(G.snT-=dw)<=0){G.snT=G.boj?9:6.5-Math.min(2.5,G.patro*.9);G.snZ=0;if(!G.boj)ruch('zvonecek'+min(3,G.patro))}G.snZ=(G.snZ??9)+dw;G.V.t+=dw;const id=S.mist(h.x,h.z),m=m_(id);
+function krok(dw){const G=C.G,h=G.h,S=C.S;if(G.snura&&(G.snT-=dw)<=0){G.snT=G.boj?9:6.5-Math.min(2.5,G.patro*.9);G.snZ=0;if(!G.boj)ruch('zvonecek'+min(3,G.patro))}G.snZ=(G.snZ??9)+dw;G.V.t+=dw;rozsvitPred();const id=S.mist(h.x,h.z),m=m_(id);
  if(m&&m!=G.m&&(!G.boj||m==G.mb||m.typ=='tajna')&&h.x>m.x0*TS+.7&&h.x<(m.x1+1)*TS-.7&&h.z>m.y0*TS+.7&&h.z<(m.y1+1)*TS-.7){for(const b of G.body)if(b.uz&&b.m==m)b.uz=1;vstup(m);if(G.mz)return}
  // zamčené mříže
  if(G.up.mapa&&!G.mapO){G.mapO=1;mapa()}
