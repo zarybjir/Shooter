@@ -76,3 +76,28 @@ Každý tým pracuje ve vlastní kopii repozitáře a na vlastní větvi, sluču
 - Žádná chyba na stránce, starý uložený postup se načte.
 - Na snímku shora jde do vteřiny ukázat hrdinu a všechny nepřátele.
 - První běh jde pochopit bez čtení nápovědy.
+
+# Patra jako souvislá místa (1. 1. 2027, přání uživatele)
+Místo mřížky místností spojených chodbami je patro **jedna souvislá mapa**, kterou hráč prochází. Každé má vlastní koncept, zvláštní místa a vzhled. Nesmí působit genericky.
+
+**Jak patro vypadá**
+- Plán patra je navržený rukou pro dané místo (dvě až tři varianty, zrcadlení, náhodné obsazení), ne poskládaný z obdélníků. Prostory přecházejí jeden v druhý širokými otvory, mění se jejich velikost i výška. Dveře jsou jen tam, kde dávají smysl: vchod do budovy, zkratka odemčená z druhé strany, brána k bossovi.
+- Jedna dominanta je vidět zdaleka a hráč se podle ní orientuje. Patro má smyčky a zkratky, ne slepé větve.
+- Mapa v pauze je skutečný půdorys, ne krabičky.
+
+**Jak se v něm hraje**
+- Nepřátelé v patře žijí: stojí, spí, modlí se, hlídkují a jsou vidět předem. Probudí je blízkost, rána a hluk. Uzavřená aréna je na patře nejvýš jedna nebo dvě a boss.
+- Cestu k bossovi otevírá úkol patra, který plyne z jeho konceptu, ne počítadlo vyčištěných síní.
+- Odměny leží u zvláštních míst. Kramář, kaple a události jsou místa na mapě.
+- Hlavní je souboj: dost volného prostoru, málo předmětů, překážka má vždy důvod.
+
+**Koncepty**
+| Patro | Koncept | Dominanta | Úkol |
+|---|---|---|---|
+| Krypty | hřbitov kolem mauzolea, do kterého se schází po prstencích | mauzoleum se zvonicí | rozeznít zvon, odpoví hrobka |
+| Katakomby | galerie kolem bezedné šachty, mosty přes ni | šachta s kostěným sloupem | spustit most ze tří stran |
+| Katedrála | jedna obrovská stavba: loď, příčná loď, ambit, krypta | rozeta a oltář | zapálit nebo zhasnout svícny křížové cesty |
+| Utopená ves | ulice a kanály, domy se dají projít, příliv mění cesty | kostel ve vodě | zvednout stavidlo |
+| Solný důl | přírodní jeskyně, koleje a vozík, velká komora | solný sloup pod klenbou | dovézt vozík ke stropu a odstřelit ho |
+| Zvonařská huť | výrobní linka: pec, odlévárna, dvůr se zvony | tavicí pec a řeka kovu | odlít srdce zvonu a donést ho |
+| Pole | beze změny | hrob Smrti | beze změny |
