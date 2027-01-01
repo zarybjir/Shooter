@@ -303,3 +303,5 @@ body:has(#e:not([hidden])) :is(#hud,#t){visibility:hidden}
 /* karty zbraní mají stejný rám: barva patří střelám, ne vzácnosti (tu mají jen posily a relikvie) */
 .nah.zbr_::before{border-color:#6d6354}.nah.zbr_>svg.lom path{stroke:#6d6354}.nah.zbr_>svg.lom path+path{stroke:#6d635480}.nah.zbr_ h3{color:#f3e6cc}
 .nah.zbr_.ak::before{border-color:var(--i3)}.nah.zbr_.ak>svg.lom path:first-child{stroke:var(--i3)}
+/* ukazatel rychlosti */
+#sni{position:fixed;left:50%;bottom:max(4px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;pointer-events:none;font:600 calc(13px*var(--zh,1))/1.2 var(--pis);font-variant-numeric:tabular-nums;color:#dfe8f2;background:#0a0614b0;padding:2px 9px;white-space:nowrap}

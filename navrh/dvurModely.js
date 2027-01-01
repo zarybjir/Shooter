@@ -17,8 +17,8 @@ const cest=(x,z)=>{let m=9;for(const[a,b,c,d]of CES){const ux=c-a,uz=d-b,t=min(1
 const holo=(x,z)=>max(1-hl(.45,1.15,cest(x,z)+.9*(fb(x*1.1,z*1.1)-.5)),1-hl(1.3,1.9,ob(HROB,x,z)+.5*(fb(x*2,z*2)-.5)),1-hl(1.12,1.45,ob(VODA,x,z)+.3*(fb(x*2,z*2)-.5)),1-hl(1.1,2.3,hypot(x-STUD[0],z-STUD[1])),.8*(1-hl(1.6,3.4,hypot(x-8.4,z+4.6))),.7*(1-hl(1.2,2.6,hypot(x+9.6,z-2.2))));
 export const vyskaD=(x,z)=>{const d=max(0,hypot(x*.82,z)-12),h=holo(x,z);return .05*fb(x*.6,z*.6)+(1-h)*(.03+.07*fb(x*1.9,z*1.9))-h*.02+hl(0,34,d)*(.2+1.5*fb(x*.07+4,z*.07))+.42*exp(-(((x+8.72)/.4)**2+((z+1.4)/.95)**2))*(.7+.6*fb(x*5,z*5))};
 // zem: tráva, vyšlapaná hlína, v obrysu hrobů jsou díry; sn = sníh po otevření pole
-export function zem(hrub,sn){const nx=hrub?88:132,nz=hrub?76:112,P=[],N=[],C=[],A=[],I=[],m=(u,a,s)=>a*Math.sinh(u*s)/Math.sinh(s);
- for(let q=0;q<=nz;q++)for(let i=0;i<=nx;i++){const x=m(i/nx*2-1,62,2.6),z=-2+m(q/nz*2-1,q/nz<.5?66:26,q/nz<.5?2.9:1.6),e=.04,y=vyskaD(x,z),a=(y-vyskaD(x+e,z))/e,b=(y-vyskaD(x,z+e))/e,l=hypot(a,1,b),h=holo(x,z),n=fb(x*2.3,z*2.3),s=sn?hl(.55,.2,h+.35*(n-.5)):0,tr=(1-h);P.push(x,y,z);N.push(a/l,1/l,b/l);
+export function*zem(hrub,sn){const nx=hrub?88:132,nz=hrub?76:112,P=[],N=[],C=[],A=[],I=[],m=(u,a,s)=>a*Math.sinh(u*s)/Math.sinh(s);
+ for(let q=0;q<=nz;q++)for(let i=0;i<=nx;i++){if(!i)yield;const x=m(i/nx*2-1,62,2.6),z=-2+m(q/nz*2-1,q/nz<.5?66:26,q/nz<.5?2.9:1.6),e=.04,y=vyskaD(x,z),a=(y-vyskaD(x+e,z))/e,b=(y-vyskaD(x,z+e))/e,l=hypot(a,1,b),h=holo(x,z),n=fb(x*2.3,z*2.3),s=sn?hl(.55,.2,h+.35*(n-.5)):0,tr=(1-h);P.push(x,y,z);N.push(a/l,1/l,b/l);
   const zl=fb(x*.7+3,z*.7),c=s>.5?[204,215,232]:[mix(104,mix(74,112,zl),tr),mix(82,mix(84,96,zl),tr),mix(62,mix(58,54,zl),tr)].map(v=>v*(.78+.44*n));C.push(...c.map(v=>v|0),255);
   const mk=h>.5&&fb(x*1.4+8,z*1.4)>.62?120:18;A.push(s>.5?20:mk,s>.5?235:tr*70|0,255*min(1,.55+.45*hl(1,1.35,ob(HROB,x,z)),.5+.5*hl(1,1.2,ob(VODA,x,z)))|0,0)}
  const dir=(x,z)=>ob(HROB,x,z)<1.04||ob(VODA,x,z)<1.02||hypot(x-STUD[0],z-STUD[1])<.62,tri=(a,b,c)=>{for(const q of[a,b,c])if(!dir(P[q*3],P[q*3+2])){I.push(a,b,c);return}};
@@ -130,4 +130,5 @@ const sqrtB=(r,y)=>y>r?0:Math.sqrt(r*r-y*y);
 // kde stojí i-tá svíce na stupních
 export const SVX=i=>{const r=floor(i/5);return[(i%5-2)*(.42-.03*r)+(r%2?.05:-.04),.262+r*.24,-r*.2+.02*((i*7)%3-1)]};
 export const sviceM=(k,h)=>{svice(k,0,0,0,h,.034,h>.1)};
-export function postavStavby(hu){const o={};for(const n in STAV){const k=new Kus({v:0,hu});STAV[n](k);o[n]=k.hotovo()}for(const[n,h]of[['sviZ',.24],['sviN',.09]]){const k=new Kus({v:0,hu});sviceM(k,h);o[n]=k.hotovo()}return o}
+// po kouscích: mezi díly vrací řízení, aby šel dvůr postavit na pozadí titulní obrazovky
+export function*postavStavby(hu){const o={};for(const n in STAV){const k=new Kus({v:0,hu});STAV[n](k);yield;o[n]=k.hotovo();yield}for(const[n,h]of[['sviZ',.24],['sviN',.09]]){const k=new Kus({v:0,hu});sviceM(k,h);o[n]=k.hotovo();yield}return o}
