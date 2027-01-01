@@ -8,7 +8,7 @@ koreny:['Planted feet','While you hold your stance, every third shot also drives
 hlaven:['Hot barrel','After two seconds of steady fire your shots set the dead alight. Reloading cools the barrel','It heats up in one second','z_hori','#ff9a4a'],
 rozlouc:['Parting shot','Every dodge fires the weapon in hand at the nearest enemy, free of ammo','Floating weapons fire too','d_vlk','#8fc8ff'],
 dopad:['Heavy landing','A dodge ends in a shockwave that throws the dead back','It also stuns them','d_omr','#e2c294'],
-cise:['Overflowing cup','Healing past full health fills a cup. Every 3 health become a shield against one hit','Every 2 health','s_stit','#a9d8ff'],
+cise:['Spare blood','Healing past full health is kept. Every 3 health become a shield against one hit','Every 2 health','s_stit','#a9d8ff'],
 dech:['Second wind','Once per fight, falling below a third of your health slows time, reloads everything and restores stamina','Also heals 5','r_zem','#6eeaff'],
 zast:['Grudge','Whoever wounds you is marked for 8 s. Kill it in time and the lost health comes back','The marked take double damage','r_msta','#ff9ad0'],
 zbytek:['Overkill','Damage left over from a kill leaps to the nearest enemy','It leaps up to three times','k_rych','#cfe6ff'],
@@ -35,7 +35,7 @@ zraneni(d=1,sx,sz){const G=C.G,h=G.h;if(!boj())return;
  if(u('dech')&&!G.boj.zvD&&h.hp>0&&h.hp*3<h.mhp){G.boj.zvD=1;G.zl=max(G.zl,2);for(const w of h.zbr){w.nab=w.s.nab;w.pre=0}C.vy.vrat(999);if(u('dech')>1)C.lec(5);ruch('zlomek');C.fx({k:'kruh',x:h.x,z:h.z,r0:.5,r1:8,t:.5,m:.5,c:'#6eeaff'});C.ui.vzal('Second wind',true)}},
 nasobek(e){return u('zast')>1&&e.zvM>C.G.t?2:1},
 zabiti(e,a,o){const G=C.G,h=G.h;
- if(e.zvM>G.t&&e.zvH>0){const n=e.zvH;e.zvH=0;C.lec(n,1);C.fx({k:'cislo',x:h.x,z:h.z,n:'+'+n,t:.9,m:.9,c:'#7dffa0'});C.fx({k:'blesk',x:e.x,z:e.z,x2:h.x,z2:h.z,t:.2,m:.2,c:'#ff9ad0'});ruch('vezmi')}
+ if(e.zvM>G.t&&e.zvH>0){const n=e.zvH;e.zvH=0;C.lec(n,1);C.fx({k:'kruh',x:h.x,z:h.z,r0:2.4,r1:.5,t:.3,m:.3,c:'#a9ecc2'});C.fx({k:'blesk',x:e.x,z:e.z,x2:h.x,z2:h.z,t:.2,m:.2,c:'#ff9ad0'});ruch('vezmi')}
  if(u('zbytek')&&!o.past&&!o.hrob&&!o.pohreb&&!o.tik){const n=o.zvN||0,z=min(-e.hp,e.max*1.5+2);if(z>.8&&n<(u('zbytek')>1?3:1)){const c=C.cilOd(e.x,e.z,8,e);if(c){C.fx({k:'blesk',x:e.x,z:e.z,x2:c.x,z2:c.z,t:.16,m:.16,c:'#cfe6ff'});G.casy.push({t:.05,f:()=>{if(ziv(c))C.zran(c,z,atan2(c.x-e.x,c.z-e.z),4,{ret:1,zvN:n+1})}})}}}},
 kouzlo(){if(u('amen'))C.G.h.zvA=4*u('amen')},
 special(){if(u('sbor'))C.G.h.dRy=max(C.G.h.dRy||0,4*u('sbor'))},
