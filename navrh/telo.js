@@ -49,6 +49,12 @@ uniform sampler2D uBarva,uNormaly;
 #endif
 uniform sampler2DArray uTe;uniform vec4 uTi,uBp[2];uniform vec3 uBc[2];uniform float uMok;centroid varying vec3 vN,vW,vC;centroid varying vec2 vU;centroid varying vec4 vM;
  void main(){int m=int(vM.x+.5);vec3 v=normalize(cameraPosition-vW),n=normalize(vN),al=li(vC);float ao=vM.w,ro=.8,met=0.,h=.5;bool vl=m==7;
+  if(uLev>.5){if(!gl_FrontFacing)n=-n;if(vl)n=v;
+   #ifdef NOVY_KABAT
+   al=li(texture(uBarva,vU).rgb)*1.24;
+   #endif
+   float nl=1.-abs(dot(n,v));vec3 o=lacine(al,vW,n)*mix(.3,.62,ao)+al*.05;for(int i=0;i<2;i++)if(uBp[i].w>0.){vec3 d=uBp[i].xyz-vW;float l=length(d);o+=al*li(uBc[i])*max(0.,dot(n,d/l))*.12/(1.+l*l/(uBp[i].w*uBp[i].w));}
+   if(uPosv.x>0.)o+=.55*scena(al*.15,n,nl*.8,.3)*ao;o=mix(o,li(vC)*(1.6+vM.y*2.6),vM.y);if(uTi.a>0.){vec3 t=li(uTi.rgb);o=mix(o,t*(.3+.5*nl),uTi.a*.45)+t*pow(nl,2.2)*uTi.a*2.6;}gl_FragColor=vec4(dalkaL(min(o,vec3(2.6)),vW),.35);return;}
   if(vl){// vlas: lesk běží podél pramene
    vec3 t=n;float sh=.62+.38*(1.-abs(vU.y));al*=sh*(.6+.7*vU.x);n=normalize(v-t*dot(v,t));ro=.42;}
   else{if(!gl_FrontFacing)n=-n;
