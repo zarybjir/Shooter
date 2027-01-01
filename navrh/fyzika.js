@@ -50,7 +50,8 @@ function rozpad(o,a){if(C.sim)return;const L=LATKA[o.typ]||Z_('kuKamen',8,.2),s=
 // zřícená zeď: kusy zdiva do obou stran a valící se prach
 function zrit(x,z){if(C.sim)return;const n=q0()?9:18;for(let i=0;i<n;i++){const b=R()*6.28,v=1.5+R()*4.6;kus(i%3?'kuCihla':'kuKamen',x+(R()-.5)*1.5,.4+R()*2.6,z+(R()-.5)*1.5,sin(b)*v,1+R()*3,cos(b)*v,.14+R()*R()*.27,60)}prach(x,z,3.4);vlna(x,z,6,.7)}
 // prach: nízký kotouč, který se rozvalí a pomalu sedá, a u velkých věcí sloupec nad ním
-function prach(x,z,r,a=null){if(C.sim)return;const E=C.ef,c=['#a3978a','#b3a694','#8f857a'];for(let i=E.N(7+r*9);i--;){const b=a==null?R()*6.28:a+(R()-.5)*2.4,v=(1.1+R()*1.7)*(.7+r*.75),q=R()*.5*r;E.p(C_.kour,x+sin(b)*q*.6,.25+R()*.3,z+cos(b)*q*.6,sin(b)*v,.15+R()*.35,cos(b)*v,1.1+r*.5+R()*1.1,.28+r*.12,.75+r*.38,c[i%3],.26,.12,1.7,.16,R()*.08,0,(R()-.5)*1.2)}
+// plochu kouře hlídá rozpočet: kdo rozbije deset věcí naráz, neuvidí deset mraků
+let praB=0,praT=0;function prach(x,z,r,a=null){if(C.sim)return;{const t=cas();praB=max(0,praB-max(0,t-praT)*34);praT=t;if(praB>(q0()?22:44))return;praB+=6+r*9}const E=C.ef,c=['#a3978a','#b3a694','#8f857a'];for(let i=E.N(7+r*9);i--;){const b=a==null?R()*6.28:a+(R()-.5)*2.4,v=(1.1+R()*1.7)*(.7+r*.75),q=R()*.5*r;E.p(C_.kour,x+sin(b)*q*.6,.25+R()*.3,z+cos(b)*q*.6,sin(b)*v,.15+R()*.35,cos(b)*v,1.1+r*.5+R()*1.1,.28+r*.12,.75+r*.38,c[i%3],.26,.12,1.7,.16,R()*.08,0,(R()-.5)*1.2)}
  if(r>2)for(let i=E.N(13);i--;){const b=R()*6.28,q=R()*1.1;E.p(C_.kour,x+sin(b)*q,.6+R()*2,z+cos(b)*q,sin(b)*.7,.5+R()*.9,cos(b)*.7,2.2+R()*1.8,.7,1.9+R()*.8,c[i%3],.3,.3,.9,.2,R()*.25,0,(R()-.5)*.8)}}
 const oklep=(x,z,a)=>{prach(x,z,.9,a+PI);for(let i=0;i<4;i++){const b=a+PI+(R()-.5)*1.6,v=1+R()*2;kus('kuKamen',x-sin(a)*.35,1+R()*1.2,z-cos(a)*.35,sin(b)*v,1+R(),cos(b)*v,.05+R()*.06,9)}};
 const dopadP=e=>{if(e.mala&&R()<.5)return;prach(e.x,e.z,.45)};
@@ -73,4 +74,4 @@ function jas(x,z){let o=1;for(const v of vlny){const d=hypot(v.x-x,v.z-z);if(v.s
 let krk=0;
 function kresli(dt,na){const S=C.S,G=C.G,h=G.h;if(C.sim)return;dt=min(.05,dt);if(vlny.length&&cas()-vlny[0].t>2.4)vlny.shift();if(G.stav!='mezi')krokKusu(dt*(G.zl>0?.35:1));const v=hypot(h.vx||0,h.vz||0);if(v>1.5&&(krk-=dt*v)<0){krk=1.5;if(mokro(h.x,h.z))caka(h.x,h.z,.55)}
  for(const k of kusy)if(na(k.x,k.z,1)){const r=k.r*min(1,k.m*1.4);S.d[k.t]?.dej(k.x,k.y,k.z,r,k.u,k.ry,lehky(k.t)?k.u*.5:k.u*.35)}}
-return C.fy={odhod,let_,rozpad,zrit,prach,vlna,caka,mokro,uskok,kyv,jas,kresli,smaz(){kusy=[];vlny=[]},get kusu(){return kusy.length}}}
+return C.fy={odhod,let_,rozpad,zrit,prach,vlna,caka,mokro,uskok,kyv,jas,kresli,smaz(){kusy=[];vlny=[];praB=praT=0},get kusu(){return kusy.length}}}
