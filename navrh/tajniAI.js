@@ -1,7 +1,7 @@
 // Pravidla skrytých protivníků (Provazník, Funebrák) a kresby kolem nich. Modely a postoje jsou v tajniBossi.js.
 import{abs,sin,cos,atan2,hypot,PI,min,max,R,cl,uh,los,D}from'./pomoc.js';import{ruch}from'./zvuk.js';
 const SV=[-1,1];
-export const ET={provaz:{hp:760,r:.9,v:4.4,s:1.8,boss:1,u:4,n:'Ropemaker'},hrobar:{hp:660,r:1.25,v:3.0,s:1.9,boss:1,u:5,arm:.05,n:'Undertaker'}};
+export const ET={provaz:{hp:760,r:.9,v:4.4,s:1.8,boss:1,u:4,n:'Ropemaker'},hrobar:{hp:520,r:1.25,v:3.0,s:1.9,boss:1,u:5,arm:.05,n:'Undertaker'}};
 // ---------- chování ----------
 export function tajniAI(C,F){const{toc,jdi,vol,nap,odd,lah,pruh,kul,faze,cara,mist,volno}=F,b2=(o,q)=>[cl(o[0],q.x0+1.2,q.x1-1.2),cl(o[1],q.z0+1.2,q.z1-1.2)];
 // provazy drží v e.lin; přeseknutý ustřelí zpátky a Provazníka omráčí
@@ -38,7 +38,7 @@ hrobar(e,dt,d,a,c){const G=C.G,h=G.h,o=mist(),f2=e.hp<e.max*(e.pf||.5);if(f2&&!e
  if(e.st=='nap'){if(e.ak=='mach')toc(e,a,dt,e.t>.16?8:0);else if(e.ak!='rakev')toc(e,a,dt,5);if(e.t>0)return;
   if(e.ak=='mach'){e.st='utok';e.t=.2;e.zas=0;ruch('kosa');C.otres(.5,e.a);return}
   if(e.ak=='kop'){e.mi=b2([h.x+h.vx*.3,h.z+h.vz*.3],o);e.st='kope';e.t=.95;e.kn=0;lah('dlan',e.mi[0],e.mi[1],1,{r:2},.95);ruch('zabod');return}
-  if(e.ak=='rakev'){const n=f2?3:1;e.rak=[];for(let i=0;i<n;i++){const b=e.a+(i?(i==1?.5:-.5):0);e.rak.push({x:e.x,z:e.z,a:b,t:.5})}ruch('rakev');C.otres(.7);e.st='odd';e.t=1.3;const q=b2([e.x+sin(e.a)*15,e.z+cos(e.a)*15],o);G.casy.push({t:.5,f:()=>{if(e.dead)return;for(let i=0;i<2;i++)C.nepr(R()<.25?'kostra':'drobek',q[0]+R()-.5,q[1]+R()-.5,.6);C.kour(q[0],.6,q[1],14,1,['#5a4630','#3a3028'],5);ruch('pad')}});return}
+  if(e.ak=='rakev'){const n=f2?3:1;e.rak=[];for(let i=0;i<n;i++){const b=e.a+(i?(i==1?.5:-.5):0);e.rak.push({x:e.x,z:e.z,a:b,t:.5})}ruch('rakev');C.otres(.7);e.st='odd';e.t=1.3;const q=b2([e.x+sin(e.a)*15,e.z+cos(e.a)*15],o);G.casy.push({t:.5,f:()=>{if(e.dead)return;for(let i=0;i<(f2?2:1);i++)C.nepr(R()<.2?'kostra':'drobek',q[0]+R()-.5,q[1]+R()-.5,.6);C.kour(q[0],.6,q[1],14,1,['#5a4630','#3a3028'],5);ruch('pad')}});return}
   const q=volne().sort((p,q)=>D(p,e)-D(q,e))[0];if(!q){vol(e,.4);return}C.kour(e.x,.6,e.z,16,1.2,['#4a3c2e','#3a3028'],6);e.jm=q;e.x=q.x;e.z=q.z;e.st='hloub';e.t=1.9;e.vyl=0;ruch('hrob');return}
  if(e.st=='utok'){e.wx=sin(e.a)*9;e.wz=cos(e.a)*9;if(!e.zas&&d<3.7&&abs(uh(a-e.a))<1.2){e.zas=1;if(C.uder(e)=='par'){e.st='omr';e.t=1.9;return}}if(e.t<=0)odd(e,1.15)}}}}
 // ---------- kresby ----------

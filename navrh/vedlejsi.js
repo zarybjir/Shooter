@@ -30,11 +30,11 @@ hostinec:{n:'The Inn of the Dead',v:'Nobody here will touch you first. The bar s
    ['ruce','Arm wrestling','One of them stands up. It lets go before it kills you. Weapon.',28,()=>G.h.hp>G.h.mhp*.3,()=>this.zapas(v,C)]];
   v.nab=nab.map(([mod,n,t,x,jde,f])=>{const b={typ:'zvl',n,t,c:'#ffd08a',mod:'znH'+mod,x:X+x,z:Z+9.6,m,p:0,bot:.5,f:b=>{if(!jde()){ruch('prazdno');C.ui.vzal('Not enough');return}b.pryc=1;f()}};G.body.push(b);return b})},
  zapas(v,C){const G=C.G,m=G.m;souboj(C,m);const q=[v.X+20,v.Z+21],e=nepr(C,m,'reznik',{elit:1},q);e.hp=e.max*=.8;v.zap=e;ruch('boss');C.ui.vzal('The others make room',true)},
- zlost(v,C){if(v.rv)return;const G=C.G;v.rv=1;v.hos=G.foes.filter(e=>e.mir);for(const e of v.hos)e.hp=e.max*=.7;this.vstan(v,C,4);v.dv=7;G.body=G.body.filter(b=>b!=v.zpet&&!v.nab.includes(b));souboj(C,G.m);for(let i=0;i<2+G.vi*.35;i++)nepr(C,G.m,'drobek');ruch('boss');C.otres(.8);C.ui.vzal('The whole inn stands up',true)},
+ zlost(v,C){if(v.rv)return;const G=C.G;v.rv=1;v.hos=G.foes.filter(e=>e.mir);for(const e of v.hos)e.hp=e.max*=.55;this.vstan(v,C,3);v.dv=10;G.body=G.body.filter(b=>b!=v.zpet&&!v.nab.includes(b));souboj(C,G.m);for(let i=0;i<1+G.vi*.25;i++)nepr(C,G.m,'drobek');ruch('boss');C.otres(.8);C.ui.vzal('The whole inn stands up',true)},
  // hosté vstávají od stolů po skupinách
  vstan(v,C,n){const h=C.G.h;v.hos.filter(e=>e.mir).sort((a,b)=>D(a,h)-D(b,h)).slice(0,n).forEach(e=>{e.mir=0;e.t=.4+R()*.6})},
  krok(v,dw,C){const G=C.G,h=G.h;if(v.zap&&!v.rv){const e=v.zap;if(h.hp<h.mhp*.25&&!e.dead){e.dead=1;C.kour(e.x,1,e.z,12,.9,'#c8b48a',5);v.zap=0;h.inv=1.5;C.ui.vzal('It lets go. You lose');klid(C)}else if(e.dead){v.zap=0;ulozMisto(C,'zbran',{v:2});C.ui.vzal('The house applauds',true);klid(C)}}
-  if(v.rv==1&&v.hos.some(e=>e.mir)&&((v.dv-=dw)<=0||!G.foes.some(e=>!e.dead&&!e.mir))){v.dv=7;this.vstan(v,C,3);ruch('klep')}
+  if(v.rv==1&&v.hos.some(e=>e.mir)&&((v.dv-=dw)<=0||!G.foes.some(e=>!e.dead&&!e.mir))){v.dv=10;this.vstan(v,C,2);ruch('klep')}
   if(v.rv==1&&!G.foes.some(e=>!e.dead)){v.rv=2;klid(C);G.body.push(v.zpet);const m=G.m;C.ui.vzal('Closing time',true);ulozMisto(C,'relikvie',{v:1});C.hodM(m.x,m.z,round(20+G.vi*2));G.klice++;ruch('klic')}},
  kresli(v,C,sv,X,zare,c0){const S=C.S;S.d.pultH.dej(v.X+20,0,v.Z+5.4,1);S.d.krbH.dej(v.X+4.2,0,v.Z+3.4,1);S.plam(zare,v.X+4.2,.35,v.Z+4.2,1.1,3);sv.dej(v.X+4.2,v.Z+6,9,'#ff9a40',1.2);S.d.kramar.dej(v.X+24,0,v.Z+3.2,1.1,0,sin(c0*.5)*.3,0);v.st.forEach(([x,z],i)=>{S.d.stulH.dej(v.X+x,0,v.Z+z,1,0,i,0);S.plam(zare,v.X+x,1.15,v.Z+z,.2,i);sv.dej(v.X+x,v.Z+z,5.4,'#ffb860',.75)});for(const x of[12,20,28])sv.dej(v.X+x,v.Z+7.5,5,'#ffc070',.6)}},
 // ---------- cizí hrob: tma, úzko a majitel doma ----------
