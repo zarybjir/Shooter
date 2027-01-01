@@ -22,8 +22,17 @@ const ROLE={brok:'Close range, crowds',revo:'Single targets',samo:'Steady fire',
 const platno=(w,rez='',D=0)=>`<canvas class="ukz" data-z="${w.id}:${w.ur}:${w.u2}:${w.evo?1:0}:${rez}"${D?' data-d="1"':''} aria-hidden="true"></canvas>`;
 // oba útoky pod sebou, každý se svou úrovní; ukázka rozsvítí ten, který právě běží
 const utoky=w=>`<div class="ut a1"><i>${rim(w.ur)}</i><span><b>Primary</b> ${poZ(w)}</span></div><div class="ut a2"><i>${rim(w.u2)}</i><span><b>${SEK[w.id].n}</b> ${SEK[w.id].p}</span></div>`;
+function srovnani(w,moje,G,D){
+ const hodnoty=(a,d)=>{
+  const q={...a,ef:{...a.ef}};spocti(q,G.up,d,G.st);
+  const s=q.s,zasah=s.d*s.ks*(ZB[a.id].typ==='pila'?3:1);
+  return [(zasah*s.nab/(s.nab*s.kad+s.pre)).toFixed(1),s.nab,s.pre.toFixed(2)+' s']
+ };
+ const a=hodnoty(w,D),b=moje&&hodnoty(moje,G.D);
+ return '<table><thead><tr><th></th><th>Selected</th>'+(b?'<th>In hand</th>':'')+'</tr></thead><tbody>'+['Base DPS','Capacity','Reload'].map((n,i)=>'<tr><th>'+n+'</th><td>'+a[i]+'</td>'+(b?'<td>'+b[i]+'</td>':'')+'</tr>').join('')+'</tbody></table><small>Estimated sustained damage with reloads. All projectiles hit. Excludes crits and secondary effects.</small>'
+}
 function kartaZ(w,G,tla,o={}){const du=duseZ(w),pr=spoje(G.D),D=pridej({...G.D},du),sp=o.start?[]:serad(spoje(D).filter(s=>!pr.includes(s))),moje=o.start?null:G.h.zbr[0],po=moje?poVzeti(moje,w):w,n=sila(po,G,D),roz=moje?n-sila(moje,G):0,nova_=!ul.vid.z[w.id]&&!o.start;
- return nah(ZB[w.id].c,'zbr_ '+(o.c||''),`<div class="ob"><img src="${zbranObr(w.id)}" alt=""></div><h3>${jmZ(w)}</h3><div class="role">${ROLE[w.id]}${nova_?', new':''}${Object.keys(du).map(k=>cip(k,1)).join('')}</div>${platno(po)}${utoky(po)}${sp.length?`<ul class="nv">${sp.slice(0,1).map(k=>`<li><b>${SP[k][1]}</b> ${SP[k][2]}</li>`).join('')}${sp.length>1?`<li>and ${sp.length-1} more ${sp.length>2?'combos':'combo'}</li>`:''}</ul>`:''}${o.start?'':`<div class="si"><span>Power</span><span><b>${n}</b> <em class="${roz<0?'h':'l'}">${roz<0?'−':'+'}${Math.abs(roz)}</em></span></div>`}<div class="bt">${tla}</div>`)}
+ return nah(ZB[w.id].c,'zbr_ '+(o.c||''),`<button type="button" class="ob lupa" data-lupa="${w.id}" title="${jmZ(po)}" aria-label="Inspect ${jmZ(po)}"><img src="${zbranObr(w.id)}" alt=""><span>Inspect</span></button><template>${srovnani(po,moje,G,D)}</template><h3>${jmZ(w)}</h3><div class="role">${ROLE[w.id]}${nova_?', new':''}${Object.keys(du).map(k=>cip(k,1)).join('')}</div>${platno(po)}${utoky(po)}${sp.length?`<ul class="nv">${sp.slice(0,1).map(k=>`<li><b>${SP[k][1]}</b> ${SP[k][2]}</li>`).join('')}${sp.length>1?`<li>and ${sp.length-1} more ${sp.length>2?'combos':'combo'}</li>`:''}</ul>`:''}${o.start?'':`<div class="si"><span>Power</span><span><b>${n}</b> <em class="${roz<0?'h':'l'}">${roz<0?'−':'+'}${Math.abs(roz)}</em></span></div>`}<div class="bt">${tla}</div>`)}
 // vylepšení jednoho útoku nesené zbraně
 const kartaU=(p,G,tla)=>{const w=G.h.zbr[p.i],u=w[p.d],t=stupen(w,p.d),q={...w,[p.d]:u+1};return nah(ZB[w.id].c,'zbr_ vyl',`<div class="ob"><img src="${zbranObr(w.id)}" alt=""></div><h3>${jmZ(w)}</h3><p class="dr">${p.d=='ur'?'Primary attack':'Secondary attack, '+SEK[w.id].n}</p><p class="ve">${rim(u)}<small> to </small>${rim(u+1)}</p>${platno(q,p.d,1)}<p>${t?`<b>${t}.</b> `:''}+${Math.round((UR(u+1)/UR(u)-1)*100)}% damage</p><div class="bt">${tla}</div>`)};
 const kartaR=(k,G,tla)=>{const r=RE[k];return nah(barvaR(k),'',`<div class="ob">${znak('r_'+k)}</div><h3>${r[0]}</h3><p class="dr">${['','Relic','Rare relic','Cursed relic'][r[2]]}${G.up[k]?`, you have ${G.up[k]}`:ul.vid.r[k]?'':', first time found'}</p><p>${r[1]}</p><div class="bt">${tla}</div>`)};
