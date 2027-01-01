@@ -22,8 +22,11 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - Příběh se musí dát převyprávět třemi větami. Žádná data, částky ani životopisy.
 - Provázek leží na zemi a vede od vchodu k bossovi každého patra. S hloubkou se zvonek ozývá hlasitěji.
 - Bossové jsou mrtví, kteří se nechtějí vrátit do hrobu. Každý má jméno podle role a jednu větu.
-- Sedm stránek po řadě, každý běh s poraženým bossem odkryje další, a dva konce (`farnost.js`). Po výhrách se třemi povoláními vedou z posledního patra i druhé schody na pole pod sněhem, kde je hrob Smrti. Smrt má tvář i zbraň hrdiny.
-- Konce: pustit Smrt (lidé budou zase umírat, mrtví dojdou klidu) nebo přestřihnout provázek (nikdo už nezemře, ale svět připadne mrtvým).
+- Sedm stránek po řadě, každý běh s poraženým bossem odkryje další, a tři konce (`farnost.js`). Po výhrách se třemi povoláními vedou z posledního patra i druhé schody na pole pod sněhem, kde je hrob Smrti. Smrt má tvář i zbraň hrdiny.
+- Konce: pustit Smrt (lidé budou zase umírat, Nell v klidu odejde), přestřihnout provázek (nikdo už nezemře, Nell zůstane navždy nemocná) a skrytý třetí, převzít její práci. Ten se nabídne, až hráč viděl oba předchozí a pohřbil všechny bosse. Každý konec má krátkou scénu na dvoře a hra po něm pokračuje.
+- Hrobník pohřbil Smrt kvůli nemocné dceři Nell. Od té doby se jí nepřitížilo ani neulevilo. Nell na pravdu přijde, nejdřív se zlobí, pak řekne, co chce: aby na ni přišla řada.
+- Mezi běhy se hráč vrací na dvůr. Mluví tam s Nell, se Smrtí na konci provázku a s lidmi, kteří se přistěhují (slepý kovář se střelnicí, svíčkářka, převozník). Dvůr se mění podle postupu: náhrobky bossů, květiny, zhaslé svíce, sníh, po třetím konci ráno a prázdné křeslo.
+- Rozhovory mají vydržet přes sto běhů: příběhové zazní jednou, k nim reakce na skutečný běh. Z úvodu jde dál sestoupit i přímo.
 - Prohra zapadá do příběhu: nikdo nezůstane mrtvý, ani hrdina.
 
 ## Průběh běhu
@@ -150,3 +153,4 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - 31. 12. 2026: pomalejší tempo a postoj. Důvod: souboj byl hlavně o utíkání. Robot, který jen stojí a střílí, vydržel 150 vteřin vlny v 8 z 12 pokusů, teď v 10 z 11, délka běhu zůstala.
 - 31. 12. 2026: ovladač s novým rozložením a vlastními popisky, protože rozhraní ukazovalo klávesy i při hře na Legionu.
 - 31. 12. 2026: držení zbraně podle fotky (`dokumentace/drzeni_predloha.jpg`): dlouhé zbraně dostaly pistolovou rukojeť s lučíkem, prsty se na každé zbrani zavírají až po dotyk. Důvod: ruka působila zlomeně, prsty byly válečky a procházely zbraní.
+- 31. 12. 2026: dvůr jako domov mezi běhy a konec běhu vrací na dvůr místo na úvod. Důvod: hráč má mít kvůli komu se vracet a příběh má jít dál i po prohře.

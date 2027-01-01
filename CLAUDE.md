@@ -18,7 +18,9 @@
 - `ukazka.js` živá ukázka zbraně na kartě (2D plátno), základní útok počítá ze skutečných hodnot, sekundární je nákres po stupních.
 - `uvodni.js` úvodní scéna (hrobník nad hrobem Smrti, kult, zvonek) a sjezd kamery do hrobu. Je to vlastní snímek mimo mapu, `C.kresli` ho volá místo hry, když je zapnutý úvod. Hrdina dostane pózu přes `o.poza` v `hrdina()`.
 - UI: `rozhrani.js` ukazatele, propojení a konec běhu, `obrazovky.js` obrazovky uvnitř běhu, `menu.js` úvod a jeho obrazovky, `strom.js` rozeta, `ui.css` vzhled, `ikony_data.js` cesty ikon (349 kB, nečíst celé).
-- `farnost.js` příběh: kusy farnosti, bossové, jména strážců, sedm stránek příběhu (`PRIBEH`) a dva konce (`KONCE`). `svice.js` žebříček 20 svic na povolání, `hrob.js` vlastní hrob z minulého běhu.
+- `farnost.js` příběh: kusy farnosti, bossové, jména strážců, sedm stránek příběhu (`PRIBEH`) a tři konce (`KONCE`). `svice.js` žebříček 20 svic na povolání, `hrob.js` vlastní hrob z minulého běhu.
+- Dvůr (domov mezi běhy): `dvur.js` místo samo (rozmístění, kolize, kamera, světlo, střelnice), `dvurModely.js` stavby a terén, `dvurLide.js` Nell, kovář, svíčkářka a převozník (tvar, pohyb), `dvurSmrt.js` Smrt s tváří hrobníka, `dvurUI.js` rozhovory, popisky, scény, rady v prvním běhu a hlas Smrti v sestupu, `dvurSceny.js` záběry úvodu a tří konců (jen data), `dvurNastenka.js` převod zakázek ze `zakazky.js`, `dvur.css` vzhled.
+- Texty postav: `hlasy.js` rozhovory, krátké věty a hlas Smrti, `hlasyBeh.js` reakce na konkrétní běh (kdo zabil, zbraň, místo, kabát, okolnosti), `hlasyVyber.js` pravidla výběru a paměť v `ul.dv`.
 - `prostredi.js` čtyři nová prostředí (nálada, témata, stěny, rekvizity) a modely vzácných setkání, `zivly.js` příliv, sůl a odpich bronzu.
 - `farniciAI.js` šest nových nepřátel a sedm bossů (pravidla), `farnici.js` jejich modely, míry a postoje, `farniciObraz.js` kresby kolem nich (vlasce, stuhy, řetězy, stíny, provázek).
 - Kult: `kult.js` modely, míry a postoje (novic, vazac, svicnik, opat, dav `sbor`), `kultAI.js` jejich pravidla, kresby jsou ve `farniciObraz.js` (`kult`).
@@ -58,7 +60,11 @@
 - Kamera shora sleduje hrdinu, nic ji nesmí posouvat skokem podle okolí. Do propasti (dlaždice 8) se při chůzi nevejde, hlídá to `srazka(h,.12,1,1)` v hra.js. Po změně map nebo pohybu projdi mapy zkušební chůzí a zkontroluj, že hrdina nestojí bez zdi před sebou.
 - Kult: `e.kryt>G.t` znamená krytí svícníkem (`zran` sníží poškození na .3, kromě `past`), chycený hrdina = vazač ve stavu `tah` s `e.vaz`, modlící se novic je `modl`. Na poli je `G.bossK` nejdřív `opat`, po něm `vstane` v sestup.js vyvolá `prvni`.
 - Trvalé nebezpečné úsečky a kruhy (řetěz, stuha, zástup) dávej do `G.cary` přes `cara()`, kreslí je farniciObraz.js a zná je i bot.
-- Příběh: Smrt je zaživa pohřbená, proto nikdo nezůstane mrtvý, a provázek vede k jejímu hrobu. Texty musí jít převyprávět nahlas: krátké věty, žádná data, částky ani životopisy. Stránky ukládá `ul.mat` jako `p0` až `p6`, `konec0`, `konec1`.
+- Příběh: Smrt je zaživa pohřbená, proto nikdo nezůstane mrtvý, a provázek vede k jejímu hrobu. Texty musí jít převyprávět nahlas: krátké věty, žádná data, částky ani životopisy. Stránky ukládá `ul.mat` jako `p0` až `p6`, `konec0` až `konec2`.
+- Dvůr je hra s `G.dvur=1` a `G.rez='dvur'` na srovnané mapě, `G.boj` je v něm pravdivé jen na střelnici. Otevírá ho `C.naDvur`, zavírá `C.dv.vypni` (volá ho i `novy`). Co platí jen v podzemí, musí mít v kroku i v kreslení výjimku na `G.dvur`.
+- Nová postava na dvoře: místo v `MISTA_D` a díly v `LIDE` s pohybem v `POHYB`, volby a popisek v `VOLBY` a `SLOVO` (dvurUI.js), kdy je doma v `jeTu`, texty v `HLASY`. Věc bez postavy má v `MISTA_D` `vec:1`.
+- Jednání příběhu: první do tří stránek, druhé od čtvrté, třetí po rozhovoru `n_pravda`. Každý rozhovor zazní jednou, reakce na běh se vrací nejdřív po 15 návštěvách. Třetí konec dovolí `tretiJde` (oba konce a všichni bossové pohřbení).
+- Nový nepřítel, zbraň nebo místo: přidej větu do `hlasyBeh.js`. Bez ní se řekne obecná.
 - Zlatá (`zl`) = jde odrazit, červená = jen uskočit. Předzvěst zadávej přes `nap`, `lah`, `pruh` a `pap`, ty čas samy prodlouží (`ZP`). Útočit smí jen ten, komu to dovolí `c.zb`, `c.da` nebo u hordy `c.hz`.
 - Síla roste s pořadím vlny `G.vi`, křivky jsou v pomoc.js (`rust`, `mira`). Počty nepřátel drží `strop` a `nasad` ve vlny.js.
 - `G.boj` je pravdivé jen během vlny nebo souboje v místnosti, `G.mz` jen na obrazovkách (pravidla tehdy stojí). `G.rez` je `kobka` nebo `vlny`, pořadí síly `G.vi` je společné (v kobce patro*6 + vyčištěné síně).
