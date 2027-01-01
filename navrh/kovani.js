@@ -1,8 +1,10 @@
 import * as T from './lib/three.module.min.js';
 import * as brok from './brokData.js';
 import * as svice from './sviceData.js';
+import * as puska from './puskaData.js';
+import * as hromn from './hromnData.js';
 import {obrazek,barvy,pripoj} from './zbranModel.js';
-const data={brok,svice},tex={},obr={brok:obrazek(brok.mapa),svice:obrazek(svice.mapa)};
+const data={brok,svice,puska,hromn},tex={},obr=Object.fromEntries(Object.entries(data).map(([k,d])=>[k,obrazek(d.mapa)]));
 const pole=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0)).buffer;
 export function kovani(id,prid){
  const {vrcholy,indexy}=data[id],[a,ix]=pripoj(obr[id],new Float32Array(pole(vrcholy)),new Uint16Array(pole(indexy)),8,prid),n=a.length/8,g=new T.BufferGeometry();

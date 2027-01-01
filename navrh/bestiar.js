@@ -21,7 +21,7 @@ const OBA=[.5,.405,.4375,.4525,.475];
 const druhy={kostra:['sermir',1.85],strel:['lovec',1.94],doktor:['doktor',1.88],mnich:['mnich',1.94],zvonik:['zvonik',1.91],pes:['pes',.91],lebka:['lebka',.92],duch:['duch',1.68]};
 
 // Čte pouze jednosíťové GLB této sady, včetně prokládaných atributů.
-async function nacti(jmeno){
+export async function nacti(jmeno){
  const url=new URL('./modely/'+jmeno+'.glb',import.meta.url);
  const res=await fetch(url);
  if(!res.ok)throw Error(res.status);
@@ -45,10 +45,10 @@ async function nacti(jmeno){
  const tex=new T.Texture(await createImageBitmap(new Blob([new Uint8Array(buf,off+(b.byteOffset||0),b.byteLength)],{type:img.mimeType})));
  tex.flipY=false;tex.generateMipmaps=true;tex.minFilter=T.LinearMipmapLinearFilter;tex.anisotropy=4;tex.wrapS=tex.wrapT=T.RepeatWrapping;tex.needsUpdate=true;
  const obr=async i=>{const q=d.bufferViews[d.images[d.textures[i].source].bufferView],x=new T.Texture(await createImageBitmap(new Blob([new Uint8Array(buf,off+(q.byteOffset||0),q.byteLength)],{type:d.images[d.textures[i].source].mimeType})));x.flipY=false;x.wrapS=x.wrapT=T.RepeatWrapping;x.minFilter=T.LinearMipmapLinearFilter;x.needsUpdate=true;return x};
- const nor=d.materials[0].normalTexture?await obr(d.materials[0].normalTexture.index):tex;
+ const nor=d.materials[0].normalTexture?await obr(d.materials[0].normalTexture.index):jmeno==='havran'?new T.DataTexture(new Uint8Array([128,128,255,255]),1,1):tex;nor.needsUpdate=true;
  const clips=d.animations.map(a=>new T.AnimationClip(a.name,-1,a.channels.map(c=>{
   const s=a.samplers[c.sampler],t=c.target,Track=t.path==='rotation'?T.QuaternionKeyframeTrack:T.VectorKeyframeTrack;
-  return new Track(d.nodes[t.node].name+(t.path==='rotation'?'.quaternion':'.position'),data(s.input),data(s.output))
+  return new Track(d.nodes[t.node].name+(t.path==='rotation'?'.quaternion':t.path==='scale'?'.scale':'.position'),data(s.input),data(s.output))
  })));
  const inv=data(d.skins[0].inverseBindMatrices),nodes=d.nodes;
  return function instance(){
