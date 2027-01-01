@@ -10,6 +10,11 @@ const vidno=(x,z)=>{const h=C.G.h;return C.fp?C.S.vidi(x,z,h.x,h.z):Math.abs(x-h
 // přesun zaseklého, jen když ho hráč nevidí ani tam, kde je, ani tam, kam přijde. Vrátí pravdu, když se povedl.
 function presun(e){const G=C.G;if(vidno(e.x,e.z))return false;const q=misto(17,25);if(!q||vidno(q[0],q[1]))return false;e.uN=0;e.uT=0;e.beP=G.t;
  e.x=q[0];e.z=q[1];e.vx=e.vz=e.kx=e.kz=0;e.cx=e.gx=null;e.tv=0;e.dbx=null;e.a=atan2(G.h.x-e.x,G.h.z-e.z);G.presN=(G.presN||0)+1;return true}
+// Poslední dobré místo: kdo skončil na neprůchozí dlaždici nebo odkud k hrdinovi nevede cesta (odhození za hranu, mezera mezi zdmi), vrátí se po vteřině, kde naposledy dobře stál.
+// Je-li to daleko a hráč na něj vidí, zkouší to nejdřív sám, po čtyřech vteřinách se vrátí tak jako tak, jinak by síň neměla konec.
+function misto_(e,dt){const G=C.G,S=C.S,X=e.x/2|0,Z=e.z/2|0;if(['pres','let','skok','drz'].includes(e.st)||e.le){return}const f=CE.hod(e.x,e.z),pl=S.plna(X,Z,1);if(!pl&&f>=0){e.spT=0;if((e.dmT=(e.dmT||0)-dt)<=0){e.dmT=.4;if(S.dl(X,Z)!=3&&(e.zon==null||S.mist(e.x,e.z)==e.zon||e.dmX==null)){e.dmX=e.x;e.dmZ=e.z}}return}
+ if((e.spT=(e.spT||0)+dt)<1)return;let x=e.dmX,z=e.dmZ;if(x==null&&e.hx!=null){x=e.hx;z=e.hz}if(x==null||CE.hod(x,z)<0||S.plna(x/2|0,z/2|0,1)){const q=e.spT>2&&misto(9,20);if(!q)return;x=q[0];z=q[1]}
+ if(vidno(e.x,e.z)&&hypot(x-e.x,z-e.z)>5&&e.spT<4)return;e.spT=0;e.x=x;e.z=z;e.vx=e.vz=e.kx=e.kz=0;e.cx=e.gx=null;e.tv=0;e.dbx=null;G.vracN=(G.vracN||0)+1}
 // volá se po rozhodnutí, když nepřítel jde (stav jde)
 function krok(e,dt,d,sm){const G=C.G,S=C.S,h=G.h;if(dt<=0)return;const ch=hypot(e.wx,e.wz);
  // skutečný pohyb od minulého kroku
@@ -26,4 +31,4 @@ function krok(e,dt,d,sm){const G=C.G,S=C.S,h=G.h;if(dt<=0)return;const ch=hypot(
  if(e.obj>G.t){const v=max(ch,e.v*.8);e.wx=sin(e.oa)*v;e.wz=cos(e.oa)*v;return}
  // při chůzi se drží kus od zdi, aby tělo neprocházelo modelem; v úzkém průchodu se obě strany vyruší
  if(ch>.3){const q=zdR(e)+.4,o=CE.odZdi(e.x,e.z,q);if(o[0]||o[1]){const k=min(2.6,ch);e.wx+=o[0]*k;e.wz+=o[1]*k}}}
-return{krok,presun,misto}}
+return{krok,presun,misto,misto_}}

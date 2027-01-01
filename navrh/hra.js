@@ -19,6 +19,11 @@ function novy(v={},bez){const sm=v.sem??(v.den?v.den*7919>>>0:nove());nastav(sm)
 function prepocti(plno){const h=G.h;dorovnej(h.zbr);G.D=soucet(G.duse,h.zbr.slice(0,1))/* duše schované zbraně neplatí */;h.mhp=max(6,round((22+st('zivot'))*(G.up.sklen?.5:1)*(G.mhN||1)));h.hp=min(h.hp,h.mhp);for(const w of h.zbr){spocti(w,G.up,G.D,G.st);if(G.um.a_mag)w.s.nab=Math.ceil(w.s.nab*1.3);if(G.um.w_ruka)w.s.nab=max(1,Math.ceil(w.s.nab*.7));if(G.um.a_dal){w.s.t*=1.25;w.s.dos*=1.25;w.s.pr++}if(plno){w.nab=w.s.nab;w.pre=0}w.nab=min(w.nab,w.s.nab)}ui.zbrane(G)}
 // ---------- patro a vlny ----------
 // okno kolem hrdiny: v něm nepřátelé hledají místa a kreslí dlouhé útoky
+// místo uvnitř síně bosse: bod mimo její skutečný tvar posune ke středu, dokud kolem něj není volno
+const vSini=(x,z)=>{const k=S.i(x/2|0,z/2|0),t=S.t[k];return S.rm[k]==G.mb.id&&t>0&&t<5},vSiniO=(x,z,q)=>vSini(x,z)&&vSini(x-q,z)&&vSini(x+q,z)&&vSini(x,z-q)&&vSini(x,z+q);
+C.vArene=(x,z,q=1.1)=>{const m=G.mb;if(!m||!G.boss||G.rez!='kobka'||vSiniO(x,z,q))return[x,z];const d=hypot(m.x-x,m.z-z)||1;for(let l=.5;l<=d;l+=.5){const a=x+(m.x-x)/d*l,b=z+(m.z-z)/d*l;if(vSiniO(a,b,q))return[a,b]}return vSini(G.h.x,G.h.z)?[G.h.x,G.h.z]:[m.x,m.z]};
+// pojistka po každém kroku bosse: kdo se ocitl za stěnou, vrátí se na poslední místo uvnitř
+C.drzArenu=e=>{if(!G.mb||G.rez!='kobka'||e.lod)return;if(vSini(e.x,e.z)){e.arX=e.x;e.arZ=e.z;e.arM=G.mb.id}else{const q=e.arM==G.mb.id&&!(e.y>1)?[e.arX,e.arZ]:C.vArene(e.x,e.z);e.x=q[0];e.z=q[1];e.vx=e.vz=e.kx=e.kz=0}};
 C.obdel=()=>{const h=G.h;return{x0:max(4,h.x-17),x1:min(MW*TS-4,h.x+17),z0:max(4,h.z-12),z1:min(MH*TS-4,h.z+12)}};
 // celé patro vzniká z náhody světa, souboj v něm už ne
 function patro(n,kde){if(!G.obn)G.pred=RO.predem();svet('patro'+n+(G.hlub?'h':''),()=>patro_(n,kde));if(!G.obn)C.hlub.patro()}
