@@ -8,8 +8,8 @@ const S1='#d2cec6',S2='#b4b0aa',S3='#8e8a86',S4='#6c6864',TM='#2c2c30',KO='#e6d9
 const plast=(k,c,p,nu,nv,sk=()=>1)=>k.pl(c,(u,v)=>{const[x,y,z,a,b]=p(u),t=(v-.5)*2*PI,q=sk(u,t);return[x+sin(t)*a*q,y,z+cos(t)*b*q]},nu,nv);
 const mezi=(T,u)=>{const n=T.length-1,i=min(n-1,u*n|0),t=u*n-i;return T[i].map((q,h)=>q+(T[i+1][h]-q)*t)};
 // lebka z pár trojúhelníků, kouká úhlem a (0 = k +Z); na stěnách jich jsou desítky
-const lebka=(k,x,y,z,s,a=0,c=KO)=>{const C=cos(a),Q=sin(a),p=(u,v,w)=>[x+(C*u+Q*w)*s,y+v*s,z+(C*w-Q*u)*s],hu=k.hu;k.hu=.7;k.mat('kost').b(c,p(0,.04,0),[.17*s,.17*s,.19*s],[0,a,0],0,0,3);k.hu=hu;k.kv(c,p(0,-.12,.09),[.09*s,.055*s,.07*s],[0,a,0]);const o=(u,v,r)=>{const A=p(u-r,v-r,.197),B=p(u+r,v-r,.197),D=p(u+r*.8,v+r,.185),E=p(u-r*.8,v+r,.185);k.add(new Float32Array([...A,...B,...D,...A,...D,...E]),'#0b0a0c')};o(-.066,.0,.045);o(.066,.0,.045);o(0,-.07,.02)};
-const svice=(k,x,y,z,h=.3,r=.06,zh=1)=>{const hu=k.hu;k.hu=.5;k.mat('kost').c('#efe2c0',r,r*1.2,h,[x,y+h/2,z],[j(.08),0,j(.08)],0,.1,6);if(zh)k.b('#ffc060',[x,y+h+r*1.5,z],[r*.62,r*1.7,r*.62],0,0,1,2);k.hu=hu};
+const lebka=(k,x,y,z,s,a=0,c=KO)=>{const C=cos(a),Q=sin(a),p=(u,v,w)=>[x+(C*u+Q*w)*s,y+v*s,z+(C*w-Q*u)*s],hu=k.hu;k.hu=s>1.5?1.1:.7;k.mat('kost').b(c,p(0,.04,0),[.17*s,.17*s,.19*s],[0,a,0],0,0,3);k.hu=hu;k.kv(c,p(0,-.12,.09),[.09*s,.055*s,.07*s],[0,a,0]);const o=(u,v,r)=>{const A=p(u-r,v-r,.197),B=p(u+r,v-r,.197),D=p(u+r*.8,v+r,.185),E=p(u-r*.8,v+r,.185);k.add(new Float32Array([...A,...B,...D,...A,...D,...E]),'#0b0a0c')};o(-.066,.0,.045);o(.066,.0,.045);o(0,-.07,.02)};
+const svice=(k,x,y,z,h=.3,r=.06,zh=1)=>{const hu=k.hu;k.hu=.6;k.mat('kost').c('#efe2c0',r,r*1.2,h,[x,y+h/2,z],[j(.08),0,j(.08)],0,.1,6);if(zh)k.b('#ffc060',[x,y+h+r*1.5,z],[r*.62,r*1.7,r*.62],0,0,1,2);k.hu=hu};
 // vosk slitý na hromadu
 const vosk=(k,x,y,z,r,h)=>k.mat('kost').o('#cbbd9a',[[r,0],[r*.82,h*.3],[r*.45,h*.75],[0,h]],[x,y,z],0,1,0,.04,9);
 const retez=(k,a,b,r=.09,n)=>{const d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],l=hypot(...d),m=n||max(2,Math.round(l/(r*2.6))),hu=k.hu;k.hu=.6;k.mat('kov');const ry=Math.atan2(d[0],d[2]),rx=Math.acos(d[1]/l);for(let i=0;i<m;i++){const t=(i+.5)/m;k.t(ZE,r,r*.3,[a[0]+d[0]*t,a[1]+d[1]*t,a[2]+d[2]*t],[rx,ry,0],6.283,.7,0,7)}k.hu=hu};
@@ -46,7 +46,7 @@ function andel(k,o){podstavec(k);
  k.mat('kamen');for(let i=0;i<5;i++)k.r(S3,[1.1+j(.8),1.82,-.75+j(.5)],[.16,.1,.13],[R(),R(),R()]);svice(k,-.85,1.76,.92,.3,.07);svice(k,-.62,1.76,1.02,.2,.06);svice(k,.98,1.76,.86,.24,.06)}
 function vlasyK(k,p,r){k.mat('kamen');for(let i=0;i<11;i++){const a=-2.5+i*.5,q=[sin(a),cos(a)];k.h(i%2?S2:S3,[p(0,r*1.02,-.02),p(q[0]*r*.8,r*.62,-q[1]*r*.75*-1*-1-.03),p(q[0]*r*1.05,-.1,-abs(q[1])*r*.7-.1),p(q[0]*r*1.1,-.52,-abs(q[1])*r*.5-.16)],.1,.06,0,0,7,5)}}
 // ---------- ukřižovaný obr ----------
-function obr(k){const KU='#8a7458',KU2='#665440',LA='#a89a80',LA2='#7a6e5c';k.mat('drevo');
+function obr(k){const KU='#6c5844',KU2='#4c3e30',LA='#9a8c74',LA2='#6c604e';k.mat('drevo');
  k.q(DR,[0,6.5,-.25],[.62,6.5,.5],[0,.03,0],0,0,.9);for(const s of[-1,1])k.q(DR2,[s*.5,6.4,.22],[.07,6.2,.06],[0,0,s*.01]);k.q(DR,[0,10.1,-.1],[5.1,.55,.48],[0,0,.025]);for(const y of[-.22,.2])k.q(DR2,[j(.3),10.1+y,.4],[4.9,.04,.04],[0,0,.025]);for(const s of[-1,1])for(let i=0;i<4;i++)k.c(DR2,.02,.14,.5+R()*.4,[s*5.25,9.8+i*.18,-.35+i*.14],[0,0,-s*PI/2],0,0,5);k.q(DR2,[0,12.5,.34],[.95,.34,.1],[0,0,-.07]);k.q(DR2,[0,1.9,.5],[.5,.16,.4],[-.5,0,0]);
  k.mat('kov');for(const s of[-1,1]){k.c(ZE,.16,.16,.3,[s*4.15,10.2,.62],[PI/2,0,0],.7,0,8);k.q(ZE,[s*.66,10.1,.1],[.08,.75,.62],0,.7)}
  // tělo: hrudní koš, propadlé břicho, pánev
@@ -95,7 +95,7 @@ function varhany(k){const D='#7a5840',D2='#543a2a',D3='#9a7450',Z='#b8964c';k.ma
  k.mat('drevo');for(const s of[-1,1]){for(const[x,h]of[[1.3,7.2],[2.98,6.3],[4.92,7.4]]){k.q(D3,[s*x,h/2+.2,.5],[.13,h/2,.16]);k.c(D3,0,.26,1.1,[s*x,h+.75,.5],[0,PI/4,0],0,0,4);k.mat('kov').b(Z,[s*x,h+1.32,.5],.09,0,.8,0,3);k.mat('drevo')}
   // měchy po stranách
   k.mat('kuze');for(let i=0;i<6;i++)k.q(i%2?'#6a4630':'#4c3020',[s*5.15,.75+i*.3,-.2],[.5+(i%2)*.1,.15,.75+(i%2)*.08]);k.mat('kov');k.q(Z,[s*5.15,2.62,-.2],[.62,.07,.85],0,.8);k.h(Z,[[s*5.15,2.6,-.2],[s*5.0,3.4,-.3],[s*4.4,3.7,-.4]],.13,.11,.8,0,7,7)}}
-const pistala=k=>{k.mat('sklo');k.o('#9c9a92',[[.02,0],[.1,.3],[.2,.62],[.235,.7],[.235,1.4],[.235,2.6],[.235,3.95],[.25,4]],0,0,1,.5,0,14);k.mat('kov').kv('#141210',[0,.92,.215],[.12,.11,.05]);k.q('#8c8a80',[0,.78,.23],[.15,.04,.05],[.3,0,0],.85);k.q('#8c8a80',[0,1.06,.235],[.13,.06,.03],0,.85);k.t('#8a7038',.24,.03,[0,.66,0],[PI/2,0,0],6.283,.85,0,14);k.t('#8a7038',.245,.03,[0,3.9,0],[PI/2,0,0],6.283,.85,0,14)};
+const pistala=k=>{k.mat('sklo');k.o('#77797e',[[.02,0],[.1,.3],[.2,.62],[.235,.7],[.235,1.4],[.235,2.6],[.235,3.95],[.25,4]],0,0,1,.5,0,14);k.mat('kov').kv('#141210',[0,.92,.215],[.12,.11,.05]);k.q('#8c8a80',[0,.78,.23],[.15,.04,.05],[.3,0,0],.85);k.q('#8c8a80',[0,1.06,.235],[.13,.06,.03],0,.85);k.t('#8a7038',.24,.03,[0,.66,0],[PI/2,0,0],6.283,.85,0,14);k.t('#8a7038',.245,.03,[0,3.9,0],[PI/2,0,0],6.283,.85,0,14)};
 // ---------- rozeta ----------
 const SKLA=['#2448d8','#7a2cc8','#1e9a5a','#e89a1c','#c8281c','#2a8ad0'];
 function rozeta(k){const Y=4.2,c=(r,a,z=0)=>[cos(a)*r,Y+sin(a)*r,z];k.mat('kamen');k.t(S3,3.85,.34,[0,Y,0],0,6.283,0,0,40);k.t(S1,3.55,.14,[0,Y,.24],0,6.283,0,0,40);k.t(S2,1.25,.17,[0,Y,0],0,6.283,0,0,22);k.t(S2,.5,.1,[0,Y,0],0,6.283,0,0,14);

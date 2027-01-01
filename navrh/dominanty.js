@@ -2,8 +2,8 @@
 // Jako ostatní mechanismy nezraní hrdinu, nepřátele ano ({past:1}). Poloha kadidelnice i pára jdou jen podle času hry, takže na snímcích nezávisí.
 import{T,Kus,Dil,Plocha}from'./jadro.js';import{D as C_}from'./castice.js';import{ruch}from'./zvuk.js';import{mira,abs,sin,cos,atan2,hypot,PI,min,max,exp,R,los,round,floor}from'./pomoc.js';import{MIRY_SV}from'./modelyMiry.js';
 const CYK=5.4,NAD=1.1,PARA=1.7;// varhany: perioda, nádech (píšťaly se chvějí, mřížky syčí) a výron páry
-// osmnáct píšťal: [x, z, délka, poloměr], pořadí = výška tónu
-const PI_=[];for(const[x,w,n,h]of[[0,1.15,5,1.75],[-2.05,.85,3,1.35],[2.05,.85,3,1.35],[-3.9,.95,4,1.55],[3.9,.95,4,1.55]])for(let i=0;i<n;i++){const u=i-(n-1)/2;PI_.push([x+u*w*1.7/n,-.25-.12*(i%2),h-abs(u)*.16,.9+.25*(1-abs(u)/n)])}
+// devatenáct píšťal: [x, z, délka, poloměr, výška paty], pořadí = výška tónu
+const PI_=[];for(const[x,w,n,h,y]of[[0,1.15,5,1.42,4.75],[-2.05,.85,3,1.05,3.98],[2.05,.85,3,1.05,3.98],[-3.9,.95,4,1.25,4.36],[3.9,.95,4,1.25,4.36]])for(let i=0;i<n;i++){const u=i-(n-1)/2;PI_.push([x+u*w*1.7/n,-.2-.12*(i%2),h-abs(u)*.14,.9+.25*(1-abs(u)/n),y])}
 // barvy světla na podlaze: bez červené a zlaté, ty patří útokům
 const BARVY_R=['#2448d8','#7a2cc8','#1e9a5a','#b8a888','#a828a0','#2a8ad0'];
 export function dominanty(C){
@@ -65,7 +65,7 @@ function kresli(sv,X,na,zare,t,dt){const P=S.plan,G=C.G,vi=(x,z)=>!S.vis||!P||S.
    sv.dej(p.x,p.z,8.5,'#ff8a34',1.05+.1*sin(t*7+v.f),2.2);if(!C.sim&&R()<dt*7)ef.p(C_.kour,p.x+(R()-.5)*.7,p.y+h*.55,p.z+(R()-.5)*.5,-cos(t*.92+v.f)*(v.osa?0:.7),.35,-cos(t*.92+v.f)*(v.osa?.7:0),2.6,.35,1.25,'#8d8680',.17*v.pr,0,.4,.25,0,0,.3)}
   else if(v.typ=='varh'){if(!na(v.x,v.z,13)||!vi(v.x,v.z))continue;const hr_=v.hr||0,f=faze(),s=P?.varh?.sta,pr=s?.pr??1,hra=f>NAD&&f<CYK-.5?1:0,nadech=f<NAD?f/NAD:0;
    // píšťaly: při nádechu se chvějí, při hraní jdou po tónech nahoru a dolů
-   PI_.forEach(([x,z,l,r],i)=>{const tk=floor(t*3.2),no=hra&&((tk*7+i*5)%18<6)?1:0;v.pi=v.pi||[];v.pi[i]=(v.pi[i]||0)+(no-(v.pi[i]||0))*min(1,dt*9);const y=3.5+hr_*(v.pi[i]*.85+nadech*.05*sin(t*60+i));C.ms.dej('varhany_pistala',v.x+x,y,v.z+z,{s:[r,l,r],pr});if(!C.sim&&no&&hr_>.4&&R()<dt*2.2)ef.p(C_.kour,v.x+x,y+l*4,v.z+z,(R()-.5)*.3,1.6+R(),.1,1.5,.22,.95,'#cfd2d6',.2*hr_,0,.9,.3)});
+   PI_.forEach(([x,z,l,r,y0],i)=>{const tk=floor(t*3.2),no=hra&&((tk*7+i*5)%18<6)?1:0;v.pi=v.pi||[];v.pi[i]=(v.pi[i]||0)+(no-(v.pi[i]||0))*min(1,dt*9);const y=y0+hr_*(v.pi[i]*.7+nadech*.05*sin(t*60+i));C.ms.dej('varhany_pistala',v.x+x,y,v.z+z,{s:[r,l,r],pr});if(!C.sim&&no&&hr_>.4&&R()<dt*2.2)ef.p(C_.kour,v.x+x,y+l*4,v.z+z,(R()-.5)*.3,1.6+R(),.1,1.5,.22,.95,'#cfd2d6',.2*hr_,0,.9,.3)});
    sv.dej(v.x,v.z+2.2,9,'#ffb060',1.15+.35*hr_*hra,4.2);for(const q of[-1,1])sv.dej(v.x+q*4.2,v.z+2.4,5,'#ffa850',.7,3.4);
    for(const[x,z]of v.dir){S.d.varhMriz.dej(x,0,z,1);if(hr_>.3&&nadech>0)zare.dej(x,.25,z,1.5*nadech,0,14,'#ffd9a0',.35*nadech,1);if(hr_>.3&&f>NAD&&f<NAD+PARA){const k=1-(f-NAD)/PARA;sv.dej(x,z,3.6,'#dfe6ee',.5*k);if(!C.sim)for(let i=ef.N(dt*52);i--;){const a=R()*6.28,q=R()*.9;ef.p(C_.kour,x+sin(a)*q,.15,z+cos(a)*q,sin(a)*.5,5.5*(.5+k)+R()*2,cos(a)*.5,.55+R()*.4,.3,1.15,'#e4e8ec',.34,0,1.6,.3)}}}}}
  // rozeta nad bránou: okno, obraz skel na podlaze a prach v paprscích
