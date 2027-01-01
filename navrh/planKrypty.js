@@ -1,6 +1,6 @@
 // Krypty: hřbitov kolem mauzolea se zvonicí. Půdorys vymýšlí generator.js a kostraPatra.js pokaždé znovu, tady je styl: která místa na hřbitově bývají, co v nich stojí a čím se oddělují.
 // Úkol patra: rozeznít tři hrobní zvonky (úder lopatou), hrobka odpoví zvonem a otevře se.
-import{rn,rs,ri,los,mich,hladce,kroky,odCary}from'./plan.js';import{postavPatro}from'./kostraPatra.js';import{model,sarkofag,sarkofagy}from'./domPlan.js';
+import{rn,rs,ri,los,mich,hladce,kroky,odCary}from'./plan.js';import{postavPatro}from'./kostraPatra.js';import{andel,sarkofag,sarkofagy}from'./domPlan.js';
 const{PI,abs,min,max,hypot,sin,cos,atan2,round}=Math,MW=92;
 // témata podlahy: 0 štěrk cest, 1 tráva, 2 dlaždice u hrobky, 3 prkna
 // druhy míst: název (losuje se), poloměry a postoj nepřátel
@@ -35,7 +35,7 @@ export const krypty=S=>postavPatro(S,STYL);
 // ---------- obsah míst; l = {x,z střed, rx,rz poloměry} ----------
 const OBSAH={
 brana(P,m){const[x,z,a]=P.vch;P.st('hrbBrana',x,z,{a,rr:[[-4.6,0,1.3],[4.6,0,1.3]]});for(const s of[-1,1]){P.svetlo(x+cos(a)*4.4*s-sin(a)*1.5,z-sin(a)*4.4*s-cos(a)*1.5,7.5,'#ffb060',1,3);const q=P.misto(m,1.2,{cesta:0,od:P.stav.filter(v=>v.n=='hrbTisN'),l:6});if(q)P.st('hrbTisN',q[0],q[1],{r:.8,s:rs(.95,1.15)})}},
-predpoli(P,m,l,bo){for(const s of[-1,1]){P.st('hrbOhen',bo.x+s*9,bo.z+19.5,{r:.9});P.svetlo(bo.x+s*9,bo.z+19.5,8.5,'#ff9a48',1.5,2)}/* dva plačící andělé po stranách vchodu do hrobky */for(const s of[-1,1]){const q=P.misto(m,2,{cesta:0,n:260,nej:[bo.x+s*15,bo.z+21]});if(q){model(P,'andel_placici',q[0],q[1],{a:-s*.35});P.svetlo(q[0],q[1]+3,6,'#9ab4e8',.7,4)}}},
+predpoli(P,m,l,bo){for(const s of[-1,1]){P.st('hrbOhen',bo.x+s*9,bo.z+19.5,{r:.9});P.svetlo(bo.x+s*9,bo.z+19.5,8.5,'#ff9a48',1.5,2)}/* dva plačící andělé po stranách vchodu do hrobky */for(const s of[-1,1]){const q=P.misto(m,2.6,{cesta:0,n:260,nej:[bo.x+s*16,bo.z+21]})||P.misto(m,2,{cesta:0,n:260,nej:[bo.x+s*16,bo.z+21]});if(q)andel(P,q[0],q[1],{a:-s*.35,ot:s>0&&rn()<.5?1:0})}},
 // pole chudých: řady nízkých mohyl, mezi nimi vysoký kříž
 chudi(P,m,l){const q=P.misto(m,2,{cesta:0,kraj:2});if(q)P.st('hrbKriz',q[0],q[1],{r:1.2});for(let z=round((l.z-l.rz)/4.6)*4.6;z<l.z+l.rz*1.3;z+=4.6)for(let x=l.x-l.rx*1.3;x<l.x+l.rx*1.3;x+=3.1){if(rn()<.2)continue;const X=x+rs(-.3,.3),Z=z+rs(-.3,.3),k=P.i(X,Z);if(P.S.rm[k]==m.id&&P.S.t[k]==1&&!P.holo.has(k)&&!(q&&hypot(X-q[0],Z-q[1])<3.2)&&P.volne(X,Z,.9))P.st('mohyla'+ri(0,2),X,Z,{a:rs(-.15,.15),s:rs(.9,1.1)})}},
 // morové jámy: otevřené hroby pro desítky lidí, káry s vápnem
@@ -47,7 +47,7 @@ tisy(P,m){const c=P.misto(m,1.8,{cesta:0,kraj:2});if(c)P.st('hrbAndel',c[0],c[1]
 // rodinné hrobky: průčelí podél severní hranice
 hrobky(P,m){const{S}=P,d=P.dlazdice(m),J=[];for(const k of mich(d.filter(k=>S.t[k-MW]!=1&&S.t[k]==1&&S.t[k+MW]==1&&S.t[k+2*MW]==1))){const x=k%MW*2+1,z=(k/MW|0)*2+1;if(J.length>5)break;if(J.some(q=>hypot(q.x-x,q.z-z)<7.5)||!P.volne(x,z+2,2.2)||[0,2,4].some(u=>P.holo.has(P.i(x,z+u))||P.holo.has(P.i(x+2,z+u))||P.holo.has(P.i(x-2,z+u))))continue;J.push({x,z});P.st('hrobkaF'+(J.length==1?2:ri(0,1)),x,z+.4,{rr:[[-1.8,0,1.3],[0,0,1.3],[1.8,0,1.3]]})}sarkofagy(P,m,4,[],6)},
 // alej soch: stojí po dvou u cesty a hledí k ní
-sochy(P,m){const J=[];for(let i=0;i<3;i++){const q=P.misto(m,2.2,{cesta:0,kraj:1,od:J,l:9});if(!q)break;J.push({x:q[0],z:q[1]});const c=P.nejCesta(q[0],q[1])||[q[0],q[1]+9];model(P,i%2?'andel_otoceny':'andel_placici',q[0],q[1],{a:max(-.9,min(.9,atan2(c[0]-q[0],abs(c[1]-q[1])+2)))});P.svetlo(q[0],q[1]+2.6,5.5,'#9ab4e8',.6,3.5)}for(let i=0;i<4;i++){const q=P.misto(m,1.4,{cesta:0,kraj:1,od:J,l:5.5});if(!q)break;J.push({x:q[0],z:q[1]});const c=P.nejCesta(q[0],q[1])||[q[0],q[1]+1];P.st('hrbSocha',q[0],q[1],{r:.9,a:atan2(c[0]-q[0],c[1]-q[1])})}},
+sochy(P,m){const J=[];for(let i=0;i<3;i++){const q=P.misto(m,2.6,{cesta:0,kraj:1,od:J,l:11});if(!q)break;J.push({x:q[0],z:q[1]});const c=P.nejCesta(q[0],q[1])||[q[0],q[1]+9];andel(P,q[0],q[1],{ot:i%2,a:max(-.9,min(.9,atan2(c[0]-q[0],abs(c[1]-q[1])+2)))})}for(let i=0;i<4;i++){const q=P.misto(m,1.4,{cesta:0,kraj:1,od:J,l:5.5});if(!q)break;J.push({x:q[0],z:q[1]});const c=P.nejCesta(q[0],q[1])||[q[0],q[1]+1];P.st('hrbSocha',q[0],q[1],{r:.9,a:atan2(c[0]-q[0],c[1]-q[1])})}},
 ruze(P,m,l){const a=rn()<.5;for(let i=0,J=[];i<6;i++){const q=P.misto(m,2,{cesta:0,kraj:1,od:J,l:5});if(!q)break;J.push({x:q[0],z:q[1]});P.hraz(a?[[q[0]-2.4,q[1]],[q[0]+2.4,q[1]]]:[[q[0],q[1]-2.4],[q[0],q[1]+2.4]],{n:'hrbRuze',l:2.4,t:9,sir:1.05})}},
 // staré mohyly: velké kopečky v kruhu
 mohyly(P,m,l){const c=P.misto(m,2,{cesta:0,kraj:3});for(let i=0,J=[];i<11;i++){const q=P.misto(m,1.4,{cesta:0,od:J,l:3.6});if(!q)break;J.push({x:q[0],z:q[1]});P.st('mohyla'+ri(0,2),q[0],q[1],{a:rn()*6,s:rs(1.3,1.9),sy:rs(1.4,2.2)})}if(c)P.st('hrbKriz',c[0],c[1],{r:1.2,s:.8})},

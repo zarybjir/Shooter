@@ -4,25 +4,27 @@ import{T,Kus,Dil,Plocha}from'./jadro.js';import{D as C_}from'./castice.js';impor
 const CYK=5.4,NAD=1.1,PARA=1.7;// varhany: perioda, nádech (píšťaly se chvějí, mřížky syčí) a výron páry
 // devatenáct píšťal: [x, z, délka, poloměr, výška paty], pořadí = výška tónu
 const PI_=[];for(const[x,w,n,h,y]of[[0,1.15,5,1.42,4.75],[-2.05,.85,3,1.05,3.98],[2.05,.85,3,1.05,3.98],[-3.9,.95,4,1.25,4.36],[3.9,.95,4,1.25,4.36]])for(let i=0;i<n;i++){const u=i-(n-1)/2;PI_.push([x+u*w*1.7/n,-.2-.12*(i%2),h-abs(u)*.14,.9+.25*(1-abs(u)/n),y])}
-// barvy světla na podlaze: bez červené a zlaté, ty patří útokům
-const BARVY_R=['#2448d8','#7a2cc8','#1e9a5a','#b8a888','#a828a0','#2a8ad0'];
 export function dominanty(C){
 const S=C.S,sila=()=>mira('lop',C.G.vi)*(1+(C.G.up.zednik||0)),zar=t=>S.zar.filter(v=>v.typ==t),hr=()=>C.G.h;
 const dil=(n,f,p,o={stavba:1})=>{const k=new Kus({v:0});f(k);S.d[n]=new Dil(S.sc,k.hotovo(),p,o)};
 dil('varhMriz',k=>{k.mat('kov');k.t('#6a6058',1.0,.08,[0,.05,0],[PI/2,0,0],6.283,.8,0,20);k.mat('kamen').c('#050405',.98,.98,.03,[0,.02,0],0,0,0,16);k.mat('kov');for(let i=-3;i<4;i++)k.q('#4a4440',[i*.26,.05,0],[.035,.03,Math.sqrt(.9-(i*.26)**2)],0,.7)},8);
 S.d.sarkofagV={dej(x,y,z,s,rx,a,rz){C.ms.dej('sarkofag',x,y,z,{a,s,rz})},konec(){}};
 // ---------- rozeta: barevná skla promítnutá na podlahu a šikmé paprsky ----------
-const SKLO=`uniform float a_;float h_(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}vec3 sk(float i){i=mod(i,6.);return i<.5?vec3(.04,.10,.72):i<1.5?vec3(.34,.05,.62):i<2.5?vec3(.03,.42,.16):i<3.5?vec3(.52,.46,.34):i<4.5?vec3(.46,.03,.40):vec3(.03,.32,.68);}
- vec3 okno(vec2 q){float r=length(q),a=atan(q.y,q.x);if(r>1.)return vec3(0.);float n=mod(a+6.2832,6.2832)/.5236,i=floor(n),f=abs(fract(n)-.5)*2.;vec3 c=vec3(0.);
-  float ok=smoothstep(.10,.085,r);c+=vec3(1.,.78,.42)*ok;
-  float n6=mod(a+6.2832,6.2832)/1.0472;c+=sk(floor(n6)*5.+1.)*smoothstep(.14,.16,r)*smoothstep(.30,.27,r)*smoothstep(1.,.9,abs(fract(n6)-.5)*2.);
-  if(a>.35&&a<1.5&&r>.33){return c+vec3(.20,.24,.34)*smoothstep(.34,.42,r)*smoothstep(.93,.88,r);}
-  c+=sk(i)*smoothstep(.34,.36,r)*smoothstep(.56,.53,r)*smoothstep(.96,.8,f);
-  float b=(i+.5)*.5236;vec2 m=q-.71*vec2(cos(b),sin(b));c+=sk(i+2.)*smoothstep(.145,.125,length(m))*1.25;
-  c+=sk(i+4.)*smoothstep(.62,.64,r)*smoothstep(.91,.88,r)*smoothstep(.155,.175,length(m))*smoothstep(.97,.9,f);return c;}`;
+const SKLO=`uniform float a_;float h_(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}
+ // hluboká skla: modrá a fialová, málo zelené a jantaru; kde sklo chybí, dopadá bledé měsíční světlo
+ vec3 sk(float i,float s){float h=h_(vec2(i,s)),c=h_(vec2(i+7.,s*3.1));if(h<.52)return vec3(.62,.76,1.04);return c<.42?vec3(.02,.15,1.75):c<.76?vec3(.55,.0,1.35):c<.89?vec3(.0,.62,.34):vec3(1.0,.5,.0);}
+ vec3 okno(vec2 q){float r=length(q),a=atan(q.y,q.x);if(r>1.)return vec3(0.);float n=mod(a+6.2832,6.2832)/.5236,i=floor(n),f=abs(fract(n)-.5)*2.;vec3 me=vec3(.62,.76,1.04),c=me*smoothstep(.10,.085,r);
+  float n6=mod(a+6.2832,6.2832)/1.0472;c+=sk(floor(n6),1.)*smoothstep(.14,.16,r)*smoothstep(.30,.27,r)*smoothstep(1.,.9,abs(fract(n6)-.5)*2.);
+  // vylomený klín: jen měsíc a stín zbytků žeber
+  if(a>.35&&a<1.5&&r>.33)return c+me*1.15*smoothstep(.34,.42,r)*smoothstep(.93,.88,r)*(1.-.8*smoothstep(.07,.03,abs(fract(n+.5)-.5))*smoothstep(.62,.5,r));
+  c+=sk(i,2.)*smoothstep(.34,.36,r)*smoothstep(.56,.53,r)*smoothstep(.96,.8,f);
+  float b=(i+.5)*.5236;vec2 m=q-.71*vec2(cos(b),sin(b));c+=sk(i,3.)*smoothstep(.145,.125,length(m));
+  c+=sk(i*2.+step(.5,fract(n)),4.)*smoothstep(.62,.64,r)*smoothstep(.91,.88,r)*smoothstep(.155,.175,length(m))*smoothstep(.97,.9,f);return c;}`;
 const secti=p=>{const m=p.mt;m.blending=T.CustomBlending;m.blendSrc=T.SrcAlphaFactor;m.blendDst=T.OneFactor;m.blendSrcAlpha=T.ZeroFactor;m.blendDstAlpha=T.OneFactor;m.depthTest=true;return p};
-const promit=secti(new Plocha(S.sc,new T.PlaneGeometry(1,1).rotateX(-PI/2),3,{ro:1.6,h:SKLO,f:'vec2 q=(vU-.5)*2.;q.y=-q.y;q+=.004*vec2(sin(q.y*23.),cos(q.x*19.));float e=.018+.03*smoothstep(-1.,1.,q.y);vec3 c=(okno(q)*2.+okno(q+vec2(e,0.))+okno(q-vec2(e,0.))+okno(q+vec2(0.,e))+okno(q-vec2(0.,e)))/6.;gl_FragColor=vec4(c*vT.rgb,vT.a);'}));
-const paprsky=secti(new Plocha(S.sc,new T.PlaneGeometry(1,1).translate(0,.5,0),8,{ro:7.5,h:SKLO+'float s1(float x){return .5+.5*sin(x);}',f:'float u=vU.x,v=vU.y;float w=u*9.+vS_;vec3 c=sk(floor(w))*smoothstep(0.,.25,fract(w))*smoothstep(1.,.7,fract(w));c=mix(c,vec3(.35,.4,.55),.35);float a=smoothstep(0.,.25,u)*smoothstep(1.,.75,u)*smoothstep(0.,.3,v)*smoothstep(1.02,.8,v)*(.6+.4*s1(u*31.+uCas*.22+vS_)*s1(u*13.-uCas*.13));gl_FragColor=vec4(c*vT.rgb*a,vT.a);'}));
+// okno násobí to, co na podlaze už je: kružba vrhá stín, skla tónují. Dlažba zůstane čitelná a postavy na ztmavené podlaze vystoupí.
+const nasob=p=>{const m=secti(p).mt;m.blendSrc=T.DstColorFactor;m.blendDst=T.ZeroFactor;return p};
+const promit=nasob(new Plocha(S.sc,new T.PlaneGeometry(1,1).rotateX(-PI/2),3,{ro:1.6,h:SKLO,f:'vec2 q=(vU-.5)*2.;q.y=-q.y;q+=.004*vec2(sin(q.y*23.),cos(q.x*19.));float e=.009+.014*smoothstep(-1.,1.,q.y);vec3 c=(okno(q)*2.+okno(q+vec2(e,0.))+okno(q-vec2(e,0.))+okno(q+vec2(0.,e))+okno(q-vec2(0.,e)))/6.;float kr=smoothstep(1.06,.94,length(q));gl_FragColor=vec4(mix(vec3(1.),vec3(.15,.17,.22)+c,kr*vT.a),1.);'}));
+const paprsky=secti(new Plocha(S.sc,new T.PlaneGeometry(1,1).translate(0,.5,0),8,{ro:7.5,h:SKLO+'float s1(float x){return .5+.5*sin(x);}',f:'float u=vU.x,v=vU.y;float w=u*9.+vS_;vec3 c=sk(floor(w),5.)*smoothstep(0.,.25,fract(w))*smoothstep(1.,.7,fract(w));c=mix(c*.14,vec3(.13,.16,.23),.6);float a=smoothstep(0.,.25,u)*smoothstep(1.,.75,u)*smoothstep(0.,.3,v)*smoothstep(1.02,.8,v)*(.6+.4*s1(u*31.+uCas*.22+vS_)*s1(u*13.-uCas*.13));gl_FragColor=vec4(c*vT.rgb*a,vT.a);'}));
 // ---------- kadidelnice ----------
 const poloha=(v,t=C.G.t)=>{const u=(v.am??1)*v.A*sin(t*.92+v.f)+(v.nak||0),d=sin(u)*v.L;return{u,x:v.x+(v.osa?0:d),z:v.z+(v.osa?d:0),y:2.35+(1-cos(u))*v.L+(v.y||0)}};
 function strhni(v){if(v.st)return;const p=poloha(v);v.st=1;v.px=p.x;v.pz=p.z;v.y0=p.y;v.vy=0;v.u0=p.u;ruch('retez',v);ruch('lustr',v);C.otres(.5);C.jiskry(p.x,p.y+5,p.z,16,'#ffc27a',12)}
@@ -70,11 +72,11 @@ function kresli(sv,X,na,zare,t,dt){const P=S.plan,G=C.G,vi=(x,z)=>!S.vis||!P||S.
    for(const[x,z]of v.dir){S.d.varhMriz.dej(x,0,z,1);if(hr_>.3&&nadech>0)zare.dej(x,.25,z,1.5*nadech,0,14,'#ffd9a0',.35*nadech,1);if(hr_>.3&&f>NAD&&f<NAD+PARA){const k=1-(f-NAD)/PARA;sv.dej(x,z,3.6,'#dfe6ee',.5*k);if(!C.sim)for(let i=ef.N(dt*52);i--;){const a=R()*6.28,q=R()*.9;ef.p(C_.kour,x+sin(a)*q,.15,z+cos(a)*q,sin(a)*.5,5.5*(.5+k)+R()*2,cos(a)*.5,.55+R()*.4,.3,1.15,'#e4e8ec',.34,0,1.6,.3)}}}}}
  // rozeta nad bránou: okno, obraz skel na podlaze a prach v paprscích
  const q=P?.rozeta;if(q&&vi(q.x,q.fz)&&na(q.x,(q.z+q.fz)/2,14)){const kr=C.fp?1:hr().z<q.z+.5?0:1;q.pr=(q.pr??kr)+(kr-(q.pr??kr))*min(1,dt*6);C.ms.dej('rozeta_rozbita',q.x,q.y,q.z,{s:q.s,pr:q.pr});/* za boje ustoupí, ať přes skla nezaniknou předzvěsti */q.sv=(q.sv??1)+((G.boj&&!G.boj.kon?.5:1)-(q.sv??1))*min(1,dt*2);const m=(.86+.14*sin(t*.21))*q.sv;
-  promit.dej(q.x,.03,q.fz,q.sx*2,1,q.sz*2,0,0,0,'#ffffff',.8*m);const Y=q.y+4.2*q.s,dz=q.fz-q.z;for(let i=0;i<(C.fp?0:4);i++){const o=(i-1.5)*q.sx*.42,zk=q.fz+(i%2?1.6:-1.4),a=-atan2(zk-q.z,Y);paprsky.dej(q.x+o,0,zk,q.sx*(.75+.2*(i%2)),hypot(zk-q.z,Y),1,a,0,-o*.018,'#ffffff',.15*m*q.pr)}
-  // barevné světlo dopadá i na postavy
-  for(let i=0;i<12;i++){if(i==1||i==2)continue;const a=(i+.5)*PI/6;sv.dej(q.x+cos(a)*q.sx*.7,q.fz+sin(a)*q.sz*.7,2.3,BARVY_R[(i+2)%6],.62*m,.6)}sv.dej(q.x,q.fz,3,'#ffdca0',.4*m,.6);
-  if(!C.sim&&R()<dt*7){const u=R(),o=(R()-.5)*q.sx;ef.p(C_.duch,q.x+o*(1.2-u*.5),.3+u*Y*.7,q.fz-dz*u*.8,.1,-.12,.08,3.2,.035,.03,los(['#8fb4ff','#ffd9a0','#c9a0ff']),.5,0,.2,.1)}}
+  promit.dej(q.x,.03,q.fz,q.sx*2,1,q.sz*2,0,0,0,'#ffffff',.9*m);const Y=q.y+4.2*q.s,dz=q.fz-q.z;for(let i=0;i<(C.fp?0:4);i++){const o=(i-1.5)*q.sx*.42,zk=q.fz+(i%2?1.6:-1.4),a=-atan2(zk-q.z,Y);paprsky.dej(q.x+o,0,zk,q.sx*(.75+.2*(i%2)),hypot(zk-q.z,Y),1,a,0,-o*.018,'#ffffff',.22*m*q.pr)}
+  if(!C.sim&&R()<dt*7){const u=R(),o=(R()-.5)*q.sx;ef.p(C_.duch,q.x+o*(1.2-u*.5),.3+u*Y*.7,q.fz-dz*u*.8,.1,-.12,.08,3.2,.035,.03,los(['#8fa4d8','#aab4cc','#9a8cc8']),.5,0,.2,.1)}}
  promit.konec();paprsky.konec()}
 // co zakrývá postavy: sochy a oltáře se shora zprůhlední, když je za nimi hrdina nebo nepřítel v boji (volá planObraz.js)
 function zakryva(v,dt){const G=C.G,m=MIRY_SV[v.n],s=v.s||1,H=(m.v||m.v_)*s*(v.sy&&v.sy!=s?v.sy/s:1)+(v.y||0),q=abs(sin(v.a)),w=(m.px+(m.pz-m.px)*q)*s*(H>6?.75:.95)+.55,d=(m.pz+(m.px-m.pz)*q)*s;let k=0;const za=e=>abs(e.x-v.x)<w&&v.z-e.z>d*.4&&v.z-e.z<d+H*.76;if(!C.fp){if(za(G.h))k=1;else if(H>2.5)for(const e of G.foes)if(za(e)&&!e.dead){k=.8;break}}const c=k?1-.78*k:1;v.pr=v.pr==null||dt>.09?c:v.pr+(c-v.pr)*min(1,dt*7);return v.pr}
-return C.dom={obnov,krok,strela,vybuch,otevri,kresli,zakryva,strhni,poloha}}
+// v paprscích rozety jsou postavy o něco víc nasvícené, aby se od tónované podlahy oddělily (obraz.js)
+const posv=()=>{const q=S.plan?.rozeta,h=hr();if(!q)return 1;const d=hypot((h.x-q.x)/q.sx,(h.z-q.fz)/q.sz);return 1+.6*max(0,min(1,(1.7-d)*1.6))};
+return C.dom={posv,obnov,krok,strela,vybuch,otevri,kresli,zakryva,strhni,poloha}}

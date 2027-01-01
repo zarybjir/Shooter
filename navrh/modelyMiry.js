@@ -5,11 +5,11 @@
 const kod=(v_,px,n=12)=>({sl:'svet',v:0,v_,r:px,px,pz:px,n,kod:1}),s=(v,o={})=>({sl:'svet',v,r:1,px:1,pz:1,n:16,...o}),t=(v,o={})=>({sl:'trofeje',v,r:.6,px:.6,pz:.6,n:4,...o}),z=o=>({sl:'zbrane',r:0,px:.5,pz:.5,n:4,al:.35,...o});
 export const MIRY_SV={
 // 1. monumentální architektura
-andel_placici:s(7.4,{r:1.5,px:1.7,pz:1.5,n:20}),
-andel_otoceny:s(7.4,{r:1.5,px:1.9,pz:1.7,n:12}),
-obr_ukrizovany:s(9,{r:1.4,px:3.6,pz:1.2,dl:'x',n:2}),
+andel_placici:s(10.4,{r:2,px:2.5,pz:2,n:20}),
+andel_otoceny:s(10.4,{r:2,px:3.2,pz:2.1,n:12}),
+obr_ukrizovany:s(12.4,{r:1.8,px:5,pz:1.6,dl:'x',n:2}),
 oltar_goticky:s(5.4,{r:2.2,px:2.4,pz:1.2,dl:'x',n:4}),
-kostnice_stena:s(4,{r:1,px:2,pz:.5,dl:'x',n:70}),
+kostnice_stena:s(4.3,{r:1,px:2,pz:.5,dl:'x',n:70}),
 kostnice_oblouk:s(5.6,{r:0,px:2.9,pz:.6,dl:'x',n:10}),
 varhany:s(8.6,{r:3,px:5,pz:1.5,dl:'x',n:2}),
 varhany_pistala:s(4,{r:0,px:.25,pz:.25,n:60}),

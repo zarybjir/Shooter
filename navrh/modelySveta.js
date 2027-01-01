@@ -25,14 +25,14 @@ void main(){//DIRY
  float s=dot(gn,uKey)>0.?stin(vW,gn)*mesic(vW):0.;
  vec3 o=okoli(al,met,ro,n,v)*1.1+brdf(al,met,ro,n,v,uKey,li(uKeyC)*uKeyT*1.12*s)+lampy(al,met,ro,vec3(vW.x,min(vW.y,1.6+vW.y*.22),vW.z),n,v,.5)*mix(1.25,.9,smoothstep(1.2,7.,vW.y));
  // studená hrana proti obloze, ať vysoká socha drží obrys
- o+=li(uRimC)*pow(nl,3.)*max(dot(n,normalize(vec3(.3,.75,-.6))),0.)*.5*(al+.03)*6.;
+ o+=al*li(uAmb)*(.5+2.4*smoothstep(3.,8.,vW.y)*max(n.y,0.));o+=li(uRimC)*pow(nl,3.)*max(dot(n,normalize(vec3(.3,.75,-.6))),0.)*.5*(al+.03)*6.;
  o+=zar*2.2+li(texture2D(uSvit,vU).rgb)*uMat.w*2.;
  if(vT.a>0.){vec3 t=li(vT.rgb);o=mix(o,t*(.25+.5*nl),vT.a*.45)+t*pow(nl,3.)*vT.a*1.6;}if(uAl<.9&&uPosv.x>0.){vec3 lp=sv(vW.xz);o+=scena(al,n,nl*.85,dot(lp*lp*1.6+li(uKeyC)*uKeyT*s*.6,vec3(.3,.5,.2)));}
  float jm=max(o.r,max(o.g,o.b));o*=min(1.,3./max(jm,1e-4));gl_FragColor=vec4(dalka(o,vW),uAl);}`;
 const T1=(r,g,b)=>{const t=new T.DataTexture(new Uint8Array([r,g,b,255]),1,1);t.needsUpdate=true;return t};let bila,rovna,drsna,cerna;
 const mat=(m,diry)=>new T.ShaderMaterial({uniforms:m,vertexShader:VS,fragmentShader:diry?FS.replace('//DIRY',DIRY):FS,side:T.DoubleSide});
 // náhradní tvary kreslí materiál staveb. Vysoká věc ale nesmí nahoře zhasnout jako zeď: světlo lamp na ni dosáhne výš a obloha jí obkreslí hranu, jinak by sochy shora byly jen černé tvary.
-const VYSOKO=s=>{const n=(a,b)=>{if(!s.includes(a))console.warn('modelySveta: shader stavby se změnil',a);s=s.replace(a,b)};n("lampy(al,met,ro,vW,n,v,.55)*mix(1.,.45,smoothstep(1.2,3.6,vW.y))","lampy(al,met,ro,vec3(vW.x,min(vW.y,1.6+vW.y*.22),vW.z),n,v,.55)*mix(1.25,.9,smoothstep(1.2,7.,vW.y))");n("vec3 od=reflect(-v,n);","o+=al*li(uAmb)*.9+(al+.02)*(li(uRimC)*.5+vec3(.10,.14,.22))*pow(1.-max(dot(n,v),0.),2.4)*max(dot(n,normalize(vec3(.2,.8,-.55))),0.)*2.6;vec3 od=reflect(-v,n);");return s};
+const VYSOKO=s=>{const n=(a,b)=>{if(!s.includes(a))console.warn('modelySveta: shader stavby se změnil',a);s=s.replace(a,b)};n("lampy(al,met,ro,vW,n,v,.55)*mix(1.,.45,smoothstep(1.2,3.6,vW.y))","lampy(al,met,ro,vec3(vW.x,min(vW.y,1.6+vW.y*.22),vW.z),n,v,.55)*mix(1.25,.9,smoothstep(1.2,7.,vW.y))");n("vec3 od=reflect(-v,n);","o+=al*li(uAmb)*(.9+3.2*smoothstep(3.,8.,vW.y)*max(n.y,0.))+(al+.02)*(li(uRimC)*.5+vec3(.10,.14,.22))*pow(1.-max(dot(n,v),0.),2.4)*max(dot(n,normalize(vec3(.2,.8,-.55))),0.)*2.6;vec3 od=reflect(-v,n);");return s};
 let mNah=null,mDiry=null;const nahS=()=>mNah||(mNah=new T.ShaderMaterial({uniforms:mStavba.uniforms,vertexShader:mStavba.vertexShader,fragmentShader:VYSOKO(mStavba.fragmentShader),side:T.DoubleSide})),diryStavby=()=>mDiry||(mDiry=new T.ShaderMaterial({uniforms:mStavba.uniforms,vertexShader:mStavba.vertexShader,fragmentShader:nahS().fragmentShader.replace('void main(){','void main(){'+DIRY),side:T.DoubleSide}));
 // ---------- čtení GLB ----------
 const PO={SCALAR:1,VEC2:2,VEC3:3,VEC4:4,MAT4:16},TY={5120:Int8Array,5121:Uint8Array,5122:Int16Array,5123:Uint16Array,5125:Uint32Array,5126:Float32Array},NO={5120:127,5121:255,5122:32767,5123:65535};
