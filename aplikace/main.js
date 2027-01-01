@@ -9,6 +9,7 @@ protocol.registerSchemesAsPrivileged([{ scheme: 'hra', privileges: { standard: t
 app.commandLine.appendSwitch('autoplay-policy', 'no-user-gesture-required');
 app.commandLine.appendSwitch('ignore-gpu-blocklist');
 app.commandLine.appendSwitch('force_high_performance_gpu');
+app.commandLine.appendSwitch('enable-webgl-developer-extensions'); // hra si změří skutečný čas grafiky a podle něj volí kvalitu
 const PO = +process.env.GRAVEDIGGER_PO || 15 * 60000; // jak často se za běhu ptá na novou verzi
 let okno, ob, slozka, ceka = null, hleda = false, kdy = 0;
 const log = (...a) => console.log('[hra]', ...a), cekej = ms => new Promise(r => setTimeout(r, ms));

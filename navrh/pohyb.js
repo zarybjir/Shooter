@@ -56,7 +56,27 @@ const CHU={
  // olověné boty: dlouhé zvednutí, těžký dopad
  potap:(s,c)=>[[.07*s,.05*(1-abs(c)**.4),0],[.05*abs(c),0,.1*s],[.05,0,-.05*s],[.1*abs(c),0,0]],
  opat:(s,c)=>[[0,.01*abs(c),0],[0,0,.03*s],[.03,.05*c,0],[-.02,-.04*c,.03*s]]};
-const jdi=(k0,A,o)=>{const g=CHU[k0],w=min(1,A.w||0);if(!g||w<.03)return o;const f=A.f*2*PI,q=g(sin(f),cos(f),A.t,f),p={...o.po};['pan','n','t','h'].forEach((k,i)=>{const a=p[k]||[0];p[k]=[0,1,2].map(j=>(a[j]||0)+q[i][j]*w)});return{...o,po:p}};
+// Při chůzi držet osu těla. Boční náklon po zásahu a míření zůstávají v základní póze.
+const jdi=(k0,A,o)=>{
+ const g=CHU[k0],w=min(1,A.w||0);
+ if(w<.03||(!g&&!['kat','reznik','vdova'].includes(k0)))return o;
+ const f=A.f*2*PI,p={...o.po},q=g?g(sin(f),cos(f),A.t,f):[[0,0,0],[0,0,0],[0,0,0],[0,0,0]];
+ // Omezit jen příspěvek chůze, nikoli bojovou animaci.
+ q[0][0]=0;q[0][1]*=.56;
+ for(let i=1;i<4;i++){q[i][2]=0;q[i][1]*=.19}
+ const trh=max(0,cos(A.t*1.72+.65*sin(A.t*2.3)))**24;
+ switch(k0){
+  case 'reznik':q[2][0]=.08;q[3]=[-.045,.055*trh,-.12];break;
+  case 'kat':q[2][0]=.045;q[3]=[-.08-.04*trh,0,0];break;
+  case 'vdova':q[2][0]=.09;q[3]=[-.055,.13*trh,.19-.14*trh];break;
+  case 'kostra':q[3][2]=.12-.14*trh;break;
+  case 'doktor':q[3]=[.16*trh,-.04,.15];break;
+  case 'mnich':q[3][0]=.18-.08*trh;break;
+  case 'zvonik':q[1][0]=0;q[3][0]=-.05+.055*sin(2*f-.85);break;
+ }
+ ['pan','n','t','h'].forEach((k,i)=>{const a=p[k]||[0];p[k]=[0,1,2].map(j=>(a[j]||0)+q[i][j]*w)});
+ return {...o,po:p}
+};
 // Poražený boss klečí a čeká na lopatu: koleno na zemi, zbraň zapíchnutá, těžký dech. Ke konci lhůty ho nit začne zvedat.
 const klekPoza=(k0,e,A,o,s)=>{const t=A.t,R0=MIRY[k0],p=1-e.klek/e.klekM,ch=.035*sin(t*3.1),zv=hl(.72,1,p),tr=zv*.05*sin(t*46),pd=(R0.s1+R0.s2)*.46*(1-.45*zv),bez=!P[k0].ste;return{...o,oto:0,bezNoh:bez?1:o.bezNoh,krok:0,y:-(e.y||0)/s-(bez?.42*(1-.5*zv):0),tv:80,tl:13,zb:0,po:{pan:[tr,bez?0:-pd,.02],n:[.12-.3*zv],t:[.5+ch-.75*zv,.1+tr,.05],h:[.5-1.0*zv+ch,.08*sin(t*1.3),.06],p:[-.62-.5*zv,0,-.2-.5*zv,-.42+ch,-.2],l:[-.3-.7*zv,0,.28+.5*zv,-.75],np:[-.02,.0,-.42],nl:[.03,0,.3],c:.35+.1*sin(t*3.1),lat:[.1,0]}}};
 // klopýtnutí po silné ráně: krok ve směru odhozu, trup se opozdí a paže vyletí

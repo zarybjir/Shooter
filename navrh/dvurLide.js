@@ -67,7 +67,7 @@ lucerna(k){k.mat('kov');k.t('#4d5056',.03,.005,[0,-.02,0],0,T2,.85,0,12);k.c('#4
 const smrt={
 ruka(k){k.mat('kost');const c='#cfc9c2';k.b(c,[0,.015,-.02],[.055,.022,.06],0,0,0,6);for(let i=0;i<4;i++){const x=-.042+i*.028,l=.13+(i==1||i==2?.022:0);k.h(c,[[x,.02,.03],[x*1.15,.05,.03+l*.45],[x*1.2,.018,.03+l*.85],[x*1.2,-.045,.03+l]],.0115,.007,0,0,10,6);k.b('#b8b0a8',[x*1.15,.05,.03+l*.45],.0135,0,0,0,3);k.b('#8d8780',[x*1.2,-.05,.034+l],[.0062,.014,.005],[.4,0,0],0,0,3)}k.h(c,[[.05,.01,-.01],[.085,.03,.03],[.09,.0,.075]],.012,.007,0,0,7,5);k.mat('latka');vl(k,'#23262c',[[.034,.0],[.05,.03],[.062,.18],[.075,.42]],[1,1,1],[0,.0,-.06],[.95,0,0],14);for(let i=0;i<8;i++){const a=i*.785;k.h('#23262c',[[cos(a)*.04,.02+sin(a)*.02,-.05],[cos(a)*.046,.01+sin(a)*.025,-.01-R()*.03]],.008,.002,0,0,2,3)}}};
 export const LIDE={nell,kovar,svickarka,prevoz,smrt};
-export function postavLidi(hu){const o={};for(const p in LIDE){o[p]={};for(const d in LIDE[p]){const k=new Kus({v:0,hu});LIDE[p][d](k);o[p][d]=k.hotovo()}Object.assign(o[p],LICE[p]?.(hu<.6?.5:1))}return o}
+export function*postavLidi(hu){const o={};for(const p in LIDE){o[p]={};for(const d in LIDE[p]){const k=new Kus({v:0,hu});LIDE[p][d](k);yield;o[p][d]=k.hotovo();yield}Object.assign(o[p],LICE[p]?.(hu<.6?.5:1));yield}return o}
 // ---------- pohyb ----------
 const V=new T.Vector3,Mi=new T.Matrix4,uh=a=>((a+PI)%T2+T2)%T2-PI;
 // dvě kosti od ramene k zápěstí, souřadnice v soustavě r

@@ -2,7 +2,7 @@ import{zvyky}from'./zvyky.js';import{hranice}from'./obri.js';
 
 import{magie,trosky}from'./magie.js';import{jamy}from'./jamy.js';import{umeni}from'./umeni.js';import{epitafy}from'./epitafy.js';import*as TAL from'./talenty.js';import{arzenal,DUCH}from'./arzenal.js';import{ukoly}from'./ukoly.js';import{sestup}from'./sestup.js';import{slozMn}from'./zmeny.js';import{kap,zapisBeh,maKus}from'./skutky.js';import{videl,ul}from'./ulozeni.js';import{kusy,BOSSI}from'./farnost.js';import{zivly}from'./zivly.js';import{vCare}from'./farniciAI.js';import{zvlastnosti}from'./patro.js';import{vedlejsi}from'./vedlejsi.js';import{vlastni}from'./hrob.js';
 // Hrobník: pravidla souboje a krok hry. Vlny a místa zájmu jsou ve vlny.js, úrovně a kram v posily.js. Vstup je ve vstup.js, obraz v obraz.js, chování nepřátel v nepratele.js.
-import{T,U}from'./jadro.js';import{rozehrany}from'./rozehrany.js';import{vydrz,VRAT}from'./vydrz.js';import{mechanismy}from'./mechanismy.js';import{mrtvi}from'./mrtvi.js';import{Svet,SV,TS,MW,MH}from'./svet.js';import{zvuk,ruch}from'./zvuk.js';import{UD}from'./udalosti.js';import{ZB,EF,SP,EVO,jdeEvo,SEK,stupen,UR,MAXE,nova,spocti,duseZ,pridej,soucet,spoje}from'./zbrane.js';import{RE,relikvie,relikvie2}from'./relikvie.js';import{bremena}from'./bremena.js';import{hlubina}from'./hlubina.js';import{zakazky}from'./zakazky.js';import{nasledky}from'./udalosti.js';import{tajemstvi}from'./tajemstvi.js';import{svet,nastav,nove}from'./seminko.js';import{nepratele,E}from'./nepratele.js';import{kulky}from'./kulky.js';import{pasti}from'./pasti.js';import{specialy}from'./specialy.js';import{zbrojir}from'./zbrojir.js';import{obraz}from'./obraz.js';import{vstup}from'./vstup.js';import{vlny,NAV}from'./vlny.js';import{posily,OBT,potreba}from'./posily.js';import{TEMPO,BOSS_U,mira,abs,sin,cos,atan2,hypot,PI,min,max,R,exp,floor,round,cl,uh,los,D,mich}from'./pomoc.js';
+import{T,U}from'./jadro.js';import{snimekR}from'./rychlost.js';import{rozehrany}from'./rozehrany.js';import{vydrz,VRAT}from'./vydrz.js';import{mechanismy}from'./mechanismy.js';import{mrtvi}from'./mrtvi.js';import{Svet,SV,TS,MW,MH}from'./svet.js';import{zvuk,ruch}from'./zvuk.js';import{UD}from'./udalosti.js';import{ZB,EF,SP,EVO,jdeEvo,SEK,stupen,UR,MAXE,nova,spocti,duseZ,pridej,soucet,spoje}from'./zbrane.js';import{RE,relikvie,relikvie2}from'./relikvie.js';import{bremena}from'./bremena.js';import{hlubina}from'./hlubina.js';import{zakazky}from'./zakazky.js';import{nasledky}from'./udalosti.js';import{tajemstvi}from'./tajemstvi.js';import{svet,nastav,nove}from'./seminko.js';import{nepratele,E}from'./nepratele.js';import{kulky}from'./kulky.js';import{pasti}from'./pasti.js';import{specialy}from'./specialy.js';import{zbrojir}from'./zbrojir.js';import{obraz}from'./obraz.js';import{vstup}from'./vstup.js';import{vlny,NAV}from'./vlny.js';import{posily,OBT,potreba}from'./posily.js';import{TEMPO,BOSS_U,mira,abs,sin,cos,atan2,hypot,PI,min,max,R,exp,floor,round,cl,uh,los,D,mich}from'./pomoc.js';
 export{ZB,RE,EF,SP,SEK};
 
 export function hra(cv,ui){
@@ -47,7 +47,7 @@ C.cilOd=(x,z,d,krom)=>{let b=null,q=d;for(const e of G.foes){if(e==krom||e.dead|
 let hl=0; // hloubka řetězení výbuchů
 function bourat(x,z,d,zasahy){
  const ix=Math.floor(x/2),iz=Math.floor(z/2),k=S.i(ix,iz);
- if(S.dl(ix,iz)==7){const hp=(S.skody.get(k)??7)-d;jiskry(x,1.2,z,12,'#ffc471',11);if(hp>0){S.skody.set(k,hp);trosky(C,x,z,2);return}S.skody.delete(k);trosky(C,ix*2+1,iz*2+1,24);ruch('kosti');otres(.8);kour(ix*2+1,1,iz*2+1,19,1.4,'#a79382',6);KB.tajna(k);S.pole(G.h.x,G.h.z,1);return}
+ if(S.dl(ix,iz)==7){const hp=(S.skody.get(k)??7)-d;jiskry(x,1.2,z,12,'#ffc471',11);if(hp>0){S.skody.set(k,hp);trosky(C,x,z,2);return}S.skody.delete(k);trosky(C,ix*2+1,iz*2+1,24);ruch('zbor',{x:ix*2+1,z:iz*2+1});otres(.9);kour(ix*2+1,1,iz*2+1,19,1.4,'#a79382',6);KB.tajna(k);S.pole(G.h.x,G.h.z,1);return}
  if(S.dl(ix,iz)!=6||S.pilire.has(k)||S.opory.has(k)||zasahy?.has(k))return;
  zasahy?.add(k);
  const hp=(S.skody.get(k)??12)-d;
@@ -62,7 +62,7 @@ function bourat(x,z,d,zasahy){
   const z=Z+b*2;
   S.pas.zdiF[z/8|0].push({x:X+2*a,z,n:'S0',a:atan2(-a,-b),c:S.TT[S.tem[j]].zdi,sy:.86,F:1});
  }
- trosky(C,X,Z,24);ruch('kosti');otres(.7);kour(X,1,Z,19,1.4,'#a79382',6);svetlo(X,1,Z,4,'#ff9944',.16);
+ trosky(C,X,Z,24);ruch('zbor',{x:X,z:Z});otres(.9);kour(X,1,Z,19,1.4,'#a79382',6);svetlo(X,1,Z,4,'#ff9944',.16);
 }
 // tise: účinek bez ohně, boss padá do hrobu a zem má být vidět
 const ZEL_='#a9ecc2',vybuch=C.vybuch=(x,z,r0,d,o={})=>{if(hl>5)return;hl++;if(!o.puk){const v=1+st('vybuch')/100;d*=v;r0*=1+min(.6,st('vybuch')/250);if(U_.vybR()&&!o.zly){d*=1.25;r0*=1.4}}ruch('vybuch',{x,z});otres(o.zly?1:min(.8,r0*.25));if(r0>2)stop(.025);svetlo(x,1.4,z,r0*3.2,o.led?'#9fe8ff':o.c||'#ffb040',.25);if(!C.sim&&!o.tise&&!(C.fp&&hypot(x-G.h.x,z-G.h.z)<5.5&&G.vfT>G.t)){if(C.fp)G.vfT=G.t+.16;C.ef.vybuch(x,z,C.fp&&hypot(x-G.h.x,z-G.h.z)<5.5?r0*.62:r0,o.c||'#ff8a2a',o)}if(r0>1.6)C.tlak(x,.6,z,r0*.3);PA.vybuch(x,z,r0);C.me.vybuch(x,z,r0);
@@ -231,13 +231,13 @@ function krok(dt,I){const h=G.h;if(G.dvur)I=C.dv.vstup(I);if(I.skok)h.bk=.18;if(
 const RO=C.roz=rozehrany(C);C.slozMn=slozMn;C.OBT=OBT;
 vstup(C);
 let pos=0,posK=0,pz=false;
-function smyc(n){if(!C.bezi)return;requestAnimationFrame(smyc);if(document.hidden){pos=n;return}const d0=(n-pos)/1000,c=max(0,min(.1,d0));pos=n;C.cas0+=c;const I=C.vstup(),st=pz||G.mz;if(!st)C.mer(d0);if(!pz&&!G.mz){let d=c;while(d>1e-6&&!G.mz){krok(min(d,1/90),I);I.skok=I.sek=I.vym=I.spec=I.vyb=I.mag=I.mag2=0;d-=1/90}}if(!st||posK!=(G.mz||1)){posK=st?G.mz||1:0;C.kresli(pz||G.mz?0:c)}ui.snim(G,C);zvuk.stav(G,C,pz)}
+function smyc(n){if(!C.bezi)return;requestAnimationFrame(smyc);if(document.hidden){pos=n;return}const d0=(n-pos)/1000,c=max(0,min(.1,d0));pos=n;C.cas0+=c;snimekR(d0,C);const I=C.vstup(),st=pz||G.mz;if(!st)C.mer(d0);if(!pz&&!G.mz){let d=c;while(d>1e-6&&!G.mz){krok(min(d,1/90),I);I.skok=I.sek=I.vym=I.spec=I.vyb=I.mag=I.mag2=0;d-=1/90}}if(!st||posK!=(G.mz||1)){posK=st?G.mz||1:0;C.kresli(pz||G.mz?0:c)}ui.snim(G,C);zvuk.stav(G,C,pz)}
 document.addEventListener('visibilitychange',()=>zvuk.skryj(document.hidden));
 // úvodní scéna: hrdina stojí na nádvoří, pravidla neběží
 // dvůr mezi běhy: stejná smyčka, jiné místo (dvur.js); zb = zbraň, kterou má hrdina u sebe
 function naDvur(zb='brok'){sc_++;if(uvodV){C.uvodni(false);uvodV=false}zvuk.hraje=false;novy({},1);G.dvur=1;G.rez='dvur';G.stav='hra';G.mz=null;G.body=[];const w=nova(ZB[zb]?zb:'brok');C.dv.zapni(G,w);prepocti(true);w.zar=100;pz=false;if(!C.bezi){C.bezi=true;pos=performance.now();requestAnimationFrame(smyc)}}
 C.naDvur=naDvur;
 let uvodV=false;
-let sc_=0;function scena(v){C.dv.vypni();uvodV=!!v;C.bezi=false;zvuk.hraje=false;zvuk.misto(v?'uvod':null);if(!v){sc_++;C.uvodni(false);return}novy({},1);G.stav='uvod';G.body=[];const h=G.h;h.zbr=[nova('brok')];prepocti(true);G.patro=0;C.uvodni(true);const ja=++sc_;let p=performance.now(),k=0;const s=n=>{if(ja!=sc_)return;requestAnimationFrame(s);if(document.hidden||window.ZKUS&&++k>2){p=n;return}const d0=(n-p)/1000,c=max(0,min(.05,d0));p=n;C.cas0+=c;G.t+=c;C.mer(d0);C.kresli(c)};requestAnimationFrame(s)}
+let sc_=0;function scena(v){C.dv.vypni();uvodV=!!v;C.bezi=false;zvuk.hraje=false;zvuk.misto(v?'uvod':null);if(!v){sc_++;C.uvodni(false);return}novy({},1);G.stav='uvod';G.body=[];const h=G.h;h.zbr=[nova('brok')];prepocti(true);G.patro=0;C.uvodni(true);const ja=++sc_;let p=performance.now(),k=0;const s=n=>{if(ja!=sc_)return;requestAnimationFrame(s);if(document.hidden||window.ZKUS&&++k>2){p=n;return}const d0=(n-p)/1000,c=max(0,min(.05,d0));p=n;C.cas0+=c;G.t+=c;snimekR(d0,C);C.mer(d0);C.kresli(c)};requestAnimationFrame(s)}
 C.scena=scena;
 return Object.assign(C,{pokracuj(o){C.dv.vypni();zvuk.start();RO.obnov(o);pz=false;zvuk.hraje=true;if(!C.bezi){C.bezi=true;pos=performance.now();requestAnimationFrame(smyc)}},start(v){C.zacniMereni();C.dv.vypni();zvuk.start();novy(v);pz=false;if(!C.bezi){C.bezi=true;pos=performance.now();requestAnimationFrame(smyc)}},pauza(p){C.bezi=!p;zvuk.pauza(p);if(!p){pos=performance.now();requestAnimationFrame(smyc)}},stuj:p=>pz=p,dal(){const h=G.h;G.hot=0;h.hp=h.mhp;G.vyhral=1;G.dalsi=0;G.hlub=G.hlub||1;G.stav='propad';G.pt=.7;ui.propad()},krok,novy,TAL,UD,EVO,jdeEvo,zlomek,vybuch,prepocti,nova,soucet,duseZ,spoje,MAXE,ZB,EF,RE,SP,SEK,stupen,UR,N,E})}

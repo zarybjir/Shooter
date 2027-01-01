@@ -1,7 +1,7 @@
 // Zvuk: hudba skládaná za běhu a ruchy. Všechno se vyrobí výpočtem po startu (hudbaNastroje.js, hudbaRuchy.js, ve vedlejším vlákně hudbaPece.js), tady se to jen přehrává.
 // Hudba: skladatel (hudbaSkladby.js) dává tóny po taktech, vrstvy přidává zvuk.int. Cesta zvuku: nástroj, sběrnice hudby nebo ruchů, společný dozvuk místa, omezovač.
 // ruch(jméno, {x,z}) zahraje ruch; místo je nepovinné, bez něj zní uprostřed.
-import{hz,NASTROJE,BICI,ZVONY}from'./hudbaNastroje.js';import{RUCHY}from'./hudbaRuchy.js';import{MISTA,TEMATA,KLICE,klid,boj,zaver,uvod,dvur,jednou,naladBeh,ridni,temaH}from'./hudbaSkladby.js';
+import{hz,NASTROJE,BICI,ZVONY}from'./hudbaNastroje.js';import{RUCHY}from'./hudbaRuchy.js';import{maPuv,hrajPuv}from'./ruchyPuvodni.js';import{MISTA,TEMATA,KLICE,klid,boj,zaver,uvod,dvur,jednou,naladBeh,ridni,temaH}from'./hudbaSkladby.js';
 const{min,max,abs,sin,cos,hypot,pow,random:R,floor}=Math,db=v=>pow(10,v/20);
 // kanály hudby: [hlasitost dB, poloha -1 až 1, díl v dozvuku]
 const KAN={zpev:[0,.12,.42],zpev2:[-6,-.32,.4],pad:[-9.5,-.2,.5],sbor:[-8,.3,.6],basa:[-6,0,.14],pizz:[-1.5,.06,.12],smyk:[-3.5,-.26,.22],struna:[-6,.34,.4],klavir:[-3,-.1,.36],bici:[1.5,0,.26],drobne:[-7,.4,.3],klep:[-1,-.05,.7],zvon:[-7,.2,.7]};
@@ -81,7 +81,11 @@ class Stroj{constructor(A){this.A=A;const g=(v,kam)=>{const n=A.createGain();n.g
  obcas({k,v}){const p=.3+R()*.6,o={gain:v,pan:(R()<.5?-1:1)*p,dal:1};({krok_kapka:()=>this.kapka(o),kosti_:()=>this.hraj('kosti',{...o,gain:v*.5}),zvon_:()=>this.hraj('zvon',{...o,gain:v*.4}),voda_:()=>this.hraj('voda',{...o,gain:v*.7}),krumpac_:()=>{for(const q of[0,.55,1.1])this.hraj('odskok',{...o,gain:v*2,za:q})},kovadlo_:()=>{for(const q of[0,.42,.56])this.hraj('cink',{...o,gain:v*.5,za:q,rate:.6})}}[k]||(()=>this.hraj(k,{...o})))()}
  kapka({gain,pan}){const A=this.A,t=this.cas()+.01,o=A.createOscillator(),g=A.createGain(),p=A.createStereoPanner(),f=500+R()*900;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*1.9,t+.05);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(gain*.05,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.09);p.pan.value=pan;o.connect(g).connect(p);p.connect(this.ruchy);const s=A.createGain();s.gain.value=1.6;p.connect(s).connect(this.dozR);o.start(t);o.stop(t+.1);o.onended=()=>{p.disconnect();s.disconnect();g.disconnect()}}
  // ----- ruch -----
- hraj(k,o={}){const Q=RUCHY[k];if(!Q)return;const A=this.A,t=this.cas()+(o.za||0);
+ // původní ruch: stejné místo v prostoru, předzvěst ztiší palbu, velká rána hudbu
+ puvodni(k,o){const A=this.A,Q=RUCHY[k]||{};const t0=this.cas();this.puN=(this.puN||0)*Math.exp(-(t0-(this.puT||0))*5);this.puT=t0;/* hustá palba se sama ztiší */let ga=(o.gain??1)*.42/(Q.pred||k=='zvon'?1:Math.sqrt(1+max(0,this.puN-2)/4)),pa=o.pan||0,dl=o.dal||0;if(o.x!=null){const P=this.posl,dx=o.x-P.x,dz=o.z-P.z,d=hypot(dx,dz)||.01;pa=P.fp?(-cos(P.a)*dx+sin(P.a)*dz)/d*min(1,d/3)*.9:max(-.85,min(.85,dx/17));ga*=1/(1+(d/(Q.pred?22:13))**2);dl=min(1,max(0,(d-8)/20));if(ga<.05)return}
+  this.puN++;hrajPuv(A,Q.pred?this.ruchy:this.palba,k,ga,pa,dl,o.za||0);const t=this.cas();if(Q.pred&&ga>.2){const p=this.palba.gain;drz(p,t,1);p.setTargetAtTime(.5,t,.012);p.setTargetAtTime(1,t+.24,.12)}
+  if((Q.d_||k=='zbor'||k=='zvon')&&ga>.3){const p=this.hTlum.gain;if(!(this.duT>t)){this.duT=t+.2;drz(p,t,1);p.setTargetAtTime(.6,t,.012);p.setTargetAtTime(1,t+.24,.16)}}}
+ hraj(k,o={}){if(!zvuk.nove&&maPuv(k))return this.puvodni(k,o);const Q=RUCHY[k];if(!Q)return;const A=this.A,t=this.cas()+(o.za||0);
   if(Q.trv){const q=this.smy[k];if(q){q.t=t;return}const b=banka.get('ruch:'+k+':0');if(!b)return;const s=A.createBufferSource(),g=A.createGain();s.buffer=b.b;s.loop=true;s.loopStart=b.sm[0];s.loopEnd=b.sm[1];g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+.04);s.connect(g).connect(this.palba);s.start(t,b.sm[0]);s.onended=()=>g.disconnect();this.smy[k]={s,g,t};return}
   // omezení počtu: stejný ruch nejvýš čtyřikrát, celkem 26 (telefon 14); přebytek vytlačí nejstarší méně důležitý
   const Z=this.hlasyR=this.hlasyR.filter(h=>!h.x&&h.ko>t),st=Z.filter(h=>h.k==k),mx=hrub?14:26,konec=h=>{h.x=1;drz(h.g.gain,t,1);h.g.gain.setTargetAtTime(0,t,.012);h.s.stop(t+.07)};if(st.length>=(Q.p>2?3:4))konec(st[0]);if(Z.length>=mx){const h=Z.filter(h=>!h.x).sort((a,b)=>a.p-b.p||a.t-b.t)[0];if(!h||h.p>Q.p)return;konec(h)}
@@ -98,7 +102,7 @@ const ceil=Math.ceil,bo_=c=>/^boj:(boss|smrt)/.test(c);
 let A=null,S=null,ticho=false,skryto=false,stoji=false,misto_=null,jed=null,G_=null,ztlum=false,hloub=1,behC_=0;const po={};
 const stavH=()=>{const nb=misto_=='boss',m=nb?G_?.kde??0:misto_??G_?.kde;return zvuk.zk||{beh:behC_,hloubka:hloub,misto:m==null?null:m,boss:nb&&!G_?.boss?'boss':G_?.boss&&!G_.boss.dead&&(misto_==null||nb||misto_=='hlubina'||typeof misto_=='number')&&!zvuk.klid?G_.boss.k=='prvni'?'smrt':'boss':'',hraje:['uvod','dvur','konec','boss'].includes(misto_)||!!jed||zvuk.hraje&&m!=null,klid:nb?false:misto_=='konec'||zvuk.klid,jednou:jed,ztlum}};
 const spust=()=>{if(!A)return;if(skryto||stoji){if(A.state=='running')A.suspend()}else if(A.state!='running')A.resume()};
-export const zvuk={int:0,hraje:false,klid:false,tempo:1,hudba:1,ruchy:1,zk:null,
+export const zvuk={nove:false,int:0,hraje:false,klid:false,tempo:1,hudba:1,ruchy:1,zk:null,
  // první dotyk hráče; prohlížeč dřív hrát nedovolí
  start(){stoji=false;if(A){spust();return}try{A=new(window.AudioContext||window.webkitAudioContext)({latencyHint:'interactive'});S=new Stroj(A);S.hlavni.gain.value=ticho?0:1;pec(A.sampleRate);setInterval(()=>{if(A.state!='running')return;S.plan();S.doplnAm()},45)}catch(e){console.warn('zvuk',e)}},
  nastav(t){ticho=!!t;if(S)S.hlavni.gain.setTargetAtTime(ticho?0:1,A.currentTime,.03)},ztlum(){this.nastav(!ticho);return ticho},
