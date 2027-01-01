@@ -3,17 +3,17 @@ import{mira,sin,cos,atan2,hypot,min,max,R,los,D}from'./pomoc.js';import{ruch}fro
 // [název, stupeň I, co přidá stupeň II, znak, barva]
 export const ZVYK={
 hrob:['Grave wages','Every burial fully charges the weapon in hand','Charges every weapon you carry','l_lec','#a9ecc2'],
-pochod:['Marching fire','While you walk, every third shot is fired twice','Every second shot','b_beh','#9defbf'],
-koreny:['Planted feet','While you hold your stance, every third shot also drives an iron spike through everyone in line','Every second shot','r_stoj','#c4d0e4'],
-hlaven:['Hot barrel','After two seconds of steady fire your shots set the dead alight. Reloading cools the barrel','It heats up in one second','z_hori','#ff9a4a'],
+pochod:['Marching fire','While you walk, every third shot is fired twice','Now every second shot','b_beh','#9defbf'],
+koreny:['Planted feet','While you hold your stance, every third shot also drives an iron spike through everyone in line','Now every second shot','r_stoj','#c4d0e4'],
+hlaven:['Hot barrel','After two seconds of steady fire your shots set the dead alight. Reloading cools the barrel','Now after one second','z_hori','#ff9a4a'],
 rozlouc:['Parting shot','Every dodge fires the weapon in hand at the nearest enemy, free of ammo','Floating weapons fire too','d_vlk','#8fc8ff'],
 dopad:['Heavy landing','A dodge ends in a shockwave that throws the dead back','It also stuns them','d_omr','#e2c294'],
-cise:['Spare blood','Healing past full health is kept. Every 3 health become a shield against one hit','Every 2 health','s_stit','#a9d8ff'],
+cise:['Spare blood','Healing past full health is kept. Every 3 health become a shield against one hit','Now every 2 health','s_stit','#a9d8ff'],
 dech:['Second wind','Once per fight, falling below a third of your health slows time, reloads everything and restores stamina','Also heals 5','r_zem','#6eeaff'],
 zast:['Grudge','Whoever wounds you is marked for 8 s. Kill it in time and the lost health comes back','The marked take double damage','r_msta','#ff9ad0'],
-zbytek:['Overkill','Damage left over from a kill leaps to the nearest enemy','It leaps up to three times','k_rych','#cfe6ff'],
-amen:['Amen','After a spell, your next four shots are fired three abreast','The next eight shots','m_rez','#b9a2ff'],
-sbor:['Choirmaster','A secondary attack makes floating weapons fire twice as fast for 4 s','For 8 s','a_ryc','#ffe3a0'],
+zbytek:['Overkill','Damage left over from a kill leaps to the nearest enemy','Now it leaps up to three times','k_rych','#cfe6ff'],
+amen:['Amen','After a spell, your next four shots are fired three abreast','Now the next eight shots','m_rez','#b9a2ff'],
+sbor:['Choirmaster','A secondary attack makes floating weapons fire twice as fast for 4 s','Now for 8 s','a_ryc','#ffe3a0'],
 dokonci:['Finish the job','A shovel strike kills any ordinary enemy below a third of its health','It also reloads the weapon in hand','z_slab','#d8c49a']};
 export const ZV_M=2;
 // popis volby v setkání, která zvyk naučí
