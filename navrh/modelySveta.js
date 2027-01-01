@@ -63,6 +63,8 @@ export function modelySveta(C,sc,prog){
  function dily(o,l,zGlb){const m=o.m;const mm=srovnej(l,m);o.casti={};for(const q of l){q.geom.applyMatrix4(mm);q.geom.computeBoundingBox();if(q.cast!='telo'&&!o.casti[q.cast]){const b=q.geom.boundingBox,p=new T.Vector3;if(q.piv&&Math.hypot(...q.piv)>1e-4)p.fromArray(q.piv).applyMatrix4(mm);else p.set((b.min.x+b.max.x)/2,b.min.y+(b.max.y-b.min.y)*.15,(b.min.z+b.max.z)/2);o.casti[q.cast]=p}
    let M1=nahS();if(zGlb){bila=bila||T1(255,255,255);rovna=rovna||T1(128,128,255);drsna=drsna||T1(255,205,0);cerna=cerna||T1(0,0,0);const f=q.f,jas=Math.max(f[0],f[1],f[2])||1,bar=q.barva||T1(f[0]*255/jas|0,f[1]*255/jas|0,f[2]*255/jas|0);M1=mat(q.u={...U,uBarva:{value:bar},uNormaly:{value:q.nor||rovna},uOrm:{value:q.orm||drsna},uSvit:{value:q.sv||cerna},uMat:{value:new T.Vector4(q.orm?q.met:q.met<1?q.met:0,q.dr,q.nor?.9:0,q.sv?1:0)},uZar:{value:m.zare||0},uAl:{value:m.al||1},uJas:{value:(m.jas||1.35)*(q.barva?1:jas)}})}
    const g=q.geom;/* vysoké modely mají pro levné kreslení vlastní, hrubší síť: kreslí se i do stínů */if(g.index.count>6000&&!m.kod){g.userData.i0=g.index;g.userData.i1=shluk(g,zGlb?80:96)}const d=new Dil(sc,g,m.n,{stavba:1,bezStinu:m.bezStinu});d.m[0].material=M1;d.m[0].name='ms_'+o.jm;d.cast=q.cast;
+   // do stínové mapy jde hrubá síť se stejnými maticemi: obrys stínu stačí, trojúhelníků je třetina
+   if(!m.bezStinu&&g.index.count>4500){const g3=new T.BufferGeometry;g3.setAttribute('position',g.attributes.position);g3.setIndex(shluk(g,44));const sh=new T.InstancedMesh(g3,mStavba,m.n);sh.instanceMatrix=d.m[0].instanceMatrix;sh.frustumCulled=false;sh.layers.set(1);sh.visible=false;sh.name='ms_stin';d.m[0].layers.disable(1);sc.add(sh);d.stin=sh}
    // druhá dávka pro zprůhledněné kusy: sdílí síť, děruje jen ona, takže ostatní nezdržuje
    const g2=new T.BufferGeometry;for(const k in g.attributes)if(k!='iT')g2.setAttribute(k,g.attributes[k]);g2.setIndex(g.index);g2.boundingBox=g.boundingBox;g2.userData=g.userData;const d2=new Dil(sc,g2,Math.min(m.n,12),{stavba:1,bezStinu:m.bezStinu});d2.m[0].material=zGlb?mat(q.u,1):diryStavby();d2.m[0].name='ms_'+o.jm+'_';d.diry=d2;
    if(U.uLev.value)hrube({traverse:f=>{f(d.m[0]);f(d2.m[0])}},U.uLev.value);o.l.push(d);prog?.(d.m[0])}
@@ -71,7 +73,7 @@ export function modelySveta(C,sc,prog){
  function pol(jm){let o=Z.get(jm);if(!o){o={jm,m:MI(jm),l:[],st:'nova',t:0};Z.set(jm,o)}return o}
  // stáhne soubor nejvýš jednou; slib se splní, až je jasné, čím se bude kreslit
  function priprav(jm){const o=pol(jm);if(o.slib)return o.slib;o.st='ceka';o.t=performance.now();return o.slib=(async()=>{if(!bez&&!o.m.kod){await seznam;try{const l=await cti(JM(jm),o.m.casti,lev?512:1024);if(l?.length){if(o.l.length)zahod(o);dily(o,l,1);return true}}catch(e){console.warn('Model',jm,e.message||e)}}if(o.st=='ceka')postavNahradu(o);o.chybi=1;return false})()}
- function zahod(o){for(const d of o.l)for(const q of[d,d.diry]){sc.remove(q.m[0]);q.m[0].geometry.dispose()}o.l=[]}
+ function zahod(o){for(const d of o.l){for(const q of[d,d.diry]){sc.remove(q.m[0]);q.m[0].geometry.dispose()}if(d.stin){sc.remove(d.stin);d.stin.geometry.dispose()}}o.l=[]}
  // čím kreslit teď: dokud se soubor ze seznamu stahuje, vteřinu až dvě nic, jinak hned náhrada
  function hotov(jm){const o=pol(jm);if(!o.slib)priprav(jm);if(o.st=='ceka'&&(bez||o.m.kod||SEZ&&!SEZ.has(jm)||performance.now()-o.t>4000))postavNahradu(o);return o}
  function posli(o,A,p){if(!o.l.length)return o.st=='ceka';const pr=p?.pr??1;if(pr<=.02)return true;const c=p?.c,z=p?.zab,f=pr<.98;for(const d of o.l){let m=A;const r=p?.cast?.[d.cast],v=o.casti[d.cast];if(r&&v){K_.makeRotationFromEuler(E_.set(r[0]||0,r[1]||0,r[2]||0,'YXZ')).setPosition(v);B_.makeTranslation(-v.x,-v.y,-v.z);m=K_.multiply(B_).premultiply(A)}const D=f?d.diry:d;if(f)D.m4(m,c?c[0]:1,c?c[1]:1,c?c[2]:1,-2+pr,A.elements[14]);else if(z)D.m4(m,z[0],z[1],z[2],z[3],A.elements[14]);else D.m4(m,c?c[0]:1,c?c[1]:1,c?c[2]:1,-1,A.elements[14])}return true}
@@ -85,4 +87,4 @@ export function modelySveta(C,sc,prog){
   dil:jm=>pol(jm).l,
   // zástupce pro místa, která kreslí přes S.d[jméno].dej(x,y,z,s,rx,ry,rz,sy)
   zastup(jm,p){const t=this;return{zast:jm,it:{setXYZW(){}},i:1,dej(x,y,z,s=1,rx=0,ry=0,rz=0,sy=s){t.dej(jm,x,y,z,{a:ry,rx,rz,s:sy==s?s:[s,sy,s],...p})},dejB(x,y,z,s,ry,sy,c){t.dej(jm,x,y,z,{a:ry,s:[s,sy,s],c,...p})},konec(){}}},
-  konec(){for(const o of Z.values())for(const d of o.l){d.konec();d.diry.konec()}}}}
+  konec(){for(const o of Z.values())for(const d of o.l){if(d.stin){d.stin.count=d.i;d.stin.visible=d.i>0}d.konec();d.diry.konec()}}}}

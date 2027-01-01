@@ -26,14 +26,14 @@ const nasob=p=>{const m=secti(p).mt;m.blendSrc=T.DstColorFactor;m.blendDst=T.Zer
 const promit=nasob(new Plocha(S.sc,new T.PlaneGeometry(1,1).rotateX(-PI/2),3,{ro:1.6,h:SKLO,f:'vec2 q=(vU-.5)*2.;q.y=-q.y;q+=.004*vec2(sin(q.y*23.),cos(q.x*19.));float e=.009+.014*smoothstep(-1.,1.,q.y);vec3 c=(okno(q)*2.+okno(q+vec2(e,0.))+okno(q-vec2(e,0.))+okno(q+vec2(0.,e))+okno(q-vec2(0.,e)))/6.;float kr=smoothstep(1.06,.94,length(q));gl_FragColor=vec4(mix(vec3(1.),vec3(.15,.17,.22)+c,kr*vT.a),1.);'}));
 const paprsky=secti(new Plocha(S.sc,new T.PlaneGeometry(1,1).translate(0,.5,0),8,{ro:7.5,h:SKLO+'float s1(float x){return .5+.5*sin(x);}',f:'float u=vU.x,v=vU.y;float w=u*9.+vS_;vec3 c=sk(floor(w),5.)*smoothstep(0.,.25,fract(w))*smoothstep(1.,.7,fract(w));c=mix(c*.14,vec3(.13,.16,.23),.6);float a=smoothstep(0.,.25,u)*smoothstep(1.,.75,u)*smoothstep(0.,.3,v)*smoothstep(1.02,.8,v)*(.6+.4*s1(u*31.+uCas*.22+vS_)*s1(u*13.-uCas*.13));gl_FragColor=vec4(c*vT.rgb*a,vT.a);'}));
 // ---------- kadidelnice ----------
-const poloha=(v,t=C.G.t)=>{const u=(v.am??1)*v.A*sin(t*.92+v.f)+(v.nak||0),d=sin(u)*v.L;return{u,x:v.x+(v.osa?0:d),z:v.z+(v.osa?d:0),y:2.35+(1-cos(u))*v.L+(v.y||0)}};
+const poloha=(v,t=C.G.t)=>{const u=(v.am??1)*v.A*sin(t*.92+v.f)+(v.nak||0),d=sin(u)*v.L;return{u,x:v.x+(v.osa?0:d),z:v.z+(v.osa?d:0),y:2.35+((v.vel||1)>1.4?.3:0)+(1-cos(u))*v.L+(v.y||0)}};
 function strhni(v){if(v.st)return;const p=poloha(v);v.st=1;v.px=p.x;v.pz=p.z;v.y0=p.y;v.vy=0;v.u0=p.u;ruch('retez',v);ruch('lustr',v);C.otres(.5);C.jiskry(p.x,p.y+5,p.z,16,'#ffc27a',12)}
 function dopad(v){const G=C.G,x=v.px,z=v.pz;v.st=2;v.y0=0;ruch('lustr',v);ruch('vybuch',v);C.otres(1.5);C.stopni(.06);C.tlak(x,.5,z,1.3);C.fy.prach(x,z,2.6);C.fy.vlna(x,z,9,1);C.pl?.hluk?.(x,z,16);
- for(const e of[...G.foes]){if(e.dead||e.sn>0)continue;const d=hypot(e.x-x,e.z-z);if(d<3.4+e.r){C.zran(e,(d<1.8+e.r?24:15)*sila()*(e.boss?1.3:1),atan2(e.x-x,e.z-z),14,{past:1});if(!e.dead&&!e.boss){e.st='omr';e.t=1.4}}}
+ for(const e of[...G.foes]){if(e.dead||e.sn>0)continue;const d=hypot(e.x-x,e.z-z);if(d<2.6+.8*(v.vel||1)+e.r){C.zran(e,(d<1.8+e.r?24:15)*sila()*(e.boss?1.3:1),atan2(e.x-x,e.z-z),14,{past:1});if(!e.dead&&!e.boss){e.st='omr';e.t=1.4}}}
  for(const o of[...S.ob])if(o.hp<1e6&&!o.zar&&hypot(o.x-x,o.z-z)<3)C.rozbij(o,20);
  // žhavé uhlíky se rozsypou a chvíli hoří
- for(let i=0;i<11;i++){const a=i*.571,r=1.1+(i%3)*.75;G.ohne.push({x:x+sin(a)*r,z:z+cos(a)*r,t:2.4+(i%4)*.3,d:8})}C.jiskry(x,.8,z,34,'#ff9a3a',20);S.ob.push({m:0,x,z,typ:'_',r:1.05,hp:1e9,ry:0,s:1,zar:v});S.ob=[...S.ob]}
-function strela(b){if(!(b.d>0))return;for(const v of S.zar)if(v.typ=='kadid'&&!v.st&&abs(v.x-b.x)<9&&abs(v.z-b.z)<9){const p=poloha(v);if(hypot(p.x-b.x,p.z-b.z)>1.5||v.zas===b)continue;v.zas=b;v.hp-=b.d;v.tr=.18;v.nak=(v.nak||0)+.02*(v.osa?Math.sign(b.vz):Math.sign(b.vx));ruch('cink',v);C.jiskry(p.x,2.6,p.z,6,'#ffb054',10);if(v.hp<=0)strhni(v)}}
+ for(let i=0;i<11;i++){const a=i*.571,r=1.1+(i%3)*.75;G.ohne.push({x:x+sin(a)*r,z:z+cos(a)*r,t:2.4+(i%4)*.3,d:8})}C.jiskry(x,.8,z,34,'#ff9a3a',20);S.ob.push({m:0,x,z,typ:'_',r:.65+.4*(v.vel||1),hp:1e9,ry:0,s:1,zar:v});S.ob=[...S.ob]}
+function strela(b){if(!(b.d>0))return;for(const v of S.zar)if(v.typ=='kadid'&&!v.st&&abs(v.x-b.x)<9&&abs(v.z-b.z)<9){const p=poloha(v);if(hypot(p.x-b.x,p.z-b.z)>1.1+.4*(v.vel||1)||v.zas===b)continue;v.zas=b;v.hp-=b.d;v.tr=.18;v.nak=(v.nak||0)+.02*(v.osa?Math.sign(b.vz):Math.sign(b.vx));ruch('cink',v);C.jiskry(p.x,2.6,p.z,6,'#ffb054',10);if(v.hp<=0)strhni(v)}}
 function vybuch(x,z,r){for(const v of S.zar)if(v.typ=='kadid'&&!v.st){const p=poloha(v);if(hypot(p.x-x,p.z-z)<r+1)strhni(v)}}
 // ---------- varhany ----------
 // hrají, když je hrdina blízko, a naplno od chvíle, kdy je cesta k bossovi otevřená nebo boss stojí
@@ -56,20 +56,22 @@ function otevri(o){const G=C.G,x=o.x,z=o.z;(S.rozb||(S.rozb=[])).push({x,z,a:o.r
 const TMP=[new T.Matrix4,new T.Matrix4],E=new T.Euler,Q=new T.Quaternion,V1=new T.Vector3,V2=new T.Vector3(1,1,1);
 function kresli(sv,X,na,zare,t,dt){const P=S.plan,G=C.G,vi=(x,z)=>!S.vis||!P||S.vis[S.i(x/2|0,z/2|0)]>.03,ef=C.ef;
  for(const q of S.rozb||[])if(na(q.x,q.z,4))C.ms.dej('sarkofag_rozbity',q.x,0,q.z,{a:q.a});
- for(const v of S.zar){if(v.typ=='kadid'){if(!na(v.x,v.z,9)||!vi(v.x,v.z))continue;const s=.74;
+ for(const v of S.zar){if(v.typ=='kadid'){if(!na(v.x,v.z,9)||!vi(v.x,v.z))continue;const s=.74*(v.vel||1);
    if(v.st==2){C.ms.dej('kadidelnice_obri',v.px,-.1,v.pz,{s,rz:1.15,a:v.f});if((v.ut=(v.ut??6)-dt)>0){sv.dej(v.px,v.pz,7,'#ff7a2a',.9*min(1,v.ut/2));if(R()<dt*9)ef.p(C_.kour,v.px,.8,v.pz,.1,.8,0,1.8,.4,1.2,'#6a625c',.2,0,.5,.3)}continue}
    const p=v.st?{x:v.px,z:v.pz,y:v.y0,u:v.u0*.5}:poloha(v),h=MIRY_SV.kadidelnice_obri.v*s,tr=v.tr>0?sin(t*80)*.03:0,u=p.u+tr;
    // zakrývá hrdinu nebo nepřítele? Kadidelnice visí, na obraze leží severně od svého stínu
-   const kr=C.fp?0:[G.h,...G.foes].some(e=>abs(e.x-p.x)<1.5&&p.z-e.z>p.y*.6-.6&&p.z-e.z<(p.y+h)*.82+.5);v.pr=(v.pr??1)+((kr?.3:1)-(v.pr??1))*min(1,dt*7);
+   const kr=C.fp?0:[G.h,...G.foes].some(e=>abs(e.x-p.x)<.5+s*1.35&&p.z-e.z>p.y*.6-.6&&p.z-e.z<(p.y+h)*.82+.5);v.pr=(v.pr??1)+((kr?.3:1)-(v.pr??1))*min(1,dt*7);
    // závěs je nahoře: otočí se kolem bodu ve výšce kruhu
    Q.setFromEuler(E.set(v.osa?-u:0,0,v.osa?0:u));TMP[0].compose(V1.set(p.x,p.y,p.z),Q,V2.set(s,s,s));C.ms.m4('kadidelnice_obri',TMP[0],{pr:v.pr});V2.set(1,1,1);
-   if(!v.st){const dx=v.osa?0:-sin(u),dz=v.osa?-sin(u):0,c=cos(u);for(let i=0;i<5;i++){const l=h-.1+i*1.62;S.d.retez.dej(p.x+dx*l,p.y+c*l,p.z+dz*l,.9,v.osa?-u:0,0,v.osa?0:u)}}
-   sv.dej(p.x,p.z,8.5,'#ff8a34',1.05+.1*sin(t*7+v.f),2.2);if(!C.sim&&R()<dt*7)ef.p(C_.kour,p.x+(R()-.5)*.7,p.y+h*.55,p.z+(R()-.5)*.5,-cos(t*.92+v.f)*(v.osa?0:.7),.35,-cos(t*.92+v.f)*(v.osa?.7:0),2.6,.35,1.25,'#8d8680',.17*v.pr,0,.4,.25,0,0,.3)}
+   if(!v.st){const dx=v.osa?0:-sin(u),dz=v.osa?-sin(u):0,c=cos(u);const rs_=.9*(v.vel||1)**.8;for(let i=0;i<5;i++){const l=h-.1+i*1.8*rs_;S.d.retez.dej(p.x+dx*l,p.y+c*l,p.z+dz*l,rs_,v.osa?-u:0,0,v.osa?0:u)}}
+   sv.dej(p.x,p.z,8.5*(v.vel||1)**.6,'#ff8a34',1.05+.1*sin(t*7+v.f),2.2);if(!C.sim&&R()<dt*7)ef.p(C_.kour,p.x+(R()-.5)*.7,p.y+h*.55,p.z+(R()-.5)*.5,-cos(t*.92+v.f)*(v.osa?0:.7),.35,-cos(t*.92+v.f)*(v.osa?.7:0),2.6,.35,1.25,'#8d8680',.17*v.pr,0,.4,.25,0,0,.3)}
   else if(v.typ=='varh'){if(!na(v.x,v.z,13)||!vi(v.x,v.z))continue;const hr_=v.hr||0,f=faze(),s=P?.varh?.sta,pr=s?.pr??1,hra=f>NAD&&f<CYK-.5?1:0,nadech=f<NAD?f/NAD:0;
    // píšťaly: při nádechu se chvějí, při hraní jdou po tónech nahoru a dolů
    PI_.forEach(([x,z,l,r,y0],i)=>{const tk=floor(t*3.2),no=hra&&((tk*7+i*5)%18<6)?1:0;v.pi=v.pi||[];v.pi[i]=(v.pi[i]||0)+(no-(v.pi[i]||0))*min(1,dt*9);const y=y0+hr_*(v.pi[i]*.7+nadech*.05*sin(t*60+i));C.ms.dej('varhany_pistala',v.x+x,y,v.z+z,{s:[r,l,r],pr});if(!C.sim&&no&&hr_>.4&&R()<dt*2.2)ef.p(C_.kour,v.x+x,y+l*4,v.z+z,(R()-.5)*.3,1.6+R(),.1,1.5,.22,.95,'#cfd2d6',.2*hr_,0,.9,.3)});
    sv.dej(v.x,v.z+2.2,9,'#ffb060',1.15+.35*hr_*hra,4.2);for(const q of[-1,1])sv.dej(v.x+q*4.2,v.z+2.4,5,'#ffa850',.7,3.4);
    for(const[x,z]of v.dir){S.d.varhMriz.dej(x,0,z,1);if(hr_>.3&&nadech>0)zare.dej(x,.25,z,1.5*nadech,0,14,'#ffd9a0',.35*nadech,1);if(hr_>.3&&f>NAD&&f<NAD+PARA){const k=1-(f-NAD)/PARA;sv.dej(x,z,3.6,'#dfe6ee',.5*k);if(!C.sim)for(let i=ef.N(dt*52);i--;){const a=R()*6.28,q=R()*.9;ef.p(C_.kour,x+sin(a)*q,.15,z+cos(a)*q,sin(a)*.5,5.5*(.5+k)+R()*2,cos(a)*.5,.55+R()*.4,.3,1.15,'#e4e8ec',.34,0,1.6,.3)}}}}}
+ // obří řetězy napnuté přes síň (P.retezy: odkud, kam, průvěs)
+ if(P?.retezy&&vi(P.boss_.x,P.boss_.z)&&na(P.boss_.x,P.boss_.z,30))for(const[x0,y0,z0,x1,y1,z1,pv]of P.retezy){const f=u=>[x0+(x1-x0)*u,y0+(y1-y0)*u-pv*4*u*(1-u)+.06*sin(t*.7+u*9),z0+(z1-z0)*u],L=hypot(x1-x0,y1-y0,z1-z0),n=Math.ceil(L/4.6);for(let i=0;i<n;i++){const a=f(i/n),b=f((i+1)/n),dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],l=hypot(dx,dy,dz);S.d.retez.dej(a[0],a[1],a[2],2.7,Math.acos(dy/l),atan2(dx,dz),0,l/1.72)}}
  // rozeta nad bránou: okno, obraz skel na podlaze a prach v paprscích
  const q=P?.rozeta;if(q&&vi(q.x,q.fz)&&na(q.x,(q.z+q.fz)/2,14)){const kr=C.fp?1:hr().z<q.z+.5?0:1;q.pr=(q.pr??kr)+(kr-(q.pr??kr))*min(1,dt*6);C.ms.dej('rozeta_rozbita',q.x,q.y,q.z,{s:q.s,pr:q.pr});/* za boje ustoupí, ať přes skla nezaniknou předzvěsti */q.sv=(q.sv??1)+((G.boj&&!G.boj.kon?.5:1)-(q.sv??1))*min(1,dt*2);const m=(.86+.14*sin(t*.21))*q.sv;
   promit.dej(q.x,.03,q.fz,q.sx*2,1,q.sz*2,0,0,0,'#ffffff',.9*m);const Y=q.y+4.2*q.s,dz=q.fz-q.z;for(let i=0;i<(C.fp?0:4);i++){const o=(i-1.5)*q.sx*.42,zk=q.fz+(i%2?1.6:-1.4),a=-atan2(zk-q.z,Y);paprsky.dej(q.x+o,0,zk,q.sx*(.75+.2*(i%2)),hypot(zk-q.z,Y),1,a,0,-o*.018,'#ffffff',.22*m*q.pr)}

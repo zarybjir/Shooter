@@ -8,7 +8,7 @@ Pořadí: nejdřív část 1, pak 6 a 2. Ostatní podle času.
 
 ## 1. Monumentální architektura
 
-Složka `navrh/modely/svet/`, do 15 tisíc trojúhelníků, textury 1024, do 1,5 MB, bez kostry.
+Složka `navrh/modely/svet/`, do 15 tisíc trojúhelníků, textury 1024, do 1,5 MB, bez kostry. Andělé, stěna kostnice, oblouk a kadidelnice stojí na patře mnohokrát, těm stačí 6 až 8 tisíc trojúhelníků.
 
 ### `andel_placici.glb`
 Plačící kamenný anděl: obří sochy podél chrámové lodi.
@@ -78,6 +78,13 @@ Obří kadidelnice: houpe se nad hráčem.
 
 ```text
 Giant swinging church censer, twice human height, blackened silver with pierced gothic windows, glowing embers visible inside, three short chains joined by one large ring at the top, soot stains. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+### `zvon_obri.glb`
+Obří prasklý zvon: dominanta Zvonové jámy v huti (hra ho sama nakloní a zaboří).
+
+```text
+Gigantic broken bronze church bell, four times human height, standing on its rim, one long crack from the rim to the crown widening into a gap a man could step through, molten orange glow inside the crack, band of skull reliefs and worn inscription, torn iron hanger on top, verdigris and soot. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
 ```
 
 ### `sarkofag.glb`

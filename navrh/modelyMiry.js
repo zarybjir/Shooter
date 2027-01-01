@@ -15,6 +15,7 @@ varhany:s(8.6,{r:3,px:5,pz:1.5,dl:'x',n:2}),
 varhany_pistala:s(4,{r:0,px:.25,pz:.25,n:60}),
 rozeta_rozbita:s(8.4,{r:0,px:4.2,pz:.4,dl:'x',zare:1.5,n:2}),
 kadidelnice_obri:s(4.4,{r:0,px:1.3,pz:1.3,zare:1.6,n:4}),
+zvon_obri:s(11,{r:4.2,px:5,pz:4.6,zare:1.4,n:2}),
 sarkofag:s(0,{d:4,v_:1.9,r:1.3,px:1,pz:2,dl:'z',n:24}),
 sarkofag_rozbity:s(0,{d:4.4,v_:1.7,r:0,px:1.4,pz:2.2,dl:'z',n:24}),
 // 5. prostředí, které reaguje
