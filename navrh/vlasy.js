@@ -34,7 +34,7 @@ export function hlavaL(o,hu=1){const S=new Sit,f=tvarL(o),C=o.plet,st=o.stin??0;
 const STR=[0,.134,-.004],POL=[.0792,.1195,.0995],naLeb=(p,l)=>{const d=p.map((v,i)=>(v-STR[i])/POL[i]),q=hypot(...d)||1;return[STR[0]+d[0]/q*(POL[0]+l),STR[1]+d[1]/q*(POL[1]+l),STR[2]+d[2]/q*(POL[2]+l)]};
 let sd=7;const R=()=>(sd=(sd*16807)%2147483647)/2147483647,j=v=>(R()-.5)*v;
 const barvy=(B,q)=>{const i=min(B.length-1,q*B.length|0);return B[i]};
-// Nell: pěšinka uprostřed, vlasy volně stažené přes uši dozadu a spletené do copu na zádech; kolem tváře uvolněné prameny
+// Nell: pěšinka uprostřed, vlasy volně stažené přes uši dozadu a spletené do copu přes levé rameno; kolem tváře uvolněné prameny
 export function vlasyNell(o,hu=1){const S=new Sit,B=o.vlB,ze=hu<.8?2.6:1.7,n=round(850*hu),b0=()=>barvy(B,R());
  // podklad, aby neprosvítala kůže
  const lin=t=>[[0,.2,.0765],[.030,.196,.0695],[.055,.181,.0525],[.071,.155,.030],[.0785,.13,.012],[.0825,.112,-.006],[.079,.085,-.032],[.062,.060,-.065],[.03,.045,-.086]].map(x=>x);
@@ -47,8 +47,8 @@ export function vlasyNell(o,hu=1){const S=new Sit,B=o.vlB,ze=hu<.8?2.6:1.7,n=rou
  for(let i=0;i<n*.55;i++){const s=R()<.5?-1:1,be=R()**.8*1.5,c=b0(),sv=.8+.35*R(),l=.0045+.006*R(),P=[];for(let e=0;e<=5;e++){const q=e/5,th=mx(.12+.5*R()*0,1.98,q),B2=be*(1-.75*q*q)*hl(-.15,.25,q);P.push(naLeb([STR[0]+s*sin(B2)*sin(th)*.08+j(.002),STR[1]+cos(th)*.119,STR[2]-cos(B2)*sin(th)*.1],l+j(.001)))}P.push([cop[0]+j(.02),cop[1]-.01,cop[2]]);S.vlas(P,.0014*ze,.001*ze,c.map(x=>x*sv*.8),c.map(x=>x*sv),STR,round(11*max(.7,hu)))}
  // uvolněné prameny kolem tváře
  for(const s of SV)for(let w=0;w<5;w++){const x0=.052+.006*w,y0=.186-.011*w,z0=.053-.008*w,dl=[.13,.10,.155,.085,.12][w]*(s>0?1:.9),fa=w*1.9+s;for(let i=0;i<round(9*max(.6,hu));i++){const d=j(.005),e=j(.005),c=b0(),sv=.95+.3*R();S.vlas([naLeb([x0+d,y0+e,z0],.004),[.0745+.003*w+d,y0-.035+e,z0-.006+j(.003)],[.081+.0018*w+.004*sin(fa)+d,y0-.035-dl*.35,z0-.008+.004*cos(fa)+e],[.0745+.006*sin(fa+1)+d*1.4,y0-.035-dl*.7,z0-.004+.006*sin(fa)],[.073+.011*sin(fa+2)+d*2,y0-.035-dl+e*3,z0-.002+.009*cos(fa+1)]].map(p=>[p[0]*s,p[1],p[2]]),.0011*ze,.0004*ze,c.map(x=>x*sv*.9),c.map(x=>x*sv*1.12),STR,10)}}
- // cop ze tří pramenů na zádech: je to její poznávací znamení zezadu
- const osa=u=>[.012*sin(u*4.5),.05-.36*u,-.099-.022*hl(0,.3,u)+.006*sin(u*6)],N=round(170*hu);for(let q=0;q<3;q++){const dr=(u,ro,be)=>{const c=osa(u),f=u*23+q*T2/3,A=.0135*(1-.35*u),x=A*sin(f),z=.0085*(1-.35*u)*sin(2*f),r=.0092*(1-.38*u);return[c[0]+x+cos(be)*r*ro,c[1]+sin(be)*r*ro*.4,c[2]+z+sin(be)*r*ro]};for(let i=0;i<N/3;i++){const be=i*2.399,ro=.9+.18*R(),c=b0(),sv=.75+.45*R(),P=[];const os=[];for(let e=0;e<=22;e++){P.push(dr(e/22*.97,ro,be+e*.05));os.push(dr(e/22*.97,0,0))}S.vlas(P,.0021*ze,.0015*ze,c.map(x=>x*sv*.9),c.map(x=>x*sv),os,round(66*max(.6,hu)))}
+ // krátký cop ze tří pramenů přes levé rameno (podle dokumentace/nell)
+ const osa=u=>[.012+.085*hl(0,.75,u),.055-.235*u,-.1-.012*sin(u*PI)+.055*hl(.35,1,u)],N=round(170*hu);for(let q=0;q<3;q++){const dr=(u,ro,be)=>{const c=osa(u),f=u*23+q*T2/3,A=.0135*(1-.35*u),x=A*sin(f),z=.0085*(1-.35*u)*sin(2*f),r=.0092*(1-.38*u);return[c[0]+x+cos(be)*r*ro,c[1]+sin(be)*r*ro*.4,c[2]+z+sin(be)*r*ro]};for(let i=0;i<N/3;i++){const be=i*2.399,ro=.9+.18*R(),c=b0(),sv=.75+.45*R(),P=[];const os=[];for(let e=0;e<=22;e++){P.push(dr(e/22*.97,ro,be+e*.05));os.push(dr(e/22*.97,0,0))}S.vlas(P,.0021*ze,.0015*ze,c.map(x=>x*sv*.9),c.map(x=>x*sv),os,round(66*max(.6,hu)))}
   S.mriz(40,6,(u,v)=>dr(v*0+u*.97,.82,-v*T2),()=>B[0].map(c=>c*.5),{mat:'srst'})}
  // stužka a střapec
  const ko=osa(.97);S.mriz(14,6,(u,v)=>{const a=u*T2,b=v*T2;return[ko[0]+sin(a)*(.0105+.004*cos(b)),ko[1]+.005*sin(b)*1.6,ko[2]+cos(a)*(.0105+.004*cos(b))]},()=>[.50,.24,.21],{mat:'latka',kolem:1,dva:1});for(let i=0;i<round(70*hu);i++){const a=R()*T2,r=.007*R(),c=b0();S.vlas([[ko[0]+sin(a)*r,ko[1],ko[2]+cos(a)*r],[ko[0]+sin(a)*r*2.1,ko[1]-.022,ko[2]+cos(a)*r*2],[ko[0]+sin(a)*r*1.5+j(.008),ko[1]-.045-.018*R(),ko[2]+cos(a)*r*1.4]],.0014*ze,.0004*ze,c.map(x=>x*.9),c,[ko[0],ko[1],ko[2]-.03],5)}return S.hotovo()}
@@ -73,12 +73,14 @@ export function salNell(hu=1){const S=new Sit,n=round(72*hu),VEN=[0,.15,-.02],pl
  // stočený okraj u krku a třásně
  S.mriz(round(54*hu),8,(u,v)=>{const a=.13+(T2-.26)*u,b=v*T2,r=.0125*(.7+.3*sin(u*PI));return[sin(a)*(.0655+r*cos(b)),.413+r*sin(b)-.022*hl(.3,1,cos(a))+.004*sin(a*5),cos(a)*(.062+r*cos(b))-.03+.012*hl(.3,1,cos(a))]},(p,u,v)=>[.37,.445,.415].map(c=>c*(.8+.3*sin(u*120+v*6)**2)),{mat:'latka',kolem:0,ven:[0,.413,-.03],dva:1});return S.hotovo()}
 // kabát na cestu k brance: svěšená ramena, ruce v kapsách, pásek utažený na hubeném pase, zvednutý límec. Počátek je u nohou.
-export function kabatNell(hu=1){const S=new Sit,n=round(64*hu),VEN=[0,.8,0],M=[.27,.315,.36],lat=(k=1)=>(p,u,v)=>{const t=(.78+.2*(.5+.5*sin(u*50*T2)))*k*(.72+.28*hl(.1,.5,p[1]));return M.map(c=>c*t)};
- const TR=[[.1,.262,.222,.02],[.35,.222,.19,.012],[.6,.178,.15,.006],[.82,.142,.115,.004],[.93,.118,.092,.004],[1.02,.122,.096,.0],[1.14,.142,.1,-.006],[1.25,.166,.092,-.016],[1.31,.165,.074,-.026],[1.345,.115,.063,-.032],[1.37,.066,.056,-.034]];
+export function kabatNell(hu=1){const S=new Sit,n=round(64*hu),VEN=[0,.8,0],M=[.205,.225,.30],lat=(k=1)=>(p,u,v)=>{const t=(.78+.2*(.5+.5*sin(u*50*T2)))*k*(.72+.28*hl(.1,.5,p[1]));return M.map(c=>c*t)};
+ const TR=[[.1,.272,.232,.02],[.35,.245,.208,.012],[.6,.178,.15,.006],[.82,.142,.115,.004],[.93,.118,.092,.004],[1.02,.122,.096,.0],[1.14,.142,.1,-.006],[1.25,.166,.092,-.016],[1.31,.165,.074,-.026],[1.345,.115,.063,-.032],[1.37,.066,.056,-.034]];
  S.mriz(n,34,(u,v)=>{const a=(2*u-1)*PI,y=.1+1.27*v,[,x,z,o]=tab(TR,y),sk=hl(.9,.15,y)*(.018*sin(a*7+y*3)+.01*sin(a*12+2))+.004*sin(y*60+a*3)*g1(y-.95,.08),ce=.012*g1(a,.05)*hl(1.3,1.1,y);return[sin(a)*(x+sk),y+.012*sin(a*5)*(1-v)**6,cos(a)*(z+sk)+o+ce]},lat(),{mat:'latka',kolem:1,ven:VEN});
  // pásek, kapsy, límec
  S.mriz(n,4,(u,v)=>{const a=(2*u-1)*PI,y=.915+.045*v,[,x,z,o]=tab(TR,y),r=.006+.004*sin(v*PI);return[sin(a)*(x+r),y-.02*cos(a)*.5,cos(a)*(z+r)+o]},()=>[.20,.225,.26],{mat:'latka',kolem:1,ven:VEN});
  S.mriz(round(44*hu),7,(u,v)=>{const a=.3+(T2-.6)*u,r=.062+.02*v+.01*sin(v*PI);return[sin(a)*r*1.06,1.345+.115*v-.03*hl(.2,1,cos(a)),cos(a)*r*.95-.034]},lat(.9),{mat:'latka',dva:1,ven:[0,1.38,-.034]});
+ // šál přes kabát: vzadu špička do pasu, vpředu rozhrnutý
+ S.mriz(round(60*hu),16,(u,v)=>{const a=.42+(T2-.84)*u,c=cos(a),z=sin(min(1,v*1.7)*PI/2),pad=max(0,v-.4)/.6,sp=hl(.25,-1,c)**2*(1-.75*abs(sin(a))),sk=(.004+.006*v)*sin(a*10+v*4);return[sin(a)*(.07+.125*z+.028*pad+sk),1.395-.075*z*abs(sin(a))-.03*v-pad*(.17+.2*sp),c*(.064+.046*z+.03*pad+sk)-.034]},(p,u,v)=>{const t=.74+.4*(.5+.5*sin(u*130))*(.5+.5*sin(v*70));return[.37,.385,.345].map(q=>q*t)},{mat:'latka',dva:1,ven:[0,1.2,-.03]});
  // rukávy: od svěšeného ramene k bokům, ruce v kapsách
  for(const s of SV){const B=[[.145,1.3,-.022],[.2,1.18,-.03],[.215,1.03,-.02],[.198,.9,.03],[.15,.835,.085]],os=u=>{const t=u*4,i=min(3,t|0),k=t-i,a=B[max(0,i-1)],b=B[i],c=B[i+1],d=B[min(4,i+2)];return[0,1,2].map(e=>cr(a[e],b[e],c[e],d[e],k))};S.mriz(18,round(12*hu)+4,(u,v)=>{const p=os(u),a=v*T2,r=(.056-.016*u)*(1+.06*sin(u*26+a))*(u<.06?.75+4*u:1);return[s*(p[0]+cos(a)*r),p[1]+sin(a)*r*.55*hl(.3,1,u),p[2]+sin(a)*r]},lat(),{mat:'latka',dva:1,ven:[s*.18,1.05,0]})}
  return S.hotovo()}
