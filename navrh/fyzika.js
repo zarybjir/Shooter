@@ -28,7 +28,7 @@ function naraz(e,z,od,a){const G=C.G;ruch('kamen',e);C.otres(.22,a);if(!C.sim){C
 // krok letícího: sám se posouvá a sráží, umělá inteligence mezitím stojí. Vrátí pravdu, dokud to platí.
 function let_(e,dt,hranice){const S=C.S,G=C.G;if(!e.le)return false;e.leT+=dt;e.run=0;e.wx=e.wz=0;const vz=VZDUCH.has(e.k);
  e.vy-=G0*dt;e.vzl+=e.vy*dt;let zem=vz;if(e.vzl<=0){e.vzl=0;zem=true;if(e.vy<-3.2&&!e.odr&&!vz){e.odr=1;e.vy*=-.3;if(!C.sim)dopadP(e)}else e.vy=0}
- const f=exp(-(zem?vz?4:6:.9)*dt);e.kx*=f;e.kz*=f;let v=hypot(e.kx,e.kz);const n=Math.ceil(v*dt/.4)||1,r=e.rt||min(1.08,max(.45,e.r*1.3));
+ const f=exp(-(zem?vz?4:6:.9)*dt);e.kx*=f;e.kz*=f;let v=hypot(e.kx,e.kz);const n=Math.ceil(v*dt/.4)||1,r=e.rt||min(1.2,max(.45,e.r*1.3));
  for(let i=0;i<n&&!e.dead;i++){const px=e.x,pz=e.z;e.x+=e.kx*dt/n;e.z+=e.kz*dt/n;
   if(!vz&&C.jam.chytni(e,dt/n,v)){e.le=0;e.vzl=0;return true}
   if(!vz&&!e.elit&&e.vzl<.5&&S.dl(e.x/2|0,e.z/2|0)==8){e.pad=1;e.le=0;C.smrt(e,atan2(e.kx,e.kz),{pad:1});return true}

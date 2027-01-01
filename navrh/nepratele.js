@@ -193,5 +193,5 @@ function krok(dt0){const G=C.G,h=G.h,S=C.S,ry=(1+min(.18,G.vi*.011))*G.mn.ry*(G.
  for(const p of G.pruhy){p.t-=dt0*ry;if(p.t<=0&&!p.ho){if(p.od&&(p.od.dead||p.od.zm>0||p.od.st=='omr')){p.ho=1;p.t=-9;continue}p.ho=1;p.t=.001;p.z2=.2;if(!(p.zv=G.pruhy.some(q=>q!=p&&q.z2>.17))){ruch('sek');C.otres(.4)}const dx=h.x-p.x,dz=h.z-p.z,u=dx*sin(p.a)+dz*cos(p.a),q=abs(dx*cos(p.a)-dz*sin(p.a));if(u>-.2&&u<p.l&&q<p.w/2+.15){if(p.od&&p.zl){if(C.uder(p.od)=='par'){for(const r of G.pruhy)if(r.od==p.od&&!r.ho)r.ho=1,r.t=-9}}else C.rana(p.x+sin(p.a)*(u-1),p.z+cos(p.a)*(u-1),4)}}if(p.ho&&p.z2>0){p.t=.001;p.z2-=dt0;if(p.z2<=0)p.t=-9}}G.pruhy=G.pruhy.filter(p=>p.t>0)}
 const sign=Math.sign;
 // odstup od zdi: postavy jsou shora o třetinu větší než jejich míra, proto i odstup; zdmi neprojde nikdo, ani přízrak a netopýr
-function zdR(e){return e.rt||(e.boss?e.r:min(1.08,max(.45,e.r*1.3)))}
+function zdR(e){return e.rt||(e.boss?e.r:min(1.2,max(.45,e.r*1.3)))}
 return{nepr,misto,vetaP:FA.vetaP,vyvolej:FA.vyvolej,nepratele:krok}}
