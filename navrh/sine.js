@@ -19,5 +19,5 @@ Object.assign(SINE,SINE2);
 // vlastní síně místa, zbytek patra se doplní z obecných
 export const VL=[['regaly','hrbitov','rotunda','vuz','vcely','sibenice'],['stavidlo','most','zebra','prkna','spirala'],['kyvadlo','regaly','varhany','ruze','spirala'],['hraz','hrbitov','lod','vir','mlyn'],['strop','most','vytah','plyn'],['panev','baterie','buchar','forma']],OB=['hrbitov','most','baterie','kyvadlo','spirala','sibenice','rotunda','forma'];
 // co hráč viděl naposled, přijde na řadu až po ostatních
-const bylo=[];
-export const vyberSine=(kde,n,mich)=>{const v=VL[kde]||VL[0],st=k=>bylo.lastIndexOf(k),v2=mich([...v]).sort((a,b)=>st(a)-st(b)),o2=mich(OB.filter(x=>!v.includes(x))).sort((a,b)=>st(a)-st(b)),nv=min(v2.length,n<4?n:n-1),l=[...v2.slice(0,nv),...o2];while(l.length<n)l.push(...mich([...v]));const r=l.slice(0,n);bylo.push(...r);if(bylo.length>14)bylo.splice(0,bylo.length-14);return mich(r)};
+// bylo = síně, které už tento běh viděl (drží se v běhu, jinak by stejné semínko nedalo stejná patra)
+export const vyberSine=(kde,n,mich,bylo=[])=>{const v=VL[kde]||VL[0],st=k=>bylo.lastIndexOf(k),v2=mich([...v]).sort((a,b)=>st(a)-st(b)),o2=mich(OB.filter(x=>!v.includes(x))).sort((a,b)=>st(a)-st(b)),nv=min(v2.length,n<4?n:n-1),l=[...v2.slice(0,nv),...o2];while(l.length<n)l.push(...mich([...v]));const r=l.slice(0,n);bylo.push(...r);if(bylo.length>14)bylo.splice(0,bylo.length-14);return mich(r)};

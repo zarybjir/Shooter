@@ -73,6 +73,10 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - Kniha: objevené zbraně, proměny, relikvie, spojení a nepřátelé.
 
 ## Znovuhratelnost
+- **Síně:** 25 velkých síní, každá část farnosti vybírá ze čtyř až šesti svých. Zrcadlí se, mění velikost a na patře se neopakují. Jejich mechanismy na sebe navazují: oheň zapálí olej, plyn i dřevo, zvon rozzuří včely a rozbije sůl.
+- **Zvláštnost patra:** každé patro má jednu ze sedmi (starý tunel, zvon, stoupající voda, tma, průvod, dvě pečeti, vyhlídka). Je vidět na mapě a mění cestu.
+- **Vedlejší patra:** krátké nepovinné odbočky s vlastním pravidlem a odměnou za riziko (suchá studna, hostinec mrtvých, cizí hrob, zvonice).
+- **Tajná místa:** tři, dvě z nich s vlastním bossem (Provazník, Funebrák). Hra o nich neříká nic, napoví jen věta u věci samé.
 - **The Long Night:** po výhře jde sestupovat bez konce. Před každým patrem se bere jedna ze tří kleteb (27), sčítají se a každá přinese odměnu. Mrtví sílí rychleji než hrdina, rekord hloubky se drží podle povolání.
 - **Břemena:** každé povolání tři, jiný začátek a jedno jiné pravidlo. První po dokončeném běhu s povoláním, druhé po třech bossech, třetí po výhře.
 - **Zakázky:** 48 ručně vymyšlených. Platí pro další běhy, dokud se nesplní, a každá dá památku. S sebou jde vzít jedna.
@@ -156,6 +160,7 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 
 - Hrobník používá model z Meshy s herní kostrou a samostatnými úchopy zbraní. Původní podobu zapne parametr `?model=classic` a použije se i při selhání načtení.
 - Povrchy kamene a nepřátel mají patinu, stíny jsou méně syté. Rozhraní používá kované obruby, tmavý kov a krvavou červeň.
+- 1. 1. 2027: kobka dostala různě velké síně, víc okruhů a jednu zvláštnost na patro, rozvržení se před použitím samo zkontroluje. Důvod: patra se lišila jen pořadím místností. Výškový rozdíl uvnitř patra pravidla neumějí, propojení nahoru a dolů proto dělají tunely a vedlejší patra.
 
 ## Později
 - Hroby: tři druhy podle náhrobku (prostý, bohatý se strážcem, prokletý s duší), rychlejší kopání pro povolání Digger, pohřeb bosse.
