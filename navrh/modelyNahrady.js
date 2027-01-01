@@ -1,7 +1,7 @@
 // Náhradní tvary modelů světa pro dobu, než je v navrh/modely skutečný soubor (modelySveta.js). Jméno = jméno souboru.
 // Buď funkce f(k), nebo {telo:f, head:f, piv:{head:[x,y,z]}} pro části, které se otáčejí zvlášť. Čelem k +Z, počátek na zemi uprostřed; velikost dorovná tabulka v modelyMiry.js.
 // Tým, který model používá, sem může zapsat vlastní tvar přes C.ms.nahrada(jméno, f).
-import{MODELY_J}from'./planModely.js';
+import{MODELY_J}from'./planModely.js';import{TROF,podstavec as podstavecT}from'./trofejeModely.js';import{VECI_J}from'./dvurVeci.js';
 const{PI,sin,cos,abs,min,max,sqrt,hypot}=Math;let sem=911;const R=()=>(sem=(sem*16807)%2147483647)/2147483647,j=v=>(R()-.5)*v,los=a=>a[R()*a.length|0];
 const S1='#d2cec6',S2='#b4b0aa',S3='#8e8a86',S4='#6c6864',TM='#2c2c30',KO='#e6d9b8',KO2='#cdbd98',ZE='#3c3a3e',DR='#4a3628',DR2='#35261c';
 // uzavřená plocha z prstenců: p(u) vrátí [x,y,z,rx,rz], sk(u,a) násobek poloměru
@@ -125,3 +125,6 @@ const viselec=k=>{const c='#a59c88',c2='#877e6c';k.mat('latka');k.h('#7a6a48',[[
 export const NAHRADY={
 andel_placici:k=>andel(k,0),andel_otoceny:k=>andel(k,1),obr_ukrizovany:obr,oltar_goticky:oltar,kostnice_stena:stena,kostnice_oblouk:oblouk,varhany,varhany_pistala:pistala,rozeta_rozbita:rozeta,kadidelnice_obri:kadidelnice,sarkofag,sarkofag_rozbity:rozbity,
 chrlic:{telo:chrlicT,head:chrlicH,piv:{head:[0,1.6,.42]}},lavice:k=>MODELY_J.chrLavice(k),zpovednice:k=>MODELY_J.chrZpoved(k),viselec};
+// síň trofejí a práce na dvoře (tvary v trofejeModely.js a dvurVeci.js)
+NAHRADY.dvur_brus={telo:VECI_J.brusR,kolo:VECI_J.brusK,piv:{kolo:[0,.8,0]}};NAHRADY.dvur_stul=VECI_J.stulA;
+NAHRADY.trofej_podstavec=podstavecT;for(const k in TROF)NAHRADY['trofej_'+k]=q=>{q.hu*=.7;TROF[k](q)};// je jich v síni až dvanáct naráz

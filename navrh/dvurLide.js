@@ -1,4 +1,4 @@
-// Obyvatelé dvora: Nell v křesle, slepý kovář, svíčkářka, převozník a Smrt ve studni. Modely po dílech a jejich klidový pohyb. Kde stojí a co říkají, je v dvur.js a hlasy.js.
+// Obyvatelé dvora: Nell v křesle, slepý kovář (práce u brusu je v dvurPrace.js), svíčkářka, převozník a Smrt ve studni. Modely po dílech a jejich klidový pohyb. Kde stojí a co říkají, je v dvur.js a hlasy.js.
 // Tvář je jedna plocha posunutá podle rysů (jako u hrobníka v hrobnik.js), barvu dostane po bodech až hotová síť.
 import{T,Kus,kost}from'./jadro.js';import{latka,vl,rukav,bota,pest,prsty}from'./postavy.js';import{ik}from'./kostra.js';import{hlavaL,vlasyNell,naTvari,vous,stazene,volne,prameny,salNell,kabatNell}from'./vlasy.js';
 const{sin,cos,PI,abs,min,max,exp,hypot}=Math,T2=2*PI,SV=[-1,1],CE='#0a0807';let sm=23;const R=()=>(sm=(sm*16807)%2147483647)/2147483647,j=v=>(R()-.5)*v,cl=(x,a,b)=>x<a?a:x>b?b:x,hl=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x)};
@@ -39,9 +39,7 @@ klob(k){const f=naTvari(LK).bod;k.mat('kuze');
  k.mat('latka');for(let r=0;r<6;r++)k.pl(['#8d8068','#a3967c','#7c705a','#978a70','#84785f','#a3967c'][r],(v,u)=>{const a=u*T2,y=.063+r*.0165+v*.021+.004*sin(a*3+r)+.006*cos(a),p=f(sin(a)*.079,y),q=.091+.003*sin(a*14+r*2)+.0015*(r%2);return cos(a)>0?[sin(a)*q,y,Math.max(p[2]+.006+.0015*(r%2),cos(a)*.095)]:[sin(a)*q,y,cos(a)*.107]},3,44);k.b('#a3967c',[0,.118,-.112],[.022,.018,.016],0,0,0,4);for(const s of SV)k.h('#8d8068',[[s*.01,.112,-.115],[s*.035,.05,-.13],[s*.03,-.03,-.12]],.011,.006,0,0,7,5);
  k.mat('kuze').h('#9c6a5a',[[.03,.24,.05],[.045,.2,.075],[.05,.165,.08]],.003,.002,0,0,6,3)},
 ram(k){k.mat('latka');rukav(k,'#6f675a',.24,.088,.072)},pre(k){k.mat('kuze');vl(k,'#8a6550',[[0,-.03],[.06,-.01],[.064,.08],[.045,.22],[.04,.29]],[1,1,.95],0,0,14);k.mat('latka');k.t('#6f675a',.063,.016,[0,-.01,0],[PI/2,0,0],T2,0,0,14);k.mat('kuze');k.c('#3c2718',.047,.05,.09,[0,-.22,0],0,0,0,12)},
-ruk(k){k.mat('kuze');pest(k,'#7d5a46',1.25)},
-kladivo(k){k.mat('drevo');k.h('#6b5138',[[0,.14,0],[0,-.05,0],[0,-.36,0]],.017,.02,0,0,6,7);k.mat('kov');k.q('#6b6e74',[0,-.4,0],[.045,.045,.1],0,.9);k.q('#8d9096',[0,-.4,.105],[.05,.05,.012],0,.95)},
-kleste(k){k.mat('kov');for(const s of SV)k.h('#4d5056',[[s*.03,.18,0],[s*.012,-.05,0],[-s*.012,-.12,0],[-s*.018,-.3,0]],.0095,.008,.85,0,9,5);k.mat('kov').q('#ff7a2a',[0,-.38,0],[.016,.12,.03],0,.2,.9)}};
+ruk(k){k.mat('kuze');pest(k,'#7d5a46',1.25)}};
 // ---------- svíčkářka ----------
 const svickarka={
 telo(k){k.mat('latka');latka(k,'#3f3640',{r:v=>.15+.24*v**.85,h:1.02,y:1.0,n:44,m:12,ra:.09,rn:9,trh:.03,sz:.9});latka(k,'#8d8270',{r:v=>.158+.19*v**.8,h:.8,y:.99,a0:-.75,a1:.75,n:16,m:9,ra:.03,trh:.05,sz:.96});k.mat('latka');vl(k,'#4c414c',[[.15,-.94],[.128,-1.06],[.15,-1.24],[.162,-1.33],[.115,-1.4],[.05,-1.45]],[1,1,.74],0,0,20);latka(k,'#5d4d56',{r:v=>.07+.16*v**.6,h:.24,y:1.43,n:34,m:6,ra:.06,rn:8,trh:.04,sx:1.15,sz:.9,z:-.015});k.mat('kost');for(let i=0;i<16;i++){const a=(R()-.5)*1.5,v=R(),r=.17+.17*v;k.h('#e2d6b4',[[sin(a)*r,.92-v*.6,cos(a)*r*.98],[sin(a)*(r+.012),.86-v*.62,cos(a)*(r+.012)]],.011,.006,0,.03,3,5)}k.mat('kov');k.h('#8a6c3c',[[-.1,.96,.13],[-.13,.82,.17],[-.12,.7,.19]],.005,.004,.9,0,6,4);k.t('#8a6c3c',.03,.006,[-.12,.66,.195],[0,.3,0],T2,.9,0,12)},
@@ -71,18 +69,14 @@ export function*postavLidi(hu){const o={};for(const p in LIDE){o[p]={};for(const
 // ---------- pohyb ----------
 const V=new T.Vector3,Mi=new T.Matrix4,uh=a=>((a+PI)%T2+T2)%T2-PI;
 // dvě kosti od ramene k zápěstí, souřadnice v soustavě r
-const paze=(put,r,a,b,l1,l2,p,ru='ruk',h=[0,0,0])=>{const[m,n]=ik(r,...a,...b,l1,l2,...p,1);put('ram',m);put('pre',n);const e=kost(n,0,-l2,0,...h);if(ru)put(ru,e);return e};
+export const paze=(put,r,a,b,l1,l2,p,ru='ruk',h=[0,0,0])=>{const[m,n]=ik(r,...a,...b,l1,l2,...p,1);put('ram',m);put('pre',n);const e=kost(n,0,-l2,0,...h);if(ru)put(ru,e);return e};
 // stav hlavy: otáčí se za tím, kdo je blízko; mrk = zavřená víčka
-const hlavaK=(o,t,dt,cil,mez=1)=>{o.hy??=0;o.hx??=0;o.mr??=2;const y=cil?cl(uh(cil[0]),-mez,mez):.22*sin(t*.31+o.f)*mez,x=cil?cl(cil[1],-.35,.35):.04*sin(t*.43+o.f);o.hy+=(y-o.hy)*min(1,dt*3.4);o.hx+=(x-o.hx)*min(1,dt*3.4);if((o.mr-=dt)<0)o.mr=2.2+3.4*Math.random();return o.mr<.13};
+export const hlavaK=(o,t,dt,cil,mez=1)=>{o.hy??=0;o.hx??=0;o.mr??=2;const y=cil?cl(uh(cil[0]),-mez,mez):.22*sin(t*.31+o.f)*mez,x=cil?cl(cil[1],-.35,.35):.04*sin(t*.43+o.f);o.hy+=(y-o.hy)*min(1,dt*3.4);o.hx+=(x-o.hx)*min(1,dt*3.4);if((o.mr-=dt)<0)o.mr=2.2+3.4*Math.random();return o.mr<.13};
 // o: {x,z,a,f,...} místo; cil: [úhel, sklon] k hráči; ml = právě mluví. put(díl, matice)
 export const POHYB={
 nell(o,t,dt,cil,ml,put){const s=1.27,d=sin(t*1.25),r=kost(null,o.x,.58,o.z,0,o.a,0,s),b=kost(r,0,0,-.13,-.16+.012*d,0,0);put('telo',kost(r,0,0,-.05,0,0,0));put('sal',kost(b,0,0,.0,0,0,0,1+.004*d));const mr=hlavaK(o,t,dt,cil,1.15),h=kost(b,0,.452+.004*d,-.006,.11+o.hx+(ml?.03*sin(t*3.1)*sin(t*1.9):0)+.02*sin(t*.5),o.hy*.8,.07*sin(t*.37)+o.hy*.1);put('hlava',h);put('vlasy',h);put('klob',h);
  // hrnek v dlaních, občas se napije
  o.pit??=6;o.pit-=dt;const p=o.pit<2.6&&!ml?hl(2.6,1.9,o.pit)*hl(0,.6,o.pit):0;if(o.pit<0)o.pit=9+9*Math.random();const cx=0,cy=.2+.2*p,cz=.25-.05*p;for(const q of SV){const[m,n]=ik(b,q*.13,.335,.02,q*.052,cy-.02,cz-.03,.21,.235,q*.8,-.6,-.2,1);put('nad',m);put('paze',n)}put('hrnek',kost(b,cx,cy,cz,.1-.6*p,.8,0));for(const q of SV)put('bota',kost(r,q*.085,.135,.8,-1.42+.02*sin(t*.8+q),q*.16,0));return{h,hrnek:[cx,cy,cz],b}},
-kovar(o,t,dt,cil,ml,put){const s=1.36,d=sin(t*1.1);o.ko??=0;const kl=ml||cil&&abs(cil[0])<2.6&&cil[2]<2.6;o.ku=(o.ku??1)+((kl?0:1)-(o.ku??1))*min(1,dt*3);o.ko+=dt*(.35+.65*o.ku)*(o.ku>.05?1:0);const c=o.ko%2.6,ra=o.ku>.4&&c<1.5?c%.75:9,z=ra<.42?hl(0,.42,ra):ra<.5?1-hl(.42,.5,ra):0;o.uder=ra>=.5&&(o.rp||0)<.5&&ra<.7;o.rp=ra;
- const r=kost(null,o.x,0,o.z,0,o.a,0,s),b=kost(r,0,.0,0,.04+.03*z*-1+.008*d,.12*z,0);put('telo',b);hlavaK(o,t,dt,cil&&kl?cil:null,.9);const h=kost(b,0,1.53,.02,(o.ku>.4?.28:.02)+o.hx*.4+(ml?.03*sin(t*4.7)*sin(t*1.7):0),o.hy*(1-o.ku*.8),.1*(1-o.ku)*sin(t*.4));put('hlava',h);put('vlasy',h);put('klob',h);
- const hx=-.17-.08*z,hy=.93+.6*z,hz=.27-.12*z,hu=-1.22-1.25*z;paze(put,b,[-.27,1.4,0],[hx,hy+.03,hz-.03],.27,.3,[-1,-.5,-.6],null);put('ruk',kost(b,hx,hy+.045,hz,hu,.28,0));put('kladivo',kost(b,hx,hy,hz,hu,.28,0));
- paze(put,b,[.27,1.4,0],[.16,.93,.29],.27,.3,[1,-.4,-.7],'ruk',[-.5,0,-.35]);put('kleste',kost(b,.15,.875,.32,-1.28,-.42,0));return{h,b}},
 svickarka(o,t,dt,cil,ml,put){const s=1.3,d=sin(t*1.05),r=kost(null,o.x,0,o.z,0,o.a,0,s),b=kost(r,0,0,0,.05+.007*d,.03*sin(t*.6),0);put('telo',b);const mr=hlavaK(o,t,dt,cil,1),h=kost(b,0,1.43,.012,.1+o.hx+(ml?.03*sin(t*5)*sin(t*2.1):0),o.hy,.05*sin(t*.45));put('hlava',h);put('vlasy',h);put('klob',h);
  // namáčí knot do vosku
  const c=(t*.42)%1,z=cil&&cil[2]<2.4||ml?.75:hl(.0,.25,c)*(1-hl(.55,.85,c));o.ns=(o.ns??0)+(z-(o.ns??0))*min(1,dt*4);const e=paze(put,b,[-.16,1.31,0],[-.17,1.02+.16*o.ns,.4],.28,.26,[-1,-.7,-.3],'ruk',[-1.35,0,0]);put('knot',kost(e,0,-.1,.02,1.35,0,0));paze(put,b,[.16,1.31,0],[.12+.02*d,1.0,.33],.28,.26,[1,-.7,-.3],'ruk',[-1.1,0,.3]);return{h,b}},

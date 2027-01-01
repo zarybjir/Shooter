@@ -1,5 +1,5 @@
 // Síň trofejí na dvoře: rozbořený kněžištní výklenek s klenbou, podstavec a předměty poražených bossů. Rozmístění a pravidla jsou v trofeje.js.
-// Předměty jsou náhradní tvary: jakmile existuje modely/trofeje/trofej_<boss>.glb, kreslí se místo nich. Počátek je uprostřed podstavy, čelem k +Z, vejdou se do šířky .8 a výšky 1.
+// Předměty a podstavec jsou náhradní tvary (modelyNahrady.js), dokud chybí modely/trofeje/trofej_<boss>.glb. Počátek je uprostřed podstavy, čelem k +Z, vejdou se do šířky .8 a výšky 1.
 import{Kus}from'./jadro.js';
 const{sin,cos,PI,abs,min,max,hypot}=Math,T2=2*PI,SV=[-1,1],CE='#0a0807',OC='#5b5e64',OT='#34363a',MO='#a07a3e',VO='#e6d8b2',KO='#d8ccb0',DR='#4a392a';
 let sm=31;const R=()=>(sm=(sm*16807)%2147483647)/2147483647,j=v=>(R()-.5)*v;
@@ -31,12 +31,13 @@ sin(k){const dU=2*KRAJ/POLI,S=['#8b857a','#7a746a','#99917f','#6f6a62'];
  k.o('#a9a191',[[.02,-.34],[.16,-.24],[.27,-.08],[.28,.05],[.1,.14]],sv,0,1,0,0,14);k.mat('kov').h(OT,[[0,5.8,-.95],[0,5.0,-.95],[0,4.3,-.95]],.012,.012,.85,0,3,4);
  // spadlé kameny klenby a břečťan
  k.mat('zdivo');for(let i=0;i<9;i++){const a=.5+R()*1.0,r=5.3+R()*.9;k.r(S[i%4],[sin(a)*r,.08+R()*.1,-cos(a)*r],[.2+R()*.18,.13+R()*.1,.18+R()*.14],[j(2),R()*6,j(2)],0,0,1)}for(const[x,z,s]of[[2.55,.35,.2],[2.1,.62,.13],[1.9,.2,.09]])k.r('#8a8377',[x,.1,z],[s,s*.7,s*.8],[.4,x,.2],0,0,1);
- k.mat('rostl');const br=(a,y0,y1,n)=>{for(let i=0;i<n;i++){const t=R(),u=a+j(.2)*(1.2-t),y=y0+(y1-y0)*t,p=bodK(RZ-.16,u,y);k.b(['#3c4a2c','#4b5632','#2f3c26'][i%3],p,[.075+R()*.05,.06+R()*.03,.03],[j(.6),-u+j(.6),j(1)],0,0,1)}};br(-KRAJ+.06,.3,4.3,34);br(-KRAJ+dU*3,.4,3.5,26);br(KRAJ-dU*3,.3,2.6,22)},
+ k.mat('rostl');const br=(a,y0,y1,n)=>k.l(['#3c4a2c','#4b5632','#2f3c26','#5a5f38'],n*3,()=>{const t=R(),u=a+j(.2)*(1.2-t),p=bodK(RZ-.18-R()*.06,u,y0+(y1-y0)*t);return p},.085);br(-KRAJ+.06,.3,4.3,34);br(-KRAJ+dU*3,.4,3.5,26);br(KRAJ-dU*3,.3,2.6,22)},
 // visací lampa pod svorníkem: jediné světlo, dokud je síň prázdná
 lampaS(k){k.mat('kov');k.c(OT,.02,.13,.09,[0,.2,0],0,.85,0,8);k.mat('sklo').c('#ffc878',.085,.07,.2,[0,.05,0],0,0,.8,8);k.mat('kov');for(let i=0;i<4;i++){const a=i*PI/2+.4;k.h(OT,[[sin(a)*.095,.16,cos(a)*.095],[sin(a)*.08,-.07,cos(a)*.08]],.009,.009,.85,0,2,4)}k.c(OT,.08,.05,.035,[0,-.075,0],0,.85,0,8)},
-// podstavec: patka, tělo se slepými oblouky, deska a prázdný mosazný štítek
-podstavec(k){k.mat('kamen');k.q('#6b665f',[0,.06,0],[.36,.06,.36]);k.q('#8d867a',[0,.32,0],[.27,.21,.27]);k.q('#a19989',[0,.56,0],[.34,.045,.34]);k.q('#918a7d',[0,.5,0],[.3,.03,.3]);for(let f=0;f<4;f++){const a=f*PI/2,s=sin(a),c=cos(a);for(const x of SV){const P=(u,y)=>{const X=x*.125+u,Z=.274;return[X*c+Z*s,y,-X*s+Z*c]};k.h('#b0a897',[P(-.095,.14),P(-.095,.3),P(-.06,.385),P(0,.44),P(.06,.385),P(.095,.3),P(.095,.14)],.014,.014,0,0,9,4)}}},
-stitek(k){k.mat('kov');k.q(MO,[0,.3,.288],[.15,.055,.008],0,.95);for(const s of SV)k.b('#d0b070',[s*.125,.3,.299],.008,0,.95,0,1)}};
+// prázdný mosazný štítek, místo tajných bossů ho nemá
+stitek(k){k.mat('kost');k.q('#c79f52',[0,.3,.288],[.15,.055,.008],0,.95);for(const s of SV)k.b('#d0b070',[s*.125,.3,.299],.008,0,.95,0,1)}};
+// podstavec: patka, tělo se slepými oblouky, deska
+export function podstavec(k){k.mat('kamen');k.q('#6b665f',[0,.06,0],[.36,.06,.36]);k.q('#8d867a',[0,.32,0],[.27,.21,.27]);k.q('#a19989',[0,.56,0],[.34,.045,.34]);k.q('#918a7d',[0,.5,0],[.3,.03,.3]);for(let f=-1;f<2;f++){const a=f*PI/2,s=sin(a),c=cos(a);k.hu=.5;for(const x of SV){const P=(u,y)=>{const X=x*.125+u,Z=.274;return[X*c+Z*s,y,-X*s+Z*c]};k.h('#b0a897',[P(-.095,.14),P(-.095,.3),P(-.06,.385),P(0,.44),P(.06,.385),P(.095,.3),P(.095,.14)],.014,.014,0,0,9,4)}}}
 // ---------- předměty ----------
 // přehozená látka: výška podle vzdálenosti od středu
 const lat=(k,c,f,n=34,m=14)=>{k.mat('latka');k.pl(c,(u,v)=>f(u*T2,v),n,m)};
@@ -104,5 +105,5 @@ prvni(k){k.mat('kamen');k.r('#6f6a62',[0,.05,-.02],[.24,.09,.19],0,0,0,1);k.mat(
 provaz(k){k.mat('drevo');for(const s of SV){k.c('#6b5138',.2,.2,.035,[s*.17-.06,.2,0],[0,0,PI/2],0,0,18);for(let i=0;i<4;i++)k.b(CE,[s*.19-.06,.2+cos(i*1.57+.4)*.12,sin(i*1.57+.4)*.12],[.006,.026,.026],0,0,0,2)}k.mat('latka');for(let i=0;i<11;i++)k.t(i%2?'#cbb98e':'#b8a478',.125+.008*(i%3),.019,[-.195+i*.027,.2,0],[j(.05),PI/2+j(.06),0],T2,0,0,20);k.h('#d6c8a4',[[.05,.32,.06],[.1,.2,.2],[.06,.03,.26],[.2,.015,.3],[.3,.015,.18]],.012,.012,0,0,16,5)},
 // cylindr a krejčovský metr hrobaře
 hrobar(k){k.mat('latka');k.o('#1b181c',[[.27,.02],[.28,.035],[.15,.04],[.145,.1],[.14,.3],[.155,.38],[.0,.385]],[.02,0,0],[0,0,-.06],[1,1,1.08],0,0,26);k.c('#4a2a30',.149,.15,.05,[.016,.085,0],[0,0,-.06],0,0,24);k.mat('kuze');const m=(t,w)=>{const a=t*9,r=.06+.012*t*3;return t<.72?[-.2+sin(a)*r,.03+w,.24+cos(a)*r]:[-.2+(t-.72)*1.5,.03+w*(1-(t-.72)*2),.3+.05*sin((t-.72)*20)]};k.pl('#d0b46a',(u,v)=>m(u,(v-.5)*.05),60,2);for(let i=0;i<14;i++){const p=m(.73+i*.019,.012);k.q('#3a2a18',p,[.0022,.012,.004])}}};
-// všechny díly síně po kouscích: sin, podstavec, stitek, lampaS a tr_<boss>
-export function*postavSin(hu){const o={};for(const[z,S]of[['',SIN],['tr_',TROF]])for(const n in S){const k=new Kus({v:2,hu:n=='sin'?hu:hu*.9});S[n](k);yield;o[z+n]=k.hotovo();yield}return o}
+// díly síně po kouscích; podstavce a předměty kreslí modelySveta.js
+export function*postavSin(hu){const o={};for(const n in SIN){const k=new Kus({v:2,hu});SIN[n](k);yield;o[n]=k.hotovo();yield}return o}

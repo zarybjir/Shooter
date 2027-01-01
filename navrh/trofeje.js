@@ -23,4 +23,4 @@ const cas=t=>`${t/60|0}:${String(t%60).padStart(2,'0')}`,krat=n=>n==1?'once':n==
 // obsah okna u podstavce: nadpis, údaje a věta; kdo mluví, se střídá
 let st=0;
 export function popisT(k){const l=lezi(k);if(!l.length)return{kdo:k=='x'?'A stand without a plate':'An empty stand',vety:[k=='x'?BEZ_JMENA:PRAZDNE[(st++)%PRAZDNE.length]]};st++;
- return{kusy:l.map((q,i)=>{const o=ul.tro[q],T=TROFEJE[q],nell=!ul.mat.konec2&&(st+i)%2==1,z=o.z&&ZB[o.z]&&(o.ev?EVO[o.z]?.n:ZB[o.z].n);return{kdo:OSOBY[q][0],vec:T.n,udaje:[`Buried ${krat(o.n)}`,o.t?`Fastest in ${cas(o.t)}`:null,z?`Last with the ${z}`:null].filter(Boolean),rekl:nell?'nell':'smrt',t:nell?T.nell:T.smrt}})}}
+ return{kusy:l.map((q,i)=>{const o=ul.tro[q],T=TROFEJE[q],nell=!ul.mat.konec2&&(st+i)%2==1,z=o.z&&ZB[o.z]&&(o.ev?EVO[o.z]?.n:ZB[o.z].n);return{kdo:OSOBY[q][0],vec:T.n,udaje:[`${q=="prvni"?"Met":"Buried"} ${krat(o.n)}`,o.t?`Fastest in ${cas(o.t)}`:null,z?`Last with the ${z}`:null].filter(Boolean),rekl:nell?'nell':'smrt',t:nell?T.nell:T.smrt}})}}
