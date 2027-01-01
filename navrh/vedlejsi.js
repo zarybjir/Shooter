@@ -68,7 +68,7 @@ export function klid(C){const G=C.G;if(G.boj&&!G.boj.kon)C.kob.uklid(G.mb||G.m);
 function zpetKruh(C,v,m,mod,n,t,q){const p=q||[m.x-min(5,m.w*.34),m.z-m.h*.4],b={typ:'zvl',n,t,c:'#8fd8c0',mod,x:p[0],z:p[1],m,p:0,ik:'schody',uz:1,zp:1,f:()=>C.ve.zpet()};C.G.body.push(b);return b}
 export{zpetKruh};
 const VYN=['moje','mraky','kosti','tela','jis','kou','fx','vlny','ohne','stiny','nabk','svet','lah','pap','pruhy','zle','site','tlak','casy','vez','prst','seky','dest','kul','foes','minc','veci','sut','cary','sul','tav_','hrudy','mrt','eSv','eDy','eSit','skv'],
- ULOZ=['kde','bossK','mist','hrany','body','jamy','m','mb','vyc','bud','trof','taj','snura','snP','snT','zv','V','mapO','hrobH','skv','noc','pril','ukol','bossZ','siV'];
+ ULOZ=['spi','skup','akt','plU','kde','bossK','mist','hrany','body','jamy','m','mb','vyc','bud','trof','taj','snura','snP','snT','zv','V','mapO','hrobH','skv','noc','pril','ukol','bossZ','siV'];
 export function vedlejsi(C){
 const S=C.S,TJ=tajna(C,MIST,{osnova,kulata,nepr,souboj,klid,zpetKruh,ulozMisto});
 const dil=(n,f,p=2)=>{const k=new Kus;f(k);S.d[n]=new Dil(S.sc,k.hotovo(),p,{stavba:1})},DR=['#7a5a3c','#6a4c32','#8a6848','#5e442e'],ko=(k,w,h,d,y,c='#6a4c32')=>k.q(c,[0,y,0],[w,h,d]);

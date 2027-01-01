@@ -1,5 +1,5 @@
 // Kobka: patro z místností spojených chodbami. Vyplní S.t, S.tem a S.rm a vrátí seznam místností a hran. Pravidla (souboje, mříže, odměny) jsou v sestup.js.
-import{TS}from'./svet.js';import{TEMATA,CELKY,vyrez}from'./krajina.js';import{SINE,vyberSine}from'./sine.js';import{OBST,VOLNO,zrcadli}from'./sine2.js';
+import{TS}from'./svet.js';import{TEMATA,CELKY,vyrez}from'./krajina.js';import{SINE,vyberSine}from'./sine.js';import{OBST,VOLNO,zrcadli}from'./sine2.js';import{PLANY}from'./plany.js';
 const rn=()=>Math.random(),ri=(a,b)=>a+(rn()*(b-a+1)|0),los=a=>a[rn()*a.length|0],mich=a=>{for(let i=a.length-1;i>0;i--){const j=rn()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 // mřížka buněk; místnost zabírá jednu nebo dvě vedle sebe
 const BX=4,BY=3,BW=23,BH=22,SM=[[1,0],[-1,0],[0,1],[0,-1]];
@@ -45,7 +45,10 @@ function souvisla(S,MW,MH,M){const W=MW*2,H=MH*2,V=new Uint8Array(W*H),ob=S.ob.f
   for(const h of m.dv){if(h.tajna)continue;const q=m==h.L?h.od-1:h.po+1;let ok=0;for(let s=0;s<2&&!ok;s++){const[x,y]=h.osa=='x'?[q,h.c+s]:[h.c+s,q];for(const k of[0,1,W,W+1])if(U[y*2*W+x*2+k])ok=1}if(!ok)return false}}
  return M.every(m=>{for(let a=-2;a<3;a++)for(let b=-2;b<3;b++)if(V[(Math.floor(m.z)+b)*W+Math.floor(m.x)+a])return true;return false})}
 // rozvržení, kterým se nedá projít, se zahodí a udělá znovu
-export function kobka(S,MW,MH,patro,kde,O){if(O){S.ob=[];S.hroty=[];S.zar=[];S.tajne=[];return jedna(S,MW,MH,patro,kde,O)}let K;for(let n=0;n<60;n++){S.ob=[];S.hroty=[];S.zar=[];S.tajne=[];K=jedna(S,MW,MH,patro,kde);if(kde==6||souvisla(S,MW,MH,K.mist))break}return K}
+export function kobka(S,MW,MH,patro,kde,O){
+ // souvislé patro podle plánu; hlubiny a vedlejší patra zatím staví kobka
+ if(!O&&PLANY[kde]&&!S.C.G?.hlub&&!globalThis.BEZ_PLANU){let K;for(let n=0;n<40;n++){S.ob=[];S.hroty=[];S.zar=[];S.tajne=[];K=PLANY[kde](S);if(!K.plan.chyba)return K}console.warn('plán patra nejde projít',K.plan.chyba)}
+ if(O){S.ob=[];S.hroty=[];S.zar=[];S.tajne=[];return jedna(S,MW,MH,patro,kde,O)}let K;for(let n=0;n<60;n++){S.ob=[];S.hroty=[];S.zar=[];S.tajne=[];K=jedna(S,MW,MH,patro,kde);if(kde==6||souvisla(S,MW,MH,K.mist))break}return K}
 // O = hotová osnova {M,H} vedlejšího patra (vedlejsi.js). Místnost si pak nese míry m.roz, téma m.temN a tvar m.tvar.
 function jedna(S,MW,MH,patro,kde,O0){
  const t=S.t.fill(0),tem=S.tem.fill(0),rm=S.rm.fill(-1),P=kde,TT=TEMATA[P],i=(x,y)=>y*MW+x;S.pilire=new Set;S.opory=new Set;S.schranky=new Set;S.ob_t=[];S.port=null;S.m=[{id:0,x0:0,y0:0,x1:MW-1,y1:MH-1,typ:'boj'}];

@@ -62,8 +62,10 @@ import {hmota,vzor} from './atlas.js';
 function obrazek(url){
  const t=new T.TextureLoader().load(url);t.flipY=false;t.anisotropy=4;return t;
 }
-export const U={uLev:{value:0},uPrizemi:{value:0},uHmota:{value:obrazek(hmota)},uVzor:{value:obrazek(vzor)},uKey:{value:V(-.46,.48,-.77).normalize()},uKeyC:{value:new T.Color('#fff')},uAmb:{value:new T.Color('#334')},uInk:{value:new T.Color('#07071c')},uRimC:{value:new T.Color('#f43')},uSv:{value:null},uSvR:{value:new T.Vector4(0,0,1,1)},uDet:{value:null},uD:{value:null},uSt:{value:null},uStM:{value:new T.Matrix4},uStP:{value:1/2048},uPx:{value:1},uCas:{value:0},uMl:{value:new T.Vector4(0,0,0,0)},uHl:{value:null},uKeyT:{value:new T.Vector3(.8,1.3,1.95)},uPosv:{value:new T.Vector2(0,0)},uJam:{value:Array.from({length:8},()=>new T.Vector2)},uJamN:{value:0}};
-export const LIT=`precision highp sampler2DShadow;uniform float uLev;uniform sampler2D uSv,uDet,uHmota,uVzor;
+export const U={uLev:{value:0},uPrizemi:{value:0},uHmota:{value:obrazek(hmota)},uVzor:{value:obrazek(vzor)},uKey:{value:V(-.46,.48,-.77).normalize()},uKeyC:{value:new T.Color('#fff')},uAmb:{value:new T.Color('#334')},uInk:{value:new T.Color('#07071c')},uRimC:{value:new T.Color('#f43')},uSv:{value:null},uSvR:{value:new T.Vector4(0,0,1,1)},uDet:{value:null},uD:{value:null},uSt:{value:null},uStM:{value:new T.Matrix4},uStP:{value:1/2048},uPx:{value:1},uCas:{value:0},uMl:{value:new T.Vector4(0,0,0,0)},uHl:{value:null},uKeyT:{value:new T.Vector3(.8,1.3,1.95)},uPosv:{value:new T.Vector2(0,0)},uJam:{value:Array.from({length:8},()=>new T.Vector2)},uJamN:{value:0},uVid:{value:null},uVidZ:{value:0}};
+export const LIT=`precision highp sampler2DShadow;uniform float uLev,uVidZ;uniform sampler2D uSv,uDet,uHmota,uVzor,uVid;
+ // souvislé patro: co hráč nezná, se ztrácí ve tmě; hodnoty po dlaždicích prolíná textura sama (svet.js, visT)
+ float znam(vec3 w){return uVidZ<.5?1.:smoothstep(.06,.94,texture2D(uVid,w.xz/vec2(184.,132.)).r);}
  vec3 povrch(vec2 p,vec2 roh){
   vec2 du=dFdx(p),dv=dFdy(p);
   return textureGrad(uHmota,roh+.004+.492*fract(p),du*.492,dv*.492).rgb;
@@ -97,15 +99,15 @@ export const LIT=`precision highp sampler2DShadow;uniform float uLev;uniform sam
  vec3 scena(vec3 al,vec3 n,float nv,float L){float k=mix(1.,.16,smoothstep(.05,.75,L)),hr=1.-smoothstep(.86,1.,nv);
   al=max(mix(vec3(dot(al,vec3(.3,.5,.2))),al,1.7),0.);// sytější, aby přisvětlení nevybělilo poznávací barvu
   return (al+.012)*uPosv.x*k*(.16+max(dot(n,vec3(-.36,.74,.57)),0.))*vec3(.94,1.,1.09)+(li(uRimC)*.6+vec3(.22,.27,.34))*uPosv.y*mix(1.,.35,smoothstep(.1,1.,L))*pow(nv,2.6)*hr*(.35+.65*smoothstep(-.3,.7,n.y-n.z*.4));}
- vec3 dalka(vec3 o,vec3 w){if(uMl.a<=0.)return o;float d=distance(w,cameraPosition);float ml=texture2D(uDet,w.xz*.032+vec2(.005,-.003)*uCas).r;
+ vec3 dalka(vec3 o,vec3 w){o*=znam(w);if(uMl.a<=0.)return o;float d=distance(w,cameraPosition);float ml=texture2D(uDet,w.xz*.032+vec2(.005,-.003)*uCas).r;
  // Mlha sleduje podlahu i po schodech. Blízké cíle si podrží kontrast.
  float y=w.y-uPrizemi*sign(w.z-66.)*clamp((abs(w.z-66.)-10.)*.4,0.,3.2);
  float b=max(0.,d-2.);
  float f=1.-exp(-b*(.008+.044*smoothstep(.29,.7,ml)*exp(-max(0.,y)*1.12))-b*b*.00083);
- return mix(o,uMl.rgb*vec3(.64,.94,1.04),f*uMl.a);}
+ return mix(o,uMl.rgb*vec3(.64,.94,1.04)*mix(.35,1.,znam(w)),f*uMl.a);}
  // nejlevnější kreslení pro slabou grafiku (uLev): jedno světlo, světelná mapa, rovná mlha, bez stínů a textur povrchu
  vec3 lacine(vec3 al,vec3 w,vec3 n){vec3 l=sv(w.xz+n.xz*.35);l=(l*l*2.15+l*.42)*.66;l/=1.+.3*max(l.r,max(l.g,l.b));return al*(li(uAmb)*(1.5+.6*n.y)+li(uKeyC)*uKeyT*max(dot(n,uKey),0.)*.78+l);}
- vec3 dalkaL(vec3 o,vec3 w){if(uMl.a<=0.)return o;float b=max(0.,distance(w,cameraPosition)-2.);return mix(o,uMl.rgb*vec3(.64,.94,1.04),(1.-exp(-b*.017-b*b*.00083))*uMl.a);}`;
+ vec3 dalkaL(vec3 o,vec3 w){o*=znam(w);if(uMl.a<=0.)return o;float b=max(0.,distance(w,cameraPosition)-2.);return mix(o,uMl.rgb*vec3(.64,.94,1.04),(1.-exp(-b*.017-b*b*.00083))*uMl.a);}`;
 const Mv=`attribute vec4 ae;varying float vZnak;attribute vec4 iT;attribute vec4 color;varying vec3 vN,vW,vC,vP,vL;varying vec3 vA;varying vec4 vT;void main(){vec4 w=modelMatrix*instanceMatrix*vec4(position,1.);vN=mat3(instanceMatrix)*normal.xyz;vZnak=ae.w*255.;vL=normal.xyz;vP=position;vW=w.xyz;vC=color.rgb;vA=vec3(ae.xy,ae.z*255./16.);vT=iT;gl_Position=projectionMatrix*viewMatrix*w;}`;
 const ROZPAD=`float rh(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}float rn(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(rh(i),rh(i+vec3(1,0,0)),f.x),mix(rh(i+vec3(0,1,0)),rh(i+vec3(1,1,0)),f.x),f.y),mix(mix(rh(i+vec3(0,0,1)),rh(i+vec3(1,0,1)),f.x),mix(rh(i+vec3(0,1,1)),rh(i+1.),f.x),f.y),f.z);}`;
 const Mf=st=>LIT+(st?'':ROZPAD)+`varying float vZnak;varying vec3 vN,vW,vC,vP,vL,vA;varying vec4 vT;void main(){vec3 n=normalize(vN),v=normalize(cameraPosition-vW);if(!gl_FrontFacing)n=-n;vec3 al=li(vC);${st?'if(vT.a<0.)al*=vT.rgb;':'float rz=9.;if(vT.a<0.){rz=rn(vP*7.)*.62+rn(vP*19.)*.38+vT.a*1.12+.06;if(rz<0.)discard;al*=smoothstep(.0,.3,rz);}'}int m=int(vA.z+.5);
@@ -215,7 +217,7 @@ export const mZeme=new T.ShaderMaterial({uniforms:{...U,uStred:{value:new T.Vect
  float te(vec2 p){vec2 t=clamp(floor(p/2.),vec2(0.),uMS-1.);return floor(texture2D(uMapa,(t+.5)/uMS).b*4.25+.5);}
  vec3 mlha(vec2 p){float a=texture2D(uDet,p*.013+vec2(uCas*.005,-uCas*.003)).r*.6+texture2D(uDet,p*.037-vec2(uCas*.007,0.)).r*.4;return li(uDal)*.5+li(uDal2)*smoothstep(.42,.75,a)*.35;}
  // povrch s výškou: na hranici čtvrtí vyhraje vyšší kámen
- void pov(vec2 p,out vec4 a,out vec4 n){vec2 q=p/12.;float n1=texture2D(uDet,p*.05).r-.5,n2=texture2D(uDet,p*.05+.37).r-.5,n3=texture2D(uDet,p*.21).r-.5;vec2 w=vec2(n1,n2)*8.+n3*2.;float x=te(p+w),y=te(p+w*1.4);vec2 qd=dFdx(q),qe=dFdy(q);a=textureGrad(uPa,vec3(q,x),qd,qe);n=textureGrad(uPn,vec3(q,x),qd,qe);if(y!=x){vec4 b=textureGrad(uPa,vec3(q,y),qd,qe),m=textureGrad(uPn,vec3(q,y),qd,qe);float k=smoothstep(-.12,.12,b.a-a.a+n3*.3);a=mix(a,b,k);n=mix(n,m,k);}}
+ void pov(vec2 p,out vec4 a,out vec4 n){vec2 q=p/12.;float n1=texture2D(uDet,p*.05).r-.5,n2=texture2D(uDet,p*.05+.37).r-.5,n3=texture2D(uDet,p*.21).r-.5;vec2 w=(vec2(n1,n2)*8.+n3*2.)*(uVidZ>.5?.32:1.);float x=te(p+w),y=te(p+w*1.4);vec2 qd=dFdx(q),qe=dFdy(q);a=textureGrad(uPa,vec3(q,x),qd,qe);n=textureGrad(uPn,vec3(q,x),qd,qe);if(y!=x){vec4 b=textureGrad(uPa,vec3(q,y),qd,qe),m=textureGrad(uPn,vec3(q,y),qd,qe);float k=smoothstep(-.12,.12,b.a-a.a+n3*.3);a=mix(a,b,k);n=mix(n,m,k);}}
  // Kamenná rozeta s olověnými spárami, mosaznou intarzií a vyštípanými okraji
  float rozeta(vec2 p){
   float r=length(p),a=atan(p.y,p.x+.00001),b=mod(a+.2617994,.5235988)-.2617994;

@@ -3,7 +3,7 @@
 import{leb,svicka,kostD}from'./stavby.js';
 const{sin,cos,PI,hypot}=Math;
 // kolik vody stojí v prohlubních podlahy: 0 sucho, 1 samé kaluže, -1 sníh se závějemi
-export const MOKRO={bridlice:.3,trava:.25,dlazba:.1,prkna:0,desky:.42,cihly:.62,jeskyne:.4,piskovec:0,mramor:.08,parkety:0,zrcadlo:.12,krvava:.35,dlazbaV:.62,bahno:.62,sul:.06,plechy:.36,snih:-1};
+export const MOKRO={bridlice:.3,trava:.25,dlazba:.1,prkna:0,desky:.42,cihly:.62,jeskyne:.4,piskovec:0,mramor:.08,parkety:0,zrcadlo:.12,krvava:.35,dlazbaV:.62,bahno:.62,sul:.06,plechy:.36,snih:-1,louka:.12,sterk:.2};
 // klic = odstín hlavního světla (chladný proti teplým lampám), post = jak silně se postavy oddělují od podlahy (1), dno = barva mlhy v propasti, kap = čím jsou plná jezírka (0 voda, 1 jed, 2 tavenina, 3 solanka)
 // post = síla vlastního světla postav (1, na světlé podlaze méně, aby se od ní oddělily tmou)
 // moz = vzor mozaiky a její barva (null = žádná), kouty = zátiší u zdí [model, barva světla, dosah, síla, výška], trsy = hustota trsů trávy, hust = kolik ze sta míst u zdi dostane zátiší
