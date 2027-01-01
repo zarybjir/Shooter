@@ -15,7 +15,7 @@ zebro:{n:'Rib',c:'#ffe8c4',p:'Flies out and back',e:'navrat',kad:.42,nab:4,pre:.
 roj:{n:'Hive',c:'#c6ec3a',p:'Flies find their own targets',e:'nav',kad:.11,nab:22,pre:.9,ks:1,roz:.9,v:16,d:1.42,t:1.7,r:.24,k:.6,nav:9,pc:.4,ot:.08,typ:'moucha'},
 pila:{n:'Saw',c:'#8fb0ff',p:'Blade bounces off walls',e:'odr',kad:.6,nab:3,pre:.85,ks:1,roz:0,v:24,d:3.7,t:2.2,r:.55,k:2,pr:99,od:4,opak:.22,pc:.7,ot:.3,typ:'pila'},
 pist:{n:'Organ pipe',c:'#a884ff',p:'Wide wave knocks everyone back',e:'vel',kad:.5,nab:5,pre:.8,ks:1,roz:0,v:22,d:3.4,t:.5,r:1.0,k:15,pr:99,rust:2.6,ot:.35,typ:'vlna'},
-lebk:{n:'Skull launcher',c:'#62ff86',p:'Skulls chase a target and explode',e:'lebka',kad:.48,nab:5,pre:.85,ks:1,roz:.2,v:19,d:4.6,t:1.6,r:.45,k:4,nav:4.5,bum:1.7,ot:.35,typ:'lebka'},
+lebk:{n:'Ossuary Maw',c:'#62ff86',p:'Homing skulls. Three blast kills empower the next shot (+50%)',e:'lebka',kad:.48,nab:5,pre:.85,ks:1,roz:.2,v:19,d:4.6,t:1.6,r:.45,k:4,nav:4.5,bum:1.7,ot:.35,typ:'lebka'},
 slzy:{n:'Widow’s tears',c:'#5cdcff',p:'Three ice shards that freeze',e:'mraz',kad:.26,nab:8,pre:.75,ks:3,roz:.26,v:38,d:1.42,t:.5,r:.24,k:2,pc:.6,vl:{mraz:1},ot:.2,typ:'led'},
 dvoj:{n:'Twin',c:'#ff86d0',p:'Fires forward and backward',e:'zpet',kad:.13,nab:18,pre:.75,ks:1,roz:.06,v:44,d:2.25,t:.5,r:.23,k:3,pc:.6,vl:{zpet:1},ot:.16},
 harp:{n:'Harpoon',c:'#3fa0ff',p:'Pulls targets toward you',e:'hak',kad:.5,nab:4,pre:.7,ks:1,roz:0,v:52,d:3.48,t:.45,r:.34,k:0,pr:2,vl:{hak:2},ot:.3,typ:'harp'},
