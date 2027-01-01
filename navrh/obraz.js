@@ -135,6 +135,17 @@ const VZD=Array.from({length:22},()=>[R(),R(),R(),R()]);
 function vzduch(t){const W=po.hw*2+8,H=po.hh*2+12,k=S.T.cast;for(let i=0;i<VZD.length;i++){const[a,b,c,d]=VZD[i],sn=k=='snih',li=(k=='list'||k=='stranky')&&i%3||sn,ka=k=='kapky',x=cx-W/2+(((a*W+t*(li?1.1:ka?0:.35)*(d+.4)-cx)%W)+W)%W,z=cz-H/2+(((b*H+t*(li?.5:ka?0:.2)*(c-.2)-cz)%H)+H)%H,y=k=='zhav'||k=='bubl'?.2+((c*5+t*(.5+d))%5):ka?6-((c*6+t*(5+d*3))%7):li?.1+(((c*5-t*(.5+d*.4))%5)+5)%5:.6+c*2.6+sin(t*1.3+i)*.4;
   if(li)sn?zare.dej(x,y*1.4,z,.07+d*.07,0,14,'#ffffff',.9,1):spr.dej(x,y,z,k=='stranky'?.2:.13+d*.07,t*(1+d*2)+i,10,k=='stranky'?['#e8dcc0','#c9b890'][i&1]:['#6a4a2a','#5a3a20','#7a5a30'][i%3],.85,.15,.8);
   else if(ka){if(z<48)continue;if(y>0){if(!C.fp||hypot(x-C.G.h.x,z-C.G.h.z)>3)X.jisk.dej(x,y,z,.012,.24,.012,0,0,0,'#a8c0c8',.35)}else zemE.dej(x,.03,z,.35*(1+y)+.12,0,6,'#7fb8e8',.5*(1+y),.6)}
+  else if(k=='svet'){
+   // Měkké pulzy, každý hmyz má vlastní fázi a jinou dráhu.
+   const u=t*(.65+d*.57)+i*2.4,xx=x+.47*sin(u),zz=z+.32*sin(u*1.67+i);
+   const yy=y+.17*cos(u*2.1),pulz=.5+.5*sin(u*2.3+c*5);
+   const jas=(.12+.78*pulz*pulz)*(C.klidE?.58:1);
+   zare.dej(xx,yy,zz,.085+d*.044,0,14,'#d7e8a4',jas,1);
+   if(i%4==0){
+    zare.dej(xx,yy,zz,.31,0,14,'#a6c58d',.13*jas,1);
+    sv.dej(xx,zz,1.42,'#b5cb87',.19*jas,yy)
+   }
+  }
   else if(k=='zhav'){
    // Uhlíky se při vzestupu stáčejí ve větru a vyhasnou před návratem k zemi.
    const u=(y-.2)/5,ob=min(1,u*7,(1-u)*4),f=t*(.72+d*.54)+i*2;
@@ -169,7 +180,9 @@ C.kresli=dt=>{best.reset(dt,C.G);velci.reset();const G=C.G;if(!G)return;post.u.u
  // hrdina
  C.havM=C.hao.hotov()&&!uvod;const w=C.zb();{const sk=h.sk>0,se=h.sek<.2?h.sek/.13:9,q=h.ss,ml=G.stav=='smrt'?max(.001,h.mrt):0,dl=2.7*(1+.28*(G.up.lopata||0)),vid=!(h.inv>0&&(c0*22|0)%2&&!sk&&!ml&&h.inv<1.2);if(F1&&!uvod&&(!pohrebni||h.mrt<.44)||dv&&DV.skryt)TE.skryj();else{const ta=!vid?[1,.5,.4,.3]:h.skryt>0?[.35,.5,.7,.45]:uvod?[0,0,0,0]:h.krit>0?[.7,.85,1,.14]:[0,0,0,0],put=(d,m)=>{if(TE.put(d,m))return;const g=P.hrob[d];if(g){if(d==w.id)usti(C,d,m,g.m[0].geometry);g.m4(m,...ta,h.z)}},j=(TE.zacni(),TE.svetla(0,0,-99,0,0,'#000',0),TE.svetla(1,0,-99,0,0,'#000',0),hrdina(C,h,an(h),{ml,pad:G.stav=='propad'},dt,put));TE.kresli(dt,h.z,ta,uvod&&!hrub?.95:hrub?.36:.42);S.ob_.dej(h.x,.015,h.z,.95,0,14,'#ffffff',.65,1);sv.dej(h.x+cos(h.a)*.35,h.z-sin(h.a)*.35,3.6,'#ffb060',.42);
   // konec šály vlaje za krkem
-  const E2=j.hl.elements,n=G.sala||(G.sala=Array.from({length:7},()=>({x:h.x,y:1.9,z:h.z}))),ax=E2[12]-E2[8]*.09,ay=E2[13]+.02,az=E2[14]-E2[10]*.09;let px=ax,py=ay,pz=az;if(hypot(n[0].x-ax,n[0].z-az)>4)for(const p of n){p.x=ax;p.z=az}n.forEach((p,i)=>{const w=sin(c0*9-i*.9)*.02;p.y-=.55*dt*(i+1);p.x+=w*cos(h.a);p.z-=w*sin(h.a);const dx=p.x-px,dy=p.y-py,dz=p.z-pz,l=hypot(dx,dy,dz)||.01,f=.17/l;if(l>.17){p.x=px+dx*f;p.y=py+dy*f;p.z=pz+dz*f}p.y=max(.12+(h.y||0),p.y);F.stuha.usek(px,py,pz,p.x,p.y,p.z,.085-i*.006);px=p.x;py=p.y;pz=p.z})}
+  const E2=j.hl.elements,n=G.sala||(G.sala=Array.from({length:7},()=>({x:h.x,y:1.9,z:h.z}))),ax=E2[12]-E2[8]*.09,ay=E2[13]+.02,az=E2[14]-E2[10]*.09;let px=ax,py=ay,pz=az;if(hypot(n[0].x-ax,n[0].z-az)>4)for(const p of n){p.x=ax;p.z=az}n.forEach((p,i)=>{// Síla větru roste od uzlu ke špičce. Posun se řídí časem snímku.
+   const vitr=.78+.22*sin(c0*1.8+h.x*.24+h.z*.15);
+   const w=(sin(c0*9-i*.9)*vitr+.26*sin(c0*4.7-i*.56))*(.34+.16*i)*min(.05,dt)*(C.klidE?.68:1);p.y-=.55*dt*(i+1);p.x+=w*cos(h.a);p.z-=w*sin(h.a);const dx=p.x-px,dy=p.y-py,dz=p.z-pz,l=hypot(dx,dy,dz)||.01,f=.17/l;if(l>.17){p.x=px+dx*f;p.y=py+dy*f;p.z=pz+dz*f}p.y=max(.12+(h.y||0),p.y);F.stuha.usek(px,py,pz,p.x,p.y,p.z,.085-i*.006);px=p.x;py=p.y;pz=p.z})}
   if(se<1.4&&!h.kop)X.sek.dej(h.x+sin(h.ska)*.1,F1?.95:1.25,h.z+cos(h.ska)*.1,dl,1,dl*q,0,h.ska-PI/2,0,h.krit>0?'#a8dcf0':'#e8e2d6',min(1.7,se*1.25));
   if(h.kru>0)for(let i=0;i<4;i++){const b=c0*9+i*1.57;spr.dej(h.x+cos(b)*.8,1+sin(b*2)*.4,h.z+sin(b)*.8,.25,b,9,'#ffd24a',1,1)}
   // úskok: vířící prach a světlé proužky za hrdinou
