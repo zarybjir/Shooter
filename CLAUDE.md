@@ -17,6 +17,7 @@
 - `arzenal.js` vznášející se zbraně a štafeta, `umeni.js` účinky dovedností a klíčových uzlů.
 - Znovuhratelnost: `relikvie2.js` relikvie s pravidly (kombinace jsou v `dokumentace/KOMBINACE.md`), `hlubina.js` nekonečný sestup a kletby, `bremena.js` břemena povolání, `zakazky.js` zakázky a památky, `udalosti2.js` setkání na pokračování, `tajemstvi.js` skrytá pravidla, `seminko.js` náhoda světa, `znovuUI.js` jejich obrazovky, `ikony_znovu.js` ikony (nečíst celé).
 - `ovladani.js` klávesy a tlačítka akcí, změny hráče (`ul.vol.kl`, `ul.vol.pa`) a popisky `ZN`, `nastaveni.js` nastavení a velikost rozhraní (`--zv` obrazovky, `--zh` ukazatele), `rozehrany.js` uložení rozehraného běhu mezi síněmi a jeho obnova ze semínka.
+- `zvyky.js` zvyky: pravidla nabízená v posilách za úroveň, v požehnání a v některých setkáních (`ZVYK`, stupeň I a II v `G.zvyk`, účinky jsou háčky v `C.Q`).
 - `hlaseni.js` fronta nápisů uprostřed obrazu: nadpis síně, jméno a věta, hlas Smrti a krátké hlášení jdou po jednom, rada pod nimi počká. Nový nápis posílej přes `nadpis`, `epitaf`, `vzal` nebo `hlas`, ne přímo do stránky.
 - `ulozeni.js` localStorage, `skutky.js` skutky, Kostnice, odemykání, skóre a denní běh.
 - `ukazka.js` živá ukázka zbraně na kartě (2D plátno), základní útok počítá ze skutečných hodnot, sekundární je nákres po stupních.
@@ -109,6 +110,9 @@
 - Co patro losuje podle předchozích pater (`G.siB`), musí mít uložený stav z chvíle před ním (`G.siB0`), jinak pokračování uloženého běhu vytvoří jiné patro.
 - Zkušební běhy robota (`G.zkus`) nic trvalého nezapisují, paměť setkání mají v `G.tvZ`.
 - Nové zbraně, relikvie a povolání musí mít záznam ve skutky.js, jinak jsou odemčené hned. Relikvie je v běhu jen jednou, sílu běžných násobí `SI`, trofeje bossů jsou v `TROFEJ`.
+- Posila za úroveň obsahuje vždy jeden zvyk, požehnání dva, zbytek jsou čísla. Nová nabídka má přednostně měnit pravidlo, které je v boji vidět, ne přičítat procenta. V setkáních zvyk učí `ucZ(id)` a `H.zvyk(id)`.
+- Hlavní odměna síně (`m.odm`) je volba na obrazovce, vedlejší (`m.od2`) se bere rovnou: mince, body nebo zdraví. Kramář nenabízí dvakrát totéž (`ruzne` v posily.js).
+- Úkol síně vysvětlí jednou věta `u_<typ>` v `RADY` (hlasy.js), i po prvních dvou bězích.
 - Běh má mít kolem deseti relikvií a deseti úrovní. Novou odměnu nedávej další obrazovkou, truhla se otevírá hned (`truhlaHned`).
 - Před vydáním projdi první běh skutečnými klávesami (`node nastroje/hrac.cjs <port> <šířka> <výška> <předpona snímků>`): úvod, dvůr, volba zbraně, boj, smrt, návrat. Robot jde rovnou do podzemí a chyby na přechodech neuvidí. Skript hraje klávesami i s volbou `dotyk`, rozvržení pro prsty proto ukáže jen `O=<předpona> node nastroje/dotyk.cjs`.
 - Kvalita obrazu má šest stupňů (`ST` v obraz.js), `C.mer` podle mediánu mezer mezi snímky skočí rovnou na ten, který vyjde. Od stupně 3 platí `uLev`: každý shader s `LIT` má na začátku levnou větev, kterou musí mít i nový materiál. Po změně vzhledu zkontroluj i stupeň 5 (`A.kval(5)`).
