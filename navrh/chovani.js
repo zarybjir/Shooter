@@ -2,7 +2,7 @@
 // Rozhodování a útoky jsou v nepratele.js, tady se jen upraví rychlost a výška. Předzvěsti se nezkracují.
 import{sin,cos,abs,min,max,hypot,PI,R,uh,cl}from'./pomoc.js';import{ruch}from'./zvuk.js';import{dup}from'./kroky.js';
 // jak rychle se druh rozběhne a otočí (1/s); 16 je skoro hned, 3 je vozka
-export const VAHA={krysa:15,drobek:10,pes:7.5,kostra:9,netopyr:6.5,nafouk:5,strel:9,doktor:5,mnich:5,zvonik:3.6,pavouk:12,duch:4.5,reznik:4.5,rakvar:4,jezdec:5,mimik:6,rybar:7,plavec:8,solna:6,havir:5,topic:4.5,odlitek:7,potap:3.6,zenich:8,nevesta:5,novic:8,vazac:9,svicnik:5,brez:4.5,bvdo:5,kat:5,opat:5};
+export const VAHA={krysa:15,drobek:10,pes:7.5,kostra:9,netopyr:6.5,nafouk:5,strel:9,doktor:5,mnich:5,zvonik:3.6,pavouk:12,duch:4.5,reznik:4.5,rakvar:4,jezdec:5,mimik:6,rybar:7,plavec:8,solna:6,havir:5,topic:4.5,odlitek:7,potap:3.6,zenich:8,nevesta:5,novic:8,vazac:9,svicnik:5};
 // výška skoku při útoku
 const SKOK={pes:.95,krysa:.6,plavec:.5};
 // kdo se k hrdinovi plíží, dokud ho nenapadl: podíl rychlosti a nejdelší doba
@@ -28,8 +28,8 @@ function styl(e,dt,d,a,c,pred){const G=C.G,k=e.k;
  if(k=='zvonik'){if(e.st=='nap'&&e.ut!='noty'){const q=.34;e.y=e.t<q?sin((1-max(0,e.t)/q)*PI)*.62:0}else{if(pred=='nap'&&e.ut!='noty'&&e.y>=0){prach(e,8,.7)}e.y=0}}
  if(e.st!='jde'||e.boss)return;
  // plížení: houf, který si hrdiny právě všiml, se sune nízko a pomalu, pak se rozběhne
- const P=PLIZ[k];if(P){if(e.pliT==null){e.pliT=d>5.2?P[1]*(.55+.45*R()):0;e.pliH=e.hp}
-  if(e.pliT>0){e.pliT-=dt;if(d<4.4||e.hp<e.pliH-.01||c.vi&&G.t-(G.utT??-9)<.3&&d<7||e.zur>G.t)e.pliT=0;if(e.pliT>0){e.pli=1;e.wx*=P[0];e.wz*=P[0];e.t=max(e.t,.12);return}e.roz=.9}}
+ const P=PLIZ[k];if(P){if(G.t-(e.pliP??-9)>1.5&&!e.roz)e.pliT=null;e.pliP=G.t;if(e.pliT==null){e.pliT=d>5.2?P[1]*(.55+.45*R()):0;e.pliH=e.hp}
+  if(e.pliT>0){e.pliT-=dt;/* pod palbou se neplíží */if(G.moje.length&&d<13)e.pliT=min(e.pliT,.2);if(d<4.4||e.hp<e.pliH-.01||c.vi&&G.t-(G.utT??-9)<.3&&d<7||e.zur>G.t)e.pliT=0;if(e.pliT>0){e.pli=1;e.wx*=P[0];e.wz*=P[0];e.t=max(e.t,.12);return}e.roz=.9}}
  e.pli=0;if(e.roz>0){e.roz-=dt;e.wx*=1.3;e.wz*=1.3;return}
  const w=hypot(e.wx,e.wz);if(w<.2)return;
  let m=1;const f=(e.cyk=(e.cyk??R()*3)+dt);
