@@ -12,7 +12,9 @@ const KON=18,r0=v=>1+.4*v+.18*v*v+.0095*v*v*v;
 export const rust=v=>v<=KON?r0(v):r0(KON)*1.042**(v-KON);
 // pořadí vlny pro počty nepřátel, rychlosti a souběh útoků: ty už za koncem běhu nerostou
 export const tlak_=v=>Math.min(v,17);
-export const mira=(k,v)=>k=='spec'?1.5*(1+.03*v):k=='rana'?(q=>(1+.16*q+.021*q*q)*1.019**Math.max(0,v-KON))(Math.min(v,KON)):({hp:1,boss:.8,lop:1.7,rel:1.05}[k])*rust(v);
+export const mira=(k,v)=>k=='spec'?1.5*(1+.03*v):k=='rana'?(q=>(1+.16*q+.044*q*q)*1.019**Math.max(0,v-KON))(Math.min(v,KON)):({hp:1+.022*Math.min(v,KON),boss:.95*(1+.035*Math.min(v,KON)),lop:1.7,rel:1.5}[k])*rust(v);
+// násobek zranění v souboji s bossem, srovnává je na jejich patře (měřeno: node nastroje/turnaj.js plan=bossove)
+export const BOSS_U={kat:.55,loutk:.65,mernik:.65,marg:.55,opat:.65,prvni:.7,sbor:.85,bvdo:.8,brez:1,novo:1.6,provaz:.75,hrobar:.75};
 export const cl=(v,a,b)=>v<a?a:v>b?b:v,uh=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,los=a=>a[R()*a.length|0],D=(a,b)=>hypot(a.x-b.x,a.z-b.z),mich=a=>{for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 // náhodný výběr podle vah {klíč: váha}
 export const vaha=o=>{let s=0;for(const k in o)s+=o[k];s*=R();for(const k in o)if((s-=o[k])<0)return k;return Object.keys(o)[0]};

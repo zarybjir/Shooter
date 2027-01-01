@@ -1,7 +1,7 @@
 // Pravidla skrytých protivníků (Provazník, Funebrák) a kresby kolem nich. Modely a postoje jsou v tajniBossi.js.
 import{abs,sin,cos,atan2,hypot,PI,min,max,R,cl,uh,los,D}from'./pomoc.js';import{ruch}from'./zvuk.js';
 const SV=[-1,1];
-export const ET={provaz:{hp:760,r:.9,v:4.4,s:1.8,boss:1,u:4,n:'Ropemaker'},hrobar:{hp:520,r:1.25,v:3.0,s:1.9,boss:1,u:5,arm:.05,n:'Undertaker'}};
+export const ET={provaz:{hp:520,r:.9,v:4.4,s:1.8,boss:1,u:4,n:'Ropemaker'},hrobar:{hp:360,r:1.25,v:3.0,s:1.9,boss:1,u:5,arm:.05,n:'Undertaker'}};
 // ---------- chování ----------
 export function tajniAI(C,F){const{toc,jdi,vol,nap,odd,lah,pruh,kul,faze,cara,mist,volno}=F,b2=(o,q)=>[cl(o[0],q.x0+1.2,q.x1-1.2),cl(o[1],q.z0+1.2,q.z1-1.2)];
 // provazy drží v e.lin; přeseknutý ustřelí zpátky a Provazníka omráčí

@@ -3,10 +3,10 @@ import{mira,abs,sin,cos,atan2,hypot,PI,min,max,R,exp,floor,cl,uh,los,D}from'./po
 export const EF2={
  rybar:{hp:24,r:.5,v:3,c:5,s:1.2,u:3,n:'Angler'},plavec:{hp:20,r:.5,v:3.5,c:3.4,s:1.15,u:3,n:'Swimmer'},solna:{hp:40,r:.5,v:8,c:4.5,s:1.15,u:4,n:'Salt wife'},havir:{hp:26,r:.5,v:3.5,c:4.4,s:1.2,u:3,n:'Canary miner'},topic:{hp:40,r:.65,v:2.9,c:5.5,s:1.3,u:4,n:'Stoker'},odlitek:{hp:24,r:.55,v:5.5,c:4.6,s:1.2,u:4,n:'Casting'},
  predek:{hp:95,r:.5,v:6,c:0,s:1.18,u:4,n:'Previous gravedigger'},
- potap:{hp:560,r:1.2,v:2.7,s:1.9,boss:1,u:5,arm:.12,n:'Diver'},zenich:{hp:310,r:.7,v:4.6,s:1.5,boss:1,u:4,n:'Groom'},nevesta:{hp:310,r:.7,v:4.6,s:1.5,boss:1,u:4,n:'Bride'},mernik:{hp:600,r:.9,v:3.6,s:1.75,boss:1,u:4,n:'Surveyor'},loutk:{hp:640,r:1.25,v:6,s:1.9,boss:1,u:5,n:'Puppeteer'},loutl:{hp:640,r:1.25,v:6,s:1.9,boss:1,u:5,n:'Left hand'},marg:{hp:540,r:1.5,v:2.3,s:1.8,boss:1,u:5,arm:.2,n:'Bell'},sbor:{hp:800,r:1.9,v:3.4,s:1.1,boss:1,u:4,n:'Congregation'},
+ potap:{hp:960,r:1.2,v:2.7,s:1.9,boss:1,u:5,arm:.12,n:'Diver'},zenich:{hp:450,r:.7,v:4.6,s:1.5,boss:1,u:4,n:'Groom'},nevesta:{hp:450,r:.7,v:4.6,s:1.5,boss:1,u:4,n:'Bride'},mernik:{hp:520,r:.9,v:3.6,s:1.75,boss:1,u:4,n:'Surveyor'},loutk:{hp:1150,r:1.25,v:6,s:1.9,boss:1,u:5,n:'Puppeteer'},loutl:{hp:1150,r:1.25,v:6,s:1.9,boss:1,u:5,n:'Left hand'},marg:{hp:420,r:1.5,v:2.3,s:1.8,boss:1,u:5,arm:.2,n:'Bell'},sbor:{hp:1700,r:1.9,v:3.4,s:1.1,boss:1,u:4,n:'Congregation'},
  novic:{hp:18,r:.5,v:3.6,c:3.4,s:1.15,u:3,n:'Novice'},vazac:{hp:30,r:.5,v:3.7,c:5,s:1.2,u:3,n:'Binder'},svicnik:{hp:30,r:.55,v:2.4,c:5.4,s:1.2,u:3,n:'Candle bearer'},
- opat:{hp:760,r:1.1,v:3.2,s:1.75,boss:1,u:5,n:'Elder'},
- prvni:{hp:2000,r:.6,v:6.4,s:1.25,boss:1,u:6,arm:.1,n:'Death'},...ET};
+ opat:{hp:400,r:1.1,v:3.2,s:1.75,boss:1,u:5,n:'Elder'},
+ prvni:{hp:520,r:.6,v:6.4,s:1.25,boss:1,u:6,arm:.1,n:'Death'},...ET};
 export const DAL2=['rybar'];
 export function farniciAI(C,F){const{nepr,toc,jdi,vol,nap,odd,lah,pruh,pap,kul,zmiz,okraj,faze,misto,trhliny}=F,B_=()=>C.obdel(),sila=()=>mira('hp',C.G.vi);
 // ---------- nebezpečné úsečky a kruhy: řetěz, stuha, tah ruky, zástup lidí. AI je obnovuje každý krok ----------
@@ -133,7 +133,7 @@ loutl(e){e.wx=e.wz=0},
 marg(e,dt,d,a,c){const G=C.G,h=G.h,f2=e.hp<e.max*(e.pf||.5),o=mist();if(f2&&!e.f2)faze(e);e.kyv=(e.kyv||0)*exp(-1.6*dt);
  if(e.st=='jde'){e.a+=cl(uh(a-e.a),-1.6*dt,1.6*dt);if(d>3.4)jdi(e,c.sm);if(f2&&(e.st2=(e.st2||0)-dt)<0&&e.run>.3){e.st2=.4;G.zle.push({x:e.x,z:e.z,t:2.2})}if(e.t<0){e.ak=los(['uder','skok','valeni','srdce'].filter(q=>q!=e.ak&&q!=e.nez));e.i=0;if(e.ak=='valeni'){e.a=a;pruh(e.x,e.z,a,17,2.9,.8,{od:e})}nap(e,e.ak=='valeni'?.86:e.ak=='skok'?.45:.65,0,e.ak=='srdce',e.ak)}return}
  if(e.st=='nap'){if(e.ak!='valeni')e.a+=cl(uh(a-e.a),-2*dt,2*dt);if(e.t>0)return;
-  if(e.ak=='uder'){G.vlny.push({x:e.x,z:e.z,r:1,v:6.6,m:18,h:0,mez:a+(R()-.5)*2.4,ms:f2?.42:.52,zv:1});if(f2)G.vlny.push({x:e.x,z:e.z,r:-1.1,v:6.6,m:18,h:0,mez:a+(R()-.5)*2.4,ms:.46,zv:1});e.kyv=1.3;ruch('umir');C.otres(.7);if(++e.i<(f2?4:3))nap(e,.7,0,false,'uder');else odd(e,1.2)}
+  if(e.ak=='uder'){G.vlny.push({x:e.x,z:e.z,r:1,v:6.6,m:18,h:0,mez:a+(R()-.5)*2.4,ms:f2?.54:.62,zv:1});if(f2&&e.i%2)G.vlny.push({x:e.x,z:e.z,r:-2.4,v:6.6,m:18,h:0,mez:a+(R()-.5)*2.4,ms:.58,zv:1});e.kyv=1.3;ruch('umir');C.otres(.7);if(++e.i<(f2?4:3))nap(e,.7,0,false,'uder');else odd(e,1.2)}
   else if(e.ak=='skok'){e.st='skok';e.t=1.05;ruch('uskok')}
   else if(e.ak=='valeni'){e.st='beh';e.t=1.5;ruch('vozik')}
   else{for(let i=0;i<(f2?3:1);i++)kul('srdce',e,e.a+(i?(i==1?-.5:.5):0),14,{zl:1,od2:4,t:5,r:.75});e.bezS=G.t+4;e.kyv=1;ruch('zvon');vol(e,1.7)}return}
@@ -163,7 +163,7 @@ const tan=(e,x,z,dt,u)=>{const k=min(1,dt*(3+u*14));e.x+=(x-e.x)*k;e.z+=(z-e.z)*
  slib=(e,n)=>{const h=C.G.h,g=e.va,p=cil(h.x+sin(g)*6.4,h.z+cos(g)*6.4,1),q=cil(h.x-sin(g)*6.4,h.z-cos(g)*6.4,1);zmiz(e,p,['#e8e0f0','#8a86a8']);zmiz(n,q,['#e8e0f0','#8a86a8']);e.a=atan2(q[0]-p[0],q[1]-p[1]);n.a=e.a+PI;pruh(p[0],p[1],e.a,hypot(q[0]-p[0],q[1]-p[1]),1.5,.6);e.st=n.st='slib';e.t=.6*1.45;n.t=99;ruch('napz',e)},
  beran=(e,a)=>{e.a=a;e.sk='beran';pruh(e.x,e.z,a,15,3,.72,{od:e});nap(e,.8,0,false,'beran')},
  vstan=e=>{const n=e.druh;if(n.dead||kleci(n))return;if(n.klek>0){e.t=1;return}e.zved=(e.zved||0)+1;e.hp=e.max*.35*.6**(e.zved-1);e.nehm=0;e.pul=0;ruch('leci');C.fx({k:'blesk',x:n.x,z:n.z,x2:e.x,z2:e.z,t:.3,m:.3,c:'#f0d8ff'});C.ui.vzal('Raised again');vol(e,.6)};
-const dlan=r=>{const h=C.G.h,p=cil(h.x+h.vx*.3,h.z+h.vz*.3,1.6);r.cil_=p;lah('dlan',p[0],p[1],.72,{r:2.15});r.st='dlan';r.t=r.nt=.72*1.45;ruch('nap',e)};
+const dlan=r=>{const h=C.G.h,p=cil(h.x+h.vx*.3,h.z+h.vz*.3,1.6);r.cil_=p;lah('dlan',p[0],p[1],.72,{r:2.15});r.st='dlan';r.t=r.nt=.72*1.45;ruch('nap',r)};
 // pohyb jedné ruky: visí po straně hrdiny, padá na podlahu, přejede sál
 function ruka(r,j,dt,o){const G=C.G,h=G.h,H=r.k=='loutk'?r:j,s=r.k=='loutk'?1:-1,k=min(1,dt*3.4);r.vx=r.vz=r.wx=r.wz=0;r.a=0;r.f+=0;r.nehm=r.y>3.4?.05:0;if(r.k=='loutl')r.t-=0;
  const jdi_=(x,z,y,v=k)=>{r.x+=(x-r.x)*v;r.z+=(z-r.z)*v;r.y=(r.y||0)+(y-(r.y||0))*min(1,v*1.6)};
