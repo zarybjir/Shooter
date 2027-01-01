@@ -30,17 +30,17 @@ const STYL={kde:2,jm:'chr',boss:{w:29,h:13,c:6,n:'The High Altar',tem:0,hraz:2},
  dvere(P,m){sv(P,m.x,m.z,10)},
  // světlo rozety na podlaze křížení: kruh barevných skvrn, okno samo by kamera neukázala
  krizeni(P,m,l,bo){P.rozeta={x:bo.x,y:2.6,z:P.brana.z+2.3,s:1,fz:P.brana.z+11.5,sx:5.2,sz:6.4};if(!varhany(P,m,bo.x+los([-1,1])*13,bo.z+16))for(const l of P.L)if(['rameno','lod','kur','hrobky','kapitula'].includes(l.druh)&&varhany(P,l.m,bo.x,bo.z+16))break;P.volno([[bo.x-.1,P.rozeta.fz],[bo.x,P.rozeta.fz]],6);const J=[{x:bo.x,z:P.rozeta.fz-6}];for(let i=0;i<2;i++)kus(P,m,'chrPilirV',2,{l:12,kraj:1,v:2.3},J)},
- lod(P,m,l){/* mezi pilíři podél lodi stojí plačící andělé, nad uličkou se kývou kadidelnice */rady(P,m,13,12,1.8,(x,z)=>{P.st('chrPilir',x,z,{r:1.5});P.svetlo(x,z+1.2,5.5,'#ffb060',.6,3.4)},{x:6.5});rady(P,m,26,12,2.4,(x,z,i)=>{const s=x>m.x?1:-1;andel(P,x,z,{a:-s*.5,ot:i%3==1?1:0})},{x:13,z:6});rady(P,m,13,5,1.7,(x,z,i)=>{if(rn()<.75)P.st('chrLavice',x,z,{a:rs(-.06,.06),rr:[[-1.5,0,.55],[1.5,0,.55]]})});kadidelnice(P,m.x,m.z-6);if(l.rz>15)kadidelnice(P,m.x,m.z+8);m.kam=[m.x,m.z-30]},
+ lod(P,m,l){/* mezi pilíři podél lodi stojí plačící andělé, nad uličkou se kývou kadidelnice */rady(P,m,13,12,1.8,(x,z)=>{P.st('chrPilir',x,z,{r:1.5});P.svetlo(x,z+1.2,5.5,'#ffb060',.6,3.4)},{x:6.5});rady(P,m,26,12,2.4,(x,z,i)=>{const s=x>m.x?1:-1;andel(P,x,z,{a:-s*.5,ot:i%3==1?1:0})},{x:13,z:6});rady(P,m,13,5,1.7,(x,z,i)=>{if(rn()<.75)P.st('lavice',x,z,{a:rs(-.06,.06),rr:[[-1.5,0,.55],[1.5,0,.55]]})});kadidelnice(P,m.x,m.z-6);if(l.rz>15)kadidelnice(P,m.x,m.z+8);m.kam=[m.x,m.z-30]},
  // rajský dvůr: ambit dokola za nízkou zídkou s arkádou, uprostřed kašna
  dvur(P,m,l){const{S}=P,w=max(8,l.rx-7),h=max(6,l.rz-6.5),x=m.x,z=m.z;P.barva((u,v)=>S.rm[P.i(u,v)]==m.id&&!(abs(u-x)<w-1&&abs(v-z)<h-1),0);const o=P.cesty.flatMap(c=>kroky(c,1.5).filter(q=>abs(q[0]-x)<w+3&&abs(q[1]-z)<h+3).map(q=>[q[0],q[1],2.8]));P.hraz([[x-w,z-h],[x+w,z-h],[x+w,z+h],[x-w,z+h],[x-w,z-h]],{zdi:1,n:'chrArkada',l:2.6,t:9,sir:1.05,otv:[...o,[x,z+h,2.6],[x+los([-1,1])*w,z,2.6]]});const J=[];kus(P,m,'chrKasna',2,{kraj:2},J);kus(P,m,'chrStrom',.9,{l:6},J);kus(P,m,'chrStrom',.9,{l:6},J);sv(P,x,z,12,'#a8c0f0',.9,4,m.id)},
  krypta(P,m){rady(P,m,11,9,1.6,(x,z)=>P.st('chrPilirK',x,z,{r:1.3}));const J=[];for(let i=0;i<5;i++){if(i%2)kus(P,m,'chrSarkofag',1.5,{l:5.5,v:1.9,st:{a:rs(-.1,.1)}},J);else sarkofagy(P,m,1,J)}},
- rameno(P,m){const J=[];for(let i=0;i<3;i++)kus(P,m,'chrTumba',1.9,{l:7,st:{r:0,rr:[[-1.2,0,1],[1.2,0,1]]}},J);kus(P,m,'chrZpoved',1.6,{l:6,ukraje:3},J)},
- kaple(P,m){const q=oltar(P,m);if(q){m.kam=q;sv(P,q[0],q[1]+3,10,'#ffc070',1.2,2.6,m.id)}const J=q?[{x:q[0],z:q[1]}]:[];for(let i=0;i<4;i++)kus(P,m,'chrLavice',1.5,{l:4,st:{r:0,rr:[[-1.5,0,.55],[1.5,0,.55]]}},J)},
- kapitula(P,m){const J=[];for(let i=0;i<4;i++)kus(P,m,'chrLavice',1.5,{l:4,ukraje:3,st:{a:rn()<.5?0:PI/2,r:0,rr:[[0,0,.8]]}},J);kus(P,m,'chrPult',.9,{},J)},
+ rameno(P,m){const J=[];for(let i=0;i<3;i++)kus(P,m,'chrTumba',1.9,{l:7,st:{r:0,rr:[[-1.2,0,1],[1.2,0,1]]}},J);kus(P,m,'zpovednice',1.6,{l:6,ukraje:3},J)},
+ kaple(P,m){const q=oltar(P,m);if(q){m.kam=q;sv(P,q[0],q[1]+3,10,'#ffc070',1.2,2.6,m.id)}const J=q?[{x:q[0],z:q[1]}]:[];for(let i=0;i<4;i++)kus(P,m,'lavice',1.5,{l:4,st:{r:0,rr:[[-1.5,0,.55],[1.5,0,.55]]}},J)},
+ kapitula(P,m){const J=[];for(let i=0;i<4;i++)kus(P,m,'lavice',1.5,{l:4,ukraje:3,st:{a:rn()<.5?0:PI/2,r:0,rr:[[0,0,.8]]}},J);kus(P,m,'chrPult',.9,{},J)},
  hrobky(P,m){const J=[];for(let i=0;i<6;i++)if(i%2)sarkofagy(P,m,1,J,6);else if(!kus(P,m,'chrTumba',1.7,{l:6,v:2},J))break},
- kur(P,m){rady(P,m,7,4.4,1.6,(x,z)=>{if(rn()<.8)P.st('chrLavice',x,z,{rr:[[-1.5,0,.55],[1.5,0,.55]]})});kus(P,m,'chrPult',.9)},
+ kur(P,m){rady(P,m,7,4.4,1.6,(x,z)=>{if(rn()<.8)P.st('lavice',x,z,{rr:[[-1.5,0,.55],[1.5,0,.55]]})});kus(P,m,'chrPult',.9)},
  knihovna(P,m){const J=[];for(let i=0;i<6;i++){const q=P.misto(m,2,{cesta:0,kraj:1,od:J,l:5});if(!q)break;J.push({x:q[0],z:q[1]});P.hraz([[q[0]-3.6,q[1]],[q[0]+3.6,q[1]]],{zdi:1,n:'chrPolice',l:2.4,t:6,sir:1})}kus(P,m,'chrPult',.9,{l:4},J)},
- sakristie(P,m){kus(P,m,'chrZpoved',1.6,{ukraje:3},[{x:m.x,z:m.z}]);sv(P,m.x,m.z-1,8)},
+ sakristie(P,m){kus(P,m,'zpovednice',1.6,{ukraje:3},[{x:m.x,z:m.z}]);sv(P,m.x,m.z-1,8)},
  zvonice(P,m){kus(P,m,'chrZvonP',1.3,{},[{x:m.x,z:m.z}]);sv(P,m.x,m.z-1,8)},
  zakouti(P,m){kus(P,m,'chrTumba',1.9,{st:{r:0,rr:[[-1.2,0,1],[1.2,0,1]]}});sv(P,m.x,m.z,7)}}};
 export const chr=S=>postavPatro(S,STYL);
