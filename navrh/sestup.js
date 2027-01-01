@@ -6,14 +6,14 @@ export const JMENA={start:'Entrance',poklad:'Treasury',kram:'Peddler',udalost:'E
 export function sestup(C){
 const m_=id=>C.G.mist?.[id];
 // připraví patro: témata, odměny, zvláštní podmínky, místa k zastavení
-function osad(){const G=C.G,S=C.S,p=G.kde;G.stav='hra';G.mapO=0;G.mist=S.K.mist;G.mrt=[];G.hrany=S.K.hrany;G.body=[];G.jamy=[];G.m=null;G.klice=0;G.vyc=0;G.bud=0;G.trof=0;G.ukol=null;
+function osad(){const G=C.G,S=C.S,p=G.kde;G.stav='hra';G.mapO=0;G.mist=S.K.mist;G.mrt=[];G.hrany=S.K.hrany;G.body=[];G.jamy=[];G.m=null;G.klice=0;G.vyc=0;G.bud=0;G.trof=0;G.ukol=null;G.udP=[];
  const tm=mich([...(VLNY[p]||VLNY[2])]),B=G.mist.filter(m=>m.typ=='boj'),od=['zbran','duse','bod','posila','zivot','mince','duse'],prvni=B.slice().sort((a,b)=>a.dal-b.dal)[0];
  // první síň dá vždy zbraň, ostatní po jedné od každého druhu
  let vol=mich(od.slice(1));for(const m of B){m.odm=m==prvni?'zbran':vol.length?vol.pop():los(od);m.od2=vol.length?vol.pop():los(['mince','bod','zivot','duse']);const r=R(),q=los(Object.keys(ZMENY));m.zm=G.patro*6+m.dal>2&&r<.34?q:null}
  for(const m of G.mist){m.stav=BOJ.includes(m.typ)?'nova':'klid';m.vid=0;m.zn=0;if(m.stav=='nova'){m.tm=tm.length?tm.pop():los(VLNY[p]||VLNY[2]);m.n=m.tm.n}
   if(m.typ=='straz'){m.odm='relikvie';m.klic=1}if(m.typ=='ukol'){m.odm=los(['posila','bod','zbran']);m.uk=los(['obrad','exhum','lov','preziti'])}
   const b=(typ,o={})=>{const q={typ,x:m.x,z:m.z,p:0,m,...o};G.body.push(q);return q};
-  if(m.typ=='kram')b('kram');else if(m.typ=='udalost'){const u=svet('ud'+G.patro,()=>dalsiUd(G)),q=b('udalost',{u,z:m.z+1.1});const t=UD[u].m;S.rek({id:0},m.x,m.z-.9,t,{hp:1e9,ry:0,s:1.15,kop:9})}
+  if(m.typ=='kram')b('kram');else if(m.typ=='udalost'){const u=G.obn?.ud?.shift()||svet('ud'+G.patro,()=>dalsiUd(G)),q=b('udalost',{u,z:m.z+1.1});const t=UD[u].m;(G.udP||(G.udP=[])).push(u);S.rek({id:0},m.x,m.z-.9,t,{hp:1e9,ry:0,s:1.15,kop:9})}
   else if(m.typ=='poklad'){b('odmena',{odm:'mince',x:m.x-1.6});b('odmena',{odm:'relikvie',x:m.x+1.6,v:1})}
   else if(m.typ=='tajna'){b('odmena',{odm:los(['relikvie','zbran','bod']),v:1,x:m.x})}
   else if(m.typ=='studna'){S.rek({id:0},m.x,m.z,'fontana');b('studna')}else if(m.typ=='oltar'){S.rek({id:0},m.x,m.z,'oltar');b('oltar')}
@@ -76,7 +76,7 @@ function kruh(b){const G=C.G,h=G.h,m=b.m;if(b.typ=='kram'){b.uz=1;b.p=0;ruch('pa
 function schody(G){const n=G.patro+1;if(n%3||G.hlub)return kusy(n).filter(k=>maKus(k)||G.zkus&&!G.jedny);if(G.dalsi)return[-1];return!G.den&&G.patro==2&&(poleOtevreno()||G.poleZ)?[-1,6]:[-1]}
 function dolu(kam){const G=C.G;if(kam>=0)G.kam=kam;if(G.patro%3==2&&!G.dalsi&&!G.hlub&&kam!=6){G.dalsi=1;G.stav='vitez';G.vit=.8;zvuk.hraje=false;return}G.stav='propad';G.pt=.7;ruch('zlomek');C.ui.propad()}
 // prasklá zeď padla: chodba za ní se odkryje
-function tajna(k){const G=C.G,S=C.S,h=G.hrany.find(h=>h.zed?.includes(k));if(!h)return;for(const q of h.zed)if(S.t[q]==7){S.t[q]=2;S.data[q*4]=2;S.bourano.add(q)}h.vid=1;const xs=h.k.map(k=>k%92),ys=h.k.map(k=>k/92|0);S.odkryj(h.k,min(...xs),min(...ys),max(...xs),max(...ys));(h.a.typ=='tajna'?h.a:h.b).zn=1;ruch('tajna');C.ui.vzal('A hidden passage',true);C.ui.mapaK?.()}
+function tajna(k,ticho){const G=C.G,S=C.S,h=G.hrany.find(h=>h.zed?.includes(k));if(!h)return;for(const q of h.zed)if(S.t[q]==7){S.t[q]=2;S.data[q*4]=2;S.bourano.add(q)}h.vid=1;const xs=h.k.map(k=>k%92),ys=h.k.map(k=>k/92|0);S.odkryj(h.k,min(...xs),min(...ys),max(...xs),max(...ys));(h.a.typ=='tajna'?h.a:h.b).zn=1;if(ticho)return;ruch('tajna');C.ui.vzal('A hidden passage',true);C.ui.mapaK?.()}
 function mapa(t){for(const m of C.G.mist)if(!t||m.typ==t)m.zn=1;C.ui.mapaK?.()}
 let tKl=0;
 function krok(dw){const G=C.G,h=G.h,S=C.S;if(G.snura&&(G.snT-=dw)<=0){G.snT=G.boj?9:6.5-Math.min(2.5,G.patro*.9);G.snZ=0;if(!G.boj)ruch('zvonecek'+min(3,G.patro))}G.snZ=(G.snZ??9)+dw;G.V.t+=dw;const id=S.mist(h.x,h.z),m=m_(id);
@@ -91,4 +91,4 @@ function krok(dw){const G=C.G,h=G.h,S=C.S;if(G.snura&&(G.snT-=dw)<=0){G.snT=G.bo
 function vstane(m,dw){const G=C.G;if(!G.smT){G.smT=2.5;G.boss=null;C.ui.boss(G,null);for(const e of G.foes)if(!e.dead){C.kour(e.x,.5,e.z,6,.7,['#3a3028','#c8b48a'],4);e.dead=1}G.kul=[];G.vlny=[];G.cary=[];G.lah=[];G.pruhy=[];G.pap=[];ruch('umir');C.otres(1.2);C.ui.vzal('The grave is open',true);C.lec(round(G.h.mhp*.45));return false}if((G.smT-=dw)>0){if(R()<dw*14)C.kour(m.x+R()*3-1.5,.3,m.z+R()*3-1.5,2,.8,['#dfe8f4','#8a98b0'],3);return false}
  G.bossK='prvni';G.bossi?.push('prvni');G.smT=0;const h=G.h,q=hypot(m.x-h.x,m.z-h.z)>4?[m.x,m.z]:misto(m,7);G.boss=C.vyvolej('prvni',q[0],q[1],1.4);ruch('boss');C.ui.boss(G,...OSOBY.prvni);return false}
 const kamJde=b=>{const G=C.G,k=b.kam;C.ui.epitaf?.(k<0?'Out':KUSY[k][0],k<0?'Morning is close.':KUSY[k][1])};
-return{osad,krok,kruh,kamJde,schody,tajna,mapa,dolu,misto,vstup,PECETI}}
+return{osad,odkryj,zav,krok,kruh,kamJde,schody,tajna,mapa,dolu,misto,vstup,PECETI}}

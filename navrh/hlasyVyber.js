@@ -5,7 +5,7 @@ export const pam=()=>{const d=ul.dv||(ul.dv={});for(const[k,v]of[['r',{}],['vz',
 const BOS=['brez','bvdo','kat','potap','novo','mernik','loutk','marg','sbor','opat','prvni'],poh=k=>!!ul.vid.n[k=='novo'?'zenich':k];
 const cl=n=>/^[aeiou]/i.test(n)?'an ':'a ',velke=s=>s[0].toUpperCase()+s.slice(1),RAD=['','first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth'];
 // jméno toho, kdo zabil, do věty
-const jmZab=k=>OSOBY[k]?OSOBY[k][0].replace(/^The /,'the '):k=='zenich'||k=='nevesta'?'one of the newlyweds':k=='predek'?'your old self':E[k]?cl(E[k].n)+E[k].n.toLowerCase():null;
+export const jmZab=k=>OSOBY[k]?OSOBY[k][0].replace(/^The /,'the '):k=='zenich'||k=='nevesta'?'one of the newlyweds':k=='predek'?'your old self':E[k]?cl(E[k].n)+E[k].n.toLowerCase():null;
 export const tretiJde=()=>!!ul.mat.konec0&&!!ul.mat.konec1&&BOS.every(poh);
 // stav pro podmínky v hlasy.js
 export function stavX(){const d=pam(),p=d.posl||{},str=[0,1,2,3,4,5,6].filter(i=>ul.mat['p'+i]).length,ma=id=>d.r[id]!=null,akt=ma('n_pravda')?3:str>=4?2:1,kon=i=>!!ul.mat['konec'+i];
