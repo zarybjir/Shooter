@@ -2,7 +2,7 @@
 // Tři stupně: škubnutí (jen obraz, každá rána), zakolísání (pravidlo: přeruší nápřah a na chvíli nepřítele zastaví), pád (odhod ve fyzika.js).
 // Síla se měří podílem ze zdraví cíle a sčítá se za krátkou chvíli, takže broky jednoho výstřelu platí jako jedna rána a lehká palba se musí nastřádat.
 import{ruch}from'./zvuk.js';import{sin,cos,atan2,hypot,min,max,exp,uh,PI,mira}from'./pomoc.js';
-const TUHY=new Set(['reznik','rakvar','mimik','bezhl','jezdec','zvonik']),NEUTNE=new Set(['utok','beh','let','skok','drz','uhyb','ustup','omr','odd','kleci','tuhne']);
+const TUHY=new Set(['reznik','rakvar','mimik','bezhl','jezdec','zvonik']),NEUTNE=new Set(['utok','beh','let','skok','drz','uhyb','ustup','pres','omr','odd','kleci','tuhne']);
 // práh zakolísání (podíl zdraví), jak dlouho trvá a za jak dlouho smí přijít další
 const PRAH=e=>e.boss?9:e.elit?.3:TUHY.has(e.k)?.34:e.mala?.3:.38,OKNO=.07;
 export function odezva(C){
