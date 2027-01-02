@@ -17,6 +17,8 @@ function sber(){const G=C.G,S=C.S,M=G.mist||[],kb=G.rez=='kobka',g={},h={};for(c
  const o={v:VERZE,pred:G.pred||null,kdy:Date.now(),rem:G.rem,rez:G.rez,kde:G.kde,patro:G.patro,cas:G.cas,kosti:kostiBehu(G),poc:citace(),G:g,h,nasl:(G.nasl||[]).filter(q=>q.u).map(q=>({za:q.za,u:q.u,i:q.i}))};
  if(kb){o.mi=M.map(m=>{const q={};for(const k in m)if(k!='id'&&(m[k]===null||/^(string|number|boolean)$/.test(typeof m[k])))q[k]=m[k];if(q.stav=='boj')q.stav='nova';return q});o.m=G.m.id;o.nit=G.snura?1:0;o.ud=G.udP||[];o.br=S.brany.map(b=>b.zam?1:0);o.ta=G.hrany.map(q=>q.zed&&q.vid?1:0);o.hr=(S.hrobM||[]).map(q=>q.prazdny||!S.ob.includes(q)?1:0);o.ja=G.jamy.filter(j=>!j.p?.length).map(j=>zap(j,M));if((S.hrobM||[]).some(q=>q.vlastni&&!q.prazdny))o.G.hrobH=0}
  o.te=G.body.filter(b=>!b.pryc).map(b=>zap(b,M));return o}
+// otisk rozvržení patra hned po jeho vzniku: nová verze hry může ze stejného semínka postavit patro jinak, uložená místa by pak neseděla
+const otiskP=()=>{const S=C.S;let q=2166136261^(C.G.mist?.length||0);for(let i=0;i<S.t.length;i++)q=Math.imul(q^S.t[i],16777619);return q>>>0};
 // stav běhu před vznikem patra
 const predem=()=>{const G=C.G;if(G.zkus||G.dvur||C.sim&&!C.simUloz)return null;const g={};for(const k in G)if(!VEN.has(k)&&!['zv','taj','pred'].includes(k)){const q=zap(G[k]);if(q!==undefined)g[k]=q}return g};
 // zvláštnosti patra: čísla a místnosti z uložení, odkazy na kruhy a hroby zůstanou z nového patra
@@ -30,11 +32,14 @@ const zahod=()=>{ulozBeh(null);otisk=''};
 // slib z události (udalosti2.js) drží funkci: znovu ji vydá stejná volba puštěná naprázdno na kopii běhu
 function slib(q,G){try{const v=UD[q.u]?.vol[q.i];if(!v)return null;let f=null;const H=new Proxy({},{get:(_,k)=>k=='pozdeji'?(n,g)=>{f=g}:()=>''});const kop={...cti(JSON.parse(JSON.stringify(zap(Object.fromEntries(Object.entries(G).filter(([k])=>!VEN.has(k)))))))};kop.h={...G.h};kop.mist=G.mist;v[3](H,kop);return f?{za:q.za,f,u:q.u,i:q.i}:null}catch{return null}}
 function obnov(o){const kb=o.rez=='kobka';C.dv.vypni();C.novy({},1);const G=C.G;G.mz=null;G.stav='hra';const dej=()=>{Object.assign(G,cti(o.G,G.mist));const h=cti(o.h);Object.assign(G.h,h)};
- nastav(o.G.sem);if(o.pred){Object.assign(G,cti(o.pred));Object.assign(G.h,cti(o.h))}else dej();G.ob=C.OBT[G.obt][1];C.slozMn(G);G.obn={kde:o.kde,boss:o.G.bossK,ud:o.ud?[...o.ud]:null,kudR:o.G.kudR};C.patro(o.patro,undefined);const po={x:o.h.x,z:o.h.z},zv=G.zv,taj=G.taj;dej();G.zv=dopln(zv,o.G.zv,G.mist);G.taj=dopln(taj,o.G.taj,G.mist);G.obn=null;G.pred=o.pred;nastav(o.G.sem);citace(o.poc);G.h.sh=new Set;G.h.usk=new Set;G.h.kop=null;G.casy=[];G.nasl=(o.nasl||[]).map(q=>slib(q,G)).filter(Boolean);C.slozMn(G);
+ nastav(o.G.sem);if(o.pred){Object.assign(G,cti(o.pred));Object.assign(G.h,cti(o.h))}else dej();G.ob=C.OBT[G.obt][1];C.slozMn(G);G.obn={kde:o.kde,boss:o.G.bossK,ud:o.ud?[...o.ud]:null,kudR:o.G.kudR};C.patro(o.patro,undefined);
+ // patro vyšlo jinak než při uložení: hráči zůstane hrdina, patro začne od začátku se stavem běhu před ním
+ if(kb&&o.pred&&G.otP!==o.G.otP){G.obn=null;G.pred=o.pred;G.kudR=o.G.kudR;G.cas=o.G.cas;G.mince=Math.max(G.mince||0,o.G.mince||0);if(G.hlub)C.hlub.patro();nastav(o.G.sem);citace(o.poc);Object.assign(G.h,{sh:new Set,usk:new Set,kop:null,vx:0,vz:0,y:0});G.casy=[];G.nasl=(o.nasl||[]).map(q=>slib(q,G)).filter(Boolean);C.slozMn(G);C.prepocti(true);G.h.hp=Math.min(G.h.mhp,o.h.hp);C.skok=1;C.ui.mapaK?.();C.ui.hud(G);return G}
+ const po={x:o.h.x,z:o.h.z},zv=G.zv,taj=G.taj;dej();G.zv=dopln(zv,o.G.zv,G.mist);G.taj=dopln(taj,o.G.taj,G.mist);G.obn=null;G.pred=o.pred;nastav(o.G.sem);citace(o.poc);G.h.sh=new Set;G.h.usk=new Set;G.h.kop=null;G.casy=[];G.nasl=(o.nasl||[]).map(q=>slib(q,G)).filter(Boolean);C.slozMn(G);
  if(kb){const S=C.S,M=G.mist;o.ta?.forEach((v,i)=>{const q=G.hrany[i];if(v&&q?.zed)C.kob.tajna(q.zed[0],1)});o.mi.forEach((q,i)=>{const m=M[i];if(!m)return;const vid=q.vid;Object.assign(m,q);m.vid=0;if(vid)C.kob.odkryj(m);m.zn=q.zn});S.brany.forEach((g,i)=>{g.zav=0;g.zam=o.br[i];C.kob.zav(g,g.zam)});o.hr?.forEach((v,i)=>{const q=S.hrobM[i];if(v&&q)q.prazdny=1});S.odk=null;
   if(!o.nit)G.snura=null;G.jamy=(o.ja||[]).map(j=>cti(j,M));Object.assign(G.h,po,{vx:0,vz:0,y:0});G.h.bx=po.x;G.h.bz2=po.z;C.pl.obnov();C.ve.tajem.obnov();S.pole(po.x,po.z,1);C.skok=1;G.m=M[o.m];C.kob.provaz?.()}
  tela(o.te||[],G.mist);C.prepocti(true);G.h.hp=Math.min(G.h.mhp,o.h.hp);C.ui.mapaK?.();C.ui.hud(G);if(!kb){G.krizN=0;o.zac?C.vln.zacni():C.obch.otevri()}else if(o.G.hlub&&G.mz){G.mz=null;G.stav='hra'}G.casy=[];return G}
-return{predem,uloz:uloz_,krok,zahod,obnov}}
+return{predem,otisk:otiskP,uloz:uloz_,krok,zahod,obnov}}
 // pro nabídku: co je uložené, jednou větou; poškozené nebo ze starší verze se uzavře a kosti z něj zůstanou
 export function ulozeny(){const o=nactiBeh();if(!o)return null;if(o.v!==VERZE||!o.G||!o.h||!REM[o.rem]){opust();return null}return{o,t:`${REM[o.rem][0]}, ${o.rez=='kobka'?`${KUSY[o.kde][0]}, floor ${o.patro+1}`:`wave ${(o.G.vi||0)+1}`}, ${Math.max(1,Math.round(o.cas/60))} min`}}
 // nový běh místo rozehraného: starý se počítá jako skončený a jeho kosti zůstanou
