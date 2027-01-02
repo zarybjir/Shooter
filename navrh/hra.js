@@ -1,4 +1,4 @@
-import{zvyky}from'./zvyky.js';import{fyzika}from'./fyzika.js';import{odezva}from'./odezva.js';import{pocit}from'./pocit.js';import{houf}from'./houf.js';import{styly}from'./styly.js';import{nablizko}from'./nablizko.js';import{hranice}from'./obri.js';import{zivysvet}from'./zivysvet.js';
+import{zvyky}from'./zvyky.js';import{fyzika}from'./fyzika.js';import{odezva}from'./odezva.js';import{pocit}from'./pocit.js';import{pametStisku}from'./pamet.js';import{obchvat}from'./obchvat.js';import{houf}from'./houf.js';import{styly}from'./styly.js';import{nablizko}from'./nablizko.js';import{hranice}from'./obri.js';import{zivysvet}from'./zivysvet.js';
 
 import{magie,trosky}from'./magie.js';import{jamy}from'./jamy.js';import{umeni}from'./umeni.js';import{havran}from'./havran.js';import{epitafy}from'./epitafy.js';import*as TAL from'./talenty.js';import{duchove}from'./duchove.js';import{ukoly}from'./ukoly.js';import{sestup}from'./sestup.js';import{slozMn}from'./zmeny.js';import{kap,zapisBeh,maKus}from'./skutky.js';import{videl,ul}from'./ulozeni.js';import{kusy,BOSSI}from'./farnost.js';import{zivly}from'./zivly.js';import{vCare}from'./farniciAI.js';import{zvlastnosti}from'./patro.js';import{vedlejsi}from'./vedlejsi.js';import{vlastni}from'./hrob.js';
 // Hrobník: pravidla souboje a krok hry. Vlny a místa zájmu jsou ve vlny.js, úrovně a kram v posily.js. Vstup je ve vstup.js, obraz v obraz.js, chování nepřátel v nepratele.js.
@@ -8,7 +8,7 @@ export{ZB,RE,EF,SP,SEK};
 export function hra(cv,ui){
 const C={cv,ui,G:null,S:null,cas0:0,bezi:false,sim:false};let G=null;
 obraz(C);const S=C.S,sc=C.sc,FY=fyzika(C),OZ=C.oz=odezva(C),PO=C.po=pocit(C),HF=C.hf=houf(C);zivysvet(C);const N=nepratele(C);Object.assign(C,N);C.vy=vydrz(C);C.bra=brasna(C);// všechny zdroje háčků v jednom: schopnosti, relikvie, břemena, kletby hlubin a zakázky
-C.ha=havran(C);C.trosky=(x,z,n)=>trosky(C,x,z,n);const NB=C.nab=nablizko(C),SY=C.sy=styly(C),Q=C.Q=[SY.haky,relikvie(C),NB.haky,epitafy(C),relikvie2(C),bremena(C),hlubina(C),zvyky(C),zakazky(C),nasledky(C),tajemstvi(C),dary(C)].reduce(spoj,umeni(C)),U_=C.U=Q,PA=C.pasti=pasti(C),ME_=C.me=mechanismy(C),DO=dominanty(C),MR_=C.mr=mrtvi(C),ZJ=C.zj=zbrojir(C),SA=(ZJ.salva.cepel=NB.salva,C.sa=specialy(C)),K=C.kul=kulky(C),V=C.vln=vlny(C),O=C.obch=posily(C),J=C.jam=jamy(C),AR=C.duc=duchove(C),UK=C.uk=ukoly(C),KB=C.kob=sestup(C),PLH=C.pl=planHra(C),ZI=C.ziv=zivly(C),HR=C.hrob=vlastni(C);C.zv=zvlastnosti(C);C.ve=vedlejsi(C);
+C.ha=havran(C);const VS=pametStisku(C),obejdi=obchvat(S);C.trosky=(x,z,n)=>trosky(C,x,z,n);const NB=C.nab=nablizko(C),SY=C.sy=styly(C),Q=C.Q=[SY.haky,relikvie(C),NB.haky,epitafy(C),relikvie2(C),bremena(C),hlubina(C),zvyky(C),zakazky(C),nasledky(C),tajemstvi(C),dary(C)].reduce(spoj,umeni(C)),U_=C.U=Q,PA=C.pasti=pasti(C),ME_=C.me=mechanismy(C),DO=dominanty(C),MR_=C.mr=mrtvi(C),ZJ=C.zj=zbrojir(C),SA=(ZJ.salva.cepel=NB.salva,C.sa=specialy(C)),K=C.kul=kulky(C),V=C.vln=vlny(C),O=C.obch=posily(C),J=C.jam=jamy(C),AR=C.duc=duchove(C),UK=C.uk=ukoly(C),KB=C.kob=sestup(C),PLH=C.pl=planHra(C),ZI=C.ziv=zivly(C),HR=C.hrob=vlastni(C);C.zv=zvlastnosti(C);C.ve=vedlejsi(C);
 // háčky relikvií a schopností běží na stejných místech; čísla se násobí
 function spoj(a,b){const o={...a};for(const k in b)o[k]=a[k]?(...x)=>{const p=a[k](...x),q=b[k](...x);return typeof p=='number'&&typeof q=='number'?p*q:typeof p=='boolean'||typeof q=='boolean'?p||q:p??q}:b[k];return o}
 C.fx=f=>{if(!C.sim||f.k=='lesk')G.fx.push(f)};C.tlak=(x,y,z,v)=>{if(C.sim)return;G.tlak.push({x,y,z,r:0,s:v*.02})};
@@ -181,9 +181,10 @@ function hrac(dt,I){C.bra.krok(dt,I.vym);const h=G.h,w=zb(),ml=hypot(I.mx,I.mz),
  if(h.sk>0){h.sk-=dt;const vu=h.skM?h.skV:26*(.55+.9*max(0,h.sk)/USK);h.vx=sin(h.sa)*vu;h.vz=cos(h.sa)*vu;h.nez=max(h.nez,.07);C.fx({k:'duch',x:h.x,z:h.z,t:.16,m:.16,c:'#a8c4ff',a:h.sa});Q.behemUskoku();if(h.sk<=0){h.sk=h.skM=0;/* z úskoku se plynule běží dál, kam míří páčka */const v=ml>.2?7.9*TEMPO.hrdina:0;h.vx=v?mx*v:h.vx*.28;h.vz=v?mz*v:h.vz*.28}}
  else{const v=7.9*TEMPO.hrdina*(G.up.olovo?.88:1)*(1+st('pohyb')/100)*(1+.025*(G.zen||0))*SY.haky.beh()*(h.kop&&h.kop.t<.42?.3:h.sek<.1?.55:1)*(1-.13*min(3,G.drz||0))*(h.brod||1)*NB.brzda(h)*(dl==3||G.site.some(q=>D(q,h)<q.r)?.48:1),k=1-exp(-(ml>.1?28:30)*dt);h.vx+=(mx*v-h.vx)*k;h.vz+=(mz*v-h.vz)*k;
   if(dl==3&&(S.P==1||S.P==2||S.P==5)){h.baz+=dt;if(R()<dt*20)kour(h.x,.2,h.z,1,.35,S.S.tox[0],1);if(h.baz>.9){h.baz=0;rana(h.x-h.vx,h.z-h.vz,2)}}else h.baz=max(0,h.baz-dt*2);NB.pohyb(h,dt)}
- h.run+=(min(1,hypot(h.vx,h.vz)/7)-h.run)*min(1,dt*16);h.f+=dt*15*h.run;h.x+=h.vx*dt;h.z+=h.vz*dt;{const p=S.srazka(h,.38);
+ h.run+=(min(1,hypot(h.vx,h.vz)/7)-h.run)*min(1,dt*16);h.f+=dt*15*h.run;const px_=h.x,pz_=h.z;h.x+=h.vx*dt;h.z+=h.vz*dt;{const p=S.srazka(h,.38);
   // o předmět se nezastaví: při čelním nárazu ho sám obejde po kratší straně
   if(p&&p.r&&h.sk<=0){const x=h.x-p.x,z=h.z-p.z,l=hypot(x,z)||1,v=hypot(h.vx,h.vz)||1,c=-(x*h.vx+z*h.vz)/l/v;if(c>.7&&v>1){const s=(x*h.vz-z*h.vx)>0?1:-1;h.x+=z/l*-s*c*5*dt;h.z+=x/l*s*c*5*dt;S.srazka(h,.38)}}
+  if(p&&h.sk<=0&&ml>.3&&!(h.drzen>0)&&!NB.je())obejdi(h,px_,pz_,mx,mz,7.9*TEMPO.hrdina,min(1,ml),dt);
   // okraj propasti drží při chůzi jako zábradlí, přes ni jde jen úskokem
   if(h.sk<=0&&!(h.zen>0)&&!(h.nez>0))S.srazka(h,.12,1,1)}J.kraj(h,dt);
   // pojistka: kdo se ocitne uvnitř zdi nebo mimo patro (odhození, výpad, přenesení), vrátí se po čtvrt vteřině na poslední dobré místo
@@ -193,7 +194,7 @@ if(G.boss?.lod&&!G.boss.dead)hranice(h,.38);
  if(S.dl(h.x/TS|0,h.z/TS|0)==8){if(h.sk<=0&&!(h.zen>0)&&(h.nadP=(h.nadP||0)+dt)>.07){h.nadP=0;kour(h.x,.2,h.z,8,.7,'#4a3c2e',4);const pod=S.dl(h.bx/TS|0,h.bz2/TS|0)==8;if(pod)pevna(h);h.x=h.bx;h.z=h.bz2;h.vx=h.vz=0;h.nez=0;ruch('pad');if(G.boj)rana(h.x,h.z,pod?2:4);h.inv=max(h.inv,1)}}else{h.nadP=0;if(h.sk<=0){h.bx=h.x;h.bz2=h.z}}
  if(h.bs>0&&G.bezLop){h.bs=0;if(!(G.bzT>G.t)){G.bzT=G.t+2.5;ruch('prazdno');ui.vzal('No shovel')}}if(h.bs>0&&h.scd<=0&&h.sk<=.05&&C.vy.smi('lopata')){h.bs=0;sekni()}
  if(h.sek<.12)lopata(h);J.kopKrok(h,dt);
- if(NB.je())h.tah=0;else if(I.str&&!G.bezPal&&!(h.vym>0)&&h.kad<=0&&h.sk<=0&&h.sek>.12&&!(h.kop&&h.kop.t<.22)&&(!(w.pre>0)||h.kru>0)){J.kopUtni(h);if(h.kru>0&&w.nab<1)w.nab=1;if(!w.s.tah)strel();else if((h.tah=(h.tah||0)+dt/(w.s.kad*rychl(h)))>=1)strel()}else if(!I.str&&h.tah>0){if(w.s.tah&&h.tah>.2&&w.nab>0&&!(w.pre>0)&&h.sk<=0)strel(min(1,h.tah));h.tah=0}}
+ if(NB.je())h.tah=0;else if((I.str||h.bf>0)&&!G.bezPal&&!(h.vym>0)&&h.kad<=0&&h.sk<=0&&h.sek>.12&&!(h.kop&&h.kop.t<.22)&&(!(w.pre>0)||h.kru>0)){if(!w.s.tah)h.bf=0;J.kopUtni(h);if(h.kru>0&&w.nab<1)w.nab=1;if(!w.s.tah)strel();else if((h.tah=(h.tah||0)+dt/(w.s.kad*rychl(h)))>=1)strel()}else if(!I.str&&h.tah>0){/* krátké klepnutí dotáhne tětivu aspoň na slabou ránu, dřív neudělalo nic */const jde=w.s.tah&&w.nab>0&&!(w.pre>0)&&h.sk<=0;if(jde&&h.tah<=.2&&h.tah>0){h.tah+=dt/(w.s.kad*rychl(h));return}if(jde)strel(min(1,h.tah));h.tah=0}}
 function cilDorazky(e){
  return !e.dead&&!e.boss&&!e.elit&&!e.klam&&!e.tel&&!e.druh&&!e.le&&!e.mala&&e.k!='lihen'&&e.hp>0&&e.hp<=e.max*.2;
 }
@@ -240,7 +241,7 @@ function mojeS(dt){const h=G.h;for(const b of G.moje){b.t-=dt;C.strz=b;if(b.pohy
   if(b.typ=='sekr'&&!b.zp&&!b.ne)ZJ.poloz(b);if(b.ret>0&&s){if(s.sp.bumer&&!b.bum)vybuch(b.x,b.z,1.7,(2+s.e_vyb*.8)*s.ur,{s});b.ret--;b.zp=1;b.t=1.3;b.pr=99;b.d*=min(1,.4+.13*(G.D.navrat||0));if(s.sp.pilka)b.d*=2;if(s.sp.rybar){b.tah=1;b.k=max(7,b.k)}b.hit.clear();if(b.bum)b.d*=.6}}}
  C.strz=null;G.moje=G.moje.filter(b=>b.t>0);if(G.moje.length>320)G.moje.splice(0,G.moje.length-320)}
 // ---------- krok ----------
-function krok(dt,I){const h=G.h;if(G.dvur)I=C.dv.vstup(I);if(I.skok){h.bk=.18;/* úskok přeruší i krátké zastavení po ráně */if(G.stop<.2)G.stop=0}if(I.sek)h.bs=.24;NB.stisk(I,dt);if(I.spec)h.bp=.3;else if((h.bp=(h.bp||0)-dt)>0)I={...I,spec:1};G.neg-=dt;G.cerv=(G.cerv||0)-dt;G.hitT=(G.hitT||0)-dt;G.ot*=exp(-9*dt);G.ox*=exp(-12*dt);G.oz*=exp(-12*dt);if(G.stop>0){G.stop-=dt;return}
+function krok(dt,I){const h=G.h;if(G.dvur)I=C.dv.vstup(I);I=VS.krok(I,dt,h);if(I.skok){h.bk=.25;/* úskok přeruší i krátké zastavení po ráně */if(G.stop<.2)G.stop=0}if(I.sek)h.bs=.3;NB.stisk(I,dt);if(I.spec)h.bp=.3;else if((h.bp=(h.bp||0)-dt)>0)I={...I,spec:1};G.neg-=dt;G.cerv=(G.cerv||0)-dt;G.hitT=(G.hitT||0)-dt;G.ot*=exp(-9*dt);G.ox*=exp(-12*dt);G.oz*=exp(-12*dt);if(G.stop>0){G.stop-=dt;return}
  const zl=G.zl>0;G.zl-=dt;G.zlC-=dt;const mrt=G.stav=='smrt',dw=dt*(zl?.16:mrt?.25:1),dh=dt*(zl?.62:mrt?.25:1);G.t+=dw;S.krok(dt);
  if(G.stav=='hra'){G.cas+=dt;magie(C,I,dw,mraz);C.ha.krok(I,dh,dw);if(I.havran&&!G.mz)SY.povel()}
  if(G.stav=='hra'||G.stav=='vitez')hrac(dh,I);if(mrt){h.mrt+=dt;h.x+=h.vx*dh;h.z+=h.vz*dh;h.vx*=.94;h.vz*=.94;S.srazka(h,.4);if(h.mrt>(C.klid?.95:2.55)&&!G.hot){G.hot=1;ui.konec(G)}}
@@ -286,7 +287,7 @@ function krok(dt,I){const h=G.h;if(G.dvur)I=C.dv.vstup(I);if(I.skok){h.bk=.18;/*
 const RO=C.roz=rozehrany(C);C.slozMn=slozMn;C.OBT=OBT;
 vstup(C);
 let pos=0,posK=0,pz=false;
-function smyc(n){if(!C.bezi)return;requestAnimationFrame(smyc);if(document.hidden){pos=n;return}const d0=(n-pos)/1000,c=max(0,min(.1,d0));pos=n;C.cas0+=c;snimekR(d0,C);const I=C.vstup(),st=pz||G.mz;if(!st)C.mer(d0);if(!pz&&!G.mz){let d=c;while(d>1e-6&&!G.mz){krok(min(d,1/90),I);I.skok=I.sek=I.spec=I.mag=I.mag2=I.havran=I.vym=0;d-=1/90}}if(!st||posK!=(G.mz||1)){posK=st?G.mz||1:0;C.kresli(pz||G.mz?0:c)}ui.snim(G,C);zvuk.stav(G,C,pz)}
+function smyc(n){if(!C.bezi)return;requestAnimationFrame(smyc);if(document.hidden){pos=n;return}const d0=(n-pos)/1000,c=max(0,min(.1,d0));pos=n;C.cas0+=c;snimekR(d0,C);const I=C.vstup(),st=pz||G.mz;if(!st)C.mer(d0);if(!pz&&!G.mz){let d=c;/* snímek bez kroku pravidel nesmí stisk spolknout */if(!(d>1e-6))for(const k of['skok','sek','spec','mag','mag2','havran','vym'])if(I[k])C.tl(k);while(d>1e-6&&!G.mz){krok(min(d,1/90),I);I.skok=I.sek=I.spec=I.mag=I.mag2=I.havran=I.vym=0;d-=1/90}}if(!st||posK!=(G.mz||1)){posK=st?G.mz||1:0;C.kresli(pz||G.mz?0:c)}ui.snim(G,C);zvuk.stav(G,C,pz)}
 document.addEventListener('visibilitychange',()=>zvuk.skryj(document.hidden));
 // úvodní scéna: hrdina stojí na nádvoří, pravidla neběží
 // dvůr mezi běhy: stejná smyčka, jiné místo (dvur.js); zb = zbraň, kterou má hrdina u sebe
