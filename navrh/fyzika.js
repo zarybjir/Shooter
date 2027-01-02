@@ -15,7 +15,7 @@ export function modelyFyziky(sc,d){const m=(n,f,p,o)=>{const k=new Kus({v:0,hu:.
  m('kuPapir',k=>{k.mat('latka');k.q('#d9cba6',[0,0,0],[1.3,.03,1.7],[0,0,.12])},60,{bezStinu:1})}
 // z čeho je předmět: druh kusu, počet, velikost
 const Z_=(t,n,r)=>({t,n,r}),DREVO=Z_('kuPrkno',8,.25),HLINA=Z_('kuStrep',9,.26);
-const LATKA={urna:HLINA,sud:DREVO,bedna:DREVO,lavice:Z_('kuPrkno',10,.28),stolek:DREVO,plotek:DREVO,knihy:Z_('kuPapir',12,.2),klec:DREVO,clun:DREVO,lahve:Z_('kuStrep',8,.16),sarkofag:Z_('kuCihla',12,.21),sarkofagV:Z_('kuKamen',16,.3),nahrob:Z_('kuCihla',9,.19),krizek:Z_('kuCihla',7,.17),socha:Z_('kuKamen',11,.26)};
+const LATKA={urna:HLINA,sud:DREVO,bedna:DREVO,lavice:Z_('kuPrkno',10,.28),stolek:DREVO,plotek:DREVO,knihy:Z_('kuPapir',12,.2),klec:DREVO,chrLavice:Z_('kuPrkno',9,.28),vesLavice:Z_('kuPrkno',13,.28),chrZpoved:Z_('kuPrkno',26,.33),hrbRakve:Z_('kuPrkno',17,.31),katRakve:Z_('kuPrkno',15,.28),rakevO:Z_('kuPrkno',10,.26),clun:DREVO,lahve:Z_('kuStrep',8,.16),sarkofag:Z_('kuCihla',12,.21),sarkofagV:Z_('kuKamen',16,.3),nahrob:Z_('kuCihla',9,.19),krizek:Z_('kuCihla',7,.17),socha:Z_('kuKamen',11,.26)};
 export function fyzika(C){
 let kusy=[],vlny=[];const q0=()=>U.uLev.value>.5,strop=()=>C.hrub?60:q0()?70:150,cas=()=>U.uCas.value;
 // ---------- pravidla: odhození ----------
@@ -46,7 +46,7 @@ function krokKusu(dt){const S=C.S,G=C.G,h=G.h,hv=hypot(h.vx||0,h.vz||0);for(cons
   if(k.y<dno){if(q==3){if(!leh)caka(k.x,k.z,.5);k.m=0;continue}k.y=dno;if(k.vy>-1.6||leh){k.vy=0;const f=exp(-(k.t=='kuKamen'?3:7)*dt);k.vx*=f;k.vz*=f;k.w=hypot(k.vx,k.vz)/max(.12,k.r)*.7*Math.sign(k.w||1);if(hypot(k.vx,k.vz)<.25){k.lez=1;k.w=0;k.u=leh?0:Math.round(k.u/(PI/2))*PI/2}}else{k.vy*=-.32;k.vx*=.62;k.vz*=.62;k.w*=.7}}}
  if(kusy.length&&kusy.some(k=>k.m<=0))kusy=kusy.filter(k=>k.m>0)}
 // rozpad předmětu ve směru rány
-function rozpad(o,a){if(C.sim)return;const L=LATKA[o.typ]||Z_('kuKamen',8,.2),s=o.s||1,n=Math.ceil(L.n*(q0()?.5:1)),le=lehky(L.t);for(let i=0;i<n;i++){const b=a+(R()-.5)*1.9,v=(2.2+R()*5.5)*(le?.8:1),c=R()*6.28,q=R()*(o.r||.5)*.8;kus(L.t,o.x+sin(c)*q,.25+R()*.9*s,o.z+cos(c)*q,sin(b)*v,2+R()*4,cos(b)*v,L.r*(.6+R()*.75)*s)}prach(o.x,o.z,.5,a)}
+function rozpad(o,a){if(C.sim)return;const L=LATKA[o.st?o.st.n:o.typ]||Z_('kuKamen',8,.2),s=o.s||1,n=Math.ceil(L.n*(q0()?.5:1)),le=lehky(L.t);for(let i=0;i<n;i++){const b=a+(R()-.5)*1.9,v=(2.2+R()*5.5)*(le?.8:1),c=R()*6.28,q=R()*(o.r||.5)*.8;kus(L.t,o.x+sin(c)*q,.25+R()*.9*s,o.z+cos(c)*q,sin(b)*v,2+R()*4,cos(b)*v,L.r*(.6+R()*.75)*s)}prach(o.x,o.z,.5,a)}
 // zřícená zeď: kusy zdiva do obou stran a valící se prach
 function zrit(x,z){if(C.sim)return;const n=q0()?9:18;for(let i=0;i<n;i++){const b=R()*6.28,v=1.5+R()*4.6;kus(i%3?'kuCihla':'kuKamen',x+(R()-.5)*1.5,.4+R()*2.6,z+(R()-.5)*1.5,sin(b)*v,1+R()*3,cos(b)*v,.14+R()*R()*.27,60)}prach(x,z,3.4);vlna(x,z,6,.7)}
 // prach: nízký kotouč, který se rozvalí a pomalu sedá, a u velkých věcí sloupec nad ním
@@ -59,7 +59,7 @@ const dopadP=e=>{if(e.mala&&R()<.5)return;prach(e.x,e.z,.45)};
 function caka(x,z,s=1){if(C.sim)return;const E=C.ef;for(let i=E.N(3+s*7);i--;){const a=R()*6.28,v=(.7+R()*1.6)*s;E.p(C_.kapka,x+sin(a)*.15,.08,z+cos(a)*.15,sin(a)*v,1.4*s+R()*2*s,cos(a)*v,.35+R()*.25,.035,.03,'#a9c8d4',.8,14,.6,0,0,.03)}}
 const mokro=(x,z)=>{const S=C.S,G=C.G;return S.dl(x/2|0,z/2|0)==3||max(G.voda||0,G.hlad||0)>.12};
 // tlaková vlna: kusy a listí odletí, těla se pohnou, zvony a lampy se rozhoupou, svíčky na chvíli pohasnou
-function vlna(x,z,r,s=1){if(C.sim)return;vlny.push({x,z,r,s,t:cas()});if(vlny.length>6)vlny.shift();const G=C.G;
+function vlna(x,z,r,s=1){if(C.sim)return;C.zs?.vlna(x,z,r,s);vlny.push({x,z,r,s,t:cas()});if(vlny.length>6)vlny.shift();const G=C.G;
  for(const k of kusy){const d=hypot(k.x-x,k.z-z);if(d>r)continue;const a=atan2(k.x-x,k.z-z),v=(1-d/r)*7*s;if(v<.8)continue;k.lez=0;k.vx+=sin(a)*v*.7;k.vz+=cos(a)*v*.7;k.vy=max(k.vy,0)+v*.55;k.w=(R()-.5)*16}
  for(const q of G.tela||[]){const d=hypot(q.x-x,q.z-z);if(d>r||q.pohr>0||q.klek||q.e.boss)continue;const a=atan2(q.x-x,q.z-z),v=(1-d/r*.7)*8.5*s;q.vx+=sin(a)*v;q.vz+=cos(a)*v;q.vvy=max(q.vvy||0,v*.42)}
  for(const k of G.kosti||[]){const d=hypot(k.x-x,k.z-z);if(d>r)continue;const a=atan2(k.x-x,k.z-z),v=(1-d/r)*6*s;if(v<1)continue;k.kl=0;k.vx+=sin(a)*v;k.vz+=cos(a)*v;k.vy=max(k.vy,0)+v*.5;k.w=(R()-.5)*12}
@@ -74,4 +74,4 @@ function jas(x,z){let o=1;for(const v of vlny){const d=hypot(v.x-x,v.z-z);if(v.s
 let krk=0;
 function kresli(dt,na){const S=C.S,G=C.G,h=G.h;if(C.sim)return;dt=min(.05,dt);if(vlny.length&&cas()-vlny[0].t>2.4)vlny.shift();if(G.stav!='mezi')krokKusu(dt*(G.zl>0?.35:1));const v=hypot(h.vx||0,h.vz||0);if(v>1.5&&(krk-=dt*v)<0){krk=1.5;if(mokro(h.x,h.z))caka(h.x,h.z,.55)}
  for(const k of kusy)if(na(k.x,k.z,1)){const r=k.r*min(1,k.m*1.4);S.d[k.t]?.dej(k.x,k.y,k.z,r,k.u,k.ry,lehky(k.t)?k.u*.5:k.u*.35)}}
-return C.fy={kus,odhod,let_,rozpad,zrit,prach,vlna,caka,mokro,uskok,kyv,jas,kresli,smaz(){kusy=[];vlny=[];praB=praT=0},get kusu(){return kusy.length}}}
+return C.fy={kus,odhod,let_,rozpad,kus,zrit,prach,vlna,caka,mokro,uskok,kyv,jas,kresli,smaz(){kusy=[];vlny=[];praB=praT=0},get kusu(){return kusy.length}}}

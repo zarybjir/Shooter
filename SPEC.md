@@ -105,6 +105,8 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 
 - Každá část farnosti má vlastní podlahy, mozaiku uprostřed síní, zátiší u zdí a barvu mlhy v propastech. Hlavní světlo je chladné, lampy a svíčky teplé. Postavy mají vlastní světlo, aby se od podlahy oddělily na první pohled, a předzvěsti nepřátel jsou vidět i skrz efekty.
 
+- Okolí si hráče všímá: havrani vzlétnou po výstřelu a výbuchu a před blížícím se houfem proletí kolem hrdiny ze strany, odkud jde, krysy utečou před lucernou do děr, zavinutá těla, řetězy a lustry se rozhoupou, chrliče občas otočí hlavu za hrdinou a jedna socha za patro změní pózu, když se hráč nedívá. Dřevěný nábytek a sarkofágy před rozpadem viditelně praskají a zůstanou po nich trosky. Je to jen obraz, pravidla mění jediná věc: lavice, zpovědnice a rakve jdou rozstřílet i s překážkou.
+
 ## Hotovo znamená
 - [x] Běh jde dohrát od výběru zbraně po posledního bosse v obou režimech (robot).
 - [x] Obrazovky jdou projít klávesnicí, myší, ovladačem i dotykem.

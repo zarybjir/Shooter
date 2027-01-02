@@ -155,7 +155,7 @@ export class Svet{
      bludne++;
     }
    }
-   const h=q.tres>0?Math.sin(q.tres*90)*.06:0;{if(q.typ=='hrob')kresliHrob(this.C,this,q,sv,bl(q.x,q.z));else this.d[q.typ].dej(q.x+h,0,q.z,q.s,0,q.ry,h+FY.kyv(q.x,q.z))}if(q.vyb){
+   const h=q.tres>0?Math.sin(q.tres*90)*.06:0;{if(q.typ=='hrob')kresliHrob(this.C,this,q,sv,bl(q.x,q.z));else this.d[q.typ].dej(q.x+h,0,q.z,q.s,q.nx||0,q.ry,h+FY.kyv(q.x,q.z)+(q.nz||0))}if(q.vyb){
     const l=q.typ=='lampa',y=(l?2.16:q.typ=='svicen'?1.56:1)*q.s,b=bl(q.x,q.z)*FY.jas(q.x,q.z);
     sv.dej(q.x,q.z,6.8,l?'#ff8b38':this.S.svit,1.32*b,y);
     if(l)spr.dej(q.x,y,q.z,1.66*q.s,0,14,'#ff832a',.19*b,1);
