@@ -32,8 +32,15 @@ void main(){float ty=d.x,p=d.y,s=d.z*37.,k=d.w,x=q.x/max(q.z,1e-4),y=q.y,A=0.;ve
  else if(ty<7.5){/* jiskra */float W=mix(.15,1.,y),D=W-abs(x);A=hr(D)*y;o=mix(c.rgb,vec3(1.),.5)*4.5*(1.-p*p);}
  else if(ty<8.5){// průstřel: bílé jádro s roztřepeným lemem, dohasíná do vláken
   float z=n(vec2(x*2.+s,y*e.x*.9-uCas*9.)),z2=n(vec2(x*5.+s,y*e.x*2.3)),W=pow(1.-p,.8)*(.55+.5*z),D=W-abs(x);D=min(D,(z2-p*1.05+.12)*1.5);A=hr(min(D,min(y*e.x/e.y,(1.-y)*e.x/e.y)*.8+.02));o=mix(c.rgb*1.5,vec3(1.,.97,.92)*6.,smoothstep(.16,.42,D*(1.1-p*.7)));}
- else if(ty<9.5){// světelný kužel lucerny: měkký, prach v něm probleskuje
-  float z=n(vec2(x*1.5+s*3.,y*e.x*.7-uCas*.8)),a=(1.-x*x);a*=a;float m=smoothstep(.93,1.,n(vec2(x*9.+uCas*.7,y*e.x*6.-uCas*.5)));A=0.;o=c.rgb*(a*(.3+.35*z)*smoothstep(0.,.08,y)*mix(1.5,.55,y)+m*a*1.2)*c.a*(1.6+1.4*k);gl_FragColor=vec4(o,min(.25,a*c.a*.12));return;}
+ else if(ty<9.5){// Lucerna: jantarové jádro se zahřívá, okraje zůstávají průhledné.
+  float teplo=clamp(k,0.,1.),r=max(0.,1.-x*x),okraj=r*r;
+  float t=p>.5?0.:uCas;
+  float vzduch=n(vec2(x*2.+s,y*e.x*.67-t*.32));
+  float prach=smoothstep(.86,.99,n(vec2(x*14.+t*.33,y*e.x*9.-t*.48)));
+  float jas=c.a*okraj*smoothstep(0.,.09,y)*(1.-smoothstep(.78,1.,y));
+  float stred=okraj*okraj*(.18+.48*teplo)*smoothstep(.12,.72,y);
+  o=c.rgb*(.32+.29*vzduch+.68*prach)+mix(vec3(1.,.79,.42),vec3(1.,.94,.76),teplo)*stred;
+  gl_FragColor=vec4(o*jas,.055*jas);return;}
  else if(ty<10.5){// proud ohně: valící se jazyky, u zbraně bílé, dál oranžové, na konci dohasínají do kouře
   float t0=uCas*7.,a=n(vec2(x*1.5+s,y*2.3-t0)),b=n(vec2(x*3.4-s,y*5.2-t0*1.7)),m=a*.62+b*.38,W=mix(.45,1.,smoothstep(0.,.5,y))*smoothstep(1.02,.7,y+.25*(m-.5))*(.5+.85*m),D=W-abs(x+.3*(a-.5)*y);D=min(D,(y-.1*m)*3.);float f=clamp(D*1.25+.5*(m-.45)+.42-p*.95,0.,1.);A=smoothstep(.02,.2,D)*smoothstep(.0,.16,f)*(1.-smoothstep(.72,1.,p));o=mix(c.rgb*.5,mix(c.rgb,vec3(1.,.62,.24),.5)*2.1,smoothstep(.1,.42,f));o=mix(o,vec3(1.,.9,.66)*5.,smoothstep(.5,.85,f));A*=mix(.8,.95,f);}
  else if(ty<20.5){// hvězdice u ústí: nestejné hroty, nejdelší dopředu
