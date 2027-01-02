@@ -51,15 +51,9 @@ Krypty a jejich boss, dotažené na nejlepší úroveň. Teprve ověřené věci
 | # | Celek | Cíl, podle kterého se pozná hotovo | Stav |
 |---|---|---|---|
 | 1 | **Střety a rytmus** | 6 až 8 bojů místo 11, medián 14 až 22 s, každý má vlastní situaci a průběh; jedna výjimečná událost, jedna riskantní odbočka, jedno tiché místo na patro | pracuje se |
-<<<<<<< HEAD
-| 2 | **Nepřátelé** | každý druh prvního patra má úkol pro hráče a slabinu, která se dá využít; houf spolupracuje; mrtví bez pohřbu jsou hrozba | pracuje se |
-| 3 | **Zbraně a synergie** | brokovnice, revolver, kosa, lopata a lucerna se hrají jinak i bez vylepšení; do konce prvního patra má hráč aspoň jednu kombinaci, která změnila, jak hraje | pracuje se |
-| 4 | **První boss** | Řezník 60 až 90 s, tři fáze, aréna se mění, příchod do 4 s a přeskočitelný, pohřbení jako závěr | hotovo, postup pro další bosse je v `BOSSOVE.md` |
-=======
 | 2 | **Nepřátelé** | každý druh prvního patra má úkol pro hráče a slabinu, která se dá využít; houf spolupracuje; mrtví bez pohřbu jsou hrozba | hotovo ve větvi etapa1, čeká na spojení |
 | 3 | **Zbraně a synergie** | brokovnice, revolver, kosa, lopata a lucerna se hrají jinak i bez vylepšení; do konce prvního patra má hráč aspoň jednu kombinaci, která změnila, jak hraje | hotovo ve větvi etapa1, čeká na spojení |
-| 4 | **První boss** | Řezník 60 až 90 s, tři fáze, aréna se mění, příchod do 4 s a přeskočitelný, pohřbení jako závěr | pracuje se |
->>>>>>> claude/charming-ride-gztahl
+| 4 | **První boss** | Řezník 60 až 90 s, tři fáze, aréna se mění, příchod do 4 s a přeskočitelný, pohřbení jako závěr | hotovo, postup pro další bosse je v `BOSSOVE.md` |
 | 5 | **Zkušební scéna** | `nastroje/srovnani.cjs`: stejný souboj ve stejné místnosti před změnou a po ní, oba pohledy, plná i nízká kvalita, čas snímku | hotovo, viz níže |
 | 6 | **Vyrovnaná povolání** | všech sedm s vlastní zbraní 40 až 55 % | první kolo v main (31 z 58), po spojení přeměřit |
 
@@ -82,10 +76,7 @@ Krypty a jejich boss, dotažené na nejlepší úroveň. Teprve ověřené věci
 
 ## Deník
 - 2. 1. 2027: audit prvního patra, rozdělení práce s ChatGPT, masterplan. Opraven nečitelný nadpis po smrti. Zkouška klávesami poprvé projde i smrt a návrat.
-<<<<<<< HEAD
 - 2. 1. 2027: Řezník přestavěn na tři fáze (`BOSSOVE.md`). Příchod z proražené stěny, hák na řetězu, sloupy, které padají i na něj, napnuté řetězy, konec s tichem a návratem světel.
-=======
 - 2. 1. 2027, main: proměněné zbraně a relikvie na těle (modely od ChatGPT), zvuky proměn a povolání z nahrávek, útoky nepřátel jako popraskaná dlažba místo kotoučů a linek.
 - 2. 1. 2027, main, hlášení uživatele: ztracené stisky (zastavení obrazu, klepnutí kratší než snímek, stisk těsně před koncem čekání), strom dovedností neuměl přepnout na navazující uzel v jiné výšce (42 ze 158 spojení), hrdina se zasekával o rohy živých plotů (32 ze 600 cest, teď 4).
 - 2. 1. 2027, větev etapa1: osm zbraní s vlastním pravidlem a stupni, které mění střelu (`rady.js`), deset nepřátel s úkolem a slabinou (`druhy.js`, zkouška `nastroje/slabiny.cjs`). Poznatek: životy ani chování samy délku boje neprodlouží (medián 7 s), musí to udělat složení střetů.
->>>>>>> claude/charming-ride-gztahl
