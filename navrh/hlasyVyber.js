@@ -1,6 +1,6 @@
 // Výběr rozhovorů: co kdo řekne teď. Texty jsou v hlasy.js, tady je stav, ze kterého se rozhoduje, a paměť v uložení (ul.dv).
 // Na jednu návštěvu řekne každý nejvýš jeden nový rozhovor (příběhové navíc), pak skládanou reakci na běh a potom už jen krátkou větu. Díky tomu texty vydrží přes sto běhů.
-import{ul,uloz}from'./ulozeni.js';import{HLASY,SKLADANE,KLID,SESTUP,LISTEK}from'./hlasy.js';import*as B from'./hlasyBeh.js';import{popis}from'./dvurNastenka.js';import{KUSY,OSOBY}from'./farnost.js';import{E}from'./nepratele.js';import{ZB,EVO,SP,spoje}from'./zbrane.js';import{REM}from'./posily.js';import{poleOtevreno}from'./skutky.js';
+import{ul,uloz}from'./ulozeni.js';import{HLASY,SKLADANE,KLID,SESTUP,LISTEK}from'./hlasy.js';import*as B from'./hlasyBeh.js';import{popis}from'./dvurNastenka.js';import{KUSY,OSOBY}from'./farnost.js';import{E}from'./nepratele.js';import{ZB,EVO,SP,spoje}from'./zbrane.js';import{REM}from'./posily.js';import{poleOtevreno}from'./skutky.js';import{sij}from'./dary.js';
 export const pam=()=>{const d=ul.dv||(ul.dv={});for(const[k,v]of[['r',{}],['vz',{}],['zabK',{}],['skl',{}],['ses',{}],['rad',{}],['byl',{}],['ted',{}]])d[k]??=v;d.nav??=0;d.prohry??=0;return d};
 const BOS=['brez','bvdo','kat','potap','novo','mernik','loutk','marg','sbor','zvoboss','opat','prvni'],poh=k=>!!ul.vid.n[k=='novo'?'zenich':k];
 const cl=n=>/^[aeiou]/i.test(n)?'an ':'a ',velke=s=>s[0].toUpperCase()+s.slice(1),RAD=['','first','second','third','fourth','fifth','sixth','seventh','eighth','ninth','tenth'];
@@ -15,9 +15,12 @@ export function stavX(){const d=pam(),p=d.posl||{},str=[0,1,2,3,4,5,6].filter(i=
 export function zapisPosl(G,v,kosti=0){if(G.zkus||G.dvur)return;const d=pam(),h=G.h,w=h.zbr[0],jm=w=>w&&(w.evo?EVO[w.id].n:ZB[w.id].n.toLowerCase()),b=G.boss&&!G.boss.dead?G.boss:null,vzd=e=>Math.hypot(e.x-h.x,e.z-h.z)-(['utok','beh','nap'].includes(e.st)?3:0);
  let z=null;if(!v)z=b&&vzd(b)<16?b.k:G.foes.filter(e=>!e.dead&&!(e.sn>0)&&E[e.k]).sort((a,c)=>vzd(a)-vzd(c))[0]?.k||null;if(z=='loutl')z='loutk';
  const hl=+(G.hlub||0),dal=(G.patro||0)*20+(G.mistC||G.vlnC||0),sp=spoje(G.D);d.posl={v:v?1:0,zab:z,zabB:z&&E[z]?.boss?1:0,rem:G.rem,zbr:w.id,zbrN:jm(w),patro:G.patro,kde:G.rez=='kobka'?G.kde:null,min:G.cas/60,pohrB:G.pohr||0,zabito:G.zab,mince:G.mincC||0,kosti,evoB:G.evoN||0,spoju:sp.length,spoj:sp.length?SP[sp[Math.random()*sp.length|0]][1]:null,zak:G.zak?popis(G.zak):null,zakH:G.zakH?1:0,hl,bosN:(G.bossi||[]).filter((_,i)=>i<(G.bossu||0)).pop()||null,rekord:dal>(d.dal||0)&&d.dal>0?1:0};
- if(z)d.zabK[z]=(d.zabK[z]||0)+1;d.dal=Math.max(d.dal||0,dal);d.hlub=Math.max(d.hlub||0,hl);d.posl.poProhre=v?d.prohry:0;d.prohry=v?0:d.prohry+1;d.vRade=v?(d.vRade||0)+1:0;d.nav++;d.ted={};uloz()}
+ if(z)d.zabK[z]=(d.zabK[z]||0)+1;d.dal=Math.max(d.dal||0,dal);d.hlub=Math.max(d.hlub||0,hl);d.posl.poProhre=v?d.prohry:0;d.prohry=v?0:d.prohry+1;d.vRade=v?(d.vRade||0)+1:0;d.nav++;d.ted={};sij();uloz()}
 // kdo na dvoře je: kovář a svíčkářka přijdou, až je hráč v podzemí potká, nebo po pár bězích
-export const jeTu=k=>{const b=ul.st.behy||0,u=ul.vid.u||{};return k=='kovar'?!!u.kovar||b>=2:k=='svickarka'?!!u.svickar||b>=3:k=='nell'?!ul.mat.konec2:k=='nastenka'?b>=1:true};
+export const jeTu=k=>{const b=ul.st.behy||0,u=ul.vid.u||{};return k=='kovar'?!!u.kovar||b>=2:k=='svickarka'?!!u.svickar||b>=3:k=='nell'?!ul.mat.konec2:k=='nastenka'?b>=1:NOVI[k]?!!pam().byl[k]:true};
+// obchodník, jeptiška a alchymista se stěhují po jednom: při každém návratu na dvůr nejvýš jeden, až na něj dojde v příběhu
+const NOVI={obchodnik:x=>x.behu>=3,jeptiska:x=>x.behu>=4&&x.pohB>=1,alchymista:x=>x.behu>=5&&x.str>=3};
+export function prichozi(){const d=pam(),x=stavX();for(const k in NOVI)if(!d.byl[k]&&NOVI[k](x)){d.byl[k]=1;d.priN=k;uloz();return k}return null}
 const mozne=(k,x)=>(HLASY[k]||[]).filter(r=>!x.ma(r.id)&&x.akt>=r.akt&&(!r.po||x.ma(r.po))&&(!r.kdy||r.kdy(x))).sort((a,b)=>b.v-a.v);
 export const noveho=(k,x=stavX())=>{const l=mozne(k,x),n=pam().ted[k]||0;return l.length&&(!n||l[0].v>=50&&n<3)?l[0].v>=50?2:1:0};
 const radky=(k,t)=>(Array.isArray(t)?t:t.split('\n')).map(s=>s.startsWith('- ')?{kdo:'ja',t:velke(s.slice(2))}:{kdo:k,t:velke(s)});

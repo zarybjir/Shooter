@@ -324,6 +324,13 @@ Velký zvon: puklý kus bronzu se srdcem.
 Large broken piece of a bronze church bell with its iron clapper lying across it, verdigris, hairline cracks. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
 ```
 
+### `trofej_zvoboss.glb`
+Zvoník: smotaný provaz s rukojetí a puklý zvonek.
+
+```text
+Thick frayed bell rope coiled into a heavy pile, its worn red-and-white woollen grip standing upright out of the coil, a small cracked bronze bell half swallowed by the rope, a jagged split in the bell with a dull ember-orange glow inside. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
 ### `trofej_sbor.glb`
 Shromáždění: zpěvník a svíce.
 

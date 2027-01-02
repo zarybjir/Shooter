@@ -1,6 +1,6 @@
 // Dvůr mezi běhy: zem, obloha a stavby (dům, křeslo u hrobu, studna, kovárna, kostnice se svícemi, loď v zatopeném hrobě, plot, terče). Lidé jsou v dvurLide.js, pravidla v dvur.js.
 // Rozměry jsou v jednotkách mapy, postavy měří asi 2,3. Souřadnice dvora: x doprava, z k jihu, střed je [0, 0].
-import{T,U,Kus}from'./jadro.js';
+import{T,U,Kus}from'./jadro.js';import{SIN_S}from'./trofeje.js';
 const{sin,cos,PI,abs,min,max,exp,hypot,floor}=Math,T2=2*PI,SV=[-1,1];
 const hl=(a,b,x)=>{x=min(1,max(0,(x-a)/(b-a)));return x*x*(3-2*x)},mix=(a,b,t)=>a+(b-a)*t;
 let sm=7;const R=()=>(sm=(sm*16807)%2147483647)/2147483647,j=v=>(R()-.5)*v;
@@ -10,12 +10,14 @@ const DR='#4a392a',DT='#2f241b',DS='#6b5845',OC='#5b5e64',OT='#34363a',MO='#a07a
 // ---------- místa ----------
 // hrob, který si vybrala Nell, a zatopený hrob převozníka jsou díry v zemi: [x, z, poloměr x, poloměr z]
 export const HROB=[-7.2,-1.5,.82,1.32],VODA=[7.6,6.2,3.1,1.65],STUD=[.6,-5.4];
+// síň trofejí stojí v řadě s plotem: kolem ní je zem rovná a bez trávy
+const sin_=(x,z)=>1-hl(4.9,6.2,hypot(x-SIN_S[0],z-SIN_S[1]));
 const ob=(q,x,z)=>(((x-q[0])/q[2])**4+((z-q[1])/q[3])**4)**.25;
 // vyšlapané cestičky: úsečky mezi místy
-const CES=[[0,1,.6,-4],[0,1,-3,-11.5],[0,1,-5.2,-2.6],[0,1,6.9,-3],[0,1,-7.6,2.7],[0,1,4,5],[-5.2,-2.6,-8.9,-8.4],[6.9,-3,8.6,0],[8.6,0,12.4,-.2],[0,1,.4,14],[-7.6,2.7,-10.6,4.4]];
+const CES=[[0,1,.6,-4],[0,1,-3,-11.5],[0,1,-5.2,-2.6],[0,1,6.9,-3],[0,1,-7.6,2.7],[0,1,4,5],[-5.2,-2.6,-8.9,-8.4],[6.9,-3,8.6,0],[8.6,0,12.4,-.2],[0,1,.4,14],[-7.6,2.7,-10.6,4.4],[1.2,-.5,2.4,-5],[2.4,-5,2.9,-8.6],[2.9,-8.6,3.4,-12]];
 const cest=(x,z)=>{let m=9;for(const[a,b,c,d]of CES){const ux=c-a,uz=d-b,t=min(1,max(0,((x-a)*ux+(z-b)*uz)/(ux*ux+uz*uz)));m=min(m,hypot(x-a-ux*t,z-b-uz*t))}return m};
-const holo=(x,z)=>max(1-hl(.45,1.15,cest(x,z)+.9*(fb(x*1.1,z*1.1)-.5)),1-hl(1.3,1.9,ob(HROB,x,z)+.5*(fb(x*2,z*2)-.5)),1-hl(1.12,1.45,ob(VODA,x,z)+.3*(fb(x*2,z*2)-.5)),1-hl(1.1,2.3,hypot(x-STUD[0],z-STUD[1])),.8*(1-hl(1.6,3.4,hypot(x-8.4,z+4.6))),.7*(1-hl(1.2,2.6,hypot(x+9.6,z-2.2))));
-export const vyskaD=(x,z)=>{const d=max(0,hypot(x*.82,z)-12),h=holo(x,z);return .05*fb(x*.6,z*.6)+(1-h)*(.03+.07*fb(x*1.9,z*1.9))-h*.02+hl(0,34,d)*(.2+1.5*fb(x*.07+4,z*.07))+.42*exp(-(((x+8.72)/.4)**2+((z+1.4)/.95)**2))*(.7+.6*fb(x*5,z*5))};
+const holo=(x,z)=>max(sin_(x,z),1-hl(.45,1.15,cest(x,z)+.9*(fb(x*1.1,z*1.1)-.5)),1-hl(1.3,1.9,ob(HROB,x,z)+.5*(fb(x*2,z*2)-.5)),1-hl(1.12,1.45,ob(VODA,x,z)+.3*(fb(x*2,z*2)-.5)),1-hl(1.1,2.3,hypot(x-STUD[0],z-STUD[1])),.8*(1-hl(1.6,3.4,hypot(x-8.4,z+4.6))),.7*(1-hl(1.2,2.6,hypot(x+9.6,z-2.2))));
+export const vyskaD=(x,z)=>{const d=max(0,hypot(x*.82,z)-12),h=holo(x,z);return .05*fb(x*.6,z*.6)+(1-h)*(.03+.07*fb(x*1.9,z*1.9))-h*.02-.06*sin_(x,z)+hl(0,34,d)*(1-sin_(x,z))*(.2+1.5*fb(x*.07+4,z*.07))+.42*exp(-(((x+8.72)/.4)**2+((z+1.4)/.95)**2))*(.7+.6*fb(x*5,z*5))};
 // zem: tráva, vyšlapaná hlína, v obrysu hrobů jsou díry; sn = sníh po otevření pole
 export function*zem(hrub,sn){const nx=hrub?88:132,nz=hrub?76:112,P=[],N=[],C=[],A=[],I=[],m=(u,a,s)=>a*Math.sinh(u*s)/Math.sinh(s);
  for(let q=0;q<=nz;q++)for(let i=0;i<=nx;i++){if(!i)yield;const x=m(i/nx*2-1,62,2.6),z=-2+m(q/nz*2-1,q/nz<.5?66:26,q/nz<.5?2.9:1.6),e=.04,y=vyskaD(x,z),a=(y-vyskaD(x+e,z))/e,b=(y-vyskaD(x,z+e))/e,l=hypot(a,1,b),h=holo(x,z),n=fb(x*2.3,z*2.3),s=sn?hl(.55,.2,h+.35*(n-.5)):0,tr=(1-h);P.push(x,y,z);N.push(a/l,1/l,b/l);

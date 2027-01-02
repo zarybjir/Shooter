@@ -96,7 +96,7 @@ export function herec(v,e,k,s,d,ground,nova){const K=v.K||priprav(v,k),P=POV[k],
  // 3) přechod setrvačností při každé změně klipu
  const klic=(ak?ak.jm+(K.novy?'*':''):'')+(cele<.5?'t':'');if(klic.replace('*','')!==K.klic||K.novy){if(Zb.n>0)zlom(Zb,N_);K.klic=klic.replace('*','')}K.novy=0;
  // škubnutí ranou: rychlost do páteře, hlavy a paží po směru rány
- if((e.rN||0)!==K.rN){K.rN=e.rN||0;const u=(e.rA||0)-a,q=min(1.2,(e.rS||.4)*1.25),x=cos(u)*q,z=-sin(u)*q,V=Zb.v,pr=(i,m)=>{V[i*3]+=x*m;V[i*3+2]+=z*m};pr(1,4);pr(2,7);pr(3,5);pr(4,7);V[2*3+1]+=(K.rN%2?1:-1)*q*4;V[6*3]+=x*6;V[10*3]+=x*6;V[NKO*3+1]-=q*.5}
+ if((e.rN||0)!==K.rN){K.rN=e.rN||0;const u=(e.rA||0)-a,q=min(2.6,(e.rS||.4)*3.1),x=cos(u)*q,z=-sin(u)*q,V=Zb.v,pr=(i,m)=>{V[i*3]+=x*m;V[i*3+2]+=z*m};pr(1,4);pr(2,7);pr(3,5);pr(4,7);V[2*3+1]+=(K.rN%2?1:-1)*q*4;V[6*3]+=x*6;V[10*3]+=x*6;V[NKO*3+1]-=q*.5}
  const k0=e.le||q_.ut?1:0;dojed(Zb,N_,d,e.sn>0?14:tu);
  {const c=ak&&!(e.sn>0)?ak.os||0:P.os||0;K.os=(K.os??c)+(c-(K.os??c))*min(1,d*12);const u=ak&&ak.rana&&!(e.sn>0)?1:0;K.sv=(K.sv??1)+((1-u)-(K.sv??1))*min(1,d*(u?14:7))}
  // 4) náklony nad klipem

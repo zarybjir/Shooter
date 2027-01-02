@@ -7,7 +7,7 @@ import{T,U,Dil,mPostava,mZeme}from'./jadro.js';import{P}from'./postavy.js';impor
 export function oci(C,sc,cam){
 C.fp=false;C.yaw=0;C.pitch=-.07;
 // obloha: přechod, hvězdy, měsíc a silueta na obzoru podle patra
-const nebe=new T.Mesh(new T.SphereGeometry(110,40,24),new T.ShaderMaterial({uniforms:{...U,uP:{value:0},uA:{value:new T.Color},uB:{value:new T.Color},uC:{value:new T.Color}},side:T.BackSide,depthWrite:false,vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.);}',fragmentShader:`uniform float uP,uCas;uniform vec3 uA,uB,uC;uniform sampler2D uDet;varying vec3 d;float h(vec2 p){return fract(sin(dot(p,vec2(12.99,78.23)))*43758.5);}float mr(vec2 p){return texture2D(uDet,p).r*.55+texture2D(uDet,p*2.3+.3).r*.3+texture2D(uDet,p*5.1+.7).a*.15;}
+const nebe=new T.Mesh(new T.SphereGeometry(110,40,24),new T.ShaderMaterial({uniforms:{...U,uP:{value:0},uA:{value:new T.Color},uB:{value:new T.Color},uC:{value:new T.Color}},side:T.BackSide,depthWrite:false,vertexShader:'varying vec3 d;void main(){d=position;gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.);}',fragmentShader:`uniform float uP,uCas;uniform vec3 uBoure;uniform vec3 uA,uB,uC;uniform sampler2D uDet;varying vec3 d;float h(vec2 p){return fract(sin(dot(p,vec2(12.99,78.23)))*43758.5);}float mr(vec2 p){return texture2D(uDet,p).r*.55+texture2D(uDet,p*2.3+.3).r*.3+texture2D(uDet,p*5.1+.7).a*.15;}
  // gotická silueta: věže se špicemi, štíty lodí
  // Každý úsek obzoru má loď, dvě věže s opěráky a jehlancovou střechu.
  vec3 mesto(vec3 c,vec3 b,float a,float y,float pocet,float z,float sila){
@@ -37,10 +37,21 @@ const nebe=new T.Mesh(new T.SphereGeometry(110,40,24),new T.ShaderMaterial({unif
   vec3 kamen=b*(.13+.28*(1.-smoothstep(.05,1.,v))+.04*step(.6,fract(x*42.)));
   return mix(c,kamen+vec3(.29,.089,.018)*jas*(.24+.65*nah),sila);
  }
- void main(){vec3 n=normalize(d),A=uA*uA,B=uB*uB;float a=atan(n.x,n.z),y=n.y;vec3 c;
+ vec3 bourkoveNebe(vec3 c,float a,float y){
+ if(uBoure.x<=0.)return c;
+ c*=1.-.26*uBoure.x;
+ if(uBoure.y>0.){
+  float smer=sin(floor(uBoure.z/17.3)*13.17)*2.6;
+  float x=abs(a-smer+.024*sin(y*49.)+.011*sin(y*113.)+.15*y);
+  float vetve=(1.-smoothstep(.001,.006,x))*smoothstep(.09,.24,y)*(1.-smoothstep(.45,.72,y));
+  c+=vec3(.54,.72,1.)*uBoure.y*(.11+.42*exp(-x*3.)+vetve*1.36);
+ }
+ return c;
+}
+void main(){vec3 n=normalize(d),A=uA*uA,B=uB*uB;float a=atan(n.x,n.z),y=n.y;vec3 c;
   if(uP<.5){vec2 p=n.xz/(abs(y)+.22);float o=mr(p*.11+vec2(uCas*.0016,uCas*.0007)),o2=mr(p*.11+vec2(uCas*.0016,uCas*.0007)+vec2(.012,-.02));vec3 m=normalize(vec3(-.4,.315,-.77));float l=distance(n,m);c=mix(B*1.1,A*.7,smoothstep(-.02,.5,y));float ob=smoothstep(.36,.68,o)*smoothstep(-.02,.2,y);vec3 sv=vec3(.62,.70,.82)*(.05+.55*exp(-l*2.6));c=mix(c,sv*(.35+1.6*max(0.,o-o2)*6.),ob*.85);float mk=1.-smoothstep(.088,.093,l);vec3 q=cross(m,vec3(0.,1.,0.));vec2 u=vec2(dot(n,normalize(q)),dot(n,cross(normalize(q),m)));c=mix(c,vec3(1.12,1.32,1.46)*(.22+1.1*mr(u*4.9+.2)),mk*(1.-ob*.75));c+=vec3(.5,.56,.66)*(exp(-l*9.)*.35+exp(-l*2.4)*.05);vec2 g=vec2(a*26.,y*30.),i=floor(g);if(h(i)>.95&&y>.14)c+=smoothstep(.09,.0,length(fract(g)-.5))*vec3(.5)*(1.-ob);
    c+=vec3(.085,.15,.22)*exp(-abs(y-.16)*8.);
-   c=mesto(c,B,a,y,29.,3.2,.72);
+   c=bourkoveNebe(c,a,y);c=mesto(c,B,a,y,29.,3.2,.72);
    c=mesto(c,B,a,y,15.,.51,.98);
   }
   else if(uP<1.5){vec2 p=n.xz/(abs(y)+.12);float k=mr(p*.16),k2=mr(p*.16+vec2(.015,-.02));c=mix(B*.55,A*.45,smoothstep(.0,.7,y))*(.4+k*.9+(k-k2)*5.);float r=abs(fract(a*2.55+.5)-.5)*2.;c*=mix(1.,.45,smoothstep(.86,1.,r));float s=h(vec2(floor(a*14.),3.)),t=abs(fract(a*14.)-.5)*2.;if(y>.6-s*.34+t*.32)c=A*.35*(.6+k);}
@@ -49,7 +60,7 @@ const nebe=new T.Mesh(new T.SphereGeometry(110,40,24),new T.ShaderMaterial({unif
   else if(uP>3.5){vec2 p=n.xz/(abs(y)+.12);float k=mr(p*.2),k2=mr(p*.2+vec2(.02,-.02));c=mix(B*.8,A*.6,smoothstep(.0,.7,y))*(.4+k*.9+(k-k2)*7.);vec2 g=vec2(a*24.,y*22.),i=floor(g);if(h(i)>.9)c+=vec3(.5,.36,.34)*smoothstep(.16,.0,length(fract(g)-.5))*(.4+.6*sin(uCas*1.4+h(i)*40.));}
   else if(uP>2.5){vec2 p=n.xz/(abs(y)+.2);c=mix(B*.9,vec3(.05,.17,.17),smoothstep(-.02,.8,y));float w=abs(mr(p*.5+uCas*.012)-mr(p*.5-uCas*.01+.4));c+=vec3(.25,.5,.42)*pow(max(0.,1.-w*7.),4.)*smoothstep(.15,.9,y)*.7;float r=mr(vec2(a*2.2,uCas*.012));c+=vec3(.06,.16,.14)*smoothstep(.5,.72,r)*smoothstep(-.05,.5,y);c=mesto(c,B,a,y,21.,1.9,.6);}
   else{float t=fract(a*2.0),k=abs(t-.5)*2.,vy=.62-k*k*.42;c=mix(B*.5,A*.35,smoothstep(.0,.9,y));float zd=mr(vec2(a*3.,y*2.));c*=.6+.7*zd;if(y<vy-.12&&k<.3){float rr=length(vec2(k,max(0.,y-.22)*1.05));if(rr<.285){vec2 q=vec2(t*16.,y*26.);float ol=min(abs(fract(q.x)-.5),abs(fract(q.y)-.5));vec3 g=mix(vec3(.55,.42,.24),.5+.5*cos(6.28*(h(floor(q+.5))+vec3(0.,.33,.67))),.16);c=g*g*.42*smoothstep(.285,.27,rr)*smoothstep(.0,.03,abs(k-.0)-.0)*smoothstep(.0,.09,ol)*smoothstep(-.05,.3,y)*(.6+.4*zd);}}c*=mix(1.,.35,smoothstep(.8,.95,k)*step(k,.99));if(y>vy)c*=.45;c*=smoothstep(1.05,.35,y);}
-  c=mix(c,B*vec3(.6,.9,1.02),(1.-smoothstep(-.03,.15,y))*.94);gl_FragColor=vec4(c,1.);}`}));nebe.renderOrder=1.5;// až po zdech, ať se nepočítá pod nimi
+  if(uP>2.5&&uP<3.5)c=bourkoveNebe(c,a,y);c=mix(c,B*vec3(.6,.9,1.02),(1.-smoothstep(-.03,.15,y))*.94);gl_FragColor=vec4(c,1.);}`}));nebe.renderOrder=1.5;// až po zdech, ať se nepočítá pod nimi
 nebe.frustumCulled=false;nebe.visible=false;sc.add(nebe);
 // zbraň v ruce: vlastní materiál, který se kreslí vždy před scénou
 const bl=m=>new T.ShaderMaterial({uniforms:U,side:m.side,fragmentShader:m.fragmentShader,vertexShader:m.vertexShader.replace(/gl_Position=projectionMatrix\*viewMatrix\*w;/,'gl_Position=projectionMatrix*viewMatrix*w;gl_Position.z=gl_Position.z*.03-gl_Position.w*.97;')}),mt=bl(mPostava),V={},dil=(k,g)=>V[k]||(V[k]=new Dil(sc,g.clone(),3,{mat:k==="lebk"?kuze(mt,.14):(k==="brok"||k==="svice"||k==="puska"||k==="hromn")?povrch(mt,k):mt,bezStinu:1}));

@@ -26,18 +26,18 @@ void main(){float t=uT-a0.w,L=a1.w,p=t/L;if(t<0.||p>=1.){gl_Position=vec4(2.,2.,
  else{x.y-=.5*g*t*t;v.y-=g*t;x.y=max(x.y,ze+.02);}
  float tu=a4.z*(1.-exp(-t*2.5));x+=tu*vec3(sin(t*3.1+rn*40.)+.5*sin(t*7.3+rn*91.),.5*sin(t*2.3+rn*70.),cos(t*2.7+rn*55.)+.5*cos(t*6.1+rn*33.));
  float s=mix(a3.x,a3.y,1.-(1.-p)*(1.-p));vec2 q=position.xy,o;vec3 vc=(viewMatrix*vec4(x,1.)).xyz;
- if(ty==2.||ty==5.||ty==7.){vec2 d=(viewMatrix*vec4(v,0.)).xy;float l=length(d);d=l>.001?d/l:vec2(0.,1.);if(ty==7.){l*=smoothstep(0.,.25,p);d=normalize(d+vec2(d.y,-d.x)*.35*sin(t*5.+rn*30.));}o=d*q.y*(s+l*a5.y)+vec2(-d.y,d.x)*q.x*s;}
+ if(ty==2.||ty==5.||ty==7.){vec2 d=(viewMatrix*vec4(v,0.)).xy;float l=length(d);d=l>.001?d/l:vec2(0.,1.);if(ty==7.){l*=smoothstep(0.,.25,p);d=normalize(d+vec2(d.y,-d.x)*.35*sin(t*5.+rn*30.));}o=d*q.y*(s+l*a5.y*(ty==7.?.8:.42))+vec2(d.y,-d.x)*q.x*s;/* pravotočivě, zrcadlený čtverec by grafika zahodila */}
  else{float a=rn*6.2832+a5.z*t,c=cos(a),n=sin(a);o=mat2(c,n,-n,c)*(ty==8.||ty==4.?q*vec2(.5,1.):q)*s;}
  vW=x+vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0])*o.x+vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1])*o.y;vK=vec3(ze,s,rn);vc.xy+=o;vH=vc.xy-(viewMatrix*vec4(uHr.xyz,1.)).xy;vQ=q;vC=vec4(a2.rgb*a2.rgb*(a2.rgb*.31+.69),a4.w);vI=vec4(ty,p,a2.w,length(vc));gl_Position=projectionMatrix*vec4(vc,1.);}`;
 const FS=LIT+`uniform float uZt;uniform sampler2D uKn;uniform vec4 uHr;varying vec2 vQ,vH;varying vec4 vC,vI;varying vec3 vW,vK;
 vec4 snim(float z,float p){float f=clamp(p,0.,1.)*30.99,i=floor(f);vec2 q=vQ*.485+.5;q.y=1.-q.y;vec2 a=vec2(mod(i,8.),floor(i/8.)+z),b=vec2(mod(i+1.,8.),floor((i+1.)/8.)+z);vec2 A=(a+q)/8.,B=(b+q)/8.;return mix(texture2D(uKn,vec2(A.x,1.-A.y)),texture2D(uKn,vec2(B.x,1.-B.y)),f-i);}
 // barva žáru podle tepla: od tmavé přes sytou k bílé, základ dává barva částice
-vec3 zar(float t,vec3 c){vec3 s=c/max(.001,max(c.r,max(c.g,c.b)));vec3 n=s*s*vec3(1.,.8,.8);return n*smoothstep(.04,.45,t)*.5+s*s*smoothstep(.3,.8,t)*1.25+(s+(1.-s)*vec3(.85,.62,.28))*smoothstep(.7,1.05,t)*3.2;}
+vec3 zar(float t,vec3 c){vec3 s=c/max(.001,max(c.r,max(c.g,c.b)));vec3 n=s*s*vec3(1.,.8,.8);return n*smoothstep(.04,.45,t)*.16+mix(s*s,s,.4)*smoothstep(.34,.82,t)*1.2+(s+(1.-s)*vec3(.85,.62,.28))*smoothstep(.7,1.05,t)*3.2;}
 vec3 svet(vec4 k){vec2 z=vW.xz;return li(uAmb)*1.7*(.35+.8*k.g)+li(uKeyC)*(k.g*.75+k.b*.35)*.85+sv(z)*(.55+.9*k.g+.5*k.b)*1.25;}
 void main(){float ty=vI.x,p=vI.y,s=vK.y,rn=vK.z,a=vC.a;vec3 c=vC.rgb,o=vec3(0.);float A=0.,r=length(vQ);float bl=smoothstep(.5,3.8,vI.w)*mix(1.,.3,uHr.w*smoothstep(2.1,.5,length(vH))),so=smoothstep(0.,max(.04,s*.45),vW.y-vK.x+.03);
  if(ty<.5){vec4 k=snim(4.,.08+p*.9);float f=smoothstep(0.,.1,p)*(1.-smoothstep(.45,1.,p));A=pow(k.a,mix(2.4,1.15,smoothstep(.2,1.2,s)))*a*f*so;o=c*svet(k)*A;o+=zar(clamp(k.r*vI.z*1.6-p*1.5,0.,1.),vec3(1.,.42,.12))*A*1.3;}
  else if(ty<1.5){float g0=exp(-r*r*3.2)*smoothstep(1.,.7,r);vec4 k=mix(vec4(clamp(1.15-p*1.1-r*.5,0.,1.),.7,.7,g0),snim(0.,p),smoothstep(.12,.75,s));float f=1.-smoothstep(.72,1.,p);A=k.a*a*f*so;float t=clamp(k.r*1.12-p*.42+.06,0.,1.)*(.55+.45*k.b+.2*k.g);o=vec3(.022,.018,.017)*svet(k)*A*2.+zar(t,c)*A*(1.15-.5*p);A*=mix(.85,.97,p)*(1.-.18*t);}
- else if(ty<2.5){float w=1.-abs(vQ.x),y=vQ.y*.5+.5;float h=w*w*smoothstep(0.,.9,y)*smoothstep(1.,.88,y);vec3 q=mix(mix(c,vec3(1.),.65),c*vec3(1.,.55,.4),smoothstep(.0,.75,p));o=q*h*(1.-p*p)*9.*a;}
+ else if(ty<2.5){float w=1.-abs(vQ.x),y=vQ.y*.5+.5;float h=w*w*smoothstep(0.,.9,y)*smoothstep(1.,.88,y);vec3 q=mix(mix(c,vec3(1.),.65),c*vec3(1.,.55,.4),smoothstep(.0,.75,p));o=q*h*(1.-p*p)*5.5*a;}
  else if(ty<3.5){float g=exp(-r*r*5.5)*smoothstep(1.,.6,r),b=.55+.45*sin(p*38.+rn*50.);o=mix(c,vec3(1.),.25)*g*b*smoothstep(0.,.08,p)*(1.-p)*4.2*a;}
  else if(ty<4.5){float an=atan(vQ.y,vQ.x),e=.72+.2*sin(an*3.+rn*20.)+.12*sin(an*5.+rn*61.);if(r>e)discard;float f=step(0.,vQ.x+vQ.y*(rn-.5)*2.);A=a*(1.-smoothstep(.75,1.,p));vec4 k=vec4(0.,.3+.6*f,.4+.3*f,1.);o=c*svet(k)*A*1.2;o+=vec3(1.,.38,.08)*vI.z*max(0.,1.-p*2.2)*3.*A;}
  else if(ty<5.5){float y=vQ.y*.5+.5,w=.16+.84*smoothstep(0.,.85,y)*smoothstep(1.,.86,y),d=abs(vQ.x)/w;if(d>1.)discard;A=smoothstep(1.,.6,d)*a*(1.-smoothstep(.8,1.,p));float g=pow(max(0.,1.-length(vec2(vQ.x/w-.3,y*2.-1.5))),3.);o=(c*svet(vec4(0.,.7,.6,1.))+g*.5*(li(uKeyC)*.4+sv(vW.xz)))*A;}
