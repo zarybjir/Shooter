@@ -24,6 +24,8 @@ export const TEMATA_H=[
 {smena:[{drobek:3,krysa:1},{havir:2,kostra:1}],zeny:[{drobek:3},{solna:2,strel:1}],plyn:[{nafouk:3,drobek:1},{havir:3}],sul:[{netopyr:2,drobek:2},{solna:3,havir:1}],vyplata:[{drobek:3,krysa:2},{havir:2,solna:1}],voziky:[{krysa:4,drobek:1},{havir:1,rakvar:2}]},
 {nocni:[{drobek:3,lebka:1},{topic:1,novic:3}],odlitky:[{drobek:3,krysa:1},{odlitek:3}],straz:[{netopyr:3,drobek:1},{novic:3,svicnik:1}],koks:[{lebka:2,drobek:2},{topic:2,novic:1}],lana:[{nafouk:2,drobek:2},{vazac:3,novic:1}],pruvod:[{krysa:3,drobek:1},{svicnik:1,novic:3,vazac:1}]}];
 const vaha=o=>{const s=Object.values(o).reduce((a,b)=>a+b,0);let u=rn()*s;for(const k in o)if((u-=o[k])<=0)return k;return Object.keys(o)[0]};
+// Krypty: na každém patře zvoní aspoň ve dvou houfech někdo, kdo budí nepohřbené, jinak by na hřbitově nebyl důvod pohřbívat
+function zvonici(H){const L=H.filter(g=>!g.prv&&g.m.dal>1&&g.dr.length>5&&!g.dr.includes('zvonik'));for(let n=2-H.filter(g=>g.dr.includes('zvonik')).length;n>0&&L.length;n--){const g=los(L);L.splice(L.indexOf(g),1);const i=g.dr.findIndex(k=>['kostra','strel','pes','pavouk'].includes(k));i>=0&&g.dr.filter(k=>k!='zvonik'&&['kostra','strel','pes','pavouk','reznik'].includes(k)).length>1?g.dr[i]='zvonik':g.dr.push('zvonik')}}
 // rozepíše houfy: kde stojí, kolik jich je a z čeho. P.zony jsou místa pro boj, P.misto(m,r,o) najde volný bod.
 export function rozpis(P,kde,pr=PRAVIDLA){const T=TEMATA_H[kde],[a,b]=mich(Object.keys(T));P.tema=[a,b];
  const Z=P.M.filter(m=>m.typ=='boj'||m.typ=='straz'),N=ri(pr.nepratel[0]+4,pr.nepratel[1]-4),pl=new Map(Z.map(m=>[m,(m.ploch||200)**.8*(m.dal<2?.55:m.typ=='straz'?1.15:1)])),H=[];
@@ -37,6 +39,7 @@ export function rozpis(P,kde,pr=PRAVIDLA){const T=TEMATA_H[kde],[a,b]=mich(Objec
  // dorovnání do mezí
  for(let i=0;i<400;i++){const c=H.reduce((p,g)=>p+g.n,0);if(c>=pr.nepratel[0]+2&&c<=pr.nepratel[1]-2)break;const g=los(H.filter(g=>!g.prv));if(!g)break;g.n=max(4,min(17,g.n+(c<pr.nepratel[0]+2?1:-1)))}
  const zv=new Set;for(const g of H){const[h,t]=T[g.prv?(T.hroby?'hroby':a):rn()<.62?a:b],nt=g.prv?0:max(1,round(g.n*rs(.13,.22)));for(let i=0;i<g.n-nt;i++)g.dr.push(vaha(h));for(let i=0;i<nt;i++){let k=vaha(t);if(k=='zvonik'&&zv.has(g.m))k=Object.keys(t).find(q=>q!='zvonik')||k;if(k=='zvonik')zv.add(g.m);g.dr.push(k)}g.tez=t}
+ if(kde==0)zvonici(H);
  const v=mich(H.filter(g=>!g.prv&&g.m.dal>1&&g.m.typ!='straz')).slice(0,ri(...pr.vudci));for(const g of v)g.vud=1;const st=H.find(g=>g.m.typ=='straz');if(st)st.straz=1;P.houfy=H;/* téma místa pro posily bosse a hudbu */P.tmz=new Map(H.map(g=>[g.m,T[a]]))}
 // kontrola: vrátí seznam porušených pravidel, prázdný znamená v pořádku
 export function over(P,pr=PRAVIDLA){const z=[],mez=(n,[a,b],t)=>{if(n<a||n>b)z.push(`${t}: ${n}, má být ${a==b?a:a+' až '+b}`)},M=P.M,typ=t=>M.filter(m=>m.typ==t).length,ve=P.veci||[],H=P.houfy||[];
