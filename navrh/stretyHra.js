@@ -129,7 +129,7 @@ function zboril(z){for(const v of z.stena){v.vrak=1;S.ob=S.ob.filter(o=>o.st!=v)
 function spust(z){const G=C.G,g=skup(z);if(z.st!='ceka'||C.pl.uzavreno()||!g)return;if(g.l.length){C.pl.vzbud(g);return}g.st='bdi';if(!G.akt.includes(z.m))C.pl.zacniZ(z.m);vzbuzen(g)}
 // ---------- rozhraní pro planHra.js ----------
 const zSk=g=>g?.str!=null?vsechny()[g.str]:null;
-function vzbuzen(g){const z=zSk(g);if(!z||z.st!='ceka')return;z.st='bezi';if(!z.zac){z.zac=1;dal(z,0);if(z.odm)g.vud=1;/* ve střetu jich padne víc než v houfu, zkušeností a mincí za patro má zůstat stejně: korist (vlny.js) začne ubírat dřív */if(!prv()&&C.G.V)C.G.V.ko=max(C.G.V.ko||0,.9*(18+5.5*C.G.vi));DR[z.d].start?.(z)}else z.t=0}
+function vzbuzen(g){const z=zSk(g);if(!z||z.st!='ceka')return;z.st='bezi';if(!z.zac){z.zac=1;dal(z,0);if(z.odm)g.vud=1;DR[z.d].start?.(z)}else z.t=0}
 function osad(){const G=C.G,P=S.plan;G.stt=null;if(!P?.strety)return;G.stt={l:P.strety.map(s=>({...s,st:'ceka',f:0,t:0})),get ted(){return this.l.find(bezi)?.d}};(G.sttD||(G.sttD=[]))[G.patro%3]=P.strety.map(s=>s.d);if(!G.zkus&&!G.obn){ul.sttM=G.sttD.flat().filter(Boolean);uloz()}
  for(const z of G.stt.l){const g=skup(z);g.l.forEach(tuhy);if(z.d=='smecky')g.l.forEach((e,i)=>{e.stA=i<z.na?1:0;e.st='jde'});if(z.d=='pruvod'){/* kdo ještě nevyšel, na patře není */const s=new Set(g.l);G.spi=G.spi.filter(e=>!s.has(e))}if(z.d=='rakev')G.body.push({typ:'odmena',odm:'relikvie',x:z.x,z:z.z,p:0,m:z.m,s:G.patro+'.rk'});if(['hroby','oblehani'].includes(z.d)||z.d=='rakev'){const b=G.body.find(b=>hypot(b.x-z.x,b.z-z.z)<1.2);if(b){b.strI=z.i;z.navnada=1}}}}
 // po načtení uložené hry: co je vyčištěné, zůstane vyčištěné

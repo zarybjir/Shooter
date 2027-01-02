@@ -34,7 +34,7 @@ pohrbeno(n,c){const G=C.G,h=G.h;if(!c)return;const{x,z}=c;
 // neležel dost dlouho: místo nepřítele vyletí lebky; true = nevstane
 vstane(c){if(!u('nedopsane'))return false;for(let i=0;i<5;i++){const a=i*1.257;str(c.x,c.z,a,4.2*sil(),{typ:'lebka',s:undefined,vx:sin(a)*13,vz:cos(a)*13,r:.45,t:2.6,m:2.6,nav:8,bum:1.6})}ruch('lebk');C.kour(c.x,.4,c.z,8,.8,'#cfe6d8',4);return true},
 vybuch(x,z,r,d,o){const G=C.G;if(!u('propadlina')||o.zly||o.dv||r<1.4||!G.boj||R()>.13||!jde('propadlina',1))return;const S=C.S;if(S.dl(x/2|0,z/2|0)!=1||hypot(x-G.h.x,z-G.h.z)<2||G.jamy.some(j=>hypot(j.x-x,j.z-z)<3.2)||S.blizko(x,z).some(o=>hypot(o.x-x,o.z-z)<o.r+1.2))return;const v=G.jamy.filter(j=>j.um);if(v.length>3){const j=v.find(j=>!j.p.length);if(!j)return;G.jamy=G.jamy.filter(q=>q!=j)}C.jam.otevri({x,z}).um=1;ruch('hrob');C.kour(x,.3,z,10,1,['#4a3c2e','#3a3028'],6)},
-mince(n){const G=C.G;if(u('lichvar')&&G.boj)C.zar(1.6*n);if(u('dan'))G.xp+=n*1.4},
+mince(n){const G=C.G;if(u('lichvar')&&G.boj)C.zar(1.6*n);if(u('dan'))C.zkus(n*.8)},
 // rána, kterou hrdina zaplatí mincemi
 uhrad(k){const G=C.G,h=G.h;h.zrU=k;if(!u('uplatek'))return false;const c=Math.round((5+(G.upl||0))*(1+.5*max(0,(G.hlub||1)-1)));if(G.mince<c)return false;G.mince-=c;G.upl=(G.upl||0)+3;h.inv=.7;ruch('mince');C.jiskry(h.x,1.2,h.z,14,'#e8d8a8',12);C.ui.mince(G);return true},
 kouzlo(){const G=C.G,h=G.h;if(u('inkoust')){h.hp=max(1,h.hp-2);C.ui.zdravi(G);ztrata(2)}if(u('zpevnik')){h.zpN=G.t<(h.zpT||0)?min(3,(h.zpN||0)+1):0;h.zpT=G.t+5}},

@@ -20,7 +20,7 @@ export const mira=(k,v)=>k=='spec'?1.5*(1+.03*v):k=='rana'?(q=>1.13*(.82+.13*q+.
 // násobek zranění v souboji s bossem, srovnává je na jejich patře (měřeno: node nastroje/turnaj.js plan=zaklad, celé běhy; plan=bossove má slabší výbavu a souboje vycházejí delší)
 export const BOSS_U={kat:.52,loutk:.52,mernik:.5,marg:.35,opat:.5,prvni:.6,sbor:.56,bvdo:.7,brez:.73,zvoboss:.43,novo:1.2,potap:.9,provaz:1.7,hrobar:1.5};
 // podíl zdraví bosse v jeho síni: souboj má dvě fáze, celý má trvat 50 až 75 vteřin podle patra, měřeno robotem (v hlídce platí celé zdraví)
-export const BOSS_H={brez:1.95,novo:1.10,potap:.74,bvdo:.67,loutk:.94,mernik:.72,kat:.74,sbor:.67,marg:.96,zvoboss:.60,opat:.50};
+export const BOSS_H={brez:1.6,novo:.92,potap:.74,bvdo:.67,loutk:.94,mernik:.72,kat:.74,sbor:.67,marg:.96,zvoboss:.60,opat:.50};
 export const cl=(v,a,b)=>v<a?a:v>b?b:v,uh=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,los=a=>a[R()*a.length|0],D=(a,b)=>hypot(a.x-b.x,a.z-b.z),mich=a=>{for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 // náhodný výběr podle vah {klíč: váha}
 export const vaha=o=>{let s=0;for(const k in o)s+=o[k];s*=R();for(const k in o)if((s-=o[k])<0)return k;return Object.keys(o)[0]};

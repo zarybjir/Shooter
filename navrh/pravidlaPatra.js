@@ -9,7 +9,7 @@ export const PRAVIDLA={
  odbocky:[3,4],     // z toho slepá ramena
  okruhy:2,          // nejmíň tolik okruhů v síti cest
  kram:[1,1],udalost:[1,1],poklad:[1,1],
- truhly:[4,4],truhlyMimo:2, // truhly celkem a kolik nejmíň mimo hlavní cestu
+ truhly:[2,3],truhlyMimo:1, // truhly celkem a kolik nejmíň mimo hlavní cestu
  leceni:[1,2],      // studna nebo oltář
  nepratel:[90,130], // běžní nepřátelé v houfech (u střetů i ti, kdo přijdou až v průběhu)
  vudci:[2,3],vzacny:[1,1],
