@@ -50,12 +50,13 @@ function krok(e,dt){const G=C.G,h=G.h,p=e.pr;if(!p){e.st='jde';return}e.nehm=.1;
 function konec(e){const G=C.G;e.skr=0;e.mdl=MDL[e.k];G.prom=null;e.pr=null;e.nehm=0;e.novy2=1;e.ak='';vol(e,.35);C.ui.vzal(VETA[e.k],true)}
 // obr, který má proměnu před sebou, před ní na kolena nepadne
 const zadrz=e=>{if(!MDL[e.k]||e.f2||e.dead)return false;e.hp=max(1,e.max*(e.pf||.5)*.85);return true};
+// maska letí k Řezníkovi, i když je omráčený a jeho chování stojí
+function vzdy(dt){const e=C.G.boss,m=e?.msk;if(!m||e.dead||C.G.prom)return;m.t+=dt;if(m.st=='let'){const b=atan2(e.x-m.x,e.z-m.z);m.x+=sin(b)*26*dt;m.z+=cos(b)*26*dt;if(hypot(e.x-m.x,e.z-m.z)<1.6){m.st='nas';m.t=0;e.st='omr';e.t=2.6;e.y=0;e.jidlo=null;ruch('lustr');ruch('retez');C.stopni(.08);C.otres(1.1);C.jiskry(e.x,4.6,e.z,22,'#ffe0b0',15);C.ui.vzal('Muzzled')}}}
 // ---------- druhá fáze ----------
 const F2={
 // Řezník: skok s dopadem (červený) a kousnutí (zlaté). Zásah kousnutím ho nasytí. S maskou na tváři nekouše ani nežere.
 brez(e,dt,d,a,c){const G=C.G,h=G.h,m=e.msk,nas=m?.st=='nas';
- if(m){m.t+=dt;if(m.st=='let'){const b=atan2(e.x-m.x,e.z-m.z);m.x+=sin(b)*26*dt;m.z+=cos(b)*26*dt;if(hypot(e.x-m.x,e.z-m.z)<1.6){m.st='nas';m.t=0;e.st='omr';e.t=2.6;e.y=0;e.jidlo=null;ruch('lustr');ruch('retez');C.stopni(.08);C.otres(1.1);C.jiskry(e.x,4.6,e.z,22,'#ffe0b0',15);C.ui.vzal('Muzzled')}}
-  else if(nas&&e.st=='jde'&&m.t>7.5){/* strhne ji a odhodí */const b=a+PI/2*e.sm,q=C.vArene(e.x+sin(b)*5,e.z+cos(b)*5);m.st='zem';m.x=q[0];m.z=q[1];m.t=0;m.od=1;ruch('lustr');ruch('vrceni');C.otres(.7);nap(e,.6,0,false,e.ak='skok2');return true}}
+ if(m){if(nas&&e.st=='jde'&&m.t>7.5){/* strhne ji a odhodí */const b=a+PI/2*e.sm,q=C.vArene(e.x+sin(b)*5,e.z+cos(b)*5);m.st='zem';m.x=q[0];m.z=q[1];m.t=0;m.od=1;ruch('lustr');ruch('vrceni');C.otres(.7);nap(e,.6,0,false,e.ak='skok2');return true}}
  if(e.st=='jde'&&e.t<0&&!nas){const s=e.novy2?1:R();if(e.novy2||s<.5){e.novy2=0;e.i=0;e.ak=e.ak=='skok2'||d<4.5&&R()<.6?'skus':'skok2';nap(e,e.ak=='skus'?.62:.55,e.ak=='skus'?6:0,e.ak=='skus',e.ak);return true}}
  if(e.ak=='skus'){if(e.st=='nap'){toc(e,a,dt,e.t>.16?11:0);if(e.t<=0){e.st='utok';e.t=.3;ruch('vrceni')}return true}
   if(e.st=='utok'){e.wx=sin(e.a)*19;e.wz=cos(e.a)*19;if(!e.zas&&d<e.r+1.3){e.zas=1;const v=C.uder(e);if(v=='par')return true;if(v=='zas'){e.hp=min(e.max*.6,e.hp+e.max*.04);ruch('leci');C.ui.vzal('He has eaten')}e.t=min(e.t,.08)}if(e.t<=0){if(++e.i<2)nap(e,.42,6,true,'skus');else odd(e,1)}return true}}
@@ -97,4 +98,4 @@ function zhas(e){const L=e.rez;if(!L?.length)return;if(!C.sim)for(const r of L)f
 // lopata: maska na zemi a zabodnutá noha
 function lopata(h,uv,ds,sh){const e=C.G.boss;if(!e||e.dead)return;const m=e.msk;if(m?.st=='zem'&&m.t>.6&&!sh.has(m)&&uv(m,D(m,h)-.9,ds+.3)){sh.add(m);m.st='let';m.t=0;ruch('parir');ruch('lustr');C.stopni(.06);C.otres(.7,h.a);C.vy.vrat(15)}
  const u=e.uv;if(u&&!sh.has(u)&&uv(u,D(u,h)-1.1,ds+.4)){sh.add(u);usekni(e)}}
-return{zacni,krok,konec,zadrz,F2,lopata,vzduch,usekni,je:e=>!!MDL[e.k]}}
+return{zacni,krok,vzdy,konec,zadrz,F2,lopata,vzduch,usekni,je:e=>!!MDL[e.k]}}

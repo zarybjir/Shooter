@@ -34,7 +34,7 @@ function kresli(dt,t){const G=C.G,e=G.prom,b=G.boss;if(e&&zk!=e&&best.ziv.get(e)
   if(q.st==0){const v=best.ziv.get(B);if(!v||!v.root.visible)continue;v.root.updateMatrixWorld(true);naKosti(v,q,q.b);q.d.dej(M);if(!B.pr||B.pr.t>=q.t)pust(q,B);continue}
   if(m&&q.st==2&&m.st!='zem'){/* maska letí zpátky nebo sedí na tváři */if(m.st=='let'){q.p.set(m.x,vyska(m.z)+1.2+min(3.4,m.t*9),m.z);q.q.premultiply(Q.setFromAxisAngle(V.set(1,0,0),dt*14))}else{const v=best.ziv.get(B);if(v){v.root.updateMatrixWorld(true);q.d.dej(naKosti(v,q,q.b));q.nas=1;continue}}}
   else if(m&&q.nas&&m.st=='zem'){q.nas=0;const v=best.ziv.get(B);if(v){naKosti(v,q,q.b);q.pol=q.dop=q.kl=0;pust(q,B)}}
-  let_(q,dt);if(!C.na(q.p.x,q.p.z,3))continue;M.compose(q.p,q.q,V.set(q.s,q.s,q.s));if(q.lat&&q.pol)M.premultiply(S_.makeTranslation(0,q.p.y,0)).premultiply(N.makeScale(1,.35,1)).premultiply(S_.makeTranslation(0,-q.p.y*.35,0).multiply(N.makeTranslation(0,0,0)));q.d.dej(M);
+  let_(q,dt);if(!C.na(q.p.x,q.p.z,3))continue;M.compose(q.p,q.q,V.set(q.s,q.s,q.s));if(q.lat&&q.pol)M.premultiply(S_.makeTranslation(0,q.p.y,0)).premultiply(N.makeScale(1,.35,1)).premultiply(S_.makeTranslation(0,-q.p.y*.35,0).multiply(N.makeTranslation(0,0,0)));q.d.dej(M,q.st==2&&!(m&&m.st!='zem'));
   // maska, kterou jde vrátit, svítí jako věc k použití
   if(m&&m.st=='zem'&&q.st==2&&!B.dead&&!B.klek)C.zarV?.(m.x,m.z,'#ffd9a0',3)}
  // tlakové vlny vzduchu: kupole ohýbá obraz a žene prach

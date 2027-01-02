@@ -318,7 +318,7 @@ float lom(vec3 p){return .67*smog(p*9.)+.24*smog(p*23.)+.09*smog(p*58.);}
     const telo=new T.Mesh(h,mt(a.vs,a.fs,u)),stin=new T.Mesh(h,mt(a.vs,a.hl,u));
     for(const q of[telo,stin])q.visible=q.frustumCulled=false;te.sc.add(telo);te.stin.add(stin);
     // m převádí klidové souřadnice kusu (od jeho středu) do světa
-    return{telo,stin,u,c,ext,O,dej(m){for(let i=0;i<K.length;i++)K[i].multiplyMatrices(m,T_[i]);telo.visible=stin.visible=te.obrVid=true}}
+    return{telo,stin,u,c,ext,O,dej(m,lezi){if(!lezi||!this.lez)for(let i=0;i<K.length;i++)K[i].multiplyMatrices(m,T_[i]);this.lez=lezi;telo.visible=true;/* ležící kus stín skoro nemá, ušetří druhé kreslení */if(!lezi)stin.visible=te.obrVid=true}}
    })
   },
   nacti(k){
