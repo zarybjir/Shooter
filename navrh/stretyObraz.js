@@ -8,7 +8,7 @@ dil('strRakev',k=>{const T=[[-.5,-1.35],[.5,-1.35],[.74,.3],[.44,1.35],[-.44,1.3
 function kresli(X,sv,na,c0,zare){const G=C.G,l=G.stt?.l;if(!l)return;const t=G.t,vid=(x,z)=>S.vis?.[S.i(x/2|0,z/2|0)]>.4;
  for(const z of l){
   if(z.d=='rakev'){if(na(z.x,z.z,4)&&vid(z.x,z.z)){d.strRakev.dej(z.x,0,z.z-.9,1);if(z.st!='hotovo')sv.dej(z.x,z.z-.4,5,'#ffd08a',.8+.15*sin(c0*3))}continue}
-  if(z.moh&&z.st!='hotovo'){const n=(z.nep||0)*(z.cas?1.6:1);z.moh.forEach((v,i)=>{if(!v.ud)v.nz=n?sin(c0*31+i*2)*.05*n*(.5+.5*sin(c0*3+i)):0})}
+  if(z.moh&&z.st!='hotovo'){const n=(z.nep||0)*(z.cas?1.6:1);z.moh.forEach((v,i)=>{if(v.ud)return;v.sy0??=v.sy;v.sy=v.sy0*(1+(n?sin(c0*27+i*2)*.2*n*(.5+.5*sin(c0*3+i)):0))})}
   if(z.stena&&z.nep&&!z.hr)z.stena.forEach((v,i)=>v.nz=sin(c0*52+i*2)*.012*z.nep);
   if(z.hr&&z.st!='hotovo'){for(const q of z.hr){if(q.st||!na(q.x,q.z,3))continue;/* hromada se před složením začne chvět a zvedat */const u=max(0,1-q.t/1.3);d.hrbKosti.dej(q.x+sin(c0*47)*.05*u,0,q.z,.55-.1*u,0,q.x+u*sin(c0*20)*.15,sin(c0*39)*.1*u,.55+.75*u)}
    if(z.f==1&&z.sb>0){const u=1-z.sb/1.5;for(const q of z.hr)d.hrbKosti.dej(q.x+(z.ker[0]-q.x)*u,.1*sin(u*PI),q.z+(z.ker[1]-q.z)*u,.3*(1-u*.4),0,u*9+q.x,0,.3);d.hrbKosti.dej(z.ker[0]+sin(c0*50)*.06,0,z.ker[1],.3+.7*u,0,c0,0,.3+.95*u)}}

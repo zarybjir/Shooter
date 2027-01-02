@@ -24,6 +24,38 @@ Hráč tráví skoro všechen čas v **sestupu** (Descent). Ten kreslí jiné so
 - Hra se staví z kusů, které se každý běh skládají jinak. Nic nesmí počítat s pevnou souřadnicí, jen s místem, které vrátí plán.
 
 ## Otevřené
+### Hromada kostí (priorita 2)
+- **Soubor a cesta:** `navrh/modely/svet/hromada_kosti.glb`
+- **Popis:** nízká kupa lebek a hnátů, ze které se ve hře skládá nepřítel. Musí být poznat z výšky jako věc, kterou jde rozkopnout.
+- **Rozměry:** průměr 1,7 m, výška 0,8 m, počátek uprostřed spodku.
+- **Technicky:** do 1 200 trojúhelníků (bývá jich osm naráz), jedna textura do 512 px.
+- **Použití:** výjimečná událost Kostnice v Kryptách, nahradí zmenšený `hrbKosti`.
+- **Prompt:** `Low heap of human bones and skulls, loosely piled, aged ivory and brown tones, a few long bones sticking out at angles, dust in the gaps, gothic ossuary, game prop seen from above, clean readable silhouette, no base, no glow`
+
+### Rozbitá stěna kostnice (priorita 2)
+- **Soubor a cesta:** `navrh/modely/svet/kostnice_rozbita.glb`
+- **Popis:** zbytek téže stěny, jakou je `kostnice_stena.glb`, po zřícení: utržený dřevěný rám, spodní řada lebek, vysypaný střed.
+- **Rozměry:** délka 4 m podél X, hloubka 1 m, výška nejvýš 1,2 m, předek +Z, navazuje sama na sebe.
+- **Technicky:** do 3 000 trojúhelníků, textura do 1024 px ve stejných barvách jako celá stěna.
+- **Použití:** po události Kostnice zůstane stát místo celé stěny. Teď stěna jen zmizí a zbude plot za ní.
+- **Prompt:** `Collapsed section of an ossuary wall, torn dark wooden frame, only the bottom row of skulls still in place, the middle spilled open, broken planks, aged bone and stained oak, gothic, modular game prop, same style as a skull shelf wall, no glow`
+
+### Otevřená rakev na kamenném stupni (priorita 2)
+- **Soubor a cesta:** `navrh/modely/svet/rakev_otevrena.glb`
+- **Popis:** otevřená dřevěná rakev vystlaná plátnem na nízkém stupni, víko opřené o bok. Uvnitř prázdná, hra do ní položí relikvii.
+- **Rozměry:** délka 2,9 m podél Z, šířka 1,6 m (s víkem 2,7 m), výška 1 m, hlava směrem k −Z.
+- **Technicky:** do 4 000 trojúhelníků, textura do 1024 px.
+- **Použití:** hlídaná relikvie v odbočce a rakev pohřebního průvodu, nahradí náhradní tvar `strRakev` v `stretyObraz.js`.
+- **Prompt:** `Open wooden coffin on a low stone plinth, linen lining, lid leaning against its side, dark oak with worn brass fittings, empty inside, 17th century gothic, game prop seen from above, clear silhouette, no body, no glow`
+
+### Čerstvá mohyla (priorita 3)
+- **Soubor a cesta:** `navrh/modely/svet/mohyla_cerstva.glb`
+- **Popis:** podlouhlá hromada čerstvě nakopané hlíny, tmavší a vyšší než staré mohyly v poli chudých, aby se poznalo, že se pod ní něco může pohnout.
+- **Rozměry:** 1,6 × 2,4 m, výška 0,55 m, delší strana podél Z.
+- **Technicky:** do 800 trojúhelníků (bývá jich devět naráz), textura do 512 px.
+- **Použití:** léčka u odměny a hroby, které budí zvoník.
+- **Prompt:** `Freshly dug grave mound, dark wet soil with clumps and a few roots, elongated, slightly cracked across the top as if pushed from below, game prop seen from above, no cross, no headstone, no glow`
+
 ### Výbava: proměněné zbraně a relikvie na těle
 
 Model stačí uložit na uvedenou cestu a doplnit do `navrh/modely/seznam.json` (`node nastroje/seznam_modelu.mjs`), hra ho stáhne, až když je potřeba.
