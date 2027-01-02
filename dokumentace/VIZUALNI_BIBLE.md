@@ -37,3 +37,20 @@ Claude připravuje opakovatelný souboj a testy v existující místnosti. ChatG
 Koncepční návrh, nikoli snímek ze hry. Pro první prototyp použít stávající místnost a ponechat průchozí střed. Z obou kamer má být vidět zvednuté víko, mosazný zvon pod rukama truchlící postavy a temný pravý východ. Vyzkoušet nejprve s existujícími modely.
 
 **Korekce oproti kresbě.** První mokrý otisk umístit pod pravý roh rakve. Další stopy stočit podél stěny k pravému východu, prsty směrem ven. U vstupních schodů nechat dlažbu suchou. Hráč tak pozná, odkud pohřbený odešel.
+
+## 02 / Katedrála – Kruh obrů
+
+![Katedrála od vstupu a šikmo shora](katedrala-01.png)
+
+Obrazový koncept. Horní záběr zpoza hrobníka ukazuje měřítko stavby, spodní prověřuje přehlednost arény. Pro první osobu ověřit stejnou osu ve výšce očí.
+
+**Od vstupu.** Dvě kamenné postavy sklánějí hlavy nad prázdným kruhem. Jejich pohled vede k hrdinovi. Studené světlo rozety odděluje sochy od pilířů. Svíčky u pat a zvon na vínovém praporu odkazují na kryptu.
+
+**Shora.** Střed zůstává volný. Matná mosaz se neanimuje, aby se nepletla se zlatým varováním před útokem. Nechat rozpoznatelný vzor vitráže na straně u chóru. Při zkoušce vést přes jeho okraj odrazitelný útok a zkontrolovat čitelnost značky.
+
+### Pokyny pro prototyp
+
+- Zachovat rozmístění z [podzemi.js](../navrh/podzemi.js). Osa x = 93, rozeta z = 5,18, velké lustry z = 19 a 35, střed kruhu z = 31. Lustry ponechat jen v prostorovém pohledu.
+- Kresba zjednodušuje dlažbu. Ponechat pět kružnic a 24 značek z [katedrala.js](../navrh/katedrala.js). Poloměr krajní kružnice je 10,75 herní jednotky.
+- Novým návrhem jsou především dvě truchlící postavy. Nejdřív vyzkoušet jediný model u obou pilířů, natočený vždy do středu. Sokly držet mimo průchozí plochu. Nezakrývat boční průchody ani měnit kolize.
+- Při nízké kvalitě zachovat siluety a kontrast podlahy i bez světelných paprsků. Porovnat snímky v obou kamerách před přidáním dalších dekorací.
