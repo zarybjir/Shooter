@@ -11,7 +11,7 @@ export const PRAVIDLA={
  kram:[1,1],udalost:[1,1],poklad:[1,1],
  truhly:[4,4],truhlyMimo:2, // truhly celkem a kolik nejmíň mimo hlavní cestu
  leceni:[1,2],      // studna nebo oltář
- nepratel:[90,130], // běžní nepřátelé v houfech
+ nepratel:[90,130], // běžní nepřátelé v houfech (u střetů i ti, kdo přijdou až v průběhu)
  vudci:[2,3],vzacny:[1,1],
  prvniHouf:6,       // nejvíc nepřátel v houfu nejblíž u vchodu
  tajemstvi:[1,1]};
@@ -43,8 +43,8 @@ export function over(P,pr=PRAVIDLA){const z=[],mez=(n,[a,b],t)=>{if(n<a||n>b)z.p
  mez(typ('boss'),pr.boss,'síně bosse');if(!(P.pesky(P.brana.x,P.brana.z+3)>=pr.bossDal))z.push(`boss je od vchodu ${round(P.pesky(P.brana.x,P.brana.z+3))}, má být aspoň ${pr.bossDal}`);
  mez(M.filter(m=>['boj','straz','kram','udalost'].includes(m.typ)).length,pr.mist,'místa');mez(M.filter(m=>m.odb).length,pr.odbocky,'odbočky');if(P.okruhy<pr.okruhy)z.push('okruhy: '+P.okruhy);
  for(const t of['kram','udalost','poklad'])mez(typ(t),pr[t],t);mez(ve.filter(v=>v.typ=='truhla').length,pr.truhly,'truhly');if(ve.filter(v=>v.typ=='truhla'&&v.mimo).length<pr.truhlyMimo)z.push('truhel mimo hlavní cestu je málo');mez(ve.filter(v=>v.typ=='studna'||v.typ=='oltar').length,pr.leceni,'léčení');
- mez(H.reduce((a,g)=>a+g.dr.length,0),pr.nepratel,'nepřátelé');mez(H.filter(g=>g.vud).length,pr.vudci,'vůdci');mez(H.filter(g=>g.straz).length,pr.vzacny,'vzácný');const f=H.find(g=>g.prv);if(!f||f.dr.length>pr.prvniHouf)z.push('první houf je moc silný');
- mez(P.taj?1:0,pr.tajemstvi,'tajemství');if(P.taj&&!P.taj.stopa)z.push('tajemství nemá stopu');if(P.taj&&!P.dojde(P.taj.x,P.taj.z,3))z.push('k tajemství se nedá dojít');
+ mez(H.reduce((a,g)=>a+(g.celk??g.dr.length),0),pr.nepratel,'nepřátelé');if(!pr.strety)mez(H.filter(g=>g.vud).length,pr.vudci,'vůdci');mez(H.filter(g=>g.straz).length,pr.vzacny,'vzácný');const f=H.find(g=>g.prv);if(!f||f.dr.length>pr.prvniHouf)z.push('první houf je moc silný');
+ mez(P.taj?1:0,pr.tajemstvi,'tajemství');if(pr.strety){const s=P.strety||[];mez(s.length,pr.strety,'střety');mez(s.filter(q=>q.odm).length,pr.vudci,'střety s odměnou');if(M.some(m=>m.typ=='ticho'&&H.some(g=>g.m==m)))z.push('tiché místo není tiché');for(const q of s)if(!P.dojde(q.x,q.z,2)||(q.vch||[]).some(v=>!P.dojde(v[0],v[1],2))||q.zad&&!P.dojde(...q.zad,2))z.push('střet '+q.d+' je nedosažitelný')}if(P.taj&&!P.taj.stopa)z.push('tajemství nemá stopu');if(P.taj&&!P.dojde(P.taj.x,P.taj.z,3))z.push('k tajemství se nedá dojít');
  // kolej dolu leží celá na dostupné podlaze, jinak by vozík zajel do zdi a hráč by k němu nemohl
  if(P.kol){const k=P.kol;let w=0;for(let i=1;i<k.length&&!w;i++){const[a,b]=k[i-1],[c,d]=k[i],l=Math.hypot(c-a,d-b);for(let u=0;u<l;u+=.5){const x=a+(c-a)*u/l,y=b+(d-b)*u/l;if(P.S.t[(y/2|0)*92+(x/2|0)]!=1||!P.dojde(x,y,1)){w=1;break}}}if(w)z.push('kolej vede mimo podlahu')}
  // do pokladny a k bossovi se vejde jen bránou

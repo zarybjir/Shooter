@@ -1,0 +1,130 @@
+// Průběh střetů (strety.js říká, co kde stojí): čekání na hrdinu, vlny, zvraty a závěr. Každý druh má v DR funkce cekej (co dělá v klidu a co ho spustí), start a krok; krok vrací pravdu, když už nikdo další nepřijde.
+// Střet je zároveň houf souvislého patra (G.skup, g.str = číslo střetu), takže probuzení, návrat domů a odměny řeší dál planHra.js. Dokud střet běží, místo se nezavře (drzi).
+// Stav je v G.stt a neukládá se: uprostřed boje se hra neuloží, hotový střet se pozná podle místa (m.stav). Modely a kresby jsou v stretyObraz.js.
+import{sin,cos,atan2,hypot,abs,min,max,round,PI,R,los,D,vaha,mira,uh,mich}from'./pomoc.js';import{ruch}from'./zvuk.js';import{E}from'./nepratele.js';import{ul,uloz}from'./ulozeni.js';import{stretyObraz}from'./stretyObraz.js';
+const TS=2,HL=['#3a3028','#4a3c2e','#54463a'];
+// postoje, o které se stará tento soubor, ne zij v planHra.js
+export const VLASTNI=new Set(['rvou','pruvod','cestna']);
+export function strety(C){const S=C.S,G_=()=>C.G,vsechny=()=>C.G.stt?.l||[],prv=()=>C.G.prvni==1,bezi=z=>z.st=='bezi',skup=z=>C.G.skup[z.i],klid=()=>{const G=C.G;return G.stav=='hra'&&!G.mz&&!G.boj&&!G.fronta?.length};
+// kdo ze střetu žije a bojuje; kdo teprve čeká na svou chvíli (e.mir), se nepočítá
+const ziv=z=>C.G.foes.filter(e=>!e.dead&&!e.klam&&!e.mir&&e.sk===z.i&&e.zon===z.m.id),zbyva=(z,n,t)=>ziv(z).length<=n||z.t>t,dal=(z,f)=>{z.f=f;z.t=0};
+// počty: první běh nového hráče má dvě třetiny, znamení a obtížnost přidají
+const poc=n=>max(1,round(n*(prv()?.62:min(1.6,C.G.ob.n*C.G.mn.n)))),horda=z=>vaha(z.m.tm.h),/* těžší druh podle tématu patra; zvoníci by se překřikovali a řezník stačí jeden */tezky=z=>{const k=vaha(z.m.tm.t);return k=='zvonik'||k=='reznik'&&C.G.foes.some(e=>e.k==k&&!e.dead)?'kostra':k},strelec=z=>z.m.tm.t.pavouk?'pavouk':'strel';
+const volno=(x,z,r=.8)=>S.dl(x/TS|0,z/TS|0)==1&&!S.blizko(x,z).some(o=>!o.plo&&hypot(o.x-x,o.z-z)<o.r+r);
+// nejbližší volné místo k bodu
+const misto=(x,z,l=2.6)=>{if(volno(x,z))return[x,z];for(let i=0;i<26;i++){const a=i*2.4,q=.5+i/26*l,X=x+sin(a)*q,Z=z+cos(a)*q;if(volno(X,Z))return[X,Z]}return null};
+// nový nepřítel střetu. Hvězdička za jménem = vůdce (v prvním běhu obyčejný)
+function novy(z,k,x,y,sn,o={}){const G=C.G,el=k.endsWith('*');if(el)k=k.slice(0,-1);if(prv()&&!E[k].mala&&z.m.dal<3&&!el)k='drobek';const q=misto(x,y);if(!q)return null;const e=C.nepr(k,q[0],q[1],sn,el&&!prv()?{elit:1,...o}:o);Object.assign(e,{zon:z.m.id,sk:z.i,hx:e.x,hz:e.z,dx:0,dz:0,vi0:G.vi,kl:1,vzb:1});skup(z).l.push(e);return e}
+// vstane ze země
+function vstan(z,k,x,y,sn=.75,o){const e=novy(z,k,x,y,sn,o);if(!e)return;ruch('hrob',e);C.kour(e.x,.3,e.z,5,.8,HL,4);return e}
+// přiběhne zdálky, odkud na něj není vidět; a = směr od hrdiny, bez něj odkudkoli
+function prijd(z,k,a=null,o){const h=C.G.h;for(let i=0;i<70;i++){const u=a==null?R()*6.283:a+(R()-.5)*(.9+i*.04),l=15+R()*6,x=h.x+sin(u)*l,y=h.z+cos(u)*l,d=S._p?.[(y/2|0)*92+(x/2|0)];if(!(d>=0&&d<26)||!volno(x,y,1)||S.brany.some(g=>g.zam&&g.m.id==S.mist(x,y))||abs(x-h.x)<14.5&&abs(y-h.z)<11.5)continue;return novy(z,k,x,y,0,o)}const u=a??R()*6.283;return vstan(z,k,h.x+sin(u)*8,h.z+cos(u)*8,.8,o)}
+const zady=()=>C.G.h.a+PI,otres=(v=.5)=>C.otres(v);
+// mohyly, ze kterých ještě někdo může vstát, seřazené podle f
+const mohyly=(z,f)=>(z.moh||[]).filter(v=>!v.ud).map(v=>[f?f(v):R(),v]).sort((a,b)=>a[0]-b[0]).map(q=>q[1]);
+function propad(v){v.ud=1;v.sy*=.42;v.s*=1.1;v.nz=0}
+const vMohyle=(z,v,k,sn)=>{propad(v);return vstan(z,k,v.x,v.z,sn)};
+// náhlý konec těch, které držel zvon
+const DR={
+// ---- první boj: hostina u převržené rakve, její obyvatel vstane ----
+hody:{krok(z){if(z.f==0&&zbyva(z,3,6)){dal(z,1);const o=S.blizko(z.x,z.z).find(o=>o.typ=='rakevO'&&hypot(o.x-z.x,o.z-z.z)<1);if(o)C.rozbij(o,1e3);ruch('rakev');otres(.5);vstan(z,prv()?'drobek':'kostra',z.x,z.z,.7);for(let i=0;i<poc(3);i++)vstan(z,horda(z),z.x+(i%2?2.6:-2.6),z.z+1.4-i,.9);if(!prv())vstan(z,strelec(z),z.x+los([-6,6]),z.z-3,.9)}return z.f>0}},
+// ---- léčka: kdo sebere odměnu, má hroby za zády ----
+hroby:{cekej(z,dw){z.nep=max(0,1-D(z,C.G.h)/8);if(z.navnada&&!C.G.body.some(b=>b.strI===z.i&&!b.pryc)&&klid()){if(!z.cas){ruch('kosti',z);otres(.3)}if((z.cas=(z.cas||0)+dw)>.9)spust(z)}},
+ start(z){z.nep=0;z.zb=(z.moh.filter(v=>!v.ud).length)/z.moh.length;otres(.7);const b=zady(),h=C.G.h,l=mohyly(z,v=>abs(uh(atan2(v.x-h.x,v.z-h.z)-b)));l.slice(0,poc(5)).forEach((v,i)=>vMohyle(z,v,i?horda(z):tezky(z),.55+R()*.3))},
+ krok(z){const zb=mohyly(z);if(z.f==0&&zbyva(z,3,5)){dal(z,1);let n=poc(5);zb.forEach((v,i)=>{vMohyle(z,v,i==0?strelec(z):i<2?tezky(z):horda(z),.6+R()*.4);if(n-->0)vstan(z,horda(z),v.x+1.2,v.z+.6,.9)})}
+  // v hrobě uprostřed ležel ten, komu věc patřila
+  else if(z.f==1&&zbyva(z,3,7)){dal(z,2);otres(.9);ruch('rakev');vstan(z,z.odm?'kostra*':'kostra',z.x,z.z,1);if(!prv())for(let i=0;i<4;i++)vstan(z,horda(z),z.x+sin(i*1.57)*2.4,z.z+cos(i*1.57)*2,1.1)}return z.f>1}},
+// ---- střelci za zídkou ----
+strelci:{start(z){for(const e of ziv(z))if(e.k=='strel')e.strR=2.1},
+ krok(z){const G=C.G,h=G.h,l=ziv(z),s=l.filter(e=>e.strR),uv=hypot(h.x-z.x,h.z-z.z)<3.4;for(const e of s){if(uv){e.strR=0;continue}/* drží své místo a zídka je kryje, dokud na ně jde střela přes ni */const d=hypot(e.x-e.hx,e.z-e.hz);if(d>e.strR){e.x=e.hx+(e.x-e.hx)/d*e.strR;e.z=e.hz+(e.z-e.hz)/d*e.strR}for(let i=1;i<9;i++)if(S.dl((h.x+(e.x-h.x)*i/9)/2|0,(h.z+(e.z-h.z)*i/9)/2|0)==9){e.kryt=G.t+.12;break}}
+  if(z.f==0&&(s.length<3&&z.t>1||z.t>6||uv)){dal(z,1);ruch('vyti',h);const a=atan2(h.x-z.x,h.z-z.z);for(let i=0;i<poc(7);i++)prijd(z,i<2&&!prv()?'pes':horda(z),a)}return z.f>0}},
+// ---- zvoník budí hroby ----
+zvonar:{start(z){z.zv_=ziv(z).find(e=>e.k=='zvonik');if(z.zv_)z.zv_.strR=1.6;z.zt=.9;z.vst=0},
+ krok(z,dw){const G=C.G,h=G.h,e=z.zv_;if(e&&!e.dead){const d=hypot(e.x-e.hx,e.z-e.hz);if(d>1.6&&!e.le){e.x=e.hx+(e.x-e.hx)/d*1.6;e.z=e.hz+(e.z-e.hz)/d*1.6}
+   const l=mohyly(z,v=>abs(D(v,h)-4.5));if(!l.length||z.vst>=18)return true;if(!['omr','odd'].includes(e.st)&&!(e.zm>0)&&!e.le&&(z.zt-=dw)<=0){z.zt=4;if(ziv(z).length<13){e.kyv=1.5;ruch('zvonek',e);otres(.4);for(const v of l.slice(0,poc(4))){v.zvan=(v.zvan||0)+1;z.vst++;C.fx({k:'blesk',x:e.x,z:e.z,x2:v.x,z2:v.z,t:.28,m:.28,c:'#ffd9a0'});if(v.zvan>2)propad(v);const f=vstan(z,z.vst%4==0?tezky(z):horda(z),v.x,v.z,.75);if(f)f.zvS=1}}}return false}
+  /* zvon umlkl: kdo na něm visel, padá */if(z.f==0){dal(z,1);ruch('umir');otres(.8);z.pa=ziv(z).filter(f=>f.zvS&&!f.elit)}for(const f of z.pa)if(!f.dead&&!f.pdS&&z.t>.25+(f.f0||0)*.7){f.pdS=1;f.sn=0;C.smrt(f,R()*6.283,{past:1})}return true}},
+// ---- obléhání zřícené kaple ----
+oblehani:{cekej(z){const h=C.G.h;if(!C.G.boj&&klid()&&hypot(h.x-z.x,h.z-z.z)<3.3)spust(z)},start(z){z.sk_=0;z.pr=.7;otres(.5);ruch('rakev')},
+ krok(z,dw){const n=prv()?3:4;if(z.sk_>=n)return true;if(z.pr>0){/* odkud přijdou, se pozná předem: z průchodu se valí prach a hlína */const v=z.vch[z.sk_%z.vch.length];if(!C.sim&&R()<dw*16)C.kour(v[0]+(v[2]-v[0])*R()*.6,.3,v[1]+(v[3]-v[1])*R()*.6,2,.8,HL,3);if((z.pr-=dw)>0)return false;const i=z.sk_++,l=i==n-1?[z.odm?'kostra*':'kostra',tezky(z),horda(z),horda(z)]:i%2?[tezky(z),horda(z),horda(z)]:[horda(z),horda(z),horda(z),horda(z)];for(const k of l.slice(0,max(2,poc(l.length))))vstan(z,k,v[0]+(R()-.5)*2.6,v[1]+(R()-.5)*2.6,.55+R()*.35);dal(z,i+1);return false}
+  if(zbyva(z,1,6)){z.pr=1;ruch('hrob',{x:z.vch[z.sk_%z.vch.length][0],z:z.vch[z.sk_%z.vch.length][1]})}return false}},
+// ---- dvě smečky v rvačce ----
+smecky:{cekej(z,dw){const h=C.G.h,g=skup(z);if(!g.l.length)return;if(D(z,h)>25)return;const A=g.l.filter(e=>e.stA),B=g.l.filter(e=>!e.stA);for(const e of g.l){e.bl-=dw;e.f+=dw*13*max(.15,e.run);e.t-=dw;const c=(e.stA?B:A).slice().sort((p,q)=>D(p,e)-D(q,e))[0];if(!c){e.st='jde';e.run*=1-min(1,dw*6);e.vx=e.vz=0;continue}const a=atan2(c.x-e.x,c.z-e.z),d=D(c,e);e.a+=uh(a-e.a)*min(1,dw*9);let v=0,b=a;
+   if(e.st=='nap'){if(e.t<=0){e.st='utok';e.t=.2;e.zas=0}}else if(e.st=='utok'){v=9;if(!e.zas&&d<1.5){e.zas=1;c.hp-=c.max*.11;c.bl=.07;if(!C.sim)C.jiskry(c.x,1,c.z,5,S.S.krev,9,a,.7);ruch('zasah',c);if(c.hp<=0)padl_(z,c,a)}if(e.t<=0){e.st='jde';e.t=.9+R()*1.3}}
+   else if(d>1.9){v=e.v*.7}else{b=a+PI/2*e.sm;v=e.v*.3;if(e.t<=0){e.st='nap';e.ut={pes:'skok',kostra:'bod'}[e.k]||'kous';e.t=e.nt=.45;e.zl=0}}
+   e.vx=sin(b)*v;e.vz=cos(b)*v;e.run+=(min(1,v/4)-e.run)*min(1,dw*8);e.x+=e.vx*dw;e.z+=e.vz*dw;for(const f of g.l)if(f!=e&&D(f,e)<e.r+f.r+.2){const q=atan2(e.x-f.x,e.z-f.z);e.x+=sin(q)*dw*2;e.z+=cos(q)*dw*2}S.srazka(e,min(.95,e.r*1.3),0,1)}
+  if(C.G.stav=='hra'&&!(h.skryt>0)&&g.l.some(e=>D(e,h)<6.2&&S.vidi(e.x,e.z,h.x,h.z)))C.pl.vzbud(g)},
+ start(z){const l=ziv(z);for(const e of l){e.st='jde';e.t=.3+R()*.6}z.vit=l.filter(e=>e.stA).length>=l.filter(e=>!e.stA).length},
+ krok(z){if(z.f==0&&zbyva(z,4,6)){dal(z,1);const a=R()*6.283;ruch(z.vit?'vyti':'kosti',C.G.h);prijd(z,z.vit?'pes*':'kostra*',a);for(let i=0;i<poc(6);i++)prijd(z,z.vit?(i%2?'pes':'krysa'):(i==1?'strel':i%2?'kostra':'drobek'),a+PI*(i%2))}return z.f>0}},
+// ---- loutky: padlý zase vstane, dokud ho hrdina nepohřbí ----
+loutky:{start(z){z.vst=z.poh=0;for(const e of ziv(z))if(!e.mala)e.nitS=1;for(let i=0;i<poc(5);i++)vstan(z,horda(z),z.x+sin(i*2.1)*4,z.z+cos(i*2.1)*4,.9)},
+ krok(z){if(z.f==0&&z.poh>1){dal(z,1);ruch('nit');for(const e of ziv(z)){e.v*=1.15;if(!C.sim)C.kour(e.x,1.2,e.z,4,.5,HL,3)}for(let i=0;i<poc(6);i++)vstan(z,i?horda(z):strelec(z),z.x+sin(i*1.05+1)*4.4,z.z+cos(i*1.05+1)*4.4,.8)}return!C.G.mrt?.some(c=>!c.pryc&&c.strI===z.i)}},
+// ---- lov: psi přibíhají z různých stran, nakonec jejich lovec ----
+hon:{cekej(z){if(!C.G.boj&&klid()&&D(z,C.G.h)<7.5)spust(z)},start(z){z.ua=R()*6.283;ruch('vyti');for(let i=0;i<poc(3);i++)prijd(z,'pes',z.ua+i*PI*.6)},
+ krok(z){if(z.f==0&&z.t>1.5&&zbyva(z,1,5.5)){dal(z,1);ruch('vyti');for(let i=0;i<poc(4);i++)prijd(z,i<3?'pes':'krysa',zady()+(i-1)*.7);if(!prv())prijd(z,'strel',z.ua)}else if(z.f==1&&z.t>1.5&&zbyva(z,1,7)){dal(z,2);ruch('vyti');otres(.3);prijd(z,z.odm?'strel*':'strel',zady());for(let i=0;i<poc(4);i++)prijd(z,i<2?'pes':'krysa',zady()+(i%2?1:-1)*1.3)}return z.f>1}},
+// ---- otevřené hroby: zavře je jen lopata ----
+jamy:{cekej(z){if(D(z,C.G.h)<5.5&&klid())C.pl.vzbud(skup(z))},start(z){z.tj=.3},
+ krok(z,dw){const G=C.G;z.tj-=dw;let zive=0;z.jamy.forEach((q,i)=>{const j=G.jamy.find(j=>hypot(j.x-q[0],j.z-q[1])<.6);if(!j)return;j.cykS=j.cykS||0;if(j.p.length){zive++;j.poS=G.t;return}if(j.cykS>=3)return;zive++;if(z.tj>0||G.t-(j.poS??-9)<3.2)return;z.tj=1.1;j.cykS++;if((z.cy=(z.cy||0)+1)%3==0)vstan(z,z.cy==3&&!prv()?strelec(z):prv()?horda(z):'nafouk',z.x,z.z,.9);const n=G.foes.length;C.jam.vylez(j,poc(3));for(const e of G.foes.slice(n)){Object.assign(e,{zon:z.m.id,sk:z.i,hx:j.x,hz:j.z+1.8,dx:0,dz:0,vi0:G.vi,kl:1,vzb:1});skup(z).l.push(e)}ruch('hrob',j)});
+  if(zive)return false;if(z.f==0){if(z.t>1&&zbyva(z,2,40)){dal(z,1);otres(.8);ruch('rakev');const h=G.h,q=z.jamy.map(q=>[q[0]-1.9,q[1]+.6]).sort((a,b)=>hypot(a[0]-h.x,a[1]-h.z)-hypot(b[0]-h.x,b[1]-h.z));vstan(z,z.odm?'kostra*':tezky(z),...q[0],.9);vstan(z,tezky(z),...(q[1]||q[0]),1.1)}return false}return true}},
+// ---- kostnice: hromady se skládají v nepřátele ----
+kostnice:{cekej(z,dw){const h=C.G.h;if(z.cas==null){if(!C.G.boj&&klid()&&abs(h.x-z.x)<9&&h.z<z.zk+10.5&&h.z>z.zk-1)z.cas=0;else return}if(!z.cas){ruch('kamen',z);otres(.5)}z.cas+=dw;z.nep=min(1,z.cas);if(!C.sim&&R()<dw*22)C.kour(z.x+(R()-.5)*11,2.5+R()*1.5,z.zk+.6,1,.6,['#b8b0a4','#8a8074'],2);if(z.cas>1.1)spust(z)},
+ start(z){const G=C.G,h=G.h;zboril(z);ruch('zbor',z);ruch('kosti',z);ruch('vybuch',z);otres(1.3);C.stopni(.05);for(const v of z.stena){C.fy.zrit(v.x,v.z+.8);C.jiskry(v.x,2,v.z+1,18,'#efe6d0',13,0,1.1)}/* kosti strhnou, kdo stojí u stěny */if(h.z<z.zk+5.5&&abs(h.x-z.x)<7)h.vz+=17;
+  const hp=17*mira('hp',G.vi);z.hr=mich([...z.hromady]).slice(0,poc(8)).map(([x,y],i)=>{const o={m:0,x,z:y,typ:'_',r:.8,hp,ry:R()*6,s:1,strH:1};S.ob.push(o);return{x,z:y,ob:o,t:2.2+i*1.25,m:2.2+i*1.25,st:0}});S.ob=[...S.ob];/* první se ze suti vyhrabou hned */for(let i=0;i<poc(6);i++)vstan(z,i<2?'kostra':i<4&&!prv()?'lebka':'drobek',z.x+(i-2.5)*2,z.zk+3+(i%2)*1.5,.5+i*.08);z.slo=0;z.ker=[z.x,z.z]},
+ krok(z,dw){const G=C.G;for(const q of z.hr){if(q.st)continue;if(!S.ob.includes(q.ob)){q.st=2;ruch('kosti',q);continue}if((q.t-=dw)>0)continue;q.st=1;z.slo++;S.ob=S.ob.filter(o=>o!=q.ob);ruch('kosti',q);const i=z.hr.indexOf(q);if(i%2)vstan(z,i==3?'strel':'kostra',q.x,q.z,.8);else for(const s of[-1,1])vstan(z,'drobek',q.x+s*.6,q.z,.7)}
+  if(z.hr.some(q=>!q.st))return false;if(z.f==0){if(!zbyva(z,1,6))return false;dal(z,1);z.sb=1.5;ruch('kosti');otres(.5);return false}
+  // zbytek kostí se sesype na jedno místo; čím víc hromad se stačilo složit, tím je větší
+  if(z.f==1){z.sb-=dw;if(z.sb>0)return false;dal(z,2);const e=vstan(z,'kostra*',...z.ker,.9,{vud:1});if(e){e.hp=e.max*=(prv()?1.6:.85)+.1*z.slo;e.s*=1.22+.04*z.slo;e.r*=1.2;e.strV=1}otres(1);ruch('umir',e)}return true}},
+// ---- pohřební průvod ----
+pruvod:{cekej(z,dw){const G=C.G,h=G.h,g=skup(z);if(z.s==null){if(!(z.m.svit||z.m.vid)||hypot(h.x-z.x,h.z-z.z)>26)return;z.s=0;z.zt=0;z.zl=0}
+  // kdo stojí v cestě, na toho chvíli čekají
+  const p0=naCeste(z,z.s),pr=g.l[0]&&hypot(h.x-p0[0]-sin(p0[2])*1.4,h.z-p0[1]-cos(p0[2])*1.4)<1.5,sah=g.l.some(e=>e.pruA&&D(e,h)<1.15);z.zl=max(0,z.zl+(pr||sah?dw:-dw*.5));if(z.zl>1.3&&!C.pl.uzavreno()&&G.stav=='hra'){C.pl.vzbud(g);return}const v=pr?0:1.75;z.s+=v*dw;if((z.zt-=dw)<=0&&!pr){z.zt=3.4;if(hypot(h.x-p0[0],h.z-p0[1])<24)ruch('zvonecek2',{x:p0[0],z:p0[1]})}
+  let zb=0;g.l.forEach((e,i)=>{const r=i?1+((i-1)>>1):0,s=z.s-r*1.55-(i>4?1.3:0);const byl=e.pruA;e.pruA=s>0&&s<z.dl;if(s<z.dl)zb++;if(byl!=e.pruA&&(byl||e.pruA)){/* na začátku cesty vstane, na konci ulehne */if(e.pruA)G.spi.push(e);else G.spi=G.spi.filter(q=>q!=e);if(!C.sim)C.kour(e.x,.3,e.z,5,.9,HL,3)}const q=naCeste(z,max(0,min(z.dl,s))),b=i?(i%2?.78:-.78):0;e.x=q[0]+cos(q[2])*b;e.z=q[1]-sin(q[2])*b;e.a=q[2];e.vx=sin(q[2])*v;e.vz=cos(q[2])*v;e.run+=((v?.42:0)-e.run)*min(1,dw*6);e.f+=dw*13*max(.15,e.run)*.8;e.bl-=dw});
+  z.kon=naCeste(z,z.dl);if(!zb)prosel(z)},
+ start(z){const g=skup(z),q=naCeste(z,z.s-3.2),pryc=new Set(g.l.filter(e=>!e.pruA));/* bojují jen ti, kdo jsou právě na cestě */g.l=g.l.filter(e=>!pryc.has(e));C.G.foes=C.G.foes.filter(e=>!pryc.has(e));for(const e of g.l){e.hx=e.x;e.hz=e.z}z.rk=q;ruch('rakev');otres(.8);skup(z).odS='relikvie'},
+ krok(z){if(z.f==0&&zbyva(z,4,8)){dal(z,1);ruch('rakev');ruch('umir');otres(1);z.otv=1;const e=vstan(z,'kostra*',z.rk[0],z.rk[1],.9,{vud:1});if(e)e.hp=e.max*=1.15;if(!prv())vstan(z,tezky(z),z.rk[0]+1.8,z.rk[1]+1,1.1)}return z.f>0}},
+// ---- hlídaná otevřená rakev ----
+rakev:{cekej(z){const g=skup(z);if(z.navnada&&!C.G.body.some(b=>b.strI===z.i&&!b.pryc)&&klid()&&g.l.length){z.vzal=1;C.pl.vzbud(g)}},
+ start(z){z.hl=ziv(z).find(e=>e.straz);if(z.hl&&!z.vzal&&!z.rus)z.hl.mir=1},
+ krok(z){const e=z.hl;if(z.f==0&&(z.vzal||z.t>1&&zbyva(z,2,7)||e&&!e.mir&&z.t>.1)){dal(z,1);if(e){e.mir=0;e.t=.6}ruch('boss');otres(.8);for(let i=0;i<poc(5);i++)vstan(z,i<1?tezky(z):horda(z),z.x+sin(i*1.25)*4,z.z+cos(i*1.25)*4,.8+i*.08)}return z.f>0}},
+// ---- čestná stráž před hrobkou ----
+cestna:{cekej(z,dw){const h=C.G.h,g=skup(z);for(const e of g.l){e.bl-=dw;e.run=0;e.vx=e.vz=0;e.a=atan2(z.x-e.x,0)}if(C.pl.otevreno()&&!C.G.boj&&klid()&&abs(h.x-z.x)<3.2&&abs(h.z-z.z)<5.5)C.pl.vzbud(g)},
+ start(z){const h=C.G.h;z.rad=ziv(z).sort((a,b)=>D(a,h)-D(b,h));z.rad.forEach((e,i)=>{if(i>1)e.mir=1});z.r=2},
+ krok(z){if(z.r<z.rad.length){if(z.t>.8&&zbyva(z,2,3.2)){z.t=0;for(const e of z.rad.slice(z.r,z.r+2))if(!e.dead){e.mir=0;e.t=.35;ruch('kosti',e)}z.r+=2}return false}if(z.f==0){if(!zbyva(z,3,4))return false;dal(z,1);otres(.7);ruch('hrob');for(let i=0;i<poc(5);i++)vstan(z,i<1?strelec(z):i<2?tezky(z):horda(z),z.x+(i%2?1:-1)*(3+R()*2),z.z-4+i*2,.7+R()*.4)}return true}}};
+// ---------- pomocné ----------
+function padl_(z,e,a){const G=C.G,g=skup(z);e.dead=1;e.hp=0;g.l=g.l.filter(q=>q!=e);G.spi=G.spi.filter(q=>q!=e);if(!C.sim)C.umri(e,a,{});ruch('kosti',e)}
+// bod na cestě průvodu ve vzdálenosti s: [x, z, směr]
+function naCeste(z,s){const c=z.cesta;let i=0;for(;i<c.length-2;i++){const l=hypot(c[i+1][0]-c[i][0],c[i+1][1]-c[i][1]);if(s<=l)break;s-=l}const[a,b]=c[i],[d,e]=c[i+1],l=hypot(d-a,e-b)||1,u=max(0,min(1,s/l));return[a+(d-a)*u,b+(e-b)*u,atan2(d-a,e-b)]}
+// průvod došel a hrdina ho nechal být: na konci cesty po něm zůstane svíce a malá odměna
+function prosel(z){const G=C.G,g=skup(z),s=new Set(g.l);G.spi=G.spi.filter(e=>!s.has(e));g.l=[];g.st='hotovo';z.st='hotovo';const b=C.kob.polozky(G.mist[max(0,S.mist(z.kon[0],z.kon[1]))]);b('odmena',{odm:'bod',x:z.kon[0],z:z.kon[1],s:G.patro+'.pr'});ruch('zvonek',{x:z.kon[0],z:z.kon[1]});C.pl.hotovoZ(z.m)}
+function zboril(z){for(const v of z.stena){v.vrak=1;S.ob=S.ob.filter(o=>o.st!=v)}}
+function spust(z){const G=C.G,g=skup(z);if(z.st!='ceka'||C.pl.uzavreno()||!g)return;if(g.l.length){C.pl.vzbud(g);return}g.st='bdi';if(!G.akt.includes(z.m))C.pl.zacniZ(z.m);vzbuzen(g)}
+// ---------- rozhraní pro planHra.js ----------
+const zSk=g=>g?.str!=null?C.G.stt?.l[g.str]:null;
+function vzbuzen(g){const z=zSk(g);if(!z||z.st!='ceka')return;z.st='bezi';if(!z.zac){z.zac=1;dal(z,0);if(z.odm)g.vud=1;DR[z.d].start?.(z)}else z.t=0}
+function osad(){const G=C.G,P=S.plan;G.stt=null;if(!P?.strety)return;G.stt={l:P.strety.map(s=>({...s,st:'ceka',f:0,t:0})),get ted(){return this.l.find(bezi)?.d}};(G.sttD||(G.sttD=[]))[G.patro%3]=P.strety.map(s=>s.d);if(!G.zkus&&!G.obn){ul.sttM=G.sttD.flat().filter(Boolean);uloz()}
+ for(const z of G.stt.l){const g=skup(z);if(z.d=='smecky')g.l.forEach((e,i)=>{e.stA=i<z.na?1:0;e.st='jde'});if(z.d=='pruvod'){/* kdo ještě nevyšel, na patře není */const s=new Set(g.l);G.spi=G.spi.filter(e=>!s.has(e))}if(z.d=='loutky')for(const e of g.l)e.vst=1;if(z.d=='rakev')G.body.push({typ:'odmena',odm:'relikvie',x:z.x,z:z.z,p:0,m:z.m,s:G.patro+'.rk'});if(['hroby','oblehani'].includes(z.d)||z.d=='rakev'){const b=G.body.find(b=>hypot(b.x-z.x,b.z-z.z)<1.2);if(b){b.strI=z.i;z.navnada=1}}}}
+// po načtení uložené hry: co je vyčištěné, zůstane vyčištěné
+function obnov(){for(const z of vsechny())if(z.m.stav=='hotovo'){z.st='hotovo';if(z.stena)zboril(z);for(const v of z.moh||[])if(!v.ud)propad(v)}}
+function krok(dw){const G=C.G;if(!G.stt||G.stav!='hra')return;for(const z of G.stt.l){if(z.st=='ceka'){if(G.skup[z.i]?.st=='klid')DR[z.d].cekej?.(z,dw)}else if(bezi(z)){z.t+=dw;z.hot=DR[z.d].krok(z,dw)}}}
+// domů: kdo zrovna leze z jámy, vyskočí z ní; kdo čekal na svou chvíli, se vrátí mezi ostatní
+function predUspi(m){for(const z of vsechny())if(z.m==m&&bezi(z)){for(const j of C.G.jamy){j.p=j.p.filter(e=>{if(e.sk!==z.i)return true;e.jam=null;e.sn=0;return false})}for(const e of C.G.foes)if(e.sk===z.i)e.mir=0}}
+function uspan(m){for(const z of vsechny())if(z.m==m&&bezi(z)){const g=skup(z);if(z.hot&&!g.l.length)continue;z.st='ceka';g.st='klid'}}
+// lopata: čerstvou mohylu udusá dřív, než z ní někdo vyleze; hromadu kostí rozhází jednou ranou
+function lopata(h,uv,ds,sh){for(const z of vsechny()){if(z.moh&&z.st!='hotovo'&&D(z,h)<12)for(const v of z.moh)if(!v.ud&&!sh.has(v)&&uv(v,D(v,h)-.7,ds)){sh.add(v);propad(v);ruch('udus',v);otres(.3);C.kour(v.x,.3,v.z,8,.8,HL,4);C.zar(5)}if(z.hr&&bezi(z))for(const q of z.hr)if(!q.st&&!sh.has(q)&&uv(q,D(q,h)-.8,ds)){sh.add(q);C.rozbij(q.ob,1e4,atan2(q.x-h.x,q.z-h.z));otres(.35)}}}
+// ---------- zkušební hráč ----------
+// cíl v boji: obejít zídku, dojít ke zvonu, rozbít hromadu
+function rada(){const G=C.G,h=G.h;for(const z of vsechny()){if(!bezi(z))continue;if(z.d=='strelci'&&ziv(z).some(e=>e.strR)){const d=hypot(h.x-z.zad[0],h.z-z.zad[1]);z.bo=z.bo&&d<7||d<2.4;return z.bo?{x:z.x,z:z.z,v:1.5}:{x:z.zad[0],z:z.zad[1],v:1.5}}if(z.d=='zvonar'&&z.zv_&&!z.zv_.dead&&D(z.zv_,h)>5)return{x:z.zv_.x,z:z.zv_.z,v:1.1};if(z.d=='kostnice'&&z.hr){const q=z.hr.filter(q=>!q.st).sort((a,b)=>D(a,h)-D(b,h))[0];if(q&&D(q,h)<9)return{x:q.x,z:q.z,v:1.2,hr:q}}if(z.d=='oblehani'&&!z.hot&&D(z,h)>4)return{x:z.x,z:z.z,v:.8}}return null}
+// cíle v klidu: [{x,z,z_}] situace, které na hrdinu čekají a nestojí v nich nikdo, za kým by šel
+function cile(){const G=C.G,l=[];for(const z of vsechny()){if(z.st!='ceka')continue;if(z.d=='hon'||z.d=='oblehani')l.push({x:z.x,z:z.z});else if(z.d=='kostnice')l.push({x:z.x,z:z.zk+5});else if(z.d=='pruvod'&&z.s>6&&(z.bu??(z.bu=R()<.55))&&G.h.hp>G.h.mhp*.6){const q=naCeste(z,min(z.dl,z.s+1.2));l.push({x:q[0],z:q[1]})}}return l}
+const neciheho=g=>{const z=zSk(g);return!!z&&(z.d=='pruvod'||z.d=='cestna'&&!C.pl.otevreno())};
+// ---------- kdo na patře ovlivní generátor ----------
+S.nechciStr=()=>{const G=C.G;if(!G)return[];G.sttH??=G.den||G.semZ?[]:[...(ul.sttM||[])];return G.sttH};S.pevnyStr=()=>globalThis.STR_||null;
+const OB=stretyObraz(C,{naCeste,bezi});
+C.stt={osad,obnov,krok,vzbuzen,predUspi,uspan,lopata,rada,cile,nech:neciheho,kresli:OB.kresli,
+ drzi:m=>vsechny().some(z=>z.m==m&&bezi(z)&&!z.hot),
+ // jiný střet se hlukem nebudí, dokud jeden běží; průvod a stráž si hluku nevšímají
+ hluchy:g=>{const z=zSk(g);return!!z&&(neciheho(g)||z.d=='cestna'||vsechny().some(q=>q!=z&&bezi(q)))},
+ konec:g=>{const z=zSk(g);if(z)z.st='hotovo'},bezi:()=>vsechny().find(bezi)||null};
+// háčky: loutku na provázku jde jen pohřbít
+return{zabiti(e){if(!e.nitS)return;const G=C.G,c=G.mrt?.at(-1),z=G.stt?.l[e.sk];if(z&&c&&c.x==e.x&&c.z==e.z&&c.k==e.k){c.strI=z.i;c.t=c.m=min(c.t,4.6)}},
+ vstane(c){if(c.strI==null)return false;const z=C.G.stt?.l[c.strI];if(!z||!bezi(z)||z.vst>=12)return true;z.vst++;const e=vstan(z,c.k,c.x,c.z,.7);if(e){e.nitS=1;e.hp=e.max*=.7;e.vst=1}return true},
+ pohrbeno(n,c){if(c?.strI!=null){const z=C.G.stt?.l[c.strI];if(z)z.poh=(z.poh||0)+1}}}}
