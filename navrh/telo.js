@@ -53,7 +53,11 @@ uniform sampler2DArray uTe;uniform vec4 uTi,uBp[2];uniform vec3 uBc[2];uniform f
   #ifndef NOVY_KABAT
   if(uLev>.5){if(!gl_FrontFacing)n=-n;if(vl)n=v;
    float nl=1.-abs(dot(n,v));vec3 o=lacine(al,vW,n)*mix(.3,.62,ao)+al*.05;for(int i=0;i<2;i++)if(uBp[i].w>0.){vec3 d=uBp[i].xyz-vW;float l=length(d);o+=al*li(uBc[i])*max(0.,dot(n,d/l))*.12/(1.+l*l/(uBp[i].w*uBp[i].w));}
-   if(uPosv.x>0.)o+=.55*scena(al*(uLev>1.5?1.5:.15),n,nl*.8,.3)*ao;o=mix(o,li(vC)*(1.6+vM.y*2.6),vM.y);if(uTi.a>0.){vec3 t=li(uTi.rgb);o=mix(o,t*(.22+.5*nl),uTi.a*.42)+t*pow(nl,3.2)*uTi.a*1.3;}gl_FragColor=vec4(dalkaL(min(o,vec3(2.6)),vW),.35);return;}
+   if(uPosv.x>0.)o+=.55*scena(al*(uLev>1.5?1.5:.15),n,nl*.8,.3)*ao;o=mix(o,li(vC)*(1.6+vM.y*2.6),vM.y);if(uTi.a>0.){vec3 t=li(uTi.rgb);o=mix(o,t*(.22+.5*nl),uTi.a*.42)+t*pow(nl,3.2)*uTi.a*1.3;}
+   #ifdef OBR
+   {float jo=dot(o,vec3(.3,.5,.2));o=max(vec3(0.),mix(vec3(jo),o,1.35))*1.75;}// levná větev nemá stlačení jasu jako plná, obr by v ní byl šedý
+   #endif
+   gl_FragColor=vec4(dalkaL(min(o,vec3(2.6)),vW),.35);return;}
   #endif
   if(vl){// vlas: lesk běží podél pramene
    vec3 t=n;float sh=.62+.38*(1.-abs(vU.y));al*=sh*(.6+.7*vU.x);n=normalize(v-t*dot(v,t));ro=.42;}
