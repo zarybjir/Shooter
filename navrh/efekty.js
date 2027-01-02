@@ -119,7 +119,48 @@ function usti(u,a,r0,c,elev=0){if(C.sim)return;const f=F1(),k=r0*(f?.26:1),dx=si
  for(let i=N(3+r0*4);i--;){const b=a+(R()-.5)*.9,v=7+R()*11;p(D.jiskra,x,y,z,sin(b)*v,R()*3.4-1+elev*8,cos(b)*v,.12+R()*.2,.015,.008,c,1,14,1.5,0,0,.03)}}
 // rozpad nepřítele: žhavé vločky a duše stoupají z těla
 function popel(x,y,z,s,c,n){if(C.sim)return;for(let i=N(n);i--;){const a=R()*6.283,l=R()*.55*s;p(D.uhlik,x+sin(a)*l,y+R()*.8*s,z+cos(a)*l,sin(a)*.5,.7+R()*1.5,cos(a)*.5,.8+R()*1.1,.05+R()*.03,.02,c,1,-.25,.9,.55,R()*.25)}if(R()<n*.12)p(D.kour,x,y+.3,z,0,.7,0,.9+R()*.5,.3*s,.8*s,'#3a3634',.3,0,1,.25,0,0,(R()-.5),.35)}
-function duse(x,y,z,s,c='#9fd8ff'){if(C.sim)return;for(let i=0;i<3;i++)p(D.duch,x+(R()-.5)*.25,y+i*.2,z+(R()-.5)*.25,(R()-.5)*.6,1.7+i*.7,(R()-.5)*.6,1+R()*.5,.16*s,.24*s,c,.7,0,.5,.3,i*.08,.3);for(let i=N(5);i--;)p(D.uhlik,x+(R()-.5)*.6,y+R()*.4,z+(R()-.5)*.6,(R()-.5)*.6,1.4+R()*1.6,(R()-.5)*.6,.9+R()*.7,.055,.02,c,1,0,.5,.6)}
+// Dění zůstává u těla. Bez kruhů na podlaze, ty patří útokům.
+function obrad(f,u,sv){
+ if(C.sim)return;
+ const {x,z,druh}=f,konec=f.k=='obrKonec',zmena=f.k=='obrZmena';
+ const barva=konec?'#b8e4ef':druh=='bvdo'?'#9ccfff':druh=='kat'?'#ceb2ed':druh=='brez'?'#ecb79b':'#9ed0c8';
+ const r=min(2.3,max(.8,(f.s||2)*.55)),k=C.klidE?.48:1;
+ const jas=sin(PI*u)*(1-u*.48)*k;
+ sv.dej(x,z,r*(konec?3.6:2.9),barva,jas*(zmena?.68:.49),r*(konec?.6+1.6*u:1));
+ if(f.ef||u>.4)return;
+ f.ef=1;
+ const n=min(18,N(konec?18:zmena?14:10));
+ for(let i=0;i<n;i++){
+  const a=i*2.39996+x*.37+z*.13,dx=sin(a),dz=cos(a),b=(i+.5)/n;
+  if(konec){
+   // Duše se sbíhají nad místem pohřbu a dohasínají ve výšce.
+   const l=r*(.4+.46*b);
+   p(i%3?D.uhlik:D.duch,x+dx*l,.22,z+dz*l,-dx*l*.94,1.8+b*1.35,-dz*l*.94,1.04+b*.34,
+    i%3?.055:.13,i%3?.012:.19,barva,.74*k,0,.52,.15,b*.36,.19)
+  }else if(zmena){
+   const l=r*(1.12-.45*b);
+   p(D.uhlik,x+dx*l,.3+b*r,z+dz*l,-dx*l*1.6+dz*.64,1.2+b,-dz*l*1.6-dx*.64,
+    .52+b*.16,.061,.018,barva,.86*k,0,.84,.07,b*.09)
+  }else{
+   p(D.kour,x+dx*r*.42,.12,z+dz*r*.42,dx*r*1.55,.22+b*.24,dz*r*1.55,
+    .58+b*.31,.18*r,.64*r,'#888684',.27*k,0,1.9,.12,b*.11,0,dx*1.4)
+  }
+ }
+}
+function duse(x,y,z,s,c='#9fd8ff'){
+ if(C.sim)return;
+ // Nejdřív vystoupá světlé jádro, za ním se rozevřou dva tenčí prameny.
+ const a=R()*PI*2,r=min(1.6,max(.5,s||1)),jas=C.klidE?.48:.73;
+ for(let i=0;i<3;i++){
+  const bok=i==0?0:i==1?-1:1,dx=sin(a)*bok,dz=cos(a)*bok;
+  p(D.duch,x+dx*.06,y,z+dz*.06,dx*.54,i?1.86:2.65,dz*.54,1.08+R()*.22,
+    (i?.10:.17)*r,(i?.17:.25)*r,c,jas,0,.5,.26,i*.07,.3)
+ }
+ for(let i=N(5);i--;){
+  const u=a+i*2.4,dx=sin(u),dz=cos(u);
+  p(D.uhlik,x+dx*.34,y+R()*.4,z+dz*.34,-dx*.48,1.4+R()*1.6,-dz*.48,.9+R()*.45,.055,.02,c,jas,0,.5,.45)
+ }
+}
 // plamen, který občas vypustí uhlík; sila 0..1 podle velikosti
 const oh=(x,y,z,v,dt,c='#ff9a40')=>{if(C.sim||R()>dt*(1.2+v*2.4)*kv)return;p(D.uhlik,x+(R()-.5)*v*.5,y+v*.5,z+(R()-.5)*v*.5,(R()-.5)*.6,1+R()*1.4,(R()-.5)*.6,1+R()*1.3,.035+R()*.02,.015,c,1,-.35,.6,.7)};
 // prachový prstenec za tlakovou vlnou, blesk do země
@@ -133,10 +174,12 @@ function hrom(x,z,c){if(C.sim)return;p(D.zar,x,.5,z,0,0,0,.16,1.1,1.7,c,.9);kres
 function vypar(x,z,r,dt,y=.2){if(C.sim||R()>dt*(3+r*5)*kv)return;const a=R()*6.283,l=Math.sqrt(R())*r*.85;p(D.kour,x+sin(a)*l,y,z+cos(a)*l,(R()-.5)*.5,.5+R()*.5,(R()-.5)*.5,1+R()*.8,.35+r*.12,.8+r*.3,R()<.5?'#5a9a50':'#84b048',.2,0,.4,.3,0,0,(R()-.5));if(R()<.6)p(D.uhlik,x+sin(a)*l,y+.1,z+cos(a)*l,0,.8+R()*.9,0,.8+R()*.6,.05,.02,'#c8ff6a',.8,0,.3,.4)}
 function jinovatka(x,y,z,s,dt){if(C.sim||R()>dt*7*kv)return;const a=R()*6.283;p(D.uhlik,x+sin(a)*.5*s,y+R()*.7*s,z+cos(a)*.5*s,0,-.5,0,.7+R()*.5,.05,.02,'#cff0ff',.9,0,.4,.3);if(R()<.4)p(D.kour,x+sin(a)*.3,y*.4,z+cos(a)*.3,sin(a)*.4,-.1,cos(a)*.4,1,.3,.8,'#cfe4f0',.2,0,1,.1)}
 // líná mlha u země, osvětlují ji lampy
-let mt=0;function mlha(dt,cx,cz,w,h,c,sila=1){if(C.sim||(mt-=dt)>0)return;mt=(hrub?.5:.26)/sila;const x=cx+(R()-.5)*w,z=cz+(R()-.5)*h;if(C.S.pev(x,z))return;const v=(R()-.5)*.5;p(D.kour,x,.5+R()*.3,z,.25+v,.03,v,7+R()*4,1.5+R(),3+R()*1.4,c,.1+R()*.06,0,0,.5,0,0,(R()-.5)*.12)}
+let mt=0;function mlha(dt,cx,cz,w,h,c,sila=1){if(C.sim||(mt-=dt)>0)return;mt=(hrub?.5:.26)/sila;const x=cx+(R()-.5)*w,z=cz+(R()-.5)*h;if(C.S.pev(x,z))return;// Nízké cáry postupují společně, vyšší vrstva je řidší a pomalejší.
+ const v=(R()-.5)*.28,horni=R()<.28,proud=.19+.09*sin(U.uCas.value*.21+z*.13);
+ p(D.kour,x,horni?.49:.23,z,proud*(horni?.6:1)+v,.012,v*.65,7+R()*4,1.5+R(),3+R()*1.4,c,(horni?.065:.093)+R()*.045,0,0,.5,0,0,(R()-.5)*.085)}
 let horko=[];
 function kresli(dt){os.krok(dt,C.na);for(const k of vln){k.t+=dt;if(k.t<0||k.t>k.m||C.na&&!C.na(k.x,k.z,k.r))continue;const u=k.t/k.m,q=k.r*(1-(1-u)**2.2)+.15,s=k.a*(1-u)*(1-u*.5);vz.dej(k.x,.05,k.z,q,'#e6ebe8',s*.36);ch.dej(1,k.x,.5,k.z,q/.72,s*1.8,0,.92);if(!k.pr&&k.r>2){k.pr=1;for(let i=N(5+k.r);i--;){const a=R()*6.283,v=k.r*(1.6+R()*.8);p(D.kour,k.x+sin(a)*.6,.16,k.z+cos(a)*.6,sin(a)*v,.3,cos(a)*v,.45+R()*.4,.18,.7,'#a59b8a',.26,0,2.4,.1,0,0,(R()-.5)*2)}}}if(vln.length)vln=vln.filter(k=>k.t<k.m);for(const k of horko){k.t+=dt;if(k.t>=0&&k.t<k.m){const u=k.t/k.m;k.ty?ch.dej(1,k.x,k.y,k.z,k.r*(1-(1-u)**2.4)*1.35+.2,k.s*(1-u)):ch.dej(0,k.x,k.y+u*.9,k.z,k.r*(.7+u*.6),k.s*(1-u),k.x)}}horko=horko.filter(k=>k.t<k.m);for(const k of na)k.t+=dt;na=na.filter(k=>k.t<k.m);for(const k of na)if(k.t>=0&&(!C.na||C.na(k.x,k.z,k.r)))zem.dej(k.ty,k.x,k.z,k.r,k.t/k.m,k.c,k.a,k.f,k.ro)}
 // klidné efekty (výchozí): vlastní kruhy, runy, blesky a kouř jsou slabší, předzvěsti nepřátel (červená a zlatá) zůstávají v plné síle
 {const z=zem.dej.bind(zem),b=bl.dej.bind(bl);zem.dej=(ty,x,zz,r,p,c,a=1,f,ro)=>z(ty,x,zz,r,p,c,C.klidE&&ty<6&&c!='#ff3a2a'&&c!='#ffb222'?a*.55:a,f,ro);bl.dej=(ax,ay,az,bx,by,bz,w,c,a,s)=>b(ax,ay,az,bx,by,bz,C.klidE?w*.75:w,c,C.klidE?a*.72:a,s)}
-return C.ef={cs,ch,zem,bl,st,vz,os,p,N,kresba,vlnaV,ohyb,vybuch,jiskry,kour,usti,popel,duse,vlnaPrach,hrom,runa,meteor,mlha,vypar,jinovatka,ohynek:oh,kresli,urci(n){kvN=n;kv=kv0*n*(C.klidE?.62:1)},klidne(v){C.klidE=v?1:0;cs.u.uKl.value=v?.7:1;kv=kv0*kvN*(v?.62:1)},vymaz(){cs.vymaz();na=[];horko=[];vln=[];os.vymaz();C.ruk?.vymaz();C.sl?.vymaz()},konec(){cs.konec();os.konec();zem.konec();bl.konec();st.konec();vz.konec();ch.konec()},get kv(){return kv}}}
+return C.ef={cs,ch,zem,bl,st,vz,os,p,N,kresba,vlnaV,ohyb,vybuch,jiskry,kour,usti,popel,duse,obrad,vlnaPrach,hrom,runa,meteor,mlha,vypar,jinovatka,ohynek:oh,kresli,urci(n){kvN=n;kv=kv0*n*(C.klidE?.62:1)},klidne(v){C.klidE=v?1:0;cs.u.uKl.value=v?.7:1;kv=kv0*kvN*(v?.62:1)},vymaz(){cs.vymaz();na=[];horko=[];vln=[];os.vymaz();C.ruk?.vymaz();C.sl?.vymaz()},konec(){cs.konec();os.konec();zem.konec();bl.konec();st.konec();vz.konec();ch.konec()},get kv(){return kv}}}
 export{D};

@@ -23,5 +23,5 @@ export function povrch(m,id){
  if(!tex[id]){tex[id]=new T.TextureLoader().load(data[id].mapa);tex[id].flipY=false;tex[id].anisotropy=4}
  return new T.ShaderMaterial({side:m.side,uniforms:{...m.uniforms,uKov:{value:tex[id]}},
  vertexShader:'varying vec2 vKov;'+m.vertexShader.replace('void main(){vec4 w=', 'void main(){vKov=uv;vec4 w='),
- fragmentShader:'varying vec2 vKov;uniform sampler2D uKov;'+m.fragmentShader.replace('vec3 al=li(vC);','vec3 pigment=texture2D(uKov,vKov).rgb;vec3 al=li(pigment)*1.32;').replaceAll('li(vC)','li(pigment)')})
+ fragmentShader:'#define KOVANI_ZBRANE\nvarying vec2 vKov;uniform sampler2D uKov;'+m.fragmentShader.replace('vec3 al=li(vC);','vec3 pigment=texture2D(uKov,vKov).rgb;vec3 al=li(pigment)*1.32;').replaceAll('li(vC)','li(pigment)')})
 }
