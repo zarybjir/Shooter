@@ -6,11 +6,11 @@ import{mira,sin,cos,atan2,hypot,min,max,abs,floor,round,R,D,los,RUKA}from'./pomo
 export const STYL={
 hrobnik:{n:'Give and take',v:'The shovel loads blessed rounds into the gun, and close shots sharpen the shovel for the next swing.',rada:'Strike with {sek}: the next shots hit harder. Close shots sharpen the shovel',c:'#a9ecc2',vl:'brok',vt:'After a shovel strike the first shot fires both barrels.',zb:['brok','revo','puska','kuse','dvoj','sekr'],st:['lopata','sila','tempo','zivot']},
 kopac:{n:'Crust',v:'Every close hit packs clay onto your coat. The third strike in a row spends it all in one crushing blow.',rada:'Strike three times in a row with {sek}. Clay on your coat makes the third blow heavier',c:'#d9a06c',vl:'palc',vt:'Every blow packs twice the clay.',zb:['brok','kosa','cep','zvek','bic','mec','palc','srpy'],st:['lopata','pancir','zivot','regen']},
-posel:{n:'Gears',v:'A perfect reload shifts you up a gear: faster shots, faster feet. Getting hit shifts you down.',rada:'While reloading, press {strel} again when the light turns. Each one shifts you up a gear',c:'#6eeaff',vl:'revo',vt:'A perfect reload shifts up two gears.',zb:['revo','dvoj','samo','brok','hreb','luk'],st:['tempo','pohyb','krit','dosah']},
-zvonik:{n:'Echo',v:'A secondary attack keeps ringing. Release the next one on the beat and it costs almost nothing.',rada:'The bell above you swings. Press {spec} when it strikes to ring again',c:'#c2a8ff',vl:'zvek',vs:1.5,vt:'The last toll of a magazine starts the echo for free.',zb:['zvek','pist','ladi','cep','kadi','mozd'],st:['zar','vybuch','dosah','zivot']},
+posel:{n:'Gears',v:'A perfect reload shifts you up a gear: faster shots, faster feet. Getting hit shifts you down.',rada:'While reloading, press {strel} again when the light turns. Each one shifts you up a gear',c:'#6eeaff',vl:'revo',vs:1.2,vt:'A perfect reload shifts up two gears.',zb:['revo','dvoj','samo','brok','hreb','luk'],st:['tempo','pohyb','krit','dosah']},
+zvonik:{n:'Echo',v:'A secondary attack keeps ringing. Release the next one on the beat and it costs almost nothing.',rada:'The bell above you swings. Press {spec} when it strikes to ring again',c:'#c2a8ff',vl:'zvek',vs:1.6,vt:'The last toll of a magazine starts the echo for free.',zb:['zvek','pist','ladi','cep','kadi','mozd'],st:['zar','vybuch','dosah','zivot']},
 vdovec:{n:'Two griefs',v:'Shots mark the dead with one element. Dodge or reload to change it, and the second element sets the mark off.',rada:'{skok} changes the element in your weapon. Two different ones on the same enemy burst',c:'#8fe6ff',vl:'slzy',vs:1.4,vt:'Every burst freezes those around it.',zb:['hromn','slzy','svice','flas','lucr','roj'],st:['zivly','vybuch','tempo','krit']},
 kramar:{n:'Stakes',v:'Put coins on the next few seconds: stronger shots, and every kill pays back. Get hit and the stake is gone.',rada:'{havran} puts coins on the next kills. Three steps up, and a hit loses it all',c:'#efdcae',vl:'dvoj',vt:'It never runs dry while a stake is running.',zb:['dvoj','samo','revo','flin','lebk','zalm'],st:['sklizen','sila','krit','tempo']},
-medium:{n:'The gathering',v:'Those who fall near you rise as your spirits. Send them at one enemy, then let them burst.',rada:'{havran} sends the spirits at your target. Press it again and they burst',c:'#8ff0d0',vl:'lebk',vs:1.45,vt:'Twice as many of the small dead rise.',zb:['lebk','roj','harp','kuse','zalm','ladi'],st:['duch','sila','zivly','zivot']}};
+medium:{n:'The gathering',v:'Those who fall near you rise as your spirits. Send them at one enemy, then let them burst.',rada:'{havran} sends the spirits at your target. Press it again and they burst',c:'#8ff0d0',vl:'lebk',vs:1.6,vt:'Twice as many of the small dead rise.',zb:['lebk','roj','harp','kuse','zalm','ladi'],st:['duch','sila','zivly','zivot']}};
 // uzly stromu, které mechaniku rozvíjejí: [popis, ikona]; do stromů je zařazuje talenty.js
 export const SYUM={
 hr_dus:['A blessed round that kills loads two more.','k_nab'],hr_zne:['Burying someone fills the gun with blessed rounds.','l_lec'],hr_kri:['The last blessed round always crits.','kl_jed'],
@@ -80,7 +80,7 @@ lopata(){const G=C.G,h=G.h,s=S();if(!boj())return;const n=u('kp_dva')?2:3;s.r=G.
  // výpad: lopata dotáhne hrdinu k cíli, na který by jinak nedosáhla
  const c=C.zm?.cil&&ziva(C.zm.cil)?C.zm.cil:C.cil(h.a,.75);if(c&&!c.mir){const d=D(c,h)-c.r;if(d>1.5&&d<5.2*(u('kp_dal')?1.9:1)&&C.S.suse(h.x,h.z,c.x,c.z)){s.la=h.a=h.ska=atan2(c.x-h.x,c.z-h.z);s.lt=.13;s.lv=(d-1)/.13/.74}}
  if(s.tez){ruch('uskok');C.chvej?.(.5,.2,80)}},
-lopN(){const s=S();return s.tez?1+.36*s.tez:1},
+lopN(){const s=S();return s.tez?1+.31*s.tez:1},
 hitLop(e){const h=C.G.h,s=S();if(s.sh===h.sh){if(!s.tez)hlina(.34);return}s.sh=h.sh;s.rt=C.G.t+2.1;if(s.tez)drt(e);else{hlina(1);C.chvej?.(.35,.2,50)}},
 poprava(e){this.hitLop(e)},
 zasah(e,b,kr,w){const h=C.G.h,s=S();if(!boj())return;/* zbraň nablízko sérii přidává sama */if(w&&mel(w)&&!b){if(vlastni(w)&&s.mn!==h.melN){s.mn=h.melN;hlina(1)}drz();s.rt=C.G.t+2.1;return}if(jeho(b,w)&&D(e,h)<3.8+e.r)hlina(min(.34,w.s.kad*.42/(w.s.ks>2?w.s.ks*.5:1))*(u('kp_str')?2:1))},
@@ -164,7 +164,7 @@ function vsad(zd){const G=C.G,h=G.h,s=S(),n=(s.st||0)+1;if(n>3||!boj()){ruch('pr
 function prohra(hit){const s=S();if(!s.st)return;s.st=0;s.za=s.zi=s.bo=0;s.prT=C.G.t;if(hit){ruch('zlomek');C.chvej?.(.8,0,140)}else ruch('prazdno')}
 T.kramar={
 boj(){if(u('km_zac'))vsad(1)},konec(){S().st=0},
-vystrel(w){const s=S();if(!s.st)return 1;if(s.st>2&&u('km_vys')&&(s.vN=(s.vN||0)+1)%4==0)w.prv=1;jiskraM();return 1+[0,.5,.85,1.3][s.st]},
+vystrel(w){const s=S();if(!s.st)return 1;if(s.st>2&&u('km_vys')&&(s.vN=(s.vN||0)+1)%4==0)w.prv=1;jiskraM();return 1+[0,.42,.72,1.1][s.st]},
 zabiti(e,a,o){const G=C.G,s=S();if(!s.st||!boj()||e.k=='lihen')return;const p=e.boss?9:e.elit?5:e.mala?1:2.6;s.bo+=p;s.t=min(s.tM,s.t+(u('km_pro')?2:1));const n=max(1,round(s.za*.13*p));s.zi+=n;C.hodM(e.x,e.z,n/max(.3,G.mn.mince));if(u('km_nab')&&!mel(C.zb())){const w=C.zb();w.nab=min(max(w.nab,w.s.nab),w.nab+Math.ceil(w.s.nab/2));w.pre=0}
  if(s.bo>=4+2*s.st){/* bank: sázka končí výhrou a přijde najatá pomoc */const st=s.st;s.st=0;s.vyT=G.t;s.za=s.zi=0;hot('nabitoS',1.5);C.ui.vzal?.('The house pays');C.hodM(G.h.x+R()-.5,G.h.z-1,2+2*st);if(!G.klon?.st)G.klon={t:(4+1.5*st)*(u('km_dva')?2:1),k:.5+.1*st,w:C.zb(),x:G.h.x,z:G.h.z,kad:0,a:G.h.a,ba:[.94,.86,.68,.45]};ruch('duh')}},
 zraneni(){const s=S();if(!s.st)return;if(u('km_ztr')&&s.st>1){s.st--;ruch('zlomek')}else prohra(1)},

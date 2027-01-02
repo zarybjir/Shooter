@@ -1,8 +1,15 @@
-# Požadavky na grafiku
+# Požadavky na grafiku (Claude → ChatGPT)
 
-Podklady pro ChatGPT (Astra). Model stačí uložit na uvedenou cestu a doplnit do `navrh/modely/seznam.json` (`node nastroje/seznam_modelu.mjs`), hra ho stáhne, až když je potřeba. Dokud soubor chybí, zůstává dnešní vzhled.
+Píše Claude, plní ChatGPT. Hotové přesunout dolů s číslem commitu. Postup pro postavy (póza A, prázdné ruce, kostra) a zadání z dřívějška jsou v `MODELY_SEZNAM.md`. Hra se bez modelu obejde: dokud soubor chybí, kreslí náhradní tvar z kódu.
 
-## Výbava: proměněné zbraně a relikvie na těle
+Formát: priorita (1 = brzdí hratelnost, 2 = velký dojem, 3 = ozdoba), popis, název a cesta, rozměry a orientace, technické požadavky, použití ve hře, anglický prompt.
+
+Společné pro GLB: měřítko v metrech, osa Y nahoru, předek +Z, počátek uprostřed spodní plochy, jedna textura barvy a normály do 1024 px, bez světel a animací, do 1 MB. Věc v místnosti do 8 tisíc trojúhelníků, dominanta do 12 tisíc, drobnost do 1 500.
+
+## Otevřené
+### Výbava: proměněné zbraně a relikvie na těle
+
+Model stačí uložit na uvedenou cestu a doplnit do `navrh/modely/seznam.json` (`node nastroje/seznam_modelu.mjs`), hra ho stáhne, až když je potřeba.
 
 **Jak je to zapojené.** Proměněná zbraň (`navrh/podobaZbrane.js`) je posvěcená, nebo prokletá podle duše, kterou k proměně potřebuje (`PODOBA`). Hra hledá `<zbraň>_posvecena.glb` nebo `<zbraň>_prokleta.glb`. Když soubor není, původní zbraň se jen přebarví: posvěcená je bělené stříbro s teplými rytinami, prokletá černý kov s rzí a prasklinami. Relikvie (`navrh/vybava.js`) mají místo na těle v `NOSI` a `MISTA_V`, nese se nejvýš pět a každé místo jednou.
 
@@ -11,7 +18,7 @@ Posvěcené: brok, kuse, puska, svice, hromn, zebro, pist, slzy, dvoj, zvek, moz
 **Společné technické požadavky**
 
 - Složka `navrh/modely/zbrane/`, GLB, jedna síť s jedním materiálem, bez kostry a animací, bez komprese Draco a Meshopt.
-- Zbraň do 7 000 trojúhelníků, předmět na těle do 3 000 (kreslí se i do stínu a nese se jich pět).
+- Zbraň do 7 000 trojúhelníků, předmět na těle do 1 500 (kreslí se i do stínu a nese se jich pět).
 - Textury barva, normály, kov a drsnost: zbraň 1024, předmět na těle 512. Soubor do 600 kB.
 - Zbraň stojí svisle: pažba nebo rukojeť nahoře (+Y), ústí nebo čepel dole (-Y), horní strana k +Z, pažba klesá k -Z. Hra ji sama srovná na délku a osu hlavně původní zbraně. Místa pro obě ruce musí zůstat hladká a stejně silná jako u původní.
 - Předmět na těle stojí na Y = 0, střed v X = Z = 0, líc k +Z. Co visí, má závěs nahoře uprostřed.
@@ -20,31 +27,24 @@ Posvěcené: brok, kuse, puska, svice, hromn, zebro, pist, slzy, dvoj, zvek, moz
 
 | Priorita | Soubor | Co to je |
 | --- | --- | --- |
-| P1 | `brok_prokleta.glb` | Brokovnice prokletá |
-| P1 | `revo_prokleta.glb` | Revolver Devil’s Six |
-| P1 | `kosa_prokleta.glb` | Kosa Harvest Moon |
-| P1 | `lucr_posvecena.glb` | Hornická lucerna Lighthouse |
-| P1 | `lopata_posvecena.glb` | Lopata hrobníka |
-| P1 | `vybava_opratka.glb` | Oprátka, relikvie Hangman’s hood |
-| P1 | `vybava_kotva.glb` | Kotva, relikvie Diver’s anchor |
-| P1 | `vybava_nahrobek.glb` | Náhrobní deska, relikvie Tombstone shield |
-| P2 | `vybava_pero.glb` | Kohoutí péra, relikvie Rooster |
-| P2 | `vybava_svice.glb` | Svíce na krempě, relikvie Blessed candle, Sleepwalker’s candle a Candle end |
-| P2 | `vybava_hak.glb` | Řeznický hák, relikvie Butcher’s hook |
-| P2 | `vybava_maska.glb` | Morová maska, relikvie Plague mask |
-| P2 | `vybava_mesec.glb` | Měšec, relikvie Heavy purse a Salt pouch |
-| P2 | `vybava_hodiny.glb` | Přesýpací hodiny, relikvie Hourglass |
-| P3 | `vybava_hodinky.glb` | Kapesní hodinky, relikvie Dead man’s watch a Stopped hands |
-| P3 | `vybava_kniha.glb` | Kniha na řemeni, relikvie Choirbook a List of names |
-| P3 | `vybava_stuha.glb` | Svatební stuha, relikvie Wedding ribbon |
+| 1 | `revo_prokleta.glb` | Revolver Devil’s Six |
+| 1 | `kosa_prokleta.glb` | Kosa Harvest Moon |
+| 1 | `lucr_posvecena.glb` | Hornická lucerna Lighthouse |
+| 1 | `lopata_posvecena.glb` | Lopata hrobníka |
+| 1 | `vybava_opratka.glb` | Oprátka, relikvie Hangman’s hood |
+| 1 | `vybava_kotva.glb` | Kotva, relikvie Diver’s anchor |
+| 1 | `vybava_nahrobek.glb` | Náhrobní deska, relikvie Tombstone shield |
+| 2 | `vybava_pero.glb` | Kohoutí péra, relikvie Rooster |
+| 2 | `vybava_svice.glb` | Svíce na krempě, relikvie Blessed candle, Sleepwalker’s candle a Candle end |
+| 2 | `vybava_hak.glb` | Řeznický hák, relikvie Butcher’s hook |
+| 2 | `vybava_maska.glb` | Morová maska, relikvie Plague mask |
+| 2 | `vybava_mesec.glb` | Měšec, relikvie Heavy purse a Salt pouch |
+| 2 | `vybava_hodiny.glb` | Přesýpací hodiny, relikvie Hourglass |
+| 3 | `vybava_hodinky.glb` | Kapesní hodinky, relikvie Dead man’s watch a Stopped hands |
+| 3 | `vybava_kniha.glb` | Kniha na řemeni, relikvie Choirbook a List of names |
+| 3 | `vybava_stuha.glb` | Svatební stuha, relikvie Wedding ribbon |
 
-Už hotové a zapojené: `brok_posvecena`, `vybava_koruna` (Crown of thorns), `vybava_lampa` (Soul lantern, Will-o’-the-wisp), `vybava_prsteny` (Four wedding rings), `vybava_zvon` (Bell shard, Bell rope, Passing bell rope).
-
-### `brok_prokleta.glb` (P1)
-
-Brokovnice prokletá. **Hotovo, soubor už je v repozitáři.** Zatím čeká: Widowmaker je podle duše posvěcená, prokletou by ukázala až změna duše proměny.
-
-### `revo_prokleta.glb` (P1)
+#### `revo_prokleta.glb` (priorita 1)
 
 Revolver Devil’s Six. Proměna revolveru, prokletá.
 
@@ -55,7 +55,7 @@ Revolver Devil’s Six. Proměna revolveru, prokletá.
 One heavy six-shot revolver, cursed version: blackened pitted iron frame and barrel, a row of short black thorns growing back along the top strap, deep cracks in the cylinder with a dim cold green glow inside, grip of dark splintered wood wrapped in rusted wire. Still clearly readable as a revolver, trigger guard open, grip free of spikes. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
 ```
 
-### `kosa_prokleta.glb` (P1)
+#### `kosa_prokleta.glb` (priorita 1)
 
 Kosa Harvest Moon. Proměna kosy, prokletá.
 
@@ -66,7 +66,7 @@ Kosa Harvest Moon. Proměna kosy, prokletá.
 One blood scythe, cursed version: long crooked black wooden snath with two grips, oversized crescent blade of blackened iron with a chipped bright edge, rust bleeding from the joint, a short loop of rusted chain around the collar, hairline cracks in the blade with a dim cold green glow. The two hand areas of the snath stay smooth and thin. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
 ```
 
-### `lucr_posvecena.glb` (P1)
+#### `lucr_posvecena.glb` (priorita 1)
 
 Hornická lucerna Lighthouse. Proměna lucerny, posvěcená.
 
@@ -77,7 +77,7 @@ Hornická lucerna Lighthouse. Proměna lucerny, posvěcená.
 One handheld miner’s signal lantern, consecrated version: bleached silver body with warm engraved gothic tracery, three small round lenses in front instead of one, thick drips of white wax over the top, two small silver saint medallions hanging on short chains, curved leather-wrapped handle at the back left clean for the hand. The glass is pale milky white, not yellow. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
 ```
 
-### `lopata_posvecena.glb` (P1)
+#### `lopata_posvecena.glb` (priorita 1)
 
 Lopata hrobníka. Silnější lopata po relikvii Polished spade, Long handle nebo Mole claw. **Háček ve hře ještě není**, doplní se, až bude model.
 
@@ -88,7 +88,7 @@ Lopata hrobníka. Silnější lopata po relikvii Polished spade, Long handle neb
 One gravedigger’s spade, consecrated version: polished steel blade with a worn silver cross inlaid in its face, engraved ivy along the shoulders, long ash handle darkened by hands, D-shaped wooden grip with a silver band and a strip of white prayer cloth tied below it. The middle of the handle stays smooth and thin. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
 ```
 
-### `vybava_opratka.glb` (P1)
+#### `vybava_opratka.glb` (priorita 1)
 
 Oprátka, relikvie Hangman’s hood. Místo pásky kolem hlavy klobouku.
 
@@ -99,7 +99,7 @@ Oprátka, relikvie Hangman’s hood. Místo pásky kolem hlavy klobouku.
 A hangman’s noose of thick frayed hemp rope coiled once into a flat ring as a hat band, with the knot on one side and a short cut end hanging at the back. The ring is open in the middle. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
 ```
 
-### `vybava_kotva.glb` (P1)
+#### `vybava_kotva.glb` (priorita 1)
 
 Kotva, relikvie Diver’s anchor. Na zádech pod lopatou. Má být poznat z obrysu i shora.
 
@@ -110,7 +110,7 @@ Kotva, relikvie Diver’s anchor. Na zádech pod lopatou. Má být poznat z obry
 A small old iron boat anchor with two broad flukes, heavy rust and dried barnacles, a short loop of leather strap through its ring, flat enough to be carried on a man’s back. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
 ```
 
-### `vybava_nahrobek.glb` (P1)
+#### `vybava_nahrobek.glb` (priorita 1)
 
 Náhrobní deska, relikvie Tombstone shield. Na zádech, sdílí místo s kotvou.
 
@@ -121,7 +121,7 @@ Náhrobní deska, relikvie Tombstone shield. Na zádech, sdílí místo s kotvou
 A small thin weathered headstone with a rounded top used as a shield on a man’s back, worn cross carved on its face, chipped corners, moss in the cracks, two crossed leather straps with iron buckles around it. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
 ```
 
-### `vybava_pero.glb` (P2)
+#### `vybava_pero.glb` (priorita 2)
 
 Kohoutí péra, relikvie Rooster. Zastrčená za páskou klobouku.
 
@@ -132,7 +132,7 @@ Kohoutí péra, relikvie Rooster. Zastrčená za páskou klobouku.
 Three long rooster tail feathers, glossy dark teal and one pale cream, bound at the quills with black thread, curving backwards, meant to be tucked into a hat band. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
 ```
 
-### `vybava_svice.glb` (P2)
+#### `vybava_svice.glb` (priorita 2)
 
 Svíce na krempě, relikvie Blessed candle, Sleepwalker’s candle a Candle end. Přilepená voskem ke krempě. Plamen dokreslí hra.
 
@@ -143,7 +143,7 @@ Svíce na krempě, relikvie Blessed candle, Sleepwalker’s candle a Candle end.
 Two short uneven stubs of ivory candle stuck together in a puddle of white wax that drips over an edge, black burnt wicks, no flame. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
 ```
 
-### `vybava_hak.glb` (P2)
+#### `vybava_hak.glb` (priorita 2)
 
 Řeznický hák, relikvie Butcher’s hook. Visí z opasku na levém boku.
 
@@ -154,7 +154,7 @@ Two short uneven stubs of ivory candle stuck together in a puddle of white wax t
 A heavy butcher’s meat hook of dark iron hanging from a short rusted chain of five links with a leather belt loop at the top, worn bright point, no blood. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
 ```
 
-### `vybava_maska.glb` (P2)
+#### `vybava_maska.glb` (priorita 2)
 
 Morová maska, relikvie Plague mask. Visí z opasku na boku, tváří ven.
 
@@ -165,7 +165,7 @@ Morová maska, relikvie Plague mask. Visí z opasku na boku, tváří ven.
 A plague doctor’s leather beak mask hanging by its strap, cracked dark brown leather, two round clouded glass eyes, brass rivets, stitched beak pointing slightly downward. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
 ```
 
-### `vybava_mesec.glb` (P2)
+#### `vybava_mesec.glb` (priorita 2)
 
 Měšec, relikvie Heavy purse a Salt pouch. Visí z opasku.
 
@@ -176,7 +176,7 @@ Měšec, relikvie Heavy purse a Salt pouch. Visí z opasku.
 A bulging drawstring purse of worn dark leather, tied with a cord that forms a belt loop, a few dull old coins pressing through a torn seam. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
 ```
 
-### `vybava_hodiny.glb` (P2)
+#### `vybava_hodiny.glb` (priorita 2)
 
 Přesýpací hodiny, relikvie Hourglass. Visí z opasku.
 
@@ -187,7 +187,7 @@ Přesýpací hodiny, relikvie Hourglass. Visí z opasku.
 A small hourglass in a frame of three turned bone pillars between dark wooden discs, grey ash instead of sand, cloudy glass with one crack, a short leather loop on top. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
 ```
 
-### `vybava_hodinky.glb` (P3)
+#### `vybava_hodinky.glb` (priorita 3)
 
 Kapesní hodinky, relikvie Dead man’s watch a Stopped hands. Na hrudi, sdílí místo s prsteny. Shora skoro nejsou vidět.
 
@@ -198,7 +198,7 @@ Kapesní hodinky, relikvie Dead man’s watch a Stopped hands. Na hrudi, sdílí
 A tarnished silver pocket watch with an open cracked face and stopped hands, hanging from a short chain that ends in a small bar. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
 ```
 
-### `vybava_kniha.glb` (P3)
+#### `vybava_kniha.glb` (priorita 3)
 
 Kniha na řemeni, relikvie Choirbook a List of names. Visí z opasku na pravém boku, když tam není lampa.
 
@@ -209,7 +209,7 @@ Kniha na řemeni, relikvie Choirbook a List of names. Visí z opasku na pravém 
 A thick small hymn book with a cracked black leather cover, iron corners and a clasp, swollen uneven pages, hanging from a belt by two crossed leather straps. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
 ```
 
-### `vybava_stuha.glb` (P3)
+#### `vybava_stuha.glb` (priorita 3)
 
 Svatební stuha, relikvie Wedding ribbon. Visí z ramene vzadu, sdílí místo se zvonkem.
 
@@ -219,3 +219,8 @@ Svatební stuha, relikvie Wedding ribbon. Visí z ramene vzadu, sdílí místo s
 ```text
 A faded ivory wedding ribbon tied into a flat bow with two long torn tails, a small withered white flower in the knot, yellowed lace edges. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
 ```
+
+## Hotové
+Zapojeno ve větvi tym-vybava: `brok_posvecena` (proměna Widowmaker), `vybava_koruna` (Crown of thorns), `vybava_lampa` (Soul lantern, Will-o’-the-wisp), `vybava_prsteny` (Four wedding rings), `vybava_zvon` (Bell shard, Bell rope, Passing bell rope).
+
+`brok_prokleta` je připravená, ale ve hře se zatím neukáže: Widowmaker je podle své duše posvěcená. Ukázala by ji změna duše proměny v `PODOBA` (podobaZbrane.js).
