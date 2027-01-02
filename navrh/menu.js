@@ -23,7 +23,7 @@ function uvod(){zArchivu=false;
  window.A?.uv?.nahoru();$('#u').classList.remove('dolu');
  $('#uv').hidden=true;$('#u').classList.remove('pod');kde=null;if(!hrub)$('#u .pr').focus({preventScroll:true})}
 const ram=(h,p,t,pa='')=>`<header class="zah"><div><h2>${h}</h2>${p?`<p>${p}</p>`:''}</div><div class="hi"><span class="ko_">${znak('kosti')}${vyc(ul.kosti)}</span></div></header><div class="te in">${t}</div><div class="pat"><button data-u="zpet">Back</button>${pa}</div>`;
-const V=()=>ul.vol,sv=v=>v.obt=='klidna'?0:Math.min(v.sv??99,uroven(v.rem)),SVYK=Object.fromEntries(Object.entries(STYL).map(([k,s])=>[k,`<b>${s.n}.</b> ${s.v}`]));
+const V=()=>ul.vol,sv=v=>v.obt=='klidna'?0:Math.min(v.sv??99,uroven(v.rem)),SVYK=Object.fromEntries(Object.entries(STYL).map(([k,s])=>[k,`<b>${s.n}.</b> ${s.v} <b>${ZB[s.vl].n}:</b> ${s.vt}`]));
 // statistiky přes všechny běhy
 const hod=s=>s>=3600?`${s/3600|0} h ${Math.round(s%3600/60)} min`:`${Math.round(s/60)} min`;
 function zaznamy(){const s=ul.st,d=pam(),n=Object.entries(d.zabK||{}).sort((a,b)=>b[1]-a[1])[0],w=Object.entries(ul.zbrK||{}).sort((a,b)=>b[1]-a[1])[0],hl=Math.max(0,...Object.values(ul.hl||{})),r=(t,l)=>`<div class="deska"><div class="tit">${t}</div><dl class="vl">${l.filter(a=>a[1]!=null).map(a=>`<div><dt>${a[0]}</dt><dd>${typeof a[1]=='number'?vyc(a[1]):a[1]}</dd></div>`).join('')}</dl></div>`,p=Object.keys(REM).filter(k=>s['b_'+k]);

@@ -8,7 +8,7 @@ export const SBOR={kostra:{v:8.6,r:.42,s:1.32,d:6.6,cd:.95,od:1.55,np:.26,ut:'bo
 export const ZIV=15;
 // vstání: první třetinu je ticho, pak se duch vytrhne z těla vzhůru a otočí se k hrdinovi; rozpuštění trvá PUK
 export const VST=1,VYT=.34,PUK=.26;
-export function sbor(C,{u,sl,boj,ziva,kol,umi,hot,omr}){
+export function sbor(C,{vlastni,u,sl,boj,ziva,kol,umi,hot,omr}){
 const S=()=>C.G.h.sy||(C.G.h.sy={}),L=()=>C.G.sbor||(C.G.sbor=[]),NEJ=()=>3+u('md_vic')+u('md_dva'),DOBA=()=>ZIV*(u('md_dlo')?1.5:1);
 const jde=e=>e&&ziva(e)&&!e.mir;
 let obet=0;
@@ -37,7 +37,7 @@ boj(){const h=C.G.h;if(!L().length)vstan('kostra',h.x-sin(h.a)*1.6,h.z-cos(h.a)*
 konec(){S().roz=0},
 zasah(e,b,kr,w){if(!w||!boj())return;const s=S();s.za=e;s.zaT=C.G.t+2.5},
 hitLop(e){const s=S();s.za=e;s.zaT=C.G.t+2.5},
-zabiti(e,a,o){const G=C.G,h=G.h,s=S();if(!boj()||e.boss||e.k=='lihen'||e.klam||D(e,h)>13)return;if(o.duch&&!obet||C.strz?.sbor||obet==1)return;if(e.mala||e.k=='lebka'){if((s.m_=(s.m_||0)+1)>=(u('md_hor')?2:4)){s.m_=0;vstan(e.k,e.x,e.z,{mala:1})}return}vstan(e.k,e.x,e.z,{sil:e.elit?1:0})},
+zabiti(e,a,o){const G=C.G,h=G.h,s=S();if(!boj()||e.boss||e.k=='lihen'||e.klam||D(e,h)>13)return;if(o.duch&&!obet||C.strz?.sbor||obet==1)return;if(e.mala||e.k=='lebka'){if((s.m_=(s.m_||0)+1)>=(u('md_hor')?2:4)/(vlastni(C.zb())?2:1)){s.m_=0;vstan(e.k,e.x,e.z,{mala:1})}return}vstan(e.k,e.x,e.z,{sil:e.elit?1:0})},
 // pohřbený se vrátí silnější a déle vydrží
 pohrbeno(n,c){if(!c||!boj())return;const l=L().filter(q=>!q.b);const q=l.sort((a,b)=>D(a,c)-D(b,c))[0];if(L().length>=NEJ()&&q){q.b=1;q.sil*=1.35;q.s*=1.1;q.T=max(q.T,DOBA()*1.3);C.fx({k:'duse',x:q.x,z:q.z,y:.3,t:.6,m:.6,s:1});hot('nabito')}else{const d=vstan(c.k||'kostra',c.x,c.z,{sil:1});if(d)d.b=1}},
 vabi(e){if(!e.mala||e.boss)return undefined;let b=null,m=5.5;for(const q of L())if(q.k=='zvonik'&&!(q.zr>0)){const d=D(q,e);if(d<m){m=d;b=q}}return b||undefined},

@@ -2,15 +2,15 @@
 // Mechanika je sada háčků jako u relikvií (C.Q), volají se jen háčky povolání, za které se hraje (G.rem). Stav drží h.sy, mimo souboj sám vyprchá a do uložení nepatří.
 // Nový háček připiš do HACKY, číselný i do CISLA (bez povolání vrací 1). Hra volá navíc C.sy.beh (rychlost), zarK (cena sekundárního útoku), cd (čekání kouzel), kouzlem (koho kouzlo zasáhlo) a povel (tlačítko havrana).
 import{mira,sin,cos,atan2,hypot,min,max,abs,floor,round,R,D,los,RUKA}from'./pomoc.js';import{ruch}from'./zvuk.js';import{ZB}from'./zbrane.js';import{sbor}from'./sbor.js';
-// n název, v jedna věta při výběru povolání, rada jedna věta v prvním boji, c barva, zb zbraně a st posily, které se nabízejí častěji
+// n název, vl vlastní zbraň (na začátku běhu je vždy v nabídce, i když ještě není odemčená) a vt pravidlo, které platí jen v rukou svého povolání (vlastni), v jedna věta při výběru povolání, rada jedna věta v prvním boji, c barva, zb zbraně a st posily, které se nabízejí častěji
 export const STYL={
-hrobnik:{n:'Give and take',v:'The shovel loads blessed rounds into the gun, and close shots sharpen the shovel for the next swing.',rada:'Strike with {sek}: the next shots hit harder. Close shots sharpen the shovel',c:'#a9ecc2',zb:['brok','revo','puska','kuse','dvoj','sekr'],st:['lopata','sila','tempo','zivot']},
-kopac:{n:'Crust',v:'Every close hit packs clay onto your coat. The third strike in a row spends it all in one crushing blow.',rada:'Strike three times in a row with {sek}. Clay on your coat makes the third blow heavier',c:'#d9a06c',zb:['brok','kosa','cep','zvek','bic','mec','palc','srpy'],st:['lopata','pancir','zivot','regen']},
-posel:{n:'Gears',v:'A perfect reload shifts you up a gear: faster shots, faster feet. Getting hit shifts you down.',rada:'While reloading, press {strel} again when the light turns. Each one shifts you up a gear',c:'#6eeaff',zb:['revo','dvoj','samo','brok','hreb','luk'],st:['tempo','pohyb','krit','dosah']},
-zvonik:{n:'Echo',v:'A secondary attack keeps ringing. Release the next one on the beat and it costs almost nothing.',rada:'The bell above you swings. Press {spec} when it strikes to ring again',c:'#c2a8ff',zb:['zvek','pist','ladi','cep','kadi','mozd'],st:['zar','vybuch','dosah','zivot']},
-vdovec:{n:'Two griefs',v:'Shots mark the dead with one element. Dodge or reload to change it, and the second element sets the mark off.',rada:'{skok} changes the element in your weapon. Two different ones on the same enemy burst',c:'#8fe6ff',zb:['hromn','slzy','svice','flas','lucr','roj'],st:['zivly','vybuch','tempo','krit']},
-kramar:{n:'Stakes',v:'Put coins on the next few seconds: stronger shots, and every kill pays back. Get hit and the stake is gone.',rada:'{havran} puts coins on the next kills. Three steps up, and a hit loses it all',c:'#efdcae',zb:['dvoj','samo','revo','flin','lebk','zalm'],st:['sklizen','sila','krit','tempo']},
-medium:{n:'The gathering',v:'Those who fall near you rise as your spirits. Send them at one enemy, then let them burst.',rada:'{havran} sends the spirits at your target. Press it again and they burst',c:'#8ff0d0',zb:['lebk','roj','harp','kuse','zalm','ladi'],st:['duch','sila','zivly','zivot']}};
+hrobnik:{n:'Give and take',v:'The shovel loads blessed rounds into the gun, and close shots sharpen the shovel for the next swing.',rada:'Strike with {sek}: the next shots hit harder. Close shots sharpen the shovel',c:'#a9ecc2',vl:'brok',vt:'After a shovel strike the first shot fires both barrels.',zb:['brok','revo','puska','kuse','dvoj','sekr'],st:['lopata','sila','tempo','zivot']},
+kopac:{n:'Crust',v:'Every close hit packs clay onto your coat. The third strike in a row spends it all in one crushing blow.',rada:'Strike three times in a row with {sek}. Clay on your coat makes the third blow heavier',c:'#d9a06c',vl:'palc',vt:'Every blow packs twice the clay.',zb:['brok','kosa','cep','zvek','bic','mec','palc','srpy'],st:['lopata','pancir','zivot','regen']},
+posel:{n:'Gears',v:'A perfect reload shifts you up a gear: faster shots, faster feet. Getting hit shifts you down.',rada:'While reloading, press {strel} again when the light turns. Each one shifts you up a gear',c:'#6eeaff',vl:'revo',vt:'A perfect reload shifts up two gears.',zb:['revo','dvoj','samo','brok','hreb','luk'],st:['tempo','pohyb','krit','dosah']},
+zvonik:{n:'Echo',v:'A secondary attack keeps ringing. Release the next one on the beat and it costs almost nothing.',rada:'The bell above you swings. Press {spec} when it strikes to ring again',c:'#c2a8ff',vl:'zvek',vt:'The last toll of a magazine starts the echo for free.',zb:['zvek','pist','ladi','cep','kadi','mozd'],st:['zar','vybuch','dosah','zivot']},
+vdovec:{n:'Two griefs',v:'Shots mark the dead with one element. Dodge or reload to change it, and the second element sets the mark off.',rada:'{skok} changes the element in your weapon. Two different ones on the same enemy burst',c:'#8fe6ff',vl:'slzy',vt:'Every burst freezes those around it.',zb:['hromn','slzy','svice','flas','lucr','roj'],st:['zivly','vybuch','tempo','krit']},
+kramar:{n:'Stakes',v:'Put coins on the next few seconds: stronger shots, and every kill pays back. Get hit and the stake is gone.',rada:'{havran} puts coins on the next kills. Three steps up, and a hit loses it all',c:'#efdcae',vl:'flin',vt:'It never runs dry while a stake is running.',zb:['dvoj','samo','revo','flin','lebk','zalm'],st:['sklizen','sila','krit','tempo']},
+medium:{n:'The gathering',v:'Those who fall near you rise as your spirits. Send them at one enemy, then let them burst.',rada:'{havran} sends the spirits at your target. Press it again and they burst',c:'#8ff0d0',vl:'lebk',vt:'Twice as many of the small dead rise.',zb:['lebk','roj','harp','kuse','zalm','ladi'],st:['duch','sila','zivly','zivot']}};
 // uzly stromu, které mechaniku rozvíjejí: [popis, ikona]; do stromů je zařazuje talenty.js
 export const SYUM={
 hr_dus:['A blessed round that kills loads two more.','k_nab'],hr_zne:['Burying someone fills the gun with blessed rounds.','l_lec'],hr_kri:['The last blessed round always crits.','kl_jed'],
@@ -47,6 +47,7 @@ ziva=e=>!e.dead&&!(e.sn>0)&&!(e.nehm>0)&&!e.klam&&!e.jam,kol=(o,r)=>C.G.foes.fil
 umi=()=>{C.G.syN=(C.G.syN||0)+1},
 // dosažení stupně: zvuk, vibrace a záblesk u postavy
 hot=(z,v=1)=>{const h=C.G.h;ruch(z);C.chvej?.(.25*v,.6*v,60+40*v);C.svetlo(h.x,1.3,h.z,3.4,STYL[C.G.rem].c,.16)};
+const vlastni=w=>!!w&&w.id==STYL[C.G.rem]?.vl;
 const jeho=(b,w)=>w&&w==C.zb()&&!b?.ne&&!b?.du;
 const T={};
 // ---------- Gravedigger: lopata nabíjí zbraň, zbraň brousí lopatu ----------
@@ -55,10 +56,10 @@ T.hrobnik={
 boj(){S().n=max(S().n||0,0)},
 lopata(){const s=S();s.os=s.o||0;if(boj())C.G.h.scd*=.8},
 lopN(){return 1+1.3*(S().os||0)},
-hitLop(e){const h=C.G.h,s=S(),w=C.zb(),prv=s.sh!==h.sh;if(!prv){s.n=min(1,(s.n||0)+.1);return}s.sh=h.sh;const b=s.n||0;s.n=min(1,b+.45);if(!mel(w)){w.nab=min(max(w.nab,w.s.nab),w.nab+Math.ceil(w.s.nab*.34));w.pre=0}umi();hot('nabito',b<.9&&s.n>=.9?1.4:.7);
+hitLop(e){const h=C.G.h,s=S(),w=C.zb(),prv=s.sh!==h.sh;if(!prv){s.n=min(1,(s.n||0)+.1);return}s.sh=h.sh;const b=s.n||0;s.n=min(1,b+.45);if(!mel(w)){w.nab=min(max(w.nab,w.s.nab),w.nab+Math.ceil(w.s.nab*.34));w.pre=0}if(vlastni(w))s.hl=1;umi();hot('nabito',b<.9&&s.n>=.9?1.4:.7);
  if((s.os||0)>.95){const a=atan2(e.x-h.x,e.z-h.z);ruch('udus');C.stopni(.045);C.otres(.5,a);if(u('hr_vyb'))C.G.casy.push({t:.05,f:()=>C.vybuch(e.x,e.z,2.1,4.5*sl(),{c:'#a9ecc2'})});if(u('hr_stit')&&!(s.stT>C.G.t)){s.stT=C.G.t+8;h.stit=max(h.stit||0,1);ruch('cink')}if(u('hr_vln'))vlna(h,4)}s.o=0},
 poprava(e){this.hitLop(e)},
-vystrel(w){const s=S();s.poz=0;if(!(s.n>0)||!boj())return 1;s.poz=1;s.n=max(0,s.n-1/max(1,w.s.nab));if(s.n<.02){s.n=0;if(u('hr_kri'))w.prv=1}s.zab=C.G.t+.5;jiskra();return 1.55},
+vystrel(w){const s=S();s.poz=0;if(!(s.n>0)||!boj())return 1;s.poz=1;s.n=max(0,s.n-1/max(1,w.s.nab));if(s.n<.02){s.n=0;if(u('hr_kri'))w.prv=1}s.zab=C.G.t+.5;jiskra();if(s.hl){/* obě hlavně */s.hl=0;if(vlastni(w)){const h=C.G.h;C.otres(.45,h.a);C.chvej?.(.7,.5,90);return 2.7}}return 1.55},
 zasah(e,b,kr,w){const h=C.G.h,s=S();if(!jeho(b,w)||D(e,h)>5.6&&!u('hr_mis'))return;const q=min(.3,w.s.kad*.62/(w.s.ks>2?w.s.ks*.45:1)),b0=s.o||0;s.o=min(1,b0+q);h.scd-=q*.7;if(b0<1&&s.o>=1){ruch('cink');C.chvej?.(0,.5,50);s.leT=C.G.t}},
 zabiti(e,a,o){const s=S();if(u('hr_dus')&&s.zab>C.G.t&&!o.lop)s.n=min(1,(s.n||0)+2/max(1,C.zb().s.nab))},
 pohrbeno(n,c){const s=S();if(!c||!boj())return;s.v=s.vM=4*(u('hr_vze')?2:1);if(u('hr_zne'))s.n=1;hot('nabitoS',1.2)},
@@ -82,7 +83,7 @@ lopata(){const G=C.G,h=G.h,s=S();if(!boj())return;const n=u('kp_dva')?2:3;s.r=G.
 lopN(){const s=S();return s.tez?1+.36*s.tez:1},
 hitLop(e){const h=C.G.h,s=S();if(s.sh===h.sh){if(!s.tez)hlina(.34);return}s.sh=h.sh;s.rt=C.G.t+2.1;if(s.tez)drt(e);else{hlina(1);C.chvej?.(.35,.2,50)}},
 poprava(e){this.hitLop(e)},
-zasah(e,b,kr,w){const h=C.G.h,s=S();if(!boj())return;/* zbraň nablízko sérii přidává sama */if(w&&mel(w)&&!b){drz();s.rt=C.G.t+2.1;return}if(jeho(b,w)&&D(e,h)<3.8+e.r)hlina(min(.34,w.s.kad*.42/(w.s.ks>2?w.s.ks*.5:1))*(u('kp_str')?2:1))},
+zasah(e,b,kr,w){const h=C.G.h,s=S();if(!boj())return;/* zbraň nablízko sérii přidává sama */if(w&&mel(w)&&!b){if(vlastni(w)&&s.mn!==h.melN){s.mn=h.melN;hlina(1)}drz();s.rt=C.G.t+2.1;return}if(jeho(b,w)&&D(e,h)<3.8+e.r)hlina(min(.34,w.s.kad*.42/(w.s.ks>2?w.s.ks*.5:1))*(u('kp_str')?2:1))},
 zabiti(e,a,o){const s=S();if(u('kp_dor')&&o.lop&&s.tz>C.G.t)hlina((s.tzN||0)/2),s.tz=0},
 obrana(){return 1-.065*kusu()},
 zraneni(){const h=C.G.h;if(kusu()<1)return;if(!C.nab)ser().pridej(-2);ruch('kamen');if(!C.sim)C.kour(h.x,1.1,h.z,5,.5,['#6a4c34','#8a684a'],4);if(u('kp_odl')){C.fx({k:'kruh',x:h.x,z:h.z,r0:.5,r1:4,t:.25,m:.25,c:'#d9a06c'});for(const e of kol(h,3.6))if(!e.boss)C.fy.odhod(e,atan2(e.x-h.x,e.z-h.z),11)}},
@@ -99,7 +100,7 @@ function drt(e){const G=C.G,h=G.h,s=S(),n=s.tez,a=h.ska,x=h.x+sin(a)*1.9,z=h.z+c
 const radit=n=>{const G=C.G,s=S(),b=s.g||0;s.g=max(0,min(5,b+n));if(s.g>=b)s.gt=12*(u('ps_drz')?2:1);if(s.g==b)return;s.gT=G.t;s.gS=n>0?1:-1;if(n>0){umi();hot(s.g>=5?'nabitoS':'nabito',.6+.2*s.g)}else{ruch('prazdno');C.chvej?.(.5,0,70)}};
 T.posel={
 boj(){S().prv=1;S().prR=0},
-dokonale(w){const s=S();if(!boj())return;radit(s.prv&&u('ps_dva')?2:1);s.prv=0;if(u('ps_zpo')){C.G.zl=max(C.G.zl,.5);C.G.zlC=max(C.G.zlC,.5)}},
+dokonale(w){const s=S();if(!boj())return;radit((s.prv&&u('ps_dva')?2:1)+(vlastni(w)?1:0));s.prv=0;if(u('ps_zpo')){C.G.zl=max(C.G.zl,.5);C.G.zlC=max(C.G.zlC,.5)}},
 dokonaly(){if(u('ps_usk')&&boj())radit(1)},
 vystrel(w){const G=C.G,s=S(),g=s.g||0;let m=1;if(w.nab<=0){s.po=G.t+max(.35,w.s.t);m*=1+.08*g;if(u('ps_pos')&&g>=3)w.prv=1}if(u('ps_max')&&g>=5&&boj()&&(s.vN=(s.vN||0)+1)%3==0)G.casy.push({t:.05,f:()=>C.salva(w,G.h.a,.8)});return m},
 zabiti(e,a,o){const s=S(),w=C.zb();if(s.po>C.G.t&&C.strz?.w==w&&boj()){s.po=0;radit(1);if(u('ps_zab')&&w.pre>0){w.pre=0;w.nab=w.s.nab;ruch('nabito')}}},
@@ -117,6 +118,7 @@ const rozezni=(e,t)=>{if(e.k=='lihen')return;if(!(e.zniT>C.G.t))e.rH=e.hp;e.zniT
 T.zvonik={
 boj(){const w=C.zb();w.zar=max(w.zar,min(70,C.zarM(w)));S().kon=0},
 cenaV(k){return k=='spec'&&zni()?.3:1},
+vystrel(w){const G=C.G,h=G.h,s=S();if(vlastni(w)&&w.nab<=0&&boj()&&!(s.kon>G.t)){s.ch=0;s.t0=G.t;s.nB=0;s.sum=0;s.kon=G.t+DOBA_Z*3.35;hot('zvonek');for(const e of kol(h,8.5))rozezni(e,DOBA_Z*3.4)}return 1},
 silaS(){const s=S();s.vd=zni()?1:0;return s.vd?[.72,.86,1,1.15][min(3,s.ch||0)]:1},
 special(){const G=C.G,h=G.h,s=S(),w=C.zb();if(!boj())return;if(s.vd){s.ch=(s.ch||0)+1;umi();hot('zvonek',1+.3*s.ch);C.otres(.3+.1*s.ch);if(u('zv_kou'))h.mg=h.mg.map(t=>max(0,t-3));if(u('zv_nab')&&!mel(w)){w.nab=w.s.nab;w.pre=0}if(u('zv_str'))G.kul=G.kul.filter(k=>D(k,h)>5.5);if(u('zv_omr'))for(const e of kol(h,4.6))omr(e,.9)}else s.ch=0;s.vd=0;s.t0=G.t;s.nB=0;s.sum=0;s.kon=G.t+DOBA_Z*3.35;
  if(s.ch<NEJ())w.zar=min(C.zarM(w),w.zar+.42*C.zarC());for(const e of kol(h,8.5))rozezni(e,DOBA_Z*3.4)},
@@ -143,6 +145,7 @@ function zazeh(e,a,b,q,zn){const G=C.G,h=G.h,s=S(),{x,z}=e,k=[a,b].sort().join('
  else if(k=='mor+mraz'){ruch('led',e);e.skl=G.t+5;C.zran(e,3.4*d,A,2);for(let i=0;i<8;i++)C.strep(e,i*.785+R()*.4,2.2*d,'led');for(const f of kol(e,2.8*r)){f.skl=max(f.skl||0,G.t+(f==e?5:2.5));C.stavy(f,{e_mraz:3},1)}}
  else if(k=='blesk+mraz'){const l=C.retez(e,1+round(4*r),3.1*d,{sp:{},bar:'#a8d8ff'});ruch('led',e);for(const f of l)if(!f.dead){C.stavy(f,{e_mraz:4},1);omr(f,.6)}}
  else{ruch('flas2',e);ruch('blesk');for(const f of kol(e,3.4*r)){C.zran(f,2.5*d,A,1);if(f.dead)continue;f.mo=max(f.mo||0,6);f.ohS=max(f.ohS||1,sil);omr(f,1.2);if(f!=e)C.fx({k:'blesk',x,z,x2:f.x,z2:f.z,t:.18,m:.18,c:'#c8f07a'})}}
+ if(vlastni(C.zb()))for(const f of kol({x,z},3*r))C.stavy(f,{e_mraz:3},1);
  h.mg=h.mg.map(t=>max(0,t-(u('vd_kou')?1:.5)));if(u('vd_lec')&&!(s.leT>G.t)){s.leT=G.t+4;C.lec(1,1)}if(u('vd_stp'))s.v=2;
  if(u('vd_ret')&&!zn)for(const f of kol({x,z},3.2).slice(0,6))if(f!=e&&!(f.zik>G.t)&&!(f.znT>G.t&&f.zn)){f.zn=b;f.znT=G.t+7;f.znN=1;f.znP=G.t}
  if(u('vd_dva')&&!zn&&(s.zaN=(s.zaN||0)+1)%4==0)G.casy.push({t:.28,f:()=>{if(boj())zazeh(e,a,b,q*.8,1)}})}
@@ -165,10 +168,10 @@ vystrel(w){const s=S();if(!s.st)return 1;if(s.st>2&&u('km_vys')&&(s.vN=(s.vN||0)
 zabiti(e,a,o){const G=C.G,s=S();if(!s.st||!boj()||e.k=='lihen')return;const p=e.boss?9:e.elit?5:e.mala?1:2.6;s.bo+=p;s.t=min(s.tM,s.t+(u('km_pro')?2:1));const n=max(1,round(s.za*.13*p));s.zi+=n;C.hodM(e.x,e.z,n/max(.3,G.mn.mince));if(u('km_nab')&&!mel(C.zb())){const w=C.zb();w.nab=min(max(w.nab,w.s.nab),w.nab+Math.ceil(w.s.nab/2));w.pre=0}
  if(s.bo>=4+2*s.st){/* bank: sázka končí výhrou a přijde najatá pomoc */const st=s.st;s.st=0;s.vyT=G.t;s.za=s.zi=0;hot('nabitoS',1.5);C.ui.vzal?.('The house pays');C.hodM(G.h.x+R()-.5,G.h.z-1,2+2*st);if(!G.klon?.st)G.klon={t:(4+1.5*st)*(u('km_dva')?2:1),k:.5+.1*st,w:C.zb(),x:G.h.x,z:G.h.z,kad:0,a:G.h.a,ba:[.94,.86,.68,.45]};ruch('duh')}},
 zraneni(){const s=S();if(!s.st)return;if(u('km_ztr')&&s.st>1){s.st--;ruch('zlomek')}else prohra(1)},
-krok(dt){const s=S();if(s.st>0&&(s.t-=dt)<=0)prohra()}};
+krok(dt){const s=S(),w=C.zb();if(s.st&&vlastni(w)){w.nab=max(w.nab,w.s.nab);w.pre=0}if(s.st>0&&(s.t-=dt)<=0)prohra()}};
 const jiskraM=()=>{const h=C.G.h;if(!C.sim&&R()<.6)C.jiskry(h.x+sin(h.a)*1.2,1.25,h.z+cos(h.a)*1.2,2,'#f6ead0',11,h.a,.6)};
 // ---------- Medium: shromáždění duchů ----------
-const SB=C.sb=sbor(C,{u,sl,boj,ziva,kol,umi,hot,omr});T.medium=SB.haky;
+const SB=C.sb=sbor(C,{u,vlastni,sl,boj,ziva,kol,umi,hot,omr});T.medium=SB.haky;
 // ---------- společné ----------
 const haky={};for(const k of HACKY)haky[k]=(...x)=>{const t=T[C.G.rem],f=t?.[k];return f&&(!C.G.dvur||CISLA.has(k))?f.apply(t,x):CISLA.has(k)?1:undefined};
 // proměna bosse (G.prom): svět stojí, proto se zastaví i odpočty mechanik; duchové jen stojí u hrdiny
@@ -187,4 +190,6 @@ return{haky,T,S,kusu,styl:()=>STYL[C.G.rem],prvek,vsad,cenaS,doba,zni,nej:NEJ,ma
  // ukazatel tlačítka: [podíl, číslo, jde použít]
  tlac(){const G=C.G,s=S();if(G.rem=='medium')return[0,G.sbor?.length>=SB.nej()||G.t-(s.poT??-9)<1.6?String(G.sbor?.length||''):'',!!G.sbor?.length,s.roz>0?'hvezda':'kl_sbo'];const n=min(3,(s.st||0)+1),c=cenaS(n);return[s.st?1-s.t/s.tM:0,s.st>2?'':String(c),s.st<3&&G.mince>=c,'mince']}}}
 // váha nabídky: zbraně a posily, které k povolání sednou
+// vlastní zbraň povolání a její pravidlo, když ji drží to správné povolání
+export const vlastniZ=rem=>STYL[rem].vl,pravidloZ=(rem,id)=>STYL[rem]?.vl==id?STYL[rem].vt:'';
 export const sedi=(rem,druh)=>STYL[rem]?.[druh]||[];
