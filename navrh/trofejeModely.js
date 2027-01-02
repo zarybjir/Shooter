@@ -7,7 +7,7 @@ const hl=(a,b,x)=>{x=min(1,max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 const svicka=(k,x,y,z,h=.1,r=.022)=>{k.mat('kost');k.c(VO,r,r*1.15,h,[x,y+h/2,z],0,0,.03,8);for(let i=0;i<2;i++){const a=i*2.6+x*30;k.h('#d8c89c',[[x+cos(a)*r,y+h*.8,z+sin(a)*r],[x+cos(a)*r*1.5,y-.004,z+sin(a)*r*1.5]],r*.32,r*.5,0,.02,2,3)}k.c('#17110d',.003,.003,.02,[x,y+h+.008,z],0,0,0,4)};
 // ---------- síň ----------
 // poloměr podstavců (liché stojí vzadu a výš) a zdi, počet polí; pole a podstavec mají stejný úhel
-export const RP=i=>i%2?4.12:3.5,RZ=4.72,POLI=12,UH=i=>(-82+i*164/(POLI-1))*PI/180,KRAJ=90*PI/180;
+export const RP=i=>i%2?4.12:3.5,RZ=4.72,POLI=12,UH=i=>(-82+i*164/POLI)*PI/180/* třináct podstavců */,KRAJ=90*PI/180;
 const bodK=(r,u,y)=>[sin(u)*r,y,-cos(u)*r];
 export const SIN={
 // zeď s lomenými okny mezi sloupky, římsa a žebra klenby; vpravo je klenba spadlá
@@ -42,6 +42,10 @@ export function podstavec(k){k.mat('kamen');k.q('#6b665f',[0,.06,0],[.36,.06,.36
 // přehozená látka: výška podle vzdálenosti od středu
 const lat=(k,c,f,n=34,m=14)=>{k.mat('latka');k.pl(c,(u,v)=>f(u*T2,v),n,m)};
 export const TROF={
+// smotaný provaz s rukojetí a puklý zvonek, ve kterém to ještě doutná
+zvoboss(k){k.mat('latka');const P='#a98a58';for(let i=0;i<5;i++){const r=.34-.035*i+.02*sin(i*3),b=[];for(let q=0;q<=16;q++){const a=q/16*T2+i*.9;b.push([cos(a)*r+.02*sin(q*2+i),.05+i*.075+.012*sin(q*3),sin(a)*r])}k.h(P,b,.042,.042,0,.02,22,6)}
+ k.h(P,[[.2,.36,0],[.1,.5,.04],[.02,.62,0],[0,.72,0]],.036,.034,0,.02,8,6);for(let i=0;i<6;i++)k.c(i%2?'#8a2a26':'#d8cdb4',.056,.056,.05,[0,.74+i*.048,0],0,0,0,10);k.h(P,[[0,1.02,0],[.03,1.08,.02],[.09,1.06,.05]],.03,.014,0,.02,5,5);
+ k.mat('kov');k.o('#8a6a3a',[[.2,0],[.185,.03],[.14,.12],[.115,.24],[.09,.3],[.02,.32]],[-.12,.34,.16],[.5,0,.55],1,.9,0,18);k.h('#ff9a4a',[[-.02,.42,.33],[-.06,.5,.34],[-.03,.57,.3]],.01,.004,0,1,5,4)},
 // prasklá nýtovaná maska opřená o špalek, skrz ni hák
 brez(k){const f=(u,v,o=0)=>{const a=(u-.5)*PI*1.1,tem=Math.sqrt(max(0,1-hl(.62,1,v)**1.6)),w=(.25+.035*sin(v*PI))*(.72+.28*hl(0,.3,v))*(.12+.88*tem),x=sin(a)*w,z=cos(a)*w*.74+.055*Math.exp(-((x/.045)**2)-(((v-.45)/.13)**2));return[x*(1+o),.03+.66*v*(1+o*.3),z*(1+o)-.07-.1*v]},B=(x,v,o=0)=>{const w=f(1,v)[0]/sin(.55*PI);return f(.5+Math.asin(max(-1,min(1,x/w)))/(PI*1.1),v,o)};
  k.mat('kov');k.pl('#77736e',(u,v)=>f(u,v),34,26,.8);k.pl('#1d1817',(u,v)=>f(1-u,v,-.05),20,14,.1);

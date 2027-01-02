@@ -79,6 +79,7 @@ nevesta:['She is still waiting for the dance. I believe that you stepped on the 
 mernik:['He wants everything to come out even. You are an odd number, Digger.'],
 loutk:['She will not let go. It is the only thing that is wrong with her, and it is everything.'],
 marg:['A bell cannot help it. You strike it, and it tells everyone.'],
+zvoboss:['He rang for everyone that I came to fetch. He counted the years out on the rope, one pull for each. He has lost count, and he does not like to stop in the middle.'],
 sbor:['There are forty of them and they all want the same thing. It is very hard to argue with a choir.'],
 opat:['He was the first one to say it aloud. What if it simply did not come? He looked at the door when he said it. I was behind the door.'],
 prvni:['That was me. I am sorry. They wound something round me down there, and it does not listen to me either.']};

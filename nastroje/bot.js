@@ -9,6 +9,7 @@
 window.BOT=(A,o={})=>{const H=Math.hypot,re=o.re??.3,DT=1/90,styl=o.styl||'chytre',pos=o.posily||'mix';let vid=new Map,ted=0,P=null,tP=0,cil=null,tC=0,sm=[0,0],tS=0,hr=0,zl=null,px=0,pz=0,tz=0,zkr=0,za=0,tM=0,chM=0,pau=false;const sam=o.mod=='neuhyba';
 const lid=!!o.lid,fp=!!o.fp,uh=a=>((a+Math.PI)%6.2832+6.2832)%6.2832-Math.PI,znam=k=>{if(sam)return false;if(!vid.has(k))vid.set(k,lid&&Math.random()<(o.prehl??.22)?1e9:ted+re*(.8+Math.random()*.6)+(fp&&zad(k)?.22:0));return ted>=vid.get(k)};
 const zle=(x,z)=>{const q=A.S.dl(x/2|0,z/2|0);return q==0||q==6||q==8?2:q==3||q==4?1:A.S.blizko(x,z).some(b=>H(b.x-x,b.z-z)<b.r+.3)||A.G.boj&&A.G.jamy.some(b=>H(b.x-x,b.z-z)<1.4)?1.5:0};
+const S_zok=(x,z,b)=>A.zn.kryt(b,{x,z});
 const zad=k=>{if(typeof k=='string')return Math.random()<.3;const h=A.G.h,x=k.x??h.x,z=k.z??h.z;return Math.abs(uh(Math.atan2(x-h.x,z-h.z)-A.yaw))>.85};
 // směr k cíli po cestě
 // přes vodu souvislého patra by se robot vracel pořád dokola
@@ -24,6 +25,7 @@ function hrozi(x,z,t){const G=A.G;let s=0;for(const k of G.kul){const dx=x-k.x,d
  for(const f of G.foes){if(f.sn>0||f.st!='nap'&&f.st!='utok'&&f.st!='beh'&&f.st!='let')continue;const l=H(f.x-x,f.z-z);if(l>10)continue;const u=l<.01?0:((x-f.x)*Math.sin(f.a)+(z-f.z)*Math.cos(f.a)),q=Math.abs((x-f.x)*Math.cos(f.a)-(z-f.z)*Math.sin(f.a)),d=f.mala?(f.ut=='nalet'?7:f.ut=='puk'?2.6:2.3):f.dos||(f.st=='beh'?14:f.k=='strel'?13:0);if(d&&znam(f.k+(f.id||(f.id=Math.random()))+f.n+(f.i||0))){if(f.ut=='puk'?l<2.9:u>-.6&&u<d+.6&&q<1.1||l<(f.dos?Math.min(2.6,f.dos*.6):1))s+=f.mala?5:9}}
  for(const q of G.cary||[])if(znam(q)){let l;if(q.r){const r=H(x-q.x,z-q.z);if(q.mez!=null&&Math.abs(uh(Math.atan2(x-q.x,z-q.z)-q.mez))<q.ms)continue;l=Math.abs(r-q.r)}else{const dx=q.bx-q.ax,dz=q.bz-q.az,t=Math.max(0,Math.min(1,((x-q.ax)*dx+(z-q.az)*dz)/(dx*dx+dz*dz||1e-6)));l=H(q.ax+dx*t-x,q.az+dz*t-z)}if(l<q.w+1)s+=5+(q.w+1-l)*4}
  for(const q of G.tav_||[]){const dx=x-q.x,dz=z-q.z,u=dx*Math.sin(q.a)+dz*Math.cos(q.a),w=Math.abs(dx*Math.cos(q.a)-dz*Math.sin(q.a));if(u>0&&u<q.l&&w<1.4)s+=10}
+ /* za žokem vlny není úder slyšet */if(G.boss?.k=='zvoboss'&&G.boss.zt<1.3&&!o.hloupy){const b=G.boss,l=S_zok(x,z,b);if(l)s-=1.5}
  // vlna po zemi: míří do mezery v kruhu, dokud je čas
  for(const v of G.vlny)if(v.mez!=null&&v.r>0){const l=H(x-v.x,z-v.z)-v.r;if(l>-.3&&l<v.v*.75&&znam(v)){const u=Math.abs(uh(Math.atan2(x-v.x,z-v.z)-v.mez));if(u>v.ms*.8)s+=2+Math.min(3,(u-v.ms*.8)*3)}}
  for(const v of A.S.zar)if(v.typ=='pila'&&H(v.x-x,v.z-z)<1.7)s+=8;return s}
@@ -64,7 +66,7 @@ const bl_=e=>e.st=='nap'&&e.t<.35&&znam(e);
 const chycen=()=>A.G.foes.find(f=>f.st=='tah'&&f.vaz);
 const nejbl=()=>{const G=A.G,S=A.S,h=G.h;let e=null,b=1e9;for(const f of G.foes){if(f.sn>0||f.nehm>0||f.mir||f.k=='lihen'&&H(f.x-h.x,f.z-h.z)>10)continue;const d=H(f.x-h.x,f.z-h.z)-(f.st=='omr'?4:0)-(f.k=='mnich'?2:0)-(f.st=='modl'?6:0)-(f.k=='svicnik'?5:0)+(f.k=='lihen'?4:0)+(f.k=='nafouk'&&H(f.x-h.x,f.z-h.z)<3?3:0);if(d>b||d>22)continue;if(d+ (S.vidi(h.x,h.z,f.x,f.z)?0:14)<b){b=d+(S.vidi(h.x,h.z,f.x,f.z)?0:14);e=f}}return e};
 // ---------- obrazovky mezi vlnami ----------
-const VH={zrcadlov:-1,plice:-1,inkoust:.2,namesic:.3,nedopsane:.8,sklen:-1,kyvadlo:.3,pust:-1,opile:.6,olovo:.4,mapa:1.4,dan:1.5,sleva:1.3,pouzd:1.5,uskok:1.4,stit:1.5,strazna:1.3,zlab:1.3,retez:1.2,kosti:1.2,zivot:1.2,obvaz:1.1,hlad:1.1,mouchy:1.1,havran:1.1,kotva:-1,nitky:.7,svatba:.8,retizek:1.1,prsteny:1.6,kapuce:1.8,hak:.6,puklina:1.7,zapis:1.4,sul:1.2,forma:1.2,hodinky:1.6};
+const VH={zrcadlov:-1,plice:-1,inkoust:.2,namesic:.3,nedopsane:.8,sklen:-1,kyvadlo:.3,pust:-1,opile:.6,olovo:.4,mapa:1.4,dan:1.5,sleva:1.3,pouzd:1.5,uskok:1.4,stit:1.5,strazna:1.3,zlab:1.3,retez:1.2,kosti:1.2,zivot:1.2,obvaz:1.1,hlad:1.1,mouchy:1.1,havran:1.1,kotva:-1,nitky:.7,svatba:.8,retizek:1.1,prsteny:1.6,kapuce:1.8,hak:.6,puklina:1.7,provazZ:1.5,zapis:1.4,sul:1.2,forma:1.2,hodinky:1.6};
 const cenaS=(p,G)=>{if(p.k=='zv')return 1.05+Math.random()*.55;const V={mix:{sila:1,tempo:1,zivot:.95,regen:.75,kradez:.8,pancir:.85,krit:.8,dosah:.45,vybuch:.35,zivly:.35,lopata:.15,zar:.4,pohyb:.6,stesti:.4,sklizen:G.vi<6?.9:.2,magnet:.35,duch:.7},utok:{sila:1,tempo:1,krit:.9,dosah:.4,vybuch:.5,zivly:.5,duch:.8},obrana:{zivot:1,regen:1,pancir:1,kradez:.9,pohyb:.6}}[pos];if(p.k=='zb')return 1.25*(p.d=='ur'?1.1:.95)*(.8+Math.random()*.5);return(V[p.k]||.05)*(.55+.45*p.v)*(.75+Math.random()*.5)*(p.k=='zivot'&&G.h.mhp<30?1.4:1)};
 // dovednosti: jedna větev do klíčového uzlu, občas odbočí jinam nebo do kořenů; na klíčový uzel si body našetří
 function talenty(){const G=A.G,T=A.TAL;if(o.talent===false||!G.tal)return;G.bv??=Math.random()*3|0;for(let g=0;g<60&&T.body(G)>0;g++){const l=[];let setri=0;for(let k=0;k<T.POCET;k++){const p=T.proc(G,k);if(p=='Needs 2 points'&&(k<65||o.havran))setri=1;if(p||k>=65&&o.havran===0)continue;const j=k%T.NV,vl=k<54&&(k/T.NV|0)==G.bv;l.push([(k>=65?(o.havran?9:o.havran===0?-1:k==65?.4:.9):k>=54?.5:vl?2+(j>4?.6:0)+(j==8||j==17?3:0):.35)*(.4+Math.random()),k])}if(setri||!l.length||!T.ucit(A,l.sort((a,b)=>b[0]-a[0])[0][1]))break}}
@@ -99,4 +101,6 @@ return{get cil(){return cil},mezi,krok(){ted+=DT;if(fp&&!A.fp){A.fp=true}const G
  {const e=G.boss;if(e?.k=='provaz'&&!sam&&o.mod!='stoji'&&h.scd<=0&&(tL-=DT)<=0){tL=re;for(const q of e.lin||[]){const dx=q.bx-q.ax,dz=q.bz-q.az,t=Math.max(0,Math.min(1,((h.x-q.ax)*dx+(h.z-q.az)*dz)/(dx*dx+dz*dz||1))),x=q.ax+dx*t-h.x,z=q.az+dz*t-h.z;if(H(x,z)<2.3){I.ax=x;I.az=z;I.sek=1;I.str=false;break}}if(e.uva>0)I.sek=1}}
  // smyčka vazače: s reakcí uskočí, nebo ji přesekne lopatou
  {const v=chycen();if(v&&!sam&&o.mod!='stoji'&&znam('tah'+(v.id||(v.id=Math.random()))+v.n)){if(h.sn>0&&h.sk<=0)I.skok=1;else if(h.scd<=0)I.sek=1}}
+ // úder Zvoníka: když vlna doráží, někdo ji odrazí lopatou, jiný proskočí, část hráčů ji přehlédne
+ if(!sam&&o.mod!='stoji')for(const v of G.vlny)if(v.vzd&&v.r>0&&!v.h&&znam(v)){const l=H(h.x-v.x,h.z-v.z)-v.r;if(l>-.2&&l<v.v*.13&&!v.bo){v.bo=1;if(Math.random()<.45&&h.scd<=0){I.sek=1;I.ax=v.x-h.x;I.az=v.z-h.z}else if(h.sn>0&&h.sk<=0)I.skok=1}}
  if(hr){if(zl&&h.scd<=0&&Math.random()<.25){I.sek=1;I.ax=zl.x-h.x;I.az=zl.z-h.z}else if(h.sn>0&&h.sk<=0&&!(h.inv>0)&&Math.random()<.4){let l=H(I.mx,I.mz);if(l<.1){I.mx=Math.cos(za=ted*7);I.mz=Math.sin(za);l=1}if(S.dl((h.x+I.mx/l*4)/2|0,(h.z+I.mz/l*4)/2|0)!=8){I.skok=1;hr=0}}}return I}}};

@@ -5,7 +5,7 @@ const{chromium}=require('playwright'),fs=require('fs'),path=require('path');
 const arg=Object.fromEntries(process.argv.slice(2).map(a=>{const i=a.indexOf('=');return[a.slice(0,i),a.slice(i+1)]}));
 const ZBR='brok revo samo kuse kadi puska svice hromn zebro roj pila pist lebk slzy dvoj harp flas kosa hreb cep zvek mozd luk lucr flin cibu sekr bic zalm ladi mec palc srpy'.split(' '),REM='hrobnik kopac posel zvonik vdovec kramar medium'.split(' ');
 const PLAN={
- bossove:()=>['brez','novo','potap','bvdo','loutk','mernik','kat','sbor','marg','opat'].map(k=>({jm:k,boss:k,odem:1,max:12})),
+ bossove:()=>['brez','novo','potap','bvdo','loutk','mernik','kat','sbor','marg','zvoboss','opat'].map(k=>({jm:k,boss:k,odem:1,max:12})),
  zaklad:()=>[{jm:'zaklad',odem:1}],
  // každé souvislé patro zvlášť, hrdina neumírá: pro měření chování nepřátel (chov=1)
  patra:()=>[0,3,1,4,2,5].map(k=>({jm:'patro'+k,kde:k,jedno:1,nesm:1,odem:1,max:16})),

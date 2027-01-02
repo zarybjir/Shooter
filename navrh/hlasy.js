@@ -567,6 +567,11 @@ I would like to hear it stop. I have never heard anything of mine stop.`,{v:50,a
 r('k_marg',x=>x.pohK('marg'),`
 I heard the great one crack. From here.
 Do not apologise. She was out of tune from the first day, and nobody would tell her.`,{v:30}),
+r('k_zvonik',x=>x.pohK('zvoboss'),`
+You met the man on the rope.
+- He had the bell in him.
+I told them that it was hung too low. I told them in writing.
+He used to ring it with three knocks first, so that nobody would be frightened. I always thought that was decent of him.`,{v:30}),
 r('k_evo',x=>x.evo>0,`
 Somebody has been at this one. It went into the ground as one thing and it came out as another.
 I did not teach you that. Who taught you that?
@@ -989,6 +994,7 @@ novo:{n:'The wedding cake.',uk:'Nobody ever cut it.',nell:'I tried a bit. It was
 mernik:{n:'The Surveyor’s glass.',uk:'It turned to look at the house.',nell:'It was pointing at my window this morning. I turned it round again.',smrt:'He measured me as well. He said that I was a difficult shape.'},
 loutk:{n:'The Puppeteer’s cross.',uk:'The strings are cut. The hand has not heard yet.',nell:'It waved at me. I waved back. It seemed rude not to.',smrt:'She let them dance when they were tired. I only ever let them stop.'},
 marg:{n:'A piece of the Great Bell.',uk:'It hums when nobody is near it.',nell:'It hums at night. I hum back. We nearly have a song.',smrt:'They rang it over me until I could not hear myself knock.'},
+zvoboss:{n:'The Toller’s rope.',uk:'It still pulls back a little.',nell:'I rang it once, for supper. Nobody came. Then a great many people did.',smrt:'He rang for everyone that I came to fetch. I never thanked him for it.'},
 sbor:{n:'The hymn book.',uk:'Thirteen candles, and every one is still warm.',nell:'All the songs are about living for ever. Not one of them has an ending.',smrt:'They sang while they nailed the lid down. They were quite good.'},
 opat:{n:'The Elder’s crown.',uk:'He tied the first knot. This is what it was worth.',nell:'It is candle ends on a ring of bone. He must have looked very silly.',smrt:'He was so afraid of me. I had only come to ask the way.'},
 prvni:{n:'A handle and a spade.',uk:'They are tied together with one white thread.',nell:'One of those is yours, Dad. I would like to know which.',smrt:'You may look after it for now. I know where you live.'},

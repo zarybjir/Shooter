@@ -286,15 +286,40 @@ float smog(vec3 p){
 }
 float lom(vec3 p){return .67*smog(p*9.)+.24*smog(p*23.)+.09*smog(p*58.);}
 `+src.replace('void main(){','void main(){if(uPrach>0. && lom(vKlid)<uPrach)discard;');
-  const telo=new T.Mesh(g,mt(vs,'#define NOVY_KABAT\n#define OBR\nuniform float uOb;'+prach(FS).replaceAll('vW),.35)','vW),uOb)'),u)),stin=new T.Mesh(g,mt(vs,prach(HL),u));
+  const fs='#define NOVY_KABAT\n#define OBR\nuniform float uOb;'+prach(FS).replaceAll('vW),.35)','vW),uOb)'),telo=new T.Mesh(g,mt(vs,fs,u)),stin=new T.Mesh(g,mt(vs,prach(HL),u));
   for(const a of [telo,stin])a.visible=a.frustumCulled=false;
   te.sc.add(telo);te.stin.add(stin);
-  sady.set(k,{telo,stin,K,u,ti});
+  sady.set(k,{telo,stin,K,u,ti,g,O,vs,fs,hl:prach(HL)});
  }
  return {
   reset(){
    te.obrVid=false;
-   for(const a of sady.values())if(a)a.telo.visible=a.stin.visible=false
+   for(const a of sady.values())if(a){a.telo.visible=a.stin.visible=false;for(const q of a.kusy||[])q.telo.visible=q.stin.visible=false}
+  },
+  // klidové polohy kloubů obra, pro srovnání velikosti s druhou podobou
+  klouby:k=>sady.get(k)?.O,
+  // Kusy strhané z původního těla při proměně (promenaObraz.js): část sítě se společnými body a texturou, ale s vlastní tuhou polohou.
+  // vyber(kost,x,y,z,O) dostane hlavní kost a klidovou polohu středu trojúhelníku, vrátí číslo kusu, nebo -1. Vrací null, dokud se síť nenačte.
+  rozeber(k,vyber,n){
+   const a=sady.get(k);if(!a)return null;if(a.kusy)return a.kusy;
+   const{g,O}=a,P=g.attributes.position.array,A=g.attributes.aK.array,I=g.index.array,L=Array.from({length:n},()=>[]);
+   const klid_=i=>{const o=O[A[i*4]];return[P[i*3]+o[0],P[i*3+1]+o[1],P[i*3+2]+o[2]]};
+   for(let t=0;t<I.length;t+=3){
+    const p=[0,1,2].map(j=>klid_(I[t+j])),i=I[t],b=A[i*4+2]>127?A[i*4+1]:A[i*4];
+    const q=vyber(b,...[0,1,2].map(j=>(p[0][j]+p[1][j]+p[2][j])/3),O);
+    if(q>=0)L[q].push(I[t],I[t+1],I[t+2])
+   }
+   return a.kusy=L.map(l=>{
+    const mi=[9,9,9],ma=[-9,-9,-9];for(const i of l)klid_(i).forEach((v,j)=>{mi[j]=min(mi[j],v);ma[j]=max(ma[j],v)});
+    const c=mi.map((v,j)=>(v+ma[j])/2),ext=mi.map((v,j)=>(ma[j]-v)/2),h=new T.BufferGeometry;
+    for(const j in g.attributes)h.setAttribute(j,g.attributes[j]);h.setIndex(l);
+    const K=O.map(()=>new T.Matrix4),T_=O.map(o=>new T.Matrix4().makeTranslation(o[0]-c[0],o[1]-c[1],o[2]-c[2]));
+    const u={...a.u,uK:{value:K},uTi:{value:new T.Vector4},uOb:{value:.5},uVy:{value:0},uPrach:{value:0},uFaze:{value:0},uLatka:{value:new T.Vector2}};
+    const telo=new T.Mesh(h,mt(a.vs,a.fs,u)),stin=new T.Mesh(h,mt(a.vs,a.hl,u));
+    for(const q of[telo,stin])q.visible=q.frustumCulled=false;te.sc.add(telo);te.stin.add(stin);
+    // m převádí klidové souřadnice kusu (od jeho středu) do světa
+    return{telo,stin,u,c,ext,O,dej(m,lezi){if(!lezi||!this.lez)for(let i=0;i<K.length;i++)K[i].multiplyMatrices(m,T_[i]);this.lez=lezi;telo.visible=true;/* ležící kus stín skoro nemá, ušetří druhé kreslení */if(!lezi)stin.visible=te.obrVid=true}}
+   })
   },
   nacti(k){
    if(!Object.hasOwn(modely,k)||typeof document==='undefined'||!document.createElementNS||new URLSearchParams(location.search).get('boss')==='classic')return;

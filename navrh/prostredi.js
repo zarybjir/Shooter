@@ -110,7 +110,7 @@ export const REK3=[{
  stromZ(k){k.mat('drevo').h('#4a4038',[[0,0,0],[.06,.8,.03],[-.05,1.6,0],[.1,2.4,.05]],.13,.05,0,0,8,7);for(let i=0;i<11;i++){const a=i*2.4,y=1+R()*1.4;k.h('#4a4038',[[0,y,0],[sin(a)*.5,y+.35,cos(a)*.5],[sin(a)*(.9+R()*.4),y+.5+R()*.4,cos(a)*(.9+R()*.3)]],.035,.006,0,0,5,4)}snih(k,[0,.05,0],[.45,.16,.45])},
  kopecS(k){snih(k,[0,.08,0],[.75,.32,1.25]);k.mat('drevo').q('#4a4038',[0,.55,-1.1],[.035,.5,.03]);k.q('#4a4038',[0,.72,-1.1],[.22,.035,.03]);snih(k,[0,.77,-1.1],[.2,.03,.05])}
 }];
-export const REKP={clun:.95,pumpaS:.6,stolek:.5,kolotocK:1.15,lahve:.3,chaluha:.3,plotek:.6,krystal:.6,krystalV:.95,lopatyS:.4,vydrevaP:.5,forma:.95,ingoty:.55,sudU:.42,kul_:.25,kopecS:.8,lucV:.35,kahan:.35,koks:.5,lucP:.3},REKHP={clun:14,pumpaS:1e9,stolek:4,kolotocK:1e9,lahve:1,chaluha:3,plotek:5,krystal:5,krystalV:14,forma:1e9,ingoty:9,vydrevaP:12,kopecS:1e9};
+export const REKP={zok:.95,clun:.95,pumpaS:.6,stolek:.5,kolotocK:1.15,lahve:.3,chaluha:.3,plotek:.6,krystal:.6,krystalV:.95,lopatyS:.4,vydrevaP:.5,forma:.95,ingoty:.55,sudU:.42,kul_:.25,kopecS:.8,lucV:.35,kahan:.35,koks:.5,lucP:.3},REKHP={zok:1e6,clun:14,pumpaS:1e9,stolek:4,kolotocK:1e9,lahve:1,chaluha:3,plotek:5,krystal:5,krystalV:14,forma:1e9,ingoty:9,vydrevaP:12,kopecS:1e9};
 const rn=()=>Math.random(),ri=(a,b)=>a+(rn()*(b-a+1)|0);
 export const CELKY2={
  cluny:{w:[5,8],h:[4,6],f(m){for(let i=0,n=2+(m.w>6);i<n;i++)m.rek(ri(1,m.w-2),ri(1,m.h-2),'clun',{ry:rn()*6.28})}},

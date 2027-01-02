@@ -4,7 +4,7 @@ import{IK}from'./ikony_data.js';import{kresliNepr}from'./pohyb.js';import{E}from
 let TV=null,RA=null;
 // značka jako SVG; neznámý klíč dostane svíčku
 // nové věci si půjčují hotové znaky
-const AL={r_hak:'v_hak',r_prsteny:'r_vdovec',r_kapuce:'obesenec',r_kotva:'r_olovo',r_svatba:'r_krev',r_retizek:'mapa',r_nitky:'a_ryc',r_puklina:'kl_zvon',r_zapis:'jmeno',r_sul:'r_popel',r_forma:'p_kruh',r_hodinky:'hodiny',svice:'svickar',matrika:'jmeno',hostina:'andel',telefon:'zvuk',pes_:'r_strazna',divadlo:'hrac',snih_:'z_mraz'};
+const AL={r_hak:'v_hak',r_prsteny:'r_vdovec',r_kapuce:'obesenec',r_kotva:'r_olovo',r_svatba:'r_krev',r_retizek:'mapa',r_nitky:'a_ryc',r_puklina:'kl_zvon',r_provazZ:'r_zvonik',r_zapis:'jmeno',r_sul:'r_popel',r_forma:'p_kruh',r_hodinky:'hodiny',svice:'svickar',matrika:'jmeno',hostina:'andel',telefon:'zvuk',pes_:'r_strazna',divadlo:'hrac',snih_:'z_mraz'};
 export const znak=(k,c='currentColor')=>`<svg class="zn" viewBox="0 0 512 512" aria-hidden="true"><path fill="${c}" fill-rule="evenodd" d="${IK[k]||IK[AL[k]]||IK.hvezda}"/></svg>`;
 export const novyObr=id=>{delete O[id]};const PI_=Math.PI;const CE={};export const cesta=k=>CE[k]||(CE[k]=new Path2D(IK[k]||IK[AL[k]]||IK.hvezda));
 const O={};let sN=null;

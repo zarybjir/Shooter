@@ -1,7 +1,7 @@
 // Síň trofejí: co se pamatuje o pohřbených bossech (ul.tro), rozmístění podstavců na dvoře, ukázka nové trofeje a texty u podstavců. Modely jsou v trofejeModely.js, věty v hlasy.js.
 import{ul,uloz}from'./ulozeni.js';import{ZB,EVO}from'./zbrane.js';import{OSOBY}from'./farnost.js';import{TROFEJE,PRAZDNE,BEZ_JMENA}from'./hlasy.js';import{RP,UH}from'./trofejeModely.js';import{MIRY_SV}from'./modelyMiry.js';import{sin,cos,atan2}from'./pomoc.js';
 // pořadí zleva doprava; poslední místo nemá štítek a patří tajným bossům
-export const PORT=['brez','bvdo','kat','potap','prvni','novo','mernik','loutk','marg','sbor','opat'],TAJNI=['provaz','hrobar'];
+export const PORT=['brez','bvdo','kat','potap','prvni','novo','mernik','loutk','marg','zvoboss','sbor','opat'],TAJNI=['provaz','hrobar'];
 const klic=k=>k=='zenich'||k=='nevesta'?'novo':k;
 // střed síně na dvoře a místa podstavců: [x, z, natočení, klíč]; stojí v oblouku a koukají doprostřed před síň
 export const SIN_S=[3.4,-12.6];

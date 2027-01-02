@@ -48,6 +48,7 @@ const PODPIS={
  mernik(){sachovnice(R()<.5?1:0,.9,0)},
  loutk(){const h=C.G.h;for(let i=0;i<4;i++)lah('dlan',h.x+h.vx*.25*i+(i?R()*5-2.5:0),h.z+h.vz*.25*i+(i?R()*5-2.5:0),.75+i*.3,{r:2})},
  marg(e){const h=C.G.h,a=atan2(h.x-e.x,h.z-e.z);for(let i=0;i<3;i++)C.G.casy.push({t:.3+i*.7,f:()=>{C.G.vlny.push({x:e.x,z:e.z,r:.8,v:6.4,m:16,h:0,mez:a+(R()-.5)*1.8,ms:.5,zv:1});ruch('zvonek')}})},
+ zvoboss(e){const G=C.G,h=G.h,a=atan2(h.x-e.x,h.z-e.z);for(let i=0;i<3;i++)pruh(e.x,e.z,a+[-.34,.34,0][i],13,1.5,.7+i*.3,{nab:i*.3});ruch('bic')},
  sbor(e){const h=C.G.h;e.prs={x:h.x,z:h.z,t:2.8,m:R()*6}}};
 const sachovnice=(p,t,na)=>{const o=mist(),n=Math.max(4,Math.round((o.x1-o.x0)/6)),m=Math.max(3,Math.round((o.z1-o.z0)/6)),w=(o.x1-o.x0)/n,v=(o.z1-o.z0)/m;for(let i=0;i<n;i++)for(let j=0;j<m;j++)if((i+j)%2==p)pruh(o.x0+i*w+.12,o.z0+(j+.5)*v,PI/2,w-.24,v-.24,t,{nab:na})};
 const kleci=e=>e.st=='kleci',par=(e,n)=>e.druh&&!e.druh.dead&&!kleci(e.druh);
@@ -177,11 +178,11 @@ Object.assign(AI2,kultAI(C,{...F,cara,mist,volno}),tajniAI(C,{...F,cara,mist,vol
 // ---------- vyvolání bosse i s doprovodem ----------
 // kdy souboj začal, pamatuje si boss sám (trofeje.js)
 function vyvolej(k,x,z,sn){const e=vyvolej_(k,x,z,sn);e.tB=C.G.cas;return e}
-function vyvolej_(k,x,z,sn){const G=C.G;if(k=='novo'){const q=cil(x+4,z),e=nepr('zenich',x,z,sn),n=nepr('nevesta',q[0],q[1],sn);e.druh=n;n.druh=e;povaha(e,k);return e}if(k=='loutk'){const e=nepr('loutk',x+3,z,sn,{y:2}),l=nepr('loutl',x-3,z,sn,{y:2});e.leva=l;l.tel=e;l.t=0;povaha(e,k);return e}const e=nepr(k,x,z,sn);if(k=='prvni'){e.zbr=G.nejZbr?.()||G.h.zbr[0].id;G.noc=0}povaha(e,k);return e}
+function vyvolej_(k,x,z,sn){const G=C.G;if(k=='novo'){const q=cil(x+4,z),e=nepr('zenich',x,z,sn),n=nepr('nevesta',q[0],q[1],sn);e.druh=n;n.druh=e;povaha(e,k);return e}if(k=='loutk'){const e=nepr('loutk',x+3,z,sn,{y:2}),l=nepr('loutl',x-3,z,sn,{y:2});e.leva=l;l.tel=e;l.t=0;povaha(e,k);return e}const e=nepr(k,x,z,sn,k=='zvoboss'?{mdl:'zvonik_boss'}:{});if(k=='prvni'){e.zbr=G.nejZbr?.()||G.h.zbr[0].id;G.noc=0}povaha(e,k);return e}
 // Povahy: od druhého setkání má boss při každém běhu jinou náladu a jeden ze svých útoků nepoužije. [věta pod jménem, co se děje]
-const UTOKY={brez:['sek','hod','haky'],bvdo:['kruh','spir','led','jehly','plac'],kat:['skok','hod','kruh'],potap:['hod','miny','sani'],novo:['valcik','slib','ryze'],mernik:['hledi','koliky','oprava','sit'],loutk:['dlan','smet','struny'],marg:['uder','skok','valeni','srdce'],sbor:['beran','prsten','kriz','zpev'],opat:['kosa','struny','ruce']},
+const UTOKY={brez:['sek','hod','haky'],bvdo:['kruh','spir','led','jehly','plac'],kat:['skok','hod','kruh'],potap:['hod','miny','sani'],novo:['valcik','slib','ryze'],mernik:['hledi','koliky','oprava','sit'],loutk:['dlan','smet','struny'],marg:['uder','skok','valeni','srdce'],sbor:['beran','prsten','kriz','zpev'],opat:['kosa','struny','ruce'],zvoboss:['slehy','stah','brich']},
  POVAHY={ozvena:'It remembers how the others fought.',doprovod:'It did not come alone tonight.',zvon:'The bell rings for it.',jamy:'It has dug a few graves already.',spech:'It is in a hurry tonight.',zavoj:'It waits until you strike first.'};
-function povaha(e,k){const G=C.G;if(!UTOKY[k]||!G.zkus&&!G.bossZ?.[k])return;e.nez=los(UTOKY[k]);let l=Object.keys(POVAHY).filter(q=>q!=G.posPov&&!(k=='loutk'&&q=='zavoj')&&!(G.mn.stin&&q=='ozvena')&&!(G.patro<1&&['ozvena','doprovod','zvon'].includes(q)));e.pov=G.posPov=los(l);
+function povaha(e,k){const G=C.G;if(!UTOKY[k]||!G.zkus&&!G.bossV?.[k])return;e.nez=los(UTOKY[k]);let l=Object.keys(POVAHY).filter(q=>q!=G.posPov&&!(k=='loutk'&&q=='zavoj')&&!(G.mn.stin&&q=='ozvena')&&!(G.patro<1&&['ozvena','doprovod','zvon'].includes(q)));e.pov=G.posPov=los(l);
  // povaha ztěžuje rozhodováním, ne výdrží
  for(const q of[e,e.druh])if(q)q.hp=q.max*=e.pov=='zavoj'||e.pov=='jamy'?.95:.87;
  if(e.pov=='spech'){e.pf=.7;if(e.druh)e.druh.pf=.7}if(e.pov=='zavoj'){e.t=5}
