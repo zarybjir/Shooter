@@ -3,7 +3,7 @@
 // Tvary hlíny: 0 hotový hrob, 1 a 2 rozkopané místo, 3 otevřená jáma, 4 rovná zem označeného místa. Obrys jámy musí sedět s vJame v jadro.js.
 import{T,Kus,Dil,U}from'./jadro.js';import{hlinaTex}from'./malba.js';import{leb,svicka,trs,kostD}from'./stavby.js';
 const{abs,sin,cos,min,max,PI,floor,hypot,exp,sqrt}=Math;
-export const JA=.92,JB=1.4,HL=1.3;const HLAVA=-1.74;
+export const JA=.92,JB=1.4,HL=1.3;export const HLAVA=-1.74;
 export const obrys=(x,z)=>((x/JA)**4+(z/JB)**4)**.25;
 // ---------- šum ----------
 const TB=new Float32Array(65536);{let s=48271;for(let i=0;i<65536;i++){s=s*16807%2147483647;TB[i]=s/2147483647}}
@@ -138,7 +138,11 @@ export function modelyHrobu(sc,d,hrub){
 }
 // ---------- kreslení ----------
 // náhrobek podle místa, ať je na stejném hrobě pořád stejný
-function nahrobek(S,x,z,sv,b){const v=abs(Math.round(x*3+z*7))%3;if(v==0){S.d.nahrob.dej(x,0,z+HLAVA,1,0,0,0)}else S.d[v==1?'hrKriz':'hrDeska'].dej(x,0,z+HLAVA+.06,v==1?1.06:1.1,0,v==1?.06:-.04,0);if(b>0)sv.dej(x+(v?.58:0),z+HLAVA+.5,3.6,'#ffb45a',.75*b,.55)}
+function nahrobek(S,x,z,sv,b){const v=abs(Math.round(x*3+z*7))%3;if(v==0){S.d.nahrob.dej(x,0,z+HLAVA,1,0,0,0)}else S.d[v==1?'hrKriz':'hrDeska'].dej(x,0,z+HLAVA+.06,v==1?1.06:1.1,0,v==1?.06:-.04,0);if(b>0){
+ // Lucerna má teplé jádro a tlumený odraz na kameni.
+ const jas=b*(.93+.07*Math.sin(U.uCas.value*3.1+x+z));
+ sv.dej(x+(v?.58:0),z+HLAVA+.5,3.3,'#ffac55',.85*jas,.48)
+}}
 // označené místo svítí lucernou, hotový a vlastní hrob mají náhrobek
 const misto=(S,x,z,sv,b)=>{S.d.hrKoly.dej(x,0,z);sv.dej(x+.93,z-1.5,4.6,'#ffb45a',1.05*b,1.1);sv.dej(x,z,2.6,'#fff0d0',.5*b,.4)};
 export function kresliHrob(C,S,q,sv,b){const h=q.prazdny||q.vlastni;S.d['hl'+(q.kop>0?min(2,q.kop):h?0:4)].dej(q.x,0,q.z);if(h)nahrobek(S,q.x,q.z,sv,q.prazdny?.45*b:b);else{misto(S,q.x,q.z,sv,b);if(!q.kop)S.d.hrX.dej(q.x,0,q.z)}}

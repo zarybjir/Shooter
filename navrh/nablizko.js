@@ -44,7 +44,7 @@ function bij(e,w,s,d,a,k,o={}){const G=C.G,mec=w.id=='mec',kn=w.prvK||o.krit||R(
  if(o.lom){if(e.kryt>G.t||e.arm>0||e.stit>0){ruch('palc_k',e);C.jiskry(e.x,1.3,e.z,10,'#cfd6de',14,a,1.1);C.stopni(.05)}e.kryt=0;if(e.arm)e.arm*=.35;if(e.stit>0)e.stit=min(e.stit,.01)}
  if(o.poi&&!e.boss){/* zakolísání nablízko: k podílu zdraví, který počítá odezva.js */const p=max(0,(e.poi||0)-(G.t-(e.poT??G.t))*.42);e.poi=p+o.poi;e.poT=G.t}
  // dokončení: meč závěrem popraví omráčeného a dorazí zraněného
- let op={krit:kn,sp:s.sp,mel:1};if(o.zaver&&mec&&omr){d*=2.6;op={...op,past:1,popr:1};ruch('parir');C.stopni(.07);C.otres(.7,a)}
+ let op={krit:kn,sp:s.sp,mel:1,rez:w.id!='palc'};if(o.zaver&&mec&&omr){d*=2.6;op={...op,past:1,popr:1};ruch('parir');C.stopni(.07);C.otres(.7,a)}
  const st0=C.strz;C.strz={w,du:0};const b={vx:sin(a),vz:cos(a)},as=a+(o.sm||0);/* jen závěr smí zastavit obraz */if(!o.zaver&&!o.lom)G.rzT=max(G.rzT||0,G.t+.012);
  if(o.zad)d*=1.25;C.zran(e,d*(kn?C.kritS(s):1)*C.Q.nasobek(e,b)*C.nasS(e,s),as,k,op);
  if(mec&&o.zaver&&!e.dead&&!e.boss&&!e.elit&&!e.klam&&e.hp<e.max*(w.ur>2?.3:.25)){C.zran(e,e.max*9,a,13,{past:1,sp:s.sp,mel:1})}
