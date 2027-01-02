@@ -50,6 +50,12 @@ X.rozptyl=new Plocha(sc,new T.PlaneGeometry(1,1).translate(0,.5,0),3,{svit:1,ro:
  float okraj=(1.-smoothstep(.42,1.,abs(r)))*smoothstep(0.,.16,h)*(1.-smoothstep(.78,1.,h));
  float pruh=.5+.5*cos(r*24.+vS_);
  gl_FragColor=vec4(vT.rgb,okraj*vT.a*(.46+.54*pruh*pruh));`});
+// Opar nezapisuje do alfa kanálu značek a zmizí před kamerou.
+X.opar=new Plocha(sc,new T.PlaneGeometry(1,1).translate(0,.5,0),64,{zem:1,ro:4,f:`
+ float x=vU.x*2.-1.,y=vU.y;
+ float pas=y+.09*sin(x*5.+vS_)+.045*sin(x*13.-vS_);
+ float a=(1.-smoothstep(.2,1.,abs(x)))*(1.-smoothstep(.05,.56,abs(pas-.36)));
+ gl_FragColor=vec4(vT.rgb,vT.a*a*smoothstep(0.,.17,y));`});
 X.sip=new Plocha(sc,(()=>{const s=new T.Shape;[[0,-1],[.85,.55],[0,.15],[-.85,.55]].forEach((p,i)=>s[i?'lineTo':'moveTo'](...p));s.closePath();return new T.ShapeGeometry(s).rotateX(-PI/2)})(),60,{ro:9,vzdy:1});
 F.stuha=new Dil(sc,g1(k=>k.mat('latka').b('#6a1019',0,[.5,.56,.5],0,0,0,3)),14);{const q=new T.Quaternion,v=new T.Vector3,m=new T.Matrix4,e=new T.Vector3,b=new T.Vector3(0,1,0);F.stuha.usek=function(ax,ay,az,bx,by,bz,w){v.set(bx-ax,by-ay,bz-az);const l=v.length()||.01;q.setFromUnitVectors(b,v.divideScalar(l));m.compose(v.set((ax+bx)/2,(ay+by)/2,(az+bz)/2),q,e.set(w*1.7,l*1.15,w*.45));this.m4(m)}}
 // cenovky nad předměty
@@ -176,13 +182,29 @@ function rozeta(t){
  for(let i=0;i<48;i++){
   const f=i*2.39996,h=4.8+4.4*sin(f+t*.094),x=93+3.9*cos(i*3.71)+.28*sin(t*.4+f);
   const z=19-h*.606+3.1*sin(i*1.71)+.22*cos(f+t*.31);
-  const d=hypot(cx-x,cz-z);
+  const d=hypot(C.G.h.x-x,C.G.h.z-z);
   if(d<1||d>26||!C.na(x,z,1)||S.pev(x,z))continue;
   const a=min(1,d-1,(26-d)*.25)*(.23+.14*sin(t*.8+f));
   zare.dej(x,h,z,.048+.016*cos(f),0,14,i%3?'#b8d7ff':'#ffddac',a,1);
  }
 }
-function vzduch(t){rozeta(t);const W=po.hw*2+8,H=po.hh*2+12,k=S.T.cast;for(let i=0;i<VZD.length;i++){const[a,b,c,d]=VZD[i],sn=k=='snih',li=(k=='list'||k=='stranky')&&i%3||sn,ka=k=='kapky',x=cx-W/2+(((a*W+t*(li?1.1:ka?0:.35)*(d+.4)-cx)%W)+W)%W,z=cz-H/2+(((b*H+t*(li?.5:ka?0:.2)*(c-.2)-cz)%H)+H)%H,y=k=='zhav'||k=='bubl'?.2+((c*5+t*(.5+d))%5):ka?6-((c*6+t*(5+d*3))%7):li?.1+(((c*5-t*(.5+d*.4))%5)+5)%5:.6+c*2.6+sin(t*1.3+i)*.4;
+function opar(t){
+ if(!C.fp||!U.uPrizemi.value||U.uLev.value||hrub||C.sim)return;
+ const h=C.G.h;
+ if(h.z>65)return;
+ if(C.klidE||C.klid)t=0;
+ // Pevné body v síti dlažby, plynulý náběh na okraji dosahu.
+ const bx=Math.floor(h.x/6),bz=Math.floor(h.z/6);
+ for(let j=bz-4;j<=bz+4;j++)for(let i=bx-4;i<=bx+4;i++){
+  const f=i*17.27+j*53.41,x=i*6+3+1.3*sin(f)+.68*sin(f+t*.21),z=j*6+3+1.5*cos(f);
+  if(z<4||z>46||x<3||x>181)continue;
+  const d=hypot(h.x-x,h.z-z);
+  if(d<3||d>23||!C.na(x,z,4)||S.pev(x,z))continue;
+  const a=min(1,(d-3)*.25,(23-d)*.2,(46-z)*.2)*(.087+.022*sin(f+t*.33));
+  X.opar.dej(x,.025,z,6.2+sin(f),.69+.22*cos(f+t*.24),1,0,C.yaw,0,'#8599bb',a);
+ }
+}
+function vzduch(t){rozeta(t);opar(t);const W=po.hw*2+8,H=po.hh*2+12,k=S.T.cast;for(let i=0;i<VZD.length;i++){const[a,b,c,d]=VZD[i],sn=k=='snih',li=(k=='list'||k=='stranky')&&i%3||sn,ka=k=='kapky',x=cx-W/2+(((a*W+t*(li?1.1:ka?0:.35)*(d+.4)-cx)%W)+W)%W,z=cz-H/2+(((b*H+t*(li?.5:ka?0:.2)*(c-.2)-cz)%H)+H)%H,y=k=='zhav'||k=='bubl'?.2+((c*5+t*(.5+d))%5):ka?6-((c*6+t*(5+d*3))%7):li?.1+(((c*5-t*(.5+d*.4))%5)+5)%5:.6+c*2.6+sin(t*1.3+i)*.4;
   if(li)sn?zare.dej(x,y*1.4,z,.07+d*.07,0,14,'#ffffff',.9,1):spr.dej(x,y,z,k=='stranky'?.2:.13+d*.07,t*(1+d*2)+i,10,k=='stranky'?['#e8dcc0','#c9b890'][i&1]:['#6a4a2a','#5a3a20','#7a5a30'][i%3],.85,.15,.8);
   else if(ka){if(z<48)continue;if(y>0){if(!C.fp||hypot(x-C.G.h.x,z-C.G.h.z)>3)X.jisk.dej(x,y,z,.012,.24,.012,0,0,0,'#a8c0c8',.35)}else zemE.dej(x,.03,z,.35*(1+y)+.12,0,6,'#7fb8e8',.5*(1+y),.6)}
   else if(k=='svet'){
