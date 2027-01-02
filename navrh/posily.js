@@ -21,15 +21,18 @@ function vzac(jis=1){const m=1+st('stesti')/100,v=zd(),q=R()*100;return max(jis,
 const NUDA=['magnet','stesti'],losZvyk=n=>mich(volneZ(C.G)).slice(0,n).map(k=>({k:'zv',z:k,v:3}));
 function losPosil(bezZ){const G=C.G,l=G.lv-G.urov+1,j=l%10==0?3:l%5==0?2:1,k=mich(Object.keys(ST).filter(q=>!NUDA.includes(q))),bl=k.filter(q=>['zivot','regen','kradez','pancir'].includes(q)),o=[bl[0],...k.filter(q=>q!=bl[0]).slice(0,3)];if(R()<.45){const q=los(sedi(G.rem,'st'));if(!o.includes(q))o[1]=q}const z=bezZ?null:losStupen();if(z)o.pop();const l2=mich(o).map(k=>{const v=vzac(j);return{k,v,n:ST[k][2][v-1]}});if(z)l2.unshift(z);const q=bezZ?[]:losZvyk(1);if(q.length)l2[l2.length-1]=q[0];return l2}
 // úroveň zbraně mezi posilami: náhodně základní, nebo sekundární útok jedné z nesených zbraní
-const losStupen=()=>{const h=C.G.h,l=[];h.zbr.forEach((w,i)=>{for(const d of['ur','u2'])if(w[d]<maxU())l.push({k:'zb',i,d,v:2})});return los(l)},zvedni=(w,d)=>{w[d]++;C.G.kov=(C.G.kov||0)+1;C.prepocti(true);w.zar=max(w.zar,60)};
+// zbraň v ruce na začátku své řady (stupeň I a II) přijde přednostně: první nálezy mají změnit, jak se hraje
+const losStupen=()=>{const h=C.G.h,l=[];{const w=h.zbr[0];if(w.ur<3&&w.ur<maxU())return{k:'zb',i:0,d:'ur',v:2}}h.zbr.forEach((w,i)=>{for(const d of['ur','u2'])if(w[d]<maxU())l.push({k:'zb',i,d,v:2})});return los(l)},zvedni=(w,d)=>{w[d]++;C.G.kov=(C.G.kov||0)+1;C.prepocti(true);w.zar=max(w.zar,60)};
 const sleva=()=>C.G.mn.cena*(C.G.up.sleva?.6:1)*(REM[C.G.rem]?.[5]||1),/* v hlubinách ceny rostou, jinak se každé patro koupilo deset relikvií */drah=()=>1+.3*max(0,(C.G.hlub||1)-1),cenaR=k=>round([0,52,80,58][RE[k][2]]*(1+.13*zd())*sleva()*drah()),cenaZ=w=>round((19+13*(w.ur-1)+8*(Object.keys(w.ef).length)+8*(w.u2-1))*(1+.06*zd())*sleva()*drah());
 const prodej=o=>max(1,round((o.typ=='zbran'?cenaZ(o.w):cenaR(o.k))*.4));
 // zbraň: co třetí doplňuje rozdělané spojení duší
 // duše, která zbrani v ruce chybí k proměně
+// duše, která s některou nesenou hned vytvoří spojení
+const smyslD=()=>{const D=C.G.D,l=Object.keys(EF).filter(e=>!D[e]&&Object.values(SP).some(s=>s[0].includes(e)&&s[0].every(q=>q==e||D[q]>0)));return los(l)};
 const chybi=()=>{const w=C.zb(),e=EVO[w.id].s;return w.evo||(C.G.D[e]||0)>=2?null:e};
 function zbran(plus=0){const G=C.G,m=1+st('stesti')/100;if(!G.pytel.length)G.pytel=mich(Object.keys(ZB).filter(maZb));let id;if(R()<.34){const c=Object.keys(ZB).filter(maZb).filter(z=>{const e=ZB[z].e;return!G.D[e]&&Object.values(SP).some(s=>s[0].includes(e)&&s[0].every(q=>q==e||G.D[q]>0))});if(c.length)id=los(c)}
  // rozdělaná proměna: častěji přijde zbraň, která dá chybějící duši
- if(!id&&R()<.25){const e=chybi(),z=e&&Object.keys(ZB).find(q=>ZB[q].e==e);if(z&&maZb(z))id=z}
+ if(!id&&R()<.3){const e=chybi(),z=e&&Object.keys(ZB).find(q=>ZB[q].e==e);if(z&&maZb(z))id=z}
  if(!id&&R()<.2)id=C.zb().id;/* co k povolání sedí, přijde častěji */if(!id&&R()<.3){const l=sedi(G.rem,'zb').filter(k=>ZB[k]&&maZb(k));if(l.length)id=los(l)}id=id||G.pytel.pop();const u=1+floor((zdU()+R()*2.4)/3.1)+plus+(R()<.1*m),w=nova(id,u,{},max(1,round(u-R()*1.3)));if(zd()>2&&R()<.07+.02*zd())w.ef[los(Object.keys(EF).filter(q=>q!=ZB[id].e))]=1;return w}
 function relikvie(){const G=C.G;if(!G.pytR.length)G.pytR=mich(Object.keys(RE).filter(maRe).filter(k=>!RE[k][3]&&!G.up[k]&&!(RE[k][2]==3&&R()<.5)));const k=G.pytR.pop();return k&&G.up[k]?relikvie():k||'zivot'}
 const zbozi=(z=R()<.5)=>{if(z){const w=zbran();return{typ:'zbran',w,cena:cenaZ(w)}}const k=relikvie();return{typ:'relikv',k,cena:cenaR(k)}};
@@ -61,7 +64,7 @@ function vyber(typ,vz=0,co){if(typ=='dedictvi')return C.hrob.vyber(co.d);if(typ=
  const G=C.G,n=max(2,3+(G.um.e_odm||0)+G.mn.vyb),o=[],bez=(f,klic)=>{for(let g=0;g<40&&o.length<n;g++){const q=f();if(q!=null&&!o.some(p=>klic(p)==klic(q)))o.push(q)}};
  if(typ=='zbran')bez(()=>({typ,w:zbran(vz)}),q=>q.w.id);
  else if(typ=='relikvie')bez(()=>{const k=relikvie();return vz&&RE[k][2]<2&&R()<.7?null:{typ:'relikv',k}},q=>q.k);
- else if(typ=='duse')bez(()=>({typ,k:R()<.35&&chybi()||los(Object.keys(EF).filter(k=>(G.D[k]||0)<MAXE)),n:1+(R()<.12+.03*zd())}),q=>q.k);
+ else if(typ=='duse')bez(()=>({typ,k:!o.length&&chybi()||R()<.6&&smyslD()||los(Object.keys(EF).filter(k=>(G.D[k]||0)<MAXE)),n:1+(R()<.12+.03*zd())}),q=>q.k);
  else if(typ=='posila'){const l=losPosil(1).map(p=>{const v=min(4,p.v+1);return{typ,k:p.k,v,n:ST[p.k][2][v-1]}}),q=losZvyk(2).map(p=>({typ,...p}));return[...q,...l.slice(q.length)]}
  return o}
 function odmena(i,jak){const G=C.G,o=G.mz.l[i];if(!o)return;if(o.typ=='duse'){dejDusi(o.k,o.n);ruch('tav')}else if(o.typ=='posila'){o.k=='zv'?dejZvyk(o.z):pridejS(o.k,o.n);ruch('vezmi')}else vezmi(o,jak);dalsi()}
@@ -70,7 +73,7 @@ const nahrada=()=>round(8+zd()*1.6);
 function nechat(){const G=C.G,n=nahrada();if(G.mz.odm=='dedictvi'){G.andel=(G.andel||0)+1;G.tajV=(G.tajV||0)+1;if(!G.zkus)pric('tj_klid');C.ui.epitaf?.('It lies down again','It will watch over you on this floor.')}G.mince+=n;G.mincC=(G.mincC||0)+n;ruch('mince');dalsi()}
 function dejDusi(k,n=1){const G=C.G;if(G.bezDusi)return;if(!G.duse[k]&&Object.keys(G.duse).length>=bras()){const v=Object.keys(G.duse).map(q=>[q,G.duse[q]*10+spoje(G.D).filter(s=>SP[s][0].includes(q)).length]).sort((a,b)=>a[1]-b[1])[0][0];delete G.duse[v]}const p=spoje(G.D);pridej(G.duse,{[k]:n});C.prepocti(true);if(G.mz)G.mz.nove=spoje(G.D).filter(q=>!p.includes(q))}
 // truhla se otevře hned: mince a jedna duše, bez obrazovky
-function truhlaHned(){const G=C.G,n=round(9+zd()*1.5),k=svetN('truhlaH',()=>los(Object.keys(EF).filter(k=>(G.D[k]||0)<MAXE)));H.mince(n);if(k)dejDusi(k,1);ruch('rakev');C.ui.vzal(`Chest: ${n} coins${k?`, soul of ${EF[k][0].replace('+','')}`:''}`,true);C.ui.mince(G)}
+function truhlaHned(){const G=C.G,n=round(9+zd()*1.5),k=svetN('truhlaH',()=>R()<.45&&chybi()||R()<.6&&smyslD()||los(Object.keys(EF).filter(k=>(G.D[k]||0)<MAXE)));H.mince(n);if(k)dejDusi(k,1);ruch('rakev');C.ui.vzal(`Chest: ${n} coins${k?`, soul of ${EF[k][0].replace('+','')}`:''}`,true);C.ui.mince(G)}
 // události
 const H={kletba:k=>C.hlub.pridej(k),stat:(k,n)=>pridejS(k,n),zvyk:k=>dejZvyk(k),lec:n=>{const h=C.G.h;h.hp=min(h.mhp,h.hp+round(n*C.G.mn.lec))},zran:n=>{const h=C.G.h;h.hp=max(1,h.hp-n)},mince:n=>{C.G.mince+=n;C.G.mincC=(C.G.mincC||0)+n},prepocti:()=>C.prepocti(true),
  duse(){const G=C.G,k=los(Object.keys(EF).filter(k=>(G.D[k]||0)<MAXE));dejDusi(k,1);return EF[k][0].replace('+','')},

@@ -23,7 +23,7 @@ export function zaloz(e){e.fz=1;e.fzN={};e.fzP=e.pf>.6?.1:0;e.pf=prah(e,1)||.02}
 // má začít další fáze? vrátí její obřad
 export function prechod(e){const F=FAZE[e.k],n=e.fz||1;return n<F.length&&e.hp<e.max*prah(e,n)?F[n].prech:null}
 // vstup do další fáze; velká rána ji nepřeskočí, zdraví se srovná těsně pod její začátek
-export function dal(e){const i=e.fz||1;e.hp=Math.max(e.hp,e.max*prah(e,i)*.94);e.fz=i+1;e.fzN={};e.rada=null;e.pf=prah(e,e.fz)||.02;e.odkr=FAZE[e.k][e.fz-1].odkr}
+export function dal(e){const i=e.fz||1;e.hp=Math.max(e.hp,e.max*prah(e,i)*.94);e.fz=i+1;e.fzN={};e.rada=null;e.pf=prah(e,e.fz)||.02;e.fzKr=FAZE[e.k][e.fz-1].odkr}
 // další útok: váhy podle vzdálenosti a podmínek, dvakrát po sobě stejný jen z nouze
 export function vyber(e,d,kdy){const U=faze(e).utoky,l=[];let s=0;for(const k in U){const u=U[k];if(k==e.nez||d<(u.od||0)||d>(u.do||99)||u.jen&&(e.fzN[k]||0)>=u.jen||u.kdy&&!kdy[u.kdy]?.())continue;const v=u.v*(k==e.ak?.15:1);s+=v;l.push([k,v])}let r=R()*s;for(const[k,v]of l)if((r-=v)<=0){e.fzN[k]=(e.fzN[k]||0)+1;return k}return l[0]?.[0]||null}
 export const rada=e=>{const l=faze(e).rady;if(!l)return null;const i=e.radI=((e.radI??-1)+1+(R()*(l.length-1)|0))%l.length;return[...l[i]]};
