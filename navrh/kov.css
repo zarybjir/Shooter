@@ -102,3 +102,28 @@ body:not(.dot) #vy:after{border-radius:0;background:repeating-linear-gradient(10
  #u .men .dvoj{margin-top:3px}
  #u .men .dvoj button.pr.dru{padding-block:5px}
 }
+
+/* Zlacená linka nabídky a zvýraznění vybrané karty */
+#u .umiracek{color:#e1b572;filter:drop-shadow(0 1px 3px #100703)}
+#u .men>button.pr:not(.dru){box-shadow:inset 0 1px #e6ba764d,inset 0 -1px #dca16152;background-image:linear-gradient(90deg,#681c14ee,#451716bb 66%,transparent),repeating-linear-gradient(117deg,#dbc7a00d 0 1px,transparent 1px 5px)}
+#m .nah.zbr_:focus-within,#m .nah.zbr_:has(button.ak){outline:2px solid #e6c087;outline-offset:-3px}
+#m .nah .lupa span{border:1px solid #ac8553;padding:3px 8px;color:#ffe5b6;letter-spacing:.035em}
+#ponk table{font-variant-numeric:tabular-nums}
+#ponk tbody td:nth-child(2){background:#d3984512}
+#ponk .rozdil{display:block;font:700 14px/1.2 var(--pis)}
+#ponk .zisk{color:#a7e1bc}
+#ponk .ztrata{color:#ffa18a}
+#m .krevCena,#m .schazi{display:block;font:700 14px/1.2 var(--pis);margin-top:3px;letter-spacing:normal}
+#m .krevCena{background:#49130f;color:#ffd2c5;border:1px solid #cb7659;padding:2px 4px}
+#m .schazi{color:#f3c69d}
+#m button:disabled:has(.schazi){opacity:.82;background:#211917;color:#d4beaa}
+#m .nah .dz[aria-pressed=true]{box-shadow:0 0 0 2px #251409,0 0 0 3px #f4d492}
+.roz .det .uzelDetail .cenaUzlu{color:#dec5a6;font:700 15px/1.3 var(--pis);padding-bottom:6px;margin-bottom:8px;border-bottom:1px solid #ba925644;font-variant-numeric:tabular-nums}
+.roz .det .uzelDetail .cenaUzlu.volny{color:#ffe09f}
+.roz .sk:focus-visible .kr{opacity:1;stroke:#fff2cb;stroke-width:7}
+@media(max-width:520px),(max-height:490px){
+ #ponk table{font-size:15px}
+ #ponk th,#ponk td{padding:3px}
+ #ponk .rozdil{font-size:13px}
+ .roz .det .uzelDetail .cenaUzlu{margin-bottom:4px;padding-bottom:3px;font-size:14px}
+}
