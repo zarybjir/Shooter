@@ -1,6 +1,6 @@
 import{TEX,povrchGlb}from'./zbraneGlb.js';import {povrch} from './kovani.js';
 import {kuze} from './tlama.js';
-import{usti}from'./vystrel.js';
+import{usti}from'./vystrel.js';import{klicZ,matP,hotovaP}from'./podobaZbrane.js';
 import{vyska}from'./podzemi.js';
 // Pohled z první osoby: obloha, zbraň v ruce, kamera v očích hrdiny a ukazatele útoků mimo záběr. Pravidla hry se nemění.
 import{T,U,Dil,mPostava,mZeme}from'./jadro.js';import{P}from'./postavy.js';import{an,rukyFP}from'./pohyb.js';import{abs,sin,cos,atan2,hypot,PI,min,max,R,exp,cl,uh}from'./pomoc.js';import{Ruce}from'./telo.js';
@@ -63,11 +63,11 @@ void main(){vec3 n=normalize(d),A=uA*uA,B=uB*uB;float a=atan(n.x,n.z),y=n.y;vec3
   if(uP>2.5&&uP<3.5)c=bourkoveNebe(c,a,y);c=mix(c,B*vec3(.6,.9,1.02),(1.-smoothstep(-.03,.15,y))*.94);gl_FragColor=vec4(c,1.);}`}));nebe.renderOrder=1.5;// až po zdech, ať se nepočítá pod nimi
 nebe.frustumCulled=false;nebe.visible=false;sc.add(nebe);
 // zbraň v ruce: vlastní materiál, který se kreslí vždy před scénou
-const bl=m=>new T.ShaderMaterial({uniforms:U,side:m.side,fragmentShader:m.fragmentShader,vertexShader:m.vertexShader.replace(/gl_Position=projectionMatrix\*viewMatrix\*w;/,'gl_Position=projectionMatrix*viewMatrix*w;gl_Position.z=gl_Position.z*.03-gl_Position.w*.97;')}),mt=bl(mPostava),V={},dil=(k,g)=>V[k]||(V[k]=new Dil(sc,g.clone(),3,{mat:k==="lebk"?kuze(mt,.14):(k==="brok"||k==="svice"||k==="puska"||k==="hromn")?povrch(mt,k):TEX[k]?povrchGlb(mt,TEX[k]):mt,bezStinu:1}));
+const bl=m=>new T.ShaderMaterial({uniforms:U,side:m.side,fragmentShader:m.fragmentShader,vertexShader:m.vertexShader.replace(/gl_Position=projectionMatrix\*viewMatrix\*w;/,'gl_Position=projectionMatrix*viewMatrix*w;gl_Position.z=gl_Position.z*.03-gl_Position.w*.97;')}),mt=bl(mPostava),V={},latka=k=>k==="lebk"?kuze(mt,.14):(k==="brok"||k==="svice"||k==="puska"||k==="hromn")?povrch(mt,k):TEX[k]?povrchGlb(mt,TEX[k]):mt,dil=(k,g)=>V[k]||(V[k]=new Dil(sc,g.clone(),3,{mat:k.endsWith('+')&&hotovaP(k.slice(0,-1))?matP(k.slice(0,-1),latka(k.slice(0,-1))):latka(k.replace('+','')),bezStinu:1}));
 const M=new T.Matrix4,f=new T.Vector3,u=new T.Vector3,r=new T.Vector3,X=new T.Vector3,Y=new T.Vector3,e=new T.Vector3;let py=0,rce=null;const st={};
 // ruce se zbraní: stejné díly a stejná kostra jako hrdina shora, jen zavěšené na kameru
 let dolu=0;// na dvoře mimo střelnici drží zbraň dole
-function ruce(G,dt){const h=G.h;if(rce)rce.m.visible=false;if(!C.zb()||G.stav=='smrt'||G.stav=='propad')return;const dy=uh(C.yaw-py);py=C.yaw;const ta=h.krit>0||h.zbes>0?[1,.85,.4,.1]:[0,0,0,0];M.makeBasis(X.copy(r).negate(),u,f).setPosition(e);{const v=G.dvur&&!G.boj?1:0;dolu+=(v-dolu)*min(1,dt*6);if(dolu>.01){const m=M.elements;m[12]-=u.x*.34*dolu;m[13]-=u.y*.34*dolu;m[14]-=u.z*.34*dolu}}const RU=rce||(rce=new Ruce(sc,C.hrub));RU.zacni();rukyFP(C,h,an(st),M,dt,dt>0?dy/dt:0,(d,m)=>{if(RU.put(d,m))return;const g=P.hrob[d];if(g&&d==C.zb().id)usti(C,d,m,g.m[0].geometry);g&&dil(d,g.m[0].geometry).m4(m,...ta)});RU.konec(ta)}
+function ruce(G,dt){const h=G.h;if(rce)rce.m.visible=false;if(!C.zb()||G.stav=='smrt'||G.stav=='propad')return;const dy=uh(C.yaw-py);py=C.yaw;const ta=h.krit>0||h.zbes>0?[1,.85,.4,.1]:[0,0,0,0];M.makeBasis(X.copy(r).negate(),u,f).setPosition(e);{const v=G.dvur&&!G.boj?1:0;dolu+=(v-dolu)*min(1,dt*6);if(dolu>.01){const m=M.elements;m[12]-=u.x*.34*dolu;m[13]-=u.y*.34*dolu;m[14]-=u.z*.34*dolu}}const RU=rce||(rce=new Ruce(sc,C.hrub));RU.zacni();rukyFP(C,h,an(st),M,dt,dt>0?dy/dt:0,(d,m)=>{if(RU.put(d,m))return;const g=P.hrob[d];if(g&&d==klicZ(C.zb()))usti(C,C.zb().id,m,P.hrob[C.zb().id].m[0].geometry);g&&dil(d,g.m[0].geometry).m4(m,...ta)});RU.konec(ta)}
 return{nebe,
 // model zbraně se za běhu vyměnil (zbraneGlb.js): díl z první osoby vznikne znovu
 zapomen(k){const d=V[k];if(d){sc.remove(d.m[0]);delete V[k]}},
