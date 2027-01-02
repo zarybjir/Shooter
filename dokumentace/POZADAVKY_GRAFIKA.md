@@ -17,6 +17,7 @@ Hráč tráví skoro všechen čas v **sestupu** (Descent). Ten kreslí jiné so
 | Zatopená ves, sůl, huť | `planVes.js`, `planSul.js`, `planHut.js` | `planModely.js` | |
 | Vedlejší patra a Hlubiny | `kobka.js`, `sine*.js` | `zdi.js`, `stavby*.js` | |
 
+- Stěny místností (`zdi.js`, výklenky s lebkami, oblouky) jsou vidět i v sestupu: v Katakombách a v Katedrále u míst, která mají v plánu `zdi`.
 - Tónování, mlha a světlo pro každé místo: `SV` v `svet.js`, `mista.js`, `prostredi.js`. Platí v obou režimech.
 - **Kruh obrů z bible** proto patří do lodi v `planChr.js` a `dominanty.js`. Síň bosse tam má střed `P.boss_`, rozeta je `P.rozeta`. Modely obrů z Meshy se načtou samy, když dostanou řádek v `MIRY_SV` (`modelyMiry.js`).
 - Porovnání před a po: `node nastroje/srovnani.cjs <předpona> <port> [port druhé verze] kde=2 druh=lod`. Kde: 0 hřbitov, 1 katakomby, 2 katedrála, 3 ves, 4 sůl, 5 huť.
