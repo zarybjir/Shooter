@@ -13,18 +13,20 @@ const zivy=e=>!e.dead&&!(e.sn>0)&&!e.klam&&!e.mir&&!e.jam,omr=(e,t)=>{e.st='omr'
  // převrátí na záda: leží, mává nohama a každá rána do něj bolí víc
  naZada=(e,t)=>{e.zada=e.odkr=C.G.t+t;odd(e,t/1.3);e.y=0;if(!C.sim)C.kour(e.x,.15,e.z,4,.45,['#8a8074','#5d564d'],3)},
  otevri=(e,t)=>{e.odkr=C.G.t+t};
+// kam hrdina doběhne, než skok dopadne: kdo jen obíhá dokola, toho chytí, kdo změní směr nebo uskočí, toho mine
+const pred=e=>{const h=C.G.h;return atan2(h.x+(h.vx||0)*.24-e.x,h.z+(h.vz||0)*.24-e.z)};
 let stoji=0,sit=0,nite=[];/* přetržené nitě: [od, kam, zbývá] */
 const AI={
 // Plazivec: chytí se hrdiny a drží ho. Kdo mu uskočí, tomu se převrátí u nohou.
 drobek(e,dt,d,a,c){const G=C.G,h=G.h;
  if(e.st=='drz'){if(C.fp)e.ua=C.yaw+.55*e.sm;const o=C.fp?1.15:.55,x=h.x+sin(e.ua)*o,z=h.z+cos(e.ua)*o;e.vx=e.vz=e.kx=e.kz=0;e.x=x;e.z=z;e.a=e.ua+PI;e.y=.62;e.ua+=dt*.8*e.sm;if(h.sk>0){e.y=0;e.kx=sin(e.ua)*15;e.kz=cos(e.ua)*15;naZada(e,1.1);return}if(!e.zas&&e.t<.55){e.zas=1;C.uder(e)}if(e.t<=0){e.y=0;e.kx=sin(e.ua)*9;e.kz=cos(e.ua)*9;odd(e,.7)}return}
  if(e.st=='jde'){toc(e,c.vi?a:c.sm,dt,9);if(d>1.7){const u=kleste(e,d,c);jdi(e,c.sm+(u||(d>3&&c.vol?.5*sin(e.f*.13+e.n*2):0)),e.v*(u?1.25:1))}else cekej(e,a,d,1.5);if(e.t<0&&d<2.9&&c.hz)nap(e,.55,2.6,false,'kous')}
- else if(e.st=='nap'){toc(e,a,dt,e.t>.16?9:0);if(e.t<=0){e.st='utok';e.t=.24}}
+ else if(e.st=='nap'){toc(e,pred(e),dt,e.t>.16?9:0);if(e.t<=0){e.st='utok';e.t=.24}}
  else{e.wx=sin(e.a)*12;e.wz=cos(e.a)*12;e.y=sin((1-e.t/.24)*PI)*.7;if(d<1.05&&h.sk<=0){if((G.drz||0)<2+(G.vi>7)&&!(e.drT>G.t)){e.drT=G.t+5;G.drz=(G.drz||0)+1;e.st='drz';e.t=1.3;e.zas=0;e.ua=a+PI;ruch('kosti');return}if(!e.zas){e.zas=1;C.uder(e)}}if(e.t<=0){e.y=0;e.zas?odd(e,.45):naZada(e,1.1)}}},
 // Krysy: běží v řadě za první. Řada se dá uhnout i prostřelit, bez první se převalí.
 krysa(e,dt,d,a,c){const p=e.predK;e.ut2=(e.ut2||0)-dt;
  if(e.st=='jde'){let b=e.ut2>0?a+PI*.75*e.sm:d<6&&c.vol?a+.8*e.sm*min(1,d/5)*max(0,1-e.cek):c.sm+(p?0:kleste(e,d,c)),v=e.v;if(p&&d>2.6&&!(e.ut2>0)){const x=p.x-sin(p.a)*.5-e.x,z=p.z-cos(p.a)*.5-e.z,l=hypot(x,z);if(l<7&&C.ce.volno(e.x,e.z,p.x,p.z,.35)){b=atan2(x,z);v*=l>1.2?1.3:l>.7?1:.6}}e.a+=uh(b-e.a)*min(1,dt*9);jdi(e,e.a,v);if(e.t<0&&d<2.8&&c.hz&&c.vi&&!(e.ut2>0))nap(e,.5,2.6,false,'kous')}
- else if(e.st=='nap'){toc(e,a,dt,e.t>.14?16:0);if(e.t<=0){e.st='utok';e.t=.2}}else{e.wx=sin(e.a)*13.5;e.wz=cos(e.a)*13.5;if(!e.zas&&d<.95){e.zas=1;C.uder(e)}if(e.t<=0){e.sm=p?p.sm:-e.sm;e.ut2=.9;vol(e,.9)}}},
+ else if(e.st=='nap'){toc(e,pred(e),dt,e.t>.14?16:0);if(e.t<=0){e.st='utok';e.t=.2}}else{e.wx=sin(e.a)*13.5;e.wz=cos(e.a)*13.5;if(!e.zas&&d<.95){e.zas=1;C.uder(e)}if(e.t<=0){e.sm=p?p.sm:-e.sm;e.ut2=.9;vol(e,.9)}}},
 // Netopýr: nutí k pohybu, na stojícího nalétají jeden za druhým z různých stran.
 netopyr(e,dt,d,a,c){e.y=1.5+sin(e.f*.35)*.18;if(e.st=='jde'){if(stoji>.7&&d<8)e.t-=dt*1.6;const b=!c.vol?c.sm:d>6?a+.35*e.sm:d<3.2?a+PI*.7*e.sm:a+max(.35,1.5-e.cek*1.1)*e.sm;e.a+=uh(b-e.a)*min(1,dt*5);jdi(e,e.a);if(e.t<0&&d<7&&c.hz)nap(e,.6,6,false,'nalet')}
  else if(e.st=='nap'){toc(e,a,dt,e.t>.2?14:0);if(e.t<=0){e.st='utok';e.t=.5}}else{const h=C.G.h;if(d<3&&h.sek<.16&&h.sek>=0){srazit(e);return}e.wx=sin(e.a)*14.5;e.wz=cos(e.a)*14.5;e.y=1.1;if(!e.zas&&d<.95){e.zas=1;C.uder(e)}if(e.t<=0){e.sm*=-1;vol(e,.95)}}},
@@ -62,7 +64,7 @@ reznik(e,dt,d,a,c){const G=C.G,h=G.h;if(e.st=='jde'){toc(e,a,dt,8);if(d>2.9)jdi(
  else if(e.t<=0)odd(e,.95)},
 // Zvoník: nad nepohřbenými třikrát udeří do zvonu a oni vstanou. Jinak kruhové vlny s mezerou a noty.
 zvonik(e,dt,d,a,c){const G=C.G;if(e.st=='jde'){toc(e,a,dt,7);post(e,d,a,c,5,9);if(!(e.budT>G.t)&&d<15&&lezi(e).length){e.budT=G.t+(e.elit?6:8);e.zvN=0;povel(e,'budi',e.elit?1.9:2.3);return}if(e.t<0&&c.da){e.i=0;nap(e,.62,0,false,e.n%3==2?'noty':'vlna')}}
- else if(e.st=='nap'){if(e.t<=0){if(e.ut=='noty'){for(let i=-2;i<3;i++)kul('nota',e,a+i*.36,9.5,{od2:2,t:4,zl:i==0});ruch('zvonek');vol(e,1.2)}else{G.vlny.push({x:e.x,z:e.z,r:.8,v:6,m:13,h:0,mez:a+(R()-.5)*1.6,ms:.5,zv:1});ruch('zvonek');C.otres(.3);e.kyv=1;if(++e.i<(e.elit?2:1))nap(e,.55,0,false,'vlna');else vol(e,2.2)}}}e.kyv=(e.kyv||0)*Math.exp(-3*dt)},
+ else if(e.st=='nap'){if(e.t<=0){if(e.ut=='noty'){for(let i=-2;i<3;i++)kul('nota',e,a+i*.36,9.5,{od2:2,t:4,zl:i==0});ruch('zvonek');vol(e,1.2)}else{G.vlny.push({x:e.x,z:e.z,r:.8,v:6,m:11,h:0,mez:a+(R()-.5)*1.1,ms:.62,zv:1});ruch('zvonek');C.otres(.3);e.kyv=1;if(++e.i<(e.elit?2:1))nap(e,.55,0,false,'vlna');else vol(e,2.2)}}}e.kyv=(e.kyv||0)*Math.exp(-3*dt)},
 // Pavouk: síť hází tam, kam hrdina běží, a kdo v ní stojí, na toho skočí hned. Napřažený se vzepne a ukáže břicho.
 pavouk(e,dt,d,a,c){const G=C.G,h=G.h;if(e.st=='jde'){toc(e,c.vi&&d<7?a:c.sm,dt,7);if(d<4)cekej(e,a,d,4.4);else jdi(e,c.sm+(c.vol?.5*sin(e.f*.2)*e.sm:0));const v=sit>0&&d<9;if(v)e.t-=dt*2;if(e.t<0&&(c.zb||c.da))v?nap(e,.45,0,false,'skok'):e.n%2?nap(e,.5,0,false,'sit'):d<9?nap(e,.45,0,false,'skok'):vol(e,.3)}
  else if(e.st=='nap'){toc(e,a,dt,9);if(e.t<=0){if(e.ut=='sit'){for(let i=0;i<(e.elit?4:2);i++)lah('sit',h.x+h.vx*.35+(i?R()*7-3.5:0),h.z+h.vz*.35+(i?R()*7-3.5:0),.65+i*.1,{x0:e.x,z0:e.z,r:1.9,od:e});for(let i=-1;i<2;i++)kul('kost',e,a+i*.3,10,{w:-i*.9,zl:i==0});ruch('vyst',e);vol(e,1.1)}else{e.st='let';e.t=e.nt=.9;e.x0=e.x;e.z0=e.z;e.tx=h.x+h.vx*.2;e.tz=h.z+h.vz*.2;const o=C.obdel();e.tx=cl(e.tx,o.x0+1,o.x1-1);e.tz=cl(e.tz,o.z0+1,o.z1-1);lah('skok',e.tx,e.tz,.62,{r:1.6,nic:1});ruch('uskok')}}}
