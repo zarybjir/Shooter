@@ -44,6 +44,8 @@ function chytni(e,dt,od){
  }
  return false;
 }
+// těžší, koho nikdo nehodil, jámu obejde po kraji
+function obejdi(e){for(const j of C.G.jamy){const dx=e.x-j.x,dz=e.z-j.z,d=hypot(dx,dz)||.01,l=RJ+.45;if(d<l){e.x+=dx/d*(l-d)*.3+dz/d*.03*(e.sm||1);e.z+=dz/d*(l-d)*.3-dx/d*.03*(e.sm||1)}}}
 // z otevřeného hrobu lezou ti, co v něm leželi
 function vylez(j,n){for(let i=0;i<n;i++)vlez(C.nepr('drobek',j.x,j.z,1),j,4.2)}
 // úder lopatou do jámy s nepřáteli
@@ -100,7 +102,7 @@ function krok(dw){
 }
 // hlína od rýče letí za hrdinu a do stran
 function odhod(o,h,q){if(C.sim)return;const a=atan2(o.x-h.x,o.z-h.z);hazej(C.G,h.x+sin(a)*.9+cos(a)*.5*q,h.z+cos(a)*.9-sin(a)*.5*q,18,{v:3.6,vy:3.4,y:1.1,s:.3,a:a+1.45*q,ro:.9})}
-return{zasyp,zacni,kopKrok,kopUtni,osad,otevri,chytni,vylez,kraj,cil,krok}}
+return{zasyp,zacni,kopKrok,kopUtni,osad,otevri,chytni,obejdi,vylez,kraj,cil,krok}}
 // jáma s nepřáteli má zelený obrys, který se se zbývajícím časem stahuje
 export function kresliJamy(C,sv,X,t,na){
  const{G,S}=C;let n=0;{const n0=na;if(S.vid)na=(x,z,o)=>n0(x,z,o)&&S.vid[S.i(x/2|0,z/2|0)]}

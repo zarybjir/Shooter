@@ -28,11 +28,11 @@ function naraz(e,z,od,a){const G=C.G;ruch('kamen',e);C.otres(.22,a);if(!C.sim){C
 // krok letícího: sám se posouvá a sráží, umělá inteligence mezitím stojí. Vrátí pravdu, dokud to platí.
 function let_(e,dt,hranice){const S=C.S,G=C.G;if(!e.le)return false;e.leT+=dt;e.run=0;e.wx=e.wz=0;const vz=VZDUCH.has(e.k);
  e.vy-=G0*dt;e.vzl+=e.vy*dt;let zem=vz;if(e.vzl<=0){e.vzl=0;zem=true;if(e.vy<-3.2&&!e.odr&&!vz){e.odr=1;e.vy*=-.3;if(!C.sim)dopadP(e)}else e.vy=0}
- const f=exp(-(zem?vz?4:6:.9)*dt);e.kx*=f;e.kz*=f;let v=hypot(e.kx,e.kz);const n=Math.ceil(v*dt/.4)||1,r=e.rt||min(.95,e.r);
+ const f=exp(-(zem?vz?4:6:.9)*dt);e.kx*=f;e.kz*=f;let v=hypot(e.kx,e.kz);const n=Math.ceil(v*dt/.4)||1,r=e.rt||min(1.2,max(.45,e.r*1.3));
  for(let i=0;i<n&&!e.dead;i++){const px=e.x,pz=e.z;e.x+=e.kx*dt/n;e.z+=e.kz*dt/n;
   if(!vz&&C.jam.chytni(e,dt/n,v)){e.le=0;e.vzl=0;return true}
   if(!vz&&!e.elit&&e.vzl<.5&&S.dl(e.x/2|0,e.z/2|0)==8){e.pad=1;e.le=0;C.smrt(e,atan2(e.kx,e.kz),{pad:1});return true}
-  const a=atan2(e.kx,e.kz);let z=S.srazka(e,r,vz);if(e.lod&&hranice(e,e.r))z=z||1;if(S.pev(e.x,e.z)){e.x=px;e.z=pz;z=z||1}
+  const a=atan2(e.kx,e.kz);let z=S.srazka(e,r,vz?2:0);if(e.lod&&hranice(e,e.r))z=z||1;if(S.pev(e.x,e.z)){e.x=px;e.z=pz;z=z||1}
   if(z){if(v>6.5){if(z!==1&&z.hp<1e6&&!z.pryc){C.rozbij(z,5,a);e.kx*=.55;e.kz*=.55;if(e.naz)break;e.naz=1;naraz(e,z,v,a);e.naz=0}else{e.kx*=-.22;e.kz*=-.22;naraz(e,z===1||!z.typ?1:z,v,a)}}else if(z===1){e.kx*=.4;e.kz*=.4}v=hypot(e.kx,e.kz);if(e.dead)return true}
   // kuželky: koho trefí, toho srazí taky, nejvýš dva další po sobě
   if(v>6&&e.dom<2)for(const o of G.foes){if(o==e||o.dead||o.jam||o.sn>0||o.nehm>0||o.le||o.mir||o.klam||abs(o.x-e.x)>2.4||D(o,e)>o.r+e.r+.1)continue;const b=atan2(o.x-e.x,o.z-e.z);if(cos(uh(b-a))<.1)continue;ruch('kosti',o);const q=v;e.kx*=.5;e.kz*=.5;v*=.5;if(odhod(o,a+uh(b-a)*.5,max(5,(q-4)*1.1),e.dom+1)||vaha(o)>0)C.zran(o,(.7+q*.06)*mira('hp',G.vi),b,0,{past:1});break}}

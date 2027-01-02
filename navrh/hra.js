@@ -215,7 +215,7 @@ function krok(dt,I){const h=G.h;if(G.dvur)I=C.dv.vstup(I);if(I.skok){h.bk=.18;/*
    if(l.typ=='led'){ruch('led');kour(l.x,.5,l.z,7,.7,['#fff','#bff0ff'],5);za()}
    else if(l.typ=='trh'){l.t=l.m=.38;kour(l.x,.3,l.z,4,.55,['#ff8a1a','#5a4686','#ffd24a'],5);jiskry(l.x,.4,l.z,5,'#ff7a1a',15);za()}
    else if(l.typ=='jed'){l.t=l.m=2.2;ruch('kosti');kour(l.x,.3,l.z,9,1,['#b6ff2e','#5fae1f'],4)}
-   else if(l.typ=='pliv'){ruch('flas2');K.rozpad({x:l.x,z:l.z,f:R()*2,od:null},6,'plivanec',7.4,{t:2});kour(l.x,.5,l.z,7,.7,['#b44bff','#6a1ca8'],5);za()}
+   else if(l.typ=='pliv'){ruch('flas2');K.rozpad({x:l.x,z:l.z,f:R()*2,od:null},4,'plivanec',6.8,{t:.95});kour(l.x,.5,l.z,7,.7,['#b44bff','#6a1ca8'],5);za()}
    else if(l.typ=='sipy'){l.t=l.m=.6;ruch('jehla');kour(l.x,.2,l.z,3,.4,'#8a8478',3);za()}
    else if(l.typ=='kous'||l.typ=='kolik'){za(l.typ=='kolik'?3:4);if(l.typ=='kolik'){ruch('zabod');l.t=l.m=.9;kour(l.x,.2,l.z,3,.4,'#cfd6e0',3)}}
    else if(l.typ=='dlan'){za(5);l.t=0;otres(.9);ruch('vybuch');kour(l.x,.2,l.z,10,.9,'#b8b0a4',9)}
