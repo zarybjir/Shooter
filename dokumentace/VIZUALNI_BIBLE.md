@@ -29,3 +29,11 @@ Stejný seed, poloha kamery a výbava. V obou pohledech zachytit vstup, nápřah
 ### Rozdělení práce
 
 Claude připravuje opakovatelný souboj a testy v existující místnosti. ChatGPT řeší výtvarný návrh, materiály, modely a světla. První pokus zachová pohyb, kolize, generování mapy a HUD. Před změnou společného souboru porovnat aktuální main s výchozí revizí. V této části nejsou žádné úpravy hry.
+
+### Obrazová studie 01 — Prázdná rakev
+
+![Pohled od vstupu a šikmo shora](katakomby-01.png)
+
+Koncepční návrh, nikoli snímek ze hry. Pro první prototyp použít stávající místnost a ponechat průchozí střed. Z obou kamer má být vidět zvednuté víko, mosazný zvon pod rukama truchlící postavy a temný pravý východ. Vyzkoušet nejprve s existujícími modely.
+
+**Korekce oproti kresbě.** První mokrý otisk umístit pod pravý roh rakve. Další stopy stočit podél stěny k pravému východu, prsty směrem ven. U vstupních schodů nechat dlažbu suchou. Hráč tak pozná, odkud pohřbený odešel.
