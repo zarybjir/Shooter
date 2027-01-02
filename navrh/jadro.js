@@ -100,6 +100,7 @@ export const LIT=`precision highp sampler2DShadow;uniform float uLev,uVidZ;unifo
  // U ohně zesílit osvětlenou stranu, zachovat odstín kouzel.
  float ohen=smoothstep(.04,.44,c.r-max(c.g,c.b));
  return brdf(al,met,ro,n,v,l,c*(1.65+.24*ohen))+al*(1.-met*.7)*c*(.18-.045*ohen);}
+ vec3 pritmi(float z){return mix(vec3(1.),vec3(.66,.75,.86),uPrizemi*(1.-smoothstep(32.,47.,z))); }
  vec3 okoli(vec3 al,float met,float ro,vec3 n,vec3 v){vec3 s=li(uAmb)*vec3(.69,.94,1.35),z=s*vec3(.5,.42,.4);vec3 a=mix(z,s,n.y*.5+.5);float f=1.-max(dot(n,v),0.);f=pow(f,4.)*(1.-ro*.75)*(1.-smoothstep(.82,1.,f)*.8);return a*(al*(1.-met)+mix(vec3(.04),al,met)*(1.1-ro)+f*.6);}
  // Scénické světlo jen na postavy: zepředu shora je zvedne z podlahy, zezadu jim obkreslí hranu. V jasném místě ustoupí, L = světlo, které na postavu už dopadá.
  vec3 scena(vec3 al,vec3 n,float nv,float L){float k=mix(1.,.16,smoothstep(.05,.75,L)),hr=1.-smoothstep(.86,1.,nv);
@@ -229,7 +230,7 @@ ${st?'':` }else if(znak==9){// pleť: hladká, jen jemné skvrny, bez rýh kůž
 export const OBR=`float obA(float k){return k<.5?.5:k<1.5?.405:k<2.5?.4375:k<3.5?.4525:.475;}`;
 const MvP='varying float vOb;'+OBR+Mv.replace('vT=iT;','vT=iT;vOb=.5;if(iT.a>=1.5){float k=floor(iT.a*.5+.02);vT.a=max(0.,iT.a-k*2.);vOb=obA(k);}');
 export const mTvar=new T.ShaderMaterial({uniforms:U,vertexShader:Mv,fragmentShader:Mf(0),side:T.DoubleSide}),mPostava=new T.ShaderMaterial({uniforms:U,vertexShader:MvP,fragmentShader:'varying float vOb;'+Mf(0).replace('gl_FragColor=vec4(dalka(o,vW),1.)','if(uPosv.x>0.){vec3 lp=sv(vW.xz);o+=scena(al,n,nv,dot(lp*lp*1.6+li(uKeyC)*uKeyT*s*.6,vec3(.3,.5,.2)));}gl_FragColor=vec4(dalka(o,vW),.5)').replace('gl_FragColor=vec4(dalkaL(o,vW),1.)','if(uPosv.x>0.){vec3 lp=sv(vW.xz);o+=scena(al,n,nl,dot(lp*lp*1.6+li(uKeyC)*uKeyT*.3,vec3(.3,.5,.2)));}gl_FragColor=vec4(dalkaL(o,vW),.5)').replaceAll('vW),.5)','vW),vOb)'),side:T.DoubleSide}),// plocha odvrácená od měsíce je ve vlastním stínu, stínová mapa se pro ni nečte (shora je to většina čel zdí)
-mStavba=new T.ShaderMaterial({uniforms:U,vertexShader:Mv,fragmentShader:Mf(1).replace('float s=stin(vW,normalize(vN));','vec3 gn=normalize(vN);if(!gl_FrontFacing)gn=-gn;float s=dot(gn,uKey)>0.?stin(vW,gn)*mesic(vW):0.;').replace('1.12*s*mesic(vW)','1.12*s'),side:T.DoubleSide}),
+mStavba=new T.ShaderMaterial({uniforms:U,vertexShader:Mv,fragmentShader:Mf(1).replace('okoli(al,met,ro,n,v)+','okoli(al,met,ro,n,v)*pritmi(vW.z)+').replace('float s=stin(vW,normalize(vN));','vec3 gn=normalize(vN);if(!gl_FrontFacing)gn=-gn;float s=dot(gn,uKey)>0.?stin(vW,gn)*mesic(vW):0.;').replace('1.12*s*mesic(vW)','1.12*s'),side:T.DoubleSide}),
 // horní patro zdí: tak vysoko žádný stín nesahá, jeho počítání se vynechá
 mVrch=new T.ShaderMaterial({uniforms:U,vertexShader:Mv,fragmentShader:Mf(1).replace('if(vA.y<.01&&znak!=3&&m!=7&&m!=11){','if(false){').replace('float s=stin(vW,normalize(vN));','float s=.85;').replace('lampy(al,met,ro,vW,','lampy(al,met,ro,vW*vec3(1.,.62,1.),'),side:T.DoubleSide}),
 // strop: světlo lamp na něj dosáhne, měsíc ne
@@ -376,8 +377,19 @@ export const mZeme=new T.ShaderMaterial({uniforms:{...U,uStred:{value:new T.Vect
  float usady=(1.-smoothstep(.02,1.36,d))*(1.-smoothstep(.24,.72,de.z));
  al*=mix(vec3(1.),vec3(.69,.61,.53),usady*(1.-kov));ro=mix(ro,.93,usady*.68);
  vec3 mes=li(uKeyC)*uKeyT*luna*st*(1.-uTma*.5);
- vec3 o=okoli(al,0.,ro,n,v)*ao+brdf(al,0.,ro,n,v,uKey,mes*mix(1.,ao,.6))+lampy(al,0.,ro,vW,n,v,.5)*mix(1.,ao,.7);
+ vec3 o=okoli(al,0.,ro,n,v)*ao*pritmi(p.y)+brdf(al,0.,ro,n,v,uKey,mes*mix(1.,ao,.6))+lampy(al,0.,ro,vW,n,v,.5)*mix(1.,ao,.7);
  float fres=pow(1.-clamp(dot(n,v),0.,1.),3.);
+ // Protažený obraz rozet v hlavní a bočních lodích.
+ if(uPrizemi>.5 && p.y>7. && p.y<31. && n.y>.55){
+  float osa=93.+12.*floor((p.x-93.)/12.+.5);
+  bool hlavni=osa==93.;
+  vec2 q=vec2(p.x-osa,p.y-(hlavni?19.:14.))/(hlavni?vec2(5.3,11.):vec2(3.2,6.5));
+  float r2=dot(q,q);
+  if(r2<1. && abs(osa-93.)!=12. && osa>=9. && osa<=177.){
+   vec3 barva=texture2D(uVzor,vec2(.25,.75)+q*.242,1.).bgr;
+   o+=li(barva)*vec3(.58,.88,1.26)*(al+.024)*ao*(1.-smoothstep(.64,1.,r2));
+  }
+ }
  if(ven)o+=uBoure.y*vec3(.46,.64,.92)*(al*.72+vec3(.023+.11*vl))*ao;
  // v kaluži se zrcadlí nebe a vzdálenější světla
  if(vl+vlh>.02){vec3 lesk=sv(p-v.xz*min(5.,1.65/max(.2,v.y)));o+=(vl+.25*vlh)*ao*((li(uAmb)*.55+li(uKeyC)*uKeyT*.05)*(.3+.35*mk)*(.2+fres*1.4)+lesk*lesk*(.055+.42*fres));}
