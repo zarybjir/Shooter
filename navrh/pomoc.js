@@ -18,9 +18,9 @@ export const tlak_=v=>Math.min(v,17);
 // První patro (v < 6) je mírné: souvislé patro má všechny houfy na místě od začátku a hrdina teprve sbírá výbavu.
 export const mira=(k,v)=>k=='spec'?1.5*(1+.03*v):k=='rana'?(q=>.91*(.82+.13*q+.044*q*q)*(q<6?.72+.047*q:1)*1.025**hl_(v,30))(Math.min(v,KON)):({hp:1+.022*Math.min(v,KON),boss:(v<6?.82:.95)*(1+.035*Math.min(v,KON)),lop:1.7,rel:1.5*.965**Math.max(0,v-KON)}[k])*rust(v);
 // násobek zranění v souboji s bossem, srovnává je na jejich patře (měřeno: node nastroje/turnaj.js plan=zaklad, celé běhy; plan=bossove má slabší výbavu a souboje vycházejí delší)
-export const BOSS_U={kat:.42,loutk:.4,mernik:.48,marg:.34,opat:.5,prvni:.6,sbor:.56,bvdo:.54,brez:.62,zvoboss:.4,novo:.95,potap:.7,provaz:1.7,hrobar:1.5};
+export const BOSS_U={kat:.52,loutk:.52,mernik:.5,marg:.43,opat:.5,prvni:.6,sbor:.56,bvdo:.7,brez:.62,zvoboss:.5,novo:1.2,potap:.9,provaz:1.7,hrobar:1.5};
 // podíl zdraví bosse v jeho síni: souboj má dvě fáze, celý má trvat 50 až 75 vteřin podle patra, měřeno robotem (v hlídce platí celé zdraví)
-export const BOSS_H={brez:.8,novo:.92,potap:.48,bvdo:.56,loutk:.68,mernik:.74,kat:.52,sbor:.58,marg:.7,zvoboss:.56,opat:.42};
+export const BOSS_H={brez:.8,novo:.92,potap:.62,bvdo:.56,loutk:.78,mernik:.6,kat:.62,sbor:.56,marg:.8,zvoboss:.56,opat:.42};
 export const cl=(v,a,b)=>v<a?a:v>b?b:v,uh=a=>((a+PI)%(2*PI)+2*PI)%(2*PI)-PI,los=a=>a[R()*a.length|0],D=(a,b)=>hypot(a.x-b.x,a.z-b.z),mich=a=>{for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 // náhodný výběr podle vah {klíč: váha}
 export const vaha=o=>{let s=0;for(const k in o)s+=o[k];s*=R();for(const k in o)if((s-=o[k])<0)return k;return Object.keys(o)[0]};
