@@ -52,7 +52,27 @@ C.cilOd=(x,z,d,krom)=>{let b=null,q=d;for(const e of G.foes){if(e==krom||e.dead|
 let hl=0; // hloubka řetězení výbuchů
 function bourat(x,z,d,zasahy){
  const ix=Math.floor(x/2),iz=Math.floor(z/2),k=S.i(ix,iz);
- if(S.dl(ix,iz)==7){const hp=(S.skody.get(k)??7)-d;jiskry(x,1.2,z,12,'#ffc471',11);if(hp>0){S.skody.set(k,hp);trosky(C,x,z,2);return}S.skody.delete(k);FY.zrit(ix*2+1,iz*2+1);ruch('zbor',{x:ix*2+1,z:iz*2+1});otres(.9);KB.tajna(k);S.pole(G.h.x,G.h.z,1);return}
+ if(S.dl(ix,iz)==7){
+  const hp=(S.skody.get(k)??7)-d,X=ix*2+1,Z=iz*2+1;
+  // Jen skutečná tajná chodba na hlavním patře, mimo boj a při úderu lopatou.
+  const skrys=zasahy&&G.rez=='kobka'&&!G.vedl&&!G.boj&&G.mesecPatro!==G.patro&&
+   G.hrany?.find(b=>b.tajna&&b.zed?.includes(k));
+  jiskry(x,1.2,z,12,'#ffc471',11);
+  if(hp>0){
+   S.skody.set(k,hp);trosky(C,x,z,2);
+   if(skrys&&!skrys.cinkla){
+    skrys.cinkla=true;
+    const hra=G;
+    G.casy.push({t:.19,f:()=>{
+     if(G===hra&&!G.boj&&G.hrany?.includes(skrys)&&S.t[k]==7)ruch('cink',{x:X,z:Z})
+    }})
+   }
+   return
+  }
+  S.skody.delete(k);FY.zrit(X,Z);ruch('zbor',{x:X,z:Z});otres(.9);KB.tajna(k);S.pole(G.h.x,G.h.z,1);
+  if(skrys&&S.t[k]!=7){G.mesecPatro=G.patro;hodM(X,Z,3)}
+  return
+ }
  if(S.dl(ix,iz)!=6||S.pilire.has(k)||S.opory.has(k)||zasahy?.has(k))return;
  zasahy?.add(k);
  const hp=(S.skody.get(k)??12)-d;
