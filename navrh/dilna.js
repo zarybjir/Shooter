@@ -1,4 +1,4 @@
-import {skus} from './tlama.js';
+import {skus} from './tlama.js';import{klicZ,glbP}from'./podobaZbrane.js';
 // Pohřební dílna. Souřadnice zbraní z postavy.js, osa hlavně -Y.
 const {PI,sin,cos}=Math,mos='#bd8951',zl='#edc385',oc='#373338',rez='#75453a',kost='#d9c49e',krev='#751522';
 const boky=[-1,1];
@@ -106,7 +106,9 @@ const ease=x=>{x=sat(x);return x*x*(3-2*x)};
 const tep=(t,a,b,c)=>ease((t-a)/(b-a))*(1-ease((t-b)/(c-b)));
 export function nesZbran(w,m,t,put,klid=false){
  const id=w.id;if(id==='lebk')skus(w,t,klid);
- put(id,m);
+ put(klicZ(w),m);
+ // hotový model proměněné zbraně nemá pohyblivé díly té původní
+ if(w.evo&&glbP(id))return;
  if(!Object.hasOwn(upravy,id))return;
  const cas=Number.isFinite(w.tkS)&&w.tkS<=t?t-w.tkS:99;
  const p=w.pre>0&&w.s.pre>0?sat(1-w.pre/w.s.pre):0;
