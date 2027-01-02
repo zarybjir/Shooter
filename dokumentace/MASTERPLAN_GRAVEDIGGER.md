@@ -76,3 +76,4 @@ Krypty a jejich boss, dotažené na nejlepší úroveň. Teprve ověřené věci
 
 ## Deník
 - 2. 1. 2027: audit prvního patra, rozdělení práce s ChatGPT, masterplan. Opraven nečitelný nadpis po smrti. Zkouška klávesami poprvé projde i smrt a návrat.
+- 2. 1. 2027: Řezník přestavěn na tři fáze (`BOSSOVE.md`). Příchod z proražené stěny, hák na řetězu, sloupy, které padají i na něj, napnuté řetězy, konec s tichem a návratem světel.
