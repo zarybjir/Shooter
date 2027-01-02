@@ -246,13 +246,16 @@ export function hrdina(C,h,A,o,dt,put){const s=1.18*ZV,G=C.G,w=o.w||C.zb(),id=w.
   po.np=[-.08,.09*tah,.43*tah];po.nl=[.08,.04*tah,-.39*tah];
   po.z=[-.06+.19*sek,.12-.11*tah,.26+.15*tah,-1.6+.23*tah,.75+.86*sek,-.21*tah];
   O={zb:1,uch:D0.uch,uP:D0.uP,uL:D0.uL,krok:0,tv:1150,tl:58};
- }else if(sk&&KL){/* skok po hlavě, převal a dřep: celé tělo z klipu */const u=cl(1-(o.su??h.sk/.21),0,1),q=klKoren('kotoul',.12+.85*u,R0,min(1,u*5));a=h.sa;po=q.po;O={krok:0,tv:1500,tl:70,spic:.3};k=kost(null,h.x,y,h.z,0,a,0,s).multiply(q.m);A.kon=q.kon}else if(sk){// kotoul přes rameno ve směru úskoku
-  const u=cl(1-(o.su??h.sk/.21),0,1);a=h.sa;const sb=1.0*s*.52,th=u*2*PI;y+=0;po={pan:[0,-.42,0],n:[.9],t:[1.15],h:[.75],p:[-1.5,.3,-.1,-1.7],l:[-1.5,-.3,.1,-1.7],np:[-.0,.34,.34],nl:[.0,.34,.34]};O={krok:0,tv:900,tl:46,spic:.6};const r=kost(null,h.x,y+sb*(.74+.12*sin(u*PI)),h.z,0,a,0,s),r2=kost(r,0,0,0,th*.98,0,0);k=kost(r2,0,-.56,-.12)}
+ }else if(sk&&KL){/* skok po hlavě, převal a dřep: celé tělo z klipu */const u=fazeKotoulu(h,o.su),q=klKoren('kotoul',.1+.87*u,R0,hl(0,.18,u));a=h.sa;po=q.po;O={krok:0,tv:1500,tl:70,spic:.3};k=kost(null,h.x,y,h.z,0,a,0,s).multiply(q.m);A.kon=q.kon}else if(sk){// kotoul přes rameno ve směru úskoku
+  const u=fazeKotoulu(h,o.su);a=h.sa;const sb=s*.52,th=u*2*PI;po={pan:[0,-.42,0],n:[.9],t:[1.15],h:[.75],p:[-1.5,.3,-.1,-1.7],l:[-1.5,-.3,.1,-1.7],np:[-.0,.34,.34],nl:[.0,.34,.34]};O={krok:0,tv:900,tl:46,spic:.6};const r=kost(null,h.x,y+sb*(.74+.12*sin(u*PI)),h.z,0,a,0,s),r2=kost(r,0,0,0,th,0,0);k=kost(r2,0,-.56,-.12)}
  if(o.pad){po={pan:[0,0,0],n:[-.3],t:[-.3],h:[-.3],p:[-2.6+.4*sin(t*16),0,-.5,-.3],l:[-2.6+.4*sin(t*14),0,.5,-.3],np:[0,.25,.2],nl:[0,.15,-.2]};O={krok:0,tv:200,tl:16};a+=t*3}
  // mimo boj drží dlouhou zbraň napříč tělem, hlavní šikmo dolů; výstřel nebo souboj ji hned zvedne
  {const G=C.G||{},v=o.klid?1:D0.j||D0.gL||id=='kosa'||sk||kp||lop||ml||o.pad||o.klon||pr>=0||G.boj||zp>.02?0:1;A.kt=v?(A.kt||0)+dt:0;const c=o.klid?1:v&&A.kt>1.1?1:0;A.kl=(A.kl||0)+(c-(A.kl||0))*min(1,dt*(c?5:22));if(o.klid&&!A.kl0){A.kl=1;A.kl0=1}const u=A.kl;if(u>.01&&!lop&&!kp&&!sk){const L=[.0,.135,.235,-1.06,KLID_UHEL,.0];// místa úchopu zůstávají stejná jako v boji: krk pažby u spouště a předpažbí
    if(O.uch&&!O.uch.typ&&!D0.gL){const c={...O.uch};for(const k in RUCE_KLID)c[k]=mix(c[k]??RUCE_VYCH[k],RUCE_KLID[k],u);O.uch=c}po.z=po.z.map((q,i)=>mix(q,L[i],u));po.t[1]=mix(po.t[1],-.12,u);po.t[0]=mix(po.t[0],.05,u);po.h=po.h.map((q,i)=>mix(q,(o.klid?.h||[.04,.16+.12*sin(t*.4),0])[i],u));if(o.klid){po.np=[-.075,0,-.1];po.nl=[.085,0,.12]}}}
- if(!sk&&A.kon){/* z kotoulu se zvedá: pánev navazuje tam, kde převal skončil */for(let i=0;i<3;i++){A.x[i]=A.kon.pan[i];A.x[3+i]=A.kon.n[i];A.v[i]=A.v[3+i]=0}for(const i of[26,29]){A.x[i]=i>28?.05:-.05;A.x[i+1]=0;A.x[i+2]=i>28?.16:-.16}A.kon=null}
+ if(!sk&&A.kon){
+  // Poslední vykreslený snímek může při nízkém FPS ještě patřit rotaci.
+  if(KL)A.kon=klKoren('kotoul',.97,R0,1).kon;
+  /* z kotoulu se zvedá: pánev navazuje tam, kde převal skončil */for(let i=0;i<3;i++){A.x[i]=A.kon.pan[i];A.x[3+i]=A.kon.n[i];A.v[i]=A.v[3+i]=0}for(const i of[26,29]){A.x[i]=i>28?.05:-.05;A.x[i+1]=0;A.x[i+2]=i>28?.16:-.16}A.kon=null}
  // odpočinek na dvoře: sedí na zemi, zbraň přes klín, levá ruka jezdí hadrem po hlavni; občas se podívá do hlavně nebo zvedne hlavu
  {const se_=h.sedi&&!o.poza&&!o.klon&&!sk&&!ml&&!kp&&!lop&&pr<0&&!D0.j&&!D0.gL?1:0;A.sed=(A.sed||0)+(se_-(A.sed||0))*min(1,dt*(se_?2.6:13));if(A.sed<.004)A.sed=0;const u=A.sed;if(u){A.sedT=(A.sedT||0)+dt;const c=A.sedT%13,ko=hl(8.2,8.9,c)*(1-hl(10.6,11.2,c)),ro=hl(11.3,11.8,c)*(1-hl(12.5,12.9,c)),tr=sin(A.sedT*5.2)*(1-ko)*(1-ro),m=(a,b)=>(a||[]).length?b.map((q,i)=>mix(a[i]||0,q,u)):b.map(q=>q*u);
   po.pan=m(po.pan,[0,-.9,-.16]);po.n=m(po.n,[-.16,0,0]);po.t=m(po.t,[.42-.16*ko-.1*ro,-.06+.02*tr,.02*tr]);po.h=m(po.h,[.34-.3*ro-.06*ko,.1+.38*ro*sin(A.sedT*.9),.06+.16*ko]);po.z=m(po.z,[.03,.1+.13*ko,.34-.02*ko,-1.36-.42*ko,KLID_UHEL,0]);po.np=m(po.np,[-.07,.0,.56]);po.nl=m(po.nl,[.13,.0,.42]);O.krok=1-u;O.tv=mix(O.tv,120,u);O.tl=mix(O.tl,17,u);if(!D0.uch.typ)O.uL=D0.uL+u*(.1+.13*tr)}else A.sedT=0}
@@ -290,7 +293,14 @@ export function rukyFP(C,h,A,k,dt,oto,put){const w=C.zb(),id=w.id,D0=DRZ[id]||DL
   const {tah,sek}=svihKosy(h,C);
   z[0]+=.16*sek;z[1]-=.06*tah;z[2]+=.085*tah;
   z[3]+=.14*tah;z[4]+=.61*sek;z[5]-=.19*tah;
- }else if(h.sk>0){z[1]-=.16;z[3]+=.7;z[5]+=.5;z[2]-=.08}{const d=dole(h);z[1]-=.42*d;z[3]+=.9*d}
+ }else if(h.sk>0){
+  const u=fazeKotoulu(h),schovat=hl(0,.24,u)*(1-hl(.62,1,u));
+  const bok=sin(h.sa-h.a),mira=(C.klid||C.klidE) ? .35 : 1;
+  z[0]-=.052*bok*schovat*mira;
+  z[1]-=.18*schovat+.035*sin(PI*u);
+  z[2]-=.09*schovat;z[3]+=.65*schovat;
+  z[5]+=(.28-.22*bok)*schovat*mira;
+ }{const d=dole(h);z[1]-=.42*d;z[3]+=.9*d}
  if(pr>=0){const n=hl(0,.16,pr)*(1-hl(.86,1,pr)),u=hl(.12,.34,pr),q2=hl(.42,.62,pr);z[1]-=.05*n;z[3]+=.34*n-.12*hl(.57,.64,pr)*(1-hl(.66,.77,pr));z[4]+=.38*n;z[5]+=.6*n;if(!D0.gL){lFK=0;const q=u*(1-hl(.72,.86,pr));pust=q;if(q>0)vL=[mix(.12,.03,q2),mix(-.55,-.2,q2),mix(.2,.36,q2)]}if(pr>.62&&!(A.prd>.62))A.v[39]-=3}A.prd=pr;
  const kp=h.sk>0?null:h.kop,se=h.sek<.42&&!kp?h.sek:9,lop=se<.42;if(kp){z[1]-=.75;z[3]+=.9}if(lop){z[1]-=.3;z[3]+=.7}
  pruz(A,{z},dt,vyp?980:lop?420:240,vyp?54:lop?30:20);const x=A.x,s=1.12,zb=kost(k,x[36],x[37],x[38],x[39],x[40],x[41],s);if(!kp)nesZbran(w,zb,G.t,put,C.klid);
@@ -319,4 +329,10 @@ function svihKosy(h,C){
  const u=cl(1-h.zen/.17,0,1),k=(C.klid||C.klidE) ? .45 : 1;
  const tah=sin(PI*u)*k,sek=(hl(.13,.68,u)*1.62-.62)*hl(0,.18,u)*(1-hl(.72,1,u))*k;
  return {tah,sek};
+}
+
+// Čas úskoku z hra.js. Rychlý převal uprostřed, prostor pro odraz a došlap na krajích.
+function fazeKotoulu(h,su){
+ const u=cl(1-(su??h.sk/.21),0,1);
+ return .48*u+.52*u*u*(3-2*u);
 }
