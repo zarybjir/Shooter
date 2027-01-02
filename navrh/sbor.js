@@ -28,9 +28,9 @@ function utok(q,e){const G=C.G,B=SBOR[q.k],a=atan2(e.x-q.x,e.z-q.z);
 // povel: poprvé je pošle na cíl, podruhé je rozpustí ve výbuchu
 function povel(){const G=C.G,h=G.h,s=S(),l=L();if(!boj())return false;if(!l.length){if(!C.ha.ma())ruch('prazdno');return false}
  if(l.some(q=>q.puk))return false;if(s.roz>0){s.roz=0;const n=l.length;/* nejdřív se stáhnou do bodu, pak se roztrhnou */l.forEach((q,i)=>{q.puk=1;q.pkT=PUK+i*.07;q.st='jde';q.vx=q.vz=0;q.pkF=()=>{const x=q.x,z=q.z,r=2.3+.15*n;if(u('md_tah'))for(const e of kol(q,4.6))if(!e.boss){const a=atan2(x-e.x,z-e.z);e.kx+=sin(a)*11;e.kz+=cos(a)*11}
-   const f=()=>{obet=u('md_obe')?2:1;const o=C.strz;C.strz={typ:'obet'};C.vybuch(x,z,r,(9+1.6*n)*q.sil*sl(),{c:'#3fe0bc',tise:1});C.strz=o;obet=0;if(!C.sim)C.syO?.obet(x,z)};if(u('md_tah'))G.casy.push({t:.12,f});else f()}});
-  hot('duh',1.6);ruch('tajna');s.poT=G.t;if(u('md_nab')&&!C.zb().s.mel){const w=C.zb();w.nab=min(max(w.nab,w.s.nab),w.nab+Math.ceil(w.s.nab*.25*n));w.pre=0;C.zar(8*n,w)}return true}
- const c=jde(C.zm?.cil)?C.zm.cil:s.zaT>G.t&&jde(s.za)?s.za:C.cilOd(h.x,h.z,15);if(!c){C.ui.vzal?.('No target in range');return false}s.cil=c;s.roz=s.rozM=5;s.vyr=.5;if(!C.sim)C.syO?.poslat(h,c);s.posN=(s.posN||0)+1;for(const q of l){q.cd=0;q.om=0;if(q.st!='utok')q.st='jde'}hot('havran',.9);ruch('uskok');return true}
+   const f=()=>{obet=u('md_obe')?2:1;const o=C.strz;C.strz={typ:'obet'};C.vybuch(x,z,r,(9+1.6*n)*q.sil*sl(),{c:'#3fe0bc',tise:1,zv:'md_roz'});C.strz=o;obet=0;if(!C.sim)C.syO?.obet(x,z)};if(u('md_tah'))G.casy.push({t:.12,f});else f()}});
+  hot('md_sta',1.6);s.poT=G.t;if(u('md_nab')&&!C.zb().s.mel){const w=C.zb();w.nab=min(max(w.nab,w.s.nab),w.nab+Math.ceil(w.s.nab*.25*n));w.pre=0;C.zar(8*n,w)}return true}
+ const c=jde(C.zm?.cil)?C.zm.cil:s.zaT>G.t&&jde(s.za)?s.za:C.cilOd(h.x,h.z,15);if(!c){C.ui.vzal?.('No target in range');return false}s.cil=c;s.roz=s.rozM=5;s.vyr=.5;if(!C.sim)C.syO?.poslat(h,c);s.posN=(s.posN||0)+1;for(const q of l){q.cd=0;q.om=0;if(q.st!='utok')q.st='jde'}hot('md_pov',.9);return true}
 const haky={
 // kdo jde do boje sám, tomu se připojí jeden slabší duch
 boj(){const h=C.G.h;if(!L().length)vstan('kostra',h.x-sin(h.a)*1.6,h.z-cos(h.a)*1.6,{mala:1})},
@@ -45,7 +45,7 @@ krok(dt,dw){const G=C.G,h=G.h,s=S(),l=L();if(!l.length&&!G.boss||G.dvur)return;c
  // boss a strážce nemají koho vzbudit: duch se z nich odtrhne za každou čtrnáctinu zdraví
  const B=G.boss;if(bj&&B&&!B.dead&&!(B.klek>0)){const q=B.hp/B.max;if(s.bB!==B){s.bB=B;s.bH=q}if(s.bH-q>.075){s.bH=q;const a=R()*6.283;vstan(['kostra','strel','pes'][(s.bN=(s.bN||0)+1)%3],B.x+sin(a)*(B.r+.8),B.z+cos(a)*(B.r+.8))}else if(q>s.bH)s.bH=q}
  if(!G.prom)s.roz=max(0,(s.roz||0)-dt);s.vyr=max(0,(s.vyr||0)-dt);const n=l.length;
- l.forEach((q,i)=>{const T=SBOR[q.k],rych=s.vyr>0?3.2:s.roz>0?1.75:1;if(q.puk){if((q.pkT-=dt)<=0&&!q.pryc){q.pryc=1;q.pkF()}return}if(!G.prom)q.T-=dt;q.cd-=dt;q.f+=dt*13*min(1,hypot(q.vx,q.vz)/T.v);if(q.zr>0){q.zr-=dt;const p=1-q.zr/q.zr0;if(p>=VYT&&!q.vyt){q.vyt=1;hot('duh',1.2);if(!C.sim)C.syO?.vytrhni(q)}if(p>VYT)q.a+=uh(atan2(h.x-q.x,h.z-q.z)-q.a)*min(1,dt*9);return}if(q.T<=0){odejdi(q);return}
+ l.forEach((q,i)=>{const T=SBOR[q.k],rych=s.vyr>0?3.2:s.roz>0?1.75:1;if(q.puk){if((q.pkT-=dt)<=0&&!q.pryc){q.pryc=1;q.pkF()}return}if(!G.prom)q.T-=dt;q.cd-=dt;q.f+=dt*13*min(1,hypot(q.vx,q.vz)/T.v);if(q.zr>0){q.zr-=dt;const p=1-q.zr/q.zr0;if(p>=VYT&&!q.vyt){q.vyt=1;hot('md_vst',1.2,{x:q.x,z:q.z});if(!C.sim)C.syO?.vytrhni(q)}if(p>VYT)q.a+=uh(atan2(h.x-q.x,h.z-q.z)-q.a)*min(1,dt*9);return}if(q.T<=0){odejdi(q);return}
   const c=bj?cil(q):null;let wx=0,wz=0;if(D(q,h)>17){const a=h.a+PI+(i-(n-1)/2)*.7;q.x=h.x+sin(a)*1.6;q.z=h.z+cos(a)*1.6;q.vx=q.vz=0;q.zr=.3;q.zr0=.3/(1-VYT-.05);q.vyt=1;q.st='jde';return}
   if(q.st=='nap'){q.t-=dt*rych;if(!jde(c)){q.st='jde'}else{q.a=atan2(c.x-q.x,c.z-q.z);if(q.t<=0){q.st='utok';q.t=q.nt=q.k=='pes'?.2:.14;q.c=c;q.ud=0;q.ax=q.a;if(!C.sim)C.syO?.svih(q,c);if(q.k!='pes'&&q.k!='kostra'){utok(q,c);q.ud=1}}}}
   else if(q.st=='utok'){q.t-=dt;const v=q.k=='pes'?17:q.k=='kostra'?9:0;wx=sin(q.ax)*v;wz=cos(q.ax)*v;if(q.k=='pes')q.y=sin((1-max(0,q.t)/.2)*PI)*.7;if(!q.ud&&jde(q.c)&&D(q,q.c)<1.3+q.c.r){q.ud=1;utok(q,q.c)}if(q.t<=0){if(!q.ud&&jde(q.c))utok(q,q.c);q.y=0;q.st='jde';q.n++;q.cd=T.cd*(.85+R()*.3)/(s.roz>0?1.5:1)}}
