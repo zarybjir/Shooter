@@ -62,7 +62,7 @@ const preskoc=(e,w)=>{if(!w.s.qpl)return;const f=blizci(e,6,1,e)[0];if(!f||f.svN
 function pohlt(e,w){const h=C.G.h;if(!(e.svN>.25)||e.k=='lihen')return;w.duN=min(5,duchu(w)+(C.stat('duch')>0?2:1));w.duT=C.G.t+7;ruch('duh',e);if(!C.sim)C.ef.st?.usek&&C.fx({k:'blesk',x:e.x,z:e.z,x2:h.x,z2:h.z,t:.18,m:.18,c:'#fff0c8'})}
 // ---------- základ: provaz ----------
 // špička smyčku utáhne, chyceného přitáhne k nohám a drží; první jiná rána do něj platí dvaapůlkrát. Volá zbrojir.js.
-function chyt(e,w){const G=C.G,h=G.h;if(pevny(e)||e.elit||e.le||e.svC>G.t)return false;e.svC=G.t+2.4;const a=atan2(h.x-e.x,h.z-e.z),v=min(42,max(0,D(e,h)-2.3)*7.5);e.kx+=sin(a)*v;e.kz+=cos(a)*v;omr(e,1.1);e.svaz=G.t+2.4;if(!(G.svZ>G.t)){G.svZ=G.t+.1;ruch('retez',e);if(!C.sim)C.sl.lano(atan2(e.x-h.x,e.z-h.z),D(e,h),e)}return true}
+function chyt(e,w){const G=C.G,h=G.h;if(e.svC>G.t)return true;/* po chycení se chvíli smyčce vyhne, jinak by stál pořád */if(pevny(e)||e.elit||e.le)return false;e.svC=G.t+2.4;const a=atan2(h.x-e.x,h.z-e.z),v=min(42,max(0,D(e,h)-2.3)*7.5);e.kx+=sin(a)*v;e.kz+=cos(a)*v;omr(e,1.1);e.svaz=G.t+2.4;if(!(G.svZ>G.t)){G.svZ=G.t+.1;ruch('retez',e);if(!C.sim)C.sl.lano(atan2(e.x-h.x,e.z-h.z),D(e,h),e)}return true}
 // ---------- háčky ----------
 const haky={
 boj(){zat=[];pas=[];letci=[]},
