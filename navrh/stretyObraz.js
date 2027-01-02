@@ -12,7 +12,7 @@ function kresli(X,sv,na,c0,zare){const G=C.G,l=G.stt?.l;if(!l||!C.pl.jede())retu
   if(z.stena&&z.nep&&!z.hr)z.stena.forEach((v,i)=>v.nz=sin(c0*52+i*2)*.012*z.nep);
   if(z.hr&&z.st!='hotovo'){for(const q of z.hr){if(q.st||!na(q.x,q.z,3))continue;/* hromada se před složením začne chvět a zvedat */const u=max(0,1-q.t/1.3);d.hrbKosti.dej(q.x+sin(c0*47)*.05*u,0,q.z,.55-.1*u,0,q.x+u*sin(c0*20)*.15,sin(c0*39)*.1*u,.55+.75*u)}
    if(z.f==1&&z.sb>0){const u=1-z.sb/1.5;for(const q of z.hr)d.hrbKosti.dej(q.x+(z.ker[0]-q.x)*u,.1*sin(u*PI),q.z+(z.ker[1]-q.z)*u,.3*(1-u*.4),0,u*9+q.x,0,.3);d.hrbKosti.dej(z.ker[0]+sin(c0*50)*.06,0,z.ker[1],.3+.7*u,0,c0,0,.3+.95*u)}}
-  if(z.d=='loutky'&&z.st=='ceka')for(const e of G.skup[z.i]?.l||[])if(na(e.x,e.z,2)&&vid(e.x,e.z)){const w=.05*sin(c0*2+e.x);X.jisk.usek(e.x,1.3*e.s,e.z,e.x+w,7.5,e.z,.022,'#e8dfc4',.6)}
+  if(z.d=='loutky'&&z.st!='hotovo')for(const e of G.skup[z.i]?.l||[])if(!e.dead&&!e.mala&&na(e.x,e.z,2)&&vid(e.x,e.z)){/* provázek vede od hrudi vzhůru; kdo vstává, toho táhne */const w=.05*sin(c0*2+e.x),q=e.sn>0?1:0;X.jisk.usek(e.x,(e.y||0)+1.3*e.s*(q?.5:1),e.z,e.x+w,8.5,e.z,q?.04:.022,'#e8dfc4',q?.95:.6)}
   if(z.d=='pruvod'&&z.s!=null&&z.st!='hotovo'){if(!z.rk){const[x,y,a]=naCeste(z,max(0,z.s-3.9));if(z.s>4&&z.s<z.dl+3.9&&na(x,y,3)&&vid(x,y)){d.rakevO.dej(x,1.32+.05*sin(c0*5),y,1.25,0,a,.03*sin(c0*2.6));sv.dej(x,y,7.5,'#ffc890',1.15)}
     for(const[i,e]of(G.skup[z.i]?.l||[]).entries())if(e.pruA&&na(e.x,e.z,2)&&vid(e.x,e.z)){if(i>4){S.plam(zare,e.x+sin(e.a)*.35,.95,e.z+cos(e.a)*.35,.13,i);sv.dej(e.x,e.z,4,'#ffb860',.95)}else if(!i)sv.dej(e.x,e.z,6,'#ffc878',1.2)}}
    else if(na(z.rk[0],z.rk[1],3))z.otv?d.strRakev.dej(z.rk[0],-.2,z.rk[1],1,0,z.rk[2]):d.rakevO.dej(z.rk[0],0,z.rk[1],1.25,0,z.rk[2],0)}}
