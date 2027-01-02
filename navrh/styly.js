@@ -21,7 +21,7 @@ kp_sed:['Clay stays on three times as long.','r_stit'],kp_odl:['A piece that bre
 kp_jam:['A crushing blow with a full crust opens a pit under the target.','kl_zeme'],kp_dor:['Killing with the crushing blow returns half of the clay.','l_lec'],kp_str:['Shots at arm’s length pack clay twice as fast.','z_bli'],
 ps_dva:['The first perfect reload of a fight shifts up two gears.','a_sta'],ps_zpo:['A perfect reload slows time for half a second.','kl_hod'],ps_drz:['Gears last twice as long.','s_rych'],
 ps_pos:['In third gear and above the last round of a magazine always crits.','kl_jed'],ps_zab:['A kill with the last round reloads at once.','k_nab'],ps_min:['A missed reload costs no gear.','p_ryc'],
-ps_usk:['A perfect dodge shifts you up a gear.','d_vlk'],ps_ran:['Getting hit costs one gear instead of two.','d_lec'],ps_max:['In top gear every third shot is fired twice.','a_ryc'],
+ps_usk:['A perfect dodge shifts you up a gear.','d_vlk'],ps_ran:['The first hit in a fight costs no gear.','d_lec'],ps_max:['In top gear every third shot is fired twice.','a_ryc'],
 zv_dl:['The echo can be caught one more time.','s_dvoj'],zv_ble:['Every beat calls lightning on one ringing enemy.','kl_bou'],zv_kou:['A release on the beat cuts spell cooldowns by 3 s.','k_kou'],
 zv_sir:['The beat is half again as long.','m_rych'],zv_nab:['A release on the beat reloads the weapon.','kl_sklad'],zv_str:['A release on the beat clears nearby shots.','a_stit'],
 zv_omr:['A release on the beat stuns everyone close by.','s_omr'],zv_pul:['Ringing enemies share half of the damage instead of a third.','kl_zvon'],zv_lop:['Shovel strikes make enemies ring.','l_zar'],
@@ -54,11 +54,11 @@ const T={};
 T.hrobnik={
 boj(){S().n=max(S().n||0,0)},
 lopata(){const s=S();s.os=s.o||0;if(boj())C.G.h.scd*=.8},
-lopN(){return 1+1.5*(S().os||0)},
+lopN(){return 1+1.3*(S().os||0)},
 hitLop(e){const h=C.G.h,s=S(),w=C.zb(),prv=s.sh!==h.sh;if(!prv){s.n=min(1,(s.n||0)+.1);return}s.sh=h.sh;const b=s.n||0;s.n=min(1,b+.45);if(!mel(w)){w.nab=min(max(w.nab,w.s.nab),w.nab+Math.ceil(w.s.nab*.34));w.pre=0}umi();hot('nabito',b<.9&&s.n>=.9?1.4:.7);
  if((s.os||0)>.95){const a=atan2(e.x-h.x,e.z-h.z);ruch('udus');C.stopni(.045);C.otres(.5,a);if(u('hr_vyb'))C.G.casy.push({t:.05,f:()=>C.vybuch(e.x,e.z,2.1,4.5*sl(),{c:'#a9ecc2'})});if(u('hr_stit')&&!(s.stT>C.G.t)){s.stT=C.G.t+8;h.stit=max(h.stit||0,1);ruch('cink')}if(u('hr_vln'))vlna(h,4)}s.o=0},
 poprava(e){this.hitLop(e)},
-vystrel(w){const s=S();s.poz=0;if(!(s.n>0)||!boj())return 1;s.poz=1;s.n=max(0,s.n-1/max(1,w.s.nab));if(s.n<.02){s.n=0;if(u('hr_kri'))w.prv=1}s.zab=C.G.t+.5;jiskra();return 1.65},
+vystrel(w){const s=S();s.poz=0;if(!(s.n>0)||!boj())return 1;s.poz=1;s.n=max(0,s.n-1/max(1,w.s.nab));if(s.n<.02){s.n=0;if(u('hr_kri'))w.prv=1}s.zab=C.G.t+.5;jiskra();return 1.55},
 zasah(e,b,kr,w){const h=C.G.h,s=S();if(!jeho(b,w)||D(e,h)>5.6&&!u('hr_mis'))return;const q=min(.3,w.s.kad*.62/(w.s.ks>2?w.s.ks*.45:1)),b0=s.o||0;s.o=min(1,b0+q);h.scd-=q*.7;if(b0<1&&s.o>=1){ruch('cink');C.chvej?.(0,.5,50);s.leT=C.G.t}},
 zabiti(e,a,o){const s=S();if(u('hr_dus')&&s.zab>C.G.t&&!o.lop)s.n=min(1,(s.n||0)+2/max(1,C.zb().s.nab))},
 pohrbeno(n,c){const s=S();if(!c||!boj())return;s.v=s.vM=4*(u('hr_vze')?2:1);if(u('hr_zne'))s.n=1;hot('nabitoS',1.2)},
@@ -79,7 +79,7 @@ lopata(){const G=C.G,h=G.h,s=S();if(!boj())return;const n=u('kp_dva')?2:3;s.r=G.
  // výpad: lopata dotáhne hrdinu k cíli, na který by jinak nedosáhla
  const c=C.zm?.cil&&ziva(C.zm.cil)?C.zm.cil:C.cil(h.a,.75);if(c&&!c.mir){const d=D(c,h)-c.r;if(d>1.5&&d<5.2*(u('kp_dal')?1.9:1)&&C.S.suse(h.x,h.z,c.x,c.z)){s.la=h.a=h.ska=atan2(c.x-h.x,c.z-h.z);s.lt=.13;s.lv=(d-1)/.13/.74}}
  if(s.tez){ruch('uskok');C.chvej?.(.5,.2,80)}},
-lopN(){const s=S();return s.tez?1+.52*s.tez:1},
+lopN(){const s=S();return s.tez?1+.46*s.tez:1},
 hitLop(e){const h=C.G.h,s=S();if(s.sh===h.sh){if(!s.tez)hlina(.34);return}s.sh=h.sh;s.rt=C.G.t+2.1;if(s.tez)drt(e);else{hlina(1);C.chvej?.(.35,.2,50)}},
 poprava(e){this.hitLop(e)},
 zasah(e,b,kr,w){const h=C.G.h,s=S();if(!boj())return;/* zbraň nablízko sérii přidává sama */if(w&&mel(w)&&!b){drz();s.rt=C.G.t+2.1;return}if(jeho(b,w)&&D(e,h)<3.8+e.r)hlina(min(.34,w.s.kad*.42/(w.s.ks>2?w.s.ks*.5:1))*(u('kp_str')?2:1))},
@@ -98,13 +98,13 @@ function drt(e){const G=C.G,h=G.h,s=S(),n=s.tez,a=h.ska,x=h.x+sin(a)*1.9,z=h.z+c
 // s.g převod 0 až 5, s.gt za jak dlouho sám klesne. Dokonalé přebití hlásí Q.dokonale(w) z pocit.js, minutí w.pkZ
 const radit=n=>{const G=C.G,s=S(),b=s.g||0;s.g=max(0,min(5,b+n));if(s.g>=b)s.gt=12*(u('ps_drz')?2:1);if(s.g==b)return;s.gT=G.t;s.gS=n>0?1:-1;if(n>0){umi();hot(s.g>=5?'nabitoS':'nabito',.6+.2*s.g)}else{ruch('prazdno');C.chvej?.(.5,0,70)}};
 T.posel={
-boj(){S().prv=1},
+boj(){S().prv=1;S().prR=0},
 dokonale(w){const s=S();if(!boj())return;radit(s.prv&&u('ps_dva')?2:1);s.prv=0;if(u('ps_zpo')){C.G.zl=max(C.G.zl,.5);C.G.zlC=max(C.G.zlC,.5)}},
 dokonaly(){if(u('ps_usk')&&boj())radit(1)},
 vystrel(w){const G=C.G,s=S(),g=s.g||0;let m=1;if(w.nab<=0){s.po=G.t+max(.35,w.s.t);m*=1+.08*g;if(u('ps_pos')&&g>=3)w.prv=1}if(u('ps_max')&&g>=5&&boj()&&(s.vN=(s.vN||0)+1)%3==0)G.casy.push({t:.05,f:()=>C.salva(w,G.h.a,.8)});return m},
 zabiti(e,a,o){const s=S(),w=C.zb();if(s.po>C.G.t&&C.strz?.w==w&&boj()){s.po=0;radit(1);if(u('ps_zab')&&w.pre>0){w.pre=0;w.nab=w.s.nab;ruch('nabito')}}},
 tempo(){return 1+.09*(S().g||0)},beh(){return 1+.035*(S().g||0)},prebiti(){return 1+.05*(S().g||0)},
-zraneni(){if(boj())radit(u('ps_ran')?-1:-2)},
+zraneni(){const s=S();if(!boj())return;if(u('ps_ran')&&!s.prR){s.prR=1;return}radit(-1)},
 krok(dt){const s=S(),w=C.zb();if(w.pkZ!==s.pkZ){const prv=s.pkZ===undefined&&s.pkW!==w;s.pkZ=w.pkZ;if(!prv&&s.pkW===w&&!u('ps_min')&&boj())radit(-1);s.pkW=w}if(s.g>0&&(s.gt-=dt*(boj()?1:.5))<=0){s.g--;s.gt=3;s.gT=C.G.t;s.gS=-1}}};
 // ---------- Bell ringer: dozvuk ----------
 // s.t0 kdy zvon udeřil, s.kon kdy dozní, s.ch kolikátý dozvuk v řadě, e.rez dokdy nepřítel zní
@@ -160,7 +160,7 @@ T.kramar={
 boj(){if(u('km_zac'))vsad(1)},konec(){S().st=0},
 vystrel(w){const s=S();if(!s.st)return 1;if(s.st>2&&u('km_vys')&&(s.vN=(s.vN||0)+1)%4==0)w.prv=1;jiskraM();return 1+[0,.5,.85,1.3][s.st]},
 zabiti(e,a,o){const G=C.G,s=S();if(!s.st||!boj()||e.k=='lihen')return;const p=e.boss?9:e.elit?5:e.mala?1:2.6;s.bo+=p;s.t=min(s.tM,s.t+(u('km_pro')?2:1));const n=max(1,round(s.za*.13*p));s.zi+=n;C.hodM(e.x,e.z,n/max(.3,G.mn.mince));if(u('km_nab')){const w=C.zb();w.nab=min(max(w.nab,w.s.nab),w.nab+Math.ceil(w.s.nab/2));w.pre=0}
- if(s.bo>=4+3*s.st){/* bank: sázka končí výhrou a přijde najatá pomoc */const st=s.st;s.st=0;s.vyT=G.t;s.za=s.zi=0;hot('nabitoS',1.5);C.ui.vzal?.('The house pays');C.hodM(G.h.x+R()-.5,G.h.z-1,2+2*st);if(!G.klon?.st)G.klon={t:(4+1.5*st)*(u('km_dva')?2:1),k:.5+.1*st,w:C.zb(),x:G.h.x,z:G.h.z,kad:0,a:G.h.a,ba:[.94,.86,.68,.45]};ruch('duh')}},
+ if(s.bo>=4+2*s.st){/* bank: sázka končí výhrou a přijde najatá pomoc */const st=s.st;s.st=0;s.vyT=G.t;s.za=s.zi=0;hot('nabitoS',1.5);C.ui.vzal?.('The house pays');C.hodM(G.h.x+R()-.5,G.h.z-1,2+2*st);if(!G.klon?.st)G.klon={t:(4+1.5*st)*(u('km_dva')?2:1),k:.5+.1*st,w:C.zb(),x:G.h.x,z:G.h.z,kad:0,a:G.h.a,ba:[.94,.86,.68,.45]};ruch('duh')}},
 zraneni(){const s=S();if(!s.st)return;if(u('km_ztr')&&s.st>1){s.st--;ruch('zlomek')}else prohra(1)},
 krok(dt){const s=S();if(s.st>0&&(s.t-=dt)<=0)prohra()}};
 const jiskraM=()=>{const h=C.G.h;if(!C.sim&&R()<.6)C.jiskry(h.x+sin(h.a)*1.2,1.25,h.z+cos(h.a)*1.2,2,'#f6ead0',11,h.a,.6)};
