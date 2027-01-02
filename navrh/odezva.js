@@ -21,14 +21,14 @@ function rana(e,d,a,k,o){const G=C.G;if(o.tik||e.dead)return;const q=d/e.max,t=G
  if(tezka&&!e.rV){e.rV=1;if(!o.past&&!(G.rzT>t)){G.rzT=t+.24;C.stopni(.02+min(.022,e.rD*.05))}}
  if(e.boss||e.klam||e.le||e.sn>0||e.zm>0)return;
  // zakolísání: nastřádaná síla pomalu vyprchá
- e.poi=max(0,(e.poi||0)-(t-(e.poT??t))*.28)+q*(o.lop?1.5:1);e.poT=t;if(e.poi<PRAH(e)||e.zkC>t)return;
- if(NEUTNE.has(e.st)||e.st=='nap'&&e.zl)return;
+ e.poi=max(0,(e.poi||0)-(t-(e.poT??t))*.28)+q*(o.lop?1.5:1)+(o.krit?.07:0);e.poT=t;if(e.poi<PRAH(e)||e.zkC>t)return;
+ if(NEUTNE.has(e.st)||e.st=='nap'&&e.zl&&e.k!='strel')return;
  e.poi=0;e.zkC=t+(e.elit?2.4:.9);zakolis(e,a)}
-function zakolis(e,a){const G=C.G,nap=e.st=='nap';e.st='odd';e.t=e.elit||TUHY.has(e.k)?.26:.36;e.zkN=(e.zkN||0)+1;e.rS=1;e.rA=a;
+function zakolis(e,a){const G=C.G,nap=e.st=='nap',ut=e.ut;e.st='odd';e.t=e.elit||TUHY.has(e.k)?.26:.36;e.zkN=(e.zkN||0)+1;e.rS=1;e.rA=a;
  if(!e.le){const v=e.elit?3:5;e.kx+=sin(a)*v;e.kz+=cos(a)*v}
  if(nap){// přerušený útok: zmizí i jeho předzvěsti
   for(const p of G.pruhy||[])if(p.od==e&&!p.ho){p.ho=1;p.t=-9}for(const p of G.pap||[])if(p.od==e&&p.nab>0)p.t=0;
-  G.utn=(G.utn||0)+1;ruch('cink',e)}else ruch('kosti',e)}
+  G.utn=(G.utn||0)+1;ruch('cink',e)}else ruch('kosti',e);C.dr?.zakolis(e,a,nap,ut)}
 // kam tělo po smrti odletí: po směru rány, dál po silnější; zastaví ho zeď i okraj propasti. Cíl je předem daný, obraz k němu jen dojede.
 function pad(e,a){const S=C.S,sil=min(1,(e.rD||0)*1.15+hypot(e.kx,e.kz)*.03),w=e.elit||TUHY.has(e.k)?.55:1,L=(.5+2.3*sil)*w,X=sin(a),Z=cos(a);let l=0;
  while(l<L){const q=l+.2,x=e.x+X*(q+.5),z=e.z+Z*(q+.5);if(S.pev(x,z)||S.dl(x/2|0,z/2|0)==8||S.blizko(x,z).some(o=>!o.plo&&hypot(o.x-x,o.z-z)<o.r))break;l=q}
