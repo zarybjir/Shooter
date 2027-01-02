@@ -62,7 +62,7 @@ import {hmota,vzor} from './atlas.js';
 function obrazek(url){
  const t=new T.TextureLoader().load(url);t.flipY=false;t.anisotropy=4;return t;
 }
-export const U={uLev:{value:0},uPrizemi:{value:0},uHmota:{value:obrazek(hmota)},uVzor:{value:obrazek(vzor)},uKey:{value:V(-.46,.48,-.77).normalize()},uKeyC:{value:new T.Color('#fff')},uAmb:{value:new T.Color('#334')},uInk:{value:new T.Color('#07071c')},uRimC:{value:new T.Color('#f43')},uSv:{value:null},uSvR:{value:new T.Vector4(0,0,1,1)},uDet:{value:null},uD:{value:null},uSt:{value:null},uStM:{value:new T.Matrix4},uStP:{value:1/2048},uPx:{value:1},uCas:{value:0},uMl:{value:new T.Vector4(0,0,0,0)},uHl:{value:null},uKeyT:{value:new T.Vector3(.8,1.3,1.95)},uPosv:{value:new T.Vector2(0,0)},uJam:{value:Array.from({length:8},()=>new T.Vector2)},uJamN:{value:0},uVid:{value:null},uVidZ:{value:0}};
+export const U={uLev:{value:0},uPrizemi:{value:0},uHmota:{value:obrazek(hmota)},uVzor:{value:obrazek(vzor)},uKey:{value:V(-.46,.48,-.77).normalize()},uKeyC:{value:new T.Color('#fff')},uAmb:{value:new T.Color('#334')},uInk:{value:new T.Color('#07071c')},uRimC:{value:new T.Color('#f43')},uSv:{value:null},uSvR:{value:new T.Vector4(0,0,1,1)},uDet:{value:null},uD:{value:null},uSt:{value:null},uStM:{value:new T.Matrix4},uStP:{value:1/2048},uPx:{value:1},uCas:{value:0},uBoure:{value:new T.Vector3},uMl:{value:new T.Vector4(0,0,0,0)},uHl:{value:null},uKeyT:{value:new T.Vector3(.8,1.3,1.95)},uPosv:{value:new T.Vector2(0,0)},uJam:{value:Array.from({length:8},()=>new T.Vector2)},uJamN:{value:0},uVid:{value:null},uVidZ:{value:0}};
 export const LIT=`precision highp sampler2DShadow;uniform float uLev,uVidZ;uniform sampler2D uSv,uDet,uHmota,uVzor,uVid;
  // souvislé patro: co hráč nezná, se ztrácí ve tmě; hodnoty po dlaždicích prolíná textura sama (svet.js, visT)
  float znam(vec3 w){return uVidZ<.5?1.:smoothstep(.06,.94,texture2D(uVid,w.xz/vec2(184.,132.)).r);}
@@ -96,18 +96,25 @@ export const LIT=`precision highp sampler2DShadow;uniform float uLev,uVidZ;unifo
  // světlo svíček a střel: směr se odhadne ze sklonu světelné mapy
  vec3 lampy(vec3 al,float met,float ro,vec3 w,vec3 n,vec3 v,float vy){vec2 p=w.xz+n.xz*.35;vec4 lm=texture2D(uSv,(p-uSvR.xy)/uSvR.zw+.5);vec3 a=svz(lm.rgb);const vec3 k=vec3(.35,.5,.15);const float e=.9;vec2 g=vec2(dot(sv(p+vec2(e,0.))-sv(p-vec2(e,0.)),k),dot(sv(p+vec2(0.,e))-sv(p-vec2(0.,e)),k));float m=dot(lm.rgb,k)+1e-4;float dy=clamp(lm.a/m,.05,6.)-w.y;
  vec3 l=normalize(vec3(g.x/m*1.35,dy*vy+(dy<0.?-.045:.045),g.y/m*1.35));
- float utlum=1./(1.+.45*pow(max(0.,-dy),2.));{float x=max(max(a.r,a.g),a.b),y=x/(1.+x*.24);y/=pow(1.+pow(y/1.9,4.),.25);a*=y/max(x,1e-4);}vec3 c=(a*a*2.15+a*.42)*utlum;return brdf(al,met,ro,n,v,l,c*1.65)+al*(1.-met*.7)*c*.18;}
+ float utlum=1./(1.+.45*pow(max(0.,-dy),2.));{float x=max(max(a.r,a.g),a.b),y=x/(1.+x*.24);y/=pow(1.+pow(y/1.9,4.),.25);a*=y/max(x,1e-4);}vec3 c=(a*a*2.15+a*.42)*utlum;
+ // U ohně zesílit osvětlenou stranu, zachovat odstín kouzel.
+ float ohen=smoothstep(.04,.44,c.r-max(c.g,c.b));
+ return brdf(al,met,ro,n,v,l,c*(1.65+.24*ohen))+al*(1.-met*.7)*c*(.18-.045*ohen);}
  vec3 okoli(vec3 al,float met,float ro,vec3 n,vec3 v){vec3 s=li(uAmb)*vec3(.69,.94,1.35),z=s*vec3(.5,.42,.4);vec3 a=mix(z,s,n.y*.5+.5);float f=1.-max(dot(n,v),0.);f=pow(f,4.)*(1.-ro*.75)*(1.-smoothstep(.82,1.,f)*.8);return a*(al*(1.-met)+mix(vec3(.04),al,met)*(1.1-ro)+f*.6);}
  // Scénické světlo jen na postavy: zepředu shora je zvedne z podlahy, zezadu jim obkreslí hranu. V jasném místě ustoupí, L = světlo, které na postavu už dopadá.
  vec3 scena(vec3 al,vec3 n,float nv,float L){float k=mix(1.,.16,smoothstep(.05,.75,L)),hr=1.-smoothstep(.86,1.,nv);
   al=max(mix(vec3(dot(al,vec3(.3,.5,.2))),al,1.7),0.);// sytější, aby přisvětlení nevybělilo poznávací barvu
-  return (al+.012)*uPosv.x*k*(.16+max(dot(n,vec3(-.36,.74,.57)),0.))*vec3(.94,1.,1.09)+(li(uRimC)*.6+vec3(.22,.27,.34))*uPosv.y*mix(1.,.35,smoothstep(.1,1.,L))*pow(nv,2.6)*hr*(.35+.65*smoothstep(-.3,.7,n.y-n.z*.4));}
+  return (al+.012)*uPosv.x*k*(.16+max(dot(n,vec3(-.36,.74,.57)),0.))*vec3(.94,1.,1.09)+(li(uRimC)*.68+vec3(.195,.295,.415))*uPosv.y*mix(1.,.35,smoothstep(.1,1.,L))*pow(clamp(nv,0.,1.),2.32)*hr*(.35+.65*smoothstep(-.3,.7,n.y-n.z*.4));}
  vec3 dalka(vec3 o,vec3 w){o*=znam(w);if(uMl.a<=0.)return o;float d=distance(w,cameraPosition);float ml=texture2D(uDet,w.xz*.032+vec2(.005,-.003)*uCas).r;
  // Mlha sleduje podlahu i po schodech. Blízké cíle si podrží kontrast.
  float y=w.y-uPrizemi*sign(w.z-66.)*clamp((abs(w.z-66.)-10.)*.4,0.,3.2);
  float b=max(0.,d-2.);
  float f=1.-exp(-b*(.008+.044*smoothstep(.29,.7,ml)*exp(-max(0.,y)*1.12))-b*b*.00083);
- return mix(o,uMl.rgb*vec3(.64,.94,1.04)*mix(.35,1.,znam(w)),f*uMl.a);}
+ // Studená vrstva za postavami. V popředí zachovat původní kontrast.
+ float hloubka=smoothstep(7.,23.,d);
+ vec3 mlha=uMl.rgb*mix(vec3(.64,.94,1.04),vec3(.54,.91,1.18),hloubka);
+ float zaves=f+(1.-f)*hloubka*(.035+.055*ml);
+ return mix(o,mlha*mix(.35,1.,znam(w)),zaves*uMl.a);}
  // nejlevnější kreslení pro slabou grafiku (uLev): jedno světlo, světelná mapa, rovná mlha, bez stínů a textur povrchu
  vec3 lacine(vec3 al,vec3 w,vec3 n){vec3 l=sv(w.xz+n.xz*.35);l=(l*l*2.15+l*.42)*.66;l/=1.+.3*max(l.r,max(l.g,l.b));return al*(li(uAmb)*(1.5+.6*n.y)+li(uKeyC)*uKeyT*max(dot(n,uKey),0.)*.78+l);}
  vec3 dalkaL(vec3 o,vec3 w){o*=znam(w);if(uMl.a<=0.)return o;float b=max(0.,distance(w,cameraPosition)-2.);return mix(o,uMl.rgb*vec3(.64,.94,1.04),(1.-exp(-b*.017-b*b*.00083))*uMl.a);}`;
@@ -141,6 +148,10 @@ ${st?'':` }else if(znak==9){// pleť: hladká, jen jemné skvrny, bez rýh kůž
  }else if(m==0||m==8){
   vec3 kamen=povrch(u*vec2(.34,-.34),vec2(0.));
   al*=mix(vec3(1.),kamen*kamen*3.1,m==8?.92:.62);
+  // Drobné světlé výstupky a tmavší póry ze stejné mapy jako normála.
+  float zrno=smoothstep(.31,.69,d.z)-.5;
+  al*=1.+.23*zrno;
+  ro=clamp(ro-.12*zrno,.22,1.);
  }else if(m==2){
   vec3 kov=povrch(u*${st?'1.35':'3.8'},vec2(.5,0.));
   ${st?'al=al*(.43+kov*1.12)+li(kov)*.46;ro=clamp(ro+.18-.52*kov.g,.21,.76);':'al=al*(.62+kov*.72)+li(kov)*.13;ro=clamp(ro+.06-.3*kov.g,.24,.7);'}
@@ -158,7 +169,11 @@ ${st?'':` }else if(znak==9){// pleť: hladká, jen jemné skvrny, bez rýh kůž
   float jama=smoothstep(.35,.68,duk*.64+(1.-d.z)*.36);
   if(m==2){
    float rez=smoothstep(.44,.8,jama)*smoothstep(.24,.57,d.w);
-   met*=1.-rez*.88;ro=mix(ro,.84,rez);
+   // Odkryté vystouplé plochy jsou hladší než zoxidované prohlubně.
+   float otir=smoothstep(.51,.76,d.z)*(1.-jama);
+   rez*=1.-otir;
+   met*=1.-rez*.92;ro=mix(mix(ro,.24,otir*.58),.88,rez);
+   al+=vec3(.034,.031,.027)*otir;
    al=mix(al,al*vec3(.69,.24,.085)+vec3(.038,.009,.002),rez*.83);
   }
   ${st?`if(m==0||m==8||m==4||m==9){
@@ -167,12 +182,31 @@ ${st?'':` }else if(znak==9){// pleť: hladká, jen jemné skvrny, bez rýh kůž
    al*=1.08-.42*umouneni;
    al*=mix(vec3(1.),vec3(.77,.71,.62),jama*.48);
    ro=mix(ro,.78,umouneni*.62);
+   if(m==0||m==8){
+    // Voda na svislém zdivu, bez dalšího čtení textury.
+    float stena=1.-smoothstep(.28,.78,abs(normalize(vN).y));
+    float mokro=stena*smoothstep(.53,.81,struzky*.74+jama*.26);
+    al*=mix(vec3(1.),vec3(.61,.70,.76),mokro);
+    ro=mix(ro,.26,mokro*.86);
+   }
   }`:`if(m==1||m==3||m==5||m==10){
    float srazenina=smoothstep(.37,.84,jama*.58+d.w*.42);
    al*=mix(vec3(1.04),vec3(.65,.46,.39),srazenina*.79);
    if(m==1)ro=mix(ro,.42,srazenina*.55);
   }`}
  }
+ #ifdef KOVANI_ZBRANE
+ // Texturované díly mají kód 1 vpředu a 4 na pažbě. Teplé dřevo a zlacení chránit.
+ if(m==1||m==4){
+  float svetlost=max(pigment.r,max(pigment.g,pigment.b));
+  float sytost=(svetlost-min(pigment.r,min(pigment.g,pigment.b)))/max(.08,svetlost);
+  float ocel=(1.-smoothstep(.10,.34,sytost))*smoothstep(.06,.23,svetlost)*(m==1?.86:.22);
+  float oder=smoothstep(.47,.71,d.z)*(1.-smoothstep(.48,.77,d.w));
+  met=mix(met,.72,ocel);
+  ro=mix(ro,.48-.21*oder,ocel);
+  al+=vec3(.048,.045,.04)*oder*ocel;
+ }
+ #endif
  if(znak==8){
   vec2 uv=vP.xy;
   float noise=texture2D(uDet,uv*.87).r,drip=texture2D(uDet,uv*vec2(2.6,.29)).r;
@@ -218,7 +252,7 @@ export class Stiny{constructor(n=2048,dal){this.n=n;this.dal=dal;const d=new T.D
  kresli(r,sc,cx,cz,R){const c=this.cam,k=U.uKey.value,px=2*R/this.n;cx=Math.round(cx/px)*px;cz=Math.round(cz/px)*px;c.left=c.bottom=-R;c.right=c.top=R;c.position.set(cx+k.x*45,k.y*45,cz+k.z*45);c.lookAt(cx,0,cz);c.updateMatrixWorld();c.updateProjectionMatrix();U.uStM.value.multiplyMatrices(c.projectionMatrix,c.matrixWorldInverse);const t=r.getRenderTarget(),st=U.uSt.value;U.uSt.value=null;sc.overrideMaterial=mHloubka;r.setRenderTarget(this.rt);r.clear();r.render(sc,c);sc.overrideMaterial=null;this.dal?.(r,c);U.uSt.value=st;r.setRenderTarget(t)}}
 // Země: jedna plocha pod kamerou, tvar patra čte z datové textury (r = druh dlaždice, b = téma). Povrchy jsou ve dvou polích textur.
 export const mZeme=new T.ShaderMaterial({uniforms:{...U,uStred:{value:new T.Vector2},uPa:{value:null},uPn:{value:null},uMapa:{value:null},uMS:{value:new T.Vector2(1,1)},uDal:{value:new T.Color},uDal2:{value:new T.Color},uTox:{value:new T.Color},uTox2:{value:new T.Color},uTma:{value:0},uVen:{value:0},uDno:{value:new T.Color('#2c4a6a')},uMed:{value:Array.from({length:4},()=>new T.Vector3)},uMedC:{value:new T.Color('#a88650')},uMedT:{value:0},uMok:{value:new T.Vector4(.3,.3,.3,.3)},uKap:{value:0}},vertexShader:`varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
- fragmentShader:LIT+`uniform sampler2DArray uPa,uPn;uniform sampler2D uMapa;uniform vec2 uMS,uStred;uniform vec3 uDal,uDal2,uTox,uTox2,uDno,uMedC;uniform vec3 uMed[4];uniform float uMedT;uniform float uTma,uVen,uKap;uniform vec4 uMok;varying vec3 vW;
+ fragmentShader:LIT+`uniform sampler2DArray uPa,uPn;uniform sampler2D uMapa;uniform vec2 uMS,uStred;uniform vec3 uDal,uDal2,uTox,uTox2,uDno,uMedC;uniform vec3 uMed[4];uniform float uMedT;uniform float uTma,uVen,uKap;uniform vec3 uBoure;uniform vec4 uMok;varying vec3 vW;
  vec2 dl(vec2 t){if(t.x<0.||t.y<0.||t.x>=uMS.x||t.y>=uMS.y){if(uVen<.5)return vec2(0.);// za krajem mapy krajina pokračuje a ztrácí se v mlze
   vec2 c=clamp(t,vec2(0.),uMS-1.);vec4 e=texture2D(uMapa,(c+.5)/uMS);return vec2(0.,e.r<.002?e.g*max(0.,1.-distance(t,c)/7.):0.);}vec4 m=texture2D(uMapa,(t+.5)/uMS);return vec2(floor(m.r*255.+.5),m.g);}
  float pev(float a){return a<.5||a>5.5&&a<7.5?1.:0.;}
@@ -312,9 +346,20 @@ export const mZeme=new T.ShaderMaterial({uniforms:{...U,uStred:{value:new T.Vect
   float kr_=smoothstep(5.98,5.9,rq),li_=(1.-smoothstep(0.,f,vz)),op=smoothstep(.12,.42,vys+.25*mk);float lem=(1.-smoothstep(.03,.07+f,vz))*(1.-li_);
   al=mix(al,al*mix(.78,.62,step(5.45,rq)),kr_);al*=1.-.62*lem*kr_;kov=li_*op*kr_*(uMedT>5.5?0.:1.);if(uMedT>5.5)al*=1.-.5*li_*kr_;else al=mix(al,li(uMedC)*(.8+.7*mk)*(.75+.5*vys),kov*.5);ro=mix(ro,.36,kov*.5);nx*=1.-.4*kov;break;}
  // kaluže: voda stojí v prohlubních tam, kde je místo níž
- float x0=te(p),mok=x0<.5?uMok.x:x0<1.5?uMok.y:x0<2.5?uMok.z:uMok.w,niz=mok>.01?texture2D(uDet,p*.033+.7).r*.7+texture2D(uDet,p*.11+.2).r*.3:0.,hla=(niz-.62+mok*.3)*1.9,vl=mok>.01?smoothstep(-.03,.07,hla-(vys-.28)*.8)*(1.-kov):0.,vlh=mok>.01?smoothstep(-.35,.06,hla-(vys-.28)*.8):0.;
+ float x0=te(p),mok=x0<.5?uMok.x:x0<1.5?uMok.y:x0<2.5?uMok.z:uMok.w;if(ven&&mok>=0.)mok=min(1.,mok+.22*uBoure.x);float niz=mok>.01?texture2D(uDet,p*.033+.7).r*.7+texture2D(uDet,p*.11+.2).r*.3:0.,hla=(niz-.62+mok*.3)*1.9,vl=mok>.01?smoothstep(-.03,.07,hla-(vys-.28)*.8)*(1.-kov):0.,vlh=mok>.01?smoothstep(-.35,.06,hla-(vys-.28)*.8):0.;
  if(mok<0.){float q=.02,e2=.02;vec2 g1=vec2(texture2D(uDet,p*q+vec2(e2,0.)).r-texture2D(uDet,p*q-vec2(e2,0.)).r,texture2D(uDet,p*q+vec2(0.,e2)).r-texture2D(uDet,p*q-vec2(0.,e2)).r);nx-=g1*.42;al*=.94+.14*texture2D(uDet,p*q).r;}
  al*=1.-.42*vlh;ro=mix(ro,max(.28,ro*.62),vlh);nx*=1.-.93*vl;ro=mix(ro,.1,vl);al*=1.-.45*vl;ao=mix(ao,1.,vl*.7);
+ // Každý metr má posunutý okamžik dopadu, souřadnice odpovídají bourka() v obraz.js.
+ if(ven&&vl>.02&&uBoure.x>0.){
+  ivec2 bunka=ivec2(floor(p));
+  int seed=(bunka.x*73+bunka.y*151+bunka.x*bunka.y*13)&255;
+  float vek=fract(uBoure.z*1.25+float((seed*47)&255)/256.-.66);
+  if(float(seed)/256.<uBoure.x&&vek<.34){
+   vec2 od=fract(p)-.32-.36*vec2((seed*31)&255,(seed*67)&255)/256.;
+   float r=length(od),okraj=1.-smoothstep(.006,.039,abs(r-vek*.77));
+   nx+=od/max(.02,r)*okraj*(.34-vek)*.42*vl;
+  }
+ }
  // břeh: vlhký pás, u žhavého kovu ohořelý a zevnitř osvícený
  float breh=te_>-8.?smoothstep(-.75,.0,te_):0.;al*=1.-.55*breh;ro=mix(ro,uKap>1.5&&uKap<2.5?.8:.3,breh);
  vec3 n=normalize(vec3(nx.x,1.,nx.y));
@@ -333,8 +378,9 @@ export const mZeme=new T.ShaderMaterial({uniforms:{...U,uStred:{value:new T.Vect
  vec3 mes=li(uKeyC)*uKeyT*luna*st*(1.-uTma*.5);
  vec3 o=okoli(al,0.,ro,n,v)*ao+brdf(al,0.,ro,n,v,uKey,mes*mix(1.,ao,.6))+lampy(al,0.,ro,vW,n,v,.5)*mix(1.,ao,.7);
  float fres=pow(1.-clamp(dot(n,v),0.,1.),3.);
+ if(ven)o+=uBoure.y*vec3(.46,.64,.92)*(al*.72+vec3(.023+.11*vl))*ao;
  // v kaluži se zrcadlí nebe a vzdálenější světla
- if(vl+vlh>.02){vec3 lesk=sv(p-v.xz*min(5.,1.65/max(.2,v.y)));o+=(vl+.25*vlh)*ao*((li(uAmb)*.55+li(uKeyC)*uKeyT*.05)*(.3+.35*mk)*(.2+fres*1.4)+lesk*lesk*(.05+.32*fres));}
+ if(vl+vlh>.02){vec3 lesk=sv(p-v.xz*min(5.,1.65/max(.2,v.y)));o+=(vl+.25*vlh)*ao*((li(uAmb)*.55+li(uKeyC)*uKeyT*.05)*(.3+.35*mk)*(.2+fres*1.4)+lesk*lesk*(.055+.42*fres));}
  o+=kov*li(uKeyC)*uKeyT*.022*(.3+luna*st);
  if(te_>-8.){
   if(uKap>1.5&&uKap<2.5)o+=al*vec3(3.4,1.05,.2)*pow(breh,2.)*(.8+.2*sin(uCas*1.3))+vec3(.5,.09,.01)*smoothstep(-.12,.0,te_)*.5;

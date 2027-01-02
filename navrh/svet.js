@@ -1,6 +1,6 @@
 import{stupne,vybava,podzemi,srovnej}from'./podzemi.js';import{kobka}from'./kobka.js';
 // Patro: dlaždice, zdi, výzdoba, kolize a hledání cesty. Rozvržení dělá krajina.js.
-import{ambit,nadvori,okoli}from'./ambit.js';import{modelyHrobu,kresliHrob}from'./hlina.js';import{modelyFyziky}from'./fyzika.js';
+import{ambit,nadvori,okoli}from'./ambit.js';import{modelyHrobu,kresliHrob,HLAVA}from'./hlina.js';import{modelyFyziky}from'./fyzika.js';
 import{T,Kus,Dil,Kresby,U,mZeme}from'./jadro.js';import{Venku}from'./venku.js';import{stavbyPlanu,kresliPlan,MODELY_P}from'./planObraz.js';import{REK}from'./stavby.js';import{ZDI,VAR,VYS}from'./zdi.js';import{vrchy,VYV,STROP,strop,druh,vyskaV,vnitr}from'./vrch.js';import{REK2}from'./stavby2.js';import{PRED}from'./predmety.js';import{podlahy,struktura,obtisky,OB}from'./malba.js';import{MISTO,MOKRO,KOUTY,osadMisto}from'./mista.js';import{krajina,TEMATA,CELKY}from'./krajina.js';import{REKV,SV2,TEMATA2,ZDI2,VYS2,REK3,REKP,REKHP,CELKY2}from'./prostredi.js';
 const PI=Math.PI,rn=()=>Math.random(),ri=(a,b)=>a+(rn()*(b-a+1)|0),los=a=>a[rn()*a.length|0],mich=a=>{for(let i=a.length-1;i>0;i--){const j=rn()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 export const TS=2,MW=92,MH=66;const VB=1.75;const BA=new T.Color,SVIT={houba:[3.6,'#c88ad0',.6],houbaV:[5,'#7ac8b0',.8],knihy:[2,'#ffbc5a',.2],fontana:[6,'#8ab0c0',.5],krystalV:[3.6,'#ffc0b8',.42],krystal:[2,'#ffc8c0',.2],forma:[2.4,'#ff9a50',.25]};
@@ -132,7 +132,30 @@ export class Svet{
   {const u=mZeme.uniforms.uMed.value;for(let i=0;i<4;i++)u[i].z=0;let i=0;for(const q of this.moz||[])if(i<4&&nb0(q[0],q[1],q[2]))u[i++].set(...q)}
   for(const l of V(this.pas.sv,5))if(nb(l.x,l.z,5))sv.dej(l.x,l.z,l.r,l.c,l.i*bl(l.x)*this.rozsvit(l.x,l.z)*FY.jas(l.x,l.z));
   for(const o of V(this.pas.obt,5))if(nb(o.x,o.z,5)&&(!this.plan||this.vis[this.i(o.x/TS|0,o.z/TS|0)]>.9))(o.sv?this.obS:this.ob_).dej(o.x,.012,o.z,o.s,o.r,o.b,o.c,o.a*(o.b==OB.stin?1:.62),o.sv?1:0,o.p||1);
-  for(const q of this.ob)if(q.typ!='_'&&nb(q.x,q.z)){const h=q.tres>0?Math.sin(q.tres*90)*.06:0;{if(q.typ=='hrob')kresliHrob(this.C,this,q,sv,bl(q.x));else this.d[q.typ].dej(q.x+h,0,q.z,q.s,0,q.ry,h+FY.kyv(q.x,q.z))}if(q.vyb){
+  // Stín u paty kamene zůstává i při vypnutých stínových mapách.
+  let bludne=0,stinyHrobu=0;
+  const hrbitov=(this.P===0&&!this.plan)||this.T?.cast=='list'||this.T?.cast=='svet';
+  for(const q of this.ob)if(q.typ!='_'&&nb(q.x,q.z)){
+   if((q.typ=='nahrob'||q.typ=='krizek'||q.typ=='hrob'&&(q.prazdny||q.vlastni))&&
+      (!this.plan||this.vis[this.i(q.x/TS|0,q.z/TS|0)]>.9)){
+    const x=q.x,z=q.z+(q.typ=='hrob'?HLAVA:0),s=q.typ=='hrob'?1:(q.s||1);
+    const kriz=q.typ=='krizek',f=x*2.71+z*4.13;
+    if(stinyHrobu<24&&this.ob_.i<this.ob_.n-72){
+     this.ob_.dej(x,.016,z,.48*s,q.ry||0,OB.stin,'#ffffff',kriz?.49:.65,0,kriz?1.12:1.55);
+     stinyHrobu++;
+    }
+    // Vlastní hrob ani místa k vykopání nezaměňovat za bludičku.
+    if(hrbitov&&!q.vyb&&q.typ!='hrob'&&bludne<(this.lev?1:3)&&Math.sin(f)>.52){
+     const u=t*.68+f,xx=x+.46*Math.cos(u),zz=z+.38*Math.sin(u);
+     const y=.53+.13*Math.sin(u*1.72),jas=(.54+.34*Math.sin(t*1.3+f))*
+      (this.C.klidE?.54:1)*this.rozsvit(x,z);
+     spr.dej(xx,y,zz,.49,.18*Math.sin(u),14,'#659da8',.22*jas,1,.74);
+     spr.dej(xx,y,zz,.115,0,14,'#b4e3db',.56*jas,1,.66);
+     sv.dej(xx,zz,2.25,'#79b9bd',.25*jas,y);
+     bludne++;
+    }
+   }
+   const h=q.tres>0?Math.sin(q.tres*90)*.06:0;{if(q.typ=='hrob')kresliHrob(this.C,this,q,sv,bl(q.x));else this.d[q.typ].dej(q.x+h,0,q.z,q.s,0,q.ry,h+FY.kyv(q.x,q.z))}if(q.vyb){
     const l=q.typ=='lampa',y=(l?2.16:q.typ=='svicen'?1.56:1)*q.s,b=bl(q.x)*FY.jas(q.x,q.z);
     sv.dej(q.x,q.z,6.8,l?'#ff8b38':this.S.svit,1.32*b,y);
     if(l)spr.dej(q.x,y,q.z,1.66*q.s,0,14,'#ff832a',.19*b,1);

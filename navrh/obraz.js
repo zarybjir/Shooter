@@ -31,7 +31,20 @@ const PF='float m=1.-2.*min(abs(vP.x),abs(vP.Q));m*=m;gl_FragColor=vec4(mix(vT.r
 const TE=C.telo=new Telo(sc,hrub),velci=C.velci=obriTela(TE),ef=vytvorEf(C,sc,r,hrub);C.ruk=rukopis(C);const SL=C.sl=strely(C,{X,F,P,sv,zare,S});X.usk={usek:(ax,ay,az,bx,by,bz,r,c,a)=>ef.st.usek(ax,ay,az,bx,by,bz,r*1.15,c,a),konec(){}};post.chv=ef.ch;
 // živý plamen: stejné volání pro svíčky, ohně i duše
 let kdt=.016,cen0=0;S.plam=(spr,x,y,z,v,f,c='#ff8a2a')=>{const u=v*(.94+.12*sin(U.uCas.value*9+f*3));X.plamen.dej(x,y+v*.5,z,v*1.25,u*2,1,C.fp||uvod?0:-.62,C.fp||uvod?C.yaw:0,0,c,1);if(v>.3)ef.ohynek(x,y,z,v,kdt,c);if(v>.42&&cen0++%2==0)ef.ch.dej(0,x,y+v*1.3,z,v*1.1,.7,f,1.5)};C.ohen=(x,y,z,v,uh,f,c,a=1)=>{X.plamen.dej(x,y+v*.35,z,v*1.3,v*2,1,C.fp?0:-.62,C.fp?C.yaw:0,uh,c,a);ef.ohynek(x,y,z,v,kdt,c)};
-X.papr=new Plocha(sc,new T.PlaneGeometry(1,1).translate(0,.5,0),14,{svit:1,ro:7.5,f:'float u=abs(vU.x-.5)*2.;float a=smoothstep(1.,.25,u)*smoothstep(1.,.35,vU.y)*smoothstep(0.,.08,vU.y)*(.7+.3*sin(vU.x*17.+uCas*.3)*sin(vU.x*41.-uCas*.2));gl_FragColor=vec4(vT.rgb,vT.a*a*.7);'});
+X.papr=new Plocha(sc,new T.PlaneGeometry(1,1).translate(0,.5,0),14,{svit:1,ro:7.5,f:`float x=vU.x,y=vU.y;
+ // Silné paprsky u interaktivních předmětů ponechat čitelné.
+ float a;
+ if(vT.a>.25){
+  a=(1.-smoothstep(.25,1.,abs(x-.5)*2.))*(1.-smoothstep(.35,1.,y))*(.7+.3*sin(x*17.+uCas*.3)*sin(x*41.-uCas*.2));
+ }else{
+  // Rozbíhavý svazek pod oknem. Poloha určuje fázi prachu ve světle.
+  float r=(x-.5)/(1.-.36*y);
+  float kraj=1.-smoothstep(.13,.5,abs(r));
+  float pruh=sin(r*31.+vS_+uCas*.18);
+  float prach=sin(r*67.-uCas*.32+vS_*.7+y*2.);
+  a=kraj*(1.-smoothstep(.56,1.,y))*(.72+.21*pruh+.105*prach);
+ }
+ gl_FragColor=vec4(vT.rgb,vT.a*a*.7*smoothstep(0.,.08,y));`});
 X.sip=new Plocha(sc,(()=>{const s=new T.Shape;[[0,-1],[.85,.55],[0,.15],[-.85,.55]].forEach((p,i)=>s[i?'lineTo':'moveTo'](...p));s.closePath();return new T.ShapeGeometry(s).rotateX(-PI/2)})(),60,{ro:9,vzdy:1});
 for(const[n,p]of[['lano',240],['uzel',14],['clanek',240],['harpuna',10],['bomba',50],['mosaz',60]])F[n]=new Dil(sc,g1(MODELY[n]),p,n=='mosaz'?{bezStinu:1}:{});usekDilu(F.lano);usekDilu(F.clanek,.3);
 F.stuha=new Dil(sc,g1(k=>k.mat('latka').b('#6a1019',0,[.5,.56,.5],0,0,0,3)),14);{const q=new T.Quaternion,v=new T.Vector3,m=new T.Matrix4,e=new T.Vector3,b=new T.Vector3(0,1,0);F.stuha.usek=function(ax,ay,az,bx,by,bz,w){v.set(bx-ax,by-ay,bz-az);const l=v.length()||.01;q.setFromUnitVectors(b,v.divideScalar(l));m.compose(v.set((ax+bx)/2,(ay+by)/2,(az+bz)/2),q,e.set(w*1.7,l*1.15,w*.45));this.m4(m)}}
@@ -109,10 +122,54 @@ const UZ_={x:0,y:0,z:0},odUsti=f=>{const h=C.G.h,u=C.usti;if(f.uz==null)f.uz=!C.
 const D2=(a,b)=>hypot(a.x-b.x,a.z-b.z),cAfx={ohen:'#ff7a1a',led:'#7fd8ff',oko:'#ff3a6a',stit:'#ffb222'},svt=new Map,sviti=c=>{let v=svt.get(c);if(v==null){K2.set(c);v=max(K2.r,K2.g,K2.b)>.92&&max(K2.r,K2.g,K2.b)-min(K2.r,K2.g,K2.b)>.4?1:0;svt.set(c,v)}return v},pv=new T.Vector3;
 // poletující drobnosti patra: světlušky a listí, výtrusy, žhavý popel
 const VZD=Array.from({length:22},()=>[R(),R(),R(),R()]);
+// Déšť jen na odkrytých venkovních dlaždicích. Stejná fáze v mZeme spustí vlnku při dopadu.
+function bourka(t,h){
+ if(!S.venku?.je||S.plan||C.sim)return;
+ const mirne=klid||C.klidE,lev=U.uLev.value>.5;
+ const sila=(.55+.24*sin(t*.17)+.18*sin(t*.37+1.4))*(mirne?.56:1);
+ const cyklus=t%17.3,cas=cyklus-8.6;
+ const blesk=mirne||C.bl<1?0:max(0,1-abs(cas)/.33)**2*(.35+.65*sila);
+ U.uBoure.value.set(sila,blesk,t%1024);
+ const dosah=lev?8:12,od=C.fp?dosah*.62:0;
+ const x0=floor(h.x+sin(C.yaw||0)*od),z0=floor(h.z+cos(C.yaw||0)*od);
+ for(let z=z0-dosah;z<z0+dosah;z++)for(let x=x0-dosah;x<x0+dosah;x++){
+  if(x<0||z<0||x>=184||z>=132)continue;
+  const ix=S.i(x>>1,z>>1);
+  if(S.t[ix]||!S.data[ix*4+1])continue;
+  const seed=(x*73+z*151+x*z*13)&255;
+  if(seed/256>=sila)continue;
+  const faze=(t%1024*1.25+((seed*47)&255)/256)%1;
+  if(faze>=.66)continue;
+  const y=(.66-faze)*8.4,xx=x+.32+.36*((seed*31)&255)/256-y*.044,zz=z+.32+.36*((seed*67)&255)/256;
+  if(!C.na(xx,zz,1)||C.fp&&hypot(xx-h.x,zz-h.z)<1.4)continue;
+  const a=min(1,faze*9,y*4)*S.data[ix*4+1]/255*(mirne?.13:.24);
+  if(X.jisk.i>=X.jisk.n-480)return;
+  X.jisk.dej(xx,y,zz,.014,min(.36,y*1.8),.014,0,0,.044,'#a1bdd4',a)
+ }
+}
 function vzduch(t){const W=po.hw*2+8,H=po.hh*2+12,k=S.T.cast;for(let i=0;i<VZD.length;i++){const[a,b,c,d]=VZD[i],sn=k=='snih',li=(k=='list'||k=='stranky')&&i%3||sn,ka=k=='kapky',x=cx-W/2+(((a*W+t*(li?1.1:ka?0:.35)*(d+.4)-cx)%W)+W)%W,z=cz-H/2+(((b*H+t*(li?.5:ka?0:.2)*(c-.2)-cz)%H)+H)%H,y=k=='zhav'||k=='bubl'?.2+((c*5+t*(.5+d))%5):ka?6-((c*6+t*(5+d*3))%7):li?.1+(((c*5-t*(.5+d*.4))%5)+5)%5:.6+c*2.6+sin(t*1.3+i)*.4;
   if(li)sn?zare.dej(x,y*1.4,z,.07+d*.07,0,14,'#ffffff',.9,1):spr.dej(x,y,z,k=='stranky'?.2:.13+d*.07,t*(1+d*2)+i,10,k=='stranky'?['#e8dcc0','#c9b890'][i&1]:['#6a4a2a','#5a3a20','#7a5a30'][i%3],.85,.15,.8);
   else if(ka){if(z<48)continue;if(y>0){if(!C.fp||hypot(x-C.G.h.x,z-C.G.h.z)>3)X.jisk.dej(x,y,z,.012,.24,.012,0,0,0,'#a8c0c8',.35)}else zemE.dej(x,.03,z,.35*(1+y)+.12,0,6,'#7fb8e8',.5*(1+y),.6)}
-  else{const bl=.35+.65*max(0,sin(t*(1+d*2)+i*2)),pr=k=='prach';zare.dej(x,y,z,k=='zhav'?.1+d*.08:k=='bubl'?.06+d*.09:k=='sul'?.05+d*.05:pr?.09+d*.05:.16,0,14,pr?S.T.pap:S.T.rim,bl*(pr?.5:.45),1);if(!pr&&i%4==0)sv.dej(x,z,1.6,S.T.svit,bl*.25)}}
+  else if(k=='svet'){
+   // Měkké pulzy, každý hmyz má vlastní fázi a jinou dráhu.
+   const u=t*(.65+d*.57)+i*2.4,xx=x+.47*sin(u),zz=z+.32*sin(u*1.67+i);
+   const yy=y+.17*cos(u*2.1),pulz=.5+.5*sin(u*2.3+c*5);
+   const jas=(.12+.78*pulz*pulz)*(C.klidE?.58:1);
+   zare.dej(xx,yy,zz,.085+d*.044,0,14,'#d7e8a4',jas,1);
+   if(i%4==0){
+    zare.dej(xx,yy,zz,.31,0,14,'#a6c58d',.13*jas,1);
+    sv.dej(xx,zz,1.42,'#b5cb87',.19*jas,yy)
+   }
+  }
+  else if(k=='zhav'){
+   // Uhlíky se při vzestupu stáčejí ve větru a vyhasnou před návratem k zemi.
+   const u=(y-.2)/5,ob=min(1,u*7,(1-u)*4),f=t*(.72+d*.54)+i*2;
+   const xx=x+sin(f)*(.16+.27*u),zz=z+.21*cos(f*.73+i);
+   const jas=ob*(.57+.43*max(0,sin(f*2.7)))*(C.klidE?.72:1);
+   zare.dej(xx,y,zz,(.1+d*.08)*(1-.36*u),0,14,S.T.rim,jas*.45,1);
+   if(i%4==0)sv.dej(xx,zz,1.6,S.T.svit,jas*.25)
+  }
+  else{const bl=.35+.65*max(0,sin(t*(1+d*2)+i*2)),pr=k=='prach';zare.dej(x,y,z,k=='bubl'?.06+d*.09:k=='sul'?.05+d*.05:pr?.09+d*.05:.16,0,14,pr?S.T.pap:S.T.rim,bl*(pr?.5:.45),1);if(!pr&&i%4==0)sv.dej(x,z,1.6,S.T.svit,bl*.25)}}
  for(const q of S.papr)if(C.na(q.x,q.z,5)&&(!S.plan||S.vis[S.i(q.x/2|0,q.z/2|0)]>.9)){const m=.8+.2*sin(t*.5+q.f);C.fp?X.papr.dej(q.x,0,q.z,q.w,12,1,0,C.yaw+PI,.25,q.c,.055*m):X.papr.dej(q.x,0,q.z,q.w,12,1,-.42,0,.32,q.c,.15*m);sv.dej(q.x,q.z,q.w*1.15,q.c,.21*m,3.8)}
  ef.mlha(kdt,cx,cz,W,H,S.T.mlha||'#8c98a8',C.G.mn.mlha?2.2:1)}
 // uzavře všechny dávky snímku; hrdinu shora efekty nezakrývají
@@ -121,9 +178,9 @@ const konecDavek=(dt,h,z)=>{S.konec();C.ms.konec();vsechny(d=>d.konec());for(con
 const UV=C.uv=uvodni({C,sc,cam,post,sv,X,ef,zare,stn,r,hrub,klid,konec:dt=>konecDavek(dt,{x:0,z:0},1)});
 const DV=C.dv=dvur({C,sc,cam,post,sv,X,F,ef,zare,stn,r,hrub,klid,oc});
 C.uvodni=v=>{uvod=v;oc.zapni(v);oc.nebe.visible=false;C.fp=false;UV.zapni(v)};
-C.kresli=dt=>{best.reset(dt,C.G);velci.reset();const G=C.G;if(!G)return;post.u.uObN.value=0;post.u.uObC.value[2].set('#ff3a2a');post.u.uObC.value[3].set('#ffc040');post.u.uObC.value[4].set('#c8a8ff');if(C.zm?.cil){/* teplé zbraně víc do bíla, červená a zlatá patří útokům */const c=post.u.uObC.value[1].set(C.zb().s.bar||'#ffffff');c.lerp(KZ.set('#ffffff'),c.r>.85&&c.b<.55?.65:.35)}if(!uvod&&G.bossK)velci.nacti(G.bossK);U.uPrizemi.value=!uvod&&G.rez=='vlny'?1:0;const dv=G.dvur;if(U.uLev.value)U.uLev.value=dv?2:1;if(uvod||dv){dv&&U.uLev.value?U.uPosv.value.set(.42,1):U.uPosv.value.set(0,0);U.uKeyT.value.set(.85,1.4,2.05)}else {const q=MISTO[S.P]?.post??1;C.fp?U.uPosv.value.set(.42*q,.5*q):U.uPosv.value.set(q,1.5*q)}mira(C.fp||uvod||dv?1.12:1.32);novySnimek();kdt=dt;cen0=0;if(uvod){C.havM=0;C.havR=null;UV.snimek(dt);return}const h=G.h,t=G.t,c0=C.cas0,FA=C.pasti;const pohrebni=G.stav==='smrt'&&!klid,F1=C.fp||uvod,obr=G.boss?.obr&&!G.boss.dead?G.boss:null;
+C.kresli=dt=>{U.uBoure.value.set(0,0,0);best.reset(dt,C.G);velci.reset();const G=C.G;if(!G)return;post.u.uObN.value=0;post.u.uObC.value[2].set('#ff3a2a');post.u.uObC.value[3].set('#ffc040');post.u.uObC.value[4].set('#c8a8ff');if(C.zm?.cil){/* teplé zbraně víc do bíla, červená a zlatá patří útokům */const c=post.u.uObC.value[1].set(C.zb().s.bar||'#ffffff');c.lerp(KZ.set('#ffffff'),c.r>.85&&c.b<.55?.65:.35)}if(!uvod&&G.bossK)velci.nacti(G.bossK);U.uPrizemi.value=!uvod&&G.rez=='vlny'?1:0;const dv=G.dvur;if(U.uLev.value)U.uLev.value=dv?2:1;if(uvod||dv){dv&&U.uLev.value?U.uPosv.value.set(.42,1):U.uPosv.value.set(0,0);U.uKeyT.value.set(.85,1.4,2.05)}else {const q=MISTO[S.P]?.post??1;C.fp?U.uPosv.value.set(.42*q,.5*q):U.uPosv.value.set(q,1.5*q)}mira(C.fp||uvod||dv?1.12:1.32);novySnimek();kdt=dt;cen0=0;if(uvod){C.havM=0;C.havR=null;UV.snimek(dt);return}const h=G.h,t=G.t,c0=C.cas0,FA=C.pasti;const pohrebni=G.stav==='smrt'&&!klid,F1=C.fp||uvod,obr=G.boss?.obr&&!G.boss.dead?G.boss:null;
  const sir=po.hw*(obr?1.77:1),vys=po.hh*(obr?1.77:1);
- if(C.skok){C.skok=0;cx=h.x;cz=h.z}if(F1){cx=h.x+sin(C.yaw)*17;cz=h.z+cos(C.yaw)*17}C.cx=cx;const na=C.na=dv?()=>true:uvod?(x,z,q=3)=>hypot(x-h.x,z-h.z)<54+q:F1?oc.na(h):(x,z,q=3)=>abs(x-cx)<sir+q&&z>cz-vys-q&&z<cz+vys+q;if(!dv)S.nalada(h.x,h.z,1-exp(-dt*1.6));if(G.boj&&G.mn.krev){U.uKeyC.value.lerp(K2.set('#ff6a4a'),.35);U.uAmb.value.lerp(K2.set('#5a1c1c'),.35)}dv?sv.stred(DV.stred[0],DV.stred[1]-2.5,35,39):F1?sv.stred(cx,cz,60,60):sv.stred(cx,cz,sir*2+16,vys*2+20);if(dv)DV.kresli(dt);else{F1?S.kresli(cx,cz,30,30,sv,spr,na):S.kresli(cx,cz,sir+2,vys+3,sv,spr);FA.kresli(sv,spr,na,zare);C.me.kresli(sv,X,na,zare,c0);C.mr.kresli(sv,X,na,c0);C.ep.kresli(sv,X,na,c0);kresliMagii(C,sv,X,zare,F,c0,na);kresliJamy(C,sv,X,c0,na);C.ziv.kresli(cx,cz,sv,X,zare,na);vzduch(c0)}
+ if(C.skok){C.skok=0;cx=h.x;cz=h.z}if(F1){cx=h.x+sin(C.yaw)*17;cz=h.z+cos(C.yaw)*17}C.cx=cx;const na=C.na=dv?()=>true:uvod?(x,z,q=3)=>hypot(x-h.x,z-h.z)<54+q:F1?oc.na(h):(x,z,q=3)=>abs(x-cx)<sir+q&&z>cz-vys-q&&z<cz+vys+q;if(!dv)S.nalada(h.x,h.z,1-exp(-dt*1.6));if(G.boj&&G.mn.krev){U.uKeyC.value.lerp(K2.set('#ff6a4a'),.35);U.uAmb.value.lerp(K2.set('#5a1c1c'),.35)}dv?sv.stred(DV.stred[0],DV.stred[1]-2.5,35,39):F1?sv.stred(cx,cz,60,60):sv.stred(cx,cz,sir*2+16,vys*2+20);if(dv)DV.kresli(dt);else{F1?S.kresli(cx,cz,30,30,sv,spr,na):S.kresli(cx,cz,sir+2,vys+3,sv,spr);FA.kresli(sv,spr,na,zare);C.me.kresli(sv,X,na,zare,c0);C.mr.kresli(sv,X,na,c0);C.ep.kresli(sv,X,na,c0);kresliMagii(C,sv,X,zare,F,c0,na);kresliJamy(C,sv,X,c0,na);C.ziv.kresli(cx,cz,sv,X,zare,na);vzduch(c0);bourka(c0,h)}
  sv.dej(h.x,h.z,6.5,h.krit>0?'#9fe8ff':'#ffb878',h.zbes>0?.8:.39);for(const s of G.svet)sv.dej(s.x,s.z,s.r*1.1,s.c,.8*C.bl*s.t/s.m);
  for(const s of G.skv)if(na(s[0],s[1])){
   const [x,z,r,a,c,y]=s,uhli=c=='#0c0808';
@@ -138,7 +195,9 @@ C.kresli=dt=>{best.reset(dt,C.G);velci.reset();const G=C.G;if(!G)return;post.u.u
  // hrdina
  C.havM=C.hao.hotov()&&!uvod;const w=C.zb();{const sk=h.sk>0,se=h.sek<.2?h.sek/.13:9,q=h.ss,ml=G.stav=='smrt'?max(.001,h.mrt):0,dl=2.7*(1+.28*(G.up.lopata||0)),vid=!(h.inv>0&&(c0*22|0)%2&&!sk&&!ml&&h.inv<1.2);if(F1&&!uvod&&(!pohrebni||h.mrt<.44)||dv&&DV.skryt)TE.skryj();else{const ta=!vid?[1,.5,.4,.3]:h.skryt>0?[.35,.5,.7,.45]:uvod?[0,0,0,0]:h.krit>0?[.7,.85,1,.14]:[0,0,0,0],put=(d,m)=>{if(TE.put(d,m))return;const g=P.hrob[d];if(g){if(d==w.id)usti(C,d,m,g.m[0].geometry);g.m4(m,...ta,h.z)}},j=(TE.zacni(),TE.svetla(0,0,-99,0,0,'#000',0),TE.svetla(1,0,-99,0,0,'#000',0),hrdina(C,h,an(h),{ml,pad:G.stav=='propad'},dt,put));TE.kresli(dt,h.z,ta,uvod&&!hrub?.95:hrub?.36:.42);S.ob_.dej(h.x,.015,h.z,.95,0,14,'#ffffff',.65,1);sv.dej(h.x+cos(h.a)*.35,h.z-sin(h.a)*.35,3.6,'#ffb060',.42);
   // konec šály vlaje za krkem
-  const E2=j.hl.elements,n=G.sala||(G.sala=Array.from({length:7},()=>({x:h.x,y:1.9,z:h.z}))),ax=E2[12]-E2[8]*.09,ay=E2[13]+.02,az=E2[14]-E2[10]*.09;let px=ax,py=ay,pz=az;if(hypot(n[0].x-ax,n[0].z-az)>4)for(const p of n){p.x=ax;p.z=az}n.forEach((p,i)=>{const w=sin(c0*9-i*.9)*.02;p.y-=.55*dt*(i+1);p.x+=w*cos(h.a);p.z-=w*sin(h.a);const dx=p.x-px,dy=p.y-py,dz=p.z-pz,l=hypot(dx,dy,dz)||.01,f=.17/l;if(l>.17){p.x=px+dx*f;p.y=py+dy*f;p.z=pz+dz*f}p.y=max(.12+(h.y||0),p.y);F.stuha.usek(px,py,pz,p.x,p.y,p.z,.085-i*.006);px=p.x;py=p.y;pz=p.z})}
+  const E2=j.hl.elements,n=G.sala||(G.sala=Array.from({length:7},()=>({x:h.x,y:1.9,z:h.z}))),ax=E2[12]-E2[8]*.09,ay=E2[13]+.02,az=E2[14]-E2[10]*.09;let px=ax,py=ay,pz=az;if(hypot(n[0].x-ax,n[0].z-az)>4)for(const p of n){p.x=ax;p.z=az}n.forEach((p,i)=>{// Síla větru roste od uzlu ke špičce. Posun se řídí časem snímku.
+   const vitr=.78+.22*sin(c0*1.8+h.x*.24+h.z*.15);
+   const w=(sin(c0*9-i*.9)*vitr+.26*sin(c0*4.7-i*.56))*(.34+.16*i)*min(.05,dt)*(C.klidE?.68:1);p.y-=.55*dt*(i+1);p.x+=w*cos(h.a);p.z-=w*sin(h.a);const dx=p.x-px,dy=p.y-py,dz=p.z-pz,l=hypot(dx,dy,dz)||.01,f=.17/l;if(l>.17){p.x=px+dx*f;p.y=py+dy*f;p.z=pz+dz*f}p.y=max(.12+(h.y||0),p.y);F.stuha.usek(px,py,pz,p.x,p.y,p.z,.085-i*.006);px=p.x;py=p.y;pz=p.z})}
   if(se<1.4&&!h.kop)X.sek.dej(h.x+sin(h.ska)*.1,F1?.95:1.25,h.z+cos(h.ska)*.1,dl,1,dl*q,0,h.ska-PI/2,0,h.krit>0?'#a8dcf0':'#e8e2d6',min(1.7,se*1.25));
   if(h.kru>0)for(let i=0;i<4;i++){const b=c0*9+i*1.57;spr.dej(h.x+cos(b)*.8,1+sin(b*2)*.4,h.z+sin(b)*.8,.25,b,9,'#ffd24a',1,1)}
   // úskok: vířící prach a světlé proužky za hrdinou
@@ -182,7 +241,12 @@ C.kresli=dt=>{best.reset(dt,C.G);velci.reset();const G=C.G;if(!G)return;post.u.u
    const q=p+.045+.01*(i%3),b=f.kost&&i%3!=1;
    X.jisk.usek(f.x+p*dx,y,f.z+p*dz,f.x+q*dx,Math.max(.02,f.y+q*(v-3*q)),f.z+q*dz,b?.035:.024,b?'#d1b998':'#4c0a10',1-p*p)
   }
- }else if(f.k=='zareni'){X.plamen.dej(f.x,1.28+p*.67,f.z,.9,1.5,1,F1?0:-.6,F1?C.yaw:0,.23*sin(t*15),'#ff641c',1-p)}else if(f.k=='cocka'){const q=f.r1*p;X.cocka.dej(f.x,.08,f.z,q,1,q,0,0,0,f.c,hus);X.cocka.dej(f.x,.08,f.z,q*.9,1,q*.9,0,0,0,f.c,.6*hus)}else if(f.k=='kruh'){const q=f.r0+(f.r1-f.r0)*(1-(1-p)**2);if(f.c=='#ff3a2a'||f.c=='#ffb222'){ef.zem.dej(Z.vlna,f.x,f.z,f.r1*1.14,p,f.c,.85,f.x*3+f.r1);sv.dej(f.x,f.z,q*1.2,f.c,.3*(1-p))}else if(!f.ef)ef.vlnaV(f.x,f.z,max(f.r0,f.r1)*1.05,f.m,f.c,.9*hus);if(!f.ef){f.ef=1;if(f.r1>5)ef.vlnaPrach(f.x,f.z,f.r1,f.m,f.c)}}
+ }else if(f.k=='zareni'){X.plamen.dej(f.x,1.28+p*.67,f.z,.9,1.5,1,F1?0:-.6,F1?C.yaw:0,.23*sin(t*15),'#ff641c',1-p)}else if(f.k=='cocka'){const q=f.r1*p;X.cocka.dej(f.x,.08,f.z,q,1,q,0,0,0,f.c,hus);X.cocka.dej(f.x,.08,f.z,q*.9,1,q*.9,0,0,0,f.c,.6*hus)}else if(f.k=='kruh'){const q=f.r0+(f.r1-f.r0)*(1-(1-p)**2);if(f.c=='#ff3a2a'||f.c=='#ffb222'){ef.zem.dej(Z.vlna,f.x,f.z,f.r1*1.14,p,f.c,.85,f.x*3+f.r1);sv.dej(f.x,f.z,q*1.2,f.c,.3*(1-p))}else if(!f.ef)ef.vlnaV(f.x,f.z,max(f.r0,f.r1)*1.05,f.m,f.c,.9*hus);
+ if(f.k=='obrPrichod'||f.k=='obrZmena'||f.k=='obrKonec'){
+  if(na(f.x,f.z,5))ef.obrad(f,p,sv);
+  continue
+ }
+ if(!f.ef){f.ef=1;if(f.r1>5)ef.vlnaPrach(f.x,f.z,f.r1,f.m,f.c)}}
   else if(f.k=='hvez'){if(!f.ef){f.ef=1;const r=f.r*(F1?.45:1),a=(f.a||0)*6.3;ef.os.pust(O.zasah,f.x,f.y+(F1?0:.25),f.z,r,f.x+sin(a),f.y+(F1?0:.25),f.z+cos(a),1,f.c,max(.07,f.m),{k:8})}}else if(f.k=='vys'&&f.id)vyboj(C,f,p,X,zare,sv);else if(f.k=='vys'){if(!f.ef){f.ef=1;const r=f.r*(F1?.4:1);ef.os.pust(O.zasah,f.x,f.y,f.z,r*.95,f.x+1,f.y,f.z,1,f.c,.08,{k:9})}sv.dej(f.x,f.z,f.r*4.5,f.c,.5*(1-p))}
   else if(f.k=='otr'){spr.dej(h.x+sin(f.a)*.75,1.2,h.z+cos(f.a)*.75,.75*(1-p*.4),atan2(-cos(f.a)*.79,sin(f.a)),12,'#fff0c0',1-p,1,.8)}else if(f.k=='duse'){if(!f.ef){f.ef=1;ef.duse(f.x,.7,f.z,f.s)}sv.dej(f.x,f.z,2.6,'#7fc8ff',.16*(1-p))}
   else if(f.k=='sek_')ef.os.dej(O.rez,f.x,f.y+(F1?0:.2),f.z,f.w*(F1?.35:.62),f.x2,f.y+(F1?0:.2),f.z2,f.w*(F1?.35:.62),f.c,1,p*p);
