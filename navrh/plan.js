@@ -47,7 +47,7 @@ hraz(b,{n,l=2.4,t=6,sir=1.3,otv=[],s=1,sy=1,zn=0,kon=null,c,zdi=0}){const{S}=thi
  if(n)for(const[x,z,a]of kroky(b,l))if(!o(x,z,-.2))this.stav.push({hraz:1,n,x,z,a:a-PI/2+(zn?PI:0),s,sy,c});
  if(kon)for(const[x,z,r]of otv){const[,a]=odCary(x,z,b);for(const q of[-1,1])this.st(kon,x+sin(a)*r*q,z+cos(a)*r*q,{a:a-PI/2,r:.7})}}
 // velký model; r = poloměr překážky, rr = [[dx,dz,r]] více překážek v natočení modelu
-st(n,x,z,o={}){const{S}=this,a=o.a||0,v={n,x,z,a,s:o.s||1,sy:o.sy||o.s||1,y:o.y||0,c:o.c,dal:o.dal||0,strecha:o.strecha};this.stav.push(v);const po=[],p=(X,Z,r)=>{const ob={m:0,x:X,z:Z,typ:'_',r,hp:1e9,ry:0,s:1};po.push(ob);S.ob.push(ob)};(this.vob||(this.vob=new Map)).set(v,po);if(o.r)p(x,z,o.r);for(const[dx,dz,r]of o.rr||[])p(x+(dx*cos(a)+dz*sin(a))*v.s,z+(dz*cos(a)-dx*sin(a))*v.s,r*v.s);return v}
+st(n,x,z,o={}){const{S}=this,a=o.a||0,v={n,x,z,a,s:o.s||1,sy:o.sy||o.s||1,y:o.y||0,c:o.c,rx:o.rx||0,dal:o.dal||0,strecha:o.strecha};this.stav.push(v);const po=[],p=(X,Z,r)=>{const ob={m:0,x:X,z:Z,typ:'_',r,hp:1e9,ry:0,s:1,st:v};po.push(ob);S.ob.push(ob)};(this.vob||(this.vob=new Map)).set(v,po);if(o.r)p(x,z,o.r);for(const[dx,dz,r]of o.rr||[])p(x+(dx*cos(a)+dz*sin(a))*v.s,z+(dz*cos(a)-dx*sin(a))*v.s,r*v.s);return v}
 volne(x,z,r=.8){const{S}=this;if(this.tile(x,z)!=1)return false;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])if(this.tile(x+a*r,z+b*r)!=1)return false;return!S.ob.some(o=>hypot(o.x-x,o.z-z)<o.r+r)}
 // rozbitný předmět, jen na volném místě a mimo cesty
 rek(typ,x,z,o,r=.9){if(!this.volne(x,z,r)||!o?.i&&this.holo.has(this.i(x,z)))return false;this.S.rek(this.S.m[0],x,z,typ,o);return true}

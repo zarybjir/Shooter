@@ -1,6 +1,6 @@
 // Utopená ves: náměstí, dvory a mola propojené uličkami mezi domy, kostel v laguně a kanál napříč vsí. Půdorys vymýšlí generátor pokaždé znovu.
 // Úkol patra: ve škole leží klika od stavidla, u mlýna se jí stavidlo zvedne, voda opadne a dveře kostela povolí.
-import{rn,rs,ri,los,mich,hladce,kroky,odCary}from'./plan.js';import{postavPatro}from'./kostraPatra.js';
+import{rn,rs,ri,los,mich,hladce,kroky,odCary}from'./plan.js';import{postavPatro}from'./kostraPatra.js';import{andel,sarkofagy}from'./domPlan.js';
 const{PI,abs,min,max,hypot,sin,cos,atan2,round}=Math,MW=92;
 // témata: 0 dlážděná ulice, 1 zarostlý dvůr, 2 dlaždice kostela, 3 prkna (domy a mola)
 const DRUHY={
@@ -25,7 +25,7 @@ const STYL={kde:3,jm:'ves',boss:{w:28,h:14,pas:10,druh:3,brana:15,hraz:4,n:'The 
   for(const l of L)if(l.druh=='kameny'){const u=rs(.16,.24),n=rn()*9;for(const k of P.dlazdice(l.m)){const x=k%MW*2+1,z=(k/MW|0)*2+1;if(S.t[k]==1&&!P.holo.has(k)&&sin(x*u+n)+cos(z*u*1.3+n)>.55)S.t[k]=3}}},
  deli(P,L){},
  bossObsah(P,m,bo){const{S}=P,x=bo.x,z=bo.z;P.hraz([[x-28,z-14],[x-28,z+14],[x+28,z+14],[x+28,z-14],[x-28,z-14]],{n:'vesKostelZ',l:2.5,t:6,sir:1.2,otv:[[x,z+14,2.4]]});for(const[a,b]of[[-18,5],[-18,-5],[18,5],[18,-5]])P.st('vesLavice',x+a,z+b,{a:(a<0?1:-1)*.12,rr:[[-1.3,0,.7],[1.3,0,.7]]});P.st('vesOltar',x,z-10,{r:1.6});sv(P,x,z-8,10,'#b8f0e0',1.2,2);sv(P,x-24,z+9,7,'#ffb060',.9,1.6);sv(P,x+24,z+9,7,'#ffb060',.9,1.6);P.st('vesKostel',x,z,{strecha:m.id,dal:34});
-  for(const q of[-1,1]){P.st('vesLampa',x+q*3.4,z+21.5,{r:.35});sv(P,x+q*3.4,z+20,9,'#ffb060',1.4,2.4)}},
+  /* andělé z potopeného hřbitova: z laguny kolem kostela trčí jen od pasu nahoru, křídla přesahují střechu lodi */for(const[a,b,n]of[[-12.5,18.8,0],[12.5,18.8,1],[-25,18.6,1],[25,18.6,0],[-33.5,5,0],[33.5,5,0],[-33.5,-8,1],[33.5,-8,0]])if(P.tile(x+a,z+b)==3){andel(P,x+a,z+b,{ot:n,s:1.3,y:-3.9,r:1.3,a:-Math.sign(a)*.3+rs(-.15,.15),c:[.72,.98,.92]},'#8fe0d0')}for(const q of[-1,1]){P.st('vesLampa',x+q*3.4,z+21.5,{r:.35});sv(P,x+q*3.4,z+20,9,'#ffb060',1.4,2.4)}},
  zaver(P,L){// most: zábradlí tam, kde cesta kříží kanál
   const{S}=P;for(const e of P.hrany_)for(const[x,z,a]of kroky(e.cara,2))for(const s of[-1,1]){const d=(e.hl?2.6:2.2)+1,X=x+cos(a)*d*s,Z=z-sin(a)*d*s;if(P.tile(X,Z)==3&&P.tile(x,z)==1&&odCary(x,z,P.kanal)[0]<5&&!P.stav.some(v=>v.n=='vesZabr'&&hypot(v.x-X,v.z-Z)<1.6)&&!P.cesty.some(c=>c!=e.cara&&odCary(X,Z,c)[0]<2.2))P.hraz([[X-sin(a)*1,Z-cos(a)*1],[X+sin(a)*1,Z+cos(a)*1]],{n:'vesZabr',l:2,t:9,sir:.8})}
   P.domy()},
@@ -46,7 +46,7 @@ const STYL={kde:3,jm:'ves',boss:{w:28,h:14,pas:10,druh:3,brana:15,hraz:4,n:'The 
  zahrada(P,m){const J=[];kus(P,m,'vesStrom',.9,{kraj:2},J);kus(P,m,'vesStrom',.9,{l:7},J);for(let i=0;i<4;i++){const q=P.misto(m,2,{cesta:0,kraj:1,od:J,l:5});if(!q)break;J.push({x:q[0],z:q[1]});P.hraz(rn()<.5?[[q[0]-3,q[1]],[q[0]+3,q[1]]]:[[q[0],q[1]-3],[q[0],q[1]+3]],{n:'vesPlot',l:2,t:9,sir:.9})}},
  kameny(P,m){const J=[];kus(P,m,'vesKriz',.8,{},J);kus(P,m,'vesStrom',.9,{l:7},J)},
  studna_(P,m){const J=[];kus(P,m,'pumpaV',1.1,{kraj:2},J);kus(P,m,'vesStrom',.9,{l:6},J);kus(P,m,'vesKriz',.8,{l:5},J)},
- hrbitov(P,m){const J=[];kus(P,m,'vesKriz',.8,{kraj:1},J);for(let i=0;i<10;i++){const q=P.misto(m,1,{cesta:0,od:J,l:3});if(!q)break;J.push({x:q[0],z:q[1]});P.st('hrbNahrob'+ri(0,3),q[0],q[1],{r:.45,a:rs(-.3,.3)})}sv(P,m.x,m.z-2,9,'#a8e0d0',.9)},
+ hrbitov(P,m){const J=[];kus(P,m,'vesKriz',.8,{kraj:1},J);for(let i=0;i<10;i++){const q=P.misto(m,1,{cesta:0,od:J,l:3});if(!q)break;J.push({x:q[0],z:q[1]});P.st('hrbNahrob'+ri(0,3),q[0],q[1],{r:.45,a:rs(-.3,.3)})}sarkofagy(P,m,2,J,4.5);sv(P,m.x,m.z-2,9,'#a8e0d0',.9)},
  hostinec(P,m){const J=[{x:m.x,z:m.z}];kus(P,m,'vesStul',1,{},J);kus(P,m,'vesStul',1,{},J);sv(P,m.x,m.z-1,8,'#ffb060',1.3,2)},
  puda(P,m){const J=[{x:m.x,z:m.z}];kus(P,m,'vesSite',.9,{},J);kus(P,m,'vesStul',1,{},J);sv(P,m.x,m.z-1,8,'#ffb060',1.3,2)},
  zakouti(P,m){kus(P,m,'vesKriz',.8);sv(P,m.x,m.z,7)}}};

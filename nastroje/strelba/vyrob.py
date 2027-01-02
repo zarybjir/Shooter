@@ -1,5 +1,6 @@
 # Vyrobí zvuky střelby pro hru ze skutečných nahrávek (CC0, seznam v dokumentace/ZVUKY.md).
-#   python3 -I nastroje/strelba/vyrob.py <složka s rozbalenými nahrávkami> [složka pro WAV] [jen=revo,samo]
+#   python3 -I nastroje/strelba/vyrob.py <složka s rozbalenými nahrávkami> [složka pro WAV] [jen=revo,samo] [pridej=mec,palc]
+# jen = jen WAV na poslech, nic nezapíše; pridej = vyrobí jen tyto soubory (podle f) a doplní je do strelbaData.js, ostatní nechá být.
 # Potřebuje numpy, scipy a ffmpeg s libopus a libmp3lame. Zapíše navrh/zvuk/*.ogg (Opus), *.mp3 (starší Safari) a navrh/strelbaData.js.
 import sys, os, json, subprocess, tempfile, zlib
 ZDE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, ZDE)
@@ -23,8 +24,8 @@ def udelej(jm):
 
 if __name__ == '__main__':
     koren = sys.argv[1]; dsp.slozka(koren); wd = next((a for a in sys.argv[2:] if '=' not in a), None); jen = next((a[4:].split(',') for a in sys.argv if a.startswith('jen=')), None)
-    import recepty; os.makedirs(CIL, exist_ok=True)
-    jmena = [j for j in recepty.ZV if not jen or j in jen]; hot, zdroje = {}, {}
+    import recepty; os.makedirs(CIL, exist_ok=True); prid = next((a[7:].split(',') for a in sys.argv if a.startswith('pridej=')), None)
+    jmena = [j for j in recepty.ZV if (not jen or j in jen) and (not prid or recepty.ZV[j]['f'] in prid)]; hot, zdroje = {}, {}
     with ProcessPoolExecutor(4) as ex:
         for jm, l, p in ex.map(udelej, jmena):
             hot[jm] = l
@@ -56,6 +57,9 @@ if __name__ == '__main__':
         for k, (pr, arg) in enumerate((('ogg', ['-c:a', 'libopus', '-b:a', OPUS, '-vbr', 'on', '-application', 'audio', '-frame_duration', '20']), ('mp3', ['-c:a', 'libmp3lame', '-b:a', MP3, '-ar', '32000']))):
             c = f'{CIL}/{f}.{pr}'; subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', tmp, '-map_metadata', '-1', *arg, c], check=True); celk[k] += os.path.getsize(c)
         os.remove(tmp)
+    if prid:
+        import re
+        st = open(f'{KOR}/navrh/strelbaData.js', encoding='utf8').read(); st = st[st.index('STR=') + 4:].rstrip().rstrip(';'); st = re.sub(r'([{,])([a-z_]+):', r'\1"\2":', st); data = {**json.loads(st), **data}
     js = '// Zvuky střelby: kde v souboru navrh/zvuk/<f> která obměna začíná. Vyrábí nastroje/strelba/vyrob.py, neupravovat ručně.\n// s [začátek, délka] obměn, g zesílení dB, h dorovnání obměn dB, o dozvuk místa, p přednost, mx souběh, oc doznění dB, rad po řadě, t ladí s místem, sm smyčka, d_ ztišení hudby\nexport const STR=' + json.dumps(data, separators=(',', ':')).replace('"f":', 'f:')
     for k in ('s', 'g', 'h', 'o', 'p', 'mx', 'oc', 'rad', 't', 'sm', 'd_'): js = js.replace(f'"{k}":', k + ':')
     open(os.path.join(KOR, 'navrh', 'strelbaData.js'), 'w').write(js.replace('},', '},\n') + ';\n')

@@ -4,7 +4,9 @@ const{sin,cos,abs,min,max,sqrt,atan2,exp,hypot}=Math;
 export const NKO=21,PAN=NKO*4,NOH=PAN+3,PN=PAN+9;
 export const IX={Hips:0,Spine:1,Chest:2,Neck:3,Head:4,ClavR:5,ArmR:6,ElbowR:7,HandR:8,ClavL:9,ArmL:10,ElbowL:11,HandL:12,ThighR:13,KneeR:14,FootR:15,ToeR:16,ThighL:17,KneeL:18,FootL:19,ToeL:20};
 export let KL=null,ZDROJ=null;let slib=null;
-export const klipy=()=>slib||(slib=fetch(new URL('./modely/pohyby.bin',import.meta.url)).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(rozbal));
+const nacti=f=>fetch(new URL('./modely/'+f,import.meta.url)).then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()});
+// pohyby2.bin: pohyby hrdiny se zbraněmi nablízko, bez něj se použije jiný klip
+export const klipy=()=>slib||(slib=Promise.all([nacti('pohyby.bin'),nacti('pohyby2.bin').catch(()=>null)]).then(([a,b])=>{const k=rozbal(a);if(b)KL=Object.assign({},rozbal(b),k);return KL}));
 export function rozbal(buf){const n=new DataView(buf).getUint32(0,true),h=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,4,n))),S=new Int16Array(buf,4+n),C=NKO*3+12,K={};
  for(const jm in h.klipy){const o=h.klipy[jm],D=new Float32Array(o.n*PN),P=new Float32Array(o.n*2),Z=new Uint8Array(o.n);for(let i=0;i<o.n;i++){let c=(o.od+i)*C,q=i*PN;for(let b=0;b<NKO;b++){const a=S[c],e=S[c+1],f=S[c+2],m=a&1|(e&1)<<1,v=[a/23170,e/23170,f/23170],w=sqrt(max(0,1-v[0]*v[0]-v[1]*v[1]-v[2]*v[2]));for(let z=0,y=0;z<4;z++)D[q+z]=z===m?w:v[y++];c+=3;q+=4}for(let z=0;z<9;z++)D[q++]=S[c++]/12000;P[i*2]=S[c]/6000;P[i*2+1]=S[c+1]/6000;Z[i]=S[c+2]}
   K[jm]={...o,jm,D,P,Z,sn:h.sn}}

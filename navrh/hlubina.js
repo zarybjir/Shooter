@@ -42,7 +42,7 @@ function nabidka(G){return svet('kletba'+G.hlub,()=>{const l=mich(Object.keys(KL
 C.hlub={pridej,uloz:()=>uloz_(C.G),
 // další patro hlubin: rekord, desátek a volba
 patro(){const G=C.G;if(!G.hlub)return;G.hlub++;const d=G.hlub-1;if(!G.zkus){const s=ul.hl||(ul.hl={});if(d>(s[G.rem]||0)){s[G.rem]=d;G.hlRek=1}nejv('mHl',d);uloz()}if(m('desatek')&&G.rel.length)G.casy.push({t:1,f:()=>{const k=C.obch.H.ztratRel();C.ui.vzal('Taken: '+C.RE[k][0],true)}});G.mz={krok:'kletba',kob:1,l:nabidka(G)};G.stav='mezi';C.ui.mezi(G)},
-vyber(i){const G=C.G,o=G.mz?.l[i];if(!o||G.mz.krok!='kletba')return;pridej(o.k);ruch('umir');const q=C.obch;G.mz=null;G.stav='hra';C.ui.zavri();(G.fronta||(G.fronta=[])).push({typ:o.od=='bod'?'posila':o.od,v:2,k:los(['brez','bvdo','kat','potap','novo','mernik','loutk','marg','sbor']),s:'klet'+G.hlub});if(o.od=='bod')G.bodN=(G.bodN||0)+3;C.ui.vzal(KLETBY[o.k][0],true);if(G.rez=='kobka')q.fronta();C.ui.hud(G)}};
+vyber(i){const G=C.G,o=G.mz?.l[i];if(!o||G.mz.krok!='kletba')return;pridej(o.k);ruch('umir');const q=C.obch;G.mz=null;G.stav='hra';C.ui.zavri();(G.fronta||(G.fronta=[])).push({typ:o.od=='bod'?'posila':o.od,v:2,k:los(['brez','bvdo','kat','potap','novo','mernik','loutk','marg','sbor','zvoboss']),s:'klet'+G.hlub});if(o.od=='bod')G.bodN=(G.bodN||0)+3;C.ui.vzal(KLETBY[o.k][0],true);if(G.rez=='kobka')q.fronta();C.ui.hud(G)}};
 return{
 boj(){const G=C.G,h=G.h;G.klT=18;G.kuX=h.x;G.kuZ=h.z;h.nmK=14;if(!G.klet?.length)return;
  if(m('prazdne'))for(const w of h.zbr){w.nab=0;w.pre=w.s.pre;w.zar=0}

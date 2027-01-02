@@ -31,7 +31,7 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 
 ## Průběh běhu
 - Začátek: režim, povolání (7), stupeň svic, jedna zbraň ze tří.
-- Každá hloubka má dvě podoby a na schodech se mezi nimi volí: hřbitov nebo zatopená ves (příliv), katakomby nebo solný důl (sůl z krystalů zpomaluje a zraňuje mrtvé), kostnice nebo zvonařská huť (odpich bronzu). Bossů je deset, na každé podobě se střídají dva.
+- Každá hloubka má dvě podoby a na schodech se mezi nimi volí: hřbitov nebo zatopená ves (příliv), katakomby nebo solný důl (sůl z krystalů zpomaluje a zraňuje mrtvé), kostnice nebo zvonařská huť (odpich bronzu). Bossů je jedenáct, na každé podobě se střídají dva, ve zvonařské huti a v kostnici tři.
 - Kde hrdina zemře, tam v dalším běhu najde vlastní hrob. Kdo ho vykope, bojuje se svým předchůdcem a vybere si jednu z jeho věcí.
 - Běh má kolem deseti úrovní, deseti až třinácti relikvií a čtyřiceti výběrů (dřív 25, 32 a 63). Každá věc je výrazně silnější. Boss dává na výběr vlastní trofej.
 - Patra a jejich úkoly: Krypty (hřbitov kolem mauzolea, rozeznít tři hrobní zvonky), Utopená ves (ulice a kostel v laguně, najít kliku a zvednout stavidlo), Katakomby (ochozy kolem šachty, třemi rumpály spustit most na ostrov), Solný důl (jeskyně se solným sloupem, dotlačit vozík s prachem k zátce), Katedrála (loď, ambit a krypta, zhasnout čtyři zastavení), Huť (pec a kanály kovu, odlít srdce zvonu a donést ho na dvůr).
@@ -59,7 +59,7 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 Všech sedm povolání má vlastní strom, kouzla, břemena a svíce a k tomu jednu vlastní mechaniku boje. Musí být vidět v první půlminutě a dávat rozhodnutí každých pár vteřin. Nabídka zbraní a posil se povolání přizpůsobuje vahou, nic nezakazuje.
 - **Gravedigger:** střídání. Zásah lopatou doplní komoru a požehná další rány, střelba zblízka brousí lopatu, pohřeb dá krátké vzepětí. Odpouští chyby, je pro první běhy.
 - **Digger:** bijec. Lopata ho přitáhne k cíli, zásahy zblízka lepí na kabát hlínu, která tlumí rány. Třetí úder v řadě ji celou spotřebuje v drtivou ránu. Odražený zlatý útok řadu doplní.
-- **Messenger:** střelec. Dokonalé přebití a zabití poslední ranou řadí vyšší převod (až pět): rychlejší palba i nohy. Minutí a zranění řadí dolů.
+- **Messenger:** střelec. Dokonalé přebití a zabití poslední ranou řadí vyšší převod (až pět): rychlejší palba i nohy. Minutí a zranění řadí dolů. Se zbraní nablízko řadí místo přebití závěr při plné sérii a odražený útok.
 - **Bell ringer:** rytmus. Sekundární útok doznívá a v době (1,5 s) jde za zlomek ceny vypustit další, až třikrát po sobě. Zasažení nepřátelé znějí a v každé době si rozdělí zranění.
 - **Widower:** mág. Zbraň nese jeden živel, úskok nebo přebití ho změní. Druhý živel na označeném nepříteli značku zažehne, šest dvojic má šest různých účinků. Kouzla má o pětinu dřív.
 - **Peddler:** hazard. Mincemi vsadí na další vteřiny: silnější rány ve třech stupních, každé zabití vrací, zásah sázku zruší. Za dost zabití přijde najatá pomoc.
@@ -68,7 +68,7 @@ Všech sedm povolání má vlastní strom, kouzla, břemena a svíce a k tomu je
 ## Arzenál
 - Hrdina nese tři zbraně (až pět). Jedna je v ruce, ostatní se vznášejí vedle něj a střílejí samy asi třetinovou silou, kterou zvyšuje vlastnost Haunting.
 - Štafeta: přepnutí z prázdné nebo přebíjené zbraně dá na 1,8 s rychlejší a silnější palbu. Střídat se vyplatí víc než přebíjet.
-- 30 zbraní, každá má proměnu: zbraň úrovně IV a příslušná duše stupně 2, u kramáře za mince. Proměna mění chování, ne jen čísla.
+- 33 zbraní, z toho tři nablízko (popravčí meč, náhrobní palice, dva srpy). Každá má proměnu: zbraň úrovně IV a příslušná duše stupně 2, u kramáře za mince. Proměna mění chování, ne jen čísla.
 - Stejná zbraň se spojí do vyšší úrovně, jiná vymění nejslabší, roztavená nechá jen duši.
 
 ## Růst v běhu
@@ -76,7 +76,7 @@ Všech sedm povolání má vlastní strom, kouzla, břemena a svíce a k tomu je
 - Dvě kouzla zároveň (E a R), z libovolných větví.
 - 17 vlastností, posily ve čtyřech vzácnostech. Zelené krystaly jsou zkušenosti, mince platí u kramáře.
 - Brašna unese šest druhů duší do stupně 4, další druh vytlačí nejslabší. Dvojice a trojice duší tvoří 42 spojení.
-- 107 relikvií, z toho 9 prokletých a 9 trofejí bossů. V jednom běhu je každá nejvýš jednou. Nové mění pravidla a spouštějí se navzájem (`dokumentace/KOMBINACE.md`).
+- 108 relikvií, z toho 9 prokletých a 10 trofejí bossů. V jednom běhu je každá nejvýš jednou. Nové mění pravidla a spouštějí se navzájem (`dokumentace/KOMBINACE.md`).
 
 ## Postup mezi běhy
 - Skutky (133) odemykají povolání, zbraně, relikvie a kusy farnosti. Konec běhu ukáže splněné a nejbližší.
@@ -98,14 +98,14 @@ Všech sedm povolání má vlastní strom, kouzla, břemena a svíce a k tomu je
 
 ## Pohled
 - Odezva: každá rána je na nepříteli vidět podle síly. Slabá jím škubne, nastřádaná ho zakolísá a přeruší mu červený útok, silná ho odhodí. Těžká rána na dvě až čtyři setiny vteřiny zastaví obraz, lehká palba nikdy. Tělo odletí po směru rány a leží, dokud ho hráč nepohřbí.
-- Houf: dva tlačí zepředu, další obcházejí, střelci stojí vzadu. Vůdce ostatní zrychluje a jeho smrt je rozhodí. Vzácný nepřítel se jménem má jedno pravidlo: roste se smrtí okolních, zepředu po něm střely sklouznou, v polovině zdraví se rozpadne na další, nebo každý úder zopakuje.
+- Houf: tři až čtyři tlačí zepředu, další jednou obejdou hrdinu ze strany a hned útočí, střelci si po každém výstřelu najdou nové stanoviště a stojí vzadu. Kdo čeká na řadu, stojí čelem a hrozí, nikdo nekrouží bez konce. Nikdo nezůstane viset o zeď nebo předmět. Vůdce ostatní zrychluje a jeho smrt je rozhodí. Vzácný nepřítel se jménem má jedno pravidlo: roste se smrtí okolních, zepředu po něm střely sklouznou, v polovině zdraví se rozpadne na další, nebo každý úder zopakuje.
 - Na zemi nejsou kroužky. Útok hlásí postava a její obrys (červený uskočit, zlatý odrazit), plošné útoky zabarví zem, věci k použití svítí samy.
 - Zaměřování: směr pravé páčky vybere konkrétního nepřítele do 35 stupňů, samotná levá do 60. Cíl se drží, dokud hráč páčku neodkloní asi o 39 stupňů nebo cíl nezemře. Cvrnknutí stranou přeskočí na souseda. Střelba bez míření bere nepřítele ve směru pohybu, natočení, jinak nejbližšího. Kurzor myši se přichytí do 1,2 jednotky. Zaměřeného pozná hráč jen podle jemného obrysu v barvě zbraně. Volba Aim assist: Off míří přesně, Strong má širší výsek.
 - Shora (výchozí) a z první osoby, přepíná tlačítko pod mapou, klávesa V, Y na ovladači a volba v pauze i na začátku. Pravidla jsou stejná. V první osobě smí ze zad útočit jen dva nepřátelé naráz, zranění je o 15 % nižší a směr hrozeb ukazují oblouky kolem zaměřovače.
 - První osoba je zkušební.
 
 ## Vzhled
-- Na severu mapy vede schodiště do katedrály. Ve Vigil se tu Řezník, Vdova a Kat utkají s hrdinou uvnitř pečeti o poloměru 14. V Descent zůstávají ve svých síních a jsou o pětinu menší. Při nástupu a pod polovinou zdraví používají vějíř trhlin, ledové kruhy nebo otáčivou mříž. Kamera shora plynule rozšíří záběr (obri.js, obraz.js). Vnitřní zdi a čtyři zlaté schránky jdou rozbít, nosné pilíře a okraj mapy ne.
+- Na severu mapy vede schodiště do katedrály. Ve Vigil se tu Řezník, Vdova a Kat utkají s hrdinou uvnitř pečeti o poloměru 14. V Descent zůstávají ve svých síních a jsou o pětinu menší. Při nástupu používají vějíř trhlin, ledové kruhy nebo otáčivou mříž, v polovině zdraví se promění. Kamera shora plynule rozšíří záběr (obri.js, obraz.js). Vnitřní zdi a čtyři zlaté schránky jdou rozbít, nosné pilíře a okraj mapy ne.
 - Omezená barevnost jako u tištěného plakátu: každý kus farnosti má jen čtyři vlastní barvy (hřbitov indigo, ves modrá s mořskou zelenou, sůl vínová s růžovou, huť ocelová s oranžovou, pole bílé a modré). Postavy vystupují v papírové a černé, sytá zůstává jen červená a zlatá u útoků a oheň. Rozhraní přebírá barvy místa.
 - Modely a světlo jsou dál realistické: opotřebený kámen, kost, železo, látka, svíčky a měsíc.
 - Hřbitov s hrobkami a mlhou, katakomby s kostmi ve zdech, kostnice s vitrážemi.
@@ -114,6 +114,8 @@ Všech sedm povolání má vlastní strom, kouzla, břemena a svíce a k tomu je
 - Když je obraz pomalý, sám postupně ubere rozlišení a jemné efekty.
 
 - Každá část farnosti má vlastní podlahy, mozaiku uprostřed síní, zátiší u zdí a barvu mlhy v propastech. Hlavní světlo je chladné, lampy a svíčky teplé. Postavy mají vlastní světlo, aby se od podlahy oddělily na první pohled, a předzvěsti nepřátel jsou vidět i skrz efekty.
+
+- Okolí si hráče všímá: havrani vzlétnou po výstřelu a výbuchu a před blížícím se houfem proletí kolem hrdiny ze strany, odkud jde, krysy utečou před lucernou do děr, zavinutá těla, řetězy a lustry se rozhoupou, chrliče občas otočí hlavu za hrdinou a jedna socha za patro změní pózu, když se hráč nedívá. Dřevěný nábytek a sarkofágy před rozpadem viditelně praskají a zůstanou po nich trosky. Je to jen obraz, pravidla mění jediná věc: lavice, zpovědnice a rakve jdou rozstřílet i s překážkou.
 
 ## Hotovo znamená
 - [x] Běh jde dohrát od výběru zbraně po posledního bosse v obou režimech (robot).
@@ -137,7 +139,7 @@ Všech sedm povolání má vlastní strom, kouzla, břemena a svíce a k tomu je
 - 30. 12. 2026: kopání a pohřbívání jako vlastní prvek hry. Důvod: hrobník hroby skoro nepotkal, na 24 mapách byly 4.
 - 30. 12. 2026: nové modely hrobů, jam a lopaty se střídmým detailem. Důvod: zrnka hlíny počítaná v obraze by neutáhl telefon ani Legion.
 - 30. 12. 2026: přepracovaní nepřátelé, aby se nedali zaměnit (vypadali komicky a všichni jako postava v plášti). Styly boje:
-  - Duelist (šermíř): krouží, uskočí před střelou a odpoví výpadem, umí klamný nápřah. Když mine, je odkrytý.
+  - Duelist (šermíř): blíží se po krocích, uskočí před střelou a odpoví výpadem, umí klamný nápřah. Když mine, je odkrytý.
   - Huntsman (lovec): zlatý šíp jde odrazit, déšť šípů míří na směr útěku.
   - Plague doctor: očkuje ostatní (rychlejší, hojí se) a vyvolává plazivce.
   - Penitent (kajícník): hvězda z pěti čar, otáčivý paprsek, štít pro ostatní.
@@ -227,6 +229,12 @@ Všech sedm povolání má vlastní strom, kouzla, břemena a svíce a k tomu je
 - 1. 1. 2027: tvar každého patra vymyslí generátor pro každý běh znovu (boss 1, houfy s vůdcem 2 až 3, místa 10 až 14, truhly 4, tajemství právě 1). Mapa nekreslí zem, jen zdi a objekty. Zaměřený nepřítel má jemný obrys, kroužky pod nepřáteli se ruší.
 - 1. 1. 2027: havran z ramene útočí na povel (klávesa G, stisk pravé páčky, na dotyku tlačítko). Má vlastní větev stromu společnou všem povoláním: základ, oslepení nebo otevřená rána, bez oddechu, krádež střel nebo hostina na mrtvých, druhý nálet a klíčový uzel s hejnem. Připravenost je vidět na něm: dokud krouží, čeká, když sedne na rameno, jde poslat. Kdo má i relikvii Raven, má pořád jednoho havrana: klove sám a povel ho na chvíli převezme.
 - 1. 1. 2027: druhá zbraň smí být v brašně, prohazuje se tlačítkem (Y, klávesa Q). V ruce a ve hře je vždy jen jedna. Duše schované zbraně neplatí, aby druhá zbraň nebyla povinnost, a nezaostává o víc než jeden stupeň, aby nebyla zbytečná. Ovladač: nově připojený se vybere sám, jde zvolit i ručně, rozložení písmen Xbox nebo Nintendo a nastavení si hra pamatuje pro každý ovladač.
+- 1. 1. 2027: monumentální architektura. Každé patro má dominantu, podle které ho hráč pozná: Krypty plačící anděly u vchodu do hrobky a sarkofágy, Katakomby stěny a oblouky z lebek, Katedrála anděly podél lodi, rozbitou rozetu s barevným světlem na podlaze, varhany a ukřižovaného obra nad hlavním oltářem, ves anděly napůl ve vodě, důl obra obaleného solí, huť obřím prasklým zvonem zabořeným do vlastní jámy, řetězy přes celou síň a dvěma velkými kadidelnicemi. Anděl měří přes čtyři výšky hrdiny, obr pět. Kadidelnice jde strhnout střelbou (zásah v kruhu), pára z varhan zraňuje jen mrtvé a hrdinu odtlačí, sarkofágy jdou rozbít a občas v nich někdo leží. Oltář v kapli nabízí volbu: krev za vylepšení, relikvii za body, slib (relikvie a náhodná kletba do konce běhu), nebo odejít. Modely jsou zatím z kódu, soubory z Meshy je nahradí samy.
 - 1. 1. 2027: pohyby nepřátel a hrdiny z knihovny Universal Animation Library (CC0) místo ohýbaných klipů z Meshy. Skenovaní lidé a druhé podoby bossů dostali společnou kostru s 21 kostmi a nové váhy, tvar a textury beze změny. Žádná placená služba.
-- 1. 1. 2027: síň trofejí na dvoře. Otevřený kněžištní výklenek v řadě s plotem, je vidět hned od vstupu a prázdný má dvanáct podstavců se zhaslou svící. Každý poprvé pohřbený boss tam má svou věc (krátká ukázka při návratu), u ní je počet pohřbů, nejrychlejší souboj, poslední zbraň a věta od Nell nebo Smrti. Kdo bosse pohřbil už dřív, má trofeje rovnou. Tajní bossové mají jedno společné místo bez štítku.
+- 1. 1. 2027: síň trofejí na dvoře. Otevřený kněžištní výklenek v řadě s plotem, je vidět hned od vstupu a prázdný má třináct podstavců se zhaslou svící. Každý poprvé pohřbený boss tam má svou věc (krátká ukázka při návratu), u ní je počet pohřbů, nejrychlejší souboj, poslední zbraň a věta od Nell nebo Smrti. Kdo bosse pohřbil už dřív, má trofeje rovnou. Tajní bossové mají jedno společné místo bez štítku.
 - 1. 1. 2027: dvůr při práci. Kovář brousí, přibyli obchodník, slepá jeptiška a alchymista, každý s pracovní smyčkou a tichým zvukem. Stěhují se po jednom podle postupu v příběhu. Dávají věc na jeden běh, bez nové měny a obrazovky: jeptiška šije tři noci rubáš (jednou přežije smrtelnou ránu), alchymista dává lahvičku, která něco přidá a něco vezme, obchodník půjčí 45 mincí za 15 kostí. Denní běh dary nemá, aby byl pro všechny stejný.
+- 1. 1. 2027: tři zbraně nablízko do slotu zbraně, lopata zůstává. Důvod: uživateli chyběl pocit ze zásahu a zbraň na tělo ve hře nebyla. Meč má tři údery z různých stran a třetí dorazí omráčené (počítá se jako pohřbení) a zraněné pod pětinou zdraví (od třetí úrovně zbraně pod čtvrtinou). Palice se drží nad hlavou, čím déle, tím širší otřes, a láme krunýře. Srpy doskočí k zaměřenému, otevírají krvácející rány a po úskoku udeří zezadu. Místo zásobníku roste série, plná dá silnější závěr, dech a jednou za 16 s štít. Riziko blízka vyvažuje menší zranění (o 14 až 34 %, během úderu ještě méně) a to, že údery neberou výdrž. Odemykají se za 250 zabitých, 25 pohřbených a 12 dokonalých úskoků.
+- 1. 1. 2027: čtyři velcí bossové se v polovině souboje promění (do 2,75 s, hrdina je v bezpečí, opakovanou proměnu přeskočí úskok). Model vypráví příběh: Řezník si strhne klec z hlavy, Vdově se roztrhne závoj a ze zad vyrostou kostěné nohy, Kat ztratí pláty a rozžhne se, na Zvoníka spadne zvon a sroste s ním. Co odpadlo, zůstane ležet.
+  - Druhá fáze má každá jedno pravidlo a dva nové útoky. Řezník: maska na zemi, lopata mu ji vrátí na tvář; skok a zlaté kousnutí. Vdova: poslední bodnutá noha uvízne a jde useknout; bodání a skok se sevřením. Kat: seky zůstávají v podlaze a úder do země je otevře; trojitý výpad a zlatá poprava, která po odražení podlahu zhasí. Vdovin manžel vstává už v první fázi.
+  - Nový boss Zvoník (The Toller, huť a kostnice): zvon bije v pevném rytmu, tři klepnutí a úder. Před úderem se jde schovat za žok vlny, proskočit ho, nebo ho v dobu odrazit lopatou. Ve druhé fázi tři vrácené údery otevřou zvon v jeho hrudi. Trofej Bell rope.
+  - Oprava: bossové v sestupu začínali omylem vždy s polovinou zdraví, takže první fázi nikdo neviděl. Teď začínají s celým, zmenšeným podle bosse (`BOSS_H`) a s nižším zraněním (`BOSS_U`). Změřeno robotem na 60 celých bězích: 47 % výher, souboj s bossem má medián 48 s.

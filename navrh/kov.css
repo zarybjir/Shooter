@@ -27,6 +27,11 @@ body:not(.dot) #vy:after{border-radius:0;background:repeating-linear-gradient(10
 .naboje span.plny{background:linear-gradient(90deg,#c58c42,#ffe6ab 52%,#916331)}
 .naboje[data-druh=brok] span.plny{background:linear-gradient(#e9573f 68%,#ffd486 68%);border-radius:1px}
 .naboje:is([data-druh=svice],[data-druh=hromn],[data-druh=lebk]) span.plny{background:var(--b);clip-path:polygon(50% 0,100% 52%,50% 100%,0 52%)}
+/* nablízko: série úderů místo nábojů, plná se rozsvítí */
+.naboje.rada_ span{width:4px;height:8px;border-radius:0;transform:skewX(-14deg)}
+.naboje.rada_ span.plny{background:#c9d6e2}
+#wp .naboje.plna_{border-color:#e6eef5}
+.naboje.plna_ span.plny{background:#fff}
 #wp .naboje.malo{border-color:#e35e36;color:#ffa486}
 #hud #b div{background:#160b0a;box-shadow:0 0 0 1px #110c09,0 0 0 3px #796040,0 5px 12px #000}
 #hud #b div s{background:linear-gradient(#ce6140,#8d201b 40%,#4c0908)}

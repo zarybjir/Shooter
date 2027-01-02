@@ -568,6 +568,11 @@ I would like to hear it stop. I have never heard anything of mine stop.`,{v:50,a
 r('k_marg',x=>x.pohK('marg'),`
 I heard the great one crack. From here.
 Do not apologise. She was out of tune from the first day, and nobody would tell her.`,{v:30}),
+r('k_zvonik',x=>x.pohK('zvoboss'),`
+You met the man on the rope.
+- He had the bell in him.
+I told them that it was hung too low. I told them in writing.
+He used to ring it with three knocks first, so that nobody would be frightened. I always thought that was decent of him.`,{v:30}),
 r('k_evo',x=>x.evo>0,`
 Somebody has been at this one. It went into the ground as one thing and it came out as another.
 I did not teach you that. Who taught you that?
@@ -990,6 +995,7 @@ novo:{n:'The wedding cake.',uk:'Nobody ever cut it.',nell:'I tried a bit. It was
 mernik:{n:'The Surveyor’s glass.',uk:'It turned to look at the house.',nell:'It was pointing at my window this morning. I turned it round again.',smrt:'He measured me as well. He said that I was a difficult shape.'},
 loutk:{n:'The Puppeteer’s cross.',uk:'The strings are cut. The hand has not heard yet.',nell:'It waved at me. I waved back. It seemed rude not to.',smrt:'She let them dance when they were tired. I only ever let them stop.'},
 marg:{n:'A piece of the Great Bell.',uk:'It hums when nobody is near it.',nell:'It hums at night. I hum back. We nearly have a song.',smrt:'They rang it over me until I could not hear myself knock.'},
+zvoboss:{n:'The Toller’s rope.',uk:'It still pulls back a little.',nell:'I rang it once, for supper. Nobody came. Then a great many people did.',smrt:'He rang for everyone that I came to fetch. I never thanked him for it.'},
 sbor:{n:'The hymn book.',uk:'Thirteen candles, and every one is still warm.',nell:'All the songs are about living for ever. Not one of them has an ending.',smrt:'They sang while they nailed the lid down. They were quite good.'},
 opat:{n:'The Elder’s crown.',uk:'He tied the first knot. This is what it was worth.',nell:'It is candle ends on a ring of bone. He must have looked very silly.',smrt:'He was so afraid of me. I had only come to ask the way.'},
 prvni:{n:'A handle and a spade.',uk:'They are tied together with one white thread.',nell:'One of those is yours, Dad. I would like to know which.',smrt:'You may look after it for now. I know where you live.'},
@@ -1017,5 +1023,5 @@ vyhra:[['The dead lie down, for now. The string goes deeper.',0],['Listen to tha
 // krátké popisky, zmizí, jakmile to hráč udělá; {klávesy} doplní dvurUI.js
 export const RADY={...Object.fromEntries(Object.entries(STYL).map(([k,s])=>['sy_'+k,[s.rada,1]])),
 brasna:['{vym} swaps to the weapon in the bag',1],
-dvur:['{pohyb} to walk',1],brana:['The ferryman at the stairs takes you down. {mag} to talk to him',1],jdi:['Follow the string to the open door',1],preb:['Press {strel} again inside the marked part of a reload to finish it at once',1],strel:['{strel} to shoot',1],uskok:['Red cannot be blocked. {skok} to dodge through it',1],odraz:['Gold can be sent back. {sek} to swing the shovel',1],pohrbi:['It will get up again. {sek} over the body to bury it',1],spec:['The weapon is charged. {spec} for its second attack',1],kouzlo:['{mag} to cast your spell',1],strom:['You have skill points. {strom} to spend them',1],epitaf:['An epitaph. A small skill from the one you buried, until the end of the floor',1],vydrz:['Out of breath. Stop dodging for a moment and the blue orb refills',1],kop:['The white cross marks a place to dig. {sek} on it',1],
+dvur:['{pohyb} to walk',1],brana:['The ferryman at the stairs takes you down. {mag} to talk to him',1],jdi:['Follow the string to the open door',1],preb:['Press {strel} again inside the marked part of a reload to finish it at once',1],strel:['{strel} to shoot',1],m_mec:['Every third blow is heavy. It finishes the stunned and the wounded',1],m_palc:['Hold {strel} to raise the maul, let go to bring it down',1],m_srpy:['Strike right after a dodge to hit from behind',1],uskok:['Red cannot be blocked. {skok} to dodge through it',1],odraz:['Gold can be sent back. {sek} to swing the shovel',1],pohrbi:['It will get up again. {sek} over the body to bury it',1],spec:['The weapon is charged. {spec} for its second attack',1],kouzlo:['{mag} to cast your spell',1],strom:['You have skill points. {strom} to spend them',1],epitaf:['An epitaph. A small skill from the one you buried, until the end of the floor',1],vydrz:['Out of breath. Stop dodging for a moment and the blue orb refills',1],kop:['The white cross marks a place to dig. {sek} on it',1],
 u_lov:['Only the marked ones count. Kill them and the rest lie down',1],u_obrad:['Stay inside the moving light. It fills while you stand in it',1],u_exhum:['Dig up every white cross with {sek}. The dead keep coming until you do',1],u_preziti:['Stay alive until the clock runs out. You do not have to kill anyone',1]};

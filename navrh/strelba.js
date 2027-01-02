@@ -3,11 +3,11 @@
 import{STR}from'./strelbaData.js';import{ZB}from'./zbrane.js';
 const{min,max,sqrt,hypot,sin,cos,random:R,floor}=Math,db=v=>10**(v/20);
 // z čeho je nepřítel: podle toho zní zásah, ostatní jsou maso
-const KOST='strel kostra lebka duch jezdec prvni'.split(' '),KOV='zvonik odlitek marg potap'.split(' '),DREVO='mimik loutk loutl rakvar varhanik'.split(' '),KAMEN=['solna'],VODA='plavec nafouk'.split(' ');
+const KOST='strel kostra lebka duch jezdec prvni'.split(' '),KOV='zvonik odlitek marg potap zvoboss'.split(' '),DREVO='mimik loutk loutl rakvar varhanik'.split(' '),KAMEN=['solna'],VODA='plavec nafouk'.split(' ');
 const LATKA={};for(const[l,n]of[[KOST,'kost'],[VODA,'voda'],[KAMEN,'kamen'],[DREVO,'drevo'],[KOV,'kov']])for(const k of l)LATKA[k]='d_'+n;
 export const latka=e=>LATKA[e?.k]||'d_maso';
 // čím se zbraň přebíjí
-const PREB={};for(const[n,l]of Object.entries({n_hlaven:'brok puska samo dvoj mozd hreb',n_bubinek:'revo',n_tetiva:'kuse luk harp',n_kov:'pila sekr kosa cep zvek ladi kadi pist flin bic',n_sklo:'flas slzy svice hromn lucr',n_papir:'zalm',n_kost:'zebro lebk roj cibu'}))for(const k of l.split(' '))PREB[k]=n;
+const PREB={};for(const[n,l]of Object.entries({n_hlaven:'brok puska samo dvoj mozd hreb',n_bubinek:'revo',n_tetiva:'kuse luk harp',n_kov:'pila sekr kosa cep zvek ladi kadi pist flin bic mec srpy palc',n_sklo:'flas slzy svice hromn lucr',n_papir:'zalm',n_kost:'zebro lebk roj cibu'}))for(const k of l.split(' '))PREB[k]=n;
 // doznění: venku ozvěna krajiny, jinde klenba
 const VENKU=new Set(['pole','dvur','ves']);
 // společná hlasitost střelby proti hudbě: boj i s hudbou má vyjít kolem -13 LUFS, každý vlastní výstřel hudbu o 3 dB ztiší

@@ -28,7 +28,7 @@ export class Svet{
  // je bod ve zdi nebo v zavřených dveřích?
  pev(wx,wz){const x=Math.floor(wx/TS),y=Math.floor(wz/TS);if(x<0||y<0||x>=MW||y>=MH)return true;const q=this.t[y*MW+x];return q==0||q==5||q==6||q==7}
  mist(wx,wz){const x=Math.floor(wx/TS),y=Math.floor(wz/TS);return x<0||y<0||x>=MW||y>=MH?-1:this.rm[y*MW+x]}
- generuj(patro,rez='vlny',kde=patro%3,osn=null){const kb=this.kb=rez=='kobka';srovnej(kb);this.zem.scale.y=kb?0:1;this.zem.updateMatrixWorld();this.vid=kb?new Uint8Array(MW*MH):null;this.brany=[];this.trh=[];const S=this.S=SV[kde],P=this.P=kde;this.osn=osn;this.pt=patro;this.skody=new Map;this.bourano=new Set;this.dv=[];this.ob=[];this.hroty=[];this.zar=[];this.tajne=[];this.rm.fill(-1);this.K=(kb?kobka:krajina)(this,MW,MH,patro,kde,osn);this.plan=this.K.plan||null;const t=this.t;if(!kb)for(let k=0;k<MW*MH;k++)if(t[k]&&t[k]!=6)this.rm[k]=0;Object.assign(this.m[0],{cx:this.K.cx,cz:this.K.cz});
+ generuj(patro,rez='vlny',kde=patro%3,osn=null){const kb=this.kb=rez=='kobka';srovnej(kb);this.zem.scale.y=kb?0:1;this.zem.updateMatrixWorld();this.vid=kb?new Uint8Array(MW*MH):null;this.brany=[];this.trh=[];const S=this.S=SV[kde],P=this.P=kde;this.osn=osn;this.pt=patro;this.skody=new Map;this.bourano=new Set;this.dv=[];this.ob=[];this.rozb=[];this.hroty=[];this.zar=[];this.tajne=[];this.rm.fill(-1);this.K=(kb?kobka:krajina)(this,MW,MH,patro,kde,osn);this.plan=this.K.plan||null;const t=this.t;if(!kb)for(let k=0;k<MW*MH;k++)if(t[k]&&t[k]!=6)this.rm[k]=0;Object.assign(this.m[0],{cx:this.K.cx,cz:this.K.cz});
   // venku roste tráva a mezi budovami vedou cesty s lampami
   this.venku.postav(this,P,MW,MH);if(this.plan)this.venku.je=false;mZeme.uniforms.uVen.value=this.venku.je?1:0;if(this.venku.je)for(let k=0;k<MW*MH;k++)if(!t[k])this.tem[k]=P==0?1:0;
   // rekvizity nesmí stát ve zdi, v jezírku ani na zařízení
@@ -84,13 +84,14 @@ export class Svet{
  pevT(x,z){const q=this.t[this.i(Math.floor(x/TS),Math.floor(z/TS))];return q!=1}
  plna(x,y,j){if(x<0||y<0||x>=MW||y>=MH)return true;const q=this.t[y*MW+x];return q==0||q==5||q==6||q==7||q==9||!!j&&q==8}
  // kruh proti zdem a překážkám: vrací 1 u zdi, překážku, nebo 0
- srazka(o,q,bezOb,jam){const n=this.vytlac(o,q,bezOb,jam);
+ srazka(o,q,bezOb,jam){const n=this.vytlac(o,q,bezOb,jam);/* předmět u zdi nesmí tělo zatlačit do ní */if(o.k&&n&&n!==1)this.vytlac(o,q,1,jam);
   // Kdo skončil uvnitř zdi (úskok do kouta, náraz od předmětu), vrátí se, kde naposledy stál volně, jinak na nejbližší volnou dlaždici. Bez toho tam uvízne nebo zdí projde.
   const X=Math.floor(o.x/TS),Y=Math.floor(o.z/TS);if(!this.plna(X,Y)){/* skrz roh, kde se dvě zdi dotýkají jen hranou, se neprojde */if(o.dbx!=null){const A=Math.floor(o.dbx/TS),B=Math.floor(o.dbz/TS);if(Math.abs(X-A)==1&&Math.abs(Y-B)==1&&this.plna(X,B)&&this.plna(A,Y)){o.x=o.dbx;o.z=o.dbz;return n||1}}if(!jam||!this.plna(X,Y,jam)){o.dbx=o.x;o.dbz=o.z}return n}
   if(o.dbx!=null&&Math.hypot(o.x-o.dbx,o.z-o.dbz)<4&&!this.plna(Math.floor(o.dbx/TS),Math.floor(o.dbz/TS))){o.x=o.dbx;o.z=o.dbz;return n||1}
   for(let r=1;r<9;r++){let w=null,d0=1e9;for(let b=-r;b<=r;b++)for(let a=-r;a<=r;a++)if(Math.max(Math.abs(a),Math.abs(b))==r&&!this.plna(X+a,Y+b)&&this.dl(X+a,Y+b)!=8){const d=Math.hypot(a,b);if(d<d0){d0=d;w=[X+a,Y+b]}}if(w){o.x=w[0]*TS+1;o.z=w[1]*TS+1;return 1}}return n}
  vytlac(o,q,bezOb,jam){let n=0;const x0=Math.floor((o.x-q)/TS),x1=Math.floor((o.x+q)/TS),y0=Math.floor((o.z-q)/TS),y1=Math.floor((o.z+q)/TS);for(let f=0;f<2;f++)for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){if(!this.plna(x,y,jam))continue;const a=x*TS,b=y*TS,ix=o.x>a&&o.x<a+TS,iz=o.z>b&&o.z<b+TS;if(f==0&&!ix&&!iz)continue;if(ix&&iz){const v=[[o.x-a,-1,0],[a+TS-o.x,1,0],[o.z-b,0,-1],[b+TS-o.z,0,1]].filter(c=>/* ven jen kratší stranou, jinak by roh zdi postavu protlačil skrz */c[0]<1.01&&!this.plna(x+c[1],y+c[2],jam)).sort((c,d)=>c[0]-d[0])[0]||[0,0,0];if(v[1])o.x=v[1]<0?a-q:a+TS+q;if(v[2])o.z=v[2]<0?b-q:b+TS+q;n=1;continue}const nx=Math.max(a,Math.min(a+TS,o.x)),nz=Math.max(b,Math.min(b+TS,o.z)),dx=o.x-nx,dz=o.z-nz,d=Math.hypot(dx,dz);if(d<q&&d>1e-5){o.x=nx+dx/d*q;o.z=nz+dz/d*q;n=1}}
-  if(!bezOb)for(const p of this.blizko(o.x,o.z)){if(p.plo)continue;const dx=o.x-p.x,dz=o.z-p.z,l=p.r+q;if(dx>l||dx<-l||dz>l||dz<-l)continue;const d=Math.hypot(dx,dz);if(d<l&&d>.001){o.x=p.x+dx/d*l;o.z=p.z+dz/d*l;n=p}}return n}
+  // bezOb 1 = předměty neplatí, 2 = letící: přes nízké přeletí, do velkých naráží
+  if(!bezOb||bezOb===2)for(const p of this.blizko(o.x,o.z)){if(p.plo||bezOb===2&&p.r<.7&&p.hp<1e6)continue;const dx=o.x-p.x,dz=o.z-p.z,l=p.r+q;if(dx>l||dx<-l||dz>l||dz<-l)continue;const d=Math.hypot(dx,dz);if(d<l&&d>.001){o.x=p.x+dx/d*l;o.z=p.z+dz/d*l;n=p}}return n}
  vidi(ax,az,bx,bz){const l=Math.hypot(bx-ax,bz-az),n=Math.ceil(l/.55);for(let i=1;i<n;i++)if(this.pev(ax+(bx-ax)*i/n,az+(bz-az)*i/n))return false;return true}
  // vede přímá cesta mimo propast?
  suse(ax,az,bx,bz){const l=Math.hypot(bx-ax,bz-az),n=Math.ceil(l/.7);for(let i=1;i<n;i++){const q=this.dl((ax+(bx-ax)*i/n)/TS|0,(az+(bz-az)*i/n)/TS|0);if(q==8||q==9)return false};return true}
@@ -124,7 +125,7 @@ export class Svet{
   for(const z of bliz(V(naF?this.pas.zdiF:this.pas.zdi)))if(nb(z.x,z.z)&&!this.bourano.has(this.i(z.x/2|0,z.z/2|0))){if(z.F&&(z.x+z.z)%4==0)this.d.sut.dej(z.x+Math.sin(z.a)*1.03,0,z.z+Math.cos(z.a)*1.03,1,0,z.a);if(z.F)this.d['z'+p+z.n].dejB(z.x,0,z.z,1,z.a,z.sy,z.c);else if(z.b)this.d[z.n].dejB(z.x,0,z.z,1,z.a,1,z.c);else{let s=1;if(z.ni){const[q,H]=vnitr(p,z.n,z.x,z.z,this.C.G.h);s=q;this.d['z'+p+'hT']?.dejB(z.x,H,z.z,1,((z.x*7+z.z*3)%4)*PI/2,1,z.c)}this.d['z'+p+z.n].dejB(z.x,0,z.z,1,z.a||0,s,z.c)}}
   {const h=this.C.G.h;for(const q of bliz(V(this.pas.vrch)))if(nb(q.x,q.z)){const v=naF?this.vysoka(q)?VB:1:q.n=='hR'?vyskaV({...q,a:Math.cos(q.a+PI/4)>0?0:PI},h):vyskaV(q,h);if(v>.02)this.d['z'+p+q.n].dejB(q.x,0,q.z,1,q.a,v,q.c)}}
   if(naF)for(const q of this.str)if(nb0(q.x,q.z,5)&&q.k.some(k=>vi[k]))this.d['strop'+p].dejB(q.x,q.k.some(k=>this.rm[k]==this.mb)?VYV[p]*(VB-1):0,q.z,1,0,1,q.c);
-  if(this.plan)kresliPlan(this,naF,nb0,sv,spr,t,V,bl);
+  this.zab=[cx,cz,hw,hh];if(this.plan)kresliPlan(this,naF,nb0,sv,spr,t,V,bl);
   this.venku.kresli(this,naF,nb0,sv,spr,t,p);
   for(const o of V(this.pas.deko))if(nb(o.x,o.z))this.d[o.n].dej(o.x,o.y,o.z,o.s,0,o.a);
   // zátiší u zdí a nejbližší mozaiky
@@ -155,7 +156,7 @@ export class Svet{
      bludne++;
     }
    }
-   const h=q.tres>0?Math.sin(q.tres*90)*.06:0;{if(q.typ=='hrob')kresliHrob(this.C,this,q,sv,bl(q.x,q.z));else this.d[q.typ].dej(q.x+h,0,q.z,q.s,0,q.ry,h+FY.kyv(q.x,q.z))}if(q.vyb){
+   const h=q.tres>0?Math.sin(q.tres*90)*.06:0;{if(q.typ=='hrob')kresliHrob(this.C,this,q,sv,bl(q.x,q.z));else this.d[q.typ].dej(q.x+h,0,q.z,q.s,q.nx||0,q.ry,h+FY.kyv(q.x,q.z)+(q.nz||0))}if(q.vyb){
     const l=q.typ=='lampa',y=(l?2.16:q.typ=='svicen'?1.56:1)*q.s,b=bl(q.x,q.z)*FY.jas(q.x,q.z);
     sv.dej(q.x,q.z,6.8,l?'#ff8b38':this.S.svit,1.32*b,y);
     if(l)spr.dej(q.x,y,q.z,1.66*q.s,0,14,'#ff832a',.19*b,1);

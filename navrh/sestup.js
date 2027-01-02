@@ -1,6 +1,6 @@
 import{povys}from'./obri.js';
 // Sestup kobkou: vstup do místností, mříže, souboje v nich, odměny, klíče, tajné místnosti a cesta dolů. Rozvržení patra dělá kobka.js.
-import{pribuzny}from'./tajemstvi.js';import{svet}from'./seminko.js';import{tlak_,TEMPO,mira,sin,cos,atan2,hypot,PI,min,max,R,floor,round,los,D,mich,vaha}from'./pomoc.js';import{ruch,zvuk}from'./zvuk.js';import{E}from'./nepratele.js';import{VLNY}from'./vlny.js';import{BOJ}from'./kobka.js';import{ODM}from'./posily.js';import{ZMENY,slozMn}from'./zmeny.js';import{UKOL}from'./ukoly.js';import{ul}from'./ulozeni.js';import{SINE}from'./sine.js';import{kap,maKus,dalsiStrana,poleOtevreno}from'./skutky.js';import{BOSSI,kusy}from'./farnost.js';import{dalsiUd,UD}from'./udalosti.js';import{PATRA,KUSY,OSOBY,ZVONI,osoba}from'./farnost.js';
+import{pribuzny}from'./tajemstvi.js';import{svet}from'./seminko.js';import{tlak_,TEMPO,mira,sin,cos,atan2,hypot,PI,min,max,R,floor,round,los,D,mich,vaha,BOSS_H}from'./pomoc.js';import{ruch,zvuk}from'./zvuk.js';import{E}from'./nepratele.js';import{VLNY}from'./vlny.js';import{BOJ}from'./kobka.js';import{ODM}from'./posily.js';import{ZMENY,slozMn}from'./zmeny.js';import{UKOL}from'./ukoly.js';import{ul}from'./ulozeni.js';import{SINE}from'./sine.js';import{kap,maKus,dalsiStrana,poleOtevreno}from'./skutky.js';import{BOSSI,kusy}from'./farnost.js';import{dalsiUd,UD}from'./udalosti.js';import{PATRA,KUSY,OSOBY,ZVONI,osoba}from'./farnost.js';
 const TS=2,PECETI=3;
 export const JMENA={start:'Entrance',poklad:'Treasury',kram:'Peddler',udalost:'Encounter',oltar:'Blood altar',studna:'Well',tajna:'Hidden chamber',vedl:'Side floor',boss:'The last room',straz:'Guardian',ukol:'Trial',boj:'Hall'};
 export function sestup(C){
@@ -43,12 +43,12 @@ function odkryj(m){const S=C.S,G=C.G;if(m.vid)return;m.vid=m.zn=1;S.odkryj(dlazd
  if(S.plan)C.pl.rozsvit(m,m.x,m.z);for(const h of m.dv){const o=h.a==m?h.b:h.a;if(h.tajna&&!h.vid)continue;o.zn=1;h.vid=1;if(S.plan)continue;const xs=h.k.map(k=>k%92),ys=h.k.map(k=>k/92|0);S.odkryj(h.k,min(...xs),min(...ys),max(...xs),max(...ys))}}
 function vstup(m){const G=C.G,h=G.h,S=C.S;G.m=m;if(m.stav=='boj')return;if(!m.vid){if(!S.vid[dlazd(m)[0]])S.odk={m:m.id,x:h.x,z:h.z,t:S.cas()};odkryj(m);if(m.typ=='tajna'){G.tajnych=(G.tajnych||0)+1;ruch('tajna');C.ui.vzal('Hidden chamber',true)}}C.ui.mapaK?.();if(m.stav=='nova'&&!m.plan)zacniBoj(m)}
 // ---------- souboj v místnosti ----------
-function zacniBoj(m){const G=C.G,S=C.S,h=G.h;if(m.typ=='boss')G.bossZ=ul.vid.n&&{[G.bossK]:ul.vid.n[G.bossK=='novo'?'zenich':G.bossK]>0};m.stav='boj';G.mb=m;for(const g of S.brany)if(g.m==m){g.zav=1;zav(g,1)}S.pole(h.x,h.z,1);ruch('mriz');C.otres(.4);
+function zacniBoj(m){const G=C.G,S=C.S,h=G.h;if(m.typ=='boss')/* koho už hráč pohřbil, má povahu; G.bossZ je něco jiného, rozzuřený boss ze setkání */G.bossV=ul.vid.n&&{[G.bossK]:ul.vid.n[G.bossK=='novo'?'zenich':G.bossK]>0};m.stav='boj';G.mb=m;for(const g of S.brany)if(g.m==m){g.zav=1;zav(g,1)}S.pole(h.x,h.z,1);ruch('mriz');C.otres(.4);
  G.zmena=G.pristi||m.zm||null;G.pristi=null;const mn=slozMn(G),vi=tlak_(G.vi),boss=m.typ=='boss';if(G.x2p&&!boss){G.x2p=0;m.x2=1}const nov=G.prvni==1&&!G.mistC&&!boss;G.V={n:m.n,boss,h:nov?{drobek:1}:m.tm.h,tt:nov?{kostra:1}:m.tm.t,t:0,ko:0,d:30};G.boj={zas:0};G.stav='hra';G.konV=0;zvuk.klid=false;zvuk.hraje=true;zvuk.tempo=1+min(.14,vi*.008);
  for(const w of h.zbr){w.nab=w.s.nab;w.pre=0}C.vy.vrat(999);h.inv=max(h.inv,.7);G.body=G.body.filter(b=>b.m!=m||b.typ!='odmena');
  const sir=(m.sir>1?1.8:1.4)*(G.prvni==1?.65:1);m.b={H:boss?1e9:(27+11*vi+.1*vi*vi)*mn.n*sir*G.ob.n,T:boss?0:(5+3.7*vi)*sir*G.ob.n,cap:min(42,round(TEMPO.strop*(20+2.7*vi)*mn.n*G.ob.n)),t:.5,kolo:0,hot:0};// první běh: v první síni jen pár plazivců a jeden šermíř, ve druhé polovina, ať se dá v klidu naučit ovládání
  if(nov){m.b.H=14;m.b.T=E.kostra.c*.9;m.b.cap=5}else if(G.prvni==1&&!boss){m.b.cap=9;m.b.T*=.6}
- if(boss){const q=misto(m,9);G.boss=povys(C.vyvolej(G.bossK,q[0],q[1],1.4),m);if(!G.bud&&p6(G)){for(const e of[G.boss,G.boss.druh])if(e){e.hp=e.max*=.85;e.t=2.6}C.ui.vzal('Still half asleep',true)}if(mn.zur||G.bossZ){G.boss.hp=G.boss.max*.499;G.bossZ=0}m.b.cap=round(m.b.cap*.34);ruch('boss');zvuk.tempo=1.08;C.ui.boss(G,OSOBY[G.bossK][0],C.vetaP(G.boss)||OSOBY[G.bossK][1]);G.ukol=null;C.zv.zacatek(m)}
+ if(boss){const q=misto(m,9);G.boss=povys(C.vyvolej(G.bossK,q[0],q[1],1.4),m);if(!G.bud&&p6(G)){for(const e of[G.boss,G.boss.druh])if(e){e.hp=e.max*=.85;e.t=2.6}C.ui.vzal('Still half asleep',true)}/* obě fáze dohromady mají trvat minutu až dvě */for(const e of[G.boss,G.boss.druh,G.boss.leva])if(e){e.hp=e.max*=BOSS_H[G.bossK]??.66;/* první fáze je kratší než druhá */e.pf=e.pf||.58}if(mn.zur||G.bossZ){G.boss.hp=G.boss.max*.499;G.bossZ=0}m.b.cap=round(m.b.cap*.34);ruch('boss');zvuk.tempo=1.08;C.ui.boss(G,OSOBY[G.bossK][0],C.vetaP(G.boss)||OSOBY[G.bossK][1]);G.ukol=null;C.zv.zacatek(m)}
  else{if(nov)m.uk=null;const typ=m.uk||'vycisti';C.uk.zacni(typ,{misto:(od,o)=>misto(m,od,o||h),t:m.tm.t},{d:typ=='obrad'?13+min(6,vi*.4):typ=='preziti'?22+min(14,vi):0});C.ui.nadpis(m.si?SINE[m.si].n:m.n);if(m.si&&!(G.siV||(G.siV={}))[m.si]){G.siV[m.si]=1;G.casy.push({t:1.4,f:()=>C.ui.vzal(SINE[m.si].p)})}if(m.typ=='straz'||mn.straz)for(let i=0;i<(m.typ=='straz'?1:0)+mn.straz*(m.typ=='straz'||G.zmena=='lov'?1:0);i++)strazce(m)}
  if(!boss)C.zv.zacatek(m);if(G.zmena)C.ui.vzal(ZMENY[G.zmena].n+': '+ZMENY[G.zmena].p,true);else if(m.uk)C.ui.vzal(UKOL[m.uk][0],true);C.Q.boj();C.ui.hud(G)}
 function strazce(m){return svet('straz'+C.G.patro+'.'+m.id+'.'+(m.stN=(m.stN||0)+1),()=>strazce_(m))}
@@ -77,7 +77,7 @@ function hotovoBoj(m){const G=C.G,S=C.S;uklid(m);C.obch.vynos();const u=[m.x,m.z
  G.ukol=null;C.ui.mapaK?.();C.ui.hud(G)}
 // co se stane, když hrdina dokončí stání v kruhu
 function kruh(b){const G=C.G,h=G.h,m=b.m;if(b.typ=='kram'){b.uz=1;b.p=0;ruch('paka');C.obch.otevriKram(b);return true}
- if(b.typ=='udalost'){b.uz=1;b.p=0;C.obch.otevriUd(b);return true}
+ if(b.typ=='udalost'||b.typ=='oltar'&&b.u){b.uz=1;b.p=0;C.obch.otevriUd(b);return true}
  if(b.typ=='zvl'){b.p=0;b.uz=1;ruch('paka');b.f?.(b);return true}
  if(b.typ=='deko')return true;
  if(b.typ=='sestup'){b.pryc=1;dolu(b.kam);return true}

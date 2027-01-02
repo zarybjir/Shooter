@@ -104,8 +104,11 @@ dokonaly(){if(u('ps_usk')&&boj())radit(1)},
 vystrel(w){const G=C.G,s=S(),g=s.g||0;let m=1;if(w.nab<=0){s.po=G.t+max(.35,w.s.t);m*=1+.08*g;if(u('ps_pos')&&g>=3)w.prv=1}if(u('ps_max')&&g>=5&&boj()&&(s.vN=(s.vN||0)+1)%3==0)G.casy.push({t:.05,f:()=>C.salva(w,G.h.a,.8)});return m},
 zabiti(e,a,o){const s=S(),w=C.zb();if(s.po>C.G.t&&C.strz?.w==w&&boj()){s.po=0;radit(1);if(u('ps_zab')&&w.pre>0){w.pre=0;w.nab=w.s.nab;ruch('nabito')}}},
 tempo(){return 1+.09*(S().g||0)},beh(){return 1+.035*(S().g||0)},prebiti(){return 1+.05*(S().g||0)},
-zraneni(){const s=S();if(!boj())return;if(u('ps_ran')&&!s.prR){s.prR=1;return}radit(-1)},
-krok(dt){const s=S(),w=C.zb();if(w.pkZ!==s.pkZ){const prv=s.pkZ===undefined&&s.pkW!==w;s.pkZ=w.pkZ;if(!prv&&s.pkW===w&&!u('ps_min')&&boj())radit(-1);s.pkW=w}if(s.g>0&&(s.gt-=dt*(boj()?1:.5))<=0){s.g--;s.gt=3;s.gT=C.G.t;s.gS=-1}}};
+zraneni(){const s=S();s.raT=C.G.t+.1;if(!boj())return;if(u('ps_ran')&&!s.prR){s.prR=1;return}radit(-1)},
+krok(dt){const G=C.G,h=G.h,s=S(),w=C.zb();
+ // zbraň nablízko se nepřebíjí: převod dá závěr při plné sérii (série se jím vybije) a odražený zlatý útok
+ if(mel(w)&&boj()){if((s.ry||0)>9.9&&(h.ryt||0)<3.1&&!(s.raT>G.t))radit(1);if((G.odr||0)>(s.od??G.odr??0))radit(1)}s.ry=h.ryt||0;s.od=G.odr||0;
+ if(w.pkZ!==s.pkZ){const prv=s.pkZ===undefined&&s.pkW!==w;s.pkZ=w.pkZ;if(!prv&&s.pkW===w&&!u('ps_min')&&boj())radit(-1);s.pkW=w}if(s.g>0&&(s.gt-=dt*(boj()?1:.5))<=0){s.g--;s.gt=3;s.gT=C.G.t;s.gS=-1}}};
 // ---------- Bell ringer: dozvuk ----------
 // s.t0 kdy zvon udeřil, s.kon kdy dozní, s.ch kolikátý dozvuk v řadě, e.rez dokdy nepřítel zní
 const SIR=()=>.25*(u('zv_sir')?1.5:1),NEJ=()=>3+(u('zv_dl')?1:0),PODIL=()=>u('zv_pul')?.5:.33;
@@ -115,7 +118,7 @@ T.zvonik={
 boj(){const w=C.zb();w.zar=max(w.zar,min(70,C.zarM(w)));S().kon=0},
 cenaV(k){return k=='spec'&&zni()?.3:1},
 silaS(){const s=S();s.vd=zni()?1:0;return s.vd?[.72,.86,1,1.15][min(3,s.ch||0)]:1},
-special(){const G=C.G,h=G.h,s=S(),w=C.zb();if(!boj())return;if(s.vd){s.ch=(s.ch||0)+1;umi();hot('zvonek',1+.3*s.ch);C.otres(.3+.1*s.ch);if(u('zv_kou'))h.mg=h.mg.map(t=>max(0,t-3));if(u('zv_nab')){w.nab=w.s.nab;w.pre=0}if(u('zv_str'))G.kul=G.kul.filter(k=>D(k,h)>5.5);if(u('zv_omr'))for(const e of kol(h,4.6))omr(e,.9)}else s.ch=0;s.vd=0;s.t0=G.t;s.nB=0;s.sum=0;s.kon=G.t+DOBA_Z*3.35;
+special(){const G=C.G,h=G.h,s=S(),w=C.zb();if(!boj())return;if(s.vd){s.ch=(s.ch||0)+1;umi();hot('zvonek',1+.3*s.ch);C.otres(.3+.1*s.ch);if(u('zv_kou'))h.mg=h.mg.map(t=>max(0,t-3));if(u('zv_nab')&&!mel(w)){w.nab=w.s.nab;w.pre=0}if(u('zv_str'))G.kul=G.kul.filter(k=>D(k,h)>5.5);if(u('zv_omr'))for(const e of kol(h,4.6))omr(e,.9)}else s.ch=0;s.vd=0;s.t0=G.t;s.nB=0;s.sum=0;s.kon=G.t+DOBA_Z*3.35;
  if(s.ch<NEJ())w.zar=min(C.zarM(w),w.zar+.42*C.zarC());for(const e of kol(h,8.5))rozezni(e,DOBA_Z*3.4)},
 hitLop(e){if(u('zv_lop'))rozezni(e,5)},
 krok(){const G=C.G,h=G.h,s=S();if(!boj()){s.kon=0;return}const t=G.t;for(const e of G.foes){if(e.st=='omr'&&!e.dead&&!e.klam&&!(e.rez>t+1)&&s.kon>t&&D(e,h)<11)rozezni(e,2.5);if(e.rez>t&&ziva(e)){const q=(e.rH??e.hp)-e.hp;if(q>0)s.sum=(s.sum||0)+min(q,e.max*.4);e.rH=e.hp}}
@@ -159,7 +162,7 @@ function prohra(hit){const s=S();if(!s.st)return;s.st=0;s.za=s.zi=s.bo=0;s.prT=C
 T.kramar={
 boj(){if(u('km_zac'))vsad(1)},konec(){S().st=0},
 vystrel(w){const s=S();if(!s.st)return 1;if(s.st>2&&u('km_vys')&&(s.vN=(s.vN||0)+1)%4==0)w.prv=1;jiskraM();return 1+[0,.5,.85,1.3][s.st]},
-zabiti(e,a,o){const G=C.G,s=S();if(!s.st||!boj()||e.k=='lihen')return;const p=e.boss?9:e.elit?5:e.mala?1:2.6;s.bo+=p;s.t=min(s.tM,s.t+(u('km_pro')?2:1));const n=max(1,round(s.za*.13*p));s.zi+=n;C.hodM(e.x,e.z,n/max(.3,G.mn.mince));if(u('km_nab')){const w=C.zb();w.nab=min(max(w.nab,w.s.nab),w.nab+Math.ceil(w.s.nab/2));w.pre=0}
+zabiti(e,a,o){const G=C.G,s=S();if(!s.st||!boj()||e.k=='lihen')return;const p=e.boss?9:e.elit?5:e.mala?1:2.6;s.bo+=p;s.t=min(s.tM,s.t+(u('km_pro')?2:1));const n=max(1,round(s.za*.13*p));s.zi+=n;C.hodM(e.x,e.z,n/max(.3,G.mn.mince));if(u('km_nab')&&!mel(C.zb())){const w=C.zb();w.nab=min(max(w.nab,w.s.nab),w.nab+Math.ceil(w.s.nab/2));w.pre=0}
  if(s.bo>=4+2*s.st){/* bank: sázka končí výhrou a přijde najatá pomoc */const st=s.st;s.st=0;s.vyT=G.t;s.za=s.zi=0;hot('nabitoS',1.5);C.ui.vzal?.('The house pays');C.hodM(G.h.x+R()-.5,G.h.z-1,2+2*st);if(!G.klon?.st)G.klon={t:(4+1.5*st)*(u('km_dva')?2:1),k:.5+.1*st,w:C.zb(),x:G.h.x,z:G.h.z,kad:0,a:G.h.a,ba:[.94,.86,.68,.45]};ruch('duh')}},
 zraneni(){const s=S();if(!s.st)return;if(u('km_ztr')&&s.st>1){s.st--;ruch('zlomek')}else prohra(1)},
 krok(dt){const s=S();if(s.st>0&&(s.t-=dt)<=0)prohra()}};
@@ -168,6 +171,8 @@ const jiskraM=()=>{const h=C.G.h;if(!C.sim&&R()<.6)C.jiskry(h.x+sin(h.a)*1.2,1.2
 const SB=C.sb=sbor(C,{u,sl,boj,ziva,kol,umi,hot,omr});T.medium=SB.haky;
 // ---------- společné ----------
 const haky={};for(const k of HACKY)haky[k]=(...x)=>{const t=T[C.G.rem],f=t?.[k];return f&&(!C.G.dvur||CISLA.has(k))?f.apply(t,x):CISLA.has(k)?1:undefined};
+// proměna bosse (G.prom): svět stojí, proto se zastaví i odpočty mechanik; duchové jen stojí u hrdiny
+{const kr=haky.krok;haky.krok=(dt,dw)=>{const G=C.G;if(G.prom&&!G.dvur){const s=S();for(const k of['t0','kon','rt','zaT'])if(s[k]>0)s[k]+=dw;if(G.h.rytT>0)G.h.rytT+=dw;s.ry=G.h.ryt||0;if(G.rem!='medium')return}return kr(dt,dw)}}
 // výbuch zbraně platí jako její zásah (koule, lebky a hmoždíř nezasahují střelou, ale až výbuchem)
 haky.vybuch=(x,z,r,d,o)=>{const t=T[C.G.rem],w=C.zb();if(!t?.zasah||o.zly||!o.s||o.s!==w?.s||C.G.dvur)return;const q={bum:1};for(const e of kol({x,z},r))t.zasah(e,q,0,w)};
 // kouzla, která sama nesou živel
@@ -176,9 +181,9 @@ return{haky,T,S,kusu,styl:()=>STYL[C.G.rem],prvek,vsad,cenaS,doba,zni,nej:NEJ,ma
  zarK:()=>C.G.rem=='zvonik'&&C.G.h&&!C.G.dvur&&zni()?.4:1,cd:()=>C.G.rem=='vdovec'?.8:1,
  kouzlem(id,tref){if(C.G.rem!='vdovec'||!KZ[id])return;for(const e of tref)if(!e.dead)prvek(e,KZ[id],1.25)},
  // rada v prvním boji: kdy ji ukázat a kdy už ji hráč umí
- rad(){const G=C.G,h=G.h,s=S(),r=G.rem,bl=d=>G.foes.some(e=>ziva(e)&&D(e,h)<d);return r=='posel'?C.zb().pre>0&&C.zb().s.pre>=.3:r=='zvonik'?s.kon>G.t:r=='vdovec'?G.foes.some(e=>e.zn):r=='kramar'?G.mince>=cenaS(1)&&bl(9):r=='medium'?!!G.sbor?.length:bl(4)},umi(){return C.G.rem=='medium'?S().posN>0:(C.G.syN||0)>0},
+ rad(){const G=C.G,h=G.h,s=S(),r=G.rem,bl=d=>G.foes.some(e=>ziva(e)&&D(e,h)<d);return r=='posel'?!mel(C.zb())&&C.zb().pre>0&&C.zb().s.pre>=.3:r=='zvonik'?s.kon>G.t:r=='vdovec'?G.foes.some(e=>e.zn):r=='kramar'?G.mince>=cenaS(1)&&bl(9):r=='medium'?!!G.sbor?.length:bl(4)},umi(){return C.G.rem=='medium'?S().posN>0:(C.G.syN||0)>0},
  // tlačítko havrana: sázka nebo duchové; havran letí jako posel povelu zároveň
- ma:()=>C.G.rem=='medium'||C.G.rem=='kramar',povel(){const r=C.G.rem;return r=='medium'?SB.povel():r=='kramar'?vsad():false},
+ ma:()=>C.G.rem=='medium'||C.G.rem=='kramar',povel(){const r=C.G.rem;if(C.G.prom)return false;return r=='medium'?SB.povel():r=='kramar'?vsad():false},
  // ukazatel tlačítka: [podíl, číslo, jde použít]
  tlac(){const G=C.G,s=S();if(G.rem=='medium')return[0,G.sbor?.length>=SB.nej()||G.t-(s.poT??-9)<1.6?String(G.sbor?.length||''):'',!!G.sbor?.length,s.roz>0?'hvezda':'kl_sbo'];const n=min(3,(s.st||0)+1),c=cenaS(n);return[s.st?1-s.t/s.tM:0,s.st>2?'':String(c),s.st<3&&G.mince>=c,'mince']}}}
 // váha nabídky: zbraně a posily, které k povolání sednou

@@ -15,6 +15,7 @@ novo:['Best man','Larger dead come in pairs.','Bury the Newlyweds',{kl:['dvojice
 mernik:['Boundary dispute','A string ties you to the place where the fight began.','Bury the Surveyor',{kl:['kul']},['bosek',1,'mernik'],['Brass ruler','Start with the Surveyor’s chain',rel('retizek')]],
 loutk:['Stage hands','Firing for 3 s without a pause jams the weapon for a second.','Bury the Puppeteer',{kl:['jednaruka']},['bosek',1,'loutk'],['Wooden finger','Start with the Cut strings',rel('nitky')]],
 marg:['Noise complaint','The bell rings every 18 s and the dead speed up.','Bury the Great Bell',{kl:['zvonec']},['bosek',1,'marg'],['Cotton wool','Start with the Bell shard',rel('puklina')]],
+zvoboss:['Full peal','The bell rings every 18 s and the dead speed up. Every fight begins without charge.','Bury the Toller',{kl:['zvonec','prazdne']},['bosek',1,'zvoboss'],['Frayed end','Start with the Bell rope',rel('provazZ')]],
 sbor:['Late for service','Hands reach out much sooner when you stand still.','Bury the Congregation',{kl:['ruce']},['bosek',1,'sbor'],['Hymn number','Start with the List of names',rel('zapis')]],
 cisto:['White gloves','','Clear 4 halls without a scratch',{},['cisto',4],['White gloves','Start with 2 shields',(H,G)=>{G.h.stit=2}]],
 sklo:['Handle with care','Half the health. Every burial gives a shield.','Clear 8 halls',{kl:['sklo']},['mist',8],['Straw padding','+8 health',st('zivot',8)]],
@@ -53,7 +54,7 @@ hlub5:['The long way down','Win, then keep digging.','Reach depth 3 of the Long 
 hlub10:['Below the map','Win, then keep digging.','Reach depth 8 of the Long Night',{},['hlub',8],['Lead weight','Start with a cursed relic and +15 health',H=>{H.relikvie(3);H.stat('zivot',15)}]],
 desatek:['Tithe','Every staircase takes one of your relics.','Win a run',{kl:['desatek']},['vyh',1],['Collection plate','Start with the Empty reliquary',rel('schranka')]],
 smrt:['A knock at the door','Two shadows and Paid in blood.','Win a run',{kl:['stinboss','krev']},['vyh',1],['Doorknob','Once per run, a lethal wound leaves you with 1 health',(H,G)=>{G.andel0=1}]]};
-export const PORADI=['kopani','cisto','reznik','dav','lopata','tma','brok','spech','kopac','ticho','odraz','nastroje','vdova','posel','sklo','promeny','chudak','potap','obri','zvonik','novo','luky','neklid','sbirka','kat','bohac','vdovec','mernik','ohne','kouzla','loutk','rostou','hrobnik','zvony','marg','bezlopaty','kramar','sklon','sbor','ja','medium','omen','hodina','hlub5','sam','desatek','hlub10','smrt'];
+export const PORADI=['kopani','cisto','reznik','dav','lopata','tma','brok','spech','kopac','ticho','odraz','nastroje','vdova','posel','sklo','promeny','chudak','potap','obri','zvonik','novo','luky','neklid','sbirka','kat','bohac','vdovec','mernik','ohne','kouzla','loutk','rostou','hrobnik','zvony','marg','zvoboss','bezlopaty','kramar','sklon','sbor','ja','medium','omen','hodina','hlub5','sam','desatek','hlub10','smrt'];
 const z=()=>ul.zak||(ul.zak={hot:{},akt:null,pam:null,n:0});
 const zbyva=()=>PORADI.filter(k=>!z().hot[k]);
 // tři zakázky: po splnění nebo výměně se nabídka posune; povolání a zbraně, které hráč nemá, čekají

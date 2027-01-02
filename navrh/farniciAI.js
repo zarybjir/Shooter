@@ -8,7 +8,7 @@ export const EF2={
  opat:{hp:400,r:1.1,v:3.2,s:1.75,boss:1,u:5,n:'Elder'},
  prvni:{hp:520,r:.6,v:6.4,s:1.25,boss:1,u:6,arm:.1,n:'Death'},...ET};
 export const DAL2=['rybar'];
-export function farniciAI(C,F){const{nepr,toc,jdi,vol,nap,odd,lah,pruh,pap,kul,zmiz,okraj,faze,misto,trhliny}=F,B_=()=>C.obdel(),sila=()=>mira('hp',C.G.vi);
+export function farniciAI(C,F){const{nepr,toc,jdi,post,cekej,vol,nap,odd,lah,pruh,pap,kul,zmiz,okraj,faze,misto,trhliny}=F,B_=()=>C.obdel(),sila=()=>mira('hp',C.G.vi);
 // ---------- nebezpečné úsečky a kruhy: řetěz, stuha, tah ruky, zástup lidí. AI je obnovuje každý krok ----------
 const cara=(e,id,o)=>{const G=C.G,l=G.cary||(G.cary=[]);let q=l.find(q=>q.od==e&&q.id==id);if(!q)l.push(q={od:e,id,t:0,s:0});Object.assign(q,o);q.t=.07;return q};
 function krokCary(dt){const G=C.G,h=G.h;if(!G.cary?.length)return;for(const q of G.cary){q.t-=dt;q.s+=dt;if(q.nab>0||q.od.dead||h.sk>0)continue;if(vCare(q,h.x,h.z,.24))C.rana(q.r?q.x:(q.ax+q.bx)/2,q.r?q.z:(q.az+q.bz)/2,q.u||3)}G.cary=G.cary.filter(q=>q.t>0)}
@@ -48,17 +48,18 @@ const PODPIS={
  mernik(){sachovnice(R()<.5?1:0,.9,0)},
  loutk(){const h=C.G.h;for(let i=0;i<4;i++)lah('dlan',h.x+h.vx*.25*i+(i?R()*5-2.5:0),h.z+h.vz*.25*i+(i?R()*5-2.5:0),.75+i*.3,{r:2})},
  marg(e){const h=C.G.h,a=atan2(h.x-e.x,h.z-e.z);for(let i=0;i<3;i++)C.G.casy.push({t:.3+i*.7,f:()=>{C.G.vlny.push({x:e.x,z:e.z,r:.8,v:6.4,m:16,h:0,mez:a+(R()-.5)*1.8,ms:.5,zv:1});ruch('zvonek')}})},
+ zvoboss(e){const G=C.G,h=G.h,a=atan2(h.x-e.x,h.z-e.z);for(let i=0;i<3;i++)pruh(e.x,e.z,a+[-.34,.34,0][i],13,1.5,.7+i*.3,{nab:i*.3});ruch('bic')},
  sbor(e){const h=C.G.h;e.prs={x:h.x,z:h.z,t:2.8,m:R()*6}}};
 const sachovnice=(p,t,na)=>{const o=mist(),n=Math.max(4,Math.round((o.x1-o.x0)/6)),m=Math.max(3,Math.round((o.z1-o.z0)/6)),w=(o.x1-o.x0)/n,v=(o.z1-o.z0)/m;for(let i=0;i<n;i++)for(let j=0;j<m;j++)if((i+j)%2==p)pruh(o.x0+i*w+.12,o.z0+(j+.5)*v,PI/2,w-.24,v-.24,t,{nab:na})};
 const kleci=e=>e.st=='kleci',par=(e,n)=>e.druh&&!e.druh.dead&&!kleci(e.druh);
 const AI2={
 // Rybář: vábnička dopadne k nohám, kdo na ní stojí, toho přitáhne. Vlasec se pak navine zpátky a sekne.
-rybar(e,dt,d,a,c){const G=C.G,h=G.h;if(e.st=='jde'){toc(e,a,dt);okraj(e,!c.vi?c.sm:d<6?a+PI:d>10.5?c.sm:a+PI/2*e.sm);e.nav=null;if(e.t<0&&c.da&&c.vi&&d<13){if(d<2.8)nap(e,.42,3,true,'bidlo');else{e.nav={x:h.x+h.vx*.32,z:h.z+h.vz*.32,p:0};lah('hacek',e.nav.x,e.nav.z,.66,{r:1.2,nic:1});nap(e,.66,0,false,'hod')}}}
+rybar(e,dt,d,a,c){const G=C.G,h=G.h;if(e.st=='jde'){toc(e,a,dt);post(e,d,a,c,5.5,10.5);e.nav=null;if(e.t<0&&c.da&&c.vi&&d<13){if(d<2.8)nap(e,.42,3,true,'bidlo');else{e.nav={x:h.x+h.vx*.32,z:h.z+h.vz*.32,p:0};lah('hacek',e.nav.x,e.nav.z,.66,{r:1.2,nic:1});nap(e,.66,0,false,'hod')}}}
  else if(e.st=='nap'){if(e.ut=='bidlo'){toc(e,a,dt,e.t>.13?12:0);if(e.t<=0){e.st='utok';e.t=.16;ruch('sek')}return}e.a+=uh(atan2(e.nav.x-e.x,e.nav.z-e.z)-e.a)*min(1,dt*9);e.nav.p=1-max(0,e.t)/e.nt;if(e.t<=0){const n=e.nav;ruch('cink');if(hypot(h.x-n.x,h.z-n.z)<1.2&&h.sk<=0&&C.rana(n.x,n.z,2)){const b=atan2(e.x-h.x,e.z-h.z);h.vx=sin(b)*36;h.vz=cos(b)*36;e.nav=null;nap(e,.4,3,true,'bidlo');return}const b=atan2(e.x-n.x,e.z-n.z);pruh(n.x,n.z,b,max(1,hypot(e.x-n.x,e.z-n.z)-.6),.8,.5,{od:e,zl:1});e.st='navij';e.t=.85}}
  else if(e.st=='navij'){if(e.nav&&e.t<.12)e.nav.p=max(0,e.nav.p-dt*8);if(e.t<=0){e.nav=null;if(e.elit&&e.i++<1){e.st='jde';e.t=-.1}else vol(e,1.5)}}
  else{e.wx=sin(e.a)*12;e.wz=cos(e.a)*12;if(!e.zas&&d<1.8){e.zas=1;if(C.uder(e)=='par')return}if(e.t<=0)odd(e,.7)}},
 // Plavec: na suchu se vrhá kraulem po zemi, za přílivu je z něj jen vlna na hladině
-plavec(e,dt,d,a,c){const G=C.G,h=G.h,vod=G.voda>.6;if(e.st=='jde'){if(vod){e.nehm=.12;e.pon=1;toc(e,c.sm,dt,7);jdi(e,d>1.2?c.sm:a,e.v*1.75);if(e.t<0&&d<1.8&&c.zb){lah('voda',h.x,h.z,.52,{r:1.65});nap(e,.52,0,false,'vynor')}return}e.pon=0;toc(e,c.vi?a:c.sm,dt,8);jdi(e,d>2?c.sm:a+PI/2*e.sm);if(e.t<0&&c.zb&&c.vi&&d<5){e.i=0;nap(e,.42,4.4,e.n%2==1,'zaber')}}
+plavec(e,dt,d,a,c){const G=C.G,h=G.h,vod=G.voda>.6;if(e.st=='jde'){if(vod){e.nehm=.12;e.pon=1;toc(e,c.sm,dt,7);jdi(e,d>1.2?c.sm:a,e.v*1.75);if(e.t<0&&d<1.8&&c.zb){lah('voda',h.x,h.z,.52,{r:1.65});nap(e,.52,0,false,'vynor')}return}e.pon=0;toc(e,c.vi?a:c.sm,dt,8);if(d>2.4)jdi(e,c.sm);else cekej(e,a,d,2.2);if(e.t<0&&c.zb&&c.vi&&d<5){e.i=0;nap(e,.42,4.4,e.n%2==1,'zaber')}}
  else if(e.st=='nap'){if(e.ut=='vynor'){e.nehm=.1;e.x+=(h.x-e.x)*0;if(e.t<=0){e.pon=0;e.nehm=0;ruch('voda');odd(e,.8)}return}toc(e,a,dt,e.t>.12?13:0);if(e.t<=0){e.st='utok';e.t=.21;ruch('sek')}}
  else{e.wx=sin(e.a)*14.5;e.wz=cos(e.a)*14.5;if(!e.zas&&d<1.45){e.zas=1;if(C.uder(e)=='par')return}if(e.t<=0){if(++e.i<(e.elit?5:3))nap(e,.26,4.4,R()<.4,'zaber');else odd(e,.9)}}},
 // Solná žena: hýbe se jen tehdy, když se na ni hrdina nedívá
@@ -67,15 +68,15 @@ solna(e,dt,d,a,c){const G=C.G,h=G.h,u=abs(uh(atan2(e.x-h.x,e.z-h.z)-(C.fp?C.yaw:
  else if(e.st=='nap'){if(vid&&!((e.zdr||0)>1.6)){e.t+=dt;e.zdr=(e.zdr||0)+dt;return}toc(e,a,dt,10);if(e.t<=0){e.zdr=0;e.st='utok';e.t=.16;ruch('sek')}}
  else{e.wx=sin(e.a)*11;e.wz=cos(e.a)*11;if(!e.zas&&d<1.5){e.zas=1;C.uder(e)}if(e.t<=0)odd(e,1)}},
 // Havíř: krumpáčem otevře puklinu, kanárek létá za hrdinou a jde odrazit
-havir(e,dt,d,a,c){const G=C.G;if(e.st=='jde'){toc(e,a,dt,9);jdi(e,d>2.6?c.sm:a+PI/2*e.sm);if(e.t<0&&c.zb&&c.vi){if(e.n%3!=1&&d>3.6&&d<13&&G.kul.filter(k=>k.typ=='ptak').length<(e.elit?6:3))nap(e,.5,0,true,'ptak');else if(d<7)nap(e,.56,3,false,'krump')}}
+havir(e,dt,d,a,c){const G=C.G;if(e.st=='jde'){toc(e,a,dt,9);if(d>2.6)jdi(e,c.sm);else cekej(e,a,d,2.3);if(e.t<0&&c.zb&&c.vi){if(e.n%3!=1&&d>3.6&&d<13&&G.kul.filter(k=>k.typ=='ptak').length<(e.elit?6:3))nap(e,.5,0,true,'ptak');else if(d<7)nap(e,.56,3,false,'krump')}}
  else if(e.st=='nap'){toc(e,a,dt,e.t>.18?10:0);if(e.t<=0){if(e.ut=='ptak'){for(let i=0;i<(e.elit?3:1);i++)kul('ptak',e,e.a+(i?(i-1.5)*.9:0),7.4,{zl:1,t:5});e.bezP=G.t+3;ruch('duh');vol(e,1.4)}else{e.st='utok';e.t=.12;ruch('kamen');C.otres(.4);if(d<2.4&&abs(uh(a-e.a))<1.1)C.uder(e);const x=e.x+sin(e.a)*1.3,z=e.z+cos(e.a)*1.3;trhliny(e,x,z,e.a,e.elit?3:1,6)}}}
  else if(e.t<=0)odd(e,.8)},
 // Topič: nabírá uhlí a hází ho obloukem, zblízka mete lopatou
-topic(e,dt,d,a,c){const G=C.G,h=G.h;if(e.st=='jde'){toc(e,a,dt,8);jdi(e,d>3?c.sm:a+PI/2*e.sm);if(e.t<0&&c.zb&&c.vi){if(d<3.4)nap(e,.5,3.2,true,'met');else if(d<13)nap(e,.62,0,false,'uhli')}}
+topic(e,dt,d,a,c){const G=C.G,h=G.h;if(e.st=='jde'){toc(e,a,dt,8);if(d>3)jdi(e,c.sm);else cekej(e,a,d,2.7);if(e.t<0&&c.zb&&c.vi){if(d<3.4)nap(e,.5,3.2,true,'met');else if(d<13)nap(e,.62,0,false,'uhli')}}
  else if(e.st=='nap'){toc(e,a,dt,e.t>.2?9:0);if(e.t<=0){if(e.ut=='uhli'){const n=e.elit?7:4;for(let i=0;i<n;i++){const b=e.a+(i-(n-1)/2)*.27,l=d*(.8+R()*.4)+h.run*1.2;lah('uhli',e.x+sin(b)*l,e.z+cos(b)*l,.62+R()*.25,{x0:e.x+sin(e.a),z0:e.z+cos(e.a),r:1.05})}ruch('plamen');vol(e,1.5)}else{e.st='utok';e.t=.15;ruch('sek')}}}
  else{e.wx=sin(e.a)*8;e.wz=cos(e.a)*8;if(!e.zas&&d<2.5&&abs(uh(a-e.a))<1.4){e.zas=1;const v=C.uder(e);if(v=='par')return;if(v){h.vx+=sin(a)*16;h.vz+=cos(a)*16}}if(e.t<=0)odd(e,.8)}},
 // Odlitek: roztavený je rychlý a pálí, po chvíli ztuhne; ztuhlý se dá rozbít jednou ranou lopatou
-odlitek(e,dt,d,a,c){const G=C.G;e.tep=e.tep??4.5+R()*2;if(e.st!='tuhne')e.tep-=dt;if(e.st=='jde'){toc(e,c.vi?a:c.sm,dt,10);jdi(e,d>1.3?c.sm:a+PI/2*e.sm);if((e.st2=(e.st2||0)-dt)<0){e.st2=.42;G.zle.push({x:e.x,z:e.z,t:1})}if(e.tep<=0){e.st='tuhne';e.t=3.6;e.arm0=e.arm;e.arm=.5;ruch('led');C.kour(e.x,1,e.z,8,.8,['#cfc8c0','#8a8078'],4);return}if(e.t<0&&d<3&&c.zb&&c.vi)nap(e,.38,3,e.n%3==0,'uder')}
+odlitek(e,dt,d,a,c){const G=C.G;e.tep=e.tep??4.5+R()*2;if(e.st!='tuhne')e.tep-=dt;if(e.st=='jde'){toc(e,c.vi?a:c.sm,dt,10);if(d>1.6)jdi(e,c.sm);else cekej(e,a,d,1.6);if((e.st2=(e.st2||0)-dt)<0){e.st2=.42;G.zle.push({x:e.x,z:e.z,t:1})}if(e.tep<=0){e.st='tuhne';e.t=3.6;e.arm0=e.arm;e.arm=.5;ruch('led');C.kour(e.x,1,e.z,8,.8,['#cfc8c0','#8a8078'],4);return}if(e.t<0&&d<3&&c.zb&&c.vi)nap(e,.38,3,e.n%3==0,'uder')}
  else if(e.st=='nap'){toc(e,a,dt,e.t>.12?14:0);if(e.t<=0){e.st='utok';e.t=.17}}
  else if(e.st=='tuhne'){e.wx=e.wz=0;e.vx=e.vz=0;if(e.t<=0){e.arm=e.arm0||0;e.tep=5+R()*2;for(let i=0;i<6;i++)G.zle.push({x:e.x+sin(i*1.047)*1.1,z:e.z+cos(i*1.047)*1.1,t:1.4});ruch('plamen');vol(e,.3)}}
  else{e.wx=sin(e.a)*15;e.wz=cos(e.a)*15;if(!e.zas&&d<1.45){e.zas=1;if(C.uder(e)=='par'){e.tep=0;return}}if(e.t<=0)odd(e,.4)}},
@@ -177,11 +178,11 @@ Object.assign(AI2,kultAI(C,{...F,cara,mist,volno}),tajniAI(C,{...F,cara,mist,vol
 // ---------- vyvolání bosse i s doprovodem ----------
 // kdy souboj začal, pamatuje si boss sám (trofeje.js)
 function vyvolej(k,x,z,sn){const e=vyvolej_(k,x,z,sn);e.tB=C.G.cas;return e}
-function vyvolej_(k,x,z,sn){const G=C.G;if(k=='novo'){const q=cil(x+4,z),e=nepr('zenich',x,z,sn),n=nepr('nevesta',q[0],q[1],sn);e.druh=n;n.druh=e;povaha(e,k);return e}if(k=='loutk'){const e=nepr('loutk',x+3,z,sn,{y:2}),l=nepr('loutl',x-3,z,sn,{y:2});e.leva=l;l.tel=e;l.t=0;povaha(e,k);return e}const e=nepr(k,x,z,sn);if(k=='prvni'){e.zbr=G.nejZbr?.()||G.h.zbr[0].id;G.noc=0}povaha(e,k);return e}
+function vyvolej_(k,x,z,sn){const G=C.G;if(k=='novo'){const q=cil(x+4,z),e=nepr('zenich',x,z,sn),n=nepr('nevesta',q[0],q[1],sn);e.druh=n;n.druh=e;povaha(e,k);return e}if(k=='loutk'){const e=nepr('loutk',x+3,z,sn,{y:2}),l=nepr('loutl',x-3,z,sn,{y:2});e.leva=l;l.tel=e;l.t=0;povaha(e,k);return e}const e=nepr(k,x,z,sn,k=='zvoboss'?{mdl:'zvonik_boss'}:{});if(k=='prvni'){e.zbr=G.nejZbr?.()||G.h.zbr[0].id;G.noc=0}povaha(e,k);return e}
 // Povahy: od druhého setkání má boss při každém běhu jinou náladu a jeden ze svých útoků nepoužije. [věta pod jménem, co se děje]
-const UTOKY={brez:['sek','hod','haky'],bvdo:['kruh','spir','led','jehly','plac'],kat:['skok','hod','kruh'],potap:['hod','miny','sani'],novo:['valcik','slib','ryze'],mernik:['hledi','koliky','oprava','sit'],loutk:['dlan','smet','struny'],marg:['uder','skok','valeni','srdce'],sbor:['beran','prsten','kriz','zpev'],opat:['kosa','struny','ruce']},
+const UTOKY={brez:['sek','hod','haky'],bvdo:['kruh','spir','led','jehly','plac'],kat:['skok','hod','kruh'],potap:['hod','miny','sani'],novo:['valcik','slib','ryze'],mernik:['hledi','koliky','oprava','sit'],loutk:['dlan','smet','struny'],marg:['uder','skok','valeni','srdce'],sbor:['beran','prsten','kriz','zpev'],opat:['kosa','struny','ruce'],zvoboss:['slehy','stah','brich']},
  POVAHY={ozvena:'It remembers how the others fought.',doprovod:'It did not come alone tonight.',zvon:'The bell rings for it.',jamy:'It has dug a few graves already.',spech:'It is in a hurry tonight.',zavoj:'It waits until you strike first.'};
-function povaha(e,k){const G=C.G;if(!UTOKY[k]||!G.zkus&&!G.bossZ?.[k])return;e.nez=los(UTOKY[k]);let l=Object.keys(POVAHY).filter(q=>q!=G.posPov&&!(k=='loutk'&&q=='zavoj')&&!(G.mn.stin&&q=='ozvena')&&!(G.patro<1&&['ozvena','doprovod','zvon'].includes(q)));e.pov=G.posPov=los(l);
+function povaha(e,k){const G=C.G;if(!UTOKY[k]||!G.zkus&&!G.bossV?.[k])return;e.nez=los(UTOKY[k]);let l=Object.keys(POVAHY).filter(q=>q!=G.posPov&&!(k=='loutk'&&q=='zavoj')&&!(G.mn.stin&&q=='ozvena')&&!(G.patro<1&&['ozvena','doprovod','zvon'].includes(q)));e.pov=G.posPov=los(l);
  // povaha ztěžuje rozhodováním, ne výdrží
  for(const q of[e,e.druh])if(q)q.hp=q.max*=e.pov=='zavoj'||e.pov=='jamy'?.95:.87;
  if(e.pov=='spech'){e.pf=.7;if(e.druh)e.druh.pf=.7}if(e.pov=='zavoj'){e.t=5}

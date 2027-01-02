@@ -9,10 +9,14 @@ export function planHra(C){
 const S=C.S,P=()=>S.plan,G_=()=>C.G,KB=()=>C.kob,jede=()=>!!S.plan&&!C.G.vedl;
 // ---------- rozmístění ----------
 // volné místo pro nepřítele poblíž bodu
-function bod(x,z,r,m){for(let i=0;i<40;i++){const a=R()*6.283,l=Math.sqrt(R())*r*(1+i*.03),X=x+sin(a)*l,Z=z+cos(a)*l;if(S.dl(X/TS|0,Z/TS|0)==1&&S.mist(X,Z)==m.id&&!S.blizko(X,Z).some(o=>!o.plo&&hypot(o.x-X,o.z-Z)<o.r+.7))return[X,Z]}return null}
+function bod(x,z,r,m){for(let i=0;i<40;i++){const a=R()*6.283,l=Math.sqrt(R())*r*(1+i*.03),X=x+sin(a)*l,Z=z+cos(a)*l;if(S.dl(X/TS|0,Z/TS|0)==1&&S.mist(X,Z)==m.id&&!S.blizko(X,Z).some(o=>!o.plo&&hypot(o.x-X,o.z-Z)<o.r+.7)&&(i>28||!uZdi(X,Z,.9)))return[X,Z]}return null}
+// studna, oltář a truhly přibudou až po nepřátelích: kdo stojí v předmětu, odstoupí a hlídá odtud
+function vytlac(){const G=C.G;S.ob=[...S.ob];for(const e of G.spi){e.dbx=null;for(let i=0;i<4;i++)S.srazka(e,min(1,max(.5,e.r*1.3)),0,1);const g=G.skup[e.sk];e.hx=e.x;e.hz=e.z;if(g){e.dx=e.x-g.x;e.dz=e.z-g.z}}}
+// je tělo moc blízko zdi?
+const uZdi=(x,z,q)=>{const o=C.ce.odZdi(x,z,q);return!!(o[0]||o[1])};
 // kolik nepřátel má zóna unést, aby se vešlo celé patro; první běh je mírný
 const MIRA=.25,MIRA1=.2,HOUF=7;
-function osad(){const G=C.G;G.spi=[];G.skup=[];G.akt=[];G.plU=null;if(!jede())return;const p=P();if(p.houfy)return osadPlan(p);const pod=new Map;for(const g of p.skup)pod.set(g.m,(pod.get(g.m)||0)+g.pod);
+function osad(){const G=C.G;C.dom.obnov();G.spi=[];G.skup=[];G.akt=[];G.plU=null;if(!jede())return;const p=P();if(p.houfy)return osadPlan(p);const pod=new Map;for(const g of p.skup)pod.set(g.m,(pod.get(g.m)||0)+g.pod);
  const L=[];for(const g of p.skup)L.push({...g,q:g.pod/(pod.get(g.m)||1)});
  // zóny s větším počtem se rozdělí na víc houfů na volných místech, aby se souboj přeléval prostorem
  // hluboko by jich bylo přes tři sta: počet na patře má strop, sílu dožene výdrž a rány
@@ -26,7 +30,7 @@ function osad(){const G=C.G;G.spi=[];G.skup=[];G.akt=[];G.plU=null;if(!jede())re
    if(g.rez=='modli'&&g.k)e.a=atan2(g.k[0]-e.x,g.k[1]-e.z);else e.a=R()*6.283;if(g.rez=='spi'&&!o.elit&&(e.mala||['kostra','strel','novic','plavec'].includes(k))&&!['netopyr','lebka'].includes(k)){e.sn=.42+R()*.2;e.pul=0}sk.l.push(e);G.spi.push(e);return e};
   if(m.typ=='straz'&&!m.stz){m.stz=1;const e=dej(vaha(tez),{elit:1,straz:1});if(e)e.hp=e.max*=1.3;T-=3}else if(sk.vud){const k=vaha(tez);dej(k,{elit:1,vud:1});T-=E[k].c*1.5}
   while(H>=.8){const k=vaha(hor);H-=E[k].c;dej(k)}let n=0;while(T>1&&n<5){/* jeden zvoník na zónu, jejich vlny se překrývají */const tz=m.zvn&&Object.keys(tez).length>1?Object.fromEntries(Object.entries(tez).filter(([k])=>k!='zvonik')):tez,k=vaha(tz),c=E[k].c;if(k=='zvonik')m.zvn=1;if(c>T*1.7&&(n||sk.vud||m.stz))break;T-=c;n++;dej(k)}G.skup.push(sk)});
- odmeny();UKOLY[p.jm]?.osad?.(G);
+ odmeny();UKOLY[p.jm]?.osad?.(G);vytlac();
  for(const m of G.mist)if(m.typ=='boss'&&(p.zvonice||p.kostel||p.ostrov))odkryjPlan(S,dlazd(m),m.x,m.z)}
 // houfy rozepsané generátorem (pravidlaPatra.js): kdo a kde je dané, tady vstoupí do hry
 function osadPlan(p){const G=C.G;for(const m of G.mist)if(['boj','straz'].includes(m.typ)){m.zm=null;m.uk=null;m.vi0=tlak_(G.patro*6+min(4,m.dal));m.b={}}
@@ -34,14 +38,14 @@ function osadPlan(p){const G=C.G;for(const m of G.mist)if(['boj','straz'].includ
    if(g.rez=='modli'&&g.k)e.a=atan2(g.k[0]-e.x,g.k[1]-e.z);else e.a=R()*6.283;if(g.rez=='spi'&&!o.elit&&(e.mala||['kostra','strel','novic','plavec'].includes(k))&&!['netopyr','lebka'].includes(k)){e.sn=.42+R()*.2;e.pul=0}sk.l.push(e);G.spi.push(e);return e};
   // v prvním běhu jsou místa u vchodu jen z plazivců
   for(const k of g.dr)dej(prv&&!E[k].mala?'drobek':k);if(g.straz){const e=dej(vaha(g.tez),{elit:1,straz:1});if(e)e.hp=e.max*=1.3}else if(g.vud&&!(G.prvni==1&&m.dal<3))dej(vaha(g.tez),{elit:1,vud:1});else if(g.vud)sk.vud=1;G.skup.push(sk)});
- odmeny();UKOLY[p.jm]?.osad?.(G);for(const m of G.mist)if(m.typ=='boss')odkryjPlan(S,dlazd(m),m.x,m.z)}
+ odmeny();UKOLY[p.jm]?.osad?.(G);vytlac();for(const m of G.mist)if(m.typ=='boss')odkryjPlan(S,dlazd(m),m.x,m.z)}
 // volná dlaždice, kam se dojde od vchodu (mřížka po metru z plan.js)
 const volna=(x,z,r=1.5)=>S.dl(x/TS|0,z/TS|0)==1&&P().V?.[(z|0)*184+(x|0)]&&!S.blizko(x,z).some(o=>!o.plo&&hypot(o.x-x,o.z-z)<o.r+r);
 function daleko(m,Z,l){const k=dlazd(m);let b=null,q=l;for(let i=0;i<50;i++){const c=los(k),x=c%92*TS+1,z=(c/92|0)*TS+1;if(!volna(x,z,2.2))continue;const d=min(...Z.map(g=>hypot(g.x-x,g.z-z)),60);if(d>q){q=d;b=[x,z]}}return b}
 // ---------- odměny rozložené po patře ----------
 function odmeny(){const G=C.G,p=P(),b=(typ,m,x,z,o={})=>{const q={typ,x,z,p:0,m,...o};G.body.push(q);return q},s=G.patro+'.p',blizko=(m,x,z)=>{for(let i=0;i<60;i++){const a=i*2.4,l=i*.22,X=x+sin(a)*l,Z=z+cos(a)*l;if(volna(X,Z,1.3)&&S.mist(X,Z)==m.id&&!G.body.some(q=>hypot(q.x-X,q.z-Z)<3.5))return[X,Z]}return[x,z]};
  for(const m of G.mist)if(m.typ=='boj'&&m.hlavni){const[x,z]=blizko(m,m.x,m.z);b('odmena',m,x,z,{odm:m.odm,s:s+m.id})}
- if(p.veci){for(const v of p.veci){if(v.typ=='studna')S.rek({id:0},v.x,v.z,'fontana');else if(v.typ=='oltar')S.rek({id:0},v.x,v.z,'oltar');b(v.typ,v.m,v.x,v.z,{f:R()*6})}S.ob=[...S.ob];return}
+ if(p.veci){for(const v of p.veci){if(v.typ=='studna')S.rek({id:0},v.x,v.z,'fontana');else if(v.typ=='oltar'&&!(v.obet&&p.stav.some(q=>q.n=='oltar_goticky'&&hypot(q.x-v.x,q.z-v.z)<4)))S.rek({id:0},v.x,v.z,'oltar');b(v.typ,v.m,v.x,v.z,{f:R()*6,...(v.obet?{u:'obet'}:{})})}S.ob=[...S.ob];return}
  // odbočky: nejdál od cest a od sebe
  const mi=[],C_=G.mist.filter(m=>['boj','straz'].includes(m.typ)&&m.dal>0),vyb=()=>{let w=null,q=-1;for(let i=0;i<70;i++){const m=los(C_),k=los(m.dk||(m.dk=dlazd(m))),x=k%92*TS+1,z=(k/92|0)*TS+1;if(!volna(x,z)||p.holo.has(k))continue;let d=min(9,S._vz?.(x,z)??9);for(const a of mi)d=min(d,hypot(a[0]-x,a[1]-z)/3.2);for(const a of G.body)d=min(d,hypot(a.x-x,a.z-z)/2);for(let u=1;u<5;u++)for(const[e,f]of[[u,0],[-u,0],[0,u],[0,-u]])if(p.holo.has(k+e+f*92))d=min(d,2+u);if(d>q){q=d;w=[x,z,m]}}if(w)mi.push(w);return w};
  for(const typ of['truhla','studna','truhla','oltar','truhla','truhla']){const w=vyb();if(!w)continue;const[x,z,m]=w;if(typ=='studna')S.rek({id:0},x,z,'fontana');else if(typ=='oltar')S.rek({id:0},x,z,'oltar');b(typ,m,x,z,{f:R()*6})}for(const m of C_)delete m.dk;S.ob=[...S.ob]}
@@ -57,7 +61,7 @@ function rozsvit(m,x,z){m.svit=1;m.zn=1;const k=dlazd(m);S.odk=null;S.odkryj(k,0
 const okno=()=>32;
 function zij(dw){const G=C.G,h=G.h;for(const g of G.skup){if(g.st!='klid'||!g.l.length)continue;const d0=hypot(g.x-h.x,g.z-h.z);if(d0>okno()+10&&!g.cesta)continue;if(d0>70)continue;
   if(g.cesta&&!g.stoj){const c=g.cesta[g.ci%g.cesta.length],a=atan2(c[0]-g.x,c[1]-g.z),l=hypot(c[0]-g.x,c[1]-g.z);if(l<.5){g.ci++;g.stoj=1.5+R()*2.5}else{g.x+=sin(a)*1.35*dw;g.z+=cos(a)*1.35*dw;g.a+=uh(a-g.a)*min(1,dw*2)}}else if(g.stoj>0){if((g.stoj-=dw)<=0)g.stoj=0}
-  for(const e of g.l){e.f+=dw*13*max(.15,e.run);e.bl-=dw;if(g.cesta){const X=g.x+e.dx,Z=g.z+e.dz,l=hypot(X-e.x,Z-e.z),b=atan2(X-e.x,Z-e.z),v=min(2.2,l*1.6);if(l>.25&&!g.stoj||l>1.2){e.x+=sin(b)*v*dw;e.z+=cos(b)*v*dw;e.vx=sin(b)*v;e.vz=cos(b)*v;e.a+=uh(b-e.a)*min(1,dw*5);e.run+=(min(.7,v/2)-e.run)*min(1,dw*6);S.srazka(e,min(.95,e.r),0,1)}else{e.vx=e.vz=0;e.run*=1-min(1,dw*6)}}else{e.run=0;e.vx=e.vz=0;if(!(e.sn>0)&&g.rez=='stoji'&&(e.ot=(e.ot??R()*5)-dw)<0){e.ot=2+R()*5;e.ca=e.a+(R()-.5)*1.8}if(e.ca!=null)e.a+=uh(e.ca-e.a)*min(1,dw*2)}}
+  for(const e of g.l){e.f+=dw*13*max(.15,e.run);e.bl-=dw;if(g.cesta){const X=g.x+e.dx,Z=g.z+e.dz,l=hypot(X-e.x,Z-e.z),b=atan2(X-e.x,Z-e.z),v=min(2.2,l*1.6);if(l>.25&&!g.stoj||l>1.2){e.x+=sin(b)*v*dw;e.z+=cos(b)*v*dw;e.vx=sin(b)*v;e.vz=cos(b)*v;e.a+=uh(b-e.a)*min(1,dw*5);e.run+=(min(.7,v/2)-e.run)*min(1,dw*6);S.srazka(e,min(.95,e.r*1.3),0,1)}else{e.vx=e.vz=0;e.run*=1-min(1,dw*6)}}else{e.run=0;e.vx=e.vz=0;if(!(e.sn>0)&&g.rez=='stoji'&&(e.ot=(e.ot??R()*5)-dw)<0){e.ot=2+R()*5;e.ca=e.a+(R()-.5)*1.8}if(e.ca!=null)e.a+=uh(e.ca-e.a)*min(1,dw*2)}}
   if(G.stav!='hra'||G.h.skryt>0)continue;
   // kdo si hrdiny všimne, vzbudí celou skupinu
   for(const e of g.l){const dx=e.x-h.x,dz=e.z-h.z,d=hypot(dx,dz),spi=e.sn>0;if(d>11)continue;const ce=!spi&&abs_(uh(atan2(-dx,-dz)-e.a))<1.2,dos=spi?3.6:g.rez=='modli'?4.6:ce?8.5:5.5;if(d<dos&&(d<3||S.vidi(e.x,e.z,h.x,h.z))){vzbud(g);break}}}}
@@ -71,7 +75,7 @@ function vzbud(g){const G=C.G;if(!g||g.st!='klid'||!g.l.length||uzavreno())retur
  const s=new Set(g.l);G.spi=G.spi.filter(e=>!s.has(e));if(!G.akt.includes(m))zacni(m);if(!C.sim)hluk(g.l[0].x,g.l[0].z,3.5)}
 const uzavreno=()=>{const G=C.G;return!!G.boj&&!G.boj.kon&&!G.boj.pl};
 // ---------- otevřený souboj ----------
-function zacni(m){const G=C.G,h=G.h,prv=!G.boj||G.boj.kon;m.stav='boj';G.akt.push(m);m.klT=0;
+function zacni(m){const G=C.G,h=G.h,prv=!G.boj||G.boj.kon;if(m.stav=='hotovo')m.znovu=1;/* něco vylezlo na už vyčištěném místě */m.stav='boj';G.akt.push(m);m.klT=0;
  if(prv){G.mb=m;G.zmena=G.pristi||null;G.pristi=null;slozMn(G);G.V={n:m.n,boss:false,h:m.tm.h,tt:m.tm.t,t:0,ko:0,d:30};G.boj={zas:0,pl:1};G.konV=0;zvuk.klid=false;zvuk.hraje=true;zvuk.tempo=1+min(.14,tlak_(G.vi)*.008);h.inv=max(h.inv,.25);G.ukol=null;C.Q.boj();C.ui.hud(G)}}
 const zivi=m=>C.G.foes.filter(e=>!e.dead&&!e.klam&&e.k!='lihen'&&(e.zon??C.G.mb?.id)==m.id);
 // houf, kterému hrdina utekl, se vrátí na své místo
@@ -81,7 +85,7 @@ function uspi(m){const G=C.G,l=zivi(m),s=new Set(l);G.foes=G.foes.filter(e=>!s.h
 // pobitý houf: vůdce nechá odměnu, kde padl; první houf prvního patra druhou zbraň
 function pobit(g){const G=C.G,m=g.m,x=g.px??g.x,z=g.pz??g.z;g.st='hotovo';m.pob=(m.pob?m.pob+',':'')+g.id;const b=KB().polozky(G.mist[max(0,S.mist(x,z))]),s=G.patro+'.h'+g.id;/* odměna patří místu, kde vůdce padl, ne kde stál */if(!G.patro&&!G.zbrP){G.zbrP=1;b('odmena',{odm:'zbran',x,z,s})}if(g.vud)b('odmena',{odm:G.patro?los(['posila','duse','bod']):los(['posila','bod']),x,z,s:s+'v'});if(g.stz){b('odmena',{odm:'relikvie',x,z,s:s+'s'});if(G.mist.some(q=>q.typ=='poklad'))b('odmena',{odm:'klic',x:x-2.6,z})}
  C.lec(round(G.h.mhp*.05*G.mn.klid));UKOLY[P().jm]?.houf?.(G,g);C.ui.mapaK?.()}
-function hotovoZ(m){const G=C.G;m.stav='hotovo';G.mistC=(G.mistC||0)+1;C.obch.vynos();
+function hotovoZ(m){const G=C.G;m.stav='hotovo';if(m.znovu)return;G.mistC=(G.mistC||0)+1;C.obch.vynos();
  G.vyc++;/* mrtví se budí až za úplným vyčištěním, zón je víc než bývalo síní */G.bud=max(0,min(2,G.vyc-7));G.vi=min(G.vi+1,G.patro*6+5);C.lec(round(G.h.mhp*.12*G.mn.klid));UKOLY[P().jm]?.zona?.(G,m);C.ui.mapaK?.();C.ui.hud(G)}
 function konec(){const G=C.G;G.boj.kon=1;G.konV=.25;G.ukol=null;for(const c of G.minc)c.sber=1;C.Q.konec(!G.boj.zas);for(const e of G.foes)e.dead=1;G.foes=[];G.kul=[];G.vlny=[];G.cary=[];G.lah=[];G.pap=[];G.pruhy=[];G.zle=[];G.site=[];zvuk.klid=true;zvuk.tempo=1;C.vln.zenKonec()}
 // jeden krok otevřeného souboje; vrací pravdu, když se o něj postaral
@@ -140,4 +144,4 @@ function klika(G){const p=P(),k=p.klika;G.body.push({typ:'zvl',klika:1,n:'Sluice
 // brána k bossovi se otevře sama, jakmile je úkol hotový
 function otevri(){const G=C.G;for(const g of S.brany)if(g.m.typ=='boss'&&g.zam){g.zam=0;KB().zav(g,0);ruch('mriz')}C.ui.mapaK?.();G.casy.push({t:3.2,f:()=>C.ui.hlas?.('sal')})}
 const U_=()=>jede()?UKOLY[P().jm]:null;
-return{osad,obnov,krok,souboj,jede,hluk,vzbud,uspi,rozsvit,uzavreno,otevri,otevreno:()=>{const G=C.G;return!!G.plU&&G.plU.n>=G.plU.c},text:()=>{const u=U_(),G=C.G;return u&&G.plU&&G.plU.n<G.plU.c?{t:u.text(G),ik:u.ik}:null},proc:()=>U_()?.proc(C.G)||'Sealed',cile:()=>{const u=U_();return u&&C.G.plU&&C.G.plU.n<C.G.plU.c?u.cile(C.G):[]}}}
+return{osad,obnov,krok,souboj,zacniZ:m=>{if(!uzavreno()&&!C.G.akt.includes(m))zacni(m)},jede,hluk,vzbud,uspi,rozsvit,uzavreno,otevri,otevreno:()=>{const G=C.G;return!!G.plU&&G.plU.n>=G.plU.c},text:()=>{const u=U_(),G=C.G;return u&&G.plU&&G.plU.n<G.plU.c?{t:u.text(G),ik:u.ik}:null},proc:()=>U_()?.proc(C.G)||'Sealed',cile:()=>{const u=U_();return u&&C.G.plU&&C.G.plU.n<C.G.plU.c?u.cile(C.G):[]}}}
