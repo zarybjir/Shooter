@@ -45,7 +45,7 @@ function bij(e,w,s,d,a,k,o={}){const G=C.G,mec=w.id=='mec',kn=w.prvK||o.krit||R(
  if(o.poi&&!e.boss){/* zakolísání nablízko: k podílu zdraví, který počítá odezva.js */const p=max(0,(e.poi||0)-(G.t-(e.poT??G.t))*.42);e.poi=p+o.poi;e.poT=G.t}
  // dokončení: meč závěrem popraví omráčeného a dorazí zraněného
  let op={krit:kn,sp:s.sp,mel:1};if(o.zaver&&mec&&omr){d*=2.6;op={...op,past:1,popr:1};ruch('parir');C.stopni(.07);C.otres(.7,a)}
- const st0=C.strz;C.strz={w,du:0};const b={vx:sin(a),vz:cos(a)},as=a+(o.sm||0);/* jen závěr smí zastavit obraz */if(!o.zaver&&!o.lom)G.rzT=max(G.rzT||0,G.t+.012);
+ const st0=C.strz;C.strz={w,du:0,pro:o.zaver||o.lom?1:0/* závěr a náraz palice projdou krytem */};const b={vx:sin(a),vz:cos(a)},as=a+(o.sm||0);/* jen závěr smí zastavit obraz */if(!o.zaver&&!o.lom)G.rzT=max(G.rzT||0,G.t+.012);
  if(o.zad)d*=1.25;C.zran(e,d*(kn?C.kritS(s):1)*C.Q.nasobek(e,b)*C.nasS(e,s),as,k,op);
  if(mec&&o.zaver&&!e.dead&&!e.boss&&!e.elit&&!e.klam&&e.hp<e.max*(w.ur>2?.25:.2)){C.zran(e,e.max*9,a,13,{past:1,sp:s.sp,mel:1})}
  C.strz=st0;if(op.popr&&!e.klam)C.Q.poprava(e);C.poZasahu(e,s,w,kn,zm);if(!C.sim){C.ruk.dopad(w,e.x,e.mala?.7:1.25,e.z,as,kn);C.nabO.rana(e,w,as,o.sk||0,o.zaver,a)}if(!(G.mzT>G.t)){G.mzT=G.t+.045;ruch(w.id+(o.zaver&&mec?'_y':'_z'),e)}

@@ -16,8 +16,9 @@ srdce:new Dil(sc,g1(k=>{k.mat('kov');k.h('#8c9096',[[0,0,-.9],[0,0,-.2],[0,0,.3]
 mince:new Dil(sc,g1(k=>{k.mat('kov');k.c('#c08a2a',.34,.34,.08,0,[PI/2,0,0],.9,.3,16);k.t('#e8b84a',.3,.035,[0,0,.04],0,6.283,.9,.5,16);k.t('#e8b84a',.3,.035,[0,0,-.04],0,6.283,.9,.5,16)}),80)};
 // druh: [poloměr, barva světla]
 const DR={kapka:[.31,'#ff3a24'],kost:[.32,'#ff6a3a'],jehla:[.27,'#e04048'],vlnovka:[.36,'#ff4a40'],bublina:[.62,'#ff4a40'],oko:[.42,'#ff3a3a'],nota:[.32,'#ff6a2a'],plivanec:[.4,'#e0486a'],mince:[.32,'#ffac18'],sip:[.3,'#ffac18'],sekac:[.5,'#ffac18'],sekera:[.95,'#ffac18'],plamen:[.42,'#ff7a1a'],lebka:[.45,'#ffac18'],ptak:[.34,'#ffac18'],srdce:[.75,'#ffac18']};
+const TVRDE=new Set(['kost','nota','jehla','sip','sekac','sekera','mince','lebka','srdce']);
 // všechny střely letí pomaleji, než je psáno u útoku; poměry mezi druhy zůstávají
-const RY=.66,nova=(typ,e,a,v0,o={},v=v0*RY)=>{if(o.v2)o={...o,v2:o.v2*.72,cek:o.cek*1.25};if(o.vr)o={...o,vr:o.vr*1.35};const usti=e.obr?e.r*.82:.7*(e.s||1),k={typ,x:e.x+sin(a)*usti,z:e.z+cos(a)*usti,vx:sin(a)*v,vz:cos(a)*v,r:DR[typ][0],t:4.5,od:e,f:R()*6,st:0,...o};C.G.kul.push(k);return k};
+const RY=.66,nova=(typ,e,a,v0,o={},v=v0*RY)=>{/* co je pevné, jde odrazit vždy (zlaté), krev, jed a oheň nikdy */if(TVRDE.has(typ))o={...o,zl:1};if(o.v2)o={...o,v2:o.v2*.72,cek:o.cek*1.25};if(o.vr)o={...o,vr:o.vr*1.35};const usti=e.obr?e.r*.82:.7*(e.s||1),k={typ,x:e.x+sin(a)*usti,z:e.z+cos(a)*usti,vx:sin(a)*v,vz:cos(a)*v,r:DR[typ][0],t:4.5,od:e,f:R()*6,st:0,...o};C.G.kul.push(k);return k};
 const rozpad=(k,n,typ,v,o={})=>{for(let i=0;i<n;i++)nova(typ,{x:k.x-sin(i/n*6.283)*.5,z:k.z-cos(i/n*6.283)*.5,s:.1},i/n*6.283+k.f,v,{od:k.od,t:2.6,...o})};
 function krok(dw){const G=C.G,h=G.h,S=C.S,ry=(G.mn.ry-1)*.5+1+.008*min(16,G.vi)+(G.up.kyvadlo?.2:0);dw*=ry;for(const k of G.kul){k.t-=dw;k.st+=dw;const v=hypot(k.vx,k.vz)||.01;
   if(k.typ=='kost'&&k.w){const a=atan2(k.vx,k.vz)+k.w*dw;k.vx=sin(a)*v;k.vz=cos(a)*v}

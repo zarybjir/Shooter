@@ -17,7 +17,7 @@ const strem=b=>{const c=b.c;faze(b,'strem',max(.24,hypot(c.x-b.x,c.z-b.z)/(b.hl?
 const volny=()=>st().l.every(b=>['navrat','sed'].includes(b.st));
 function posli(){const G=C.G,h=G.h,V=st();if(!um('h_let')||G.stav!='hra')return false;if(!G.boj||G.boj.kon)return false;if(!volny()||V.cd>0){ruch('prazdno');return false}
  const c=koho(h);if(!c){C.ui.vzal('No target in range');return false}
- V.cd=V.cdM=CDH*(um('m_rych')?.8:1);const ven=V.l[0];V.l=[ptak(ven?{x:ven.x,y:ven.y,z:ven.z}:G.up.havran&&G.hav?{x:G.hav.x,y:G.hav.y??2.48,z:G.hav.z}:rameno(h),c,1)];V.zab=0;ruch('havran');G.vrN=(G.vrN||0)+1;
+ V.cd=V.cdM=CDH*(um('m_rych')?.8:1);const ven=V.l[0];V.l=[ptak(ven?{x:ven.x,y:ven.y,z:ven.z}:G.up.havran&&G.hav?{x:G.hav.x,y:G.hav.y??2.48,z:G.hav.z}:rameno(h),c,1)];V.zab=0;ruch('havran');G.vrN=(G.vrN||0)+1;C.kr.dov('havran');
  if(um('kl_hej')){const u=new Set([c]);for(let i=0;i<5;i++){let e=koho(h,u);if(e)u.add(e);else e=[...u][i%u.size];const a=i*2*PI/5+R()*.8,b=ptak({x:h.x+sin(a)*7,y:6.5+R()*1.5,z:h.z+cos(a)*7},e,0);b.T=.12+i*.07;b.a=a+PI;V.l.push(b)}}
  return true}
 // zásah: rána a účinek podle větve

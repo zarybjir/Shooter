@@ -9,7 +9,7 @@ export const E={drobek:{hp:6,r:.4,v:4.2,c:1,s:1.05,u:2,mala:1,n:'Crawler'},krysa
 for(const k in E)if(!E[k].boss)E[k].c*=TEMPO.cena;
 export const AFX={ohen:'#ff7a1a',led:'#7fd8ff',oko:'#ff3a6a',stit:'#ffb222'};
 // společné tempo: násobek předzvěstí, kolik těžších nepřátel smí útočit naráz, rozestup jejich útoků a kolik členů hordy smí kousat naráz (podle pořadí vlny)
-const ZP=TEMPO.predzvest,NARAZ=(v,k)=>(v=tlak_(v),1)&&k?3+floor(v/3.2):3+floor(v/3.4),ROZ=(v,k)=>max(.24,(k?.62:.66)-.025*v),HORDA=v=>4+floor(tlak_(v)*.6);
+const ZP=TEMPO.predzvest,NARAZ=(v,k)=>(v=tlak_(v),1)&&k?3+floor(v/3.2):3+floor(v/3.4),ROZ=(v,k)=>max(.22,(k?.48:.56)-.02*v),HORDA=v=>5+floor(tlak_(v)*.6);
 // Katakomby a Chrám vycházely robotovi dvakrát hůř než druhé patro téže hloubky: útočí v nich naráz o jednoho těžšího míň, s delším rozestupem a předzvěstí
 const MIRNE={1:{n:1,roz:1.2,zp:1.12},2:{n:1,roz:1.2,zp:1.12}},mir=C=>C.G.rez=='kobka'&&MIRNE[C.S.P]||{n:0,roz:1,zp:1};
 const CHRAN=new Set(['doktor','mnich','zvonik','vdova','varhanik','svicnik']),DAL=['strel','doktor','vdova','plivac','mnich','zvonik','varhanik',...DAL2];

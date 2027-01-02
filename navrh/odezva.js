@@ -23,7 +23,7 @@ function rana(e,d,a,k,o){const G=C.G;if(o.tik||e.dead)return;const q=d/e.max,t=G
  // zakolísání: nastřádaná síla pomalu vyprchá
  e.poi=max(0,(e.poi||0)-(t-(e.poT??t))*.28)+q*(o.lop?1.5:1)+(o.krit?.07:0);e.poT=t;if(e.poi<PRAH(e)||e.zkC>t)return;
  if(NEUTNE.has(e.st)||e.st=='nap'&&e.zl&&e.k!='strel')return;
- e.poi=0;e.zkC=t+(e.elit?2.4:.9);zakolis(e,a)}
+ e.poi=0;e.zkC=t+(e.elit?2.4:.9);zakolis(e,a);C.kr?.otevri(e,.7)}
 function zakolis(e,a){const G=C.G,nap=e.st=='nap',ut=e.ut;e.st='odd';e.t=e.elit||TUHY.has(e.k)?.26:.36;e.zkN=(e.zkN||0)+1;e.rS=1;e.rA=a;
  if(!e.le){const v=e.elit?3:5;e.kx+=sin(a)*v;e.kz+=cos(a)*v}
  if(nap){// přerušený útok: zmizí i jeho předzvěsti
