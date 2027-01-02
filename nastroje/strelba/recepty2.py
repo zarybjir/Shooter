@@ -162,9 +162,9 @@ def _(i, r):
     return sloz((0, kus('sword_clash.' + V(['4', '10', '8'], i), None, .4, pul=-11, g=-1, t60=.45)), (0, kus('blade_0' + V('312', i), None, .2, pul=-7, g=-1)), (.01, kus('Wet Break ' + V(['10', '2', '5'], i), None, .25, pul=-5)), (0, kus('qubodupImpactMeat0' + V('12', i) + '.flac', None, .2, pul=-5, g=0)), (.02, roztrh(-9, .25, -5)), (0, uder(90, 46, .2, -2)), (.03, kus('ding.2', None, .7, pul=-8.42, g=-12, t60=.8)))
 
 # ================= Digger =================
-@Z('kp_hlina', 'st_kopac', 5, -19, o=.08, p=2, mx=2, rad=1, ostr=.24, spod=.2)
+@Z('kp_hlina', 'st_kopac', 4, -19, o=.08, p=2, mx=2, rad=1, ostr=.24, spod=.2)
 def _(i, r):
-    # na kabát se přilepí další kus hlíny: mlasknutí, s každým kusem hlubší a plnější
+    # na kabát se přilepí další kus hlíny: mlasknutí, s každým kusem hlubší a plnější; pátý kus je kp_plny
     return sloz((0, kus('mud_' + V(['05', '12', '03', '20', '09'], i), None, .2, pul=1 - 1.8 * i)), (.0, kus('thwack-0' + V('25', i), None, .09, pul=2 - 1.8 * i, g=-3)), (.03, kus('mud_' + V(['11', '18', '08', '25', '17'], i), None, .2, pul=-1 - 1.6 * i, g=-3)), (.02, kus('slime_0' + V('1234', i), None, .16, pul=-4 - i, g=-7)), (0, uder(150 - 13 * i, 96 - 8 * i, .06 + .01 * i, -6)))
 @Z('kp_plny', 'st_kopac', 1, -16.5, o=.2, p=3, mx=1, ostr=.24, spod=.24)
 def _(i, r):
