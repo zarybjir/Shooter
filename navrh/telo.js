@@ -126,7 +126,7 @@ uniform sampler2DArray uTe;uniform vec4 uTi,uBp[2];uniform vec3 uBc[2];uniform f
   #endif
   #ifdef OBR
   // obr stojí uprostřed palby: součet jejích světel by ho vypálil do bíla
-  {float jo=dot(o,vec3(.3,.5,.2));o=max(vec3(0.),mix(vec3(jo),o,1.3));o/=1.+max(0.,jo-.07)*4.2;}
+  {float jo=dot(o,vec3(.3,.5,.2));o=max(vec3(0.),mix(vec3(jo),o,1.3));o/=1.+max(0.,jo-.12)*3.1;}
   #endif
   // jednotlivé jiskřící body z hran se ořežou
   float jm=max(o.r,max(o.g,o.b));o*=min(1.,(uPosv.x>0.?.85:2.6)/max(jm,1e-4));if(!(jm<1e4))o=vec3(0.);gl_FragColor=vec4(dalka(o,vW),.35);}`;
