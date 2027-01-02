@@ -18,7 +18,7 @@ const misto=(x,z,l=2.6)=>{if(volno(x,z))return[x,z];for(let i=0;i<26;i++){const 
 // vůdce má výdrž násobenou už sám; kdo je těžký i bez toho (řezník), by se ve střetu umlátit nedal
 const tuhy=e=>{if(prv()||e.klam)return;e.hp=e.max*=e.elit?min(1,38/E[e.k].hp):E[e.k].hp>50?1:TUH[e.mala?1:0]};
 // nový nepřítel střetu. Hvězdička za jménem = vůdce (v prvním běhu obyčejný)
-function novy(z,k,x,y,sn,o={}){const G=C.G,el=k.endsWith('*');if(el)k=k.slice(0,-1);if(prv()&&!E[k].mala&&z.m.dal<3&&!el)k='drobek';const q=misto(x,y);if(!q)return null;const e=C.nepr(k,q[0],q[1],sn,el&&!prv()?{elit:1,...o}:o);Object.assign(e,{zon:z.m.id,sk:z.i,hx:e.x,hz:e.z,dx:0,dz:0,vi0:G.vi,kl:1,vzb:1,/* kdo vstal kvůli hrdinovi, ten se neplíží, rovnou vyrazí */pliT:0,roz:prv()?0:1.1});tuhy(e);skup(z).l.push(e);return e}
+function novy(z,k,x,y,sn,o={}){const G=C.G,el=k.endsWith('*');if(el)k=k.slice(0,-1);if(prv()&&!E[k].mala&&z.m.dal<3&&!el)k='drobek';const q=misto(x,y);if(!q)return null;const e=C.nepr(k,q[0],q[1],sn,el&&!prv()?{elit:1,vud:1,...o}:o);Object.assign(e,{zon:z.m.id,sk:z.i,hx:e.x,hz:e.z,dx:0,dz:0,vi0:G.vi,kl:1,vzb:1,/* kdo vstal kvůli hrdinovi, ten se neplíží, rovnou vyrazí */pliT:0,roz:prv()?0:1.1});tuhy(e);skup(z).l.push(e);return e}
 // vstane ze země
 function vstan(z,k,x,y,sn=.75,o){const e=novy(z,k,x,y,sn,o);if(!e)return;ruch('hrob',e);C.kour(e.x,.3,e.z,5,.8,HL,4);return e}
 // přiběhne zdálky, odkud na něj není vidět; a = směr od hrdiny, bez něj odkudkoli
@@ -47,7 +47,7 @@ strelci:{start(z){for(const e of ziv(z))if(e.k=='strel')e.strR=2.1},
 // ---- zvoník budí hroby ----
 zvonar:{start(z){z.zv_=ziv(z).find(e=>e.k=='zvonik');if(z.zv_)z.zv_.strR=1.6;z.zt=.9;z.vst=0},
  krok(z,dw){const G=C.G,h=G.h,e=z.zv_;if(e&&!e.dead){const d=hypot(e.x-e.hx,e.z-e.hz);if(d>1.6&&!e.le){e.x=e.hx+(e.x-e.hx)/d*1.6;e.z=e.hz+(e.z-e.hz)/d*1.6}
-   const l=mohyly(z,v=>abs(D(v,h)-4.5));if(!l.length||z.vst>=15)return true;if(!['omr','odd'].includes(e.st)&&!(e.zm>0)&&!e.le&&(z.zt-=dw)<=0){z.zt=4.6;if(ziv(z).length<12){e.kyv=1.5;ruch('zvonek',e);otres(.4);for(const v of l.slice(0,poc(4))){v.zvan=(v.zvan||0)+1;z.vst++;C.fx({k:'blesk',x:e.x,z:e.z,x2:v.x,z2:v.z,t:.28,m:.28,c:'#ffd9a0'});if(v.zvan>2)propad(v);const f=vstan(z,z.vst%4==0?tezky(z):horda(z),v.x,v.z,.75);if(f)f.zvS=1}}}return false}
+   const l=mohyly(z,v=>abs(D(v,h)-4.5));if(!l.length||z.vst>=18)return true;if(!['omr','odd'].includes(e.st)&&!(e.zm>0)&&!e.le&&(z.zt-=dw)<=0){z.zt=4;if(ziv(z).length<13){e.kyv=1.5;ruch('zvonek',e);otres(.4);for(const v of l.slice(0,poc(4))){v.zvan=(v.zvan||0)+1;z.vst++;C.fx({k:'blesk',x:e.x,z:e.z,x2:v.x,z2:v.z,t:.28,m:.28,c:'#ffd9a0'});if(v.zvan>2)propad(v);const f=vstan(z,z.vst%4==0?tezky(z):horda(z),v.x,v.z,.75);if(f)f.zvS=1}}}return false}
   /* zvon umlkl: kdo na něm visel, padá */if(z.f==0){dal(z,1);ruch('umir');otres(.8);z.pa=ziv(z).filter(f=>f.zvS&&!f.elit)}for(const f of z.pa)if(!f.dead&&!f.pdS&&z.t>.25+(f.f0||0)*.7){f.pdS=1;f.sn=0;C.smrt(f,R()*6.283,{past:1})}return true}},
 // ---- obléhání zřícené kaple ----
 oblehani:{cekej(z){const h=C.G.h;if(!C.G.boj&&klid()&&hypot(h.x-z.x,h.z-z.z)<3.3)spust(z)},start(z){z.sk_=0;z.pr=.7;otres(.5);ruch('rakev')},
