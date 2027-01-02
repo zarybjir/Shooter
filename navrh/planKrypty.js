@@ -1,6 +1,6 @@
 // Krypty: hřbitov kolem mauzolea se zvonicí. Půdorys vymýšlí generator.js a kostraPatra.js pokaždé znovu, tady je styl: která místa na hřbitově bývají, co v nich stojí a čím se oddělují.
 // Úkol patra: rozeznít tři hrobní zvonky (úder lopatou), hrobka odpoví zvonem a otevře se.
-import{rn,rs,ri,los,mich,hladce,kroky,odCary}from'./plan.js';import{postavPatro}from'./kostraPatra.js';import{andel,sarkofag,sarkofagy}from'./domPlan.js';
+import{rn,rs,ri,los,mich,hladce,kroky,odCary}from'./plan.js';import{postavPatro}from'./kostraPatra.js';import{RADY_S}from'./bossFaze.js';import{andel,sarkofag,sarkofagy}from'./domPlan.js';
 const{PI,abs,min,max,hypot,sin,cos,atan2,round}=Math,MW=92;
 // témata podlahy: 0 štěrk cest, 1 tráva, 2 dlaždice u hrobky, 3 prkna
 // druhy míst: název (losuje se), poloměry a postoj nepřátel
@@ -59,4 +59,4 @@ kosti(P,m){for(let i=0,J=[];i<2;i++){const q=P.misto(m,1.8,{cesta:0,od:J,l:9});i
 dvorek(P,m,l){P.barva((X,Z)=>P.S.rm[P.i(X,Z)]==m.id&&hypot((X-m.x)/8,(Z-m.z)/5.6)<1,3);P.volno([[m.x-.1,m.z],[m.x,m.z]],3);const J=[],d=(n,r,o)=>{const q=P.misto(m,r,{cesta:0,od:J,l:5,ukraje:3});if(!q)return;J.push({x:q[0],z:q[1]});P.st(n,q[0],q[1],{a:atan2(m.x-q[0],m.z-q[1]),...o})};d('hrbKulna',2.6,{rr:[[-2.6,0,2],[0,0,2.2],[2.6,0,2]]});d('hrbRakve',1.7,{r:1.5});d('hrbKara',1.5,{r:1.3});for(let i=0;i<2;i++){const q=P.misto(m,1.6,{cesta:0,od:J,l:5});if(q)P.rek('hrob',q[0],q[1],{},1.6)}P.svetlo(m.x,m.z+3,8,'#ffae58',1.2,2.2)},
 // zřícená kaple: kus dlažby a zbytky zdí, uvnitř událost
 kaple(P,m,l){const x=m.x,z=m.z,w=8,h=5.6;P.barva((X,Z)=>P.S.rm[P.i(X,Z)]==m.id&&abs(X-x)<w&&abs(Z-z)<h,2);const c=P.cesty.filter(c=>c.some(q=>hypot(q[0]-x,q[1]-z)<12)),r=(a,b)=>P.hraz([a,b],{n:'hrbRuina',l:2.4,t:6,sir:1.05,otv:[...c.flatMap(c=>kroky(c,1.5).filter(q=>abs(q[0]-x)<w+2&&abs(q[1]-z)<h+2).map(q=>[q[0],q[1],2.9])),...(rn()<.5?[[rs(a[0],b[0]),rs(a[1],b[1]),2]]:[])]});r([x-w,z-h],[x+w,z-h]);r([x-w,z-h],[x-w,z+h]);r([x+w,z-h],[x+w,z+h]);r([x-w,z+h],[x+w,z+h])},
-hrobka(P,m,bo){const{S}=P;for(const[a,b]of[[-16,-6],[16,-6],[-16,4],[16,4]]){const k=P.i(bo.x+a,bo.z+b);S.t[k]=6;S.pilire.add(k)}P.st('hrbSarkofag',bo.x,bo.z-11,{r:1.6});for(const a of[-21,-9,9,21])sarkofag(P,bo.x+a,bo.z-11,{ry:0});P.st('mauzoleum',bo.x,bo.z,{strecha:m.id,dal:34})}};
+hrobka(P,m,bo){const{S}=P;/* dvě řady sloupů, které boss během souboje boří (arena.js); stejné rozestupy dostane síň v hlubinách */S.sloupyB=[];for(const[a,b]of RADY_S){const k=P.i(bo.x+a,bo.z+b);S.t[k]=6;S.pilire.add(k);P.bezZdi.add(k);S.sloupyB.push({x:bo.x+a+1,z:bo.z+b+1,k,m:m.id,st:0,a:0,t:0,tr:0})}P.st('hrbSarkofag',bo.x,bo.z-11,{r:1.6});for(const a of[-21,-9,9,21])sarkofag(P,bo.x+a,bo.z-11,{ry:0});P.st('mauzoleum',bo.x,bo.z,{strecha:m.id,dal:34})}};

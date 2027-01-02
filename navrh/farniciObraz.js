@@ -58,7 +58,7 @@ function cary(t){const G=C.G;for(const q of G.cary||[]){const n=q.nab>0,bl=n?((C
  const dx=q.bx-q.ax,dz=q.bz-q.az,l=hypot(dx,dz),a=atan2(dx,dz),mx=(q.ax+q.bx)/2,mz=(q.az+q.bz)/2;
  if(q.typ=='kotva'){P.potap.zbr.dej(q.bx,1.5,q.bz,2.4,.5,C.cas0*7,0);X.kruh.dej(q.bx,.05,q.bz,.95,1,.95,0,0,0,CR,.95);if(!n&&R()<.4)C.kour(q.bx,.2,q.bz,1,.5,'#b8b0a4',2);continue}
  if(q.typ=='srdceZ'){/* srdce zvonu na konci řetězu */C.kul.M.srdce.dej(q.bx,1.25,q.bz,2.3,.25,atan2(q.bx-q.od.x,q.bz-q.od.z),0);X.kruh.dej(q.bx,.05,q.bz,q.w,1,q.w,0,0,0,CR,n?.5:.85);if(!n&&R()<.5)C.kour(q.bx,.2,q.bz,1,.5,'#b8b0a4',2);continue}
- X.plat.dej(mx,.05,mz,n?.38:max(.5,q.w*2),1,l,0,a,0,n?CR:'#ff4c2e',n?.45+.3*bl:1);if(q.typ=='snura'){const y=n?.35:.95;lano(q.ax,y,q.az,q.bx,y,q.bz,n?.022:.034,n?'#d8c08a':'#fff0d0',n?.25:.03*sin(C.cas0*60),n?6:2);continue}
+ X.plat.dej(mx,.05,mz,n?.38:max(.5,q.w*2),1,l,0,a,0,n?CR:'#ff4c2e',n?.45+.3*bl:1);if(q.typ=='hakR'){C.arO.cara(q);continue}if(q.typ=='snura'){const y=n?.35:.95;lano(q.ax,y,q.az,q.bx,y,q.bz,n?.022:.034,n?'#d8c08a':'#fff0d0',n?.25:.03*sin(C.cas0*60),n?6:2);continue}
  if(q.typ=='retez'){const k=max(3,l/.34|0);for(let i=0;i<k;i++){const u=(i+.5)/k,x=q.ax+dx*u,z=q.az+dz*u,o=.5/k;X.jisk.usek(x-dx*o,1.3+(i%2)*.05,z-dz*o,x+dx*o*.7,1.3+(i%2)*.05,z+dz*o*.7,i%2?.05:.085,i%2?'#9a9ea6':'#6c7078',1)}}
  else if(q.typ=='stuha'){let x=q.ax,z=q.az,y=1.5;for(let i=1;i<=12;i++){const u=i/12,x2=q.ax+dx*u,z2=q.az+dz*u,y2=1.5+(n?-.5*sin(u*PI):.05*sin(u*20+C.cas0*22));X.jisk.usek(x,y,z,x2,y2,z2,n?.03:.055,n?'#d8b8e0':'#ffe8ff',1);x=x2;y=y2;z=z2}if(!n)for(let i=0;i<3;i++)sv.dej(q.ax+dx*(i+.5)/3,q.az+dz*(i+.5)/3,3,'#e8b0ff',.6)}}}
 return{teplo,kresli,cary,stin,hrob,ctverec,snura}}

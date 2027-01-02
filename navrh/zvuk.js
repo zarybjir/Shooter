@@ -121,7 +121,7 @@ export const zvuk={nove:false,int:0,hraje:false,klid:false,tempo:1,hudba:1,ruchy
  // skladba, která zazní jednou: vyhra, prohra, konec0, konec1, konec2; null ji ukončí
  zahraj(k){jed=k},
  // každý snímek: kde hráč stojí a co se děje
- stav(G,C,pz){if(G!=G_){G_=G;behC_++}if(!S||!G?.h)return;const P=S.posl;P.x=G.h.x;P.z=G.h.z;P.a=C.yaw||0;P.fp=!!C.fp;if(!pz&&!G.mz){STR.zbrane(A,G,S);STR.svet(S,G)}ztlum=pz||G.mz?1:/* ticho před úderem při proměně bosse */G.prom&&G.prom.pr&&G.prom.pr.t<G.prom.pr.uder+.1?2:0;const s=G.stav;if(misto_=='uvod'&&s!='uvod')misto_=null;if(s!=this.st_){if(s=='smrt')jed='prohra';else if(s=='vitez')jed=G.konecP?'konec'+(G.konecV||0):'vyhra';else if(jed)jed=null;this.st_=s}},
+ stav(G,C,pz){if(G!=G_){G_=G;behC_++}if(!S||!G?.h)return;const P=S.posl;P.x=G.h.x;P.z=G.h.z;P.a=C.yaw||0;P.fp=!!C.fp;if(!pz&&!G.mz){STR.zbrane(A,G,S);STR.svet(S,G)}ztlum=pz||G.mz?1:/* ticho před úderem při proměně bosse */G.prom&&G.prom.pr&&G.prom.pr.t<G.prom.pr.uder+.1||G.boss?.ticho?2:0;const s=G.stav;if(misto_=='uvod'&&s!='uvod')misto_=null;if(s!=this.st_){if(s=='smrt')jed='prohra';else if(s=='vitez')jed=G.konecP?'konec'+(G.konecV||0):'vyhra';else if(jed)jed=null;this.st_=s}},
  // pro měření
  get stroj(){return S},get hotovo(){return!!hotovo}};
 export function ruch(k,misto){if(!A||A.state!='running'||ticho||zvuk.ruchy<=0)return;const n=A.currentTime;if(n-(po[k]??-9)<.028)return;po[k]=n;S.hraj(k,misto)}

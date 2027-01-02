@@ -26,7 +26,7 @@ chrlic:s(2.2,{r:.9,px:.9,pz:.9,casti:['head'],n:16}),
 lavice:s(0,{w:3.9,v_:1.4,r:.8,px:1.95,pz:.5,dl:'x',n:30}),
 zpovednice:s(3.8,{r:1.6,px:1.8,pz:.9,dl:'x',n:6}),
 viselec:s(3.4,{r:0,px:.5,pz:.5,n:12}),
-chrPilir:kod(8.6,1.5,24),chrPilirV:kod(10.4,2.1,6),sulPilir0:kod(5.2,1.9),sulPilir1:kod(4.6,2.1),sulSloup:kod(15,4,2),hutPec:kod(17,5.5,2),katSloup:kod(14.4,3,2),hrbTisN:kod(6.4,.9),
+chrPilir:kod(8.6,1.5,24),chrPilirV:kod(10.4,2.1,6),sulPilir0:kod(5.2,1.9),sulPilir1:kod(4.6,2.1),sulSloup:kod(15,4,2),hutPec:kod(17,5.5,2),katSloup:kod(14.4,3,2),hrobSloup:s(6.3,{r:.95,px:1,pz:1,n:10}),hrobSloupP:s(6.3,{r:.95,px:1,pz:1,n:10}),hrbTisN:kod(6.4,.9),
 // 6. síň trofejí
 trofej_podstavec:t(.72,{r:.45,px:.43,pz:.43,mw:.9,n:16}),/* místo tajných bossů nemá štítek, soubor ho má namalovaný */trofej_podstavecX:t(.72,{mw:.9,tvar:1,n:1}),trofej_brez:t(1.14),trofej_bvdo:t(1.46),trofej_kat:t(1.33),trofej_potap:t(1.25),trofej_novo:t(1.33,{tvar:1}),trofej_mernik:t(1.4),trofej_loutk:t(1.53),trofej_zvoboss:t(1.1),trofej_marg:t(1.12),trofej_sbor:t(0.82),trofej_opat:t(1.53),trofej_prvni:t(1.86),trofej_provaz:t(0.67),trofej_hrobar:t(0.61),
 // 4. dvůr: brus s kolem, které se točí, a stůl alchymisty (soubory leží přímo v modely/)
