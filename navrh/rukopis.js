@@ -6,7 +6,7 @@ export const KOP={brok:{z:1.5,n:1.5,b:.7,t:1.5,k:.24},revo:{z:.9,n:2,b:.5,t:.7,k
 zebro:{z:.5,n:.6,b:.3,t:.6,k:.05},roj:{z:.2,n:.2,b:.9,t:.15,k:.012},pila:{z:1.3,n:.4,b:1.2,t:1.1,k:.13},pist:{z:1.7,n:.5,b:.3,t:1.5,k:.2},lebk:{z:1.3,n:1,b:.6,t:1.2,k:.15},slzy:{z:.5,n:.7,b:.5,t:.45,k:.05},dvoj:{z:.55,n:.9,b:1,t:.35,k:.045},harp:{z:1.5,n:.6,b:.4,t:1.2,k:.15},flas:{z:.5,n:.5,b:.3,t:.6,k:.03},kosa:{z:0,n:0,b:0,t:0,k:.05},
 hreb:{z:.75,n:.2,b:.5,t:.4,k:.05},cep:{z:.2,n:.2,b:.4,t:.4,k:.04},zvek:{z:.3,n:.5,b:.4,t:.4,k:0},mozd:{z:1.5,n:2,b:.4,t:1.9,k:.22},luk:{z:.9,n:.15,b:.3,t:.7,k:.08},lucr:{z:.04,n:0,b:.1,t:0,k:0},flin:{z:.3,n:.15,b:.9,t:.2,k:.02},cibu:{z:.5,n:.5,b:.3,t:.5,k:.03},sekr:{z:.5,n:.6,b:.4,t:.8,k:.06},bic:{z:.4,n:.3,b:.5,t:.7,k:.05},zalm:{z:.1,n:.2,b:.3,t:.1,k:0},ladi:{z:.5,n:.8,b:.6,t:.4,k:.05}};
 // z čeho je cíl: podle toho z něj při zásahu odlétají úlomky, cákance, jiskry nebo cáry mlhy
-const MAT={kostra:'kost',strel:'kost',drobek:'kost',lebka:'kost',pes:'kost',hrac:'kost',duch:'duch',vdova:'duch',bvdo:'duch',sbor:'duch',odlitek:'kov',potap:'kov',zvonik:'kov',kat:'kov',solna:'kamen',lihen:'hniloba',plivac:'hniloba',nafouk:'hniloba'};
+const MAT={kostra:'kost',strel:'kost',drobek:'kost',lebka:'kost',pes:'kost',hrac:'kost',duch:'duch',vdova:'duch',bvdo:'duch',sbor:'duch',odlitek:'kov',potap:'kov',zvonik:'kov',zvoboss:'kov',marg:'kov',kat:'kov',solna:'kamen',lihen:'hniloba',plivac:'hniloba',nafouk:'hniloba'};
 export const latka=e=>MAT[e.k]||'maso';
 // zbraně, které jen narazí: jejich zásah nesvítí
 const NESVITI=new Set(['kuse','luk','bic','zebro','sekr','zalm','cibu']);
