@@ -74,8 +74,13 @@ function prohledni(){const t=ted(),l=zive(),vo=String(ul.vol.ovl||'').replace(/#
  const sa=stav.get(a.index);for(const g of l){if(g.index==a.index)continue;const s=stav.get(g.index);if(jeDvoj(a,g)){if(lepsi(a,g)==g&&!s.drz&&!sa.drz){vyber(g);break}continue}if(s.s>=0&&!(sa.drz&&t-sa.t<1500)){vyber(g);break}}}
 addEventListener('gamepaddisconnected',e=>{const g=e.gamepad;if(!g)return;znam.delete(g.index+'|'+g.id);stav.delete(g.index);for(const k of[...dvoj.keys()])if(k.split(':').includes(''+g.index))dvoj.delete(k);if(cekani)cekani.l=cekani.l.filter(i=>i!=g.index);if(g.index===pevny)pevny=null;if(g.index!==vyb){zmena();return}vyb=null;blok=null;const l=zive().filter(q=>q.index!=g.index);/* ul.vol.ovN zůstává, po návratu se vybere zase on */const min_=ul.vol.ovN;if(l.length){vyber(l.reduce(lepsi));if(!ul.vol.ovl)ul.vol.ovN=min_}else zmena();ohlas('odpojen',g)});
 addEventListener('gamepadconnected',()=>prohledni());
+// Klepnutí kratší než snímek: mezi čteními se tlačítka hlídají zvlášť a stisk vydrží, dokud ho nepřečte hra (h) i nabídky (m), rozhovory na dvoře mají vlastní čtení (o). Při třiceti snímcích za vteřinu se jinak krátký stisk ztratil.
+const KL=17,lat=Array.from({length:KL},()=>({t:-1,h:1,m:1,o:1,d:0}));
+const sbirej=()=>{const g=vybrany();if(!g)return;const q=mapa(g)?fyz(g).z:null,t=ted();for(let i=0;i<KL;i++){const d=q?q[i]:g.buttons[i]?.pressed,s=lat[i];if(d&&!s.d){s.t=t;s.h=s.m=s.o=0}s.d=d}};
+if(typeof setInterval=='function')setInterval(()=>{if(vyb!=null)sbirej()},6);
+const drzi=(i,kdo)=>{const s=lat[i];if(!s||s.t<0)return false;const q=!s[kdo];s[kdo]=1;if(s.h&&s.m||ted()-s.t>260)s.t=-1;return q};
 // právě používaný ovladač: {id, tl (stisk podle písmen), syr (Gamepad), osy, pohyb (něco se děje)}, nebo null
-export function ovladac(){prohledni();const g=vybrany();if(!g)return null;const{z,o,pis}=fyz(g);if(blok)for(const i of blok)if(!z[i])blok.delete(i);/* mapa z průvodce má písmena už správně */const ni=!pis&&rozlozeni()=='ni',tl=z.map((_,i)=>{const f=ni&&i<4?NI[i]:i;return!!z[f]&&!blok?.has(f)});
+export function ovladac(kdo='m'){prohledni();const g=vybrany();if(!g)return null;const{z,o,pis}=fyz(g);sbirej();for(let i=0;i<z.length;i++)if(drzi(i,kdo))z[i]=true;if(blok)for(const i of blok)if(!z[i])blok.delete(i);/* mapa z průvodce má písmena už správně */const ni=!pis&&rozlozeni()=='ni',tl=z.map((_,i)=>{const f=ni&&i<4?NI[i]:i;return!!z[f]&&!blok?.has(f)});
  return{id:g.id,tl,syr:g,osy:o,pohyb:tl.some(Boolean)||[0,2].some(i=>hypot(o[i],o[i+1])>=max(.2,on('mrt')))}}
 // páčka s mrtvou zónou podle nastavení ovladače
 export const packa=(o,a)=>{const x=o.osy[a],y=o.osy[a+1];return hypot(x,y)<on('mrt')?[0,0]:[x,y]};

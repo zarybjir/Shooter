@@ -74,7 +74,7 @@ export function herec(v,e,k,s,d,ground,nova){const K=v.K||priprav(v,k),P=POV[k],
  // 2) akce přes celé tělo nebo jen přes trup
  let ak=null,cas=0,dot=3,cele=1,tu=22,vz=0;
  if(e.sn>0){const spi=e.kl&&!e.vzb?0:cl(1-e.sn/max(.05,K.sn0||(K.sn0=e.vzb||!e.kl?e.sn:1)),0,1);if(e.kl){ak=KL.zkleku;cas=spi*ak.T;K.hl=1}else{ak=KL.vstava;cas=spi*ak.T;K.hl=E(min(1,spi*2.2))}}
- else{K.sn0=0;K.hl=1;const ut=UTOK[k](e);
+ else{K.sn0=0;K.hl=1;const ut=e.ut==='povel'||e.ut==='budi'?{k:e.ut==='budi'?'naraz':'sekA',hned:1}:UTOK[k](e);
   if(e.klek>0){/* poražený boss klečí, ke konci lhůty se začne zvedat */const p=1-e.klek/(e.klekM||7);if(!K.vKl){K.vKl=1;K.klT=0}K.klT+=d;ak=KL.klek;cas=min(ak.T-.25,K.klT*1.4)+.1*sin(t*2.6)*min(1,K.klT)-.5*hl(.85,1,p);K.ak=null}
   else if(K.vKl){K.vKl=0;K.ak=ak=KL.zkleku;K.akt=cas=.1;K.konec=.95;K.ryc=1}
   else if(q_.nap){ut.dest=e.ut==='dest';K.ut=ut;ak=KL[ut.k];cas=casUtoku(ak,ut,e,K);K.ak=ak;K.akt=cas;K.zas=null}
