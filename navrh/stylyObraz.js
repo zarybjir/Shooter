@@ -41,7 +41,7 @@ vdovec(G,h,s,t){const c=PRVKY[s.z]?.[1],q=u3(t-(s.zT??-9),.35);if(c){const m=C.u
  for(const e of G.foes)if(e.zn&&e.znT>t&&!e.dead&&!(e.sn>0)&&!e.jam){const y=(e.boss?3.4:e.mala?1.25:2.5*(e.s||1))+.06*sin(c0*3+e.x),k=min(1,(e.znT-t)*1.5),v=(e.mala?.72:.94)*(1+.22*((e.znN||1)-1));znak(e.zn,e.x,y,e.z,v*k,c0+e.x);zar(e.x,y,e.z,.42*v*k,PRVKY[e.zn][1],.16);sv.dej(e.x,e.z,1.5,PRVKY[e.zn][1],.18*k)}
  for(const e of G.foes)if(e.skl>t&&!e.dead&&R()<dt*14)ef.p(D.led,e.x+(R()-.5)*.7,.5+R()*1.2,e.z+(R()-.5)*.6,0,.3,0,.5,.05,.09,'#d8f4e0',.9)},
 // vsazené mince krouží kolem ruky se zbraní, ubývají s časem
-kramar(G,h,s,t){const n=s.st?ceil(s.st*3*max(.12,s.t/s.tM)):0,p=u(h,.24,1.1,.5),v=.34+.1*(s.st||0);for(let i=0;i<n;i++){const a=c0*(3.2+s.st)+i*2*PI/n,y=p[1]+sin(a*1.0+i)*.14;S.d.mince.dej(p[0]+cos(a)*v*ZV,y,p[2]+sin(a)*v*ZV,1.75+.12*s.st,c0*3+i,a*2,0);if(S.d.mince.i)S.d.mince.it.setXYZW(S.d.mince.i-1,.97,.88,.68,.5)}if(s.st){const k=s.t<1.6?.5+.5*sin(c0*18):1;zar(...p,.4+.12*s.st,'#efdcae',(.14+.07*s.st)*k);sv.dej(p[0],p[2],2+.7*s.st,'#efdcae',.35*k)}
+kramar(G,h,s,t){const n=s.st?ceil(s.st*3*max(.12,s.t/s.tM)):0,p=u(h,.24,1.1,.5),v=.34+.1*(s.st||0);for(let i=0;i<n;i++){const a=c0*(3.2+s.st)+i*2*PI/n,y=p[1]+sin(a*1.0+i)*.14;S.d.mince.dej(p[0]+cos(a)*v*ZV,y,p[2]+sin(a)*v*ZV,1.75+.12*s.st,c0*3+i,a*2,0);if(S.d.mince.i)S.d.mince.it.setXYZW(S.d.mince.i-1,.95,.93,.85,.6)}if(s.st){const k=s.t<1.6?.5+.5*sin(c0*18):1;zar(...p,.4+.12*s.st,'#efdcae',(.14+.07*s.st)*k);sv.dej(p[0],p[2],2+.7*s.st,'#efdcae',.35*k)}
  const q=t-(s.prT??-9);if(q<.5&&!s.prK){s.prK=1;for(let i=0;i<9;i++){const a=R()*6.28;ef.p(D.ulomek,p[0],p[1],p[2],cos(a)*3,2+R()*2,sin(a)*3,.7,.07,.06,'#b8a888',1,9,.4,0,0,.05,9)}}else if(q>.5)s.prK=0},
 // počet duchů jsou bludičky za ramenem; ukážou se, jen když se počet změní nebo je plno
 medium(G,h,s,t){const n=(G.sbor||[]).length,N=C.sb.nej();if(s.poN!==n){s.poN=n;s.poC=c0}const k=n>=N?1:min(1,max(0,1.6-(c0-(s.poC??-9)))*2);if(k>.02&&!(s.roz>0))for(let i=0;i<N;i++){const a=(i-(N-1)/2)*.42,p=u(h,sin(a)*.72,1.9+.12*cos(a*2)+.05*sin(c0*3+i),-.34),on=i<n;zar(...p,on?.34:.14,on?'#3fe0bc':'#7f9a94',(on?1.1:.5)*k);if(on)zar(...p,.13,'#eafff8',1.4*k)}
@@ -50,7 +50,7 @@ let stopa_=null;
 // střely nesou barvu stylu: požehnané svítí zeleně, sázka střílí mince, převody táhnou modrou stopu, živel letí s ránou
 function strely(G,h,s,t){const r=G.rem,w=C.zb();if(r=='kopac'||r=='zvonik'||r=='medium')return;let n=0;for(const b of G.moje){if(!b.w||b.w!=w||b.ne)continue;if(b.sy===undefined)b.sy=r=='hrobnik'?s.poz||0:r=='posel'?s.g||0:r=='kramar'?s.st||0:s.z||0;if(!b.sy||b.dite||n++>40)continue;const q=.05,a=[b.x-b.vx*q,b.y,b.z-b.vz*q],e=[b.x,b.y,b.z];
  if(r=='vdovec'){const c=PRVKY[b.sy][1];cara(a,e,.05,c,.9);if(n<9){znak(b.sy,b.x,b.y+.05,b.z,.62,c0+b.x);sv.dej(b.x,b.z,2,c,.35)}}
- else if(r=='kramar'){cara(a,e,.035,'#f1dfae',.6);if(n<16){S.d.mince.dej(b.x,b.y,b.z,1.3+.25*b.sy,c0*22+n,c0*9,0);S.d.mince.it?.setXYZW(S.d.mince.i-1,.97,.88,.68,.55)}}
+ else if(r=='kramar'){cara(a,e,.035,'#f1dfae',.6);if(n<16){S.d.mince.dej(b.x,b.y,b.z,1.3+.25*b.sy,c0*22+n,c0*9,0);S.d.mince.it?.setXYZW(S.d.mince.i-1,.95,.93,.85,.65)}}
  else if(r=='hrobnik'){const f=[b.x-b.vx*.1,b.y,b.z-b.vz*.1];cara(f,e,.17,'#58dc8c',.75);cara(a,e,.07,'#c4ffd8',1.1);zar(...e,.9,'#58dc8c',.9);if(n<12)sv.dej(b.x,b.z,3,'#7be8a4',.6)}
  else{const g=b.sy;cara([b.x-b.vx*(.02+.014*g),b.y,b.z-b.vz*(.02+.014*g)],e,.03+.012*g,'#6eeaff',.5+.1*g);if(g>3)cara(a,e,.02,'#eafdff',1)}}}
 // značka živlu: každá má jiný tvar, ne jen barvu

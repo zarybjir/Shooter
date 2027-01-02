@@ -126,7 +126,7 @@ uniform sampler2DArray uTe;uniform vec4 uTi,uBp[2];uniform vec3 uBc[2];uniform f
   #endif
   // jednotlivé jiskřící body z hran se ořežou
   float jm=max(o.r,max(o.g,o.b));o*=min(1.,(uPosv.x>0.?.85:2.6)/max(jm,1e-4));if(!(jm<1e4))o=vec3(0.);gl_FragColor=vec4(dalka(o,vW),.35);}`;
-const HL='void main(){gl_FragColor=vec4(1.);}',mt=(vs,fs,un,o={})=>new T.ShaderMaterial({uniforms:un,vertexShader:vs,fragmentShader:fs,side:T.DoubleSide,...o}),UN={...U,...UT};
+/* hrdina zapisuje průhlednost .7: mlha ji jen zvedá, takže nikdy neprojde kódy obrysu (.405 až .475) a neběhají po něm cizí čáry. Obři a ruce mají .35. */const FSH=FS.replaceAll('vW),.35)','vW),.7)');const HL='void main(){gl_FragColor=vec4(1.);}',mt=(vs,fs,un,o={})=>new T.ShaderMaterial({uniforms:un,vertexShader:vs,fragmentShader:fs,side:T.DoubleSide,...o}),UN={...U,...UT};
 // ---------- látka ----------
 // Mřížka bodů, první řada drží na kosti. Délky mezi body se srovnají několika průchody, potom se body vytlačí z těla.
 class Latka{constructor(nu,nv,tvar,o){this.nu=nu;this.nv=nv;this.o=o;const n=this.N=nu*nv;this.r=new Float32Array(n*3);this.x=new Float32Array(n*3);this.p=new Float32Array(n*3);for(let i=0;i<nu;i++)for(let q=0;q<nv;q++){const a=tvar(i/(nu-1),q/(nv-1));this.r.set(a,(i*nv+q)*3)}const S=this.s=[],d=(a,b,t)=>{const r=this.r;S.push(a*3,b*3,hypot(r[a*3]-r[b*3],r[a*3+1]-r[b*3+1],r[a*3+2]-r[b*3+2]),t)};for(let i=0;i<nu;i++)for(let q=0;q<nv;q++){const a=i*nv+q;if(q<nv-1)d(a,a+1,1);if(i<nu-1)d(a,a+nv,.9);if(i<nu-1&&q<nv-1){d(a,a+nv+1,.35);d(a+1,a+nv,.35)}if(q<nv-2)d(a,a+2,o.tu||.12);if(i<nu-2)d(a,a+2*nv,o.tu||.12)}this.t=0;this.ok=0;this.ak=0}
@@ -176,10 +176,10 @@ export class Ruce{constructor(sc,hrub){const k=new Sit(hrub?.5:.95),H=TELO_D,R=M
  zacni(){this.k={ram:0,pre:0,ruk:0};this.ma=0;for(const n of['ramP','preP','rukP','rukQ','ramL','preL','rukL'])this.u.uK.value[KB[n]].makeScale(0,0,0)}
  put(d,m){if(!(d in this.k))return false;let n=d+(this.k[d]++?'L':'P');if(d=='ruk')this.zu[n[3]]=m.uk;if(n=='rukP')n=pest(this.u.uK.value,m);this.u.uK.value[KB[n]].copy(m);this.ma=1;return true}
  konec(ti){this.m.visible=!!this.ma;if(this.ma)for(const q of'PL')tvarRuky(this.m.geometry,q,this.zu[q]);this.u.uTi.value.set(...ti)}}
-export class Telo{constructor(sc,hrub){this.sc=sc;UT.uTe.value=teloTex(hrub?256:512);this.O=klid();this.O.forEach((o,i)=>UT.uO.value[i].set(...o));this.hrub=hrub;this.sady={};this.stin=new T.Scene;const s0=mt(VS(1),FS,UN),l0=mt(VS(0),FS,UN,{side:T.FrontSide}),sh=k=>mt(KOST+`void main(){${k?'int a=int(aK.x+.5),b=int(aK.y+.5);vec3 p=mix((uK[a]*vec4(position,1.)).xyz,(uK[b]*vec4(position+uO[a]-uO[b],1.)).xyz,aK.z/255.);':'vec3 p=position;'}p.y+=uVy;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,HL,UN,{colorWrite:false});this.mat=[s0,l0,sh(1),sh(0)];
+export class Telo{constructor(sc,hrub){this.sc=sc;UT.uTe.value=teloTex(hrub?256:512);this.O=klid();this.O.forEach((o,i)=>UT.uO.value[i].set(...o));this.hrub=hrub;this.sady={};this.stin=new T.Scene;const s0=mt(VS(1),FSH,UN),l0=mt(VS(0),FSH,UN,{side:T.FrontSide}),sh=k=>mt(KOST+`void main(){${k?'int a=int(aK.x+.5),b=int(aK.y+.5);vec3 p=mix((uK[a]*vec4(position,1.)).xyz,(uK[b]*vec4(position+uO[a]-uO[b],1.)).xyz,aK.z/255.);':'vec3 p=position;'}p.y+=uVy;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,HL,UN,{colorWrite:false});this.mat=[s0,l0,sh(1),sh(0)];
  if(portret&&typeof window!=='undefined')this.pripraven=import('./kabat.js').then(m=>m.nacti(this.O)).then(({g,albedo,normaly})=>{
   const u={...UN,uBarva:{value:albedo},uNormaly:{value:normaly}};
-  const mat=mt(VS(1),'#define NOVY_KABAT\n'+FS,u);
+  const mat=mt(VS(1),'#define NOVY_KABAT\n'+FSH,u);
   this.kabat={g,mat}
  }).catch(e=>console.warn('Hrobník: používám původní model.',e));
   const it=hrub?4:6,o=.2;
