@@ -74,4 +74,4 @@ function jas(x,z){let o=1;for(const v of vlny){const d=hypot(v.x-x,v.z-z);if(v.s
 let krk=0;
 function kresli(dt,na){const S=C.S,G=C.G,h=G.h;if(C.sim)return;dt=min(.05,dt);if(vlny.length&&cas()-vlny[0].t>2.4)vlny.shift();if(G.stav!='mezi')krokKusu(dt*(G.zl>0?.35:1));const v=hypot(h.vx||0,h.vz||0);if(v>1.5&&(krk-=dt*v)<0){krk=1.5;if(mokro(h.x,h.z))caka(h.x,h.z,.55)}
  for(const k of kusy)if(na(k.x,k.z,1)){const r=k.r*min(1,k.m*1.4);S.d[k.t]?.dej(k.x,k.y,k.z,r,k.u,k.ry,lehky(k.t)?k.u*.5:k.u*.35)}}
-return C.fy={odhod,let_,rozpad,zrit,prach,vlna,caka,mokro,uskok,kyv,jas,kresli,smaz(){kusy=[];vlny=[];praB=praT=0},get kusu(){return kusy.length}}}
+return C.fy={kus,odhod,let_,rozpad,zrit,prach,vlna,caka,mokro,uskok,kyv,jas,kresli,smaz(){kusy=[];vlny=[];praB=praT=0},get kusu(){return kusy.length}}}

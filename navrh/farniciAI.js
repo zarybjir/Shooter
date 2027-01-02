@@ -13,7 +13,7 @@ export function farniciAI(C,F){const{nepr,toc,jdi,vol,nap,odd,lah,pruh,pap,kul,z
 const cara=(e,id,o)=>{const G=C.G,l=G.cary||(G.cary=[]);let q=l.find(q=>q.od==e&&q.id==id);if(!q)l.push(q={od:e,id,t:0,s:0});Object.assign(q,o);q.t=.07;return q};
 function krokCary(dt){const G=C.G,h=G.h;if(!G.cary?.length)return;for(const q of G.cary){q.t-=dt;q.s+=dt;if(q.nab>0||q.od.dead||h.sk>0)continue;if(vCare(q,h.x,h.z,.24))C.rana(q.r?q.x:(q.ax+q.bx)/2,q.r?q.z:(q.az+q.bz)/2,q.u||3)}G.cary=G.cary.filter(q=>q.t>0)}
 // dvojice, která spolu padne jen naráz
-const cil=(x,z,q=1.4)=>{const o=B_();return[cl(x,o.x0+q,o.x1-q),cl(z,o.z0+q,o.z1-q)]},
+const cil=(x,z,q=1.4)=>{const o=B_();return C.vArene(cl(x,o.x0+q,o.x1-q),cl(z,o.z0+q,o.z1-q))},
  volno=(x,z,q=.8)=>C.S.dl(x/2|0,z/2|0)==1&&!C.S.blizko(x,z).some(o=>hypot(o.x-x,o.z-z)<o.r+q),
  mist=()=>{const G=C.G,m=G.mb;return m&&G.rez=='kobka'?{x0:m.x0*2,x1:m.x1*2+2,z0:m.y0*2,z1:m.y1*2+2}:B_()};
 // výstřel zbraní, kterou nosil hrdina; každá má svůj vzor
@@ -159,7 +159,7 @@ prvni(e,dt,d,a,c){const G=C.G,h=G.h,o=mist(),f2=e.hp<e.max*.62;if(f2&&!e.f2){faz
  if(f2&&(e.sT=(e.sT??2)-dt)<=0){e.sT=4.3;stin(e.sP=los(Object.keys(PODPIS).filter(k=>k!=e.sP)),e)}
  hrdinsky(e,dt,d,a,c,1,()=>{if(R()<.36){nap(e,.6,0,false,los(['hroby','vlna']));return 1}return 0});
  if(e.st=='nap'&&['hroby','vlna'].includes(e.ut)&&e.t<=0){if(e.ut=='hroby'){for(let i=0;i<6;i++)lah('ruce',h.x+(i?R()*7-3.5:h.vx*.2),h.z+(i?R()*7-3.5:h.vz*.2),.62+i*.12,{r:1.3});ruch('zabod')}else{trhliny(e,e.x+sin(a),e.z+cos(a),a,f2?5:3,8);ruch('kamen')}vol(e,.7)}}};
-const tan=(e,x,z,dt,u)=>{const k=min(1,dt*(3+u*14));e.x+=(x-e.x)*k;e.z+=(z-e.z)*k;e.vx=e.vz=0},
+const tan=(e,x,z,dt,u)=>{[x,z]=C.vArene(x,z);const k=min(1,dt*(3+u*14));e.x+=(x-e.x)*k;e.z+=(z-e.z)*k;e.vx=e.vz=0},
  slib=(e,n)=>{const h=C.G.h,g=e.va,p=cil(h.x+sin(g)*6.4,h.z+cos(g)*6.4,1),q=cil(h.x-sin(g)*6.4,h.z-cos(g)*6.4,1);zmiz(e,p,['#e8e0f0','#8a86a8']);zmiz(n,q,['#e8e0f0','#8a86a8']);e.a=atan2(q[0]-p[0],q[1]-p[1]);n.a=e.a+PI;pruh(p[0],p[1],e.a,hypot(q[0]-p[0],q[1]-p[1]),1.5,.6);e.st=n.st='slib';e.t=.6*1.45;n.t=99;ruch('napz',e)},
  beran=(e,a)=>{e.a=a;e.sk='beran';pruh(e.x,e.z,a,15,3,.72,{od:e});nap(e,.8,0,false,'beran')},
  vstan=e=>{const n=e.druh;if(n.dead||kleci(n))return;if(n.klek>0){e.t=1;return}e.zved=(e.zved||0)+1;e.hp=e.max*.35*.6**(e.zved-1);e.nehm=0;e.pul=0;e.klec=0;ruch('leci');C.fx({k:'blesk',x:n.x,z:n.z,x2:e.x,z2:e.z,t:.3,m:.3,c:'#f0d8ff'});C.ui.vzal('Raised again');vol(e,.6)};
@@ -175,7 +175,9 @@ function ruka(r,j,dt,o){const G=C.G,h=G.h,H=r.k=='loutk'?r:j,s=r.k=='loutk'?1:-1
  jdi_(cl(h.x+s*(4.4+.5*sin(G.t*1.3)),o.x0+1.2,o.x1-1.2),cl(h.z-2.6+.6*sin(G.t*1.7+s),o.z0+1.2,o.z1-1.2),1.5+.25*sin(G.t*2+s))}
 Object.assign(AI2,kultAI(C,{...F,cara,mist,volno}),tajniAI(C,{...F,cara,mist,volno}));
 // ---------- vyvolání bosse i s doprovodem ----------
-function vyvolej(k,x,z,sn){const G=C.G;if(k=='novo'){const q=cil(x+4,z),e=nepr('zenich',x,z,sn),n=nepr('nevesta',q[0],q[1],sn);e.druh=n;n.druh=e;povaha(e,k);return e}if(k=='loutk'){const e=nepr('loutk',x+3,z,sn,{y:2}),l=nepr('loutl',x-3,z,sn,{y:2});e.leva=l;l.tel=e;l.t=0;povaha(e,k);return e}const e=nepr(k,x,z,sn);if(k=='prvni'){e.zbr=G.nejZbr?.()||G.h.zbr[0].id;G.noc=0}povaha(e,k);return e}
+// kdy souboj začal, pamatuje si boss sám (trofeje.js)
+function vyvolej(k,x,z,sn){const e=vyvolej_(k,x,z,sn);e.tB=C.G.cas;return e}
+function vyvolej_(k,x,z,sn){const G=C.G;if(k=='novo'){const q=cil(x+4,z),e=nepr('zenich',x,z,sn),n=nepr('nevesta',q[0],q[1],sn);e.druh=n;n.druh=e;povaha(e,k);return e}if(k=='loutk'){const e=nepr('loutk',x+3,z,sn,{y:2}),l=nepr('loutl',x-3,z,sn,{y:2});e.leva=l;l.tel=e;l.t=0;povaha(e,k);return e}const e=nepr(k,x,z,sn);if(k=='prvni'){e.zbr=G.nejZbr?.()||G.h.zbr[0].id;G.noc=0}povaha(e,k);return e}
 // Povahy: od druhého setkání má boss při každém běhu jinou náladu a jeden ze svých útoků nepoužije. [věta pod jménem, co se děje]
 const UTOKY={brez:['sek','hod','haky'],bvdo:['kruh','spir','led','jehly','plac'],kat:['skok','hod','kruh'],potap:['hod','miny','sani'],novo:['valcik','slib','ryze'],mernik:['hledi','koliky','oprava','sit'],loutk:['dlan','smet','struny'],marg:['uder','skok','valeni','srdce'],sbor:['beran','prsten','kriz','zpev'],opat:['kosa','struny','ruce']},
  POVAHY={ozvena:'It remembers how the others fought.',doprovod:'It did not come alone tonight.',zvon:'The bell rings for it.',jamy:'It has dug a few graves already.',spech:'It is in a hurry tonight.',zavoj:'It waits until you strike first.'};

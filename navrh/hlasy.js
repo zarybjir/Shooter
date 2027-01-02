@@ -7,7 +7,7 @@
 // Skládané reakce (SKLADANE) jsou funkce, které do věty dosadí skutečný běh. Ty se vracejí, vždy ta nejdéle neřečená.
 // Styl: krátké civilní věty, suchý vtip, žádná data a žádný patos. Každá věta má jít říct nahlas.
 const r=(id,kdy,t,o={})=>({id,kdy,t:t.trim().split('\n').map(s=>s.trim()).filter(Boolean),v:10,akt:1,...o});
-export const JMENA={nell:'Nell',smrt:'The string',kovar:'The blind smith',svickarka:'The candle maker',prevoz:'The ferryman',nastenka:'Notice board'};
+export const JMENA={nell:'Nell',smrt:'The string',kovar:'The blind smith',svickarka:'The candle maker',prevoz:'The ferryman',nastenka:'Notice board',jeptiska:'The blind sister',obchodnik:'The merchant',alchymista:'The alchemist'};
 
 export const HLASY={
 // ==================== NELL ====================
@@ -41,6 +41,23 @@ r('n_hrob',0,`
 I picked this spot myself. Evening sun, no roots, and nobody boring on either side.
 - You do not need a grave, Nell.
 Everybody keeps telling me that. As if it was good news.`),
+r('n_sin',x=>x.behu>0&&x.pohB<1,`
+Have you seen the old chapel behind the garden? There are twelve stands in it.
+- What is on them?
+Nothing. Somebody lights the lamp in there, and it is not me.
+Bring something home, Dad. It looks like a party nobody came to.`,{v:28}),
+r('n_sin1',x=>x.pohB==1,`
+You have put something in the chapel.
+- It seemed the right place.
+One down. It looks lonelier than before, if you ask me. You will have to go on now.`,{v:32}),
+r('n_sin6',x=>x.pohB>=6,`
+I had my tea in the chapel. It is good company, now that none of them can talk.
+- You should not sit in there alone.
+I do not. I have half the parish on shelves.`,{v:26}),
+r('n_sin11',x=>x.pohB>=11,`
+There is no room left in the chapel. Well, one. The one without a plate.
+- I have noticed.
+I put a flower on it, so that it does not feel left out.`,{v:34}),
 r('n_kasel',0,`
 I coughed for an hour while you were gone.
 Then I got bored of it and stopped.
@@ -736,6 +753,161 @@ No. But people like to hold something.`),
 r('p_konec',x=>x.kon(0),`
 I dreamt that the river ran. I had a full boat, and they were all talking at once, and nobody was sad.
 Your girl sat in front. She told everybody to keep their hands inside.`,{v:44})
+],
+
+// ==================== SLEPÁ JEPTIŠKA ====================
+// šije rubáše; přijde, když je koho pohřbívat
+jeptiska:[
+r('j_prvni',0,`
+Somebody has started burying people again. I came as soon as I heard.
+- Who told you?
+The ground. It sounds different with somebody in it.
+I make shrouds. I have made two hundred since that winter, and nobody has needed a single one. Stand still. I will do yours.`,{v:80}),
+r('j_mira',x=>x.vz>0,`
+Arms out. Hm. You are wider than you sound.
+- It is the coat.
+Everybody says that it is the coat.`),
+r('j_oci',x=>x.vz>0,`
+You are wondering about my eyes.
+- I did not want to ask.
+I gave them a rest. When nothing ends, you have seen most of it by spring.`),
+r('j_steh',x=>x.vz>1,`
+The last stitch goes through the nose. It is an old custom. It is so that we are sure.
+- Sure of what?
+It used to be a very short conversation.`),
+r('j_klaster',x=>x.vz>2,`
+There were nineteen of us in the house. We prayed for the dying, in shifts, all night.
+Then nobody was dying. We went on for a while. It is hard to stop a thing like that.
+- And now?
+Eighteen of them are still at it. I took the good needles.`),
+r('j_nell',x=>x.vz>1,`
+Your girl reads to me. She leaves out the last chapter.
+- She does that.
+I told her that I do not mind endings. She said that it was not me she was worried about.`),
+r('j_svatba',x=>x.pohK('novo'),`
+You brought the two newlyweds to bed. I heard the ring hit the floor.
+I had sewn them one shroud for both. It was a joke, at the time. Now it was simply the right size.`,{v:30}),
+r('j_vdova',x=>x.pohK('bvdo'),`
+That was my lace, on the Widow. She asked for the strong thread.
+I should have asked what she meant to hold on to.`,{v:30}),
+r('j_maly',x=>x.vz>2,`
+I have a small one in my basket. It is finished. It has been finished since that winter.
+- Who is it for?
+A man ordered it. He paid in advance, and then he did not come for it. I knew his cough. No. Not his. The cough behind him, in the doorway.
+- I did not need it after all.
+No. You did not. I have always wondered whether to be glad.`,{v:58,akt:2}),
+r('j_maly2',x=>x.ma('n_prani'),`
+I took the small one out last night. I have let down the hem.
+- Why?
+Because she has grown, Gravedigger. People do, even here. Somebody ought to have noticed.
+It is the best work that I have. She will be warm in it. I thought that you should hear it from me.`,{v:62,akt:3,po:'j_maly'}),
+r('j_trhlina',x=>x.prohry>2,`
+You keep coming back with holes in you.
+I can mend cloth. I am only telling you what I can mend.`,{v:28}),
+r('j_konec',x=>x.kon(0),`
+I dreamt that I ran out of thread. They came one after another, and every one of them lay still while I worked.
+It was the best day I have ever had. I woke up with my thumb bleeding.`,{v:44})
+],
+
+// ==================== OBCHODNÍK ====================
+// počítá peníze a nikdy mu nevyjdou dvakrát stejně
+obchodnik:[
+r('o_prvni',0,`
+Two hundred and six. Two hundred and seven. Good evening. Two hundred and. Now look what you did.
+- I can come back later.
+Everybody can. That is what ruined me. Nobody settles up when there is always a tomorrow.
+Sit down. Not on the trunk. I lend money. Bones will do for a deposit, they hold their price.`,{v:80}),
+r('o_pocet',x=>x.vz>0,`
+I counted it nine times today. I got nine different answers.
+- Perhaps somebody is taking it.
+Nobody has come near me. I would almost be pleased.`),
+r('o_rubl',x=>x.vz>1,`
+This one has a king on it that nobody remembers. This one has a hole. This one is a button.
+- Why do you keep the button?
+It is the only one that was ever worth the same twice.`),
+r('o_dedic',x=>x.vz>1,`
+I had three sons waiting to inherit. Nice boys. They have been waiting for a long time now.
+They used to visit on Sundays. They looked at me the way you look at a kettle.`),
+r('o_pojist',x=>x.vz>2,`
+I used to sell burial insurance. It was the best business in the valley.
+- And then?
+Nobody died. I got rich in one winter, and I have not had a customer since. Think about that, on the way down.`),
+r('o_pradlo',x=>x.vz>2,`
+Your girl beat me at cards. I owe her eleven coins and a hat.
+- She cheats.
+I know. I let it stand. It is nice to lose something.`),
+r('o_mince',x=>x.mince>600,`
+I can hear you. You had a fortune on you, and you left it all down there again.
+- It runs out at the gate.
+Of course it does. That is toll. I would give a lot to know who is collecting.`,{v:30}),
+r('o_kramar',x=>x.rem=='kramar',`
+You went down in the peddler's coat. That was my cousin's.
+- What happened to him?
+He gave a discount.`,{v:30}),
+r('o_lano',x=>x.vz>2,`
+Forty yards of good rope. That is what they bought from me, that winter. And a lock. And nails, the long ones.
+- You sold it to them.
+They paid in full and they were very polite. I asked if it was for a boat. They said yes, and I wrote down boat.
+I have it here in the book. I look at that word a lot.`,{v:58,akt:2}),
+r('o_ucet',x=>x.akt>2,`
+I finally got the same number twice.
+- How much is it?
+Not enough. But it was the same. Do you know what that means? Something has started to hold still.`,{v:45,akt:3,po:'o_lano'}),
+r('o_konec',x=>x.kon(0),`
+I dreamt that my sons came on a Sunday, and they had black gloves on, and they were all crying.
+I have never slept so well.`,{v:44})
+],
+
+// ==================== ALCHYMISTA ====================
+// dřív byl v tomhle kraji lékařem; přijde, když hráč zná začátek příběhu
+alchymista:[
+r('a_prvni',0,`
+Do not breathe in. Now you may. No. Wait. Now.
+- What is it?
+I do not know yet. It was supposed to be soup.
+I make bottles. Each of them does something good and something else. I write the good thing on the label. I am learning to write the other thing too.`,{v:80}),
+r('a_maska',x=>x.vz>0,`
+- Do you ever take that off?
+There are herbs in the beak. They keep the bad air out.
+- And what do they smell of?
+The bad air, mostly. I have not changed them since that winter.`),
+r('a_pokus',x=>x.vz>0,`
+I tried the last one on myself. I could see through doors for an hour.
+- That sounds useful.
+I had no doors. I saw straight through the hill. I would rather not talk about it.`),
+r('a_lek',x=>x.vz>1,`
+People ask me for something to make it stop. They do not say what. They look at their hands.
+I give them peppermint.`),
+r('a_kohout',x=>x.vz>2,`
+I cured a rooster of old age. It has been crowing for six days.
+- Where is it now?
+Inside the kettle, I think. It went very quiet when I opened the lid.`),
+r('a_slabost',x=>x.vz>1,`
+Everything I make takes something away. I used to think that it was a mistake in the recipe.
+Then I noticed that it is the recipe.`),
+r('a_potap',x=>x.pohK('potap'),`
+The diver owed me for a bottle. It was for holding his breath.
+- It worked.
+Yes. I have had complaints about less.`,{v:30}),
+r('a_doktor',x=>x.vz>1,`
+I was not always an alchemist. There was a brass plate on my door once. It said Doctor.
+- I remember the plate.
+I thought that you might. I had a house on a hill, that winter. A girl with a cough. I went on Mondays and on Thursdays.
+Then I had nothing left in the bag, so I stopped coming. It is a small thing to do. You simply do not go out on a Thursday.`,{v:58,akt:2}),
+r('a_doktor2',x=>x.vz>3,`
+Say it, if you want to. I have a mask on. It is easier to say things to a mask.
+- If you had come, I would have been at home.
+Yes.
+- I would not have gone to them.
+Yes. I have done that sum every night. It always comes out the same. I am the first line of it.`,{v:60,akt:2,po:'a_doktor'}),
+r('a_utery',x=>x.ma('n_prani'),`
+I went to see her. I took the plate off the shelf and I went. It was a Thursday.
+- What did she say?
+That I was late. Then she asked me if it would hurt.
+I told her the truth. I said that I have asked everybody I know, and nobody has ever complained.`,{v:62,akt:3,po:'a_doktor2'}),
+r('a_konec',x=>x.kon(0),`
+I dreamt that somebody knocked, in the night, the way they used to. Come quickly, Doctor. And I came too late, and everybody was kind about it.
+I had forgotten that they used to be kind about it.`,{v:44})
 ]};
 
 // ==================== SKLÁDANÉ REAKCE ====================
@@ -776,6 +948,15 @@ export const SKLADANE=[
 {k:'svickarka',id:'vyhra',kdy:x=>x.v,t:x=>`I was asleep on my feet, and then there was one light less. I knew that it was you.`},
 {k:'svickarka',id:'pohrb',kdy:x=>x.pohrB>=15,t:x=>`${x.pohrB} went into the ground and stayed there. Do you know what that does for the draught in here? Thank you.`},
 {k:'svickarka',id:'ohen',kdy:x=>['svice','kadi','cep'].includes(x.zbr),t:x=>`You took fire down with you. You could have asked. I have opinions about fire.`},
+{k:'jeptiska',id:'zab',kdy:x=>x.N.zab&&!x.v,t:x=>`${x.N.Zab} did this? Turn round. Yes. I can put my whole hand through.\nYou are lucky that it was mostly coat.`},
+{k:'jeptiska',id:'pohrb',kdy:x=>x.pohrB>=12,t:x=>`${x.pohrB} in one night. I cannot sew that quickly.\nPut their collars straight, at least. It costs nothing.`},
+{k:'jeptiska',id:'nula',kdy:x=>x.pohrB<1&&x.zabito>40,t:x=>`I hear that you left all of them lying on the floor.\nEven a sack would have been something.`},
+{k:'obchodnik',id:'mince',kdy:x=>x.mince>200,t:x=>`${Math.round(x.mince)} coins went through your hands last night. I felt every one of them go by.`},
+{k:'obchodnik',id:'zab',kdy:x=>x.N.zab&&!x.v,t:x=>`I had money on you against ${x.N.zab}.\n- On me to win?\nLet us say that I am not out of pocket.`},
+{k:'obchodnik',id:'vyhra',kdy:x=>x.v,t:x=>`You won. Everybody else in the yard bet on the other side.\nI am buying soup. Somebody else is paying for it.`},
+{k:'alchymista',id:'zab',kdy:x=>x.N.zab&&!x.v,t:x=>`${x.N.Zab}. What were the symptoms?\n- It hit me.\nYes. That is how it usually starts.`},
+{k:'alchymista',id:'dlouho',kdy:x=>x.min>35,t:x=>`You were down there for hours. What did you drink?\n- Whatever was dripping.\nThat was me, I am afraid. I empty the kettle into the well.`},
+{k:'alchymista',id:'vyhra',kdy:x=>x.v,t:x=>`It worked! You are alive, and you have the usual number of arms.\nI will write that on the label.`},
 {k:'prevoz',id:'min',kdy:x=>x.min>0,t:x=>`${x.min<8?'You were hardly gone.':x.min<25?'You were gone for about as long as it takes to mend a net.':'I had given you up. Then I remembered that there is no such thing.'}`},
 {k:'prevoz',id:'zab',kdy:x=>x.N.zab&&!x.v,t:x=>`${x.N.Zab}, was it. I had one of those in the boat once. It would not sit down.`},
 {k:'prevoz',id:'misto',kdy:x=>x.N.misto,t:x=>`I dropped you off, and you walked to ${x.N.misto}. I would have taken you there. You only had to say.`},
@@ -792,6 +973,29 @@ smrt:['I am still here.','Three knocks. That was me.','Take your time.','There i
 kovar:['The straw men are ready when you are.','Mind the iron. It is the one that glows.','Hit something. You will feel better.','I am listening. I am also working.','You are in my light. That was a joke.','Pass me the small one. No. The other small one.','It is hot. That is how you know that it is ready. It is the same with soup.','Gideon says good evening. He does not. He is straw.','You are breathing on the steel.','If it rattles, it is loose. If it does not rattle, it is lost.'],
 svickarka:['Do not lean on that.','I have wax on. Speak quickly.','Everything is still burning.','Bones on the left, please.','Nobody is out tonight. I mean, nobody has gone out.','That one is not for sale. Neither is that one.','Stir this for a moment. Slower. You are good at slow.','I am not lonely. I have two hundred people here.','You are making a draught.'],
 prevoz:['Whenever you like.','The boat is not going anywhere. It is waiting for you to.','Middle of the boat.','It is high water. It is always high water.','Good evening. That was all.','I had a thought earlier. It has gone across.','Watch the plank.','Nothing is biting. Something was, but I spoke to it.','I am listening to the water. It is not saying anything. I keep hoping.','You again. Good.']};
+
+Object.assign(KLID,{
+jeptiska:['Stand still. I lost count.','That is not my knee. That is the pincushion.','I know that it is you. You drip.','Mind the hem.','Hold this thread. Thank you. Let go now.','It is only a shroud. It does not bite.','You have a button missing. I can hear it.','Quiet tonight. I do not trust it.','Black thread for the sides, white for the face.'],
+obchodnik:['Sixty one. Sixty two. What?','Do not breathe on the piles.','I am open. I am always open. That is the trouble.','Is that yours or mine? Then it is mine.','Ask me again when I have finished. I will not finish.','Somebody has bitten this one.','Everything has a price. It used to have a date as well.','Shh. Ninety four.'],
+alchymista:['Do not touch the blue one. Which one did you touch?','It is meant to do that.','If it starts to sing, stand back.','Smell this. No? Wise.','I am nearly sure about this one.','Hold the spoon. Do not stir. It can tell.','That was not an explosion. That was a result.','The label says what I hoped.']});
+// ==================== SÍŇ TROFEJÍ ====================
+// n = co leží na podstavci, uk = věta při prvním ukázání, nell a smrt = co k tomu řeknou (střídají se)
+export const TROFEJE={
+brez:{n:'The Butcher’s mask.',uk:'He will not need it where he is lying.',nell:'It has teeth marks in it. They are on the inside.',smrt:'He was a good butcher once. Then he was only hungry.'},
+bvdo:{n:'The Widow’s veil.',uk:'Somebody ought to keep it dry.',nell:'There are four rings sewn into it. I have decided not to ask.',smrt:'He came when I called him. It was she who would not stop calling.'},
+kat:{n:'The Hangman’s hood.',uk:'The rope came with it. It would not let go.',nell:'You are not to hang your coat on that rope. I thought about it too.',smrt:'He sent me a great many people. He was always on time. I liked that about him.'},
+potap:{n:'The Diver’s helmet.',uk:'There was still some sea in it.',nell:'I poured the water out. There was a small fish. It is in the good bowl now.',smrt:'He went so deep that I never found him. I am sorry about that one.'},
+novo:{n:'The wedding cake.',uk:'Nobody ever cut it.',nell:'I tried a bit. It was dry. What? It has been under glass.',smrt:'They kept a chair for me at the wedding. I was on my way.'},
+mernik:{n:'The Surveyor’s glass.',uk:'It turned to look at the house.',nell:'It was pointing at my window this morning. I turned it round again.',smrt:'He measured me as well. He said that I was a difficult shape.'},
+loutk:{n:'The Puppeteer’s cross.',uk:'The strings are cut. The hand has not heard yet.',nell:'It waved at me. I waved back. It seemed rude not to.',smrt:'She let them dance when they were tired. I only ever let them stop.'},
+marg:{n:'A piece of the Great Bell.',uk:'It hums when nobody is near it.',nell:'It hums at night. I hum back. We nearly have a song.',smrt:'They rang it over me until I could not hear myself knock.'},
+sbor:{n:'The hymn book.',uk:'Thirteen candles, and every one is still warm.',nell:'All the songs are about living for ever. Not one of them has an ending.',smrt:'They sang while they nailed the lid down. They were quite good.'},
+opat:{n:'The Elder’s crown.',uk:'He tied the first knot. This is what it was worth.',nell:'It is candle ends on a ring of bone. He must have looked very silly.',smrt:'He was so afraid of me. I had only come to ask the way.'},
+prvni:{n:'A handle and a spade.',uk:'They are tied together with one white thread.',nell:'One of those is yours, Dad. I would like to know which.',smrt:'You may look after it for now. I know where you live.'},
+provaz:{n:'The Ropemaker’s reel.',uk:'It is all one piece of string.',nell:'I looked for the other end. Do not look for the other end.',smrt:'So that is who was holding it.'},
+hrobar:{n:'The Undertaker’s hat.',uk:'His tape is still warm.',nell:'Your name is written on the tape. It is only in pencil.',smrt:'He never once guessed my size.'}};
+// prázdný podstavec a místo bez štítku
+export const PRAZDNE=['The plate is blank. There is room here for something heavy.','Somebody has dusted it. Nobody has put anything on it.','A clean square in the dust. Something is supposed to stand here.','Nothing yet. The candle has never been lit.'],BEZ_JMENA='This one never had a plate. Somebody built it anyway.';
 
 // ==================== SMRT BĚHEM SESTUPU ====================
 // [věta, podmínka]; vybírá se nejdéle neřečená
@@ -812,5 +1016,5 @@ vyhra:[['The dead lie down, for now. The string goes deeper.',0],['Listen to tha
 // krátké popisky, zmizí, jakmile to hráč udělá; {klávesy} doplní dvurUI.js
 export const RADY={
 brasna:['{vym} swaps to the weapon in the bag',1],
-dvur:['{pohyb} to walk',1],brana:['The ferryman at the stairs takes you down. {mag} to talk to him',1],jdi:['Follow the string to the open door',1],strel:['{strel} to shoot',1],uskok:['Red cannot be blocked. {skok} to dodge through it',1],odraz:['Gold can be sent back. {sek} to swing the shovel',1],pohrbi:['It will get up again. {sek} over the body to bury it',1],spec:['The weapon is charged. {spec} for its second attack',1],kouzlo:['{mag} to cast your spell',1],strom:['You have skill points. {strom} to spend them',1],epitaf:['An epitaph. A small skill from the one you buried, until the end of the floor',1],vydrz:['Out of breath. Stop dodging for a moment and the blue orb refills',1],kop:['The white cross marks a place to dig. {sek} on it',1],
+dvur:['{pohyb} to walk',1],brana:['The ferryman at the stairs takes you down. {mag} to talk to him',1],jdi:['Follow the string to the open door',1],preb:['Press {strel} again inside the marked part of a reload to finish it at once',1],strel:['{strel} to shoot',1],uskok:['Red cannot be blocked. {skok} to dodge through it',1],odraz:['Gold can be sent back. {sek} to swing the shovel',1],pohrbi:['It will get up again. {sek} over the body to bury it',1],spec:['The weapon is charged. {spec} for its second attack',1],kouzlo:['{mag} to cast your spell',1],strom:['You have skill points. {strom} to spend them',1],epitaf:['An epitaph. A small skill from the one you buried, until the end of the floor',1],vydrz:['Out of breath. Stop dodging for a moment and the blue orb refills',1],kop:['The white cross marks a place to dig. {sek} on it',1],
 u_lov:['Only the marked ones count. Kill them and the rest lie down',1],u_obrad:['Stay inside the moving light. It fills while you stand in it',1],u_exhum:['Dig up every white cross with {sek}. The dead keep coming until you do',1],u_preziti:['Stay alive until the clock runs out. You do not have to kill anyone',1]};
