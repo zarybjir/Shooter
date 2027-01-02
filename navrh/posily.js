@@ -73,7 +73,7 @@ const nahrada=()=>round(8+zd()*1.6);
 function nechat(){const G=C.G,n=nahrada();if(G.mz.odm=='dedictvi'){G.andel=(G.andel||0)+1;G.tajV=(G.tajV||0)+1;if(!G.zkus)pric('tj_klid');C.ui.epitaf?.('It lies down again','It will watch over you on this floor.')}G.mince+=n;G.mincC=(G.mincC||0)+n;ruch('mince');dalsi()}
 function dejDusi(k,n=1){const G=C.G;if(G.bezDusi)return;if(!G.duse[k]&&Object.keys(G.duse).length>=bras()){const v=Object.keys(G.duse).map(q=>[q,G.duse[q]*10+spoje(G.D).filter(s=>SP[s][0].includes(q)).length]).sort((a,b)=>a[1]-b[1])[0][0];delete G.duse[v]}const p=spoje(G.D);pridej(G.duse,{[k]:n});C.prepocti(true);if(G.mz)G.mz.nove=spoje(G.D).filter(q=>!p.includes(q))}
 // truhla se otevře hned: mince a jedna duše, bez obrazovky
-function truhlaHned(){const G=C.G,n=round(9+zd()*1.5),k=svetN('truhlaH',()=>R()<.6&&smyslD()||los(Object.keys(EF).filter(k=>(G.D[k]||0)<MAXE)));H.mince(n);if(k)dejDusi(k,1);ruch('rakev');C.ui.vzal(`Chest: ${n} coins${k?`, soul of ${EF[k][0].replace('+','')}`:''}`,true);C.ui.mince(G)}
+function truhlaHned(){const G=C.G,n=round(9+zd()*1.5),k=svetN('truhlaH',()=>R()<.45&&chybi()||R()<.6&&smyslD()||los(Object.keys(EF).filter(k=>(G.D[k]||0)<MAXE)));H.mince(n);if(k)dejDusi(k,1);ruch('rakev');C.ui.vzal(`Chest: ${n} coins${k?`, soul of ${EF[k][0].replace('+','')}`:''}`,true);C.ui.mince(G)}
 // události
 const H={kletba:k=>C.hlub.pridej(k),stat:(k,n)=>pridejS(k,n),zvyk:k=>dejZvyk(k),lec:n=>{const h=C.G.h;h.hp=min(h.mhp,h.hp+round(n*C.G.mn.lec))},zran:n=>{const h=C.G.h;h.hp=max(1,h.hp-n)},mince:n=>{C.G.mince+=n;C.G.mincC=(C.G.mincC||0)+n},prepocti:()=>C.prepocti(true),
  duse(){const G=C.G,k=los(Object.keys(EF).filter(k=>(G.D[k]||0)<MAXE));dejDusi(k,1);return EF[k][0].replace('+','')},

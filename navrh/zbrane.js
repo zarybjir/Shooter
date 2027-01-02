@@ -4,7 +4,7 @@ export const EF={broky:['+shots','#ffd23f'],krit:['crit','#ff4a5a'],kad:['rapid 
 // n název, c vlastní odstín, p popis, e efekt duše, kad perioda, nab zásobník, pre přebití, ks střel, roz rozptyl, v rychlost, d poškození, t dolet v s, r poloměr, k odhoz, pc váha efektů na zásah
 export const ZB={
 brok:{n:'Shotgun',c:'#ffb48a',p:'Up close a kill bursts apart and its bones hit the others',e:'broky',kad:.38,nab:5,pre:.75,ks:7,roz:.46,v:36,d:.95,t:.27,r:.24,k:3,pc:.35,ot:.5},
-revo:{n:'Revolver',c:'#e4d4ff',p:'Hold your fire for a moment and the next shot always crits. If it kills, the next one is ready at once',e:'krit',kad:.2,nab:7,pre:.65,ks:1,roz:.02,v:50,d:3.5,t:.6,r:.24,k:6,krit:.25,ot:.32},
+revo:{n:'Revolver',c:'#e4d4ff',p:'Hold your fire for a moment and the next shot always crits. If it kills, the next one is ready at once',e:'krit',kad:.2,nab:7,pre:.65,ks:1,roz:.02,v:50,d:3.05,t:.6,r:.24,k:6,krit:.25,ot:.32},
 samo:{n:'Submachine gun',c:'#5affc0',p:'Steady fire staggers its target. The last third of the magazine runs hot and hits twice as hard',e:'kad',kad:.068,nab:34,pre:.9,ks:1,roz:.16,v:42,d:.95,t:.5,r:.22,k:1.5,pc:.3,ot:.12},
 kuse:{n:'Crossbow',c:'#36d6c8',p:'Bolt pierces a whole line',e:'prur',kad:.46,nab:5,pre:.7,ks:1,roz:0,v:56,d:6,t:.7,r:.28,k:9,pr:4,ot:.38,typ:'sip'},
 kadi:{n:'Censer',c:'#cf6aff',p:'Explosive ball',e:'vyb',kad:.52,nab:4,pre:.95,ks:1,roz:.03,v:23,d:4.9,t:.85,r:.38,k:0,bum:2.3,ot:.45,typ:'koule'},
@@ -27,21 +27,21 @@ cep:{n:'Thurible',c:'#ecd2b4',p:'Swings a heavy censer around you',e:'vel',kad:.
 zvek:{n:'Handbell',c:'#9be0d0',p:'Each toll rings louder. The last one throws everyone around you',e:'zpet',kad:.56,nab:4,pre:.8,ks:1,roz:0,v:17,d:3,t:.3,r:.5,k:7,pc:.7,ot:.3,typ:'kruh',dlk:4.8},
 mozd:{n:'Grave mortar',c:'#c3d488',p:'Lobs shells over walls',e:'vyb',kad:.78,nab:3,pre:1,ks:1,roz:0,v:18,d:7.8,t:.6,r:.4,k:0,bum:2.7,pc:.8,ot:.5,typ:'mina',dlk:12},
 luk:{n:'Longbow',c:'#d6f0a0',p:'The longer the draw, the harder the hit',e:'krit',kad:.8,nab:8,pre:.6,ks:1,roz:0,v:62,d:11,t:.55,r:.3,k:10,pr:3,krit:.15,ot:.3,typ:'sip',tah:1},
-lucr:{n:'Miner’s lantern',c:'#fff0c8',p:'Keep the beam on one enemy until it glows and gives way. The lantern swallows the souls of those it burns',e:'blesk',kad:.09,nab:55,pre:.9,ks:1,roz:0,v:40,d:.52,pov:9,t:.3,r:.32,k:.3,pc:.14,pr:2,ot:.04,typ:'svit',dlk:8.5},
+lucr:{n:'Miner’s lantern',c:'#fff0c8',p:'Keep the beam on one enemy until it glows and gives way. The lantern swallows the souls of those it burns',e:'blesk',kad:.09,nab:55,pre:.9,ks:1,roz:0,v:40,d:.46,pov:7,t:.3,r:.32,k:.3,pc:.14,pr:2,ot:.04,typ:'svit',dlk:8.5},
 flin:{n:'Hurdy-gurdy',c:'#d0a0ff',p:'Fires faster the longer it plays',e:'kad',kad:.17,nab:60,pre:1.2,ks:1,roz:.13,v:42,d:1.35,t:.52,r:.22,k:1.5,pc:.35,ot:.13,toc:1},
 cibu:{n:'Bulb planter',c:'#e8b0ff',p:'Bulbs burst under whoever steps on them',e:'mor',kad:.36,nab:5,pre:.8,ks:1,roz:0,v:14,d:6.2,t:14,r:.95,k:0,bum:2,pc:.7,ot:.15,typ:'cibule',dlk:4.6},
 sekr:{n:'Hatchets',c:'#9fc4d8',p:'Stick where they land. Reloading calls them back',e:'navrat',kad:.28,nab:5,pre:.7,ks:1,roz:.03,v:31,d:3.6,t:.4,r:.42,k:5,pr:1,ot:.2,typ:'sekr'},
-bic:{n:'Bell rope',c:'#e0c0a0',p:'The tip catches and drags them to you. Whatever else hits a caught enemy hits far harder',e:'hak',kad:.44,nab:6,pre:.55,ks:1,roz:0,v:30,d:3.2,t:.2,r:.5,k:3,pr:99,pc:.8,ot:.25,typ:'bic',dlk:5.6},
+bic:{n:'Bell rope',c:'#e0c0a0',p:'The tip catches and drags them to you. Whatever else hits a caught enemy hits far harder',e:'hak',kad:.44,nab:6,pre:.55,ks:1,roz:0,v:30,d:2.85,t:.2,r:.5,k:3,pr:99,pc:.8,ot:.25,typ:'bic',dlk:5.6},
 zalm:{n:'Hymnal',c:'#e6f2ff',p:'Pages circle you and fly at whoever comes near',e:'nav',kad:.16,nab:12,pre:.7,ks:1,roz:0,v:25,d:2.8,t:5,r:.3,k:2,nav:8,pc:.5,ot:.08,typ:'list',dlk:9},
 ladi:{n:'Tuning fork',c:'#7ef0e8',p:'Struck enemies ring together and share the damage',e:'odr',kad:.27,nab:8,pre:.7,ks:1,roz:.02,v:37,d:2.44,t:.42,r:.3,k:3,ot:.2,typ:'ton',rez:.45},
 // nablízko (pravidla v nablizko.js): mel = nemá střely ani zásobník, nab je počet ran v řadě, poslední je závěr; dlk dosah, nat nápřah palice v s, krv otevírá krvácející rány. v, t a r platí pro letící seky z duší
 mec:{n:'Headsman’s sword',c:'#cfdcec',p:'Two cuts, then a heavy third that finishes the stunned and the wounded',e:'sila',kad:.34,nab:3,pre:.25,ks:1,roz:0,v:30,d:2.15,t:.3,r:.5,k:4,krit:.08,ot:.1,typ:'cepel',dlk:2.5,mel:1},
-palc:{n:'Tombstone maul',c:'#b9c7b0',p:'Hold to raise it. The longer the hold, the wider the quake. Breaks armor',e:'vel',kad:1.05,nab:3,pre:.25,ks:1,roz:0,v:30,d:5.7,t:.3,r:.5,k:14,ot:.3,typ:'cepel',dlk:2.6,nat:.55,mel:1},
+palc:{n:'Tombstone maul',c:'#b9c7b0',p:'Hold to raise it. The longer the hold, the wider the quake. Breaks armor',e:'vel',kad:1.05,nab:3,pre:.25,ks:1,roz:0,v:30,d:5.3,t:.3,r:.5,k:14,ot:.3,typ:'cepel',dlk:2.6,nat:.55,mel:1},
 srpy:{n:'Twin sickles',c:'#bfe8dc',p:'Every cut lunges at your target and opens a bleeding wound. After a dodge they strike from behind',e:'upir',kad:.17,nab:5,pre:.2,ks:1,roz:0,v:30,d:1.85,t:.3,r:.5,k:2,pc:.5,krit:.12,ot:.06,typ:'cepel',dlk:2.1,krv:1,mel:1}};
 // proměny: zbraň aspoň IV. úrovně a duše s druhého stupně dají novou zbraň se stejným základem. z = změněné hodnoty, poškození navíc o čtvrtinu
 export const EVO={
 brok:{n:'Widowmaker',p:'Twelve pellets, each piercing two targets',s:'prur',z:{ks:12,roz:.62,pr:3,nab:6,d:1.2,ot:.65}},
-revo:{n:'Devil’s Six',p:'Every round ricochets to four more targets',s:'odr',z:{od:4,krit:.35,kad:.17,pr:1,d:4.3}},
+revo:{n:'Devil’s Six',p:'Every round ricochets to four more targets',s:'odr',z:{od:4,krit:.35,kad:.17,pr:1,d:3.75}},
 samo:{n:'Hellspitter',p:'Incendiary stream with a double magazine',s:'ohen',z:{nab:72,kad:.055,vl:{ohen:2},d:1.45}},
 kuse:{n:'Ballista Choir',p:'Fan of five bolts through the whole crowd',s:'broky',z:{ks:5,roz:.34,pr:9,d:4.6}},
 kadi:{n:'Black Censer',p:'Larger blast that leaves a plague cloud',s:'mor',z:{bum:3.1,mrak:2.4,vl:{mor:2},d:6}},
@@ -57,7 +57,7 @@ slzy:{n:'Glacier',p:'Seven shards that pierce and freeze',s:'prur',z:{ks:7,roz:.
 dvoj:{n:'Quartet',p:'Fires at four enemies at once',s:'kad',z:{vl:{zpet:3},kad:.11,nab:26,d:2.9}},
 harp:{n:'Leviathan',p:'The hook explodes and drags the crowd in',s:'vyb',z:{bum:2.1,vl:{hak:4},d:5.4}},
 flas:{n:'Pandemic',p:'Three flasks with larger clouds',s:'vyb',z:{ks:3,roz:.7,mrak:2.8}},
-kosa:{n:'Harvest Moon',p:'Vast arc that flies back',s:'sila',z:{r:2.2,t:.2,ret:1,d:5}},
+kosa:{n:'Harvest Moon',p:'Vast arc that flies back',s:'sila',z:{r:2.2,t:.2,ret:1,d:2.5}},
 hreb:{n:'Undertaker’s Due',p:'Four nails are enough and the magazine is larger',s:'sila',z:{hr:4,nab:28,d:1.9}},
 cep:{n:'High Mass',p:'Two burning censers on longer chains',s:'ohen',z:{ks:2,dlk:3.7,vl:{ohen:2},d:3.6}},
 zvek:{n:'Passing Bell',p:'Six tolls that carry much farther, each louder than the last',s:'vel',z:{dlk:6.4,nab:6,d:3.7}},
@@ -67,11 +67,11 @@ lucr:{n:'Lighthouse',p:'Three beams at once',s:'broky',z:{ks:3,roz:.55}},
 flin:{n:'Danse Macabre',p:'Charged shots from an enormous magazine',s:'blesk',z:{nab:110,vl:{blesk:2}}},
 cibu:{n:'Night Garden',p:'Two bulbs at a time, some of them grow skulls',s:'lebka',z:{ks:2,bum:2.3,vl:{lebka:2},d:5}},
 sekr:{n:'Headsman’s Set',p:'Two hatchets per throw with frequent crits',s:'krit',z:{ks:2,roz:.3,krit:.35,d:3.3}},
-bic:{n:'Nine Tails',p:'Three ropes in a wide fan',s:'broky',z:{ks:3,roz:1.1,d:2.9}},
+bic:{n:'Nine Tails',p:'Three ropes in a wide fan',s:'broky',z:{ks:3,roz:1.1,d:2.6}},
 zalm:{n:'Day of Wrath',p:'Twenty burning pages that pierce',s:'ohen',z:{nab:20,pr:1,vl:{ohen:2}}},
 ladi:{n:'Perfect Pitch',p:'Most of the damage is shared, and the sound chills',s:'mraz',z:{rez:.8,nab:12,vl:{mraz:2}}},
 mec:{n:'The King’s Mercy',p:'The third blow also sends a cut flying through everyone ahead',s:'upir',z:{rezN:1,dlk:2.8,d:2.4}},
-palc:{n:'Family Vault',p:'Two aftershocks follow every quake',s:'vyb',z:{otr:2,d:5.9}},
+palc:{n:'Family Vault',p:'Two aftershocks follow every quake',s:'vyb',z:{otr:2,d:5.5}},
 srpy:{n:'The Two Sisters',p:'Every cut lands twice',s:'mor',z:{dvoj:1,d:1.85}}};
 export const EVU=4,EVD=2,jmZ=w=>w.evo?EVO[w.id].n:ZB[w.id].n,poZ=w=>w.evo?EVO[w.id].p:ZB[w.id].p,jdeEvo=(w,D)=>!w.evo&&w.ur>=EVU&&(D[EVO[w.id].s]||0)>=EVD;
 // spojení: vzniknou, jakmile má hrdina všechny uvedené duše, a platí pro každou jeho zbraň
