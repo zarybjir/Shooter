@@ -31,5 +31,5 @@ export function pozaOci(m){const t=m.T,p=m.t<t.od?-1+1.1*(m.t/t.od)**1.4:m.t<t.o
  if(m.id=='palc'&&!m.tuk){if(m.f=='nap'){const n=E(m.c*1.2);/* přes pravé rameno, ať ruce nezakryjí, na koho se míří */return[[-.14-.12*n,-.3+.13*n,.42,-1.95-.85*n,.15+.3*n,.12*n]]}const u=min(1,m.t/t.od),v=u*u;return[[-.26+.16*v,-.17-.2*v+.02*kon,.42+.1*v,-2.8+1.5*v-.5*kon,.45-.37*v,.12*(1-v)]]}
  if(t.kl=='sekA'){/* závěr meče: svisle shora dolů */const v=max(0,min(1,(p+1)/2));return[[-.13+.05*v,.02-.3*v-.12*kon,.44+.1*v,-3.05+1.95*v-.5*kon,.1,.12]]}
  const sv=t.kl=='sekC'?.35:0,z=[.03-.3*p*q-.08,-.2-.07*Math.abs(p)+sv*.3*(1-p),.5+.09*cos(p*1.4),-1.62-.28*(1-Math.abs(p))-sv*(1-p)*.8,-1.15*p*q,-.5*q];
- if(m.id=='srpy'){const k=[-.26,-.34,.42,-1.9,.25,0],l=z=>[-z[0],z[1],z[2],z[3],-z[4],-z[5]];if(t.obe)return[[-.3+.34*(p+1)*.5,-.2,.52,-1.6,-1.1*p,-.5],[.3-.34*(p+1)*.5,-.24,.5,-1.6,1.1*p,.5]];return q>0?[z,l(k)]:[k,z]}
+ if(m.id=='srpy'){const k=[-.27,-.27,.54,-1.72,.25,0],l=z=>[-z[0],z[1],z[2],z[3],-z[4],-z[5]];if(t.obe)return[[-.3+.34*(p+1)*.5,-.2,.52,-1.6,-1.1*p,-.5],[.3-.34*(p+1)*.5,-.24,.5,-1.6,1.1*p,.5]];return q>0?[z,l(k)]:[k,z]}
  return[z]}

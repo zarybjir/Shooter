@@ -191,7 +191,7 @@ const DLO=drz(-.125,.425,.3,-.62),DRZ={brok:drz(-.121,.443,.285,-.56,{uP:-.035,u
  // jednou rukou za násadu, zbraň míří šikmo vzhůru; fz = poloha z první osoby
  cep:drz(-.17,.3,.4,.35,{...NASA,rx:-2.45,fz:[-.22,-.24,.5,-2.35,.1,0]}),zvek:drz(-.17,.28,.4,.35,{...NASA,rx:-2.3,fz:[-.25,-.36,.52,-1.85,.12,0]}),sekr:drz(-.17,.32,.4,.35,{...NASA,rx:-2.5,uP:-.16,fz:[-.24,-.1,.52,-2.3,.15,0]}),bic:drz(-.17,.28,.4,.35,{...NASA,rx:-2.2,fz:[-.23,-.27,.5,-2.0,.1,0]}),ladi:drz(-.17,.28,.4,.35,{...NASA,rx:-2.3,fz:[-.24,-.32,.5,-1.95,.1,0]}),
  // nablízko: meč v pravé, palice v obou rukou šikmo přes tělo, srp v každé ruce (dva)
- mec:drz(-.19,.16,.34,.3,{...NASA,rx:-2.2,ry:.25,fz:[-.24,-.3,.5,-2.0,.15,0]}),palc:{z:[-.1,.14,.28,-2.25,.55,.15],ty:-.15,hl:0,uP:-.3,uL:.12,uch:{typ:1},fz:[-.16,-.34,.48,-2.15,.25,.1]},srpy:drz(-.24,.12,.34,.12,{...NASA,rx:-2.05,ry:.2,dva:1,fz:[-.26,-.34,.48,-1.95,.15,0]}),
+ mec:drz(-.19,.16,.34,.3,{...NASA,rx:-2.2,ry:.25,fz:[-.24,-.3,.5,-2.0,.15,0]}),palc:{z:[-.1,.14,.28,-2.25,.55,.15],ty:-.15,hl:0,uP:-.3,uL:.12,uch:{typ:1},fz:[-.16,-.34,.48,-2.15,.25,.1]},srpy:drz(-.24,.12,.34,.12,{...NASA,rx:-2.05,ry:.2,dva:1,fz:[-.27,-.26,.58,-1.72,.2,0]}),
  zalm:{...drz(0,.3,.36,-.1,{hl:.25,rx:-2.0}),uL:.12,gL:[.2,.07,-.03],gP:[-.2,.07,-.03],fz:[0,-.33,.56,-2.0,0,0]}};
 // Předloktí má na dlaň rovně navázat jako na předloze. Hodnoty jsou spočítané na nejmenší ohyb zápěstí: směr loktů (lokP, lokPy, lokPz pravý, lokL, lokLz levý). KLID_UHEL = jak napříč tělem drží zbraň mimo boj. Pohled z první osoby má vlastní ruce.
 const KLID_UHEL=.76,RUCE_VYCH={lokP:1.1,lokPy:-1,lokPz:-.5,lokL:.5,lokLz:-.25},RUCE_BOJ={lokP:1,lokPy:-.5,lokPz:-.3,lokL:.5,lokLz:-.3},RUCE_KLID={lokP:1.96,lokPy:-.64,lokPz:.73,lokL:.66,lokLz:-1.19};

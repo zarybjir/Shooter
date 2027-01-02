@@ -68,7 +68,7 @@ function vystrel(w,h){if(C.sim)return;if(!NAB[w.id])return;const ven=()=>{const 
 // ---------- dopad ----------
 // co odletí z těla po směru rány; d = síla rány
 function zasazen(e,a,d,k,o={}){if(C.sim)return;const t=C.ef.cs.t,tik=o.tik||d<.25;if(t<(e.zsT||0))e.zsT=0;if(tik&&t-(e.zsT||-9)<.25)return;if(t-(e.zsT||-9)<.03&&!o.krit)return;e.zsT=t;const s=e.s||1,x=e.x-sin(a||0)*e.r*.3,z=e.z-cos(a||0)*e.r*.3,y=(e.mala?.55:1.3)*(F1()?.95:1.1)*s+(e.y||0)*.5,f=F1()?.6:1,q=min(1,.3+d*.13)*(o.krit?1.9:1)*(tik?.35:1),b=Number.isFinite(a)?a:R()*6.28,m=latka(e),v=7+min(10,k*.9)+(o.krit?5:0);
- if(!tik&&!o.rez)C.best?.rana(e,b,.045+.05*min(1,q),m=='kost'||m=='kov'||m=='kamen');
+ if(!tik)C.best?.rana(e,b,.045+.05*min(1,q),m=='kost'||m=='kov'||m=='kamen');
  if(m=='kost'){/* skutečné střepy, které zůstanou ležet a dají se odkopnout */if(!tik&&q>.55)for(let i=0;i<1+q*1.3;i++){const c=b+(R()-.5)*1.1,w=(3+R()*6)*(.7+.3*q);C.fy.kus('kuStrep',x,y+(R()-.5)*.4,z,sin(c)*w,2+R()*3.5,cos(c)*w,(.06+R()*.07)*(e.mala?.7:1),7)}rozstrik(D.ulomek,x,y,z,b,1.3,5+9*q,v*1.1,R()<.5?'#f0e4ca':'#d6c59c',.1*f,.07,20,.8);if(!tik)puf({x,y,z},b,2+2*q,7,.42*f,'#9c8f76',1,.38,.9,0)}
  else if(m=='kov'){rozstrik(D.jiskra,x,y,z,b+PI,1.9,4+8*q,15,BILA,.03*f,.008,22,.34);if(!tik)puf({x,y,z},b,1,3,.3*f,'#8d8c8a',1,.24,1,0)}
  else if(m=='kamen'){rozstrik(D.ulomek,x,y,z,b+PI,2,4+6*q,8,'#cfc8c4',.08*f,.05,22,.7);puf({x,y,z},b+PI,2+q*2,4,.5*f,'#c8c2bc',1,.38,1.6,0)}
