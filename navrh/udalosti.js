@@ -1,7 +1,15 @@
 // Události: krátká setkání s volbou. vol = [popis, důsledek, podmínka(G) nebo 0, akce(H,G)], akce vrací větu, která se ukáže jako výsledek. H jsou pomocné funkce z posily.js.
 import{ucZ}from'./zvyky.js';import{R,los,mich,min,max,round}from'./pomoc.js';import{RE,TROFEJ}from'./relikvie.js';import{EF,ZB,jmZ}from'./zbrane.js';import{UD2,nasledky}from'./udalosti2.js';import{svet}from'./seminko.js';import{tretiJde}from'./hlasyVyber.js';
+// sliby u oltáře: mírnější kletby z hlubin (hlubina.js) a jejich věta
+const SLIB={kratky:'the fallen get up again after three seconds.',vapno:'the dead burst a moment after they fall.',pudr:'the weapon reloads only while you are moving.',hladmince:'coins on the ground are gone after three seconds.',lebky:'the first hit on every enemy does nothing.',uhliky:'your dodges leave embers that burn you as well.'};
 const jm=k=>EF[k][0].replace('+','');
 export const UD={
+// gotický oltář v kapli (domPlan.js): jen tam, náhodně se neobjeví. Krev je totéž co krvavý oltář, slib je kletba z hlubin.
+obet:{n:'The Offering Bowl',ik:'m_oltar',m:'oltar',skr:1,kdy:()=>false,t:'The saints above the altar have no faces left. The bowl in front of them is empty and very clean.',vol:[
+ ['Fill it','Lose 30% of maximum health, gain an extra upgrade',0,(H,G)=>{H.zran(max(1,round(G.h.mhp*.3)));G.urov++;return 'The bowl does not overflow. It never does.'}],
+ ['Leave a relic in it','Trade a random relic for 2 talent points and 30 coins',G=>G.rel.length>0,(H,G)=>{const k=H.ztratRel();G.bodN=(G.bodN||0)+2;H.mince(30);return `${RE[k][0]} is gone before you let go of it.`}],
+ ['Make a vow','Gain a relic and a random curse until the end of the run',0,(H,G)=>{const l=Object.keys(SLIB).filter(k=>!(G.klet||[]).includes(k)),k=l.length?los(l):'pudr';H.kletba(k);return `You receive ${H.relikvie()}. In return: ${SLIB[k]}`}],
+ ['Leave it empty','Nothing happens',0,()=>'Nobody has asked you for anything.']]},
 prevoz:{n:'The Ferryman',ik:'prevoz',m:'socha',t:'A ferryman waits beside a dry riverbed and holds out an open hand.',vol:[
  ['Pay 25 coins','Restores all health, +3 maximum health',G=>G.mince>=25,(H,G)=>{G.mince-=25;H.stat('zivot',3);H.lec(999);return 'The river rises for a moment and washes your wounds.'}],
  ['Pay in blood','Lose 5 health, gain a random soul',G=>G.h.hp>6,(H,G)=>{H.zran(5);return `The soul of ${H.duse()} climbs into your satchel.`}],
