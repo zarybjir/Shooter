@@ -34,6 +34,7 @@ function kresli(dt,t,na){const G=C.G,s=S(),A=C.ar,U_=G.arU?.p===G.patro?G.arU:nu
  const b=G.boss;if(b?.hk&&!b.dead)hakE(b,t);
  // stěna se před průrazem prohýbá dovnitř: vlastní kusy zdi se posunou a mezi nimi se sype prach
  const p=b?.pr;if(p?.prichod&&p.st&&p.b&&p.t<p.uder){const Z=p.st.z-2;for(let i=-1;i<2;i++){const k=s.i(p.st.x/2+i|0,Z/2|0);s.bourano.add(k);const o=p.b*.17*(i?.6:1)+.35*exp(-(p.t-p.bT)*8);for(const w of(C.fp?s.zdiF:s.zdi))if((C.fp?w.x==p.st.x+i*2&&abs(w.z-Z)<1&&!w.a:w.i==k)&&s.d['z'+s.P+w.n])s.d['z'+s.P+w.n].dejB(w.x+i*.1*p.b,0,w.z+o,1,(w.a||0)+i*.05*p.b,C.fp?w.sy:1,w.c)}if(Math.random()<dt*26)C.kour(p.st.x+(Math.random()-.5)*4,1+Math.random()*4,p.st.z-.6,1,.4,'#a59b8c',2)}
- // tma platí i pro hlavní světlo
- const m=A.tma();if(m>0||klic){const M=MISTO[s.P]?.klic;if(M){U.uKeyT.value.set(...M).multiplyScalar(1-.82*m);klic=m>0}}}
-return{kresli,cara,retez}}
+}
+// tma platí i pro hlavní světlo; volá se i na dvoře, ať si ho tam nikdo neodnese
+function svetlo(){const s=S(),m=C.ar.tma();if(m>0||klic){const M=MISTO[s.P]?.klic;if(M){U.uKeyT.value.set(...M).multiplyScalar(1-.82*m);klic=m>0}}}
+return{kresli,svetlo,cara,retez}}

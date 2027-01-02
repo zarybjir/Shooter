@@ -46,12 +46,14 @@ function stena(m,h){const S=C.S;let b=null,q=1e9;for(let y=m.y0;y<=m.y1;y++)for(
 function proraz(x,z,tise){const S=C.S,X=x/2|0,Z=(z/2|0)-1;for(let i=-1;i<2;i++){S.bourano.add(S.i(X+i,Z));S.otvoryB.add(S.i(X+i,Z))}if(!tise)stav().d=[x,z]}
 // ---------- světla ----------
 // násobek každého světla v síni; mimo souboj vždy 1
-const DOSAH=44,svit=(x,z)=>{if(!tm)return 1;const d=hypot(x-tm.x,z-tm.z);if(d>DOSAH)return 1;if(tm.typ=='zhas'){const r=34*(1-tm.t/tm.m);return d>r?max(0,1-(d-r)*.5)*1+0:1}if(tm.typ=='rozsvit'){const r=tm.t*26;return tm.v0+(tm.v-tm.v0)*cl((r-d)*.35,0,1)}return tm.v0+(tm.v-tm.v0)*min(1,tm.t/tm.m)};
+// světla patří jednomu běhu a patru: po smrti nebo na dvoře platí zase všechna naplno
+const sv_=o=>{tm={...o,t:0,G:C.G,p:C.G.patro}},plati=()=>{if(tm&&(tm.G!==C.G||tm.p!==C.G.patro))tm=null;return tm};
+const DOSAH=44,svit=(x,z)=>{if(!tm||!plati())return 1;const d=hypot(x-tm.x,z-tm.z);if(d>DOSAH)return 1;if(tm.typ=='zhas'){const r=34*(1-tm.t/tm.m);return d>r?max(0,1-(d-r)*.5)*1+0:1}if(tm.typ=='rozsvit'){const r=tm.t*26;return tm.v0+(tm.v-tm.v0)*cl((r-d)*.35,0,1)}return tm.v0+(tm.v-tm.v0)*min(1,tm.t/tm.m)};
 // celková tma (0 až 1) pro hlavní světlo
-const tma=()=>!tm?0:tm.typ=='zhas'?min(1,tm.t/tm.m)*.92:(1-(tm.v0+(tm.v-tm.v0)*min(1,tm.t/tm.m)))*.9;
-const zhasni=(x,z,m=1.3)=>{tm={typ:'zhas',x,z,t:0,m,v:0}},rozsvit=(x,z,v=1,m=1.2)=>{tm={typ:'rozsvit',x,z,t:0,m,v0:tm?tm.typ=='zhas'?0:tm.v:1,v}},sero=(v,m=.8)=>{const s=C.G.mb||C.G.h;tm={typ:'sero',x:tm?.x??s.x,z:tm?.z??s.z,t:0,m,v0:tm?tm.typ=='zhas'?0:tm.v:1,v}};
+const tma=()=>!plati()?0:tm.typ=='zhas'?min(1,tm.t/tm.m)*.92:(1-(tm.v0+(tm.v-tm.v0)*min(1,tm.t/tm.m)))*.9;
+const zhasni=(x,z,m=1.3)=>sv_({typ:'zhas',x,z,m,v:0}),rozsvit=(x,z,v=1,m=1.2)=>sv_({typ:'rozsvit',x,z,m,v0:plati()?tm.typ=='zhas'?0:tm.v:1,v}),sero=(v,m=.8)=>{const s=C.G.mb||C.G.h;sv_({typ:'sero',x:s.x,z:s.z,m,v0:plati()?tm.typ=='zhas'?0:tm.v:1,v})};
 // ---------- průběh ----------
-function krok(dt){const G=C.G;if(tm){tm.t+=dt;if(tm.typ=='rozsvit'&&tm.v>=1&&tm.t>2.6||!G.boss&&!G.boj&&tm.v<1&&tm.t>3)tm=null}for(const s of C.S.sloupyB||[]){if(s.tr>0)s.tr-=dt;if(s.st==2&&(s.t+=dt)>=s.pad)dopad(s)}retezy(dt);if(G.prom&&G.foes.some(f=>f.boss&&f.dead))G.prom=null}
+function krok(dt){const G=C.G;if(plati()){tm.t+=dt;if(tm.typ=='rozsvit'&&tm.v>=1&&tm.t>2.6||!G.boss&&!G.boj&&tm.v<1&&tm.t>3)tm=null}for(const s of C.S.sloupyB||[]){if(s.tr>0)s.tr-=dt;if(s.st==2&&(s.t+=dt)>=s.pad)dopad(s)}retezy(dt);if(G.prom&&G.foes.some(f=>f.boss&&f.dead))G.prom=null}
 // po načtení uložené hry: patro vzniklo znovu celé, zničené věci se do něj vrátí
 function obnov(){const G=C.G,S=C.S,U=G.arU;tm=null;if(!U||U.p!==G.patro||!S.sloupyB)return;const m=G.mist?.find(m=>m.typ=='boss');if(!m||m.stav!='hotovo'){/* boj se neukládá: síň začne znovu celá */G.arU=null;return}for(const[x,z]of U.n||[])if(!S.sloupyB.some(s=>s.x==x&&s.z==z))pridej(x,z,m.id);for(const[k,st,a]of U.s){const s=S.sloupyB.find(s=>s.k==k);if(s&&s.st<2){s.st=st;s.a=a;trosky(s)}}if(U.d)proraz(U.d[0],U.d[1],1)}
 const odloz=(t,x,z,a)=>{const v=stav().v;v.push([t,+x.toFixed(2),+z.toFixed(2),+a.toFixed(2)]);if(v.length>6)v.shift()};
