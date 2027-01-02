@@ -8,6 +8,8 @@ const STOJI=new Set(['lihen','plivac','varhanik','loutk','loutl','sbor','odlitek
 // ---------- modely kusů ----------
 export function modelyFyziky(sc,d){const m=(n,f,p,o)=>{const k=new Kus({v:0,hu:.7});f(k);d[n]=new Dil(sc,k.hotovo(),p,o)};
  m('kuKamen',k=>{k.mat('kamen');k.r('#b0a899',[0,0,0],[1,.72,.84],[.3,.5,.1],0,0,0,.4)},120);
+ // kámen, který ze země zvedne tlaková vlna nepřítele
+ m('vlnaK',k=>{k.mat('kamen');k.q('#a89c8a',[0,-.25,0],[1.15,1.15,.62],[.12,0,.1],0,0,.8);k.r('#b6aa98',[.38,.18,.1],[.34,.5,.3],[.2,0,.3],0,0,0,.5)},360);
  m('kuCihla',k=>{k.mat('kamen');k.q('#b8ad9c',[0,0,0],[1.7,.7,.95],[.05,0,.04],0,0,.93);k.r('#9c9284',[.62,.12,.1],[.34,.3,.42],0,0,0,0,.5)},90);
  m('kuPrkno',k=>{k.mat('drevo');k.q('#93673f',[0,0,0],[.5,.16,2.5],[0,.05,0],0,0,.96);k.q('#b08a5c',[.08,.02,1.28],[.2,.1,.36],[.1,.3,0],0,0,.5)},90);
  m('kuStrep',k=>{k.mat('kamen');k.o('#cbb391',[[.72,-.5],[.95,-.1],[.9,.3],[.6,.62]],[-.6,0,0],0,1,0,0,7,-.55,.62)},80);
