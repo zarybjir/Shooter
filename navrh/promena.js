@@ -77,8 +77,8 @@ bvdo(e,dt,d,a,c){const G=C.G,h=G.h,n=4-pocet(e.noz||0);
   if(e.st=='utok')return true}
  return false},
 // Kat: každý sek nechá v podlaze řez. Výpad (červený) a poprava (zlatá); úder do země všechny řezy otevře, odražená poprava je zhasí.
-kat(e,dt,d,a,c){const G=C.G,h=G.h;if(e.rez)for(const r of e.rez)r.t+=dt;
- if(e.st=='jde'&&e.t<0&&(e.novy2||R()<.5)){e.i=0;const pl=(e.rez||[]).length>=4;e.ak=e.novy2?'vypad':pl||e.ak=='vypad'?'popr':'vypad';e.novy2=0;nap(e,e.ak=='popr'?.85:.5,e.ak=='popr'?6.4:0,e.ak=='popr',e.ak);if(e.ak=='vypad'){e.a=a;pruh(e.x,e.z,a,11,2.2,.5*1.3/1.6,{od:e})}return true}
+kat(e,dt,d,a,c){const G=C.G,h=G.h;if(e.seky)for(const r of e.seky)r.t+=dt;
+ if(e.st=='jde'&&e.t<0&&(e.novy2||R()<.5)){e.i=0;const pl=(e.seky||[]).length>=4;e.ak=e.novy2?'vypad':pl||e.ak=='vypad'?'popr':'vypad';e.novy2=0;nap(e,e.ak=='popr'?.85:.5,e.ak=='popr'?6.4:0,e.ak=='popr',e.ak);if(e.ak=='vypad'){e.a=a;pruh(e.x,e.z,a,11,2.2,.5*1.3/1.6,{od:e})}return true}
  if(e.ak=='vypad'){if(e.st=='nap'){if(e.t<=0){e.st='utok';e.t=.34;e.x0=e.x;e.z0=e.z;ruch('sek')}return true}
   if(e.st=='utok'){e.wx=sin(e.a)*30;e.wz=cos(e.a)*30;if(e.t<=0||e.nz==1&&e.t<.25){rez(e,e.x0,e.z0,e.a,max(3,hypot(e.x-e.x0,e.z-e.z0)+2.4));e.vx*=.2;e.vz*=.2;if(++e.i<3){e.st='nap';nap(e,.42,0,false,'vypad');e.a=atan2(h.x-e.x,h.z-e.z);pruh(e.x,e.z,e.a,11,2.2,max(.5,.42*1.3)/1.6,{od:e})}else odd(e,.9)}return true}}
  if(e.ak=='popr'){if(e.st=='nap'){toc(e,a,dt,e.t>.16?8:0);if(d>4.4)jdi(e,a,4.6);if(e.t<=0){e.st='utok';e.t=.17;ruch('sek')}return true}
@@ -92,9 +92,9 @@ function usekni(e){const u=e.uv;if(!u)return;e.uv=null;e.noz=(e.noz||0)|1<<u.i;e
  if(!C.sim){C.jiskry(u.x,1,u.z,20,'#efe6d0',15);for(let i=0;i<7;i++)C.fy.kus('kuStrep',u.x+(R()-.5),.6+R()*1.6,u.z+(R()-.5),(R()-.5)*7,2+R()*4,(R()-.5)*7,.2+R()*.16,26)}
  if(pocet(e.noz)>3){e.t=4.2;C.ui.vzal('She has no legs left',true);C.G.casy.push({boss:1,t:12,f:()=>{if(!e.dead&&!e.klek){e.noz=0;ruch('kosti')}}})}else C.ui.vzal(['One leg down','Two legs down','Three legs down'][pocet(e.noz)-1])}
 // řez v podlaze: neškodí, dokud ho úder do země neotevře; víc než sedm jich nezůstane
-function rez(e,x,z,a,l){const L=e.rez||(e.rez=[]);L.push({x,z,a,l,t:0});if(L.length>7)L.shift();ruch('kamen')}
-function otevri(e){const L=e.rez;if(!L?.length)return;L.forEach((r,i)=>pruh(r.x,r.z,r.a,r.l,1.7,.62+i*.07,{od:e,rz:1}));e.rez=[];ruch('plamen');C.otres(.6)}
-function zhas(e){const L=e.rez;if(!L?.length)return;if(!C.sim)for(const r of L)for(let i=0;i<r.l;i+=1.2)C.kour(r.x+sin(r.a)*i,.2,r.z+cos(r.a)*i,1,.6,'#8a8f96',2);e.rez=[];ruch('led');C.ui.vzal('The floor goes cold')}
+function rez(e,x,z,a,l){const L=e.seky||(e.seky=[]);L.push({x,z,a,l,t:0});if(L.length>7)L.shift();ruch('kamen')}
+function otevri(e){const L=e.seky;if(!L?.length)return;L.forEach((r,i)=>pruh(r.x,r.z,r.a,r.l,1.7,.62+i*.07,{od:e,rz:1}));e.seky=[];ruch('plamen');C.otres(.6)}
+function zhas(e){const L=e.seky;if(!L?.length)return;if(!C.sim)for(const r of L)for(let i=0;i<r.l;i+=1.2)C.kour(r.x+sin(r.a)*i,.2,r.z+cos(r.a)*i,1,.6,'#8a8f96',2);e.seky=[];ruch('led');C.ui.vzal('The floor goes cold')}
 // lopata: maska na zemi a zabodnutá noha
 function lopata(h,uv,ds,sh){const e=C.G.boss;if(!e||e.dead)return;const m=e.msk;if(m?.st=='zem'&&m.t>.6&&!sh.has(m)&&uv(m,D(m,h)-.9,ds+.3)){sh.add(m);m.st='let';m.t=0;ruch('parir');ruch('lustr');C.stopni(.06);C.otres(.7,h.a);C.vy.vrat(15)}
  const u=e.uv;if(u&&!sh.has(u)&&uv(u,D(u,h)-1.1,ds+.4)){sh.add(u);usekni(e)}}

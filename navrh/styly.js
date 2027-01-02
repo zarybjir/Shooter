@@ -110,10 +110,10 @@ krok(dt){const G=C.G,h=G.h,s=S(),w=C.zb();
  if(mel(w)&&boj()){if((s.ry||0)>9.9&&(h.ryt||0)<3.1&&!(s.raT>G.t))radit(1);if((G.odr||0)>(s.od??G.odr??0))radit(1)}s.ry=h.ryt||0;s.od=G.odr||0;
  if(w.pkZ!==s.pkZ){const prv=s.pkZ===undefined&&s.pkW!==w;s.pkZ=w.pkZ;if(!prv&&s.pkW===w&&!u('ps_min')&&boj())radit(-1);s.pkW=w}if(s.g>0&&(s.gt-=dt*(boj()?1:.5))<=0){s.g--;s.gt=3;s.gT=C.G.t;s.gS=-1}}};
 // ---------- Bell ringer: dozvuk ----------
-// s.t0 kdy zvon udeřil, s.kon kdy dozní, s.ch kolikátý dozvuk v řadě, e.rez dokdy nepřítel zní
+// s.t0 kdy zvon udeřil, s.kon kdy dozní, s.ch kolikátý dozvuk v řadě, e.zniT dokdy nepřítel zní
 const SIR=()=>.25*(u('zv_sir')?1.5:1),NEJ=()=>3+(u('zv_dl')?1:0),PODIL=()=>u('zv_pul')?.5:.33;
 const doba=()=>{const G=C.G,s=S();if(!(s.kon>G.t))return 0;const q=(G.t-s.t0)/DOBA_Z,n=round(q);return n>=1&&abs(q-n)*DOBA_Z<SIR()?n:0},zni=()=>{const s=S();return doba()&&(s.ch||0)<NEJ()};
-const rozezni=(e,t)=>{if(e.k=='lihen')return;if(!(e.rez>C.G.t))e.rH=e.hp;e.rez=max(e.rez||0,C.G.t+t)};
+const rozezni=(e,t)=>{if(e.k=='lihen')return;if(!(e.zniT>C.G.t))e.rH=e.hp;e.zniT=max(e.zniT||0,C.G.t+t)};
 T.zvonik={
 boj(){const w=C.zb();w.zar=max(w.zar,min(70,C.zarM(w)));S().kon=0},
 cenaV(k){return k=='spec'&&zni()?.3:1},
@@ -121,10 +121,10 @@ silaS(){const s=S();s.vd=zni()?1:0;return s.vd?[.72,.86,1,1.15][min(3,s.ch||0)]:
 special(){const G=C.G,h=G.h,s=S(),w=C.zb();if(!boj())return;if(s.vd){s.ch=(s.ch||0)+1;umi();hot('zvonek',1+.3*s.ch);C.otres(.3+.1*s.ch);if(u('zv_kou'))h.mg=h.mg.map(t=>max(0,t-3));if(u('zv_nab')&&!mel(w)){w.nab=w.s.nab;w.pre=0}if(u('zv_str'))G.kul=G.kul.filter(k=>D(k,h)>5.5);if(u('zv_omr'))for(const e of kol(h,4.6))omr(e,.9)}else s.ch=0;s.vd=0;s.t0=G.t;s.nB=0;s.sum=0;s.kon=G.t+DOBA_Z*3.35;
  if(s.ch<NEJ())w.zar=min(C.zarM(w),w.zar+.42*C.zarC());for(const e of kol(h,8.5))rozezni(e,DOBA_Z*3.4)},
 hitLop(e){if(u('zv_lop'))rozezni(e,5)},
-krok(){const G=C.G,h=G.h,s=S();if(!boj()){s.kon=0;return}const t=G.t;for(const e of G.foes){if(e.st=='omr'&&!e.dead&&!e.klam&&!(e.rez>t+1)&&s.kon>t&&D(e,h)<11)rozezni(e,2.5);if(e.rez>t&&ziva(e)){const q=(e.rH??e.hp)-e.hp;if(q>0)s.sum=(s.sum||0)+min(q,e.max*.4);e.rH=e.hp}}
+krok(){const G=C.G,h=G.h,s=S();if(!boj()){s.kon=0;return}const t=G.t;for(const e of G.foes){if(e.st=='omr'&&!e.dead&&!e.klam&&!(e.zniT>t+1)&&s.kon>t&&D(e,h)<11)rozezni(e,2.5);if(e.zniT>t&&ziva(e)){const q=(e.rH??e.hp)-e.hp;if(q>0)s.sum=(s.sum||0)+min(q,e.max*.4);e.rH=e.hp}}
  if(!(s.kon>t))return;const n=floor((t-s.t0)/DOBA_Z);if(n>(s.nB||0)){s.nB=n;uder()}}};
 // doba: znějící nepřátelé si rozdělí zranění, které od minulé doby dostali
-function uder(){const G=C.G,h=G.h,s=S(),l=G.foes.filter(e=>ziva(e)&&e.rez>G.t),d=.9*sl()+(s.sum||0)*PODIL()/max(1,l.length**.5);s.sum=0;s.uT=G.t;ruch('zvonek');C.chvej?.(.15,.3,40);if(!l.length)return;
+function uder(){const G=C.G,h=G.h,s=S(),l=G.foes.filter(e=>ziva(e)&&e.zniT>G.t),d=.9*sl()+(s.sum||0)*PODIL()/max(1,l.length**.5);s.sum=0;s.uT=G.t;ruch('zvonek');C.chvej?.(.15,.3,40);if(!l.length)return;
  for(const e of l){C.zran(e,d,atan2(e.x-h.x,e.z-h.z),1.5,{rez:1});e.rH=e.hp;e.reT=G.t;C.fx({k:'kruh',x:e.x,z:e.z,r0:.3,r1:1.9,t:.3,m:.3,c:'#c2a8ff'})}
  for(let i=1;i<l.length&&i<7;i++)C.fx({k:'blesk',x:l[i-1].x,z:l[i-1].z,x2:l[i].x,z2:l[i].z,t:.16,m:.16,c:'#c2a8ff'});
  if(u('zv_ble')){const e=los(l);if(!e.dead){C.fx({k:'hrom',x:e.x,z:e.z,t:.22,m:.22,c:'#bb9dff'});ruch('blesk');C.zran(e,5*sl()*(1+C.stat('zivly')/100),R()*6,4,{rez:1})}}}
