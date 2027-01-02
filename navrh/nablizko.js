@@ -93,7 +93,7 @@ function dopad(h,m){const G=C.G,w=m.w,s=w.s,l=min(1.9,s.dos*.68);let x=h.x+sin(m
  const vlna=(q,r,po)=>{let n=0;for(const e of[...G.foes]){if(!ziva(e)||!po&&m.hit.has(e)||D(e,{x,z})>r+e.r||!C.S.vidi(x,z,e.x,e.z))continue;const a=atan2(e.x-x,e.z-z),bl=D(e,{x,z})<1.25+e.r;if(!po)m.hit.add(e);n++;bij(e,w,s,s.d*m.sil*(bl?1:.5)*q,bl?m.a:a,po?8:bl?16:11,{poi:bl?.5:.3,lom:m.lom&&!po,zaver:0,krit:m.krit,pc:po?.5:1,n})}return n};
  for(const k of G.kul)if(k.zl&&k.t>0&&k.typ!='oko'&&D(k,{x,z})<r+k.r&&!m.hit.has(k)){m.hit.add(k);k.t=0;C.odrazMoje(k,0);if(k.sekera||k.typ=='lebka')k.od&&(k.od.bezZ=0);G.odr++;C.vy.vrat(10);pridej(2)}
  const n=vlna(1,r);if(n){m.zas=1;zasah(h,m,n)}C.fy.vlna(x,z,r+1.2,.35+.5*m.c);C.otres(.35+.5*m.c,m.a);ruch('palc_d',{x,z});if(!n)C.po.vystrel(w,m.a+PI,.6+.5*m.c);C.stopni(.03+.025*m.c);C.tlak(x,.6,z,.35+.5*m.c);
- if(!C.sim)C.nabO.dopad(x,z,r,m.c,m.plny);
+ C.ra.palice(m,x,z,r);if(!C.sim)C.nabO.dopad(x,z,r,m.c,m.plny);
  const opak=(s.otr||0)+(m.plny?1:0);for(let i=1;i<=opak;i++)G.casy.push({t:.2*i,f:()=>{vlna(.45,r*(1+.25*i),1);if(!C.sim)C.nabO.dopad(x,z,r*(1+.25*i),.45,0);C.otres(.3);C.fy.vlna(x,z,r*(1+.25*i),.3)}})}
 // ---------- krok ----------
 // stisk se zapisuje ještě před zastavením obrazu, aby se za něj neztratil; čerstvý stisk odráží zlaté útoky
@@ -145,4 +145,4 @@ function viri(dt){const h=C.G.h,v=h.vir_;if(!v)return;v.t-=dt;v.k-=dt;h.nez=max(
  if(v.t<=0){h.vir_=null;if(v.L>4){ruch('srpy_t');C.stopni(.05);for(const e of[...C.G.foes])if(ziva(e)&&D(e,h)<9)roztrhni(e,v.w,v.s)}}}
 // plné nabití sekundárního útoku: po čepeli přejede světlo, žádný kruh na zemi
 const nabito=w=>{const h=C.G.h;C.svetlo(h.x+sin(h.a)*.6,1.3,h.z+cos(h.a)*.6,5,w.s.bar,.35);if(!C.sim)C.nabO.lesk(h,w)};
-return{serie,nabito,je,stisk,krok,brzda,pohyb,smer,kryje,odraz,salva,haky,druhe,viri,roztrhni,RYT}}
+return{serie,nabito,je,stisk,krok,brzda,pohyb,smer,kryje,odraz,salva,haky,druhe,viri,roztrhni,krvacej,RYT}}

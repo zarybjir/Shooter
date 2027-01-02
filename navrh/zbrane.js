@@ -3,12 +3,12 @@ import{PREB}from'./pomoc.js';
 export const EF={broky:['+shots','#ffd23f'],krit:['crit','#ff4a5a'],kad:['rapid fire','#ffe9a0'],prur:['pierce','#e6edff'],vyb:['blast','#ff8a1a'],sila:['power','#ff2a3a'],ohen:['fire','#ff6a1a'],blesk:['lightning','#7fd8ff'],navrat:['return','#f4e7c8'],nav:['homing','#ffb52e'],odr:['bounce','#c4d0e4'],vel:['size','#ffc928'],lebka:['skulls','#f4e7c8'],mraz:['frost','#bff0ff'],zpet:['second target','#ff7ac0'],hak:['pull','#c9a24a'],mor:['plague','#a8ff2e'],upir:['vampire','#ff3a5a']};
 // n název, c vlastní odstín, p popis, e efekt duše, kad perioda, nab zásobník, pre přebití, ks střel, roz rozptyl, v rychlost, d poškození, t dolet v s, r poloměr, k odhoz, pc váha efektů na zásah
 export const ZB={
-brok:{n:'Shotgun',c:'#ffb48a',p:'Seven pellets at close range',e:'broky',kad:.38,nab:5,pre:.75,ks:7,roz:.46,v:36,d:.95,t:.27,r:.24,k:3,pc:.35,ot:.5},
-revo:{n:'Revolver',c:'#e4d4ff',p:'Accurate shots, frequent crits',e:'krit',kad:.2,nab:7,pre:.65,ks:1,roz:.02,v:50,d:3.5,t:.6,r:.24,k:6,krit:.25,ot:.32},
-samo:{n:'Submachine gun',c:'#5affc0',p:'The last third of the magazine hits twice as hard',e:'kad',kad:.068,nab:34,pre:.9,ks:1,roz:.16,v:42,d:.95,t:.5,r:.22,k:1.5,pc:.3,ot:.12},
+brok:{n:'Shotgun',c:'#ffb48a',p:'Up close a kill bursts apart and its bones hit the others',e:'broky',kad:.38,nab:5,pre:.75,ks:7,roz:.46,v:36,d:.95,t:.27,r:.24,k:3,pc:.35,ot:.5},
+revo:{n:'Revolver',c:'#e4d4ff',p:'Hold your fire for a moment and the next shot always crits. If it kills, the next one is ready at once',e:'krit',kad:.2,nab:7,pre:.65,ks:1,roz:.02,v:50,d:3.5,t:.6,r:.24,k:6,krit:.25,ot:.32},
+samo:{n:'Submachine gun',c:'#5affc0',p:'Steady fire staggers its target. The last third of the magazine runs hot and hits twice as hard',e:'kad',kad:.068,nab:34,pre:.9,ks:1,roz:.16,v:42,d:.95,t:.5,r:.22,k:1.5,pc:.3,ot:.12},
 kuse:{n:'Crossbow',c:'#36d6c8',p:'Bolt pierces a whole line',e:'prur',kad:.46,nab:5,pre:.7,ks:1,roz:0,v:56,d:6,t:.7,r:.28,k:9,pr:4,ot:.38,typ:'sip'},
 kadi:{n:'Censer',c:'#cf6aff',p:'Explosive ball',e:'vyb',kad:.52,nab:4,pre:.95,ks:1,roz:.03,v:23,d:4.9,t:.85,r:.38,k:0,bum:2.3,ot:.45,typ:'koule'},
-puska:{n:'Bone rifle',c:'#8fe6ff',p:'One massive shot',e:'sila',kad:.85,nab:3,pre:.9,ks:1,roz:0,v:95,d:10.2,t:.35,r:.34,k:14,pr:9,ot:.8,typ:'paprsek'},
+puska:{n:'Bone rifle',c:'#8fe6ff',p:'Goes through a whole line and pins the last one',e:'sila',kad:.85,nab:3,pre:.9,ks:1,roz:0,v:95,d:10.2,t:.35,r:.34,k:14,pr:9,ot:.8,typ:'paprsek'},
 svice:{n:'Candelabra',c:'#ff8a1a',p:'Stream of flames',e:'ohen',kad:.045,nab:60,pre:1,ks:1,roz:.36,v:17,d:.42,t:.36,r:.5,k:.4,pr:9,pc:.28,vl:{ohen:1},ot:.05,typ:'plamen'},
 hromn:{n:'Storm candle',c:'#5f86ff',p:'Lightning jumps between targets',e:'blesk',kad:.24,nab:12,pre:.8,ks:1,roz:0,v:0,d:2,t:0,r:0,k:2,pc:.8,skok:3,ot:.2,typ:'blesk'},
 zebro:{n:'Rib',c:'#ffe8c4',p:'Flies out and back',e:'navrat',kad:.42,nab:4,pre:.55,ks:1,roz:.05,v:27,d:4.7,t:.36,r:.55,k:5,pr:99,ret:1,ot:.2,typ:'zebro'},
@@ -20,18 +20,18 @@ slzy:{n:'Widow’s tears',c:'#5cdcff',p:'Three ice shards that freeze',e:'mraz',
 dvoj:{n:'Twin',c:'#ff86d0',p:'One barrel for your target, the other for the next enemy',e:'zpet',kad:.13,nab:18,pre:.75,ks:1,roz:.06,v:44,d:2,t:.5,r:.23,k:3,pc:.6,vl:{zpet:1},ot:.16},
 harp:{n:'Harpoon',c:'#3fa0ff',p:'Pulls targets toward you',e:'hak',kad:.5,nab:4,pre:.7,ks:1,roz:0,v:52,d:3.48,t:.45,r:.34,k:0,pr:2,vl:{hak:2},ot:.3,typ:'harp'},
 flas:{n:'Plague flask',c:'#a2ff22',p:'Poison cloud that spreads',e:'mor',kad:.55,nab:4,pre:.9,ks:1,roz:.03,v:20,d:1.15,t:.75,r:.36,k:0,mrak:2.1,vl:{mor:2},ot:.2,typ:'flaska'},
-kosa:{n:'Blood scythe',c:'#ff52e0',p:'Wide arc at close range',e:'upir',kad:.4,nab:5,pre:.6,ks:1,roz:0,v:27,d:4.2,t:.15,r:1.6,k:9,pr:99,ot:.35,typ:'kosa'},
+kosa:{n:'Blood scythe',c:'#ff52e0',p:'Cuts a whole row. A moment later they all fall at once, harder the longer the row',e:'upir',kad:.4,nab:5,pre:.6,ks:1,roz:0,v:27,zne:1.1,d:2.1,t:.15,r:1.6,k:9,pr:99,ot:.35,typ:'kosa'},
 // zbraně se zvláštní střelbou, pravidla jsou ve zbrojir.js: dlk = dosah, hr = po kolika hřebech se vytrhnou, tah = natahuje se, toc = roztáčí se, rez = podíl poškození pro označené
 hreb:{n:'Coffin nailer',c:'#c2cfda',p:'Nails stay in. The sixth tears them all out',e:'prur',kad:.15,nab:18,pre:.85,ks:1,roz:.07,v:48,d:1.4,t:.5,r:.22,k:2,pc:.45,ot:.16,typ:'hreb',hr:6},
 cep:{n:'Thurible',c:'#ecd2b4',p:'Swings a heavy censer around you',e:'vel',kad:.6,nab:6,pre:.6,ks:1,roz:0,v:28,d:4.4,t:.62,r:.66,k:8,pr:99,pc:.8,ot:.22,typ:'cep',dlk:3},
 zvek:{n:'Handbell',c:'#9be0d0',p:'Each toll rings louder. The last one throws everyone around you',e:'zpet',kad:.56,nab:4,pre:.8,ks:1,roz:0,v:17,d:3,t:.3,r:.5,k:7,pc:.7,ot:.3,typ:'kruh',dlk:4.8},
 mozd:{n:'Grave mortar',c:'#c3d488',p:'Lobs shells over walls',e:'vyb',kad:.78,nab:3,pre:1,ks:1,roz:0,v:18,d:7.8,t:.6,r:.4,k:0,bum:2.7,pc:.8,ot:.5,typ:'mina',dlk:12},
 luk:{n:'Longbow',c:'#d6f0a0',p:'The longer the draw, the harder the hit',e:'krit',kad:.8,nab:8,pre:.6,ks:1,roz:0,v:62,d:11,t:.55,r:.3,k:10,pr:3,krit:.15,ot:.3,typ:'sip',tah:1},
-lucr:{n:'Miner’s lantern',c:'#fff0c8',p:'A beam that burns hotter the longer it stays on a target',e:'blesk',kad:.09,nab:55,pre:.9,ks:1,roz:0,v:40,d:.583,t:.3,r:.32,k:.3,pc:.14,pr:2,ot:.04,typ:'svit',dlk:8.5},
+lucr:{n:'Miner’s lantern',c:'#fff0c8',p:'Keep the beam on one enemy until it glows and gives way. The lantern swallows the souls of those it burns',e:'blesk',kad:.09,nab:55,pre:.9,ks:1,roz:0,v:40,d:.52,pov:9,t:.3,r:.32,k:.3,pc:.14,pr:2,ot:.04,typ:'svit',dlk:8.5},
 flin:{n:'Hurdy-gurdy',c:'#d0a0ff',p:'Fires faster the longer it plays',e:'kad',kad:.17,nab:60,pre:1.2,ks:1,roz:.13,v:42,d:1.35,t:.52,r:.22,k:1.5,pc:.35,ot:.13,toc:1},
 cibu:{n:'Bulb planter',c:'#e8b0ff',p:'Bulbs burst under whoever steps on them',e:'mor',kad:.36,nab:5,pre:.8,ks:1,roz:0,v:14,d:6.2,t:14,r:.95,k:0,bum:2,pc:.7,ot:.15,typ:'cibule',dlk:4.6},
 sekr:{n:'Hatchets',c:'#9fc4d8',p:'Stick where they land. Reloading calls them back',e:'navrat',kad:.28,nab:5,pre:.7,ks:1,roz:.03,v:31,d:3.6,t:.4,r:.42,k:5,pr:1,ot:.2,typ:'sekr'},
-bic:{n:'Bell rope',c:'#e0c0a0',p:'Lashes everything in line. The tip hits twice as hard',e:'hak',kad:.44,nab:6,pre:.55,ks:1,roz:0,v:30,d:3.2,t:.2,r:.5,k:3,pr:99,pc:.8,ot:.25,typ:'bic',dlk:5.6},
+bic:{n:'Bell rope',c:'#e0c0a0',p:'The tip catches and drags them to you. Whatever else hits a caught enemy hits far harder',e:'hak',kad:.44,nab:6,pre:.55,ks:1,roz:0,v:30,d:3.2,t:.2,r:.5,k:3,pr:99,pc:.8,ot:.25,typ:'bic',dlk:5.6},
 zalm:{n:'Hymnal',c:'#e6f2ff',p:'Pages circle you and fly at whoever comes near',e:'nav',kad:.16,nab:12,pre:.7,ks:1,roz:0,v:25,d:2.8,t:5,r:.3,k:2,nav:8,pc:.5,ot:.08,typ:'list',dlk:9},
 ladi:{n:'Tuning fork',c:'#7ef0e8',p:'Struck enemies ring together and share the damage',e:'odr',kad:.27,nab:8,pre:.7,ks:1,roz:.02,v:37,d:2.44,t:.42,r:.3,k:3,ot:.2,typ:'ton',rez:.45},
 // nablízko (pravidla v nablizko.js): mel = nemá střely ani zásobník, nab je počet ran v řadě, poslední je závěr; dlk dosah, nat nápřah palice v s, krv otevírá krvácející rány. v, t a r platí pro letící seky z duší
@@ -76,8 +76,8 @@ srpy:{n:'The Two Sisters',p:'Every cut lands twice',s:'mor',z:{dvoj:1,d:1.85}}};
 export const EVU=4,EVD=2,jmZ=w=>w.evo?EVO[w.id].n:ZB[w.id].n,poZ=w=>w.evo?EVO[w.id].p:ZB[w.id].p,jdeEvo=(w,D)=>!w.evo&&w.ur>=EVU&&(D[EVO[w.id].s]||0)>=EVD;
 // spojení: vzniknou, jakmile má hrdina všechny uvedené duše, a platí pro každou jeho zbraň
 export const SP={
-hmor:[['ohen','mor'],'Burning plague','Infected enemies explode on death'],boure:[['mraz','blesk'],'Ice storm','Lightning freezes'],peklo:[['ohen','vyb'],'Inferno','Explosions leave fire'],trist:[['odr','broky'],'Splinter shot','Shots split when they bounce'],bumer:[['navrat','vyb'],'Boomerang','Shots explode when they turn back'],zen:[['krit','upir'],'Blood harvest','Critical kills heal more'],hejno:[['lebka','nav'],'Flock','Skulls fly in pairs'],kul:[['prur','sila'],'Stake','Each pierce adds damage'],triska:[['mraz','vyb'],'Ice burst','Explosions freeze'],pretiz:[['kad','blesk'],'Overload','Rapid fire throws lightning'],kleste:[['hak','zpet'],'Pincers','Extra shots pull enemies in'],obr:[['vel','lebka'],'Giant skull','Skull explosions are twice as large'],
-hlaven:[['kad','ohen'],'Hot barrel','Every sixth shot spews flames'],kreh:[['mraz','krit'],'Brittle','Crits shatter frozen enemies into shards'],nakaza:[['mor','nav'],'Plague swarm','Infected enemies release flies on death'],pijav:[['mor','upir'],'Leech','Deaths of infected enemies heal'],magnet:[['blesk','hak'],'Magnet','Lightning pulls its targets together'],jiskra:[['blesk','odr'],'Spark gap','Wall bounces release lightning'],delo:[['sila','vyb'],'Artillery','Explosions are 40% larger'],lavina:[['vel','odr'],'Avalanche','Each wall bounce enlarges the shot'],pilka:[['navrat','prur'],'Hacksaw','Returning shots deal double damage'],rybar:[['navrat','hak'],'Fisherman','Returning shots drag enemies'],lovec:[['nav','krit'],'Hunter','After a kill the shot flies to another target'],kartac:[['broky','sila'],'Buckshot','50% more damage at close range'],hvezda:[['zpet','broky'],'Starburst','Every fourth shot sends seven more at other enemies'],plan:[['lebka','ohen'],'Flaming skulls','Skulls ignite the ground where they land'],moreb:[['lebka','mor'],'Plague skulls','Skulls leave poison behind'],hlad:[['lebka','upir'],'Hungry skulls','Skull hits heal a little'],kulomet:[['kad','krit'],'Machine gun','Crits return a round to the magazine'],hnev:[['upir','sila'],'Blood rage','60% more damage below half health'],para:[['ohen','mraz'],'Steam','Freezing a burning enemy causes an explosion'],kometa:[['navrat','ohen'],'Comet','Returning shots leave fire'],vytrus:[['mor','broky'],'Spores','Plague jumps to nearby enemies'],past:[['hak','vyb'],'Trap','Explosions pull enemies in'],rampouch:[['mraz','prur'],'Icicle','Piercing hits freeze'],snajpr:[['sila','krit'],'Sharpshooter','Crits are 40% stronger'],
+hmor:[['ohen','mor'],'Burning plague','Burning infected enemies burst twice as hard'],boure:[['mraz','blesk'],'Ice storm','Lightning freezes'],peklo:[['ohen','vyb'],'Inferno','Explosions leave fire'],trist:[['odr','broky'],'Splinter shot','Shots split when they bounce'],bumer:[['navrat','vyb'],'Boomerang','Shots explode when they turn back'],zen:[['krit','upir'],'Blood harvest','Critical kills heal more'],hejno:[['lebka','nav'],'Flock','Skulls fly in pairs'],kul:[['prur','sila'],'Stake','Each pierce adds damage'],triska:[['mraz','vyb'],'Ice burst','Explosions freeze'],pretiz:[['kad','blesk'],'Overload','Rapid fire throws lightning'],kleste:[['hak','zpet'],'Pincers','Extra shots pull enemies in'],obr:[['vel','lebka'],'Giant skull','Skull explosions are twice as large'],
+hlaven:[['kad','ohen'],'Hot barrel','Every sixth shot spews flames'],kreh:[['mraz','krit'],'Brittle','Crits shatter frozen enemies into shards'],nakaza:[['mor','nav'],'Plague swarm','Infected enemies release flies on death'],pijav:[['mor','upir'],'Leech','Deaths of infected enemies heal'],magnet:[['blesk','hak'],'Magnet','Lightning pulls its targets together'],jiskra:[['blesk','odr'],'Spark gap','Wall bounces release lightning'],delo:[['sila','vyb'],'Artillery','Explosions are 40% larger'],lavina:[['vel','odr'],'Avalanche','Each wall bounce enlarges the shot'],pilka:[['navrat','prur'],'Hacksaw','Returning shots deal double damage'],rybar:[['navrat','hak'],'Fisherman','Returning shots drag enemies'],lovec:[['nav','krit'],'Hunter','After a kill the shot flies to another target'],kartac:[['broky','sila'],'Buckshot','50% more damage at close range'],hvezda:[['zpet','broky'],'Starburst','Every fourth shot sends seven more at other enemies'],plan:[['lebka','ohen'],'Flaming skulls','Skulls ignite the ground where they land'],moreb:[['lebka','mor'],'Plague skulls','Skulls leave poison behind'],hlad:[['lebka','upir'],'Hungry skulls','Skull hits heal a little'],kulomet:[['kad','krit'],'Machine gun','Crits return a round to the magazine'],hnev:[['upir','sila'],'Blood rage','60% more damage below half health'],para:[['ohen','mraz'],'Steam','Steam bursts twice as hard when frost meets fire'],kometa:[['navrat','ohen'],'Comet','Returning shots leave fire'],vytrus:[['mor','broky'],'Spores','Plague jumps to nearby enemies'],past:[['hak','vyb'],'Trap','Explosions pull enemies in'],rampouch:[['mraz','prur'],'Icicle','Piercing hits freeze'],snajpr:[['sila','krit'],'Sharpshooter','Crits are 40% stronger'],
 zivly:[['ohen','mraz','blesk'],'Elements','Every twelfth hit unleashes fire, ice and lightning'],nekro:[['mor','lebka','upir'],'Necromancer','30% of kills rise as your skull'],popravci:[['krit','sila','prur'],'Verdict','Crits execute enemies below a quarter health'],supern:[['vyb','vel','ohen'],'Supernova','Explosion kills trigger another explosion'],vcely:[['nav','kad','broky'],'Queen’s swarm','Every fifth shot releases three flies'],bludny:[['odr','navrat','zpet'],'Vicious circle','Shots last 40% longer']};
 export const MAXE=4;const{max,floor}=Math;
 // základ zbraně sílí s úrovní, tu dává patro
@@ -100,42 +100,49 @@ export const poVzeti=(s,w)=>s.id==w.id?{...s,ur:max(s.ur,w.ur)+1,u2:max(s.u2,w.u
 // přepočet papírové síly na naměřenou v síních (turnaj plan=sine, převrácený čas čištění), jen pro číslo Power na kartách
 export const VK={puska:1.19,harp:3.02,flas:9.09,brok:0.66,kuse:1.19,zebro:1.11,kosa:1.72,revo:1.08,samo:0.921,hromn:2.4,svice:1.77,pist:2.69,kadi:1.99,lebk:1.9,dvoj:0.979,slzy:0.712,roj:1.33,pila:1.16,hreb:1.57,cep:2.09,zvek:3.62,mozd:1.78,luk:1.01,lucr:3,flin:1.7,cibu:1.18,sekr:1.51,bic:2.6,zalm:1.14,ladi:1.75,mec:3.2,palc:3.2,srpy:2.2};
 // ---------- stupně základního útoku ----------
-// Každá úroveň zvedne poškození, třetí a pátá přidají ještě něco navíc. Klíč s hvězdičkou násobí, ostatní se přičítají, vl jsou vrozené duše.
+// Každá úroveň II až V zvedne poškození a změní, co zbraň dělá: je to řada, na jejímž konci je proměna. Brokovnice, revolver, kosa, lucerna a palice mají vlastní (q… čte rady.js), ostatní společnou podle duše. Klíč s hvězdičkou násobí, ostatní se přičítají, vl jsou vrozené duše.
+// Společné mezistupně podle vlastní duše zbraně: druhá úroveň přidá, co udělá zabití, čtvrtá to zdvojnásobí. Pravidla jsou v rady.js (ZAB).
+export const SPOL={
+kad:['A kill sends the next four shots out in pairs','Now the next eight shots'],prur:['A kill nails the nearest enemy to the floor','Now two enemies, for longer'],vyb:['Whoever it kills bursts as well','Those blasts are wider'],sila:['A kill drives three splinters into whoever stands behind','Now six splinters'],
+ohen:['The dead keep burning where they fall','The fire spreads wider'],blesk:['A kill releases lightning at two others','Now at four'],navrat:['A kill sends a rib at the next enemy','It goes on to two more'],nav:['A kill releases two seekers','Now four'],odr:['A kill sends a splinter leaping between three enemies','Now between five'],
+vel:['A kill sends out a shockwave that throws the others back','It is wider and stuns'],lebka:['Every third kill flies off as a skull','Now every second'],mraz:['A kill chills everyone beside it','It freezes them at once'],zpet:['A kill fires a free shot at the next enemy','Now at two enemies'],hak:['A kill drags two others to the spot','Now four'],
+mor:['The dead leave a poison cloud','The cloud is wider and stronger'],upir:['A kill opens wounds on everyone beside it','The wounds are twice as deep'],krit:['A critical kill lets the shot fly on to the next enemy','Now to two enemies']};
+const spol=(z,i)=>[SPOL[ZB[z].e][i],{zab:1}];
 export const PR={
-brok:[['Two more pellets',{ks:2}],['Pellets pierce one target',{pr:1}]],
-revo:[['Two more rounds, +10% crit chance',{nab:2,krit:.1}],['Bullets ricochet to another enemy',{od:1}]],
-samo:[['Magazine half again as large',{'*nab':1.5}],['Bullets pierce one target',{pr:1}]],
-kuse:[['Fires two bolts',{ks:1,roz:.1,'*d':.65}],['Fires and reloads 30% faster',{'*kad':.77,'*pre':.7}]],
-kadi:[['Blast 25% wider',{'*bum':1.25}],['Throws two balls',{ks:1,roz:.34,'*d':.65}]],
-puska:[['One more round, wider shot',{nab:1,'*r':1.5}],['Fires and reloads 30% faster',{'*kad':.77,'*pre':.7}]],
-svice:[['Flames reach 30% farther',{'*t':1.3}],['Wider flames that burn hotter',{'*r':1.3,vl:{ohen:1}}]],
-hromn:[['Jumps to two more targets',{skok:2}],['Two bolts at once',{ks:1}]],
-zebro:[['Throws two ribs',{ks:1,roz:.4,'*d':.7}],['Comes back twice',{ret:1}]],
-roj:[['A third more flies',{'*nab':1.33,'*kad':.77}],['Flies sting twice',{pr:1}]],
-pila:[['Three more bounces',{od:3}],['Throws two blades',{ks:1,roz:.34,'*d':.7}]],
-pist:[['Wave 30% wider',{'*r':1.3}],['Plays 30% faster, pushes harder',{'*kad':.77,'*k':1.5}]],
-lebk:[['Explosion 30% larger',{'*bum':1.3}],['Launches two skulls',{ks:1,roz:.5,'*d':.65}]],
-slzy:[['Two more shards',{ks:2,roz:.1}],['Shards pierce one target',{pr:1}]],
-dvoj:[['Magazine half again as large',{'*nab':1.5}],['Fires at one more enemy',{vl:{zpet:1}}]],
-harp:[['Pierces two more targets',{pr:2}],['Fires and reloads 30% faster',{'*kad':.77,'*pre':.7}]],
-flas:[['Cloud 25% larger',{'*mrak':1.25}],['Throws two flasks',{ks:1,roz:.42,'*d':.7}]],
-kosa:[['Arc 20% wider',{'*r':1.2}],['The arc flies back',{ret:1}]],
-hreb:[['Magazine half again as large',{'*nab':1.5}],['Nails pierce one target',{pr:1}]],
-cep:[['Chain 20% longer',{'*dlk':1.2}],['Swings a second censer',{ks:1,'*d':.65}]],
-zvek:[['Rings reach 25% farther',{'*dlk':1.25}],['Rings 30% faster',{'*kad':.77,'*pre':.7}]],
-mozd:[['Blast 25% wider',{'*bum':1.25}],['Fires two shells',{ks:1,'*d':.65}]],
-luk:[['Draws 25% faster',{'*kad':.77}],['Arrows pierce five more targets',{pr:5}]],
-lucr:[['Beam 40% wider',{'*r':1.4}],['Heats up twice as fast',{rz:1}]],
-flin:[['Magazine half again as large',{'*nab':1.5}],['Shots pierce one target',{pr:1}]],
-cibu:[['Burst 25% wider',{'*bum':1.25}],['Plants two bulbs',{ks:1,'*d':.7}]],
-sekr:[['Two more hatchets',{nab:2}],['Hatchets pierce two more targets',{pr:2}]],
-bic:[['Rope 20% longer',{'*dlk':1.2}],['Lashes with two ropes',{ks:1,roz:.4,'*d':.65}]],
-zalm:[['Four more pages',{nab:4}],['Pages pierce one target',{pr:1}]],
-ladi:[['Marked enemies share more damage',{rez:.2}],['Two notes at once',{ks:1,roz:.3,'*d':.65}]],
-mec:[['Blade reaches 20% farther',{'*dlk':1.2}],['The third blow strikes all around you',{kruh:1}]],
-palc:[['Raised a third faster',{'*nat':.7}],['Quake 30% wider',{'*vln':1.3}]],
-srpy:[['Lunges 1.5 m farther',{lun:1.5}],['Wounds bleed twice as long',{krvT:6}]]};
-export const PRU=[3,5];
+brok:[['Pellets pierce one target',{pr:1}],['A pellet that goes through breaks into bone splinters',{qtr:2}],['The splinters fly back to you through everyone',{qvr:1}],['Whoever the gun kills up close fires one last salvo',{qps:1}]],
+revo:[['A steady shot ricochets to another enemy',{qod:1}],['A steady kill sends the round on into two others',{qtl:2}],['Ricochets hit harder instead of weaker, two more rounds',{qze:1,nab:2}],['Every bullet ricochets',{od:1}]],
+samo:[spol('samo',0),['Magazine half again as large',{'*nab':1.5}],spol('samo',1),['Bullets pierce one target',{pr:1}]],
+kuse:[spol('kuse',0),['Fires two bolts',{ks:1,roz:.1,'*d':.65}],spol('kuse',1),['Fires and reloads 30% faster',{'*kad':.77,'*pre':.7}]],
+kadi:[spol('kadi',0),['Blast 25% wider',{'*bum':1.25}],spol('kadi',1),['Throws two balls',{ks:1,roz:.34,'*d':.65}]],
+puska:[spol('puska',0),['One more round, wider shot',{nab:1,'*r':1.5}],spol('puska',1),['Fires and reloads 30% faster',{'*kad':.77,'*pre':.7}]],
+svice:[spol('svice',0),['Flames reach 30% farther',{'*t':1.3}],spol('svice',1),['Wider flames that burn hotter',{'*r':1.3,vl:{ohen:1}}]],
+hromn:[spol('hromn',0),['Jumps to two more targets',{skok:2}],spol('hromn',1),['Two bolts at once',{ks:1}]],
+zebro:[spol('zebro',0),['Throws two ribs',{ks:1,roz:.4,'*d':.7}],spol('zebro',1),['Comes back twice',{ret:1}]],
+roj:[spol('roj',0),['A third more flies',{'*nab':1.33,'*kad':.77}],spol('roj',1),['Flies sting twice',{pr:1}]],
+pila:[spol('pila',0),['Three more bounces',{od:3}],spol('pila',1),['Throws two blades',{ks:1,roz:.34,'*d':.7}]],
+pist:[spol('pist',0),['Wave 30% wider',{'*r':1.3}],spol('pist',1),['Plays 30% faster, pushes harder',{'*kad':.77,'*k':1.5}]],
+lebk:[spol('lebk',0),['Explosion 30% larger',{'*bum':1.3}],spol('lebk',1),['Launches two skulls',{ks:1,roz:.5,'*d':.65}]],
+slzy:[spol('slzy',0),['Two more shards',{ks:2,roz:.1}],spol('slzy',1),['Shards pierce one target',{pr:1}]],
+dvoj:[spol('dvoj',0),['Magazine half again as large',{'*nab':1.5}],spol('dvoj',1),['Fires at one more enemy',{vl:{zpet:1}}]],
+harp:[spol('harp',0),['Pierces two more targets',{pr:2}],spol('harp',1),['Fires and reloads 30% faster',{'*kad':.77,'*pre':.7}]],
+flas:[spol('flas',0),['Cloud 25% larger',{'*mrak':1.25}],spol('flas',1),['Throws two flasks',{ks:1,roz:.42,'*d':.7}]],
+kosa:[['Cuts bleed, and the arc flies farther through the bleeding',{qkr:1}],['The arc flies back',{ret:1}],['Those who fall cut everyone beside them',{qsm:1}],['Arc a quarter wider',{'*r':1.25}]],
+hreb:[spol('hreb',0),['Magazine half again as large',{'*nab':1.5}],spol('hreb',1),['Nails pierce one target',{pr:1}]],
+cep:[spol('cep',0),['Chain 20% longer',{'*dlk':1.2}],spol('cep',1),['Swings a second censer',{ks:1,'*d':.65}]],
+zvek:[spol('zvek',0),['Rings reach 25% farther',{'*dlk':1.25}],spol('zvek',1),['Rings 30% faster',{'*kad':.77,'*pre':.7}]],
+mozd:[spol('mozd',0),['Blast 25% wider',{'*bum':1.25}],spol('mozd',1),['Fires two shells',{ks:1,'*d':.65}]],
+luk:[spol('luk',0),['Draws 25% faster',{'*kad':.77}],spol('luk',1),['Arrows pierce five more targets',{pr:5}]],
+lucr:[['When one gives way, the heat leaps to the next',{qpl:1}],['Whoever gives way bursts into flames',{qoh:1}],['The beam splits behind the first enemy',{qdv:2}],['Heats up twice as fast',{rz:1}]],
+flin:[spol('flin',0),['Magazine half again as large',{'*nab':1.5}],spol('flin',1),['Shots pierce one target',{pr:1}]],
+cibu:[spol('cibu',0),['Burst 25% wider',{'*bum':1.25}],spol('cibu',1),['Plants two bulbs',{ks:1,'*d':.7}]],
+sekr:[spol('sekr',0),['Two more hatchets',{nab:2}],spol('sekr',1),['Hatchets pierce two more targets',{pr:2}]],
+bic:[spol('bic',0),['Rope 20% longer',{'*dlk':1.2}],spol('bic',1),['Lashes with two ropes',{ks:1,roz:.4,'*d':.65}]],
+zalm:[spol('zalm',0),['Four more pages',{nab:4}],spol('zalm',1),['Pages pierce one target',{pr:1}]],
+ladi:[spol('ladi',0),['Marked enemies share more damage',{rez:.2}],spol('ladi',1),['Two notes at once',{ks:1,roz:.3,'*d':.65}]],
+mec:[spol('mec',0),['Blade reaches 20% farther',{'*dlk':1.2}],spol('mec',1),['The third blow strikes all around you',{kruh:1}]],
+palc:[['The quake throws stones at those farther away',{qka:1}],['Raised a third faster',{'*nat':.7}],['Whoever is thrown up lands with a quake of their own',{qdo:1}],['Quake 30% wider',{'*vln':1.3}]],
+srpy:[spol('srpy',0),['Lunges 1.5 m farther',{lun:1.5}],spol('srpy',1),['Wounds bleed twice as long',{krvT:6}]]};
+export const PRU=[2,3,4,5];
 // základ zbraně po stupních; proměněná zbraň střílí víc kusů už sama, proto jí stupeň poškození nesníží
 const zakl=w=>{const b=w.evo?{...ZB[w.id],...EVO[w.id].z}:{...ZB[w.id]};PRU.forEach((u,i)=>{if(w.ur<u)return;const z=PR[w.id][i][1];for(const k in z)if(k=='vl'){b.vl={...b.vl};for(const q in z.vl)b.vl[q]=(b.vl[q]||0)+z.vl[q]}else if(k[0]=='*'){const q=k.slice(1);b[q]=(b[q]||(q=='vln'?1:0))*(q=='d'&&w.evo?1:z[k]);if(q=='nab')b.nab=Math.round(b.nab)}else b[k]=(b[k]||0)+z[k]});return b};
 // ---------- sekundární útok ----------
