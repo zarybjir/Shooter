@@ -19,7 +19,7 @@ const ziva=e=>!e.dead&&!(e.sn>0)&&!(e.nehm>0)&&!e.jam,um=k=>C.G.um?.[k]||0,je=()
 let ted=null;// úder, který právě volá C.salva
 // rychlost úderů: tempo zbraně (duše, vlastnosti, stupně) a hrdiny
 const rych=w=>ZB[w.id].kad/w.s.kad/C.rychl(C.G.h)*(1+.02*(C.G.h.ryt||0));
-const pridej=n=>{const h=C.G.h,b=h.ryt||0;h.ryt=max(0,min(RYT,b+n));if(n>0)h.rytT=C.G.t+2.6*(C.zb().s.sp?.bludny?1.4:1);if(h.ryt>=RYT&&b<RYT){ruch('nabitoS');C.chvej?.(.2,.5,70)}};
+const pridej=n=>{const h=C.G.h,b=h.ryt||0;h.ryt=max(0,min(RYT,b+n));if(n>0)h.rytT=C.G.t+2.6*(C.zb().s.sp?.bludny?1.4:1);if(h.ryt>=RYT&&b<RYT){ruch(C.G.rem=='kopac'?'kp_plny':'nabitoS');C.chvej?.(.2,.5,70)}};
 // společný stav pro povolání a schopnosti: n = 0 až max, plna, pridej(n), vybij(zbyde)
 const serie={max:RYT,get n(){return C.G.h.ryt||0},get plna(){return(C.G.h.ryt||0)>=RYT},pridej,vybij(z=0){const h=C.G.h;h.ryt=min(h.ryt||0,z);h.rytT=C.G.t+2.6}};
 // ---------- cíl a výpad ----------

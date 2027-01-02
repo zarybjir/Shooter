@@ -63,7 +63,7 @@ body:not(.dot) #vy:after{border-radius:0;background:repeating-linear-gradient(10
 .roz[data-povolani] .okno>svg>image{filter:var(--ton)}
 .roz[data-povolani] .det .deska{border-top:2px solid var(--rytiny);background:radial-gradient(ellipse at top,color-mix(in srgb,var(--rytiny) 13%,transparent),transparent 65%),#130f0d}
 #e.nahrobek .nadp{background:radial-gradient(ellipse at 50% 20%,#54494166,transparent 65%)}
-#e.nahrobek .nadp h2{color:#c3b39c;text-shadow:0 -2px #090706,0 1px #ebdab688,0 5px 25px #0e0504}
+/* výplň písmen je průhledná s texturou, stín textu by ji prosvítil načerno */#e.nahrobek .nadp h2{color:#c3b39c;text-shadow:none}
 #e.nahrobek .kon .deska{background:repeating-linear-gradient(169deg,#fff1 0,transparent 1px 41px),linear-gradient(115deg,#37302c,#171514 80%);box-shadow:inset 0 0 24px #080604,0 3px 8px #000a;border-top:2px solid #977b57}
 @media(prefers-reduced-motion:no-preference){
  .miza .inkoust{stroke-dasharray:1;animation:napis .65s ease-out both}

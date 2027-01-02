@@ -11,11 +11,11 @@ const roztrhni=o=>{if(o.pryc)return;o.hp=.1;C.rozbij(o,9);ruch('udus');C.kour(o.
 // stojí mezi zdrojem zvuku a hrdinou žok? q = o kolik širší je jeho stín
 const kryt=(w,h)=>{const dx=h.x-w.x,dz=h.z-w.z,l=hypot(dx,dz);if(l<.5)return null;return C.S.ob.find(o=>{if(o.typ!='zok'||o.pryc)return false;const u=((o.x-w.x)*dx+(o.z-w.z)*dz)/l;return u>0&&u<l&&l-u<5.2&&abs((o.x-w.x)*dz-(o.z-w.z)*dx)/l<o.r+.42})};
 // ---------- úder ----------
-function bij(e,sila=1,x=e.x,z=e.z){const G=C.G;G.vlny.push({x,z,r:e.r*.7,v:10.5,m:34,h:0,u:4,vzd:sila,od:e});e.kyv=1.5*sila;ruch(sila<1?'zvonek':'zvon');if(sila>=1)ruch('umir');C.otres(.9*sila);C.fy.vlna(x,z,12,sila);C.tlak(x,1.6,z,1.1*sila);for(const m of G.mrt||[])m.t=max(.7,m.t-1)}
+function bij(e,sila=1,x=e.x,z=e.z){const G=C.G;G.vlny.push({x,z,r:e.r*.7,v:10.5,m:34,h:0,u:4,vzd:sila,od:e});e.kyv=1.5*sila;ruch('zv_uder',{i:e.f2?1:0,gain:sila<1?.7:1});C.otres(.9*sila);C.fy.vlna(x,z,12,sila);C.tlak(x,1.6,z,1.1*sila);for(const m of G.mrt||[])m.t=max(.7,m.t-1)}
 // vlna dorazila k hrdinovi: 1 = vyřízeno bez zranění
 function vlna(w){const G=C.G,h=G.h,e=w.od;const b=atan2(w.x-h.x,w.z-h.z);
  if(h.sek<.24&&abs(uh(b-h.ska))<1.5){w.h=1;G.odr++;C.zar(18);C.vy.vrat(24);ruch('parir');ruch('zvonek');C.stopni(.1);C.otres(.6,b);C.fx({k:'hvez',x:h.x+sin(b),z:h.z+cos(b),y:1.3,r:1.7,t:.14,m:.14,c:'#fff',a:R()});C.jiskry(h.x+sin(b),1.3,h.z+cos(b),20,'#fff3b0',22,b,.9);
-  if(e&&!e.dead&&!e.klek)G.casy.push({boss:1,t:min(.5,D(e,h)/26),f:()=>{if(e.dead||e.klek||e.prom||G.prom)return;C.vzduch(e.x,e.z,6,.7);ruch('zvon');C.zran(e,8*mira('lop',G.vi),b,0,{past:1});e.kyv=1.6;e.prask=(e.prask||0)+1;
+  if(e&&!e.dead&&!e.klek)G.casy.push({boss:1,t:min(.5,D(e,h)/26),f:()=>{if(e.dead||e.klek||e.prom||G.prom)return;C.vzduch(e.x,e.z,6,.7);ruch('zv_prask',{i:e.f2?min(2,e.prask||0):0});C.zran(e,8*mira('lop',G.vi),b,0,{past:1});e.kyv=1.6;e.prask=(e.prask||0)+1;
    if(e.f2&&e.prask>=3){e.prask=0;e.otv=1;e.st='omr';e.t=4;e.y=0;ruch('lustr');C.otres(1.3);C.ui.vzal('The bell is open',true)}else{if(!['let','beh'].includes(e.st)){e.st='omr';e.t=.9}if(e.f2)C.ui.vzal(['One crack','Two cracks'][e.prask-1]||'One crack')}}});return 1}
  const o=kryt(w,h);if(o){w.h=1;o.tres=.2;if(!(G.zkT>G.t)){G.zkT=G.t+.3;ruch('udus')}C.kour(o.x,.9,o.z,6,.7,'#cfc4ae',4);return 1}
  return 0}
@@ -24,7 +24,7 @@ function krok(dt){const G=C.G,e=G.boss;if(!e||e.k!='zvoboss'||e.dead||e.klek>0||
  const t0=e.zt;e.zt-=dt;
  // v první fázi za provaz tahá: během klepání stojí
  if(!e.f2){if(e.st=='jde'&&e.zt<1.38&&e.zt>.3){e.st='zvoni';e.t=e.nt=e.zt+.35}else if(e.zt<1.38&&['nap','utok','let'].includes(e.st))e.zt=t0}
- for(const[i,q]of KLEPY.entries())if(t0>=q&&e.zt<q){ruch('klep');e.klN=i+1;e.klT=G.t;e.kyv=max(e.kyv,.35+.15*i);C.otres(.12+.05*i)}
+ for(const[i,q]of KLEPY.entries())if(t0>=q&&e.zt<q){ruch('zv_klep',{i});e.klN=i+1;e.klT=G.t;e.kyv=max(e.kyv,.35+.15*i);C.otres(.12+.05*i)}
  if(e.zt<=0){e.klN=0;e.udN=(e.udN||0)+1;bij(e);if(e.f2&&e.udN%2==0)G.casy.push({boss:1,t:.62,f:()=>{if(!e.dead&&!e.klek&&e.st!='omr'&&!G.prom)bij(e,.8)}});e.zt=DOBA[e.f2?1:0]}}
 // ---------- útoky ----------
 const AI={zvoboss(e,dt,d,a){const G=C.G,h=G.h;if(e.hp<e.max*(e.pf||.5)&&!e.f2)return faze(e);if(!e.zoky){e.zoky=1;zoky(e.x,e.z)}
