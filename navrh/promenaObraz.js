@@ -42,7 +42,7 @@ function kresli(dt,t){const G=C.G,e=G.prom,b=G.boss;if(e&&zk!=e&&best.ziv.get(e)
  // Katovy řezy: černá spára, v ní doutná
  for(const r of b?.rez||[]){const x=r.x+sin(r.a)*r.l/2,z=r.z+cos(r.a)*r.l/2,n=min(1,r.t*4),l=r.l*n;X.cara.dej(x,.038,z,.62,1,l,0,r.a,0,'#050302',.95);X.zar.dej(x,.05,z,.55,1,l*.52,0,r.a,0,'#c2501a',.5+.14*sin(t*3+r.x));if(R()<dt*2.2){const q=R()*r.l;ef.p(D.uhlik,r.x+sin(r.a)*q,.1,r.z+cos(r.a)*q,0,.8,0,.9,.04,.015,'#ff8a3a',.9,-.4,.6,.5)}}
  // žár v hrudi a světlo kolem rozžhnutého těla
- if(b?.k=='kat'&&b.f2&&!b.dead){const p=b.pr,c=p?max(0,min(1,(p.t-p.uder)*5)):1,z=c*(b.st=='nap'?1.25:1)*(.85+.1*sin(t*5)+.05*sin(t*13));b.zhar=z*(b.klek>0?.35:1);sv.dej(b.x,b.z,9,'#ff7a30',.75*b.zhar);zare.dej(b.x,(b.y||0)+3.9,b.z,1.9,0,14,'#ff6a22',.34*b.zhar,1);if(c&&R()<dt*16)ef.p(D.uhlik,b.x+(R()-.5)*1.4,1+R()*4.4,b.z+(R()-.5),0,1.4,0,1,.045,.018,'#ff9a4a',1,-.5,.8,.6)}
+ if(b?.k=='kat'&&b.f2&&!b.dead){const p=b.pr,c=p?max(0,min(1,(p.t-p.uder)*5)):1,z=c*(b.st=='nap'?1.25:1)*(.85+.1*sin(t*5)+.05*sin(t*13));b.zhar=z*(b.klek>0?.35:1);sv.dej(b.x,b.z,9,'#ff7a30',.58*b.zhar);zare.dej(b.x,(b.y||0)+3.9,b.z,1.9,0,14,'#ff6a22',.34*b.zhar,1);if(c&&R()<dt*16)ef.p(D.uhlik,b.x+(R()-.5)*1.4,1+R()*4.4,b.z+(R()-.5),0,1.4,0,1,.045,.018,'#ff9a4a',1,-.5,.8,.6)}
  if(b?.k=='zvoboss'&&!b.dead&&!(b.sn>0))zvonar(b,dt,t);
  // zabodnutá noha Vdovy, kterou jde useknout
  if(b?.uv&&!b.dead)C.zarV?.(b.uv.x,b.uv.z,'#ffe9c0',2.6)}
