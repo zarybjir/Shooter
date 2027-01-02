@@ -48,10 +48,12 @@ Obrazový koncept. Horní záběr zpoza hrobníka ukazuje měřítko stavby, spo
 
 **Shora.** Střed zůstává volný. Matná mosaz se neanimuje, aby se nepletla se zlatým varováním před útokem. Nechat rozpoznatelný vzor vitráže na straně u chóru. Při zkoušce vést přes jeho okraj odrazitelný útok a zkontrolovat čitelnost značky.
 
-### Pokyny pro prototyp
+### Sestup (Descent) – umístění podle plánu
 
-- Zachovat rozmístění z [podzemi.js](../navrh/podzemi.js). Osa x = 93, rozeta z = 5,18, velké lustry z = 19 a 35, střed kruhu z = 31. Lustry ponechat jen v prostorovém pohledu.
-- Kresba zjednodušuje dlažbu. Ponechat pět kružnic a 24 značek z [katedrala.js](../navrh/katedrala.js). Poloměr krajní kružnice je 10,75 herní jednotky.
+- [planChr.js](../navrh/planChr.js) ukládá do `P.kruhyObru` střed síně obra podle `P.boss_` (poloměr 10,75) a střed první lodi podle `m.x` a `m.z` (poloměr 4,65). Menší motiv se vejde mezi pilíře vzdálené od osy 6,5 jednotky.
+- [dominanty.js](../navrh/dominanty.js) kreslí pět kružnic s 24 značkami. Poloha rozety v křížení se řídí `P.rozeta`. Koncept zobrazuje více částí chrámu v jediném záběru. Ve hře respektovat vygenerovaný půdorys.
+- Ve větvi s nástrojem pro porovnání použít `node nastroje/srovnani.cjs chr 8080 8081 kde=2 druh=lod` se starou a novou verzí na odpovídajících portech. Síň obra zkontrolovat zvlášť. Ověřit čitelnost dlažby v obou kamerách, na nízkou kvalitu a při útoku.
+- [podzemi.js](../navrh/podzemi.js), [katedrala.js](../navrh/katedrala.js) a [ambit.js](../navrh/ambit.js) obsluhují režim vln (Vigil). Jejich pevné souřadnice se na Sestup nevztahují.
 - Novým návrhem jsou především dvě truchlící postavy. Nejdřív vyzkoušet jediný model u obou pilířů, natočený vždy do středu. Sokly držet mimo průchozí plochu. Nezakrývat boční průchody ani měnit kolize.
 - Při nízké kvalitě zachovat siluety a kontrast podlahy i bez světelných paprsků. Porovnat snímky v obou kamerách před přidáním dalších dekorací.
 
