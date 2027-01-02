@@ -15,7 +15,7 @@ const DRUHY={
  mohyly:{n:['The Old Mounds','The First Graves'],r:[17,13],rezy:['spi','stoji']},
  lipa:{n:['The Hanging Tree','The Gallows Oak'],r:[16,13],rezy:['modli','stoji']}};
 const naCeste=(P,x,z,c0,r)=>P.cesty.some(c=>c!=c0&&odCary(x,z,c)[0]<r);
-const STYL={kde:0,jm:'krypty',boss:{w:30,h:15,c:7,n:'The Mausoleum',tem:2},druhy:DRUHY,nBoj:[5,6],strety:1,pravidla:{mist:[9,10],odbocky:[4,4],nepratel:[95,135],strety:[7,8],vudci:[2,3]},
+const STYL={kde:0,jm:'krypty',boss:{w:30,h:15,c:7,n:'The Mausoleum',tem:2},druhy:DRUHY,nBoj:[5,5],strety:1,pravidla:{mist:[9,9],odbocky:[4,4],nepratel:[140,190],strety:[9,13],vudci:[2,2]},
  predpoli:{n:'The Forecourt',druh:'predpoli',rx:20,rz:11,tem:2},straz:{n:['The Bone Court','The Sexton’s Yard','The Ossuary Yard'],druh:'kosti',rx:15,rz:12},kram:{n:'The Diggers’ Yard',druh:'dvorek',rx:12,rz:10},udalost:{n:'The Fallen Chapel',druh:'kaple',rx:13,rz:10.5},zakouti:{n:['The Quiet Corner','The Children’s Row','The Last Bench'],druh:'zakouti',typ:'ticho',sance:1,rx:10,rz:8},start:{n:'The Gate',druh:'brana',rx:12,rz:10},
  rozloz:{tem:1,odbK:1},cesty:[2.9,2.2,0],poklad:{n:'The Sealed Vault',plot:'hrbTeras',sloup:'hrbSloup'},tt:T=>[{...T[0],zem:'sterk'},{...T[1],zem:'louka',cast:'list'},T[2],T[3]],
  vchod(P,st,[x,z]){P.cesta([[x,z],[st.x,st.z]],4,0)},

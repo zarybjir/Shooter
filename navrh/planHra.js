@@ -84,9 +84,9 @@ function uspi(m){C.stt?.predUspi(m);const G=C.G,l=zivi(m),s=new Set(l);G.foes=G.
  G.kul=G.kul.filter(k=>!s.has(k.od));m.stav='nova';C.stt?.uspan(m);G.akt=G.akt.filter(q=>q!=m);if(G.mb==m)G.mb=G.akt[0]||m}
 // pobitý houf: vůdce nechá odměnu, kde padl; první houf prvního patra druhou zbraň
 function pobit(g){const G=C.G,m=g.m,x=g.px??g.x,z=g.pz??g.z;g.st='hotovo';m.pob=(m.pob?m.pob+',':'')+g.id;const b=KB().polozky(G.mist[max(0,S.mist(x,z))]),s=G.patro+'.h'+g.id;/* odměna patří místu, kde vůdce padl, ne kde stál */if(!G.patro&&!G.zbrP){G.zbrP=1;b('odmena',{odm:'zbran',x,z,s})}C.stt?.konec(g);if(g.vud)b('odmena',{odm:g.odS||(G.patro?los(['mince','zivot','bod','posila']):los(['mince','zivot'])),x,z,s:s+'v'});if(g.stz){/* u hlídané rakve leží relikvie na očích od začátku */if(g.str==null)b('odmena',{odm:'relikvie',x,z,s:s+'s'});if(G.mist.some(q=>q.typ=='poklad'))b('odmena',{odm:'klic',x:x-2.6,z})}
- C.lec(round(G.h.mhp*(g.str!=null?.11:.05)*G.mn.klid));UKOLY[P().jm]?.houf?.(G,g);C.ui.mapaK?.()}
+ C.lec(round(G.h.mhp*(g.str!=null?.07:.05)*G.mn.klid));UKOLY[P().jm]?.houf?.(G,g);C.ui.mapaK?.()}
 function hotovoZ(m){const G=C.G;m.stav='hotovo';if(m.znovu)return;G.mistC=(G.mistC||0)+1;C.obch.vynos();
- G.vyc++;/* mrtví se budí až za úplným vyčištěním, zón je víc než bývalo síní; se střety je jich míň, ale delších */G.bud=max(0,min(2,G.vyc-(P().strety?5:7)));G.vi=min(G.vi+1,G.patro*6+5);C.lec(round(G.h.mhp*.12*G.mn.klid));UKOLY[P().jm]?.zona?.(G,m);C.ui.mapaK?.();C.ui.hud(G)}
+ G.vyc++;/* mrtví se budí až za úplným vyčištěním, zón je víc než bývalo síní; se střety je jich míň, ale delších */G.bud=max(0,min(2,G.vyc-(P().strety?6:7)));G.vi=min(G.vi+1,G.patro*6+5);C.lec(round(G.h.mhp*.12*G.mn.klid));UKOLY[P().jm]?.zona?.(G,m);C.ui.mapaK?.();C.ui.hud(G)}
 function konec(){const G=C.G;G.boj.kon=1;G.konV=.25;G.ukol=null;for(const c of G.minc)c.sber=1;C.Q.konec(!G.boj.zas);for(const e of G.foes)e.dead=1;G.foes=[];G.kul=[];G.vlny=[];G.cary=[];G.lah=[];G.pap=[];G.pruhy=[];G.zle=[];G.site=[];zvuk.klid=true;zvuk.tempo=1;C.vln.zenKonec()}
 // jeden krok otevřeného souboje; vrací pravdu, když se o něj postaral
 function souboj(dw){const G=C.G,h=G.h;if(!jede()||!G.boj?.pl||G.boj.kon)return false;
