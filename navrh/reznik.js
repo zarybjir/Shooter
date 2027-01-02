@@ -7,14 +7,14 @@ import{PRICHOD,zaloz,prechod,dal,vyber,rada,faze}from'./bossFaze.js';
 export const SMYK=7.9;// dosah řetězu, když s ním točí dokola
 export const HAK={v:25,l:15.5,r:.62,pevny:.34};
 export function reznik(C,F){const{toc,jdi,vol,nap,odd,pruh,kul,misto,trhliny,cara,PM}=F,AR=C.ar,sl=s=>({x:s.x,z:s.z});
-const ruka=e=>[e.x+sin(e.a)*e.r*.8+cos(e.a)*1.1,e.z+cos(e.a)*e.r*.8-sin(e.a)*1.1],uvolni=e=>{e.hk=null;if(e.hkP){e.hkP.t=-9;e.hkP=null}};
+const ruka=e=>[e.x+sin(e.a)*e.r*.8+cos(e.a)*1.1,e.z+cos(e.a)*e.r*.8-sin(e.a)*1.1],uvolni=e=>{e.hk=null;if(e.hkP){e.hkP.ho=1;e.hkP.t=-9;e.hkP=null}};
 const volnaCesta=e=>{const h=C.G.h;return C.S.vidi(e.x,e.z,h.x,h.z)||!!AR.naCeste(e.x,e.z,h.x,h.z)};
 // ---------- příchod ----------
 // Světla zhasnou od kraje, ze tmy je slyšet řetěz, stěna se třikrát prohne a povolí. Od druhého setkání ho úskok přeskočí. nazev() ukáže jméno, až je koho vidět.
 function prichod(e,m,nazev){const G=C.G,h=G.h,P=PRICHOD[e.k];AR.priprav(m);const w=AR.stena(m,h),x=w?w.x:cl(h.x,m.x-8,m.x+8),z=w?w.z:m.z-4,ven=w?z-2.6:z;Object.assign(e,{x,z:ven,a:0,skr:1,y:0,sn:0,sn0:1});AR.zhasni((h.x+m.x)/2,(h.z+m.z)/2,1.25);const v=ul.prom?.['pr_'+e.k]||0,cek=e.t;
  if(!C.sim&&!G.zkus){(ul.prom||(ul.prom={}))['pr_'+e.k]=v+1;uloz();if(v==1)C.ui.vzal('Dodge to skip')}
  const jednou=(q,t0,t)=>t0<q&&t>=q;
- PM.obrad(e,{m:P.m,uder:P.uder,v,prichod:1,zm:2.3,st:w?{x,z}:null,dej(e,p,t0,t){for(const q of[.4,.85,1.25,1.6])if(jednou(q,t0,t))ruch('br_tah',q>1.2?{x,z}:null);for(const q of[.1,.45,.8,1.1])if(jednou(q,t0,t))ruch('br_svice');
+ PM.obrad(e,{m:P.m,uder:P.uder,v,prichod:1,zm:2.3,st:w?{x,z}:null,dej(e,p,t0,t){for(const q of[.4,.85,1.25,1.6])if(jednou(q,t0,t))ruch('br_tah',q>1.2?{x,z}:undefined);for(const q of[.1,.45,.8,1.1])if(jednou(q,t0,t))ruch('br_svice');
   for(const[i,q]of[.95,1.4,1.8].entries())if(jednou(q,t0,t)){p.b=i+1;p.bT=q;ruch('br_stena',{x,z});C.otres(.35+.25*i);if(!C.sim){C.fy.prach(x,z-.4,.9+.4*i);for(let j=0;j<4+i*2;j++)C.fy.kus('kuCihla',x+(R()-.5)*4,1+R()*4,z-.5,(R()-.5)*2,R()*2,1.5+R()*3,.12+R()*.1,40)}}
   if(jednou(p.uder,t0,t)){e.skr=0;if(w)AR.proraz(x,z);ruch('br_proraz',{x,z});C.stopni(.1);C.otres(1.9);C.fy.vlna(x,z+1,12,1);C.tlak(x,1.6,z+.5,1.6);C.svetlo(x,2.6,z+.6,11,'#ffb684',.5);if(!C.sim){C.fy.zrit(x,z-.3);for(let j=0;j<22;j++)C.fy.kus(j%3?'kuCihla':'kuKamen',x+(R()-.5)*4.4,.6+R()*4.6,z-.3,(R()-.5)*7,1+R()*4,4+R()*9,.16+R()*.26,60)}nazev?.();const d=D(h,{x,z:z+1});if(d<4.5){const a=atan2(h.x-x,h.z-z-.1);h.vx+=sin(a)*16;h.vz+=cos(a)*16}}
   if(t>p.uder){const u=min(1,(t-p.uder)/.55);e.z=ven+(z+2.4-ven)*(1-(1-u)**2);e.a+=uh(atan2(h.x-e.x,h.z-e.z)-e.a)*.05;e.run=u<1?1:0}
@@ -28,7 +28,7 @@ function strzeni(e){const h=C.G.h;uvolni(e);dal(e);const s=AR.nejbliz(e,16),x0=e
   kon(e){uvolni(e);e.st='jde';e.t=.5;e.ak=''}})}
 // ---------- hák ----------
 // dokud letí, Řezník stojí odkrytý. Trefí hrdinu: přitáhne ho a sekne (zlaté). Odražený lopatou se vrátí do něj. Zasekne se ve sloupu: drží.
-function hod(e){const[x,z]=ruka(e);if(e.hkP){e.hkP.t=-9;e.hkP=null}e.hk={st:'let',x,z,x0:x,z0:z,vx:sin(e.a)*HAK.v,vz:cos(e.a)*HAK.v,l:0,t:0};e.st='odd';e.t=9;ruch('sek');ruch('br_hod',e)}
+function hod(e){const[x,z]=ruka(e);uvolni(e);e.hk={st:'let',x,z,x0:x,z0:z,vx:sin(e.a)*HAK.v,vz:cos(e.a)*HAK.v,l:0,t:0};e.st='odd';e.t=9;ruch('sek');ruch('br_hod',e)}
 // řetěz se obtočil kolem sloupu: napoprvé ho jen naštípne a Řezník se chvíli nemůže hnout, naštípnutý sloup si strhne na hlavu
 function zatni(e,s){C.G.merU?.('ve sloupu');e.hk={st:'sloup',x:s.x,z:s.z,s,t:0,pr:s.st};e.st='odd';e.t=1.55;e.rada=null;ruch('br_zasek',s);ruch('retez',s);C.otres(.5);if(!C.sim)C.jiskry(s.x,1.6,s.z,16,'#e8d6b8',13);e.hk.sh=!!AR.praskni(s)}
 function krokHaku(e,dt){const G=C.G,h=G.h,k=e.hk;k.t+=dt;
@@ -90,6 +90,6 @@ function ai(e,dt,d,a,c){const G=C.G,h=G.h;if(!e.fz)zaloz(e);const p=prechod(e);i
 let pos=null;
 function krok(dt){const G=C.G,e=G.boss;AR.krok(dt);if(pos&&pos.G!=G)pos=null;
  if(e?.k=='brez'&&!e.dead){if(e.klek>0){if(!e.klN){/* pustí, co držel, a okolí ztichne */e.klN=1;uvolni(e);const a=e.a+.6;AR.odloz('hak',e.x+sin(a)*2.6,e.z+cos(a)*2.6,a+1.2);ruch('br_pusti',e);ruch('retez',e);AR.sero(.3,1);e.ticho=1;for(const f of G.foes)if(f!=e&&!f.dead&&!f.boss){f.st='omr';f.t=e.klek+1}}pos={G,x:e.x,z:e.z}}
-  else{if(e.klN){e.klN=0;e.ticho=0;AR.rozsvit(e.x,e.z,.74)}pos=null;if(e.hk){if(G.prom||e.st=='omr'&&e.hk.st!='zpet'&&e.hk.st!='sloup'){if(!e.hk.obr)e.hk=null}else krokHaku(e,dt)}else if(e.hkP&&e.st!='nap'){e.hkP.t=-9;e.hkP=null}}}
+  else{if(e.klN){e.klN=0;e.ticho=0;AR.rozsvit(e.x,e.z,.74)}pos=null;if(e.hk){if(G.prom||e.st=='omr'&&e.hk.st!='zpet'&&e.hk.st!='sloup'){if(!e.hk.obr)e.hk=null}else krokHaku(e,dt)}else if(e.hkP&&e.st!='nap'){e.hkP.ho=1;e.hkP.t=-9;e.hkP=null}}}
  else if(pos){/* pohřbený: od jeho hrobu se po síni znovu rozhoří světla */AR.rozsvit(pos.x,pos.z,1);ruch('zvonek');pos=null}}
 return C.rz={ai,krok,zacni,prichod,strzeni,zatni,hod,ma:k=>!!PRICHOD[k],odBrany:k=>PRICHOD[k]?.odBrany||0}}

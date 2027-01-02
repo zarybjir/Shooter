@@ -2,6 +2,7 @@
 // Tvary jsou náhradní, než přijdou modely od ChatGPT (dokumentace/POZADAVKY_GRAFIKA.md). Sloup kreslí modelySveta.js pod jménem hrobSloup a hrobSloupP, soubor GLB téhož jména ho rovnou nahradí.
 import{Kus,Dil,U}from'./jadro.js';import{leb}from'./stavby.js';import{MISTO}from'./mista.js';
 const{sin,cos,abs,min,max,PI,hypot,exp,atan2,ceil}=Math;
+const SV_=[1.45,1.42,1.36];// sloupy musí být shora čitelné i na nejnižší kvalitě
 const K1='#8b8890',K2='#6f6c74',K3='#a19da2',K4='#57555d',ZE='#4a4a52',ZS='#77777f';
 let sem=11;const R=()=>(sem=(sem*16807)%2147483647)/2147483647,j=v=>(R()-.5)*v;
 // ---------- tvary ----------
@@ -28,7 +29,7 @@ function cara(q){const n=q.nab>0;if(n){const u=.5+.5*sin(C.cas0*16);retez(q.ax,3
 function hakE(e,t){const k=e.hk,D=S().d;if(!k||e.skr)return;const[x,y,z]=ruka(e);if(k.st=='sloup'){if(k.s&&k.s.st>1&&!k.obr&&!k.pad)return;const n=k.t%.5;retez(x,y,z,k.x+(x-k.x)/max(1,hypot(x-k.x,z-k.z)),1.9,k.z+(z-k.z)/max(1,hypot(x-k.x,z-k.z)),.25,1.25,k.t<.3?.25:.04+.1*max(0,.25-n));if(k.s?.st<2)smycka(k.x,k.z,1.6);return}
  const hy=k.st=='tah'?1.3:k.st=='zpet'?1.0:1.35,a=atan2(k.x-x,k.z-z);retez(x,y,z,k.x,hy,k.z,k.st=='let'?.35:k.st=='zpet'?.8:.1,1.25,k.st=='let'?.16:.05);D.brHak.dej(k.x,hy,k.z,1.7,0,a,k.st=='let'?k.t*14:0);if(k.st=='let')sv.dej(k.x,k.z,3.4,'#ffb060',.5)}
 function kresli(dt,t,na){const G=C.G,s=S(),A=C.ar,U_=G.arU?.p===G.patro?G.arU:null,vi=(x,z)=>{const k=s.i(x/2|0,z/2|0);return s.plan?s.vis?.[k]>.03:!s.vid||s.vid[k]};
- for(const q of s.sloupyB||[])if(q.st<3&&na(q.x,q.z,7)&&vi(q.x,q.z)){const n=q.st?'hrobSloupP':'hrobSloup';q.n=n;const pr=q.st<2?C.dom.zakryva(q,dt):1,u=q.st==2?max(0,q.t)/q.pad:0,tr=q.tr>0?sin(t*70)*.03*q.tr*3:0;C.ms.dej(n,q.x+tr,0,q.z,{a:q.st==2?q.a:0,rx:u*u*u*1.5+(q.st==2?.02*sin(t*50):0),rz:tr,pr});if(q.st==2&&u>0&&Math.random()<dt*40)C.kour(q.x,.4,q.z,2,.6,'#a59b8c',3);if(q.st==1&&Math.random()<dt*.5)C.kour(q.x+(Math.random()-.5),2+Math.random()*2,q.z+.7,1,.25,'#a59b8c',1)}
+ for(const q of s.sloupyB||[])if(q.st<3&&na(q.x,q.z,7)&&vi(q.x,q.z)){const n=q.st?'hrobSloupP':'hrobSloup';q.n=n;const pr=q.st<2?C.dom.zakryva(q,dt):1,u=q.st==2?max(0,q.t)/q.pad:0,tr=q.tr>0?sin(t*70)*.03*q.tr*3:0;C.ms.dej(n,q.x+tr,0,q.z,{a:q.st==2?q.a:0,rx:u*u*u*1.5+(q.st==2?.02*sin(t*50):0),rz:tr,pr,c:SV_});if(q.st==2&&u>0&&Math.random()<dt*40)C.kour(q.x,.4,q.z,2,.6,'#a59b8c',3);if(q.st==1&&Math.random()<dt*.5)C.kour(q.x+(Math.random()-.5),2+Math.random()*2,q.z+.7,1,.25,'#a59b8c',1)}
  if(U_){for(const r of U_.ret)if(na((r.ax+r.bx)/2,(r.az+r.bz)/2,9)){const k=r.k!=null&&r.k?.9:.12;retez(r.ax,.95,r.az,r.bx,k,r.bz,.16,1.25,(r.ot||0)*.5);if(k<.5)s.d.brHak.dej(r.bx,.14,r.bz,1.5,.4,atan2(r.bx-r.ax,r.bz-r.az),0);else for(let i=0;i<4;i++){const a=i*PI/2;retez(r.bx+sin(a)*.98,.95,r.bz+cos(a)*.98,r.bx+sin(a+PI/2)*.98,.95,r.bz+cos(a+PI/2)*.98,0,1.2)}}
   for(const[n,x,z,a]of U_.v)if(n=='hak'&&na(x,z,2)){s.d.brHak.dej(x,.12,z,1.7,0,a,0);let X0=x-sin(a)*1,Z0=z-cos(a)*1;for(let i=0;i<4;i++){const b=a+PI+.7*sin(i*1.9+1),X1=X0+sin(b)*1.05,Z1=Z0+cos(b)*1.05;retez(X0,.1,Z0,X1,.1,Z1);X0=X1;Z0=Z1}}}
  const b=G.boss;if(b?.hk&&!b.dead)hakE(b,t);
