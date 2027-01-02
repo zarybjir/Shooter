@@ -28,7 +28,7 @@ function let_(q,dt){if(q.st!=1)return;const g=q.lat?4.2:18;q.v.y-=g*dt;if(q.lat)
  const x=q.p.x+q.v.x*dt,z=q.p.z+q.v.z*dt;if(!C.S.pev(x,z)||q.mask){q.p.x=x;q.p.z=z}else{q.v.x*=-.3;q.v.z*=-.3}q.p.y+=q.v.y*dt;const l=q.w.length();if(l>.01)q.q.premultiply(Q.setFromAxisAngle(V.copy(q.w).divideScalar(l),l*dt));
  const zem=vyska(q.p.z)+q.dno;if(q.p.y<zem+.6||q.pol){/* dosedá nejtenčí stranou k zemi */q.pol=1;V.set(0,0,0).setComponent(q.osa,1).applyQuaternion(q.q);if(V.y<0)V.negate();Q2.setFromUnitVectors(V,X1.set(0,1,0));Q.identity().slerp(Q2,min(1,dt*(q.lat?5:13)));q.q.premultiply(Q);q.w.multiplyScalar(exp(-dt*6))}
  if(q.p.y<zem){q.p.y=zem;if(q.v.y<-3&&!q.lat){q.v.y*=-.26;q.v.x*=.5;q.v.z*=.5;if(!q.dop){q.dop=1;ruch('kamen');C.otres(.25);C.kour(q.p.x,.15,q.p.z,7,.7,'#a3978a',5);C.jiskry(q.p.x,.3,q.p.z,6,'#ffd9a0',9)}}else{q.v.set(0,0,0);q.kl=(q.kl||0)+dt;if(q.kl>.7)q.st=2}}}
-function kresli(dt,t){const G=C.G,e=G.prom,b=G.boss;if(e&&zk!=e&&best.ziv.get(e)?.dr==e.mdl)nasad(e);
+function kresli(dt,t){const G=C.G,e=G.prom,b=G.boss;if(e&&e.f2&&zk!=e&&best.ziv.get(e)?.dr==e.mdl)nasad(e);
  if(e?.k=='kat'&&e.pr&&e.pr.t>=e.pr.uder&&!e.pr.roz&&L.some(q=>q.e==e)){e.pr.roz=1;rozhod(e)}
  for(const q of L){const B=q.e,m=q.mask&&B.msk;
   if(q.st==0){const v=best.ziv.get(B);if(!v||!v.root.visible)continue;v.root.updateMatrixWorld(true);naKosti(v,q,q.b);q.d.dej(M);if(!B.pr||B.pr.t>=q.t)pust(q,B);continue}

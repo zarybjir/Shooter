@@ -1,7 +1,7 @@
 // Náhradní tvary modelů světa pro dobu, než je v navrh/modely skutečný soubor (modelySveta.js). Jméno = jméno souboru.
 // Buď funkce f(k), nebo {telo:f, head:f, piv:{head:[x,y,z]}} pro části, které se otáčejí zvlášť. Čelem k +Z, počátek na zemi uprostřed; velikost dorovná tabulka v modelyMiry.js.
 // Tým, který model používá, sem může zapsat vlastní tvar přes C.ms.nahrada(jméno, f).
-import{T}from'./jadro.js';import{MODELY_J}from'./planModely.js';import{TROF,podstavec as podstavecT}from'./trofejeModely.js';import{VECI_J}from'./dvurVeci.js';
+import{T}from'./jadro.js';import{MODELY_J}from'./planModely.js';import{TROF,podstavec as podstavecT}from'./trofejeModely.js';import{VECI_J}from'./dvurVeci.js';import{SLOUPY_M}from'./arenaObraz.js';
 const{PI,sin,cos,abs,min,max,sqrt,hypot}=Math;let sem=911;const R=()=>(sem=(sem*16807)%2147483647)/2147483647,j=v=>(R()-.5)*v,los=a=>a[R()*a.length|0];
 const S1='#d2cec6',S2='#b4b0aa',S3='#8e8a86',S4='#6c6864',TM='#2c2c30',KO='#e6d9b8',KO2='#cdbd98',ZE='#3c3a3e',DR='#4a3628',DR2='#35261c';
 // uzavřená plocha z prstenců: p(u) vrátí [x,y,z,rx,rz], sk(u,a) násobek poloměru
@@ -141,6 +141,7 @@ const chrlicT=k=>{k.mat('kamen');k.q(S4,[0,.14,0],[.85,.14,.85]);k.q(S3,[0,.34,0
 const chrlicH=k=>{k.mat('kamen');k.b(S3,[0,1.72,.5],[.3,.28,.34],0,0,0,6);k.b(S3,[0,1.62,.8],[.2,.15,.2],[.15,0,0],0,0,5);k.q(S4,[0,1.47,.74],[.16,.04,.18],[.3,0,0]);for(const s of[-1,1]){k.h(S2,[[s*.17,1.92,.42],[s*.36,2.16,.3],[s*.34,2.38,.42]],.08,.025,0,0,6,5);k.b(TM,[s*.13,1.76,.79],[.06,.05,.05],0,0,0,3);k.h(S4,[[s*.05,1.84,.8],[s*.2,1.88,.72]],.045,.03,0,0,2,4);k.c(KO2,0,.025,.1,[s*.09,1.5,.95],[PI,0,0],0,0,3);k.e(S4,[[0,0],[.3,.18],[.06,-.14]],.05,[s*.24,1.74,.42],[0,s>0?0:PI,0])}};
 const viselec=k=>{const c='#a59c88',c2='#877e6c';k.mat('latka');k.h('#7a6a48',[[0,3.6,0],[.02,2.7,0],[0,2.1,0]],.05,.05,0,0,4,6);plast(k,c,u=>mezi([[0,.05,.02,.09,.12],[.01,.3,.02,.15,.17],[.02,.8,0,.2,.19],[.02,1.25,0,.27,.22],[0,1.62,0,.31,.23],[0,1.8,0,.2,.18],[.03,1.9,.03,.17,.17],[.04,2.08,.05,.19,.2],[.02,2.24,.02,.1,.1]],u),18,14,(u,a)=>1+.05*sin(u*44+a*2));for(const[y,r]of[[.35,.18],[.85,.22],[1.3,.285],[1.84,.19]])k.t('#6a5a3c',r,.035,[.015,y,0],[PI/2+j(.2),j(.2),0],6.283,0,0,12);k.q('#d8cca8',[.12,.02,.14],[.07,.1,.005],[.1,.3,.1]);k.pl(c2,(u,v)=>[.1+.1*v,.75-.5*u,.2+.05*sin(u*6)],4,2)};
 export const NAHRADY={
+...SLOUPY_M,
 andel_placici:k=>andel(k,0),andel_otoceny:k=>andel(k,1),obr_ukrizovany:obr,oltar_goticky:oltar,kostnice_stena:stena,kostnice_oblouk:oblouk,varhany,varhany_pistala:pistala,rozeta_rozbita:rozeta,rozeta_skla:rozetaSkla,kadidelnice_obri:kadidelnice,zvon_obri:zvonObri,sarkofag,sarkofag_rozbity:rozbity,
 chrlic:{telo:chrlicT,head:chrlicH,piv:{head:[0,1.6,.42]}},...Object.fromEntries(['chrPilir','chrPilirV','sulPilir0','sulPilir1','sulSloup','hutPec','katSloup'].map(n=>[n,k=>MODELY_J[n](k)])),hrbTisN,
 lavice:k=>MODELY_J.chrLavice(k),zpovednice:k=>MODELY_J.chrZpoved(k),viselec};
