@@ -3,8 +3,8 @@ import{PREB}from'./pomoc.js';
 export const EF={broky:['+shots','#ffd23f'],krit:['crit','#ff4a5a'],kad:['rapid fire','#ffe9a0'],prur:['pierce','#e6edff'],vyb:['blast','#ff8a1a'],sila:['power','#ff2a3a'],ohen:['fire','#ff6a1a'],blesk:['lightning','#7fd8ff'],navrat:['return','#f4e7c8'],nav:['homing','#ffb52e'],odr:['bounce','#c4d0e4'],vel:['size','#ffc928'],lebka:['skulls','#f4e7c8'],mraz:['frost','#bff0ff'],zpet:['second target','#ff7ac0'],hak:['pull','#c9a24a'],mor:['plague','#a8ff2e'],upir:['vampire','#ff3a5a']};
 // n název, c vlastní odstín, p popis, e efekt duše, kad perioda, nab zásobník, pre přebití, ks střel, roz rozptyl, v rychlost, d poškození, t dolet v s, r poloměr, k odhoz, pc váha efektů na zásah
 export const ZB={
-brok:{n:'Shotgun',c:'#ffb48a',p:'Up close a kill bursts apart and its bones hit the others',e:'broky',kad:.38,nab:5,pre:.75,ks:7,roz:.46,v:36,d:.95,t:.27,r:.24,k:3,pc:.35,ot:.5},
-revo:{n:'Revolver',c:'#e4d4ff',p:'Hold your fire for a moment and the next shot always crits. If it kills, the next one is ready at once',e:'krit',kad:.2,nab:7,pre:.65,ks:1,roz:.02,v:50,d:3.05,t:.6,r:.24,k:6,krit:.25,ot:.32},
+brok:{n:'Shotgun',c:'#ffb48a',p:'Up close a kill bursts apart and its bones hit the others',e:'broky',kad:.38,nab:5,pre:.75,ks:7,roz:.46,v:36,d:.91,t:.27,r:.24,k:3,pc:.35,ot:.5},
+revo:{n:'Revolver',c:'#e4d4ff',p:'Hold your fire for a moment and the next shot always crits. If it kills, the next one is ready at once',e:'krit',kad:.2,nab:7,pre:.65,ks:1,roz:.02,v:50,d:3.2,t:.6,r:.24,k:6,krit:.25,ot:.32},
 samo:{n:'Submachine gun',c:'#5affc0',p:'Steady fire staggers its target. The last third of the magazine runs hot and hits twice as hard',e:'kad',kad:.068,nab:34,pre:.9,ks:1,roz:.16,v:42,d:.95,t:.5,r:.22,k:1.5,pc:.3,ot:.12},
 kuse:{n:'Crossbow',c:'#36d6c8',p:'Bolt pierces a whole line',e:'prur',kad:.46,nab:5,pre:.7,ks:1,roz:0,v:56,d:6,t:.7,r:.28,k:9,pr:4,ot:.38,typ:'sip'},
 kadi:{n:'Censer',c:'#cf6aff',p:'Explosive ball',e:'vyb',kad:.52,nab:4,pre:.95,ks:1,roz:.03,v:23,d:4.9,t:.85,r:.38,k:0,bum:2.3,ot:.45,typ:'koule'},
@@ -31,7 +31,7 @@ lucr:{n:'Miner’s lantern',c:'#fff0c8',p:'Keep the beam on one enemy until it g
 flin:{n:'Hurdy-gurdy',c:'#d0a0ff',p:'Fires faster the longer it plays',e:'kad',kad:.17,nab:60,pre:1.2,ks:1,roz:.13,v:42,d:1.35,t:.52,r:.22,k:1.5,pc:.35,ot:.13,toc:1},
 cibu:{n:'Bulb planter',c:'#e8b0ff',p:'Bulbs burst under whoever steps on them',e:'mor',kad:.36,nab:5,pre:.8,ks:1,roz:0,v:14,d:6.2,t:14,r:.95,k:0,bum:2,pc:.7,ot:.15,typ:'cibule',dlk:4.6},
 sekr:{n:'Hatchets',c:'#9fc4d8',p:'Stick where they land. Reloading calls them back',e:'navrat',kad:.28,nab:5,pre:.7,ks:1,roz:.03,v:31,d:3.6,t:.4,r:.42,k:5,pr:1,ot:.2,typ:'sekr'},
-bic:{n:'Bell rope',c:'#e0c0a0',p:'The tip catches and drags them to you. Whatever else hits a caught enemy hits far harder',e:'hak',kad:.44,nab:6,pre:.55,ks:1,roz:0,v:30,d:2.85,t:.2,r:.5,k:3,pr:99,pc:.8,ot:.25,typ:'bic',dlk:5.6},
+bic:{n:'Bell rope',c:'#e0c0a0',p:'The tip catches and drags them to you. Whatever else hits a caught enemy hits far harder',e:'hak',kad:.44,nab:6,pre:.55,ks:1,roz:0,v:30,d:2.7,t:.2,r:.5,k:3,pr:99,pc:.8,ot:.25,typ:'bic',dlk:5.6},
 zalm:{n:'Hymnal',c:'#e6f2ff',p:'Pages circle you and fly at whoever comes near',e:'nav',kad:.16,nab:12,pre:.7,ks:1,roz:0,v:25,d:2.8,t:5,r:.3,k:2,nav:8,pc:.5,ot:.08,typ:'list',dlk:9},
 ladi:{n:'Tuning fork',c:'#7ef0e8',p:'Struck enemies ring together and share the damage',e:'odr',kad:.27,nab:8,pre:.7,ks:1,roz:.02,v:37,d:2.44,t:.42,r:.3,k:3,ot:.2,typ:'ton',rez:.45},
 // nablízko (pravidla v nablizko.js): mel = nemá střely ani zásobník, nab je počet ran v řadě, poslední je závěr; dlk dosah, nat nápřah palice v s, krv otevírá krvácející rány. v, t a r platí pro letící seky z duší
@@ -40,8 +40,8 @@ palc:{n:'Tombstone maul',c:'#b9c7b0',p:'Hold to raise it. The longer the hold, t
 srpy:{n:'Twin sickles',c:'#bfe8dc',p:'Every cut lunges at your target and opens a bleeding wound. After a dodge they strike from behind',e:'upir',kad:.17,nab:5,pre:.2,ks:1,roz:0,v:30,d:1.85,t:.3,r:.5,k:2,pc:.5,krit:.12,ot:.06,typ:'cepel',dlk:2.1,krv:1,mel:1}};
 // proměny: zbraň aspoň IV. úrovně a duše s druhého stupně dají novou zbraň se stejným základem. z = změněné hodnoty, poškození navíc o čtvrtinu
 export const EVO={
-brok:{n:'Widowmaker',p:'Twelve pellets, each piercing two targets',s:'prur',z:{ks:12,roz:.62,pr:3,nab:6,d:1.2,ot:.65}},
-revo:{n:'Devil’s Six',p:'Every round ricochets to four more targets',s:'odr',z:{od:4,krit:.35,kad:.17,pr:1,d:3.75}},
+brok:{n:'Widowmaker',p:'Twelve pellets, each piercing two targets',s:'prur',z:{ks:12,roz:.62,pr:3,nab:6,d:1.1,ot:.65}},
+revo:{n:'Devil’s Six',p:'Every round ricochets to four more targets',s:'odr',z:{od:4,krit:.35,kad:.17,pr:1,d:4.2}},
 samo:{n:'Hellspitter',p:'Incendiary stream with a double magazine',s:'ohen',z:{nab:72,kad:.055,vl:{ohen:2},d:1.45}},
 kuse:{n:'Ballista Choir',p:'Fan of five bolts through the whole crowd',s:'broky',z:{ks:5,roz:.34,pr:9,d:4.6}},
 kadi:{n:'Black Censer',p:'Larger blast that leaves a plague cloud',s:'mor',z:{bum:3.1,mrak:2.4,vl:{mor:2},d:6}},
@@ -57,7 +57,7 @@ slzy:{n:'Glacier',p:'Seven shards that pierce and freeze',s:'prur',z:{ks:7,roz:.
 dvoj:{n:'Quartet',p:'Fires at four enemies at once',s:'kad',z:{vl:{zpet:3},kad:.11,nab:26,d:2.9}},
 harp:{n:'Leviathan',p:'The hook explodes and drags the crowd in',s:'vyb',z:{bum:2.1,vl:{hak:4},d:5.4}},
 flas:{n:'Pandemic',p:'Three flasks with larger clouds',s:'vyb',z:{ks:3,roz:.7,mrak:2.8}},
-kosa:{n:'Harvest Moon',p:'Vast arc that flies back',s:'sila',z:{r:2.2,t:.2,ret:1,d:2.5}},
+kosa:{n:'Harvest Moon',p:'Vast arc that flies back',s:'sila',z:{r:2.2,t:.2,ret:1,d:2.2}},
 hreb:{n:'Undertaker’s Due',p:'Four nails are enough and the magazine is larger',s:'sila',z:{hr:4,nab:28,d:1.9}},
 cep:{n:'High Mass',p:'Two burning censers on longer chains',s:'ohen',z:{ks:2,dlk:3.7,vl:{ohen:2},d:3.6}},
 zvek:{n:'Passing Bell',p:'Six tolls that carry much farther, each louder than the last',s:'vel',z:{dlk:6.4,nab:6,d:3.7}},
