@@ -42,7 +42,7 @@ const TE=C.telo=new Telo(sc,hrub),velci=C.velci=obriTela(TE),ef=vytvorEf(C,sc,r,
 // živý plamen: stejné volání pro svíčky, ohně i duše
 const zastavenyPlamen={value:0};
 let kdt=.016,cen0=0;S.plam=(spr,x,y,z,v,f,c='#ff8a2a')=>{const u=v*(C.klidE||C.klid ? .94 : .94+.12*sin(U.uCas.value*9+f*3));X.plamen.dej(x,y+v*.5,z,v*1.25,u*2,1,C.fp||uvod?0:-.62,C.fp||uvod?C.yaw:0,0,c,1);if(v>.3)ef.ohynek(x,y,z,v,kdt,c);if(v>.42&&cen0++%2==0)ef.ch.dej(0,x,y+v*1.3,z,v*1.1,.7,f,1.5)};C.ohen=(x,y,z,v,uh,f,c,a=1)=>{X.plamen.dej(x,y+v*.35,z,v*1.3,v*2,1,C.fp?0:-.62,C.fp?C.yaw:0,uh,c,a);ef.ohynek(x,y,z,v,kdt,c)};
-X.papr=new Plocha(sc,new T.PlaneGeometry(1,1).translate(0,.5,0),14,{svit:1,ro:7.5,f:`float x=vU.x,y=vU.y;
+X.papr=new Plocha(sc,new T.PlaneGeometry(1,1).translate(0,.5,0),14,{svit:1,bezA:1,ro:7.5,f:`float x=vU.x,y=vU.y;
  // Silné paprsky u interaktivních předmětů ponechat čitelné.
  float a;
  if(vT.a>.25){
@@ -57,7 +57,7 @@ X.papr=new Plocha(sc,new T.PlaneGeometry(1,1).translate(0,.5,0),14,{svit:1,ro:7.
  }
  gl_FragColor=vec4(vT.rgb,vT.a*a*.7*smoothstep(0.,.08,y));`});
 // Tři řezy svazkem od rozety k obrazu na dlažbě. Hloubkový test zakryje světlo za zdí.
-X.rozptyl=new Plocha(sc,new T.PlaneGeometry(1,1).translate(0,.5,0),3,{svit:1,ro:5,f:`
+X.rozptyl=new Plocha(sc,new T.PlaneGeometry(1,1).translate(0,.5,0),3,{svit:1,bezA:1,ro:5,f:`
  float h=vU.y,r=(vU.x-.5)*2.;
  float okraj=(1.-smoothstep(.42,1.,abs(r)))*smoothstep(0.,.16,h)*(1.-smoothstep(.78,1.,h));
  float pruh=.5+.5*cos(r*24.+vS_);
@@ -115,7 +115,7 @@ function nepritel(e,G,t,dt){e.sber=null;const tl=S.dl(e.x/2|0,e.z/2|0)==8?0:1,c0
  if(e.bl>0&&t>=(e.zaT||0))e.zaT=t+(e.boss?.34:.19);const za=e.bl>0&&e.zaT-t>(e.boss?.24:.13);/* při rychlé palbě by postava svítila pořád a zmizely by její barvy, záblesk má proto odstup *//* obrys: útok (zlatý, když jde odrazit), zaměřený, vůdce nebo vzácný; v neodkryté tmě nic neprozradí */const obk=e.klek>0||S.vid&&!S.vid[S.i(e.x/2|0,e.z/2|0)]&&G.rez=='kobka'?0:e.st=='nap'&&!e.klam&&e.t<.7||e.st=='utok'&&!e.boss||e.st=='boda'?e.zl?3:2:e==C.zm?.cil?1:e.elit&&!e.boss?4:0;let bl=za?(e.boss?[1,.95,.88,.14]:[1,.95,.88,.22]):e.zm>0?[.6,.85,1,.62]:e.nehm>0&&e.k!='kat'&&e.k!='duch'&&!e.mdl?[.75,.9,1,.5]:e.zur>G.t?[.5,.85,.2,.2]:e.mr>.25?[.5,.75,1,.35*e.mr]:e.mo>2?[.5,.75,.2,.22]:[0,0,0,0];if((nap||e.st=='utok'||e.st=='beh')&&!za&&!(e.zm>0)){K2.set(kon?'#fff0e0':cr);bl=[K2.r,K2.g,K2.b,kon?.34:.1+.14*nap]}
  if(e==C.G.prom)bl=[0,0,0,0];if(!za&&!(e.zm>0)){const q=FO.teplo(e,t);if(q)bl=q}
  if(e.k=='duch'){const vi=e.st=='jde';if(vi)bl=[.3,.42,.6,.4];const q=vi?.28:1;zare.dej(e.x,1.4,e.z,2.1*q,0,14,'#8fb8d0',.22*q,1);sv.dej(e.x,e.z,4,'#8fb8d0',.5*q)}
- if(obk){bl=bl[3]>=0?[bl[0],bl[1],bl[2],bl[3]+2*obk]:bl;if(!C.na(e.x,e.z,2)){}else{const o=post.u.uObr.value,n=post.u.uObN.value;if(n<16){VO.set(e.x,(e.y||0)+vyska(e.z)+.8*e.s*ZV,e.z);const d=VO.distanceTo(cam.position);VO.project(cam);const r=1.5*e.s*ZV*(e.boss?1.9:1)*cam.projectionMatrix.elements[5]/d*.5;o[n].set(VO.x*.5+.5,VO.y*.5+.5,r*r);post.u.uObN.value=n+1}}}
+ if(obk){bl=bl[3]>=0?[bl[0],bl[1],bl[2],bl[3]+2*obk]:bl;if(!C.na(e.x,e.z,2)){}else{const o=post.u.uObr.value,n=post.u.uObN.value;if(n<16){VO.set(e.x,(e.y||0)+vyska(e.z)+.8*e.s*ZV,e.z);const d=VO.distanceTo(cam.position);VO.project(cam);const r=1.5*e.s*ZV*(e.boss?1.9:1)*cam.projectionMatrix.elements[5]/d*.5;o[n].set(VO.x*.5+.5,VO.y*.5+.5,r*r);post.u.uObK.value[n]=obk;post.u.uObN.value=n+1}}}
  if(!(e.sn>0)&&e.hT>0){e.hT-=dt;S.d.zem.dej(e.hX,-.05-.22*(1-min(1,e.hT)),e.hZ,e.hS)}
  if(e.jam){kresliNepr(e,dt,[0,0,0,0],null,G,e.obr&&velci.poza(e,[0,0,0,0]));return}
  if(e.sn>0&&e.kl&&!(e.vzb)){const p=1-e.sn/e.sn0;S.d.zem.dej(e.x,-.05+.05*p,e.z,(.6+p*.45)*e.s*(hor?.62:.9))}else if(e.sn>0){const p=1-e.sn/e.sn0,q=(1.6-p*.8)*e.s*.9;if(e.k!='netopyr'){e.hT=1.6;e.hX=e.x;e.hZ=e.z;e.hS=(.6+p*.45)*e.s*(hor?.62:.9);S.d.zem.dej(e.x,-.05+.05*p,e.z,e.hS)}if(!best.draw(e,dt,ZV,vyska(e.z),[0,0,0,0],P[e.k]))kresliNepr(e,dt,[0,0,0,0],null,G,e.obr&&velci.poza(e,[0,0,0,0]));return}
