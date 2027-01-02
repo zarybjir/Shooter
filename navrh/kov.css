@@ -73,3 +73,32 @@ body:not(.dot) #vy:after{border-radius:0;background:repeating-linear-gradient(10
 @media(max-width:520px){#u .men .dvoj button.pr.dru b{font-size:clamp(23px,7vw,32px)}#u .men .dvoj button.pr.dru{padding:14px 12px 14px 19px}}
 @media(max-height:360px){#u .men .hak{display:none}}
 @media(prefers-reduced-motion:reduce){#u .men button.pr{transition:none;transform:none}#hp.ma u{animation:none}}
+
+/* Hlavní nabídka a stav zbraní */
+#u .men .ulozeno{font:700 13px/1.2 var(--pis);letter-spacing:.17em;text-transform:uppercase;color:#ffda8d}
+#u .men>button.pr:not(.dru){min-width:min(370px,100%);background:linear-gradient(92deg,#711f18ed,#451716bc 68%,transparent);border-left:3px solid #ffcd7c}
+#u .men>button.pr:not(.dru):is(:hover,:focus-visible,.ak){background:linear-gradient(92deg,#98341d,#672516bd 68%,transparent)}
+#u .men button.pr small{line-height:1.28;color:#ffe1b9;overflow-wrap:anywhere}
+#u .men .dvoj{margin-top:8px;max-width:100%;flex-wrap:wrap}
+#u .men .dvoj button.pr.dru{color:#ebd5b5;padding:10px 18px;min-height:44px;background:#100b09ac}
+#u .men .dvoj button.pr.dru b{font-size:clamp(22px,2.1vw,34px)}
+#u .pata div{flex-wrap:wrap;row-gap:0}
+#u .pata button{color:#e6d3ba}
+#u button:is(:focus-visible,.ak),#uv button:focus-visible{outline:2px solid #ffda92;outline-offset:3px}
+#wp button.b .naboje{font-size:13px;padding:1px 5px;color:#eddfca;min-width:20px;justify-content:center}
+#wp button.b .naboje.malo{color:#ffac82}
+#wp .naboje.ted{color:#1b1006;background:#ffda89;border-color:#fff1cf;letter-spacing:.055em}
+#protiSek{margin-top:4px;padding:4px 15px;border-block:1px solid #96dcf99c;color:#dbf8ff;background:linear-gradient(90deg,transparent,#081c2cf5 12% 88%,transparent);font:800 clamp(13px,1.35vw,19px)/1.1 var(--pis);text-align:center;text-transform:uppercase;letter-spacing:.05em}
+@media(max-width:600px){
+ #u .men{min-width:0;width:100%;box-sizing:border-box;grid-template-columns:minmax(0,1fr)}
+ #u .men .dvoj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:6px}
+ #u .men .dvoj button.pr.dru{padding:9px 5px 9px 10px}
+ #u .men .dvoj button.pr.dru b{font-size:clamp(18px,5.6vw,26px)}
+ #u .pata div{gap:0 12px}
+ #u .pata button{min-height:44px}
+}
+@media(max-height:500px){
+ #u .men .ulozeno,#u .men .hak,#u .pata .dalsi{display:none}
+ #u .men .dvoj{margin-top:3px}
+ #u .men .dvoj button.pr.dru{padding-block:5px}
+}
