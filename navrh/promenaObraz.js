@@ -42,12 +42,12 @@ function kresli(dt,t){const G=C.G,e=G.prom,b=G.boss;if(e&&e.f2&&zk!=e&&best.ziv.
  // Katovy řezy: černá spára, v ní doutná
  for(const r of b?.seky||[]){const x=r.x+sin(r.a)*r.l/2,z=r.z+cos(r.a)*r.l/2,n=min(1,r.t*4),l=r.l*n;X.cara.dej(x,.038,z,.62,1,l,0,r.a,0,'#050302',.95);X.zar.dej(x,.05,z,.55,1,l*.52,0,r.a,0,'#c2501a',.5+.14*sin(t*3+r.x));if(R()<dt*2.2){const q=R()*r.l;ef.p(D.uhlik,r.x+sin(r.a)*q,.1,r.z+cos(r.a)*q,0,.8,0,.9,.04,.015,'#ff8a3a',.9,-.4,.6,.5)}}
  // žár v hrudi a světlo kolem rozžhnutého těla
- if(b?.k=='kat'&&b.f2&&!b.dead){const p=b.pr,c=p?max(0,min(1,(p.t-p.uder)*5)):1,z=c*(b.st=='nap'?1.25:1)*(.85+.1*sin(t*5)+.05*sin(t*13));b.zhar=z*(b.klek>0?.35:1);sv.dej(b.x,b.z,9,'#ff7a30',.58*b.zhar);zare.dej(b.x,(b.y||0)+3.9,b.z,1.9,0,14,'#ff6a22',.34*b.zhar,1);if(c&&R()<dt*16)ef.p(D.uhlik,b.x+(R()-.5)*1.4,1+R()*4.4,b.z+(R()-.5),0,1.4,0,1,.045,.018,'#ff9a4a',1,-.5,.8,.6)}
+ if(b?.k=='kat'&&b.f2&&!b.dead){const p=b.pr,c=p?max(0,min(1,(p.t-p.uder)*5)):1,z=c*(b.st=='nap'?1.25:1)*(.85+.1*sin(t*5)+.05*sin(t*13));b.zhar=z*(b.klek>0?.35:1);sv.dej(b.x,b.z,9,'#ff7a30',.58*b.zhar);zare.dej(b.x,(b.y||0)+3.9,b.z,1.3,0,14,'#ffa060',.16*b.zhar,1);if(c&&R()<dt*16)ef.p(D.uhlik,b.x+(R()-.5)*1.4,1+R()*4.4,b.z+(R()-.5),0,1.4,0,1,.045,.018,'#ff9a4a',1,-.5,.8,.6)}
  if(b?.k=='zvoboss'&&!b.dead&&!(b.sn>0))zvonar(b,dt,t);
  // zabodnutá noha Vdovy, kterou jde useknout
  if(b?.uv&&!b.dead)C.zarV?.(b.uv.x,b.uv.z,'#ffe9c0',2.6)}
 // ---------- Zvoník ----------
-const lano=(ax,ay,az,bx,by,bz,r,c,pr=0,n=6,a=1)=>{let x=ax,y=ay,z=az;for(let i=1;i<=n;i++){const u=i/n,X2=ax+(bx-ax)*u,Y2=ay+(by-ay)*u-pr*sin(u*PI),Z2=az+(bz-az)*u;X.jisk.usek(x,y,z,X2,Y2,Z2,r,c,a);x=X2;y=Y2;z=Z2}};
+const lano=(ax,ay,az,bx,by,bz,r,c,pr=0,n=6,a=1)=>{let x=ax,y=ay,z=az;for(let i=1;i<=n;i++){const u=i/n,X2=ax+(bx-ax)*u,Y2=ay+(by-ay)*u-pr*sin(u*PI),Z2=az+(bz-az)*u;c==PROVAZ?C.F.lano.usek(x,y,z,X2,Y2,Z2,r*24):X.jisk.usek(x,y,z,X2,Y2,Z2,r,c,a);x=X2;y=Y2;z=Z2}};
 const PROVAZ='#b8965a',H1=new T.Vector3;
 function ruka(b,j,o){const v=best.ziv.get(b),h=v?.mesh.skeleton.bones.find(x=>x.name==j);if(!h||!v.root.visible)return null;v.root.updateMatrixWorld(true);o.setFromMatrixPosition(h.matrixWorld);o.y-=vyska(b.z);return o}
 function zvonar(b,dt,t){const G=C.G,p=b.pr,S=C.S,sa=sin(b.a),ca=cos(b.a);
@@ -59,7 +59,7 @@ function zvonar(b,dt,t){const G=C.G,p=b.pr,S=C.S,sa=sin(b.a),ca=cos(b.a);
   else if(!b.strepy){b.strepy=1;const d2={ext:[.62,.5,.3],c:[0,0,0],dej(m){const e=N.copy(m).elements;e[13]-=vyska(e[14]);S.d.kuZvon.m4(N)}};for(let i=0;i<5;i++){const a=i*1.257+.4,q={e:b,d:d2,i,st:1,p:new T.Vector3(b.x+sin(a)*2,vyska(b.z)+2.6+i%2*2,b.z+cos(a)*2),v:new T.Vector3(sin(a)*(5+R()*3),5+R()*3,cos(a)*(5+R()*3)),q:new T.Quaternion().setFromAxisAngle(V.set(0,1,0),a),s:3.1+R()*1.2,w:new T.Vector3((R()-.5)*8,(R()-.5)*5,(R()-.5)*8),osa:2};q.dno=.34*q.s*.8;L.push(q)}}}
  if(b.f2&&!p&&!b.dead){/* srdce v prasklém zvonu: s každou puklinou svítí víc */const z=.3+.2*(b.prask||0)+(b.st=='omr'&&b.t>1.2?.5:0)+.12*sin(t*6)+.4*(b.kyv||0);sv.dej(b.x+sa,b.z+ca,6,'#ffb46a',.45*z+.2);zare.dej(b.x+sa*1.5,(b.y||0)+4,b.z+ca*1.5,1.5,0,14,'#ff9a4a',.4*min(1.3,z),1)}
  // šlehy provazem
- for(const q of b.lana||[]){q.t+=dt;if(q.t<0||q.t>.42)continue;const h=ruka(b,'HandR',H1);if(!h)continue;const u=min(1,q.t/.1),z=q.t>.2?1-(q.t-.2)/.22:1,l=q.l*u*(q.zp?z:1),c=cos(q.a),s=sin(q.a);let x=h.x,y=h.y,w=h.z;for(let i=1;i<=12;i++){const k=i/12,o=(1-u)*1.6*sin(k*7)+.25*sin(k*9+t*40)*(1-k),X2=b.x+s*l*k+c*o+(h.x-b.x)*(1-k),Z2=b.z+c*l*k-s*o+(h.z-b.z)*(1-k),Y2=h.y*(1-k)**1.4+.3+1.4*(1-u)*sin(k*PI);X.jisk.usek(x,y,w,X2,Y2,Z2,.085-.03*k,PROVAZ,q.zp?1:z);x=X2;y=Y2;w=Z2}}
+ for(const q of b.lana||[]){q.t+=dt;if(q.t<0||q.t>.42)continue;const h=ruka(b,'HandR',H1);if(!h)continue;const u=min(1,q.t/.1),z=q.t>.2?1-(q.t-.2)/.22:1,l=q.l*u*(q.zp?z:1),c=cos(q.a),s=sin(q.a);let x=h.x,y=h.y,w=h.z;for(let i=1;i<=12;i++){const k=i/12,o=(1-u)*1.6*sin(k*7)+.25*sin(k*9+t*40)*(1-k),X2=b.x+s*l*k+c*o+(h.x-b.x)*(1-k),Z2=b.z+c*l*k-s*o+(h.z-b.z)*(1-k),Y2=h.y*(1-k)**1.4+.3+1.4*(1-u)*sin(k*PI);C.F.lano.usek(x,y,w,X2,Y2,Z2,2.1-.7*k);x=X2;y=Y2;w=Z2}}
  for(const l of G.lah)if(l.typ=='lano'){const u=l.ob?l.t/l.m:0,y0=l.ob?.15:11*min(1,l.t/.22);if(l.ob||l.t<.22)lano(l.x-.5,15,l.z-3,l.x,y0,l.z,.08,PROVAZ,.5,7,l.ob?u:1)}}
 // zlatá vlna jeho zvonu
 const uder=v=>{const u=v.r/v.m,s=v.vzd*(1-u*u);vlna(v.x,v.z,v.r,s*1.25,16,'#ffe0a6');const h=C.G.h,a=atan2(h.x-v.x,h.z-v.z);/* hranu u hrdiny prozradí zvířený zlatavý prach */for(let i=-3;i<4;i++){const b=a+i*.9/max(2,v.r)*1.3,x=v.x+sin(b)*v.r,z=v.z+cos(b)*v.r;if(C.S.dl(x/2|0,z/2|0)>0)ef.p(D.jiskra,x,.2+R()*1.6,z,sin(b)*6,1+R()*2,cos(b)*6,.28+R()*.2,.05,.015,'#ffcf7a',1,5,1,0,0,.05)}};
