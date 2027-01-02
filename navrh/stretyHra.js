@@ -18,7 +18,7 @@ const misto=(x,z,l=2.6)=>{if(volno(x,z))return[x,z];for(let i=0;i<26;i++){const 
 // vůdce má výdrž násobenou už sám; kdo je těžký i bez toho (řezník), by se ve střetu umlátit nedal
 const tuhy=e=>{if(prv()||e.klam)return;e.hp=e.max*=e.elit?min(1,38/E[e.k].hp):E[e.k].hp>50?1:TUH[e.mala?1:0]};
 // nový nepřítel střetu. Hvězdička za jménem = vůdce (v prvním běhu obyčejný)
-function novy(z,k,x,y,sn,o={}){const G=C.G,el=k.endsWith('*');if(el)k=k.slice(0,-1);if(prv()&&!E[k].mala&&z.m.dal<3&&!el)k='drobek';const q=misto(x,y);if(!q)return null;const e=C.nepr(k,q[0],q[1],sn,el&&!prv()?{elit:1,...o}:o);Object.assign(e,{zon:z.m.id,sk:z.i,hx:e.x,hz:e.z,dx:0,dz:0,vi0:G.vi,kl:1,vzb:1,/* kdo vstal kvůli hrdinovi, ten se neplíží, rovnou vyrazí */pliT:0,roz:prv()?0:1.1});tuhy(e);skup(z).l.push(e);return e}
+function novy(z,k,x,y,sn,o={}){const G=C.G,el=k.endsWith('*');if(el)k=k.slice(0,-1);if(prv()&&!E[k].mala&&z.m.dal<3&&!el)k='drobek';const q=misto(x,y);if(!q)return null;const e=C.nepr(k,q[0],q[1],sn,el&&!prv()?{elit:1,...o}:o);Object.assign(e,{zon:z.m.id,sk:z.i,hx:e.x,hz:e.z,dx:0,dz:0,vi0:G.vi,kl:1,vzb:1,/* kdo vstal kvůli hrdinovi, ten se neplíží, rovnou vyrazí */pliT:0,roz:prv()?0:1.1,/* ve střetu jich padne víc než v houfu, zkušeností a mincí za patro má zůstat stejně */koS:prv()?1:.75});tuhy(e);skup(z).l.push(e);return e}
 // vstane ze země
 function vstan(z,k,x,y,sn=.75,o){const e=novy(z,k,x,y,sn,o);if(!e)return;ruch('hrob',e);C.kour(e.x,.3,e.z,5,.8,HL,4);return e}
 // přiběhne zdálky, odkud na něj není vidět; a = směr od hrdiny, bez něj odkudkoli
