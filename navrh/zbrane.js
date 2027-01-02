@@ -31,7 +31,7 @@ lucr:{n:'Miner’s lantern',c:'#fff0c8',p:'Keep the beam on one enemy until it g
 flin:{n:'Hurdy-gurdy',c:'#d0a0ff',p:'Fires faster the longer it plays',e:'kad',kad:.17,nab:60,pre:1.2,ks:1,roz:.13,v:42,d:1.35,t:.52,r:.22,k:1.5,pc:.35,ot:.13,toc:1},
 cibu:{n:'Bulb planter',c:'#e8b0ff',p:'Bulbs burst under whoever steps on them',e:'mor',kad:.36,nab:5,pre:.8,ks:1,roz:0,v:14,d:6.2,t:14,r:.95,k:0,bum:2,pc:.7,ot:.15,typ:'cibule',dlk:4.6},
 sekr:{n:'Hatchets',c:'#9fc4d8',p:'Stick where they land. Reloading calls them back',e:'navrat',kad:.28,nab:5,pre:.7,ks:1,roz:.03,v:31,d:3.6,t:.4,r:.42,k:5,pr:1,ot:.2,typ:'sekr'},
-bic:{n:'Bell rope',c:'#e0c0a0',p:'The tip catches and drags them to you. Whatever else hits a caught enemy hits far harder',e:'hak',kad:.44,nab:6,pre:.55,ks:1,roz:0,v:30,d:2,t:.2,r:.5,k:3,pr:99,pc:.8,ot:.25,typ:'bic',dlk:5.6},
+bic:{n:'Bell rope',c:'#e0c0a0',p:'The tip catches one enemy and drags it to you. Whatever else hits a caught enemy hits far harder',e:'hak',kad:.44,nab:6,pre:.55,ks:1,roz:0,v:30,d:2.3,t:.2,r:.5,k:3,pr:99,pc:.8,ot:.25,typ:'bic',dlk:5.6},
 zalm:{n:'Hymnal',c:'#e6f2ff',p:'Pages circle you and fly at whoever comes near',e:'nav',kad:.16,nab:12,pre:.7,ks:1,roz:0,v:25,d:2.8,t:5,r:.3,k:2,nav:8,pc:.5,ot:.08,typ:'list',dlk:9},
 ladi:{n:'Tuning fork',c:'#7ef0e8',p:'Struck enemies ring together and share the damage',e:'odr',kad:.27,nab:8,pre:.7,ks:1,roz:.02,v:37,d:2.44,t:.42,r:.3,k:3,ot:.2,typ:'ton',rez:.45},
 // nablízko (pravidla v nablizko.js): mel = nemá střely ani zásobník, nab je počet ran v řadě, poslední je závěr; dlk dosah, nat nápřah palice v s, krv otevírá krvácející rány. v, t a r platí pro letící seky z duší
