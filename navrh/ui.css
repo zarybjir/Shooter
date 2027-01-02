@@ -328,3 +328,4 @@ body:has(#e:not([hidden])) :is(#hud,#t){visibility:hidden}
 @media(max-width:760px),(max-height:480px){.ovr{grid-template-columns:minmax(0,1fr)}.vyz{font-size:20px}.ovv h3{font-size:25px}.ovv{padding:0}}
 /* pauza s ovladačem: pět tlačítek se vejde vedle popisků */
 .pad #mv .pat{gap:6px}.pad #mv .pat button{padding-inline:15px;font-size:18px}
+.prich_ #ep.ve{top:48%}

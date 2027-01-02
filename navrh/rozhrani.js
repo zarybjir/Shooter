@@ -59,7 +59,7 @@ mince(G){zapis($('#lm'),'h',`<span class="mi">${znak('mince')}${G.mince}</span>$
 bodu:G=>G.tal?body(G):0,
 body_(G){const n=this.bodu(G),e=$('#sb'),k=n+(A?.pad?'p':'');if(this.bn!=k){this.bn=k;e.hidden=!n;e.innerHTML=`${znak('strom')}${n} ${n==1?'point':'points'}${A?.dotyk?'':' '+klb('strom')}`}},
 uroven(){zn($('#xp'),'up');this.vzal('Level up')},zen(G,up){const e=$('#k'),n=G.komb;e.hidden=n<6;if(n<6)return;const i=G.zen||0;e.firstElementChild.textContent=n;e.style.setProperty('--b',['#e2d6bd','#e0bc6a','#d8923c','#cc6428','#c23a2c','#a82238'][i]);$('#k small').textContent=i?'Harvest '+rim(i):'Harvest';if(up)zn(e,'b')},
-boss(G,n,z){$('#b').hidden=!n;if(n){$('#b b').textContent=n;
+boss(G,n,z){$('#b').hidden=!n;document.body.classList.toggle('prich_',!!(n&&G.prom?.pr?.prichod))/* obr přichází horní stěnou, jeho jméno patří do prázdného středu */;if(n){$('#b b').textContent=n;
  const erb=Array.from(n).reduce((a,c)=>(a*31+c.codePointAt(0))>>>0,0);
  const figury=['M9 10L20 34L31 10M13 18H27','M9 28L6 13L15 19L20 8L25 19L34 13L31 28Z','M20 6V33M9 15H31M13 24H27','M8 16Q20 5 32 16Q20 33 8 16ZM20 13V21','M12 9L28 30M28 9L12 30M8 11L14 7M26 7L32 11'];
  const rayon=Array.from({length:6},(_,i)=>(erb>>i)&1?'<path d="M'+(7+i*5)+' 5v-4"/>':'').join('');

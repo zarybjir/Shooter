@@ -40,8 +40,8 @@ export class Post{constructor(r){this.r=r;const g=new T.BufferGeometry;g.setAttr
   c=mix(c,max(tisk,vec3(.009)),popel);
   // výstřely, kouzla a značky si nechají odstín
   if(zn>0.){float M=max(hu.r,max(hu.g,hu.b)),s2=(M-min(hu.r,min(hu.g,hu.b)))/max(M,.001);c=mix(c,hu*1.06,zn*max(smoothstep(.16,.36,s2),smoothstep(.8,.95,M)*smoothstep(.8,.95,M-s2)));}
-  // hrobník (průhlednost .7, obři .35) je o něco světlejší než okolí, aby se neztratil ve tmě
-  {float al=texture2D(t,q).a,rl=1.-smoothstep(.36,.4,al)+smoothstep(.68,.69,al)*(1.-smoothstep(.71,.74,al));c=mix(c,smoothstep(vec3(-.03),vec3(.85),c*1.4)*.5+c*.72,rl*.85);}
+  // hrobník (průhlednost .7) je o něco světlejší než okolí, aby se neztratil ve tmě; obři (.35) jen nepatrně, světlou kůži by to vybělilo
+  {float al=texture2D(t,q).a,rl=(1.-smoothstep(.36,.4,al))*.25+smoothstep(.68,.69,al)*(1.-smoothstep(.71,.74,al));c=mix(c,smoothstep(vec3(-.03),vec3(.85),c*1.4)*.5+c*.72,rl*.85);}
   // obrys: kolem postav s kódem v průhlednosti se dokreslí tenká čára a slabá záře za ní; počítá se jen v kruzích, kde taková postava je
   if(uObN>0){bool v=false;obM=0;obZ=0;float bl=1e9;for(int i=0;i<16;i++){if(i>=uObN)break;vec2 d=(u-uObr[i].xy)*vec2(uA,1.);float l=dot(d,d)/uObr[i].z;if(l<1.){v=true;obM|=1<<uObK[i];if(l<bl){bl=l;obZ=uObK[i];}}}
    if(v){vec2 s=(floor(u/uBod)+.5)*uBod;if(obD(texture2D(t,s).a)==0){vec4 m=vec4(0.);float px=max(1.,1./(uBod.y*720.));for(int i=0;i<16;i++){float a=float(i)*.785,r=i<8?1.25:3.2;int k=obD(texture2D(t,(floor((u+vec2(cos(a),sin(a))*r*px*uBod)/uBod)+.5)*uBod).a);if(k>0)m+=vec4(uObC[k],1.)*(i<8?.28:.055)*(k==4?.5:1.);}if(m.a>0.)c=mix(c,m.rgb/m.a,min(.82,m.a));}}}
