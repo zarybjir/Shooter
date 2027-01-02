@@ -12,9 +12,8 @@ export function druhy(C,{toc,jdi,vol,nap,odd,post,cekej,lah,kul}){
 const zivy=e=>!e.dead&&!(e.sn>0)&&!e.klam&&!e.mir&&!e.jam,omr=(e,t)=>{e.st='omr';e.t=max(e.st=='omr'?e.t:0,t);e.povl=0;e.y=0},
  // převrátí na záda: leží, mává nohama a každá rána do něj bolí víc
  naZada=(e,t)=>{e.zada=e.odkr=C.G.t+t;odd(e,t/1.3);e.y=0;if(!C.sim)C.kour(e.x,.15,e.z,4,.45,['#8a8074','#5d564d'],3)},
- otevri=(e,t)=>{e.odkr=C.G.t+t},
- nit=(a,b,c='#ffd9a0',t=.16)=>{if(!C.sim)C.fx({k:'blesk',x:a.x,z:a.z,x2:b.x,z2:b.z,t,m:t,c})};
-let stoji=0,sit=0;
+ otevri=(e,t)=>{e.odkr=C.G.t+t};
+let stoji=0,sit=0,nite=[];/* přetržené nitě: [od, kam, zbývá] */
 const AI={
 // Plazivec: chytí se hrdiny a drží ho. Kdo mu uskočí, tomu se převrátí u nohou.
 drobek(e,dt,d,a,c){const G=C.G,h=G.h;
@@ -83,7 +82,7 @@ const srazit=e=>{omr(e,1.5);e.odkr=C.G.t+1.5;e.kx*=.3;e.kz*=.3;ruch('pad');if(!C
 function vybuch(x,z,r){for(const e of C.G.foes)if(e.k=='netopyr'&&zivy(e)&&hypot(e.x-x,e.z-z)<r*2+1.5)srazit(e)}
 // běží místo AI druhu, dokud trvá povel
 function zvlast(e,dt,d,a){if(!e.povl)return false;if(e.st!='nap'){e.povl=0;return false}const G=C.G;toc(e,a,dt,5);e.wx=e.wz=0;e.kyv=(e.kyv||0)*Math.exp(-3*dt);
- if(e.ut=='budi'){const l=lezi(e);if(!l.length&&e.zvN<3){e.povl=0;vol(e,.5);return true}const q=1-max(0,e.t)/e.nt;if(q>.3*(e.zvN+1)-.05&&e.zvN<3){e.zvN++;e.kyv=1.2;ruch('zvonek',e);C.otres(.15)}if((e.nitT=(e.nitT||0)-dt)<=0){e.nitT=.15;for(const m of l)nit(e,m)}
+ if(e.ut=='budi'){const l=lezi(e);if(!l.length&&e.zvN<3){e.povl=0;vol(e,.5);return true}const q=1-max(0,e.t)/e.nt;if(q>.3*(e.zvN+1)-.05&&e.zvN<3){e.zvN++;e.kyv=1.2;ruch('zvonek',e);C.otres(.15)}
   if(e.t<=0){e.povl=0;ruch('zvon',e);ruch('nit');for(const m of l){m.t=.01+R()*.25;m.sil=max(m.sil||0,.7);m.mistr=e}vol(e,1.2)}return true}
  // povel vůdce: houf na chvíli ztichne a pak vyrazí naráz
  if(e.t<=0){e.povl=0;ruch(e.k=='pes'?'vyti':'boss',e);for(const f of houf(e)){f.rozk=G.t+2.8;f.ztich=0;f.pliT=0;f.roz=.5;f.cek=max(f.cek||0,1.2);f.t=min(f.t,.1+R()*.5)}vol(e,.5)}return true}
@@ -127,7 +126,7 @@ function zakolis(e,a,nap,ut){const G=C.G,pv=e.povl;e.povl=0;
 // ---------- smrt ----------
 function padl(e,a,o){const G=C.G;
  if(e.k=='krysa'){if(!e.predK)for(const f of G.foes)if(f.k=='krysa'&&zivy(f)&&f.predK&&D(f,e)<6&&f.st!='drz'){f.kx+=(R()-.5)*9;f.kz+=(R()-.5)*9;naZada(f,.8+R()*.3)}}
- else if(e.k=='zvonik'){/* kdo vstal na jeho zvonění, toho pustí */let n=0;for(const f of G.foes)if(f.mistr==e&&!f.dead){n++;nit(e,f,'#ffd9a0',.3);G.casy.push({t:.15+n*.12,f:()=>{if(!f.dead)C.smrt(f,f.a+PI,{past:1,nit:1})}})}ruch(n?'zvon':'zvonek',e)}
+ else if(e.k=='zvonik'){/* kdo vstal na jeho zvonění, toho pustí */let n=0;for(const f of G.foes)if(f.mistr==e&&!f.dead){n++;if(!C.sim)nite.push([e,f,.35]);G.casy.push({t:.15+n*.12,f:()=>{if(!f.dead)C.smrt(f,f.a+PI,{past:1,nit:1})}})}ruch(n?'zvon':'zvonek',e)}
  else if(e.k=='pes'){/* smečka na okamžik couvne */for(const f of G.foes)if(f.k=='pes'&&zivy(f)&&D(f,e)<10&&f.st=='jde')f.str=max(f.str||0,G.t+.7)}
  else if(e.k=='pavouk'){for(const s of G.site)if(s.od==e)s.t=min(s.t,.5)}
  else if(e.k=='reznik'){/* padá celou vahou */const x=e.x+sin(a)*1.5,z=e.z+cos(a)*1.5;for(const f of[...G.foes])if(f!=e&&f.mala&&zivy(f)&&!(f.y>1)&&hypot(f.x-x,f.z-z)<1.7)C.zran(f,6*mira('hp',G.vi),atan2(f.x-x,f.z-z),8,{past:1})}
@@ -136,4 +135,9 @@ function padl(e,a,o){const G=C.G;
  if(e.elit&&!e.boss&&(e.vud||e.straz))for(const f of houf(e))if(f.mala&&f.st!='drz')f.k=='netopyr'?srazit(f):f.k!='nafouk'&&naZada(f,.9+R()*.5)}
 // násobek rychlosti: na povel vůdce houf ztichne a pak vyrazí
 const beh=e=>e.ztich>C.G.t?.12:e.rozk>C.G.t?1.28:1;
-return{AI,krok,zvlast,zasah,rana,zakolis,padl,vybuch,beh,zvoni}}
+// ---------- obraz ----------
+// nit od zvonu k ležícímu: tenká, prověšená, s každým úderem se napne a zachvěje. Volá ji mrtvi.js.
+function niti(X,na,t,dt){const nit=(a,b,k,nap,y0)=>{let x=a.x,y=y0,z=a.z;for(let i=1;i<9;i++){const u=i/8,s=sin(u*PI),w=.1*s*(1-nap)*sin(t*31+u*9),x2=a.x+(b.x-a.x)*u+w,z2=a.z+(b.z-a.z)*u+w,y2=y0+(.3-y0)*u-.7*s*(1-nap);X.jisk.usek(x,y,z,x2,max(.06,y2),z2,.026,'#e8dfc4',k);x=x2;y=max(.06,y2);z=z2}};
+ for(const e of C.G.foes)if(e.povl&&e.ut=='budi'&&e.st=='nap'&&na(e.x,e.z,6))for(const m of lezi(e))nit(e,m,.95,1-min(1,e.kyv||0),1.5*e.s);
+ if(nite.length){for(const q of nite){q[2]-=dt;nit(q[0],q[1],max(0,q[2]*2.6),0,1.2*q[2]*3)}nite=nite.filter(q=>q[2]>0)}}
+return{AI,krok,zvlast,zasah,rana,zakolis,padl,vybuch,beh,zvoni,niti}}
