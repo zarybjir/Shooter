@@ -35,7 +35,9 @@ const vyberBosse=G=>{if(G.obn){if(G.kde!=6)R();return G.obn.boss}if(G.kde==6){(G
 // po obrazovce mezi vlnami: další vlna, nebo další patro
 C.dalsiVlna=()=>{G.krizN=0;if(G.vp>NAV){patro(G.patro+1);return}if(G.vlHot)V.zacni();else patro(0)};
 function poVlne(){const b=G.V.boss;G.boj=null;for(const m of G.minc)if(!m.pr){m.pr=1;seber(m)}G.minc=[];G.veci=[];G.boss=null;ui.boss(G,null);G.vp++;G.vi++;G.vlHot=1;G.vlnC++;G.zmena=null;slozMn(G);C.beh?.();if(b){G.bossu++;if(G.patro%3==2&&!G.dalsi&&!G.hlub){G.dalsi=1;G.stav='vitez';G.vit=1.2;zvuk.hraje=false;return}O.truhlaHned();G.stav='propad';G.pt=.7;ruch('zlomek');ui.propad();return}O.otevri()}
-function seber(m){if(m.n)U_.mince(m.n);G.mince+=m.n||0;G.mincC+=m.n||0;G.xp+=(m.x_||0)*1;if(m.n>0)Q.mince(m.n);while(G.xp>=potreba(G.lv)){G.xp-=potreba(G.lv);G.lv++;G.urov++;G.h.hp=min(G.h.mhp,G.h.hp+1);if(G.boj){ruch('tajna');C.fx({k:'kruh',x:G.h.x,z:G.h.z,r0:.5,r1:3.4,t:.45,m:.45,c:'#8fffd0'});ui.uroven(G)}}ui.mince(G)}
+/* zkušenosti: patro dá zhruba dvě úrovně (v hlubinách jednu), za víc zabití už jen pětinu. Bez stropu hráč, který vybije a otevře všechno, přišel k bossovi prvního patra s osmou úrovní. */
+const zkus_=C.zkus=n=>{if(!(n>0))return;if(G.rez=='kobka'){const q=G.xpP?.p===G.patro?G.xpP:(G.xpP={p:G.patro,n:0,b:potreba(G.lv)+potreba(G.lv+1)*(G.hlub?.2:1)}),c=min(n,max(0,q.b-q.n));q.n+=n;n=c+(n-c)*.2}G.xp+=n};
+function seber(m){if(m.n)U_.mince(m.n);G.mince+=m.n||0;G.mincC+=m.n||0;zkus_(m.x_||0);if(m.n>0)Q.mince(m.n);while(G.xp>=potreba(G.lv)){G.xp-=potreba(G.lv);G.lv++;G.urov++;G.h.hp=min(G.h.mhp,G.h.hp+1);if(G.boj){ruch('tajna');C.fx({k:'kruh',x:G.h.x,z:G.h.z,r0:.5,r1:3.4,t:.45,m:.45,c:'#8fffd0'});ui.uroven(G)}}ui.mince(G)}
 const hodM=C.hodM=(x,z,n)=>{n=max(1,round(n*G.mn.mince*(G.up.kyvadlo?1.5:1)));const k=min(n,8);for(let i=0;i<k;i++){const a=R()*6.283,v=2+R()*5;G.minc.push({x,z,y:1,vx:cos(a)*v,vz:sin(a)*v,vy:5+R()*4,t:0,n:floor(n/k)+(i<n%k?1:0),x_:0})}if(G.minc.length>260)seber(G.minc.shift())};
 // ---------- efekty ----------
 // jiskry, krev a kouř vypouští efekty.js, tady zůstala jen jména
