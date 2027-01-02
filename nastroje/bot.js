@@ -26,6 +26,7 @@ function hrozi(x,z,t){const G=A.G;let s=0;for(const k of G.kul){const dx=x-k.x,d
  for(const q of G.cary||[])if(znam(q)){let l;if(q.r){const r=H(x-q.x,z-q.z);if(q.mez!=null&&Math.abs(uh(Math.atan2(x-q.x,z-q.z)-q.mez))<q.ms)continue;l=Math.abs(r-q.r)}else{const dx=q.bx-q.ax,dz=q.bz-q.az,t=Math.max(0,Math.min(1,((x-q.ax)*dx+(z-q.az)*dz)/(dx*dx+dz*dz||1e-6)));l=H(q.ax+dx*t-x,q.az+dz*t-z)}if(l<q.w+1)s+=5+(q.w+1-l)*4}
  for(const q of G.tav_||[]){const dx=x-q.x,dz=z-q.z,u=dx*Math.sin(q.a)+dz*Math.cos(q.a),w=Math.abs(dx*Math.cos(q.a)-dz*Math.sin(q.a));if(u>0&&u<q.l&&w<1.4)s+=10}
  /* za žokem vlny není úder slyšet */if(G.boss?.k=='zvoboss'&&G.boss.zt<1.3&&!o.hloupy){const b=G.boss,l=S_zok(x,z,b);if(l)s-=1.5}
+ /* Řezníkův hák se zasekne ve sloupu: půlka hráčů se za něj schová schválně */if(G.boss?.k=='brez'&&G.boss.st=='nap'&&G.boss.ak=='hak'&&(G.botS??(G.botS=Math.random()<.5))&&znam(G.boss.hkP||G.boss)){const b=G.boss,q=A.ar.naCeste(b.x,b.z,x,z,-.3);if(q&&H(q.x-x,q.z-z)<5)s-=4}
  // vlna po zemi: míří do mezery v kruhu, dokud je čas
  for(const v of G.vlny)if(v.mez!=null&&v.r>0){const l=H(x-v.x,z-v.z)-v.r;if(l>-.3&&l<v.v*.75&&znam(v)){const u=Math.abs(uh(Math.atan2(x-v.x,z-v.z)-v.mez));if(u>v.ms*.8)s+=2+Math.min(3,(u-v.ms*.8)*3)}}
  for(const v of A.S.zar)if(v.typ=='pila'&&H(v.x-x,v.z-z)<1.7)s+=8;return s}

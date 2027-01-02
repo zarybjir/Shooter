@@ -53,7 +53,7 @@ Krypty a jejich boss, dotažené na nejlepší úroveň. Teprve ověřené věci
 | 1 | **Střety a rytmus** | 6 až 8 bojů místo 11, medián 14 až 22 s, každý má vlastní situaci a průběh; jedna výjimečná událost, jedna riskantní odbočka, jedno tiché místo na patro | pracuje se |
 | 2 | **Nepřátelé** | každý druh prvního patra má úkol pro hráče a slabinu, která se dá využít; houf spolupracuje; mrtví bez pohřbu jsou hrozba | pracuje se |
 | 3 | **Zbraně a synergie** | brokovnice, revolver, kosa, lopata a lucerna se hrají jinak i bez vylepšení; do konce prvního patra má hráč aspoň jednu kombinaci, která změnila, jak hraje | pracuje se |
-| 4 | **První boss** | Řezník 60 až 90 s, tři fáze, aréna se mění, příchod do 4 s a přeskočitelný, pohřbení jako závěr | pracuje se |
+| 4 | **První boss** | Řezník 60 až 90 s, tři fáze, aréna se mění, příchod do 4 s a přeskočitelný, pohřbení jako závěr | hotovo, postup pro další bosse je v `BOSSOVE.md` |
 | 5 | **Zkušební scéna** | `nastroje/srovnani.cjs`: stejný souboj ve stejné místnosti před změnou a po ní, oba pohledy, plná i nízká kvalita, čas snímku | hotovo, viz níže |
 | 6 | **Vyrovnaná povolání** | všech sedm s vlastní zbraní 40 až 55 % | pracuje se |
 

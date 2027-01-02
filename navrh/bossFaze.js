@@ -9,7 +9,7 @@ import{R}from'./pomoc.js';
 export const FAZE={
 brez:[
  {od:1,pauza:1.1,rych:1,odkr:1,utoky:{sek:{v:3,do:7},hak:{v:4,od:4.2,do:14.5,kdy:'nahak'},beh:{v:2.4,od:4.5},hod:{v:1.6,od:5,kdy:'vidi'},psi:{v:1,jen:1,kdy:'maloPsu'}}},
- {od:.7,prech:'strzeni',pauza:1.25,rych:1.08,odkr:1,utoky:{sek:{v:2,do:7},hak:{v:3.4,od:4.2,do:14.5,kdy:'nahak'},smyk:{v:2.6,do:9.5},strhni:{v:3,kdy:'sloupU'},beh:{v:2.4,od:4.5}}},
+ {od:.7,prech:'strzeni',pauza:1.25,rych:1.08,odkr:1,utoky:{sek:{v:2,do:7},hak:{v:3.4,od:4.2,do:14.5,kdy:'nahak'},smyk:{v:4,do:8.5,kdy:'volnyKruh'},strhni:{v:4,kdy:'sloupU'},beh:{v:2.4,od:4.5}}},
  {od:.38,prech:'promena',pauza:1.5,rych:1.16,odkr:1.2,rady:[['skok2','skus'],['skus','skok2'],['skok2','skok2','skus'],['beh','skus'],['skus','skus','skok2']],utoky:{beh:{v:1,od:4},sek:{v:1.6,do:7.5}}}]};
 // příchod bosse: délka, okamžik, kdy vtrhne dovnitř, a jak daleko od brány musí hrdina dojít, než začne
 export const PRICHOD={brez:{m:3.45,uder:2.15,odBrany:7.5}};
