@@ -23,26 +23,26 @@ function zacni(e){const G=C.G,K=CAS[e.k];e.f2=1;if(e.k!='zvoboss')e.mdl=MDL[e.k]
  if(!C.sim&&!G.zkus){(ul.prom||(ul.prom={}))[e.k]=(ul.prom[e.k]||0)+1;uloz();if(e.pr.v==1)C.ui.vzal('Dodge to skip')}}
 // co se v kterém okamžiku stane (t0 minulý krok, t tento)
 const DEJ={
-brez(e,p,t0,t){zvuky([[.4,'retez'],[.62,'retez'],[.84,'retez']],t0,t);if(t>.35&&t<1.05&&R()<.3)C.otres(.1);
- if(t0<p.uder&&t>=p.uder){ruch('lustr');ruch('boss');C.stopni(.09);C.otres(1.5);zem(e,2.6);C.jiskry(e.x+sin(e.a),5,e.z+cos(e.a),18,'#ffdfae',15);
+brez(e,p,t0,t){zvuky([[.4,'pr_brez_ret'],[.62,'pr_brez_ret'],[.84,'pr_brez_ret'],[1.3,'pr_brez_rev']],t0,t)/* řev má nádech .2 s */;if(t>.35&&t<1.05&&R()<.3)C.otres(.1);
+ if(t0<p.uder&&t>=p.uder){ruch('pr_brez_uder');C.stopni(.09);C.otres(1.5);zem(e,2.6);C.jiskry(e.x+sin(e.a),5,e.z+cos(e.a),18,'#ffdfae',15);
   // krev z řemínků, které držely v kůži, a střepy klece
   C.jiskry(e.x+sin(e.a)*.8,4.8,e.z+cos(e.a)*.8,34,C.S.S.krev,13,e.a,1.5);for(let i=0;i<5;i++)C.skvrna(e.x+sin(e.a)*(1+i*.8)+(R()-.5)*2,e.z+cos(e.a)*(1+i*.8)+(R()-.5)*2,.5+R()*.8,'#4a0a10');C.kour(e.x+sin(e.a),4.6,e.z+cos(e.a),12,.9,['#6a1016','#3e0a0e'],5);rozlet(e,5,9,kus('kuStrep',.13,5));
   // maska dopadne před něj a zůstane tam po celý souboj
   const b=e.a+.5*e.sm,q=C.vArene(e.x+sin(b)*4.6,e.z+cos(b)*4.6);e.msk={st:'zem',x:q[0],z:q[1],t:0}}
- if(t0<1.5&&t>=1.5){ruch('vrceni');ruch('boss');C.otres(1.2);zem(e,1.8)}if(t>1.5&&t<2&&R()<.35)C.otres(.35)},
-bvdo(e,p,t0,t){zvuky([[.36,'nit'],[.58,'nit'],[.74,'nit'],[.86,'nit']],t0,t);
- if(t0<p.uder&&t>=p.uder){ruch('sykot');ruch('sek');C.stopni(.07);C.otres(.9);/* cáry závoje se snášejí kolem ní */rozlet(e,5,16,kus('kuCar',.52,4.6,24))}
- NOHY.forEach((q,i)=>{if(t0<q&&t>=q){ruch('kosti');ruch('zabod');C.otres(.55);const b=e.a+(i%2?-1:1)*(1.2+.5*(i>>1));C.jiskry(e.x+sin(b)*1.6,4.6,e.z+cos(b)*1.6,9,'#efe6d0',13,b);if(!C.sim)for(let j=0;j<4;j++)kus('kuStrep',.16,5)(b,sin(b+(R()-.5)),cos(b+(R()-.5)),e.x,4.4,e.z)}});
- if(t0<1.8&&t>=1.8){ruch('umir');ruch('sykot');C.otres(1);zem(e,2)}},
-kat(e,p,t0,t){PLATY.forEach((q,i)=>{if(t0<q&&t>=q){ruch(i%2?'cink':'lustr');C.otres(.32);const b=i*2.1;C.jiskry(e.x+sin(b)*.9,2+i%4,e.z+cos(b)*.9,8,'#ffd9a0',11,b)}});
+ if(t0<1.5&&t>=1.5){C.otres(1.2);zem(e,1.8)}if(t>1.5&&t<2&&R()<.35)C.otres(.35)},
+bvdo(e,p,t0,t){zvuky([.36,.58,.74,.86].map(q=>[q,'pr_bvdo_nit']),t0,t);
+ if(t0<p.uder&&t>=p.uder){ruch('pr_bvdo_uder');C.stopni(.07);C.otres(.9);/* cáry závoje se snášejí kolem ní */rozlet(e,5,16,kus('kuCar',.52,4.6,24))}
+ NOHY.forEach((q,i)=>{if(t0<q&&t>=q){ruch('pr_bvdo_noha',{i});C.otres(.55);const b=e.a+(i%2?-1:1)*(1.2+.5*(i>>1));C.jiskry(e.x+sin(b)*1.6,4.6,e.z+cos(b)*1.6,9,'#efe6d0',13,b);if(!C.sim)for(let j=0;j<4;j++)kus('kuStrep',.16,5)(b,sin(b+(R()-.5)),cos(b+(R()-.5)),e.x,4.4,e.z)}});
+ if(t0<1.8&&t>=1.8){ruch('pr_bvdo_rev');C.otres(1);zem(e,2)}},
+kat(e,p,t0,t){PLATY.forEach((q,i)=>{if(t0<q&&t>=q){ruch('pr_kat_plat',{i});C.otres(.32);const b=i*2.1;C.jiskry(e.x+sin(b)*.9,2+i%4,e.z+cos(b)*.9,8,'#ffd9a0',11,b)}});
  // ticho, pak se rozhoří
- if(t0<p.uder&&t>=p.uder){ruch('vybuch');ruch('plamen');C.stopni(.08);C.otres(1.5);zem(e,2.4);C.svetlo(e.x,3.5,e.z,16,'#ff8a3a',.55);if(!C.sim){C.ef.p(1,e.x,3.4,e.z,0,2.4,0,.7,1.6,3.6,'#ff6a2a',1,0,2);for(let i=0;i<54;i++){const a=R()*6.283,v=2+R()*8;C.ef.p(3,e.x+sin(a)*.6,2+R()*3,e.z+cos(a)*.6,sin(a)*v,2+R()*4,cos(a)*v,1+R()*1.4,.07,.02,'#ff8a3a',1,-.6,1.4,.6,R()*.2)}}}
+ if(t0<p.uder&&t>=p.uder){ruch('pr_kat_uder');C.stopni(.08);C.otres(1.5);zem(e,2.4);C.svetlo(e.x,3.5,e.z,16,'#ff8a3a',.55);if(!C.sim){C.ef.p(1,e.x,3.4,e.z,0,2.4,0,.7,1.6,3.6,'#ff6a2a',1,0,2);for(let i=0;i<54;i++){const a=R()*6.283,v=2+R()*8;C.ef.p(3,e.x+sin(a)*.6,2+R()*3,e.z+cos(a)*.6,sin(a)*v,2+R()*4,cos(a)*v,1+R()*1.4,.07,.02,'#ff8a3a',1,-.6,1.4,.6,R()*.2)}}}
  if(t>p.uder&&!C.sim&&R()<.5)C.ef.p(3,e.x+(R()-.5)*1.6,1+R()*4,e.z+(R()-.5)*1.2,0,1.6,0,1.1,.05,.02,'#ff9a4a',1,-.5,.8,.6)},
-zvoboss(e,p,t0,t){if(t0<.3&&t>=.3){ruch('sek');ruch('nit')}
- if(t0<.95&&t>=.95){ruch('zvon');ruch('vybuch');C.stopni(.12);C.otres(1.9);vzduch(e.x,e.z,15,1);C.kour(e.x,.3,e.z,26,1.3,['#a3978a','#8f857a'],11);e.skr=1}
+zvoboss(e,p,t0,t){if(t0<.3&&t>=.3){ruch('pr_zvob_lano')}
+ if(t0<.95&&t>=.95){ruch('pr_zvob_pad');C.stopni(.12);C.otres(1.9);vzduch(e.x,e.z,15,1);C.kour(e.x,.3,e.z,26,1.3,['#a3978a','#8f857a'],11);e.skr=1}
  // tři klepnutí zevnitř
- for(const q of[1.24,1.42,1.6])if(t0<q&&t>=q){ruch('klep');ruch('cink');C.otres(.4)}
- if(t0<p.uder&&t>=p.uder){e.skr=0;e.mdl=MDL.zvoboss;ruch('lustr');ruch('zvon');ruch('boss');C.stopni(.1);C.otres(1.8);vzduch(e.x,e.z,16,1);C.jiskry(e.x,3,e.z,34,'#ffd98a',18)}}};
+ [1.24,1.42,1.6].forEach((q,i)=>{if(t0<q&&t>=q){ruch('pr_zvob_klep',{i});C.otres(.4)}});
+ if(t0<p.uder&&t>=p.uder){e.skr=0;e.mdl=MDL.zvoboss;ruch('pr_zvob_uder');C.stopni(.1);C.otres(1.8);vzduch(e.x,e.z,16,1);C.jiskry(e.x,3,e.z,34,'#ffd98a',18)}}};
 // Kratší obřad bosse (příchod, přechod fáze) na stejném stroji jako proměna: hrdina je v bezpečí, smí chodit, úskok ho přeskočí (p.v). p = {m délka, uder okamžik, v, dej(e,p,t0,t), kon(e)}
 function obrad(e,p){const G=C.G;e.pr={t:0,a:e.a,...p};e.st='prom';e.t=9;e.nehm=.1;e.kx=e.kz=e.vx=e.vz=e.wx=e.wz=0;e.zm=0;G.prom=e;G.kul=[];G.pap=[];G.lah=[];G.pruhy=[];G.vlny=[];G.cary=[];G.zle=[];G.casy=G.casy.filter(q=>!q.boss)}
 function krok(e,dt){const G=C.G,h=G.h,p=e.pr;if(!p){e.st='jde';return}e.nehm=.1;e.wx=e.wz=e.vx=e.vz=e.kx=e.kz=0;e.run=0;const t0=p.t;p.t+=dt;

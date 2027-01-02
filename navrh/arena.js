@@ -3,9 +3,6 @@
 // Pravidlo pro hráče je všude stejné: první náraz sloup naštípne, druhý ho shodí. Padá ve směru, kterým ho někdo strhl, a drtí všechny, i bosse.
 // Co se v síni zničilo, drží G.arU jako obyčejné hodnoty, takže to přežije uložení. Naráz leží nejvýš STROP_S sloupů, zbylé jen praskají.
 import{abs,sin,cos,atan2,hypot,PI,min,max,R,cl,mira,D}from'./pomoc.js';import{ruch}from'./zvuk.js';import{RADY_S}from'./bossFaze.js';
-import{RUCHY}from'./hudbaRuchy.js';
-// ruch se jménem br_…, který doplní zvuk; dokud v hudbaRuchy.js není, zahraje se nejbližší starý
-export const zn=(k,nahrada,misto)=>ruch(RUCHY[k]?k:nahrada,misto);
 const MW=92;
 // dos = kam dosáhne spadlý sloup, sir = polovina šířky, pad = jak dlouho padá, omr = jak dlouho boss po zásahu leží
 export const SLOUP={dos:6.8,sir:1.15,pad:.72,omr:2.3,sila:.085},STROP_S=5,STROP_R=3;
@@ -18,14 +15,14 @@ const dlazdice=(k,t)=>{const S=C.S;S.t[k]=t;S.data[k*4]=1;if(t==6)S.pilire.add(k
 function pridej(x,z,m){const S=C.S,k=S.i(x/2|0,z/2|0);dlazdice(k,6);const s={x,z,k,m,st:0,a:0,t:0,tr:0};S.sloupyB.push(s);return s}
 // postaví sloupy tam, kde žádné nejsou (síň v hlubinách). Kolem sloupu musí zůstat volno, takže nikomu nezavře cestu.
 function priprav(m){const G=C.G,S=C.S,h=G.h;if(G.rez!='kobka'||!m||S.sloupyB.some(s=>s.m==m.id))return;const U=stav();for(const[a,b]of RADY_S){const X=(m.x+a)/2|0,Z=(m.z+b)/2|0,x=X*2+1,z=Z*2+1;let ok=hypot(x-h.x,z-h.z)>2.6&&!S.ob.some(o=>hypot(o.x-x,o.z-z)<o.r+1.9);for(let j=-1;j<2&&ok;j++)for(let i=-1;i<2;i++){const k=S.i(X+i,Z+j);if(S.t[k]!=1||S.rm[k]!=m.id)ok=false}if(ok){pridej(x,z,m.id);U.n.push([x,z])}}S.pole(h.x,h.z,1)}
-function praskni(s){if(s.st)return true;s.st=1;s.tr=.35;zn('br_prask','kamen',s);if(!C.sim){C.fy.prach(s.x,s.z,.8);for(let i=0;i<5;i++)C.fy.kus('kuKamen',s.x+(R()-.5),1.5+R()*3.5,s.z+.6,(R()-.5)*4,1+R()*2,1+R()*3,.1+R()*.12,18)}return false}
+function praskni(s){if(s.st)return true;s.st=1;s.tr=.35;ruch('br_prask',s);if(!C.sim){C.fy.prach(s.x,s.z,.8);for(let i=0;i<5;i++)C.fy.kus('kuKamen',s.x+(R()-.5),1.5+R()*3.5,s.z+.6,(R()-.5)*4,1+R()*2,1+R()*3,.1+R()*.12,18)}return false}
 // strhne sloup směrem a; kdo = boss, který za tím stojí. Vrátí nepravdu, když už jich leží dost.
-function shod(s,a,o={}){const U=stav();if(s.st>1)return false;if(U.s.filter(q=>q[1]>1).length>=STROP_S){praskni(s);return false}s.st=2;s.a=a;s.t=-(o.za||0);s.pad=o.pad||SLOUP.pad;s.sila=o.sila??SLOUP.sila;U.s.push([s.k,3,+a.toFixed(3)]);zn('br_pada','zbor',s);C.otres(.5);
+function shod(s,a,o={}){const U=stav();if(s.st>1)return false;if(U.s.filter(q=>q[1]>1).length>=STROP_S){praskni(s);return false}s.st=2;s.a=a;s.t=-(o.za||0);s.pad=o.pad||SLOUP.pad;s.sila=o.sila??SLOUP.sila;U.s.push([s.k,3,+a.toFixed(3)]);ruch('br_pada',s);C.otres(.5);
  if(!o.tise)C.G.pruhy.push({x:s.x+sin(a)*.8,z:s.z+cos(a)*.8,a,l:SLOUP.dos-.8,w:SLOUP.sir*2,t:s.pad+(o.za||0),m:s.pad+(o.za||0),nab:0,nic:1});return true}
 // sloup místo dlaždice: pahýl a tři bubny, mezi kterými se dá projít; do úzkého místa je hra udělá průchozí
 function trosky(s,nove){const S=C.S,G=C.G;dlazdice(s.k,1);S.vid&&(S.vid[s.k]=1);S.rek({id:0},s.x,s.z,'sloupPa',{r:.8,hp:1e9,s:1,ry:s.a});for(const[i,l]of[2.3,3.9,5.6].entries()){const x=s.x+sin(s.a+(i-1)*.05)*l,z=s.z+cos(s.a+(i-1)*.05)*l;if(S.dl(x/2|0,z/2|0)!=1||S.mist(x,z)!=s.m||S.ob.some(o=>hypot(o.x-x,o.z-z)<o.r+.75))continue;S.rek({id:0},x,z,'sloupBu',{r:.68,hp:26,s:1,ry:s.a+(i-1)*.22+(i==2?.3:0),plo:S.uzko(x,z,.68)?1:0})}S.ob=[...S.ob];if(nove)S.pole(G.h.x,G.h.z,1)}
 function dopad(s){const G=C.G;G.merU?.('sloup padl');const h=G.h,b=G.boss;s.st=3;const sa=sin(s.a),ca=cos(s.a),v=(o,q)=>{const x=o.x-s.x,z=o.z-s.z,u=x*sa+z*ca;return u>.2&&u<SLOUP.dos+q*.5&&abs(x*ca-z*sa)<SLOUP.sir+q};
- zn('br_dopad','lustr',s);ruch('vybuch',s);C.otres(1.5);C.stopni(.06);C.fy.vlna(s.x+sa*3.5,s.z+ca*3.5,8,1);C.tlak(s.x+sa*3.5,.6,s.z+ca*3.5,1.2);if(!C.sim)for(let i=1;i<6;i++){C.fy.prach(s.x+sa*i*1.2,s.z+ca*i*1.2,1.1);C.fy.kus('kuKamen',s.x+sa*i*1.2,.6,s.z+ca*i*1.2,(R()-.5)*7,2+R()*3,(R()-.5)*7,.14+R()*.2,30)}
+ ruch('br_dopad',s);C.otres(1.5);C.stopni(.06);C.fy.vlna(s.x+sa*3.5,s.z+ca*3.5,8,1);C.tlak(s.x+sa*3.5,.6,s.z+ca*3.5,1.2);if(!C.sim)for(let i=1;i<6;i++){C.fy.prach(s.x+sa*i*1.2,s.z+ca*i*1.2,1.1);C.fy.kus('kuKamen',s.x+sa*i*1.2,.6,s.z+ca*i*1.2,(R()-.5)*7,2+R()*3,(R()-.5)*7,.14+R()*.2,30)}
  for(const o of[...C.S.ob])if(o.hp<1e6&&v(o,o.r*.6))C.rozbij(o,30,s.a);
  for(const e of[...G.foes])if(!e.dead&&!(e.sn>0)&&!(e.klek>0)&&e.st!='kleci'&&v(e,e.r*.7)){if(e.boss){if(s.sila)drt(e,s.sila,s.a)}else C.zran(e,e.mala?1e5:e.max*.8,s.a,8,{past:1})}
  if(!G.prom&&v(h,.25))C.rana(h.x-sa,h.z-ca,5);trosky(s,1);for(const r of[...stav().ret])if(r.k===s.k)pretrhni(r)}
@@ -36,8 +33,8 @@ function naCeste(ax,az,bx,bz,w=0){let b=null,q=1e9;const dx=bx-ax,dz=bz-az,l=dx*
 const nejbliz=(o,do_=99,f)=>stoji().filter(s=>D(s,o)<do_&&(!f||f(s))).sort((a,b)=>D(a,o)-D(b,o))[0]||null;
 // ---------- napnuté řetězy ----------
 // kdo přes něj přejde, klopýtne; úskok ho přeskočí. Boss, který přes něj běží, upadne a řetěz praskne.
-function napni(ax,az,bx,bz,k){const U=stav();if(hypot(bx-ax,bz-az)<3)return;U.ret.push({ax,az,bx,bz,k});if(U.ret.length>STROP_R)U.ret.shift();zn('br_napne','retez',{x:(ax+bx)/2,z:(az+bz)/2})}
-function pretrhni(r){const U=stav(),i=U.ret.indexOf(r);if(i<0)return;U.ret.splice(i,1);zn('br_praskne','retez',{x:r.ax,z:r.az});if(!C.sim)for(let i=1;i<8;i++)C.jiskry(r.ax+(r.bx-r.ax)*i/8,1,r.az+(r.bz-r.az)*i/8,3,'#cdbfa8',9)}
+function napni(ax,az,bx,bz,k){const U=stav();if(hypot(bx-ax,bz-az)<3)return;U.ret.push({ax,az,bx,bz,k});if(U.ret.length>STROP_R)U.ret.shift();ruch('br_napne',{x:(ax+bx)/2,z:(az+bz)/2})}
+function pretrhni(r){const U=stav(),i=U.ret.indexOf(r);if(i<0)return;U.ret.splice(i,1);ruch('br_praskne',{x:r.ax,z:r.az});if(!C.sim)for(let i=1;i<8;i++)C.jiskry(r.ax+(r.bx-r.ax)*i/8,1,r.az+(r.bz-r.az)*i/8,3,'#cdbfa8',9)}
 const uCary=(r,o)=>{const dx=r.bx-r.ax,dz=r.bz-r.az,t=((o.x-r.ax)*dx+(o.z-r.az)*dz)/(dx*dx+dz*dz||1);return t<.06||t>.94?99:hypot(r.ax+dx*t-o.x,r.az+dz*t-o.z)};
 function retezy(dt){const G=C.G,h=G.h,U=G.arU;if(U?.p!==G.patro||!U.ret.length||!G.boj||G.boj.kon)return;for(const r of[...U.ret]){if(h.sk<=0&&uCary(r,h)<.42){h.vx*=Math.exp(-26*dt);h.vz*=Math.exp(-26*dt);if(!(r.zv>G.t)){r.zv=G.t+.6;ruch('retez',h);r.ot=.4}}else if(h.sk>0&&uCary(r,h)<.42)r.ot=.4;r.ot=max(0,(r.ot||0)-dt);
   const e=G.boss;if(e&&!e.dead&&e.st=='beh'&&uCary(r,e)<e.r*.6){G.merU?.('boss přes řetěz');pretrhni(r);drt(e,.03,e.a,2.1);return}

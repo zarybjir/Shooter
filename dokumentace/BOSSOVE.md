@@ -42,19 +42,19 @@ Vzor je Řezník (`brez`). Cíl souboje: 60 až 90 vteřin, tři fáze, síň se
 Ve třetí fázi útoky navazují v pěti známých pořadích (`rady`) a po posledním zůstane Řezník téměř dvě vteřiny odkrytý.
 
 ## Ruchy, které čekají na zvuk
-Hra je už spouští. Jakmile přibudou do `RUCHY` v hudbaRuchy.js pod tímto jménem, použijí se samy, do té doby zní náhradní.
+Hra je už spouští. Stačí recept stejného jména v `nastroje/strelba/recepty2.py`. Dokud nahrávka není, zahraje se náhrada z `NAHR` ve strelba.js.
 
 | Jméno | Kdy | Náhradní |
 |---|---|---|
-| `br_tah` | řetěz tažený za zdí, čtyřikrát, pokaždé blíž | `retez` |
+| `br_tah` | řetěz tažený za zdí, čtyřikrát, pokaždé blíž | `pr_brez_ret` |
 | `br_svice` | zhasínající svíčky, čtyřikrát během vteřiny | `udus` |
 | `br_stena` | rána do zdi zevnitř, třikrát, pokaždé silnější | `kamen` |
 | `br_proraz` | stěna povolí, vrchol příchodu | `zbor` |
-| `br_hod` | hák letí na řetězu | `retez` |
+| `br_hod` | hák letí na řetězu | `pr_brez_ret` |
 | `br_zasek` | hák se zakousne do kamene a řetěz se napne | `kamen` |
 | `br_prask` | sloup naštípnutý | `kamen` |
 | `br_pada` | sloup se láme a začíná padat (0,5 až 0,85 s do dopadu) | `zbor` |
 | `br_dopad` | sloup dopadne | `lustr` |
-| `br_napne` | řetěz zůstane napnutý mezi sloupy | `retez` |
+| `br_napne` | řetěz zůstane napnutý mezi sloupy | `pr_brez_ret` |
 | `br_praskne` | napnutý řetěz praskne, když přes něj Řezník upadne | `retez` |
 | `br_pusti` | hák mu vypadne z ruky, když klesne na kolena | `cink` |
