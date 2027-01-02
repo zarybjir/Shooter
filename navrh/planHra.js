@@ -101,7 +101,7 @@ function krok(dw){const G=C.G,h=G.h;if(!jede())return;svit(dw);zij(dw);usi();
  const m=G.mist[S.mist(h.x,h.z)];
  if(m&&m!=G.m&&!uzavreno()){for(const b of G.body)if(b.uz&&b.m==m)b.uz=1;G.m=m;if(!m.vid){m.vid=m.zn=1;if(!m.svit)rozsvit(m,h.x,h.z);if(m.mn&&m!=G.mist[0]&&!(G.boj&&!G.boj.kon))C.ui.nadpis(m.mn)}for(const q of m.dv)if(!q.tajna)(q.a==m?q.b:q.a).zn=1;C.ui.mapaK?.()}
  // síň bosse se zavře, až je hrdina dál od brány
- if(m&&m.stav=='nova'&&m.typ=='boss'&&!uzavreno()&&S.brany.every(g=>g.m!=m||hypot(g.x-h.x,g.z-h.z)>4.2)){for(const q of[...G.akt])uspi(q);if(G.boj)konec();G.boj=null;KB().zacniBoj(m)}
+ if(m&&m.stav=='nova'&&m.typ=='boss'&&!uzavreno()&&S.brany.every(g=>g.m!=m||hypot(g.x-h.x,g.z-h.z)>(C.rz.odBrany(G.bossK)||4.2))){for(const q of[...G.akt])uspi(q);if(G.boj)konec();G.boj=null;KB().zacniBoj(m)}
  // kdo porazil bosse, nesmí zůstat zavřený, i kdyby se k němu dostal jinudy
  for(const g of S.brany)if(g.zam&&g.m.typ=='boss'&&g.m.stav=='hotovo'){g.zam=0;KB().zav(g,0);if(P().ostrov)most();ruch('mriz');C.ui.mapaK?.()}
  for(const g of S.brany)if(g.zkratka&&g.zam){const d=hypot(g.x-h.x,g.z-h.z);if(d<3){if(m==g.zkratka){g.zam=0;KB().zav(g,0);ruch('mriz');C.ui.vzal('Shortcut open')}else if(!(G.plT>G.t)){G.plT=G.t+4;C.ui.vzal('Barred from the other side')}}}
