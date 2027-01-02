@@ -54,6 +54,8 @@ list(b,t,q,a,c){F.list.dej(q.x,q.y+.12*sin(t*6+b.orb*3),q.z,1.15*b.r/.3*(C.fp?.7
 sekr(b,t,q,a,c){const r=min(2.4,1.75*b.r/.42),u=t*24*(b.zp?-1:1);P.hrob.sekr.dej(q.x,q.y,q.z,r*(C.fp?.7:1),PI/2,u,0);P.hrob.sekr.it?.setXYZW(P.hrob.sekr.i-1,.75,.85,.95,.22);vir(q,.5*r,u,'#dfe8ee',.6*hus);stin(q.x,q.z,.5)},
 ton(b,t,q,a,c,pr){const r=.45+pr*.5;E().ch.dej(1,q.x,q.y,q.z,r*1.5,.6,0,.9);for(const o of[0,.42])X.oblouk.dej(q.x-sin(a)*(r+o),q.y,q.z-cos(a)*(r+o),r*(1-o*.5)*1.1,1,r*(1-o*.5)*1.1,0,a-PI/2,0,o?c:'#eafaf6',(.55-o*.7)*hus)},
 odr(b,t,q,a){ocas(q,a,2.2,C.fp?.035:.075,'#ffd78a')},
+// kámen vyražený palicí ze země
+kamen_(b,t,q,a){F.bomba.dej(q.x,q.y,q.z,.5,t*13,a,t*7);F.bomba.it?.setXYZW(F.bomba.i-1,1.5,1.3,1.1,.2);stin(q.x,q.z,.3)},
 // letící sek zbraní nablízko (duše a proměněný meč)
 rez(b){C.nabO.rez(b,sv)}};
 function strela(b,t){const a=atan2(b.vx,b.vz),s=b.s,ty=b.typ,pr=1-b.t/(b.m||1),q=misto(b,t,ty=='mina'?1.3*(1-pr)+4*b.lh*pr*(1-pr):ty=='cibule'&&b.leti>0?1.3*b.leti/.3+sin((1-b.leti/.3)*PI)*.9:undefined);q.v=hypot(b.vx,b.vz);const c=b.duch&&b.duch!==1?b.duch:b.hori?'#ff9a4a':s?(b.w?.id=='dvoj'&&b.odpal===false?s.bar2:s.bar):'#ffd8a8';if(b.hori&&R()<.4)C.kour(q.x,q.y,q.z,1,.2,'#ff8a1a',1);

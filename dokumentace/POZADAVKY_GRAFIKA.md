@@ -237,6 +237,29 @@ Svatební stuha, relikvie Wedding ribbon. Visí z ramene vzadu, sdílí místo s
 A faded ivory wedding ribbon tied into a flat bow with two long torn tails, a small withered white flower in the knot, yellowed lace edges. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
 ```
 
+### Střepiny zbraní (pravidla v `navrh/rady.js`)
+Zbraně nově zraňují i tím, co z nepřítele zbylo. Náhradní tvar je dnes žebro (`P.hrob.zebro`) a litinová koule (`F.bomba`), ve hře platí už teď, model je jen doladí.
+
+**1. Kostěná střepina** (priorita 2)
+- Použití: letí z rozbitého nepřítele do dalších (Shotgun od začátku, Bone rifle a Headsman’s sword od stupně II). Bývá jich na obraze do 30 naráz a letí třetinu vteřiny, rozhoduje jen obrys a světlost.
+- Cesta: `navrh/modely/svet/strepina_kosti.glb`
+- Rozměry a orientace: délka .45 podél +Z (hrot dopředu), šířka .14, střed v počátku
+- Technicky: do 120 trojúhelníků, jedna textura do 256 px, bez vlastního světla
+
+```text
+A single broken shard of old human long bone, sharp splintered point at one end, jagged hollow break with dark marrow at the other, pale ivory with grey-brown stains. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail. Single isolated object, very low poly game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+**2. Kámen z otřesu** (priorita 3)
+- Použití: Tombstone maul od stupně II vymrští ze země sedm kamenů do kruhu.
+- Cesta: `navrh/modely/svet/kamen_otres.glb`
+- Rozměry a orientace: průměr .3, střed v počátku
+- Technicky: do 100 trojúhelníků, jedna textura do 256 px
+
+```text
+A single rough chunk of broken grave paving stone with one flat worn face and damp soil clinging to the others, cold grey with brown earth. Dark gothic graveyard world, realistic hand-sculpted detail. Single isolated object, very low poly game-ready PBR, clean silhouette, no ground plane, no background, no text.
+```
+
 ### Efekty, které v boji kazí obraz
 
 Čitelnost útoků nepřátel řeší Claude, tohle je vzhled vlastních zbraní, kouzel a podlahy. Snímky jsou z herní kamery shora v síni bosse Katedrály (obrazovka 1280 × 800, výřez 1 : 1). Stejný záběr po změně: `node nastroje/prehled.cjs <port> <předpona> sekund jen=svice` (sady `zbrane`, `sekund`, `evo`, `kouzla`, `palba`).
