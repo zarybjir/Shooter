@@ -54,3 +54,23 @@ Obrazový koncept. Horní záběr zpoza hrobníka ukazuje měřítko stavby, spo
 - Kresba zjednodušuje dlažbu. Ponechat pět kružnic a 24 značek z [katedrala.js](../navrh/katedrala.js). Poloměr krajní kružnice je 10,75 herní jednotky.
 - Novým návrhem jsou především dvě truchlící postavy. Nejdřív vyzkoušet jediný model u obou pilířů, natočený vždy do středu. Sokly držet mimo průchozí plochu. Nezakrývat boční průchody ani měnit kolize.
 - Při nízké kvalitě zachovat siluety a kontrast podlahy i bez světelných paprsků. Porovnat snímky v obou kamerách před přidáním dalších dekorací.
+
+## 03 / Kostnice – žebra klenby
+
+![Kostnice od vstupu a z herní výšky](kostnice-01.png)
+
+Hlavní průchod připomíná klíčovou dírku. Zvon visí v jejím obrysu. Žebra vedou oči do hloubky. Lavice a drobné kosti zůstávají u stěn.
+
+První krok využívá stávající výklenky v [zdi.js](../navrh/zdi.js). Kostěné oblouky patří nad výklenky s lebkami. Velká klenba a závěsný lustr jsou návrhy pro další modelování. Shora skrýt vysoké části, které zakrývají boj.
+
+## 04–06 / Tři krajiny
+
+![Hřbitov, morová čtvrť a říše smrti shora dolů](krajiny-01.png)
+
+| Místo | Vodítko pro hráče | Co nechat volné |
+| --- | --- | --- |
+| Hřbitov | Studená modrošedá cesta, starý dub se zvonem u rozcestí, jediná lucerna mezi kořeny. | Mezeru mezi oběma větvemi cesty. Náhrobky sdružovat po stranách. |
+| Morová čtvrť | Příčně odstavený pohřební vůz a světlé kříže na dveřích. Okrová mlha oddělí zadní domy. | Střed náměstí. Prádlo nesmí shora zakrýt hrdinu. |
+| Říše smrti | Prasklý zvon ze světlého kamene se vznáší nad cestou. Věže visí obráceně v temnotě. | Obrys okraje mostu. Zlato ponechat jen ve spárách kamene. |
+
+Hřbitov je návrh úpravy existujícího prostředí. Poslední dva obrazy jsou studie možných lokací. Nezakládají nová patra. Všechny tři kompozice ověřit ze skutečné výšky herní kamery.
