@@ -91,5 +91,5 @@ let pos=null;
 function krok(dt){const G=C.G,e=G.boss;AR.krok(dt);if(pos&&pos.G!=G)pos=null;
  if(e?.k=='brez'&&!e.dead){if(e.klek>0){if(!e.klN){/* pustí, co držel, a okolí ztichne */e.klN=1;uvolni(e);const a=e.a+.6;AR.odloz('hak',e.x+sin(a)*2.6,e.z+cos(a)*2.6,a+1.2);ruch('br_pusti',e);ruch('retez',e);AR.sero(.3,1);e.ticho=1;for(const f of G.foes)if(f!=e&&!f.dead&&!f.boss){f.st='omr';f.t=e.klek+1}}pos={G,x:e.x,z:e.z}}
   else{if(e.klN){e.klN=0;e.ticho=0;AR.rozsvit(e.x,e.z,.74)}pos=null;if(e.hk){if(G.prom||e.st=='omr'&&e.hk.st!='zpet'&&e.hk.st!='sloup'){if(!e.hk.obr)e.hk=null}else krokHaku(e,dt)}else if(e.hkP&&e.st!='nap'){e.hkP.ho=1;e.hkP.t=-9;e.hkP=null}}}
- else if(pos){/* pohřbený: od jeho hrobu se po síni znovu rozhoří světla */AR.rozsvit(pos.x,pos.z,1);ruch('zvonek');pos=null}}
+ else if(pos){/* pohřbený: od jeho hrobu se po síni znovu rozhoří světla */AR.zapis();AR.rozsvit(pos.x,pos.z,1);ruch('zvonek');pos=null}}
 return C.rz={ai,krok,zacni,prichod,strzeni,zatni,hod,ma:k=>!!PRICHOD[k],odBrany:k=>PRICHOD[k]?.odBrany||0}}
