@@ -53,12 +53,12 @@ const T={};
 // s.n požehnané rány jako podíl zásobníku (1 = celý), s.o ostří lopaty 0 až 1, s.v vzepětí po pohřbu
 T.hrobnik={
 boj(){S().n=max(S().n||0,0)},
-lopata(){const s=S();s.os=s.o||0},
-lopN(){return 1+1.1*(S().os||0)},
+lopata(){const s=S();s.os=s.o||0;if(boj())C.G.h.scd*=.8},
+lopN(){return 1+1.5*(S().os||0)},
 hitLop(e){const h=C.G.h,s=S(),w=C.zb(),prv=s.sh!==h.sh;if(!prv){s.n=min(1,(s.n||0)+.1);return}s.sh=h.sh;const b=s.n||0;s.n=min(1,b+.45);if(!mel(w)){w.nab=min(max(w.nab,w.s.nab),w.nab+Math.ceil(w.s.nab*.34));w.pre=0}umi();hot('nabito',b<.9&&s.n>=.9?1.4:.7);
  if((s.os||0)>.95){const a=atan2(e.x-h.x,e.z-h.z);ruch('udus');C.stopni(.045);C.otres(.5,a);if(u('hr_vyb'))C.G.casy.push({t:.05,f:()=>C.vybuch(e.x,e.z,2.1,4.5*sl(),{c:'#a9ecc2'})});if(u('hr_stit')&&!(s.stT>C.G.t)){s.stT=C.G.t+8;h.stit=max(h.stit||0,1);ruch('cink')}if(u('hr_vln'))vlna(h,4)}s.o=0},
 poprava(e){this.hitLop(e)},
-vystrel(w){const s=S();s.poz=0;if(!(s.n>0)||!boj())return 1;s.poz=1;s.n=max(0,s.n-1/max(1,w.s.nab));if(s.n<.02){s.n=0;if(u('hr_kri'))w.prv=1}s.zab=C.G.t+.5;jiskra();return 1.5},
+vystrel(w){const s=S();s.poz=0;if(!(s.n>0)||!boj())return 1;s.poz=1;s.n=max(0,s.n-1/max(1,w.s.nab));if(s.n<.02){s.n=0;if(u('hr_kri'))w.prv=1}s.zab=C.G.t+.5;jiskra();return 1.65},
 zasah(e,b,kr,w){const h=C.G.h,s=S();if(!jeho(b,w)||D(e,h)>5.6&&!u('hr_mis'))return;const q=min(.3,w.s.kad*.62/(w.s.ks>2?w.s.ks*.45:1)),b0=s.o||0;s.o=min(1,b0+q);h.scd-=q*.7;if(b0<1&&s.o>=1){ruch('cink');C.chvej?.(0,.5,50);s.leT=C.G.t}},
 zabiti(e,a,o){const s=S();if(u('hr_dus')&&s.zab>C.G.t&&!o.lop)s.n=min(1,(s.n||0)+2/max(1,C.zb().s.nab))},
 pohrbeno(n,c){const s=S();if(!c||!boj())return;s.v=s.vM=4*(u('hr_vze')?2:1);if(u('hr_zne'))s.n=1;hot('nabitoS',1.2)},
@@ -103,7 +103,7 @@ dokonale(w){const s=S();if(!boj())return;radit(s.prv&&u('ps_dva')?2:1);s.prv=0;i
 dokonaly(){if(u('ps_usk')&&boj())radit(1)},
 vystrel(w){const G=C.G,s=S(),g=s.g||0;let m=1;if(w.nab<=0){s.po=G.t+max(.35,w.s.t);m*=1+.08*g;if(u('ps_pos')&&g>=3)w.prv=1}if(u('ps_max')&&g>=5&&boj()&&(s.vN=(s.vN||0)+1)%3==0)G.casy.push({t:.05,f:()=>C.salva(w,G.h.a,.8)});return m},
 zabiti(e,a,o){const s=S(),w=C.zb();if(s.po>C.G.t&&C.strz?.w==w&&boj()){s.po=0;radit(1);if(u('ps_zab')&&w.pre>0){w.pre=0;w.nab=w.s.nab;ruch('nabito')}}},
-tempo(){return 1+.07*(S().g||0)},beh(){return 1+.035*(S().g||0)},prebiti(){return 1+.05*(S().g||0)},
+tempo(){return 1+.09*(S().g||0)},beh(){return 1+.035*(S().g||0)},prebiti(){return 1+.05*(S().g||0)},
 zraneni(){if(boj())radit(u('ps_ran')?-1:-2)},
 krok(dt){const s=S(),w=C.zb();if(w.pkZ!==s.pkZ){const prv=s.pkZ===undefined&&s.pkW!==w;s.pkZ=w.pkZ;if(!prv&&s.pkW===w&&!u('ps_min')&&boj())radit(-1);s.pkW=w}if(s.g>0&&(s.gt-=dt*(boj()?1:.5))<=0){s.g--;s.gt=3;s.gT=C.G.t;s.gS=-1}}};
 // ---------- Bell ringer: dozvuk ----------
@@ -132,7 +132,7 @@ const ziv=()=>{const D_=C.G.D,l=Object.keys(PRVKY).filter(k=>D_[k]>0);for(const 
 const dalsi=()=>{const s=S(),l=ziv();s.zi=((s.zi??-1)+1)%l.length;if(l[s.zi]==s.z)s.zi=(s.zi+1)%l.length;s.z=l[s.zi];s.dz=l[(s.zi+1)%l.length];s.zT=C.G.t};
 // přidá nepříteli živel: nový značku udělá, stejný prodlouží, jiný ji zažehne
 function prvek(e,z,q=1){const t=C.G.t;if(!ziva(e)||e.zik>t||e.k=='lihen'&&0)return;if(!e.zn||!(e.znT>t)){e.zn=z;e.znT=t+7;e.znN=1;e.znP=t;return}if(e.zn==z){e.znT=t+7;if(u('vd_tri')&&t-e.znP>.5&&e.znN<3){e.znN++;e.znP=t}return}const a=e.zn,n=e.znN;e.zn=null;e.zik=t+(e.boss?1.6:.7);zazeh(e,a,z,q*(1+.3*(n-1)))}
-function zazeh(e,a,b,q,zn){const G=C.G,h=G.h,s=S(),{x,z}=e,k=[a,b].sort().join('+'),d=q*sl()*(1+C.stat('zivly')/120),r=u('vd_obl')?1.34:1,A=atan2(x-h.x,z-h.z),sil=max(1,sl());umi();
+function zazeh(e,a,b,q,zn){const G=C.G,h=G.h,s=S(),{x,z}=e,k=[a,b].sort().join('+'),d=.72*q*sl()*(1+C.stat('zivly')/120),r=u('vd_obl')?1.34:1,A=atan2(x-h.x,z-h.z),sil=max(1,sl());umi();
  if(!(G.vdP||(G.vdP={}))[k]){G.vdP[k]=1;C.ui.vzal?.(DVOJE[k])}if(!(s.ruT>G.t)){s.ruT=G.t+.05;C.chvej?.(.55,.5,80)}if(!C.sim)C.syO?.zazeh(e,a,b);
  if(k=='mraz+ohen'){C.vybuch(x,z,2.5*r,5.4*d,{c:'#cfeaf5'});if(!C.sim)C.kour(x,.8,z,12,1.1,['#e8f4f8','#b8d0da','#dfe9ee'],6)}
  else if(k=='mor+ohen'){C.vybuch(x,z,1.9*r,3.4*d,{c:'#d2ff6a'});for(const f of kol(e,3.1*r)){f.oh=max(f.oh||0,6);f.oht=2.8;f.ohS=max(f.ohS||1,sil)}for(let i=0;i<5;i++)G.ohne.push({x:x+cos(i*1.26)*1.3*r,z:z+sin(i*1.26)*1.3*r,t:1.8,d:5})}
@@ -173,7 +173,7 @@ haky.vybuch=(x,z,r,d,o)=>{const t=T[C.G.rem],w=C.zb();if(!t?.zasah||o.zly||!o.s|
 // kouzla, která sama nesou živel
 const KZ={led:'mraz',ohen:'ohen',mor:'mor'};
 return{haky,T,S,kusu,styl:()=>STYL[C.G.rem],prvek,vsad,cenaS,doba,zni,nej:NEJ,maxK:MAXK,
- zarK:()=>C.G.rem=='zvonik'&&C.G.h&&!C.G.dvur&&zni()?.4:1,cd:()=>C.G.rem=='vdovec'?.75:1,
+ zarK:()=>C.G.rem=='zvonik'&&C.G.h&&!C.G.dvur&&zni()?.4:1,cd:()=>C.G.rem=='vdovec'?.8:1,
  kouzlem(id,tref){if(C.G.rem!='vdovec'||!KZ[id])return;for(const e of tref)if(!e.dead)prvek(e,KZ[id],1.25)},
  // rada v prvním boji: kdy ji ukázat a kdy už ji hráč umí
  rad(){const G=C.G,h=G.h,s=S(),r=G.rem,bl=d=>G.foes.some(e=>ziva(e)&&D(e,h)<d);return r=='posel'?C.zb().pre>0&&C.zb().s.pre>=.3:r=='zvonik'?s.kon>G.t:r=='vdovec'?G.foes.some(e=>e.zn):r=='kramar'?G.mince>=cenaS(1)&&bl(9):r=='medium'?!!G.sbor?.length:bl(4)},umi(){return C.G.rem=='medium'?S().posN>0:(C.G.syN||0)>0},

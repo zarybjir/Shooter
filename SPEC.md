@@ -61,7 +61,7 @@ Všech sedm povolání má vlastní strom, kouzla, břemena a svíce a k tomu je
 - **Digger:** bijec. Lopata ho přitáhne k cíli, zásahy zblízka lepí na kabát hlínu, která tlumí rány. Třetí úder v řadě ji celou spotřebuje v drtivou ránu. Odražený zlatý útok řadu doplní.
 - **Messenger:** střelec. Dokonalé přebití a zabití poslední ranou řadí vyšší převod (až pět): rychlejší palba i nohy. Minutí a zranění řadí dolů.
 - **Bell ringer:** rytmus. Sekundární útok doznívá a v době (1,5 s) jde za zlomek ceny vypustit další, až třikrát po sobě. Zasažení nepřátelé znějí a v každé době si rozdělí zranění.
-- **Widower:** mág. Zbraň nese jeden živel, úskok nebo přebití ho změní. Druhý živel na označeném nepříteli značku zažehne, šest dvojic má šest různých účinků. Kouzla má o čtvrtinu dřív.
+- **Widower:** mág. Zbraň nese jeden živel, úskok nebo přebití ho změní. Druhý živel na označeném nepříteli značku zažehne, šest dvojic má šest různých účinků. Kouzla má o pětinu dřív.
 - **Peddler:** hazard. Mincemi vsadí na další vteřiny: silnější rány ve třech stupních, každé zabití vrací, zásah sázku zruší. Za dost zabití přijde najatá pomoc.
 - **Medium:** vyvolávač. Kdo poblízku padne, vstane jako duch (nejvýš tři, se stromem pět) a bije toho, koho bije hráč. Povel je pošle na cíl, druhý je rozpustí ve výbuchu. Pohřbený se vrátí silnější.
 
