@@ -25,7 +25,7 @@ drobek(e,dt,d,a,c){const G=C.G,h=G.h;
  else{e.wx=sin(e.a)*12;e.wz=cos(e.a)*12;e.y=sin((1-e.t/.24)*PI)*.7;if(d<1.05&&h.sk<=0){if((G.drz||0)<2+(G.vi>7)&&!(e.drT>G.t)){e.drT=G.t+5;G.drz=(G.drz||0)+1;e.st='drz';e.t=1.3;e.zas=0;e.ua=a+PI;ruch('kosti');return}if(!e.zas){e.zas=1;C.uder(e)}}if(e.t<=0){e.y=0;e.zas?odd(e,.45):naZada(e,1.1)}}},
 // Krysy: běží v řadě za první. Řada se dá uhnout i prostřelit, bez první se převalí.
 krysa(e,dt,d,a,c){const p=e.predK;e.ut2=(e.ut2||0)-dt;
- if(e.st=='jde'){let b=e.ut2>0?a+PI*.75*e.sm:d<6&&c.vol?a+.8*e.sm*min(1,d/5)*max(0,1-e.cek):c.sm+(p?0:kleste(e,d,c)),v=e.v;if(p&&d>2.6&&!(e.ut2>0)){const x=p.x-sin(p.a)*.5-e.x,z=p.z-cos(p.a)*.5-e.z,l=hypot(x,z);if(l<7&&C.ce.volno(e.x,e.z,p.x,p.z,.35)){b=atan2(x,z);v*=l>1.2?1.3:l>.7?1:.6}}e.a+=uh(b-e.a)*min(1,dt*9);jdi(e,e.a,v);if(e.t<0&&d<2.8&&c.hz&&c.vi&&!(e.ut2>0))nap(e,.5,2.6,false,'kous')}
+ if(e.st=='jde'){let b=e.ut2>0?a+PI*.75*e.sm:d<6&&c.vol?a+.8*e.sm*min(1,d/5)*max(0,1-e.cek):c.sm+(p?0:kleste(e,d,c)),v=e.v;if(p&&d>2.6&&!(e.ut2>0)){const x=p.x-sin(p.a)*.5-e.x,z=p.z-cos(p.a)*.5-e.z,l=hypot(x,z);if(l<7&&prujezd(e,p.x,p.z)){b=atan2(x,z);v*=l>1.2?1.3:l>.7?1:.6}}e.a+=uh(b-e.a)*min(1,dt*9);jdi(e,e.a,v);if(e.t<0&&d<2.8&&c.hz&&c.vi&&!(e.ut2>0))nap(e,.5,2.6,false,'kous')}
  else if(e.st=='nap'){toc(e,pred(e),dt,e.t>.14?16:0);if(e.t<=0){e.st='utok';e.t=.2}}else{e.wx=sin(e.a)*13.5;e.wz=cos(e.a)*13.5;if(!e.zas&&d<.95){e.zas=1;C.uder(e)}if(e.t<=0){e.sm=p?p.sm:-e.sm;e.ut2=.9;vol(e,.9)}}},
 // Netopýr: nutí k pohybu, na stojícího nalétají jeden za druhým z různých stran.
 netopyr(e,dt,d,a,c){e.y=1.5+sin(e.f*.35)*.18;if(e.st=='jde'){if(stoji>.7&&d<8)e.t-=dt*1.6;const b=!c.vol?c.sm:d>6?a+.35*e.sm:d<3.2?a+PI*.7*e.sm:a+max(.35,1.5-e.cek*1.1)*e.sm;e.a+=uh(b-e.a)*min(1,dt*5);jdi(e,e.a);if(e.t<0&&d<7&&c.hz)nap(e,.6,6,false,'nalet')}
@@ -73,14 +73,16 @@ const CHRAN=new Set(['doktor','mnich','zvonik','vdova','varhanik','svicnik']);
 const trhl=(e,x,z)=>{const n=e.elit?5:3;for(let j=0;j<n;j++){const b=e.a+(j-(n-1)/2)*.55;for(let i=1;i<6;i++)lah('trh',x+sin(b)*i*1.35,z+cos(b)*i*1.35,.16+i*.085,{r:.85})}ruch('kamen')};
 // ---------- společné děje ----------
 // Kleště: horda neběží v jednom chumlu. Třetina jde rovnou, ostatní obejdou hrdinu z obou stran rychleji, takže dorazí naráz a jedním směrem je nevystřílí.
-const kleste=(e,d,c)=>{e.krid??=[0,1,-1][(e.sk!=null?C.G.krdN=(C.G.krdN||0)+1:R()*3|0)%3];if(!e.krid||!c.vol||d<3.6||d>15)return 0;e.pliT=0;const u=e.krid*min(1.15,(d-2.6)*.3),b=c.sm+u;if(!C.ce.volno(e.x,e.z,e.x+sin(b)*2.2,e.z+cos(b)*2.2,.45))return u*.3;return u};
+// je tudy volno? ptá se osmkrát za vteřinu, ne v každém kroku
+const prujezd=(e,x,z)=>{if(!(e.prjT>C.G.t)){e.prjT=C.G.t+.12;e.prjV=C.ce.volno(e.x,e.z,x,z,.42)}return e.prjV};
+const kleste=(e,d,c)=>{e.krid??=[0,1,-1][(e.sk!=null?C.G.krdN=(C.G.krdN||0)+1:R()*3|0)%3];if(!e.krid||!c.vol||d<3.6||d>15)return 0;e.pliT=0;const u=e.krid*min(1.15,(d-2.6)*.3),b=c.sm+u;return prujezd(e,e.x+sin(b)*2.2,e.z+cos(b)*2.2)?u:u*.3};
 // koho zvoník může vzbudit
 const lezi=e=>(C.G.mrt||[]).filter(m=>!m.pryc&&!m.od&&!m.sb&&!m.lout&&m.t>.1&&D(m,e)<POHREBNI),
 // zvoní někdo poblíž? Pak zůstávají ležet i malí a dají se vzbudit, každý jednou
 zvoni=e=>C.G.foes.find(f=>f.k=='zvonik'&&!f.dead&&!(f.sn>0)&&!f.jam&&D(f,e)<POHREBNI+2);
 // nápřah, který není útok: postava se nezbarví a nikdo ho nemusí uskočit
 const povel=(e,ut,t)=>{e.st='nap';e.ut=ut;e.t=e.nt=t;e.zl=false;e.dos=0;e.zas=0;e.povl=1;e.i=0};
-const srazit=e=>{omr(e,1.5);e.odkr=C.G.t+1.5;e.kx*=.3;e.kz*=.3;ruch('pad');if(!C.sim)C.kour(e.x,.2,e.z,3,.4,['#8a8074','#5d564d'],3)};
+const srazit=e=>{omr(e,1.5);e.odkr=C.G.t+1.5;if(!e.le){e.kx*=.3;e.kz*=.3}ruch('pad');if(!C.sim)C.kour(e.x,.2,e.z,3,.4,['#8a8074','#5d564d'],3)};
 function vybuch(x,z,r){for(const e of C.G.foes)if(e.k=='netopyr'&&zivy(e)&&hypot(e.x-x,e.z-z)<r*2+1.5)srazit(e)}
 // běží místo AI druhu, dokud trvá povel
 function zvlast(e,dt,d,a){if(!e.povl)return false;if(e.st!='nap'){e.povl=0;return false}const G=C.G;toc(e,a,dt,5);e.wx=e.wz=0;e.kyv=(e.kyv||0)*Math.exp(-3*dt);
@@ -89,7 +91,7 @@ function zvlast(e,dt,d,a){if(!e.povl)return false;if(e.st!='nap'){e.povl=0;retur
  // povel vůdce: houf na chvíli ztichne a pak vyrazí naráz
  if(e.t<=0){e.povl=0;ruch(e.k=='pes'?'vyti':'boss',e);for(const f of houf(e)){f.rozk=G.t+2.8;f.ztich=0;f.pliT=0;f.roz=.5;f.cek=max(f.cek||0,1.2);f.t=min(f.t,.1+R()*.5)}vol(e,.5)}return true}
 const houf=v=>C.G.foes.filter(f=>f!=v&&zivy(f)&&!f.boss&&!f.elit&&!NARAMNE.has(f.k)&&D(f,v)<11);
-function povely(){const G=C.G,h=G.h;for(const v of G.foes){if(!v.elit||v.boss||!(v.vud||v.straz)||!zivy(v)||v.st!='jde'||!v.vi||D(v,h)>14)continue;v.povT??=G.t+1.6+R();if(v.povT>G.t||v.k=='zvonik'&&lezi(v).length)continue;const l=houf(v);if(l.length<3){v.povT=G.t+2;continue}v.povT=G.t+8.5+R()*2;povel(v,v.k=='pes'?'vyti':'povel',.95);ruch('vrceni',v);for(const f of l)f.ztich=G.t+.95}}
+function povely(){const G=C.G,h=G.h;for(const v of G.foes){if(!v.elit||v.boss||!(v.vud||v.straz)||!zivy(v)||v.st!='jde'||!v.vi||D(v,h)>11.5)continue;v.povT??=G.t+.3;/* první povel padne dřív než první útok */if(v.povT>G.t||v.k=='zvonik'&&lezi(v).length)continue;const l=houf(v);if(l.length<3){v.povT=G.t+2;continue}v.povT=G.t+8.5+R()*2;povel(v,v.k=='pes'?'vyti':'povel',.95);ruch('vrceni',v);for(const f of l)f.ztich=G.t+.95}}
 // řada krys: každá běží za předchozí, nejvýš šest v řadě
 let ridN=0;function rady(){const l=C.G.foes.filter(e=>e.k=='krysa'&&zivy(e));if(!l.length)return;if(l.length<3){for(const e of l)e.predK=null;return}for(const e of l)e.rid??=++ridN;l.sort((a,b)=>a.rid-b.rid);l.forEach((e,i)=>e.predK=i%6?l[i-1]:null)}
 let tR=0;
@@ -111,6 +113,7 @@ function zasah(e,d,a,k,o){const G=C.G;if(o.tik||e.boss)return d;if(e.odkr>G.t){d
 function rana(e,d,a,k,o){const G=C.G;if(o.tik||e.boss)return;
  if(e.lopO){e.lopO=0;e.zada=0;omr(e,e.elit?.9:1.5);ruch('zlomek');return}
  if(e.sval){e.sval=0;e.kx+=sin(a)*7;e.kz+=cos(a)*7;omr(e,1.15);e.odkr=G.t+1.15;ruch('sykot',e);return}
+ if(e.k=='netopyr'&&o.lop){srazit(e);return}
  if(e.k=='pavouk'&&(o.lop||o.krit)&&(e.st=='nap'||e.st=='odd'))prevrat(e);
  // kritický zásah: každého vyvede z míry jinak, a je to na něm vidět
  if(o.krit)KRIT[e.k]?.(e)}
