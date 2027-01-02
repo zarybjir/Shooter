@@ -186,6 +186,55 @@ Nasazená relikvie: zvonek na rameno.
 Small cracked bronze hand bell with a leather strap, meant to hang from a coat shoulder. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
 ```
 
+## 3b. Zbraně nablízko
+
+Složka `navrh/modely/zbrane/`, do 7 tisíc trojúhelníků, textura 1024, do 1 MB, bez kostry a bez animací, jedna síť s jedním materiálem. Zbraň stojí svisle: rukojeť nahoře (+Y), čepel nebo hlava dole (-Y), ostří míří do stran po ose Z, naplocho je po ose X. Nic se na modelu nedoplňuje: žádná ruka, stojan, řetěz ani podstavec. Velikost ani střed řešit netřeba, hra si model srovná podle náhradního tvaru (`zbraneGlb.js`). Nakonec přidej název souboru do `navrh/modely/seznam.json`.
+
+### `mec.glb`
+Popravčí meč (Headsman’s sword).
+
+Obrázek:
+
+```text
+Product photo of one medieval executioner’s sword, hanging vertically with the grip at the top and the blade straight down, seen from the broad flat side, centred, whole weapon in frame, plain mid-grey background, soft even light. Wide straight double-edged blade with parallel edges and a blunt, squared-off rounded end without a point, two shallow fullers, three small round holes near the end, a small worn brass cross inlaid below the guard. Plain straight iron crossguard with slightly flared ends, long two-handed grip wrapped in cracked dark leather, disc-shaped iron pommel with a brass rim. Old cold steel with nicks and faint rust near the guard, no blood, no gems, no runes, no glow.
+```
+
+Meshy (obrázek → model):
+
+```text
+Medieval executioner’s sword, broad straight blade with a blunt rounded end and no point, two fullers, three small holes near the end, straight iron crossguard, long leather-wrapped two-handed grip, disc pommel. Thin sharp edges, flat blade, symmetrical. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+### `palc.glb`
+Náhrobní palice (Tombstone maul).
+
+Obrázek:
+
+```text
+Product photo of one heavy two-handed maul made from a gravestone, standing vertically with the handle at the top and the head at the bottom, seen from the side, centred, whole weapon in frame, plain mid-grey background, soft even light. The head is a small weathered limestone headstone lying on its side: a rounded arch on one end and a broken flat foot on the other, a worn carved cross and a few illegible lines on the broad faces, chipped corners, a little dry moss in the cracks. Two wide forged iron straps with rivets clamp the stone to a thick oak handle with iron wedges, dark leather wrap on two places of the handle and an iron cap at its end. No readable letters, no blood, no glow.
+```
+
+Meshy (obrázek → model):
+
+```text
+Two-handed war maul whose head is a small weathered gravestone lying on its side, rounded arch on one end, broken flat foot on the other, carved worn cross, two riveted iron straps, thick oak handle with leather wraps and an iron end cap. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
+### `srpy.glb`
+Srp (Twin sickles). Jen jeden kus, hra ho nakreslí do každé ruky.
+
+Obrázek:
+
+```text
+Product photo of one old harvest sickle turned into a weapon, hanging vertically with the wooden handle at the top and the curved blade below, seen from the flat side, centred, whole tool in frame, plain mid-grey background, soft even light. Slim crescent blade that leaves the handle, swings out to one side and curls back in a long narrow hook with a needle point, sharpened on the inner edge, dark forged spine and a bright honed edge. Short turned ash handle wrapped in dark cord, iron ferrule with a thin brass ring, rounded iron butt. Worn, oiled, a little rust at the base, no blood, no runes, no glow.
+```
+
+Meshy (obrázek → model):
+
+```text
+Single harvest sickle as a weapon, slim crescent blade curling into a long narrow hook, sharpened inner edge, dark spine, short cord-wrapped ash handle with an iron ferrule and a brass ring. One sickle only, thin blade. Dark gothic graveyard world, weathered and believable, realistic hand-sculpted detail, muted cold palette with small warm accents. Single isolated object, game-ready PBR, clean readable silhouette from above, no ground plane, no background, no text.
+```
+
 ## 4. Živý dvůr
 
 Složka `navrh/modely/`, do 15 tisíc trojúhelníků, textura 1024, kostra a klipy Idle, Work, Talk.

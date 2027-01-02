@@ -58,7 +58,7 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 ## Arzenál
 - Hrdina nese tři zbraně (až pět). Jedna je v ruce, ostatní se vznášejí vedle něj a střílejí samy asi třetinovou silou, kterou zvyšuje vlastnost Haunting.
 - Štafeta: přepnutí z prázdné nebo přebíjené zbraně dá na 1,8 s rychlejší a silnější palbu. Střídat se vyplatí víc než přebíjet.
-- 30 zbraní, každá má proměnu: zbraň úrovně IV a příslušná duše stupně 2, u kramáře za mince. Proměna mění chování, ne jen čísla.
+- 33 zbraní, z toho tři nablízko (popravčí meč, náhrobní palice, dva srpy). Každá má proměnu: zbraň úrovně IV a příslušná duše stupně 2, u kramáře za mince. Proměna mění chování, ne jen čísla.
 - Stejná zbraň se spojí do vyšší úrovně, jiná vymění nejslabší, roztavená nechá jen duši.
 
 ## Růst v běhu
@@ -222,3 +222,4 @@ Prastarý kult zaživa pohřbil Smrt, na její hrob přivázal zvonek a zůstal 
 - 1. 1. 2027: pohyby nepřátel a hrdiny z knihovny Universal Animation Library (CC0) místo ohýbaných klipů z Meshy. Skenovaní lidé a druhé podoby bossů dostali společnou kostru s 21 kostmi a nové váhy, tvar a textury beze změny. Žádná placená služba.
 - 1. 1. 2027: síň trofejí na dvoře. Otevřený kněžištní výklenek v řadě s plotem, je vidět hned od vstupu a prázdný má dvanáct podstavců se zhaslou svící. Každý poprvé pohřbený boss tam má svou věc (krátká ukázka při návratu), u ní je počet pohřbů, nejrychlejší souboj, poslední zbraň a věta od Nell nebo Smrti. Kdo bosse pohřbil už dřív, má trofeje rovnou. Tajní bossové mají jedno společné místo bez štítku.
 - 1. 1. 2027: dvůr při práci. Kovář brousí, přibyli obchodník, slepá jeptiška a alchymista, každý s pracovní smyčkou a tichým zvukem. Stěhují se po jednom podle postupu v příběhu. Dávají věc na jeden běh, bez nové měny a obrazovky: jeptiška šije tři noci rubáš (jednou přežije smrtelnou ránu), alchymista dává lahvičku, která něco přidá a něco vezme, obchodník půjčí 45 mincí za 15 kostí. Denní běh dary nemá, aby byl pro všechny stejný.
+- 1. 1. 2027: tři zbraně nablízko do slotu zbraně, lopata zůstává. Důvod: uživateli chyběl pocit ze zásahu a zbraň na tělo ve hře nebyla. Meč má tři údery z různých stran a třetí dorazí omráčené (počítá se jako pohřbení) a zraněné pod pětinou zdraví (od třetí úrovně zbraně pod čtvrtinou). Palice se drží nad hlavou, čím déle, tím širší otřes, a láme krunýře. Srpy doskočí k zaměřenému, otevírají krvácející rány a po úskoku udeří zezadu. Místo zásobníku roste série, plná dá silnější závěr, dech a jednou za 16 s štít. Riziko blízka vyvažuje menší zranění (o 14 až 34 %, během úderu ještě méně) a to, že údery neberou výdrž. Odemykají se za 250 zabitých, 25 pohřbených a 12 dokonalých úskoků.

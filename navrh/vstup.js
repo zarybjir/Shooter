@@ -26,7 +26,7 @@ const ZM=zamerovani(C),kam=(I,a)=>{if(a!=null){I.ax=sin(a);I.az=cos(a)}};
 C.vstup=()=>{const G=C.G,h=G.h,I={mx:drzi_('vpravo')-drzi_('vlevo'),mz:drzi_('dolu')-drzi_('nahoru'),ax:0,az:0,str:!!drzi_('str'),...hr};hr.mag=hr.mag2=hr.skok=hr.sek=hr.spec=hr.havran=hr.vym=0;
  const F1=C.fp,te=performance.now(),dt=min(.05,(te-cs)/1000);cs=te;
  if(My.v&&!C.dotyk&&!C.pad&&!F1){v2.set(My.x*2-1,1-My.y*2);ray.setFromCamera(v2,C.cam);rov.constant=-1-vyska(h.z);if(ray.ray.intersectPlane(rov,bo)){for(let i=0;i<4;i++){rov.constant=-1-vyska(bo.z,true);ray.ray.intersectPlane(rov,bo)}My.wx=bo.x;My.wz=bo.z;I.ax=bo.x-h.x;I.az=bo.z-h.z;if(ZM.mys(bo.x,bo.z))kam(I,ZM.smer())}}
- const dos=C.zb().s.dos,MIR=[0,1,1.8][ul.vol.mir??1],bl=(m=15)=>{let b=null,q=m;for(const e of G.foes)if(!(e.sn>0)&&!(e.nehm>0)&&!e.dead){const d=D(e,h)-(e.st=='omr'?4:0)+(C.S.vidi(h.x,h.z,e.x,e.z)?0:9);if(d<q){q=d;b=e}}return b};
+ /* nablízko: k cíli doskočí výpadem, útok proto začne dřív */const dos=C.zb().s.dos+(C.zb().s.mel?1.3:0),MIR=[0,1,1.8][ul.vol.mir??1],bl=(m=15)=>{let b=null,q=m;for(const e of G.foes)if(!(e.sn>0)&&!(e.nehm>0)&&!e.dead){const d=D(e,h)-(e.st=='omr'?4:0)+(C.S.vidi(h.x,h.z,e.x,e.z)?0:9);if(d<q){q=d;b=e}}return b};
  if(ts.L){const dx=ts.L.x-ts.L.x0,dy=ts.L.y-ts.L.y0,d=hypot(dx,dy);if(d>7){const q=min(1,d/38)/d;I.mx=dx*q;I.mz=dy*q}}
  if(C.dotyk&&!F1){if(ts.P){const dx=ts.P.x-ts.P.x0,dy=ts.P.y-ts.P.y0;if(hypot(dx,dy)>9){I.ax=dx;I.az=dy;I.str=true;kam(I,ZM.krok('P',atan2(dx,dy),1,dt))}}else{const e=bl();ZM.auto(e);if(e){I.ax=e.x-h.x;I.az=e.z-h.z;I.str=D(e,h)<dos+e.r&&C.S.vidi(h.x,h.z,e.x,e.z)&&!(e.st=='omr'&&D(e,h)<4)}}
   // lopata míří na nejbližší zlatý útok
