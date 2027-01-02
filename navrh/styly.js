@@ -132,7 +132,7 @@ const ziv=()=>{const D_=C.G.D,l=Object.keys(PRVKY).filter(k=>D_[k]>0);for(const 
 const dalsi=()=>{const s=S(),l=ziv();s.zi=((s.zi??-1)+1)%l.length;if(l[s.zi]==s.z)s.zi=(s.zi+1)%l.length;s.z=l[s.zi];s.dz=l[(s.zi+1)%l.length];s.zT=C.G.t};
 // přidá nepříteli živel: nový značku udělá, stejný prodlouží, jiný ji zažehne
 function prvek(e,z,q=1){const t=C.G.t;if(!ziva(e)||e.zik>t||e.k=='lihen'&&0)return;if(!e.zn||!(e.znT>t)){e.zn=z;e.znT=t+7;e.znN=1;e.znP=t;return}if(e.zn==z){e.znT=t+7;if(u('vd_tri')&&t-e.znP>.5&&e.znN<3){e.znN++;e.znP=t}return}const a=e.zn,n=e.znN;e.zn=null;e.zik=t+(e.boss?1.6:.7);zazeh(e,a,z,q*(1+.3*(n-1)))}
-function zazeh(e,a,b,q,zn){const G=C.G,h=G.h,s=S(),{x,z}=e,k=[a,b].sort().join('+'),d=.72*q*sl()*(1+C.stat('zivly')/120),r=u('vd_obl')?1.34:1,A=atan2(x-h.x,z-h.z),sil=max(1,sl());umi();
+function zazeh(e,a,b,q,zn){const G=C.G,h=G.h,s=S(),{x,z}=e,k=[a,b].sort().join('+'),d=.95*q*sl()*(1+C.stat('zivly')/120),r=u('vd_obl')?1.34:1,A=atan2(x-h.x,z-h.z),sil=max(1,sl());umi();
  if(!(G.vdP||(G.vdP={}))[k]){G.vdP[k]=1;C.ui.vzal?.(DVOJE[k])}if(!(s.ruT>G.t)){s.ruT=G.t+.05;C.chvej?.(.55,.5,80)}if(!C.sim)C.syO?.zazeh(e,a,b);
  if(k=='mraz+ohen'){C.vybuch(x,z,2.5*r,5.4*d,{c:'#cfeaf5'});if(!C.sim)C.kour(x,.8,z,12,1.1,['#e8f4f8','#b8d0da','#dfe9ee'],6)}
  else if(k=='mor+ohen'){C.vybuch(x,z,1.9*r,3.4*d,{c:'#d2ff6a'});for(const f of kol(e,3.1*r)){f.oh=max(f.oh||0,6);f.oht=2.8;f.ohS=max(f.ohS||1,sil)}for(let i=0;i<5;i++)G.ohne.push({x:x+cos(i*1.26)*1.3*r,z:z+sin(i*1.26)*1.3*r,t:1.8,d:5})}
@@ -158,7 +158,7 @@ function vsad(zd){const G=C.G,h=G.h,s=S(),n=(s.st||0)+1;if(n>3||!boj()){ruch('pr
 function prohra(hit){const s=S();if(!s.st)return;s.st=0;s.za=s.zi=s.bo=0;s.prT=C.G.t;if(hit){ruch('zlomek');C.chvej?.(.8,0,140)}else ruch('prazdno')}
 T.kramar={
 boj(){if(u('km_zac'))vsad(1)},konec(){S().st=0},
-vystrel(w){const s=S();if(!s.st)return 1;if(s.st>2&&u('km_vys')&&(s.vN=(s.vN||0)+1)%4==0)w.prv=1;jiskraM();return 1+[0,.35,.65,1.05][s.st]},
+vystrel(w){const s=S();if(!s.st)return 1;if(s.st>2&&u('km_vys')&&(s.vN=(s.vN||0)+1)%4==0)w.prv=1;jiskraM();return 1+[0,.5,.85,1.3][s.st]},
 zabiti(e,a,o){const G=C.G,s=S();if(!s.st||!boj()||e.k=='lihen')return;const p=e.boss?9:e.elit?5:e.mala?1:2.6;s.bo+=p;s.t=min(s.tM,s.t+(u('km_pro')?2:1));const n=max(1,round(s.za*.13*p));s.zi+=n;C.hodM(e.x,e.z,n/max(.3,G.mn.mince));if(u('km_nab')){const w=C.zb();w.nab=min(max(w.nab,w.s.nab),w.nab+Math.ceil(w.s.nab/2));w.pre=0}
  if(s.bo>=4+3*s.st){/* bank: sázka končí výhrou a přijde najatá pomoc */const st=s.st;s.st=0;s.vyT=G.t;s.za=s.zi=0;hot('nabitoS',1.5);C.ui.vzal?.('The house pays');C.hodM(G.h.x+R()-.5,G.h.z-1,2+2*st);if(!G.klon?.st)G.klon={t:(4+1.5*st)*(u('km_dva')?2:1),k:.5+.1*st,w:C.zb(),x:G.h.x,z:G.h.z,kad:0,a:G.h.a,ba:[.94,.86,.68,.45]};ruch('duh')}},
 zraneni(){const s=S();if(!s.st)return;if(u('km_ztr')&&s.st>1){s.st--;ruch('zlomek')}else prohra(1)},

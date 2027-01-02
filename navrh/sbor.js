@@ -4,7 +4,7 @@
 import{sin,cos,atan2,hypot,min,max,R,D,uh,PI,floor}from'./pomoc.js';import{ruch}from'./zvuk.js';
 const DRUH={kostra:'kostra',novic:'kostra',vazac:'kostra',havir:'kostra',plavec:'kostra',mimik:'kostra',duch:'kostra',strel:'strel',doktor:'strel',vdova:'strel',rybar:'strel',topic:'strel',solna:'strel',plivac:'strel',svicnik:'strel',lebka:'strel',pes:'pes',pavouk:'pes'};
 // v rychlost, r poloměr (velikost je o pětinu větší než u nepřítele téhož druhu), s velikost, d rána, cd mezi ranami, od na jakou vzdálenost útočí, np nápřah
-export const SBOR={kostra:{v:8.6,r:.42,s:1.32,d:4.2,cd:.95,od:1.55,np:.26,ut:'bod'},strel:{v:6.6,r:.42,s:1.32,d:4.4,cd:1.35,od:8.5,np:.34,ut:'sip'},pes:{v:10,r:.45,s:1.44,d:3.3,cd:1.05,od:3.6,np:.2,ut:'skok'},zvonik:{v:6,r:.6,s:1.44,d:3.2,cd:1.5,od:2.1,np:.36,ut:'vlna'}};
+export const SBOR={kostra:{v:8.6,r:.42,s:1.32,d:6.6,cd:.95,od:1.55,np:.26,ut:'bod'},strel:{v:6.6,r:.42,s:1.32,d:7,cd:1.35,od:8.5,np:.34,ut:'sip'},pes:{v:10,r:.45,s:1.44,d:5.2,cd:1.05,od:3.6,np:.2,ut:'skok'},zvonik:{v:6,r:.6,s:1.44,d:5,cd:1.5,od:2.1,np:.36,ut:'vlna'}};
 export const ZIV=15;
 // vstání: první třetinu je ticho, pak se duch vytrhne z těla vzhůru a otočí se k hrdinovi; rozpuštění trvá PUK
 export const VST=1,VYT=.34,PUK=.26;
@@ -28,7 +28,7 @@ function utok(q,e){const G=C.G,B=SBOR[q.k],a=atan2(e.x-q.x,e.z-q.z);
 // povel: poprvé je pošle na cíl, podruhé je rozpustí ve výbuchu
 function povel(){const G=C.G,h=G.h,s=S(),l=L();if(!boj())return false;if(!l.length){if(!C.ha.ma())ruch('prazdno');return false}
  if(l.some(q=>q.puk))return false;if(s.roz>0){s.roz=0;const n=l.length;/* nejdřív se stáhnou do bodu, pak se roztrhnou */l.forEach((q,i)=>{q.puk=1;q.pkT=PUK+i*.07;q.st='jde';q.vx=q.vz=0;q.pkF=()=>{const x=q.x,z=q.z,r=2.3+.15*n;if(u('md_tah'))for(const e of kol(q,4.6))if(!e.boss){const a=atan2(x-e.x,z-e.z);e.kx+=sin(a)*11;e.kz+=cos(a)*11}
-   const f=()=>{obet=u('md_obe')?2:1;const o=C.strz;C.strz={typ:'obet'};C.vybuch(x,z,r,(7+1.3*n)*q.sil*sl(),{c:'#3fe0bc',tise:1});C.strz=o;obet=0;if(!C.sim)C.syO?.obet(x,z)};if(u('md_tah'))G.casy.push({t:.12,f});else f()}});
+   const f=()=>{obet=u('md_obe')?2:1;const o=C.strz;C.strz={typ:'obet'};C.vybuch(x,z,r,(9+1.6*n)*q.sil*sl(),{c:'#3fe0bc',tise:1});C.strz=o;obet=0;if(!C.sim)C.syO?.obet(x,z)};if(u('md_tah'))G.casy.push({t:.12,f});else f()}});
   hot('duh',1.6);ruch('tajna');s.poT=G.t;if(u('md_nab')){const w=C.zb();w.nab=min(max(w.nab,w.s.nab),w.nab+Math.ceil(w.s.nab*.25*n));w.pre=0;C.zar(8*n,w)}return true}
  const c=jde(C.zm?.cil)?C.zm.cil:s.zaT>G.t&&jde(s.za)?s.za:C.cilOd(h.x,h.z,15);if(!c){C.ui.vzal?.('No target in range');return false}s.cil=c;s.roz=s.rozM=5;s.vyr=.5;if(!C.sim)C.syO?.poslat(h,c);s.posN=(s.posN||0)+1;for(const q of l){q.cd=0;q.om=0;if(q.st!='utok')q.st='jde'}hot('havran',.9);ruch('uskok');return true}
 const haky={
