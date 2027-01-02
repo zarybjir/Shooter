@@ -25,11 +25,11 @@ const dech=(u,a,l,w,c,m,k,sil=1)=>{os(O.vzduch,u.x,u.y,u.z,w*.25*k,u.x+sin(a)*l*
 // prach od nohou, který zvedne silný výstřel
 const prachP=(x,z,a,sir,n,v)=>{if(!F1())for(let i=N(n);i--;){const b=a+(R()-.5)*sir,q=v*(.6+R()*.8);p(D.kour,x+sin(b)*.5,.14,z+cos(b)*.5,sin(b)*q,.2,cos(b)*q,.55+R()*.45,.14,.75,'#9a8f80',.3,0,3,.1,0,0,(R()-.5)*2)}};
 const USTI={
-brok(u,a,c,k){const l=C.zb().s.roz*1.25;os(O.vejir,u.x,u.y,u.z,.05*k,u.x+sin(a)*2.5*k,u.y,u.z+cos(a)*2.5*k,(.55+l)*k,c,.06,{k:3.2,v:1.6});hvezda(u,a,.62,5,c,.045,k);puf(u,a,8,11,.75,'#9d938a',k,.42,.8);rozstrik(D.jiskra,u.x,u.y,u.z,a,1,10,22,BILA,.026,.008,9,.2)},
-revo(u,a,c,k){hvezda(u,a,.78,5,c,.05,k);jazyk(u,a,1.5,.17,c,.05,k);puf(u,a,2,6,.4,'#b0a9a4',k,.3,.3)},
-samo(u,a,c,k){const n=C.zb().nab;jazyk(u,a,.75+.45*(n%3),.115,c,.034,k,(n%2?1:-1)*.16);if(n%2)hvezda(u,a,.36,4,c,.034,k);if(R()<.3)rozstrik(D.jiskra,u.x,u.y,u.z,a,.5,1,17,BILA,.02,.008,8,.16)},
-dvoj(u,a,c,k,c2){const s=C.zb().nab%2?1:-1;hvezda(u,a,.44,4,s>0?c:c2,.036,k);jazyk(u,a,.95,.12,s>0?c:c2,.036,k,s*.1)},
-puska(u,a,c,k){jazyk(u,a,3.3,.3,c,.085,k);for(const s of[-1,1]){jazyk(u,a,1.05,.16,c,.065,k,s*1.15);puf(u,a+s*1.25,4,8,.6,'#a5a9ac',k,.36,.3)}hvezda(u,a,.8,6,c,.05,k);puf(u,a,5,13,.7,'#a5a9ac',k,.36,.3);dech(u,a,2.2,.8,c,.14,k,.5);prachP(u.x,u.z,a,5.4,9,5)},
+brok(u,a,c,k){const l=C.zb().s.roz*1.25;os(O.vejir,u.x,u.y,u.z,.05*k,u.x+sin(a)*2.5*k,u.y,u.z+cos(a)*2.5*k,(.55+l)*k,c,.06,{k:3.2,v:1.6});hvezda(u,a,.32,5,c,.036,k);puf(u,a,5,9,.64,'#9d938a',k,.42,.8);rozstrik(D.jiskra,u.x,u.y,u.z,a,.88,6,19,BILA,.026,.008,9,.2)},
+revo(u,a,c,k){hvezda(u,a,.45,5,c,.042,k);jazyk(u,a,1.25,.18,c,.048,k);puf(u,a,2,6,.4,'#b0a9a4',k,.3,.3)},
+samo(u,a,c,k){const n=C.zb().nab;jazyk(u,a,.78+.19*(n%3),.105,c,.034,k,(n%2?1:-1)*.16);if(R()<.3)rozstrik(D.jiskra,u.x,u.y,u.z,a,.5,1,17,BILA,.02,.008,8,.16)},
+dvoj(u,a,c,k,c2){const s=C.zb().nab%2?1:-1;hvezda(u,a,.25,4,s>0?c:c2,.032,k);jazyk(u,a,.95,.12,s>0?c:c2,.036,k,s*.1)},
+puska(u,a,c,k){jazyk(u,a,2.65,.21,c,.058,k);for(const s of[-1,1]){jazyk(u,a,.72,.105,c,.038,k,s*1.15);puf(u,a+s*1.25,2,7,.48,'#a5a9ac',k,.36,.3)}puf(u,a,3,11,.56,'#a5a9ac',k,.36,.3);prachP(u.x,u.z,a,5.4,9,5)},
 flin(u,a,c,k){const n=C.zb().nab;hvezda(u,a,.34,n%2?4:3,c,.034,k,O.zasah);dech(u,a,1.1,.26,c,.09,k,n%3?0:.5)},
 hreb(u,a,c,k){dech(u,a,.9,.3,'#dfe6ea',.07,k,.5);hvezda(u,a,.3,4,c,.034,k,O.zasah);puf(u,a+1.9,2,4,.3,'#cfd3d6',k,.34,.5,0)},
 // tětiva: nic nehoří, jen třísky, prach z tětivy a pohnutý vzduch
