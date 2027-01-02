@@ -1,6 +1,6 @@
 # Změří vyrobené WAV (vyrob.py s druhou složkou) a namaluje spektrogramy. python3 -I zmer.py <složka WAV> [obrázek.png] [jen=a,b] [ref=soubor.wav:čas,...]
 import sys, os, re, wave, numpy as np; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import dsp, recepty
+import dsp, recepty, recepty2
 SR = dsp.SR
 def cti(p): w = wave.open(p); return np.frombuffer(w.readframes(w.getnframes()), '<i2') / 32768
 def nabeh(x):
@@ -11,6 +11,15 @@ def otisk(x):
     for a, b in ((0, .02), (.02, .05), (.05, .1), (.1, .2), (.2, .4), (.4, .8)):
         y = x[int(a * SR):int(b * SR)]; y = np.r_[y, np.zeros(max(0, int((b - a) * SR) - len(y)))]; A = abs(np.fft.rfft(y * np.hanning(len(y)), 65536)) ** 2 / len(y); k = np.fft.rfftfreq(65536, 1 / SR); o.append([A[(k >= f[i]) & (k < f[i + 1])].mean() for i in range(24)])
     o = 10 * np.log10(np.array(o) + 1e-9); return np.maximum(o - o.max(), -60)
+def otisk2(x):
+    """Jemný otisk: 48 pásem × 11 úseků do 1,3 s v dB. Pozná i výšku tónu a rytmus, podle něj se porovnávají zvuky událostí."""
+    f = np.geomspace(70, 11000, 49); o = []; T = (0, .025, .06, .11, .17, .24, .33, .44, .58, .76, 1., 1.3)
+    for a, b in zip(T, T[1:]):
+        y = x[int(a * SR):int(b * SR)]; y = np.r_[y, np.zeros(max(0, int((b - a) * SR) - len(y)))]; A = abs(np.fft.rfft(y * np.hanning(len(y)), 65536)) ** 2 / len(y); k = np.fft.rfftfreq(65536, 1 / SR); o.append([A[(k >= f[i]) & (k < f[i + 1])].mean() for i in range(48)])
+    o = 10 * np.log10(np.array(o) + 1e-9); return np.maximum(o - o.max(), -50)
+def rozdil(a, b, mez=-36):
+    """Průměrný rozdíl dvou jemných otisků v dB, jen tam, kde aspoň jeden z nich zní: společné ticho krátkých zvuků se nepočítá za podobnost."""
+    q = np.maximum(a, b) > mez; return abs(a - b)[q].mean()
 def spektro(x, W=230, H=150, d=.6):
     x = np.r_[np.zeros(480), x, np.zeros(SR)][:int(d * SR)]; n = 1024; h = len(x) // W; f = np.geomspace(50, 16000, H); k = np.fft.rfftfreq(4096, 1 / SR); I = np.zeros((H, W))
     for i in range(W): y = x[i * h:i * h + n]; y = np.r_[y, np.zeros(n - len(y))]; A = 20 * np.log10(abs(np.fft.rfft(y * np.hanning(n), 4096)) + 1e-4); I[:, i] = np.interp(f, k, A)[::-1]
