@@ -49,7 +49,7 @@ addEventListener('ovladac',e=>{const{druh,znamy,ne}=e.detail,jm=e.detail.jm.repl
 const TLK={skok:'v_usk',sek:'lopata',spec:'hvezda',havran:'r_havran'};
 const ui={
 // zbraň v ruce velká, létající menší; prstenec ukazuje zásobník
-zbrane(G){const h=G.h;if(!h||!h.zbr[0])return;const s=h.zbr.map(w=>w.id+w.ur+'.'+w.u2+(w.evo||'')).join()+!!A?.pad+!!A?.dotyk;if(this.zs!=s){this.zs=s;$('#wp').innerHTML=h.zbr.map((w,i)=>`<button ${i?'data-vym':'disabled'} class="${i?'b':'a'}${w.evo?' evo':''}" style="--b:${w.s?.bar||'#e9dcc0'}" aria-label="${i?'Swap to ':''}${jmZ(w)}"><i></i><s></s><output class="naboje" data-druh="${w.id}"></output><img src="${zbranObr(w.id)}" alt=""><u>${rim(w.ur)}<em>${rim(w.u2)}</em></u>${i&&!A?.dotyk?klb('vym'):''}</button>`).join('');this.wi=[...$('#wp').querySelectorAll('i')];this.zr_=null}
+zbrane(G){const h=G.h;if(!h||!h.zbr[0])return;const s=h.zbr.map(w=>w.id+w.ur+'.'+w.u2+(w.evo||'')).join()+!!A?.pad+!!A?.dotyk;if(this.zs!=s){this.zs=s;$('#wp').innerHTML=h.zbr.map((w,i)=>`<button ${i?'data-vym':'disabled'} class="${i?'b':'a'}${w.evo?' evo':''}" style="--b:${w.s?.bar||'#e9dcc0'}" aria-label="${i?'Swap to ':''}${jmZ(w)}"><i></i><s></s><output class="naboje" data-druh="${w.id}"></output><img src="${zbranObr(w.id)}" alt=""><u>${rim(w.ur)}<em>${rim(w.u2)}</em></u>${i&&!A?.dotyk?klb('vym'):''}</button>`).join('');this.pocitadla=$('#wp').querySelectorAll('.naboje');this.wi=[...$('#wp').querySelectorAll('i')];this.zr_=null}
  const w=h.zbr[0];if(w)zapis($('#wn'),'h',`${jmZ(w)}<small>${SEK[w.id].n}</small>`);zapis($('#ds'),'h',G.prvni&&Object.keys(G.D).length<3?'':cipy(G.D))},
 // nesené epitafy, nejnovější vlevo; nejstarší z plné trojice je vybledlý, protože ho další vytlačí
 popisky(){this.zs=this.ks=this.pk='';this.bn=null;if(A?.G?.h&&!A.G.dvur)this.zbrane(A.G)},
@@ -82,16 +82,10 @@ snim(G,C){if(G.dvur){DU.snim(G,C);return}if(!G.mz&&!mapa)hlaseniKrok();DU.rady(G
  kz.forEach((k,i)=>{const t=h.mg[k.b]||0,e=this.kp[i];zapis(e,'--p',t>0?(t/(h.mgM?.[k.b]||k.cd)).toFixed(2):'0');zapis(e.lastChild,'t',t>0?String(Math.ceil(t)):'')});
  // nabití sekundárního útoku: velký ukazatel patří zbrani v ruce, každá zbraň má vlastní oblouk
  const zc_=C.zarC(),wr=h.zbr[0],nb=Math.floor(wr.zar/zc_+.001),mxn=Math.round(C.zarM(wr)/zc_),zp=nb>=mxn?1:wr.zar/zc_-nb;for(const q of['#zr','#tx']){zapis($(q),'--p',zp.toFixed(2));zapis($(q),'--b',wr.s.bar)}if(this.zr_!==nb){this.zr_=nb;$('#zr').classList.toggle('p',nb>0);$('#tx').classList.toggle('p',nb>0);$('#tx').disabled=!nb;const t=mxn>1&&nb?String(nb):'';$('#zr em').textContent=t;$('#tx em').textContent=t}
- const pocet=$('#wp .naboje');
- if(pocet){
-  const mel=nabl(wr),ry=mel?Math.floor(h.ryt||0):0,maxN=mel?RYT:wr.s.nab,n=mel?ry:Math.max(0,Math.ceil(wr.nab)),pr=!mel&&wr.pre>0;
-  const k=[maxN,n,pr,mel].join('/');
-  if(pocet.stav!==k){
-   pocet.stav=k;pocet.classList.toggle('malo',!mel&&!pr&&n<=maxN*.25);pocet.classList.toggle('rada_',mel);pocet.classList.toggle('plna_',mel&&n>=RYT);
-   pocet.innerHTML=pr?'↻':maxN<=(mel?RYT:8)?Array.from({length:maxN},(_,i)=>'<span class="'+(i<n?'plny':'')+'"></span>').join(''):n+' / '+maxN;
-   pocet.setAttribute('aria-label',mel?'Rhythm '+n+' of '+maxN:pr?'Reloading':n+' of '+maxN)
-  }
- }
+ this.pocitadla?.forEach((el,i)=>{
+  const w=h.zbr[i];if(!w)return;
+  /* zbraň nablízko místo nábojů počítá sérii */if(nabl(w))ukazSerii(el,w,Math.floor(h.ryt||0));else ukazNaboje(el,w,i===0,C.po)
+ });
  if(h.hp>0&&h.hp<=h.mhp*.25&&G.boj&&!G.mz)tlukot();
  this.wi?.forEach((e,i)=>{const w=h.zbr[i];if(w)zapis(e,'--p',(nabl(w)?(h.ryt||0)/RYT:w.pre>0?1-w.pre/w.s.pre:w.nab/w.s.nab).toFixed(2));if(w){const n=Math.min(1,w.zar/zc_),b=e.parentNode;zapis(b,'--z',n.toFixed(2));if(b._na!==(n>=1)){b._na=n>=1;b.classList.toggle('na',b._na)}}});const sf=h.cer>0;if(this.sf!=sf){this.sf=sf;$('#wn').classList.toggle('sf',sf)}
  // výdrž v pravém orbu; v první osobě se orby rozsvítí, jen když se s nimi něco děje
@@ -101,6 +95,13 @@ snim(G,C){if(G.dvur){DU.snim(G,C);return}if(!G.mz&&!mapa)hlaseniKrok();DU.rady(G
  // horní řádek: kde jsem a co mám udělat
  const V=G.V,kb=G.rez=='kobka',boj=G.boj&&!G.boj.kon,U=C.uk.popis();zapis($('#vn'),'t',kb?(G.m?.mn||(G.m?.n&&G.m.stav!='klid'?G.m.n:JMENA[G.m?.typ]||''))+`, ${PATRA[G.kde]}${G.patro>3?' '+rim(G.patro/3|0):''}`:`${this.pn}, ${V.boss?'boss':'wave '+(G.vp+1)+' of '+(NAV+1)}`);
  const cs=boj?!kb&&!V.boss&&!V.uk?String(Math.max(0,Math.ceil(G.vlC))):U?.t&&G.ukol.typ=='preziti'?U.t:'':'';zapis($('#cs'),'t',cs);$('#cs').classList.toggle('ko',cs!=''&&+cs<6);const uk=C.pl.jede()&&!G.boss?(u=>u?znak(u.ik)+u.t:'')(C.pl.text()):boj&&!V.boss&&U?`${znak(U.ik)}${U.n}${U.t&&G.ukol.typ!='preziti'?' '+U.t:''}`:!G.boj&&kb&&!C.pl.jede()&&G.vyc<C.kob.PECETI?`${znak('m_boss')}${G.vyc} of ${C.kob.PECETI} halls cleared`:'';if(this.uk!=uk){this.uk=uk;$('#uk').hidden=!uk;$('#uk').innerHTML=uk}const up=boj&&U&&!V.boss?U.p:-1;$('#ukp').hidden=up<0;if(up>=0)$('#ukp s').style.width=up*100+'%';
+ const proti=!!(boj&&h.protiPripraven&&h.krit>0&&h.scd<=0&&h.sk<=.05&&!G.mz&&!G.bezLop&&(G.up.plice?h.hp>1:G.dvur||!h.zad&&h.vyd>0));
+ if(this.proti!==proti){
+  this.proti=proti;
+  let e=$('#protiSek');
+  if(!e){e=document.createElement('div');e.id='protiSek';e.textContent='Shovel counter';$('#zm').after(e)}
+  e.hidden=!proti;
+ }
  const zm=boj&&G.zmena?ZMENY[G.zmena].n:'';{const n=kb&&!C.pl.jede()&&!G.boj&&G.kde!=6&&G.vyc>=3&&G.m?.typ!='boss'?G.bud||0:-1;if(this.bd!=n){this.bd=n;const e=$('#bd');e.hidden=n<0;e.innerHTML=n<0?'':`${znak('budik')}<span>${n?`Awake ${rim(n)}`:'Half asleep'}</span>${[1,2,3,4,5].map(i=>`<i class="${i<=n?'a':''}"></i>`).join('')}`}}if(this.zm!=zm){this.zm=zm;$('#zm').hidden=!zm;$('#zm').textContent=zm}
  if(G.boss)$('#b s').style.width=Math.max(0,(G.boss.druh?(G.boss.hp+G.boss.druh.hp)/(G.boss.max+G.boss.druh.max):G.boss.hp/G.boss.max)*100)+'%';
  zc.hidden=!C.fp||!!G.hot;if(C.fp&&G.stav=='hra')zamer(G);if(G.kombT>0)$('#k s').style.width=G.kombT/3*100+'%';if((this.mc=(this.mc||0)+1)%6==0){kresliMapu(A,$('#r canvas'),false);if(!$('#mp').hidden)G.dvur||G.mz||G.stav!='hra'?this.mapaP(false):kresliMapu(A,$('#mp'),true)}if(this.mc%240==0)zapisBeh(G,id=>this.skutek(id));this.body_(G);
@@ -145,3 +146,25 @@ const cekej=()=>new Promise(r=>requestAnimationFrame(()=>setTimeout(r,0))),postu
 document.body.classList.add('nac');M_.uvod();$('#u').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!document.body.classList.contains('nac')||!b||['nastav','ovladac','navod','zpet','konec'].includes(b.dataset.u))return;e.stopImmediatePropagation();prani=b.dataset.u;for(const q of $('#u').querySelectorAll('.pra'))q.classList.remove('pra');b.classList.add('pra')},true);
 (async()=>{try{postup(.15,'Building the parish');await cekej();A=window.A=hra($('#h'),ui);nastavPortrety(A);document.fonts?.load('800 40px Alegreya','ěščřž').catch(()=>{});postup(.6,'Waking the dead');await cekej();A.scena(true);pouzij(A);postup(.8,'Dressing the gravedigger');/* bez čekání by úvod chvíli ukazoval původní model */await Promise.race([Promise.all([A.telo?.pripraven,zbraneHotovy()]),new Promise(r=>setTimeout(r,30000))]);/* nepřátelé z Meshy se stahují už teď, hra na ně nečeká */A.best?.predem?.();A.hao?.predem();postup(.9,'Lighting the candles');await cekej();await cekej();const uv=!$('#uv').hidden;if(!uv)M_.uvod();document.body.classList.remove('nac');$('#nac').remove();window.hotovo=1;ikony();nactiZbrane(id=>{novyObr(id);A.oci.zapomen(id)});setTimeout(()=>A.predem(),700);if(prani&&!uv)$(`#u [data-u="${prani}"]`)?.click()}
 catch(e){$('#u').innerHTML='<nav class="men"><h1>Gravedigger</h1><p>This device does not support WebGL 2, so the game cannot run.</p></nav>';throw e}})();
+
+function ukazSerii(el,w,n){
+ const k='serie/'+n;if(el.stav===k)return;el.stav=k;el.classList.remove('malo');el.classList.add('rada_');el.classList.toggle('plna_',n>=RYT);
+ el.innerHTML=Array.from({length:RYT},(_,i)=>'<span class="'+(i<n?'plny':'')+'"></span>').join('');el.setAttribute('aria-label','Rhythm '+n+' of '+RYT)
+}
+function ukazNaboje(el,w,aktivni,po){
+ const kap=w.s.nab,n=Math.max(0,Math.ceil(w.nab)),pr=w.pre>0;
+ let ted=false;
+ if(aktivni&&pr&&!w.pkT&&w.s.pre>=.3){
+  const [od,do_]=po.okno(w),p=1-w.pre/w.s.pre;
+  ted=p>=od&&p<=do_;
+ }
+ const stav=[kap,n,pr,ted].join('/');
+ if(el.stav===stav)return;
+ el.stav=stav;
+ el.classList.toggle('malo',!pr&&n<=kap*.25);
+ el.classList.toggle('ted',ted);
+ if(pr)el.textContent=ted?'FIRE':'↻';
+ else if(aktivni&&kap<=8)el.innerHTML=Array.from({length:kap},(_,i)=>'<span class="'+(i<n?'plny':'')+'"></span>').join('');
+ else el.textContent=aktivni?n+' / '+kap:String(n);
+ el.setAttribute('aria-label',ted?'Press fire for a perfect reload':pr?'Reloading':n+' of '+kap)
+}
