@@ -40,8 +40,8 @@ function krokHaku(e,dt){const G=C.G,h=G.h,k=e.hk;k.t+=dt;
  else if(k.st=='zpet'){const[x,z]=ruka(e),a=atan2(x-k.x,z-k.z),d=hypot(x-k.x,z-k.z),v=(k.od?30:22)*dt;if(d<=v+.5){if(k.od){ruch('lustr');C.otres(.7);C.jiskry(e.x,2.6,e.z,20,'#ffe7b8',14);e.nehm=0;C.zran(e,e.max*.03,a,0,{past:1});if(!(e.klek>0)&&e.st=='omr')e.t=max(e.t,1.5)}e.hk=null;if(e.st=='odd')e.t=min(e.t,.6)}else{k.x+=sin(a)*v;k.z+=cos(a)*v}}
  else if(k.st=='zed'){if(k.t>.8){k.st='zpet';k.t=0}}
  else if(k.st=='sloup'&&!k.obr){/* škubne jednou, podruhé táhne celou vahou */e.a+=uh(atan2(k.x-e.x,k.z-e.z)-e.a)*min(1,dt*9);if(k.t>.55&&!k.c){k.c=1;k.s.tr=.3;ruch('retez',k);C.otres(.35)}
-  if(k.t>1.0&&!k.d){k.d=1;if(k.sh&&k.s.st<2){const a=atan2(e.x-k.s.x,e.z-k.s.z);ruch('boss');if(AR.shod(k.s,a,{pad:.5,sila:0})){k.pad=1;e.t=3;
-    /* hlavice letí po řetězu a dopadne na něj, i když je dál, než kam sloup dosáhne */G.casy.push({boss:1,t:.5,f:()=>{if(e.dead||e.klek>0||G.prom)return;uvolni(e);AR.drt(e,.085,a)}})}}else{ruch('zlomek');C.jiskry(k.x,1.6,k.z,10,'#e8d6b8',10)}}
+  if(k.t>1.0&&!k.d){k.d=1;if(k.sh&&k.s.st<2){const a=atan2(e.x-k.s.x,e.z-k.s.z);ruch('boss');if(AR.shod(k.s,a,{pad:.62,sila:0})){k.pad=1;e.t=3;
+    /* hlavice letí po řetězu a dopadne na něj, i když je dál, než kam sloup dosáhne */G.casy.push({boss:1,t:.62,f:()=>{if(e.dead||e.klek>0||G.prom)return;uvolni(e);AR.drt(e,.085,a)}})}}else{ruch('zlomek');C.jiskry(k.x,1.6,k.z,10,'#e8d6b8',10)}}
   if(k.t>1.5&&!k.pad){k.st='zpet';k.t=0;if(e.st=='odd')e.t=.45}}}
 // ---------- výběr a začátek útoku ----------
 const kdy=e=>({nahak:()=>volnaCesta(e),vidi:()=>C.S.vidi(e.x,e.z,C.G.h.x,C.G.h.z),maloPsu:()=>C.G.foes.length<9,
