@@ -90,7 +90,7 @@ function hotovoZ(m){const G=C.G;m.stav='hotovo';G.mistC=(G.mistC||0)+1;C.obch.vy
 function konec(){const G=C.G;G.boj.kon=1;G.konV=.25;G.ukol=null;for(const c of G.minc)c.sber=1;C.Q.konec(!G.boj.zas);for(const e of G.foes)e.dead=1;G.foes=[];G.kul=[];G.vlny=[];G.cary=[];G.lah=[];G.pap=[];G.pruhy=[];G.zle=[];G.site=[];zvuk.klid=true;zvuk.tempo=1;C.vln.zenKonec()}
 // jeden krok otevřeného souboje; vrací pravdu, když se o něj postaral
 function souboj(dw){const G=C.G,h=G.h;if(!jede()||!G.boj?.pl||G.boj.kon)return false;
- for(const m of[...G.akt]){const l=zivi(m);let d=99;for(const e of l)d=min(d,hypot(e.x-h.x,e.z-h.z));if(G.mist[S.mist(h.x,h.z)]==m&&d<32)d=0;m.klT=l.length&&d>25?(m.klT||0)+dw:0;if(m.klT>2.5&&G.stav=='hra'){uspi(m);continue}
+ for(const m of[...G.akt]){const l=zivi(m);let d=99,pm=1e9;for(const e of l){d=min(d,hypot(e.x-h.x,e.z-h.z));const q=S._p?.[(e.z/2|0)*92+(e.x/2|0)];if(q>=0)pm=min(pm,q)}if(G.mist[S.mist(h.x,h.z)]==m&&d<32)d=0;/* kdo jde k hrdinovi oklikou (kolem propasti, za zeď), vzdušnou čarou se nejdřív vzdálí; dokud se mu cesta krátí, zpátky domů se nevrací */if(l.length&&d>25){if(pm<(m.klP??1e9)-.5){m.klP=pm;m.klT=0}else m.klT=(m.klT||0)+dw}else{m.klT=0;m.klP=pm}if(m.klT>2.5&&G.stav=='hra'){uspi(m);continue}
   for(const g of G.skup)if(g.m==m&&g.st=='bdi'){const q=l.find(e=>e.sk==g.id&&(e.elit||1));if(q){const v=l.find(e=>e.sk==g.id&&e.elit)||q;g.px=v.x;g.pz=v.z;g.stz=g.l.some(e=>e.straz)?1:0}else pobit(g)}
   if(!l.length){G.akt=G.akt.filter(q=>q!=m);if(G.skup.some(g=>g.m==m&&g.st!='hotovo'))m.stav='nova';else hotovoZ(m);if(G.mb==m&&G.akt.length)G.mb=G.akt[0]}}
  if(!G.akt.length)konec();return true}

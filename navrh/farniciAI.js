@@ -175,7 +175,9 @@ function ruka(r,j,dt,o){const G=C.G,h=G.h,H=r.k=='loutk'?r:j,s=r.k=='loutk'?1:-1
  jdi_(cl(h.x+s*(4.4+.5*sin(G.t*1.3)),o.x0+1.2,o.x1-1.2),cl(h.z-2.6+.6*sin(G.t*1.7+s),o.z0+1.2,o.z1-1.2),1.5+.25*sin(G.t*2+s))}
 Object.assign(AI2,kultAI(C,{...F,cara,mist,volno}),tajniAI(C,{...F,cara,mist,volno}));
 // ---------- vyvolání bosse i s doprovodem ----------
-function vyvolej(k,x,z,sn){const G=C.G;if(k=='novo'){const q=cil(x+4,z),e=nepr('zenich',x,z,sn),n=nepr('nevesta',q[0],q[1],sn);e.druh=n;n.druh=e;povaha(e,k);return e}if(k=='loutk'){const e=nepr('loutk',x+3,z,sn,{y:2}),l=nepr('loutl',x-3,z,sn,{y:2});e.leva=l;l.tel=e;l.t=0;povaha(e,k);return e}const e=nepr(k,x,z,sn);if(k=='prvni'){e.zbr=G.nejZbr?.()||G.h.zbr[0].id;G.noc=0}povaha(e,k);return e}
+// kdy souboj začal, pamatuje si boss sám (trofeje.js)
+function vyvolej(k,x,z,sn){const e=vyvolej_(k,x,z,sn);e.tB=C.G.cas;return e}
+function vyvolej_(k,x,z,sn){const G=C.G;if(k=='novo'){const q=cil(x+4,z),e=nepr('zenich',x,z,sn),n=nepr('nevesta',q[0],q[1],sn);e.druh=n;n.druh=e;povaha(e,k);return e}if(k=='loutk'){const e=nepr('loutk',x+3,z,sn,{y:2}),l=nepr('loutl',x-3,z,sn,{y:2});e.leva=l;l.tel=e;l.t=0;povaha(e,k);return e}const e=nepr(k,x,z,sn);if(k=='prvni'){e.zbr=G.nejZbr?.()||G.h.zbr[0].id;G.noc=0}povaha(e,k);return e}
 // Povahy: od druhého setkání má boss při každém běhu jinou náladu a jeden ze svých útoků nepoužije. [věta pod jménem, co se děje]
 const UTOKY={brez:['sek','hod','haky'],bvdo:['kruh','spir','led','jehly','plac'],kat:['skok','hod','kruh'],potap:['hod','miny','sani'],novo:['valcik','slib','ryze'],mernik:['hledi','koliky','oprava','sit'],loutk:['dlan','smet','struny'],marg:['uder','skok','valeni','srdce'],sbor:['beran','prsten','kriz','zpev'],opat:['kosa','struny','ruce']},
  POVAHY={ozvena:'It remembers how the others fought.',doprovod:'It did not come alone tonight.',zvon:'The bell rings for it.',jamy:'It has dug a few graves already.',spech:'It is in a hurry tonight.',zavoj:'It waits until you strike first.'};

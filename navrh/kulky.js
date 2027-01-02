@@ -1,8 +1,11 @@
 // Nepřátelské střely. Každý druh má vlastní tvar i pohyb, zlaté (zl) jde odrazit lopatou, ostatním jen uskočit.
-import{abs,sin,cos,atan2,hypot,PI,min,max,R,exp,cl,uh,los,D}from'./pomoc.js';import{ruch}from'./zvuk.js';import{Kus,Dil}from'./jadro.js';
+import{abs,sin,cos,atan2,hypot,PI,min,max,R,exp,cl,uh,los,D}from'./pomoc.js';import{ruch}from'./zvuk.js';import{Kus,Dil}from'./jadro.js';import{O}from'./ostre.js';
 const g1=f=>{const k=new Kus;f(k);return k.hotovo()};
 export function kulky(C){const sc=C.sc,KO='#e6dac0',CE='#15101e';
-const M={kost:new Dil(sc,g1(k=>{k.mat('kost');k.h(KO,[[0,0,-.3],[.012,0,0],[0,0,.3]],.05,.05,0,.12,5,6);for(const s of[-1,1])for(const q of[-1,1])k.b(KO,[q*.055,0,s*.33],[.075,.07,.08],0,0,.12,4);k.b('#ff4a24',[0,0,0],[.075,.075,.13],0,0,1,3)}),90),
+const M={
+// kapka krve: protažená, vpředu kulatá, se světlým jádrem, aby byla vidět na tmavé i světlé dlažbě
+kapka:new Dil(sc,g1(k=>{k.mat('sklo');k.o('#ff2a1c',[[.001,-1.5],[.2,-.85],[.52,-.2],[.66,.22],[.5,.62],[.2,.8],[.001,.84]],0,[PI/2,0,0],1,0,.85,10);k.b('#ffb4a0',[0,.34,.3],[.26,.2,.3],0,0,1,4);k.b('#e02018',[.3,-.1,-1.7],.13,0,0,.8,2);k.b('#e02018',[-.2,.1,-2.15],.09,0,0,.8,2)}),200,{bezStinu:1}),
+kost:new Dil(sc,g1(k=>{k.mat('kost');k.h(KO,[[0,0,-.3],[.012,0,0],[0,0,.3]],.05,.05,0,.12,5,6);for(const s of[-1,1])for(const q of[-1,1])k.b(KO,[q*.055,0,s*.33],[.075,.07,.08],0,0,.12,4);k.b('#ff4a24',[0,0,0],[.075,.075,.13],0,0,1,3)}),90),
 jehla:new Dil(sc,g1(k=>{k.mat('sklo');k.c('#c8323a',0,.1,.75,[0,0,.35],[PI/2,.4,0],0,.55,4);k.c('#8a1a22',.1,0,.45,[0,0,-.25],[PI/2,.4,0],0,.4,4);k.c('#ffd0c0',0,.045,.62,[0,.0,.36],[PI/2,0,0],0,1,3)}),120,{bezStinu:1}),
 bublina:new Dil(sc,g1(k=>{k.mat('sklo');k.r('#a01c1c',0,1,0,0,.38,3,.16);for(let i=0;i<14;i++){const y=1-2*(i+.5)/14,q=Math.sqrt(1-y*y),a=i*2.4;k.b(i%3?'#e84a30':'#ffb088',[Math.cos(a)*q*.86,y*.86,Math.sin(a)*q*.86],[.2+.09*(i%3),.2+.09*(i%3),.2+.09*(i%3)],0,0,i%3?.7:1,3)}}),70),
 oko:new Dil(sc,g1(k=>{k.mat('sklo');k.b('#d8c4b4',0,1,0,0,.1,9);k.b('#a01418',[0,0,.7],[.5,.5,.36],0,0,.75,7);k.b(CE,[0,0,.94],[.22,.28,.16],0,0,0,6);k.mat('kuze');for(let i=0;i<8;i++){const a=i*.785;k.h('#8a1a1a',[[Math.cos(a)*.5,Math.sin(a)*.5,.72],[Math.cos(a+.2)*.97,Math.sin(a+.2)*.97,.1],[Math.cos(a)*.6,Math.sin(a)*.6,-.86]],.04,.05,0,.15,6,4)}for(let i=0;i<3;i++)k.h('#6a1414',[[i*.1-.1,0,-.9],[i*.16-.16,.25*(i-1),-1.4],[i*.1-.1,-.1,-1.9]],.11,.02,0,.1,6,5)}),40),
@@ -30,8 +33,8 @@ function krok(dw){const G=C.G,h=G.h,S=C.S,ry=(G.mn.ry-1)*.5+1+.008*min(16,G.vi)+
    else if(k.t>0&&G.stav=='hra'){const d=D(k,h);if(d<k.r+.26&&h.sk<=0&&!(h.nez>0)&&h.inv<=0){if(k.vr==null)k.t=0;C.rana(k.x-k.vx*.05,k.z-k.vz*.05,k.sekera?5:k.vel?3:2)}else if(d<k.r+1.0&&!k.ot&&(h.inv<=0||h.sk>0)&&!(k.cek>0)){k.ot=1;C.otreni(k)}}}
   if(k.t<=0&&k.sekera)k.od.bezZ=0;if(k.t<=0&&k.typ=='lebka'&&k.od)k.od.bezZ=0}
  G.kul=G.kul.filter(k=>k.t>0);if(G.kul.length>420)G.kul.splice(0,G.kul.length-420)}
-function kresli(sv,spr,na){const G=C.G,t=C.cas0,F=C.F,S=C.S;for(const k of G.kul){if(!na(k.x,k.z,1))continue;const a=k.typ=='jehla'&&k.cek>0?k.a??atan2(k.vx,k.vz):atan2(k.vx,k.vz),zl=k.zl,ma=min(1,k.st*9+.25),c=zl?'#ffac18':DR[k.typ][1],zt=(D)=>{if(zl)D.it.setXYZW(D.i-1,1,.76,.12,.62)};sv.dej(k.x,k.z,k.sekera?4:2.4,c,.38);if(!(k.cek>0)&&k.typ!='plamen'){const q=.1*ma;C.ef.st.usek(k.x-k.vx*q,1.1,k.z-k.vz*q,k.x+k.vx*.012,1.15,k.z+k.vz*.012,k.r*(C.fp?.5:.8),c,.5,1)}C.X.zar.dej(k.x,.045,k.z,k.r*2.6,1,k.r*2.6,0,0,0,c,.28);
-  if(k.typ=='kapka'){spr.dej(k.x,1.15,k.z,k.r*2.25*ma,atan2(-k.vz*.79,k.vx),15,zl?'#ffac18':'#ff2a1c',1,.95)}
+function kresli(sv,spr,na){const G=C.G,t=C.cas0,F=C.F,S=C.S;for(const k of G.kul){if(!na(k.x,k.z,1))continue;const a=k.typ=='jehla'&&k.cek>0?k.a??atan2(k.vx,k.vz):atan2(k.vx,k.vz),zl=k.zl,ma=min(1,k.st*9+.25),c=zl?'#ffac18':DR[k.typ][1],zt=(D)=>{if(zl)D.it.setXYZW(D.i-1,1,.76,.12,.62)};sv.dej(k.x,k.z,k.sekera?3:1.7,c,.34);if(!(k.cek>0)&&k.typ!='plamen'){/* ostrý chvost ukáže směr a rychlost */const q=.13*ma,w=k.r*(C.fp?.28:.42);C.ef.os.dej(O.stopa,k.x-k.vx*q,1.13,k.z-k.vz*q,w,k.x+k.vx*.01,1.15,k.z+k.vz*.01,w,c,.85,0,(k.f*.17)%1)}
+  if(k.typ=='kapka'){M.kapka.dej(k.x,1.15,k.z,k.r*1.12*ma,0,a,t*7+k.f);zt(M.kapka)}
   else if(k.typ=='kost'){M.kost.dej(k.x,1.15,k.z,1.25*ma,0,t*16+k.f,.3);zt(M.kost)}
   else if(k.typ=='jehla'){M.jehla.dej(k.x,1.15,k.z,(k.cek>0?.9+.15*sin(t*30):1.1)*ma,0,a,0);zt(M.jehla);if(k.cek>0&&k.cek<.4)C.X.pas.dej(k.x+sin(a)*3,.05,k.z+cos(a)*3,.07,1,6,0,a,0,'#e04048',.6)}
   else if(k.typ=='vlnovka'||k.typ=='bublina'){M.bublina.dej(k.x,1.15+sin(t*6+k.f)*.08,k.z,k.r*(k.typ=='bublina'?1+.06*sin(t*12):1.05)*ma,t*1.3+k.f,.2*sin(t*3+k.f),t*.9);zt(M.bublina)}
@@ -41,7 +44,7 @@ function kresli(sv,spr,na){const G=C.G,t=C.cas0,F=C.F,S=C.S;for(const k of G.kul
   else if(k.typ=='mince')M.mince.dej(k.x,1.1,k.z,1.05*ma,0,t*14+k.f,0);
   else if(k.typ=='plamen')C.ohen(k.x,.9,k.z,k.r*1.8,sin(t*20+k.f)*.3,t*14+k.f|0,'#ff6a1a',min(1,k.t*3));
   else if(k.typ=='lebka'){C.P.lebka.telo.dej(k.x,1.2,k.z,1.1,t*15,a,0);C.sv.dej(k.x,k.z,2.2,'#ffb222',.9)}
-  else if(k.typ=='sekac')F.sekac.dej(k.x,1.1,k.z,1.4,0,t*24,0);else if(k.typ=='sekera')F.sekera.dej(k.x,1.3,k.z,1.3,0,t*20,0);else if(k.typ=='sip')F.sip.dej(k.x,1.2,k.z,1.3,0,a,0);
+  else if(k.typ=='sekac')F.sekac.dej(k.x,1.1,k.z,1.4,0,t*24,0);else if(k.typ=='sekera')F.sekera.dej(k.x,1.3,k.z,1.3,0,t*20,0);else if(k.typ=='sip'){F.mujsip.dej(k.x,1.2,k.z,2,0,a,t*9,2,1.35);zt(F.mujsip)}
   if(k.typ=='ptak'){const y=1.35+.12*sin(t*9+k.f),u=sin(t*34+k.f)*.8;M.ptak.dej(k.x,y,k.z,1.3*ma,0,a,0);M.ptakK.dej(k.x,y+.05,k.z,1.3*ma,0,a,u);M.ptakK.dej(k.x,y+.05,k.z,1.3*ma,0,a+PI,u)}else if(k.typ=='srdce')M.srdce.dej(k.x,.9,k.z,1.25*ma,0,a+t*7,0);
-  if(zl&&k.typ!='mince'){const q=k.r*(k.typ=='sekac'||k.typ=='sekera'?1.9:2.1)+sin(t*18)*.04;C.sv.dej(k.x,k.z,q*2.6,'#ffb222',1)}}for(const k in M)M[k]?.konec()}
+  if(zl&&k.typ!='mince'){const q=k.r*(k.typ=='sekac'||k.typ=='sekera'?1.9:2.1)+sin(t*18)*.04;C.sv.dej(k.x,k.z,q*2.2,'#ffb222',.55)}}for(const k in M)M[k]?.konec()}
 return{nova,rozpad,krok,kresli,DR,M}}

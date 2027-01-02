@@ -17,7 +17,11 @@ const CHRAN=new Set(['doktor','mnich','zvonik','vdova','varhanik','svicnik']),DA
 // kdo se nehýbe z místa
 const STAT=new Set(['plivac','varhanik','lihen','mimik','loutk','loutl']);
 export function nepratele(C){let K=null;const CE=C.ce=cesty(C.S,MW,MH);const kul=(...a)=>(K||(K=C.kul)).nova(...a);
-const nepr=(k,x,z,sn=.5,o={})=>{const q=E[k],G=C.G,hp=q.hp*(q.boss?1:TEMPO.hp)*mira(q.boss?'boss':'hp',G.vi)*(o.elit?3.2:1)*G.ob.hp*(q.boss?G.mn.boss:G.mn.hp)*(G.rez=='kobka'?1.12+.016*tlak_(G.vi):1.06+.03*tlak_(G.vi)),e={k,x,z,f0:R(),cek:0,r:q.r*(o.elit?1.2:1),hp,max:hp,u:q.u,mala:q.mala,arm:min(.4,(q.arm||0)*(1+G.patro*.35)),v:q.v*(q.boss?.92:TEMPO.nepr)*(.9+R()*.2)*(o.elit?1.12:1)*(1+tlak_(G.vi)*(q.mala?.015:q.boss?0:.008))*G.mn.v,s:q.s*(o.elit?1.28:1),boss:q.boss,sn,sn0:sn,st:'jde',t:.15+R()*.6,a:atan2(G.h.x-x,G.h.z-z),kx:0,kz:0,vx:0,vz:0,wx:0,wz:0,f:R()*9,bl:0,sm:R()<.5?-1:1,n:R()*3|0,run:0,y:0,vz_:0,...o};if(o.elit&&!e.afx)e.afx=los(Object.keys(AFX));if(k=='lebka')e.y=1.1;if(k=='netopyr')e.y=1.5;G.foes.push(e);return e};
+const nepr=(k,x,z,sn=.5,o={})=>{const q=E[k],G=C.G,hp=q.hp*(q.boss?1:TEMPO.hp)*mira(q.boss?'boss':'hp',G.vi)*(o.elit?3.2:1)*G.ob.hp*(q.boss?G.mn.boss:G.mn.hp)*(G.rez=='kobka'?1.12+.016*tlak_(G.vi):1.06+.03*tlak_(G.vi)),e={k,x,z,f0:R(),cek:0,r:q.r*(o.elit?1.2:1),hp,max:hp,u:q.u,mala:q.mala,arm:min(.4,(q.arm||0)*(1+G.patro*.35)),v:q.v*(q.boss?.92:TEMPO.nepr)*(.9+R()*.2)*(o.elit?1.12:1)*(1+tlak_(G.vi)*(q.mala?.015:q.boss?0:.008))*G.mn.v,s:q.s*(o.elit?1.28:1),boss:q.boss,sn,sn0:sn,st:'jde',t:.15+R()*.6,a:atan2(G.h.x-x,G.h.z-z),kx:0,kz:0,vx:0,vz:0,wx:0,wz:0,f:R()*9,bl:0,sm:R()<.5?-1:1,n:R()*3|0,run:0,y:0,vz_:0,...o};if(o.elit&&!e.afx)e.afx=los(Object.keys(AFX));if(k=='lebka')e.y=1.1;if(k=='netopyr')e.y=1.5;G.foes.push(e);if(!(sn>0))nastup(e);return e};
+function nastup(e){
+ if(!C.sim&&e.boss&&!e.klam&&!e.tel&&!e.dead)
+  C.fx({k:'obrPrichod',x:e.x,z:e.z,s:e.s,druh:e.k,t:.85,m:.85})
+}
 // volné místo v okolí hrdiny (nejblíž od, nejdál do)
 function misto(od=4.8,dod=12){const G=C.G,S=C.S;for(let i=0;i<50;i++){const a=R()*6.283,l=od+R()*(dod-od),x=G.h.x+sin(a)*l,z=G.h.z+cos(a)*l*.8;if(S.dl(x/2|0,z/2|0)==1&&(S.dosah(x,z))&&(i>35||!CE.odZdi(x,z,.9).some(v=>v))&&!S.blizko(x,z).some(o=>hypot(o.x-x,o.z-z)<o.r+.8))return[x,z]}return[G.h.x+2,G.h.z]}
 // ---------- společné kroky chování ----------
@@ -165,14 +169,17 @@ kat(e,dt,d,a,c){const G=C.G,h=G.h,f2=e.hp<e.max*(e.pf||.5),B=C.obdel();if(f2&&!e
 
 // odraz: směr, při kterém střela po jednom odrazu od zdi zasáhne hráče
 function odraz(e){return null;const h=C.G.h,o=C.obdel(),S=C.S;for(const[mx,mz]of[[2*o.x0-h.x,h.z],[2*o.x1-h.x,h.z],[h.x,2*o.z0-h.z],[h.x,2*o.z1-h.z]].sort(()=>R()-.5)){const a=atan2(mx-e.x,mz-e.z);let l=.6;while(l<26&&!S.pev(e.x+sin(a)*l,e.z+cos(a)*l))l+=.3;const x=e.x+sin(a)*(l-.3),z=e.z+cos(a)*(l-.3);if(l<26&&l>2.5&&S.vidi(x,z,h.x,h.z)&&min(abs(x-o.x0),abs(x-o.x1),abs(z-o.z0),abs(z-o.z1))<.7)return{a,x,z,l,b:atan2(h.x-x,h.z-z),l2:hypot(h.x-x,h.z-z)+4}}return null}
-function faze(e){e.f2=1;ruch('boss');C.G.neg=.1;C.otres(1.4);C.tlak(e.x,1,e.z,1.6);if(!e.obr)C.G.vlny.push({x:e.x,z:e.z,r:1,v:8.5,m:14,h:0});C.G.pap=C.G.pap.filter(p=>p.od!=e);odd(e,.8);e.y=0;e.bezZ=0;if(e.obr)soud(C,e,pruh,lah)}
+function faze(e){
+ if(!C.sim&&e.boss&&!e.klam&&!e.tel&&!e.f2&&!e.dead)
+  C.fx({k:'obrZmena',x:e.x,z:e.z,s:e.s,druh:e.k,t:.74,m:.74});
+ e.f2=1;ruch('boss');C.G.neg=.1;C.otres(1.4);C.tlak(e.x,1,e.z,1.6);if(!e.obr)C.G.vlny.push({x:e.x,z:e.z,r:1,v:8.5,m:14,h:0});C.G.pap=C.G.pap.filter(p=>p.od!=e);odd(e,.8);e.y=0;e.bezZ=0;if(e.obr)soud(C,e,pruh,lah)}
 // znak strážce a posílených nepřátel
 function afix(e,dw){const G=C.G;if(e.afx=='ohen'){if((e.ax=(e.ax||0)-dw)<0&&e.run>.3){e.ax=.28;G.zle.push({x:e.x,z:e.z,t:1.6})}}else if(e.afx=='oko'){if((e.ax=(e.ax??2)-dw)<0){e.ax=3.4;if(G.kul.filter(k=>k.typ=='oko').length<5)kul('oko',e,e.a+PI,5.2,{t:5.5,hp:4*mira('hp',G.vi)})}}else if(e.afx=='stit'&&!(e.stit>0)&&(e.ax=(e.ax??4)-dw)<0){e.ax=6;e.stit=10*mira('hp',G.vi)}}
 const CH=chovani(C),CR=rozuzleni(C,{CE,CH,zdR,misto});const FA=farniciAI(C,{nepr,toc,jdi,post,cekej,vol,nap,odd,lah,pruh,pap,kul,zmiz,okraj,faze:e=>faze(e),misto,trhliny});Object.assign(AI,FA.AI2);
 let tP=0,P=null;
 function krok(dt0){const G=C.G,h=G.h,S=C.S,ry=(1+min(.18,G.vi*.011))*G.mn.ry*(G.up.kyvadlo?1.2:1);if((tP-=dt0)<=0||!P){tP=.16;P=S.pole(h.x,h.z,1);CE.pole(h.x,h.z)}
  let zb=0,da=0,hz=0,zz=0,dr=0;for(const e of G.foes)if(e.st=='drz'&&!e.dead)dr++;G.drz=dr;const zady=e=>C.fp&&(h.x-e.x)*sin(C.yaw)+(h.z-e.z)*cos(C.yaw)>.25*D(e,h);if(C.fp)for(const e of G.foes)if((e.st=='nap'||e.st=='utok')&&!e.dead&&zady(e))zz++;for(const e of G.foes)if(!e.dead&&!e.klam&&!['jde','odd','omr','uhyb','ustup','pres'].includes(e.st)){if(e.mala)e.k!='nafouk'&&hz++;else DAL.includes(e.k)?da++:zb++}const kob=G.rez=='kobka',MI=mir(C),mz=NARAZ(G.vi,kob)-(G.boss?1:0)-MI.n,mh=HORDA(G.vi,kob)-(G.boss?1:0),sk=h.skryt>0,smi=e=>!sk&&!(e.str>G.t)&&(e.boss||G.t-(G.utT??-9)>ROZ(G.vi,kob)*MI.roz*(e.elit||e.cek>1?.6:1)&&(e.elit||zb+da<mz+(e.cek>2?1:0))),smh=()=>!sk&&hz<mh&&G.t-(G.utH??-9)>.08;
- C.hf?.krok(dt0);for(const e of[...G.foes]){if(e.dead||e.jam)continue;if(e.mir){e.vx=e.vz=e.run=0;e.f+=dt0;continue}e.bl-=dt0;if(e.sn>0){e.sn-=dt0;if(e.sn<=0){C.kour(e.x,.2,e.z,5,.6,'#3a3028',5);if(e.boss){C.otres(1.2);ruch('vybuch');if(e.obr&&e.hp>=e.max*.5)soud(C,e,pruh,lah)}}continue}
+ C.hf?.krok(dt0);for(const e of[...G.foes]){if(e.dead||e.jam)continue;if(e.mir){e.vx=e.vz=e.run=0;e.f+=dt0;continue}e.bl-=dt0;if(e.sn>0){e.sn-=dt0;if(e.sn<=0){C.kour(e.x,.2,e.z,5,.6,'#3a3028',5);if(e.boss){if(e.sn0>0&&e.hp>=e.max)nastup(e);C.otres(1.2);ruch('vybuch');if(e.obr&&e.hp>=e.max*.5)soud(C,e,pruh,lah)}}continue}
   if(e.oh>0){e.oht-=dt0;{const q=e.oh*.3*(e.ohS||1)*dt0;if(G.mer)G.mer(e,q,{tik:1});e.hp-=q}if(R()<dt0*(6+e.oh*2))C.kour(e.x+R()*.6-.3,.5+R()*1.2,e.z+R()*.4,1,.3,los(['#ffe14a','#ff8a1a','#ff4a14']),1);if(e.oht<=0)e.oh=0}
   if(e.mo>0){{const q=e.mo*.2*(e.ohS||1)*dt0;if(G.mer)G.mer(e,q,{tik:1});e.hp-=q}if(R()<dt0*(3+e.mo))C.kour(e.x+R()*.6-.3,.6+R(),e.z,1,.2,'#a8ff2e',1)}if(e.mrt>0&&(e.mrt-=dt0)<=0)e.mr=0;if(e.zm>0)e.zm-=dt0;
   if(e.hp<=0){C.smrt(e,R()*6,{tik:1});continue}
@@ -186,6 +193,8 @@ function krok(dt0){const G=C.G,h=G.h,S=C.S,ry=(1+min(.18,G.vi*.011))*G.mn.ry*(G.
   if(!fl&&vv&&C.jam.chytni(e,dt0,od))continue;if(!fl&&!e.mala&&!e.boss&&od<3&&G.jamy.length)C.jam.obejdi(e);
   // propast: odhozený nepřítel spadne, jinak ji obchází
   if(!fl&&!e.boss&&!e.elit&&od>4&&S.dl(e.x/2|0,e.z/2|0)==8){e.pad=1;C.smrt(e,atan2(e.kx,e.kz),{pad:1});continue}
+  // kdo nad propastí zůstal stát (pomalé odhození, skok, který nedoletěl), po chvilce spadne, vůdce a boss se vrátí na kraj; dřív tam visel a nikdo na něj nedosáhl
+  if(!fl&&!e.le&&!['let','skok','pres','drz'].includes(e.st)&&S.dl(e.x/2|0,e.z/2|0)==8){if((e.nadP=(e.nadP||0)+dt)>.3){e.nadP=0;if(!e.boss&&!e.elit){e.pad=1;C.smrt(e,atan2(e.kx,e.kz)||e.a,{pad:1});continue}if(e.dbx!=null){e.x=e.dbx;e.z=e.dbz;e.kx=e.kz=0}}}else e.nadP=0;
   if(e.k=='loutk'||e.k=='loutl')e.nz=0;else if(e.st=='pres'){/* dráhu přeskoku prověřil preskoc, hráz ho uprostřed nesmí vrátit */e.nz=0;e.dbx=null}else if(e.k!='lihen')e.nz=S.srazka(e,e.uzk>G.t?.42:zdR(e),e.st=='skok'||e.st=='let'||e.st=='pres'?1:e.k=='lebka'||e.k=='duch'||e.k=='netopyr'?2:0,!fl&&od<=4||e.st=='pres');if(C.fp&&!(e.y>1)&&e.st!='utok'&&e.st!='beh'&&e.st!='drz'&&e.st!='prsten'){const o=.8+(e.rt||e.r)*.7,x=e.x-h.x,z=e.z-h.z,l=hypot(x,z);if(l<o&&l>.01){e.x=h.x+x/l*o;e.z=h.z+z/l*o;S.srazka(e,zdR(e))}}if(e.lod&&hranice(e,e.r))e.nz=1;if(e.boss)C.drzArenu(e);else if(e.k!='lihen')CR.misto_(e,dt0);if(e.nz&&e.boss&&e.nz!==1)C.rozbij(e.nz,9);
   if(e.nz&&e.naraz>0&&od>9){e.naraz=0;const b=atan2(e.kx,e.kz),z=e.nz;e.kx=e.kz=0;ruch('kamen');C.otres(.3,b);C.jiskry(e.x,1,e.z,12,'#fff',14);C.U.zed(e);if(z!==1)C.rozbij(z,5);C.zran(e,(2+od*.16)*mira('hp',G.vi),b)}}
  G.foes=G.foes.filter(e=>!e.dead);
