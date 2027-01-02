@@ -6,7 +6,7 @@
 // pes obchází za záda / trefený ve skoku se svalí                                zvoník budí nepohřbené / rána ho přeruší, jeho smrt je uloží zpátky
 // pavouk zavírá cestu sítí a skáče do ní / napřažený ukáže břicho a převrátí se  řezník přitahuje hákem a seká / hák i sekáček berou jeho vlastní, po úderu vězí
 // e.odkr = do kdy je otevřený (rány bolí víc a lopata ho omráčí), e.zada = do kdy leží na zádech, e.povl = nápřah, který není útok, e.rozk = do kdy plní povel vůdce.
-import{mira,sin,cos,atan2,abs,min,max,hypot,PI,R,uh,cl,D,los}from'./pomoc.js';import{ruch}from'./zvuk.js';
+import{mira,sin,cos,atan2,abs,min,max,hypot,PI,R,uh,cl,D}from'./pomoc.js';import{ruch}from'./zvuk.js';
 const POHREBNI=12,NARAMNE=new Set(['lihen','plivac','varhanik','mimik']);
 export function druhy(C,{toc,jdi,vol,nap,odd,post,cekej,lah,kul}){
 const zivy=e=>!e.dead&&!(e.sn>0)&&!e.klam&&!e.mir&&!e.jam,omr=(e,t)=>{e.st='omr';e.t=max(e.st=='omr'?e.t:0,t);e.povl=0;e.y=0},
@@ -63,7 +63,7 @@ reznik(e,dt,d,a,c){const G=C.G,h=G.h;if(e.st=='jde'){toc(e,a,dt,8);if(d>2.9)jdi(
  else if(e.t<=0)odd(e,.95)},
 // Zvoník: nad nepohřbenými třikrát udeří do zvonu a oni vstanou. Jinak kruhové vlny s mezerou a noty.
 zvonik(e,dt,d,a,c){const G=C.G;if(e.st=='jde'){toc(e,a,dt,7);post(e,d,a,c,5,9);if(!(e.budT>G.t)&&d<15&&lezi(e).length){e.budT=G.t+(e.elit?6:8);e.zvN=0;povel(e,'budi',e.elit?1.9:2.3);return}if(e.t<0&&c.da){e.i=0;nap(e,.62,0,false,e.n%3==2?'noty':'vlna')}}
- else if(e.st=='nap'){if(e.t<=0){if(e.ut=='noty'){for(let i=-2;i<3;i++)kul('nota',e,a+i*.36,9.5,{od2:2,t:4,zl:i==0});ruch('zvonek');vol(e,1.2)}else{G.vlny.push({x:e.x,z:e.z,r:.8,v:6,m:13,h:0,mez:a+(R()-.5)*1.6,ms:.5,zv:1});ruch('zvonek');C.otres(.3);e.kyv=1;if(++e.i<(e.elit?4:2))nap(e,.55,0,false,'vlna');else vol(e,1.7)}}}e.kyv=(e.kyv||0)*Math.exp(-3*dt)},
+ else if(e.st=='nap'){if(e.t<=0){if(e.ut=='noty'){for(let i=-2;i<3;i++)kul('nota',e,a+i*.36,9.5,{od2:2,t:4,zl:i==0});ruch('zvonek');vol(e,1.2)}else{G.vlny.push({x:e.x,z:e.z,r:.8,v:6,m:13,h:0,mez:a+(R()-.5)*1.6,ms:.5,zv:1});ruch('zvonek');C.otres(.3);e.kyv=1;if(++e.i<(e.elit?2:1))nap(e,.55,0,false,'vlna');else vol(e,2.2)}}}e.kyv=(e.kyv||0)*Math.exp(-3*dt)},
 // Pavouk: síť hází tam, kam hrdina běží, a kdo v ní stojí, na toho skočí hned. Napřažený se vzepne a ukáže břicho.
 pavouk(e,dt,d,a,c){const G=C.G,h=G.h;if(e.st=='jde'){toc(e,c.vi&&d<7?a:c.sm,dt,7);if(d<4)cekej(e,a,d,4.4);else jdi(e,c.sm+(c.vol?.5*sin(e.f*.2)*e.sm:0));const v=sit>0&&d<9;if(v)e.t-=dt*2;if(e.t<0&&(c.zb||c.da))v?nap(e,.45,0,false,'skok'):e.n%2?nap(e,.5,0,false,'sit'):d<9?nap(e,.45,0,false,'skok'):vol(e,.3)}
  else if(e.st=='nap'){toc(e,a,dt,9);if(e.t<=0){if(e.ut=='sit'){for(let i=0;i<(e.elit?4:2);i++)lah('sit',h.x+h.vx*.35+(i?R()*7-3.5:0),h.z+h.vz*.35+(i?R()*7-3.5:0),.65+i*.1,{x0:e.x,z0:e.z,r:1.9,od:e});for(let i=-1;i<2;i++)kul('kost',e,a+i*.3,10,{w:-i*.9,zl:i==0});ruch('vyst',e);vol(e,1.1)}else{e.st='let';e.t=e.nt=.9;e.x0=e.x;e.z0=e.z;e.tx=h.x+h.vx*.2;e.tz=h.z+h.vz*.2;const o=C.obdel();e.tx=cl(e.tx,o.x0+1,o.x1-1);e.tz=cl(e.tz,o.z0+1,o.z1-1);lah('skok',e.tx,e.tz,.62,{r:1.6,nic:1});ruch('uskok')}}}
@@ -72,7 +72,7 @@ const CHRAN=new Set(['doktor','mnich','zvonik','vdova','varhanik','svicnik']);
 const trhl=(e,x,z)=>{const n=e.elit?5:3;for(let j=0;j<n;j++){const b=e.a+(j-(n-1)/2)*.55;for(let i=1;i<6;i++)lah('trh',x+sin(b)*i*1.35,z+cos(b)*i*1.35,.16+i*.085,{r:.85})}ruch('kamen')};
 // ---------- společné děje ----------
 // Kleště: horda neběží v jednom chumlu. Třetina jde rovnou, ostatní obejdou hrdinu z obou stran rychleji, takže dorazí naráz a jedním směrem je nevystřílí.
-const kleste=(e,d,c)=>{e.krid??=[0,1,-1][(e.sk!=null?C.G.krdN=(C.G.krdN||0)+1:R()*3|0)%3];if(!e.krid||!c.vol||d<3.6||d>15)return 0;const u=e.krid*min(1.15,(d-2.6)*.3),b=c.sm+u;if(!C.ce.volno(e.x,e.z,e.x+sin(b)*2.2,e.z+cos(b)*2.2,.45))return u*.3;return u};
+const kleste=(e,d,c)=>{e.krid??=[0,1,-1][(e.sk!=null?C.G.krdN=(C.G.krdN||0)+1:R()*3|0)%3];if(!e.krid||!c.vol||d<3.6||d>15)return 0;e.pliT=0;const u=e.krid*min(1.15,(d-2.6)*.3),b=c.sm+u;if(!C.ce.volno(e.x,e.z,e.x+sin(b)*2.2,e.z+cos(b)*2.2,.45))return u*.3;return u};
 // koho zvoník může vzbudit
 const lezi=e=>(C.G.mrt||[]).filter(m=>!m.pryc&&!m.od&&!m.sb&&!m.lout&&m.t>.1&&D(m,e)<POHREBNI),
 // zvoní někdo poblíž? Pak zůstávají ležet i malí a dají se vzbudit, každý jednou
@@ -104,13 +104,17 @@ function krok(dt){const G=C.G,h=G.h;stoji=hypot(h.vx||0,h.vz||0)<1.2?stoji+dt:0;
 function zasah(e,d,a,k,o){const G=C.G;if(o.tik||e.boss)return d;if(e.odkr>G.t){d*=1.3;if(o.lop){e.odC=G.t+.05;e.lopO=1}}
  if(e.k=='nafouk'){if(o.lop&&!e.bomb&&!e.le){/* lopata ho nepropíchne, ale odpálí */e.bomb=1;e.odC=0;ruch('duh');return .01}if(d>0&&!(e.nafS>1.24)){e.nafS=(e.nafS||1)+.06;e.s*=1.05}}
  else if(e.k=='pes'&&e.st=='utok'&&d>e.max*.07)e.sval=1;
+ else if(e.k=='zvonik'&&e.zvP)d/=.55;
  return d}
 // po ráně, kterou přežil
 function rana(e,d,a,k,o){const G=C.G;if(o.tik||e.boss)return;
  if(e.lopO){e.lopO=0;e.zada=0;omr(e,e.elit?.9:1.5);ruch('zlomek');return}
  if(e.sval){e.sval=0;e.kx+=sin(a)*7;e.kz+=cos(a)*7;omr(e,1.15);e.odkr=G.t+1.15;ruch('sykot',e);return}
- if(o.krit&&e.mala&&!e.le&&e.k!='nafouk'&&e.st!='drz')e.k=='netopyr'?srazit(e):naZada(e,1);
- if(e.k=='pavouk'&&(o.lop||o.krit)&&(e.st=='nap'||e.st=='odd'))prevrat(e)}
+ if(e.k=='pavouk'&&(o.lop||o.krit)&&(e.st=='nap'||e.st=='odd'))prevrat(e);
+ // kritický zásah: každého vyvede z míry jinak, a je to na něm vidět
+ if(o.krit)KRIT[e.k]?.(e)}
+const kulha=e=>{if((e.kulN||0)<3){e.kulN=(e.kulN||0)+1;e.v*=.86}},zad=e=>{if(!e.le&&e.st!='drz')naZada(e,1)},
+KRIT={drobek:zad,krysa:zad,nafouk:zad,netopyr:e=>srazit(e),pes:kulha,pavouk:kulha,kostra:e=>{otevri(e,.7);e.uk=C.G.t+2},strel:e=>{e.t=max(e.t,1)},/* puklý zvon už nekryje */zvonik:e=>{if(!e.zvP){e.zvP=1;ruch('lustr',e)}},reznik:e=>{e.arm*=.5}};
 const prevrat=e=>{if(e.zada>C.G.t)return;omr(e,1.9);e.zada=e.odkr=C.G.t+1.9;ruch('kosti',e)};
 // zakolísání: co udělá ten, koho těžká rána vyvedla z rytmu (volá odezva.js)
 function zakolis(e,a,nap,ut){const G=C.G,pv=e.povl;e.povl=0;
@@ -124,6 +128,7 @@ function zakolis(e,a,nap,ut){const G=C.G,pv=e.povl;e.povl=0;
 function padl(e,a,o){const G=C.G;
  if(e.k=='krysa'){if(!e.predK)for(const f of G.foes)if(f.k=='krysa'&&zivy(f)&&f.predK&&D(f,e)<6&&f.st!='drz'){f.kx+=(R()-.5)*9;f.kz+=(R()-.5)*9;naZada(f,.8+R()*.3)}}
  else if(e.k=='zvonik'){/* kdo vstal na jeho zvonění, toho pustí */let n=0;for(const f of G.foes)if(f.mistr==e&&!f.dead){n++;nit(e,f,'#ffd9a0',.3);G.casy.push({t:.15+n*.12,f:()=>{if(!f.dead)C.smrt(f,f.a+PI,{past:1,nit:1})}})}ruch(n?'zvon':'zvonek',e)}
+ else if(e.k=='pes'){/* smečka na okamžik couvne */for(const f of G.foes)if(f.k=='pes'&&zivy(f)&&D(f,e)<10&&f.st=='jde')f.str=max(f.str||0,G.t+.7)}
  else if(e.k=='pavouk'){for(const s of G.site)if(s.od==e)s.t=min(s.t,.5)}
  else if(e.k=='reznik'){/* padá celou vahou */const x=e.x+sin(a)*1.5,z=e.z+cos(a)*1.5;for(const f of[...G.foes])if(f!=e&&f.mala&&zivy(f)&&!(f.y>1)&&hypot(f.x-x,f.z-z)<1.7)C.zran(f,6*mira('hp',G.vi),atan2(f.x-x,f.z-z),8,{past:1})}
  else if(e.k=='strel'&&e.st=='nap'&&e.ut=='sip'&&!o.pad)kul('sip',e,e.a+(R()-.5)*1.6,25,{vel:1,t:1.1,zl:1,od2:0});
