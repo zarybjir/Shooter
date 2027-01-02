@@ -8,17 +8,36 @@ const OKNO_OD=.56,OKNO_T=.2,OKNO_MIN=.2;
 export const okno=w=>{const P=w.s.pre,d=max(OKNO_T/P,OKNO_MIN);return[OKNO_OD,min(.92,OKNO_OD+d)]};
 export function pocit(C){
 const P={x:0,z:0,vx:0,vz:0};let strP=0,zT=-9,uT=-9;
+// Jedna salva může v témže kroku vyvolat výstřel, několik zásahů i zabití.
+// Ovladač přepisuje předchozí příkaz, proto spojíme maxima obou motorů.
+let pulz=null;
+function otres(s,w,ms){
+ if(C.sim||!C.chvej)return;
+ if(pulz){pulz.s=max(pulz.s,s);pulz.w=max(pulz.w,w);pulz.ms=max(pulz.ms,ms);return}
+ const g=C.G;
+ pulz={s,w,ms};
+ queueMicrotask(()=>{const v=pulz;pulz=null;if(C.G===g)C.chvej?.(v.s,v.w,v.ms)});
+}
 const kopni=(a,v)=>{if(C.sim||C.klid||!C.otr)return;const q=v*C.otr*17;P.vx+=sin(a)*q;P.vz+=cos(a)*q;const m=Math.hypot(P.vx,P.vz);if(m>17){P.vx*=17/m;P.vz*=17/m}};
 // pružina kamery; volá se jednou za snímek s časem snímku
 function posun(dt){dt=min(.05,dt);for(let i=0;i<2;i++){const d=dt/2;P.vx+=(-300*P.x-26*P.vx)*d;P.vz+=(-300*P.z-26*P.vz)*d;P.x+=P.vx*d;P.z+=P.vz*d}return P}
 // výstřel: kop proti směru a vibrace podle zbraně. sil 1 = běžná rána, víc = poslední nebo nabitá
-function vystrel(w,a,sil=1){const k=KOP[w.id];if(!k)return;kopni(a+Math.PI,k[0]*(.7+.3*sil));if(C.G.t-uT>.03||sil>1){uT=C.G.t;C.chvej?.(min(1,k[1]*sil),min(1,k[2]*sil),Math.round(k[3]*(sil>1?1.4:1)))}}
+function vystrel(w,a,sil=1){const k=KOP[w.id];if(!k)return;kopni(a+Math.PI,k[0]*(.7+.3*sil));if(C.G.t-uT>.03||sil>1){uT=C.G.t;otres(min(1,k[1]*sil),min(1,k[2]*sil),Math.round(k[3]*(sil>1?1.4:1)))}}
 // zásah, který nepřítel přežil. q podíl zdraví, kr kritický. Brzda: trefený na chvíli zpomalí, těžkého a bosse jen málo nebo vůbec.
 function zasah(e,q,a,kr,o){const G=C.G;if(o.tik)return;if(!e.boss&&!(e.ranN>G.t)){e.ranT=G.t+min(.26,.07+q*.5);e.ranS=e.elit?.75:.42}
- if(G.t-zT<.05)return;zT=G.t;if(q>.1||kr)C.chvej?.(min(.8,.2+q*1.4),kr?.9:.4,kr?90:45)}
-// smrt: krátké zastavení a kopnutí po směru rány, víc mrtvých naráz ho prodlouží
-let smT=-9,smN=0;
-function smrt(e,a,o){const G=C.G;if(o?.tik||e.klam)return;const q=e.rD||.3;if(G.t-smT<.09)smN++;else smN=1;smT=G.t;const t=e.mala?.018:e.elit?.085:.034+min(.03,q*.03);C.stopni(min(.1,t*(1+.35*min(4,smN-1))));kopni(a,e.mala?.05:e.elit?.3:.13);C.chvej?.(e.mala?.25:e.elit?1:.6,e.mala?.3:.6,e.mala?35:e.elit?180:80)}
+ if((q<=.1&&!kr)||G.t-zT<.05&&!kr)return;zT=G.t;otres(min(.8,.2+q*1.4),kr?.9:.4,kr?90:45)}
+// Směr kopnutí určuje zbraň. Společný zásah skupiny má jedinou krátkou pauzu.
+// Okno běží od první oběti, aby ho automatická palba neprodlužovala bez konce.
+let smT=-9,smN=0,smMax=0;
+function smrt(e,a,o){
+ const G=C.G;if(o?.tik||e.klam)return;
+ if(G.t<smT||G.t-smT>=.09){smT=G.t;smN=0;smMax=0}
+ const q=e.rD||.3;
+ smMax=max(smMax,(e.boss||e.elit) ? .085 :e.mala?.018:.034+min(.03,q*.03));
+ const navic=min(3,smN++)*.005;
+ C.stopni(smMax>=.085?smMax:min(.065,smMax+navic));
+ otres(e.boss||e.elit?1:e.mala?.25:.6,e.mala?.3:.6,e.boss||e.elit?180:e.mala?35:80)
+}
 // násobek rychlosti nepřítele po ráně
 const brzda=e=>e.ranT>C.G.t?e.ranS:1;
 // dokonalé přebití: stisk střelby v okně. Jeden pokus na přebití, minutí nic nestojí, jen se čeká dál.

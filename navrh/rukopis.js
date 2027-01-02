@@ -76,10 +76,19 @@ function zasazen(e,a,d,k,o={}){if(C.sim)return;const t=C.ef.cs.t,tik=o.tik||d<.2
  else{const h=m=='hniloba';rozstrik(D.kapka,x,y,z,b,1.1,4+8*q,v*.95,h?'#5c6418':'#2c0608',.05*f,.045,24,.7,1,.05);if(!tik){puf({x,y,z},b,1.4*q,5,.4*f,h?'#4a4c1c':'#24090b',1,.4,.7,0);if(q>.55&&R()<.5)stopaZ(Z.cakanec,e.x+sin(b)*(1+R()*.6),e.z+cos(b)*(1+R()*.6),.5+.35*q,b,7,h?'#4a5014':'#26060a',.9)}}
  if(o.krit)krit(e,x,y,z,b,f)}
 // smrt: všechno, co z těla zbylo, vyletí po směru poslední rány a na zemi po něm zůstane protažená skvrna
-let padT=-9;function padl(e,a){if(C.sim||!Number.isFinite(a))return;const m=latka(e),f=F1()?.6:1,s=(e.s||1)*(e.mala?.6:1),q=min(1.6,.6+(e.rD||0)*1.4),x=e.x,z=e.z,y=1.2*s,kost=m=='kost';/* víc mrtvých naráz má jen jeden velký záblesk */const t=C.ef.cs.t,prv=abs(t-padT)>.07;padT=t;if(!NESVITI.has(C.strz?.w?.id))hvezda({x,y:y+.2,z},a,(prv?.9:.45)*s,11,BILA,prv?.052:.04,F1()?.34:1,O.puk,0);ohyb(x,y,z,1.7*s*f,.7,.17);
+let padT=-9;function padl(e,a){if(C.sim||!Number.isFinite(a))return;const m=latka(e),f=F1()?.6:1,s=(e.s||1)*(e.mala?.6:1),q=min(1.6,.6+(e.rD||0)*1.4),x=e.x,z=e.z,y=1.2*s,kost=m=='kost';/* víc mrtvých naráz má jen jeden velký záblesk */const t=C.ef.cs.t,prv=abs(t-padT)>.07;if(prv)padT=t;if(!C.klid&&!C.klidE&&!NESVITI.has(C.strz?.w?.id))hvezda({x,y:y+.2,z},a,(prv?.9:.45)*s,11,BILA,prv?.052:.04,F1()?.34:1,O.puk,0);if(prv&&!C.klid&&!C.klidE)ohyb(x,y,z,1.55*s*f,.56,.14);
+ // Směr poslední rány je patrný i při zásahu celé skupiny.
+ if(m=='duch'){
+  for(let i=0;i<5;i++){
+   const b=a+(i-2)*.24,v=(2.6+.6*i)*q;
+   p(D.duch,x,y+.08*i,z,sin(b)*v,1.1+.36*i,cos(b)*v,.35+.055*i,.14*s*f,.035,'#b4d7ed',.65,0,2,.15)
+  }
+  return
+ }
+ if(m=='kov')rozstrik(D.jiskra,x,y,z,a,.76,6,16*q,'#ffb96a',.038*f,.008,14,.32);
  if(kost)for(let i=0;i<3+5*q*s;i++){const c=a+(R()-.5)*1.5,w=(3+R()*8)*q;C.fy.kus('kuStrep',x+(R()-.5)*.4,y*(.5+R()*.8),z+(R()-.5)*.4,sin(c)*w,2.5+R()*4,cos(c)*w,(.07+R()*.1)*s,10)}
  if(m=='maso'||m=='hniloba'){const c=m=='maso'?'#2c0608':'#5c6418';rozstrik(D.kapka,x,y,z,a,1.5,20*q*s,15*q,c,.06*f,.05,22,.9,1,.05);rozstrik(D.ulomek,x,y,z,a,1.6,6*q,8,c,.09*f,.07,22,.8);for(let i=0;i<2;i++)stopaZ(Z.cakanec,x+sin(a)*(1.1+i*1.3)*q,z+cos(a)*(1.1+i*1.3)*q,(1.15-.3*i)*s,a+(R()-.5)*.5,11,m=='maso'?'#26060a':'#4a5014',.95)}
- else rozstrik(kost?D.ulomek:m=='kov'?D.jiskra:D.ulomek,x,y,z,a,1.6,18*q*s,14,kost?'#efe3c8':m=='kov'?BILA:'#cfc8c4',.1*f,.06,20,.9);
+ else rozstrik(kost?D.ulomek:m=='kov'?D.jiskra:D.ulomek,x,y,z,a,1.25,(m=='kov'?11:18)*q*s,14,kost?'#efe3c8':m=='kov'?BILA:'#cfc8c4',.1*f,.06,20,.9);
  puf({x,y,z},a,7*s,10*q,.85*f*s,m=='maso'?'#4a1a1c':m=='hniloba'?'#5a5c24':'#a2967e',1,.5,1.1,0)}
 // kritický zásah: dlouhý bílý průstřel, hvězdice přes celou postavu a ohnutý vzduch
 function krit(e,x,y,z,b,f){const t=C.ef.cs.t;if(abs(t-(e.krO||-9))<.09)return;e.krO=t;const id=C.strz?.w?.id;if(NESVITI.has(id)){/* bez světla: víc třísek a prachu */rozstrik(D.ulomek,x,y,z,b,1,14,16,'#e6dac0',.1*f,.05,20,.8);puf({x,y,z},b,5,11,.6*f,'#a2967e',1,.45,.8,0);ohyb(x,y,z,1.3*f,.6,.14);return}if(id=='revo'){hvezda({x,y,z},b,1.15,4,BILA,.075,F1()?.35:1,O.kriz,0);rozstrik(D.jiskra,x,y,z,b,.7,10,24,BILA,.034*f,.008,14,.28);ohyb(x,y,z,1.5*f,.6,.14);return}if(id=='brok'||id=='puska'){rozstrik(D.jiskra,x,y,z,b,1,12,24,BILA,.034*f,.008,14,.28);ohyb(x,y,z,1.5*f,.6,.14);if(id=='brok')return}const l=F1()?.8:1.25;os(O.rez,x-sin(b)*l*.7,y,z-cos(b)*l*.7,.12*f,x+sin(b)*l*1.3,y+.1,z+cos(b)*l*1.3,.12*f,BILA,.075);hvezda({x,y,z},b,1.25,9,BILA,.09,F1()?.35:1,O.zasah,0);rozstrik(D.jiskra,x,y,z,b,.7,10,24,BILA,.034*f,.008,14,.28);ohyb(x,y,z,1.5*f,.6,.14)}

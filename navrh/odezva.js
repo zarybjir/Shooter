@@ -9,9 +9,12 @@ export function odezva(C){
 // konec rány, kterou nepřítel přežil. d je skutečně ubrané zdraví, k odhoz, o.tik jsou účinky bez rány.
 function rana(e,d,a,k,o){const G=C.G;if(o.tik||e.dead)return;const q=d/e.max,t=G.t;
  // obraz: pružina v kresliPosun
- e.rN=(e.rN||0)+1;e.rA=a;e.rS=min(1,.16+q*2.4+k*.03)*(e.boss?.12:e.elit||TUHY.has(e.k)?.6:1);
+ e.rN=(e.rN||0)+1;e.rA=a;
  // součet jedné rány (broky, víc střel naráz)
  if(!(e.rT>t)){e.rT=t+OKNO;e.rD=0;e.rV=0}e.rD+=q;
+ // U broků rozhoduje celá salva. Kritický zásah zvýrazní pohyb těla bez změny prahu omráčení.
+ const sila=min(1,.16+q*2.4+k*.03+min(.32,(e.rD-q)*1.6)+(o.krit?.16:0));
+ e.rS=sila*(e.boss?.12:e.elit||TUHY.has(e.k)?.6:1);
  C.po.zasah(e,q,a,o.krit,o);
  const tezka=e.rD>=.24||k>=8&&q>.05;
  // krátké zastavení jen u opravdu těžké rány a nejvýš čtyřikrát za vteřinu
