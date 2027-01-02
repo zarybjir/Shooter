@@ -32,4 +32,6 @@ trofej_podstavec:t(.72,{r:.45,px:.43,pz:.43,mw:.9,n:16}),/* místo tajných boss
 // 4. dvůr: brus s kolem, které se točí, a stůl alchymisty (soubory leží přímo v modely/)
 dvur_brus:{sl:'.',tvar:1,v:1.22,r:.6,px:.3,pz:.45,n:1,casti:['kolo','wheel']},dvur_stul:{sl:'.',v:1.42,mw:1.7,r:.8,px:.8,pz:.4,zare:1.2,n:1},
 // 3. zbraně a výbava (hlaveň míří na -Y), velikost dorovná ten, kdo je kreslí
-brok_posvecena:z({v:0}),brok_prokleta:z({v:0}),vybava_koruna:z({w:.34}),vybava_lampa:z({v:.42}),vybava_prsteny:z({v:0}),vybava_zvon:z({v:.3})};
+brok_posvecena:z({v:0}),brok_prokleta:z({v:0}),vybava_koruna:z({w:.3}),vybava_lampa:z({v:.36}),vybava_prsteny:z({w:.28,v_:.19}),vybava_zvon:z({v:.25}),
+// relikvie na těle, které na model čekají (vybava.js, dokumentace/POZADAVKY_GRAFIKA.md)
+vybava_opratka:z({w:.3}),vybava_pero:z({v:.34}),vybava_svice:z({v:.16}),vybava_kotva:z({v:.62}),vybava_nahrobek:z({v:.46}),vybava_hak:z({v:.34}),vybava_maska:z({v:.28}),vybava_mesec:z({v:.22}),vybava_hodiny:z({v:.24}),vybava_hodinky:z({v:.2}),vybava_kniha:z({v:.3}),vybava_stuha:z({v:.4})};
