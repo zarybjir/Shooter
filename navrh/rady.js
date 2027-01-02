@@ -42,7 +42,7 @@ krit(w,e,a,n,g,o){if(!o.krit)return;const f=blizci(e,9,1,e)[0];if(f&&smi(1))kost
 // kdo schytal zblízka většinu broků, letí na ostatní; rozbitý nepřítel je zasype kostmi
 function brok(e,b,w){const t=w.tkS,h=C.G.h;e.brN=e.brT==t?(e.brN||0)+1:1;e.brT=t;if(e.brN==5&&!e.dead&&D(e,h)<5)C.fy.odhod(e,atan2(e.x-h.x,e.z-h.z),11);
  if(w.s.qtr&&b.pr>0&&!b.dite&&b.hit.size==1)vejir(w,e,atan2(b.vx,b.vz),w.s.qtr,1.1,b.d*.5,1,{t:w.s.qvr?.2:.26,m:.26,ret:w.s.qvr?1:0,s:w.s})}
-function rozmet(w,e,a){const s=w.s,c=e.brT==w.tkS&&e.brN>4?7:e.mala?4:5;ruch('kosti',e);vejir(w,e,a,c,1.5,s.d*1.15,1,{t:.28,m:.28});if(s.qps){const f=blizci(e,8,1,e)[0];C.G.casy.push({t:.12,f:()=>{ruch('brok',e);C.fx({k:'hvez',x:e.x,z:e.z,y:1.1,r:1,t:.07,m:.07,c:'#fff3d8',a:R()});vejir(w,e,f?atan2(f.x-e.x,f.z-e.z):a,7,.6,s.d*.8,2,{typ:'',s,t:.3,m:.3,v:32,r:.24})}})}}
+function rozmet(w,e,a){const s=w.s,c=e.brT==w.tkS&&e.brN>4?7:e.mala?4:5;ruch('kosti',e);vejir(w,e,a,c,1.5,s.d*1.1,1,{t:.28,m:.28,r:.42});if(s.qps){const f=blizci(e,8,1,e)[0];C.G.casy.push({t:.12,f:()=>{ruch('brok',e);C.fx({k:'hvez',x:e.x,z:e.z,y:1.1,r:1,t:.07,m:.07,c:'#fff3d8',a:R()});vejir(w,e,f?atan2(f.x-e.x,f.z-e.z):a,7,.6,s.d*.8,2,{typ:'',s,t:.3,m:.3,v:32,r:.24})}})}}
 // ---------- základ: kosa ----------
 // první řez jen označí, žeň přijde naráz; čím delší řada, tím těžší
 function kosa(e,b,w,kr){let z=zat.find(q=>q.b==b);if(!z)zat.push(z={b,w,t:ZNE,l:[],k:b.zp?.5:1});z.l.push([e,kr]);if(e.krv>0&&!b.zp&&(b.prod=(b.prod||0)+1)<4){b.t+=.06;b.m+=.06}if(w.s.qkr&&!e.dead)C.nab.krvacej(e,w,w.s,1)}
@@ -62,7 +62,7 @@ const preskoc=(e,w)=>{if(!w.s.qpl)return;const f=blizci(e,6,1,e)[0];if(!f||f.svN
 function pohlt(e,w){const h=C.G.h;if(!(e.svN>.25)||e.k=='lihen')return;w.duN=min(5,duchu(w)+(C.stat('duch')>0?2:1));w.duT=C.G.t+7;ruch('duh',e);if(!C.sim)C.ef.st?.usek&&C.fx({k:'blesk',x:e.x,z:e.z,x2:h.x,z2:h.z,t:.18,m:.18,c:'#fff0c8'})}
 // ---------- základ: provaz ----------
 // špička smyčku utáhne, chyceného přitáhne k nohám a drží; první jiná rána do něj platí dvaapůlkrát. Volá zbrojir.js.
-function chyt(e,w){const G=C.G,h=G.h;if(pevny(e)||e.elit||e.le||e.svC>G.t)return false;e.svC=G.t+2.4;const a=atan2(h.x-e.x,h.z-e.z),v=min(42,max(0,D(e,h)-1.7)*8.5);e.kx+=sin(a)*v;e.kz+=cos(a)*v;omr(e,1.1);e.svaz=G.t+2.4;if(!(G.svZ>G.t)){G.svZ=G.t+.1;ruch('retez',e);if(!C.sim)C.sl.lano(atan2(e.x-h.x,e.z-h.z),D(e,h),e)}return true}
+function chyt(e,w){const G=C.G,h=G.h;if(pevny(e)||e.elit||e.le||e.svC>G.t)return false;e.svC=G.t+2.4;const a=atan2(h.x-e.x,h.z-e.z),v=min(42,max(0,D(e,h)-2.3)*7.5);e.kx+=sin(a)*v;e.kz+=cos(a)*v;omr(e,1.1);e.svaz=G.t+2.4;if(!(G.svZ>G.t)){G.svZ=G.t+.1;ruch('retez',e);if(!C.sim)C.sl.lano(atan2(e.x-h.x,e.z-h.z),D(e,h),e)}return true}
 // ---------- háčky ----------
 const haky={
 boj(){zat=[];pas=[];letci=[]},
