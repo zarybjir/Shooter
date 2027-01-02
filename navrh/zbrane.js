@@ -67,7 +67,7 @@ lucr:{n:'Lighthouse',p:'Three beams at once',s:'broky',z:{ks:3,roz:.55}},
 flin:{n:'Danse Macabre',p:'Charged shots from an enormous magazine',s:'blesk',z:{nab:110,vl:{blesk:2}}},
 cibu:{n:'Night Garden',p:'Two bulbs at a time, some of them grow skulls',s:'lebka',z:{ks:2,bum:2.3,vl:{lebka:2},d:5}},
 sekr:{n:'Headsman’s Set',p:'Two hatchets per throw with frequent crits',s:'krit',z:{ks:2,roz:.3,krit:.35,d:3.3}},
-bic:{n:'Nine Tails',p:'Three ropes in a wide fan',s:'broky',z:{ks:3,roz:1.1,d:1.7}},
+bic:{n:'Nine Tails',p:'Three ropes in a wide fan',s:'broky',z:{ks:3,roz:1.1,d:1.3}},
 zalm:{n:'Day of Wrath',p:'Twenty burning pages that pierce',s:'ohen',z:{nab:20,pr:1,vl:{ohen:2}}},
 ladi:{n:'Perfect Pitch',p:'Most of the damage is shared, and the sound chills',s:'mraz',z:{rez:.8,nab:12,vl:{mraz:2}}},
 mec:{n:'The King’s Mercy',p:'The third blow also sends a cut flying through everyone ahead',s:'upir',z:{rezN:1,dlk:2.8,d:2.4}},
@@ -98,7 +98,7 @@ export const nova=(id,ur=1,ef={},u2=1)=>({id,ur,u2,zar:0,ef:{...ef},nab:99,pre:0
 // jak zbraň dopadne po vzetí, s je ta v ruce: stejná ji posílí, jiná převezme její stupně, aby se dala vzít kdykoli (karta i skutečná výměna)
 export const poVzeti=(s,w)=>s.id==w.id?{...s,ur:max(s.ur,w.ur)+1,u2:max(s.u2,w.u2)+1}:{...w,ur:max(w.ur,s.ur),u2:max(w.u2,s.u2)};
 // přepočet papírové síly na naměřenou v síních (turnaj plan=sine, převrácený čas čištění), jen pro číslo Power na kartách
-export const VK={puska:1.19,harp:3.02,flas:9.09,brok:0.66,kuse:1.19,zebro:1.11,kosa:1.72,revo:1.08,samo:0.921,hromn:2.4,svice:1.77,pist:2.69,kadi:1.99,lebk:1.9,dvoj:0.979,slzy:0.712,roj:1.33,pila:1.16,hreb:1.57,cep:2.09,zvek:3.62,mozd:1.78,luk:1.01,lucr:3,flin:1.7,cibu:1.18,sekr:1.51,bic:2.6,zalm:1.14,ladi:1.75,mec:3.2,palc:3.2,srpy:2.2};
+export const VK={puska:1.9,harp:3.02,flas:9.09,brok:0.64,kuse:1.19,zebro:1.11,kosa:2.76,revo:1.52,samo:1.2,hromn:2.4,svice:1.77,pist:2.69,kadi:1.99,lebk:1.9,dvoj:0.979,slzy:0.712,roj:1.33,pila:1.16,hreb:1.57,cep:2.09,zvek:3.62,mozd:1.78,luk:1.01,lucr:3.9,flin:1.7,cibu:1.18,sekr:1.51,bic:4.2,zalm:1.14,ladi:1.75,mec:3.2,palc:2.5,srpy:2.2};
 // ---------- stupně základního útoku ----------
 // Každá úroveň II až V zvedne poškození a změní, co zbraň dělá: je to řada, na jejímž konci je proměna. Brokovnice, revolver, kosa, lucerna a palice mají vlastní (q… čte rady.js), ostatní společnou podle duše. Klíč s hvězdičkou násobí, ostatní se přičítají, vl jsou vrozené duše.
 // Společné mezistupně podle vlastní duše zbraně: druhá úroveň přidá, co udělá zabití, čtvrtá to zdvojnásobí. Pravidla jsou v rady.js (ZAB).
@@ -136,7 +136,7 @@ lucr:[['When one gives way, the heat leaps to the next',{qpl:1}],['Whoever gives
 flin:[spol('flin',0),['Magazine half again as large',{'*nab':1.5}],spol('flin',1),['Shots pierce one target',{pr:1}]],
 cibu:[spol('cibu',0),['Burst 25% wider',{'*bum':1.25}],spol('cibu',1),['Plants two bulbs',{ks:1,'*d':.7}]],
 sekr:[spol('sekr',0),['Two more hatchets',{nab:2}],spol('sekr',1),['Hatchets pierce two more targets',{pr:2}]],
-bic:[spol('bic',0),['Rope 20% longer',{'*dlk':1.2}],spol('bic',1),['Lashes with two ropes',{ks:1,roz:.4,'*d':.65}]],
+bic:[spol('bic',0),['Rope 20% longer',{'*dlk':1.2}],spol('bic',1),['Lashes with two ropes',{ks:1,roz:.4,'*d':.5}]],
 zalm:[spol('zalm',0),['Four more pages',{nab:4}],spol('zalm',1),['Pages pierce one target',{pr:1}]],
 ladi:[spol('ladi',0),['Marked enemies share more damage',{rez:.2}],spol('ladi',1),['Two notes at once',{ks:1,roz:.3,'*d':.65}]],
 mec:[spol('mec',0),['Blade reaches 20% farther',{'*dlk':1.2}],spol('mec',1),['The third blow strikes all around you',{kruh:1}]],
